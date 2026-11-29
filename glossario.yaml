@@ -1,0 +1,30 @@
+# Glossário do livro: cadastro único dos termos.
+#
+# Cada chave é o termo na denominação original (em inglês) e cada valor é a definição
+# em português. O marcador >- permite escrever a definição em várias linhas; ela é
+# apresentada como um único parágrafo. A ordem aqui não importa: o apêndice é gerado
+# em ordem alfabética.
+#
+# Para marcar uma ocorrência no texto:    [feature store]{.gl}
+# Forma flexionada do termo:              [feature stores]{.gl key="feature store"}
+
+"AUC-PR": >-
+  A definir.
+
+"feature group": >-
+  A definir.
+
+"feature store": >-
+  A definir.
+
+"horizonte preditivo": >-
+  A definir.
+
+"janela de agregação": >-
+  A definir.
+
+"janela histórica": >-
+  A definir.
+
+"target": >-
+  A definir.

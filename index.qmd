@@ -21,43 +21,43 @@ Espaço reservado para a apresentação da Fábrica Preditiva.
 ::: {.pf-cards}
 
 ::: {.pf-card}
-<i class="bi bi-diagram-3"></i>
+<i class="bi bi-book"></i>
 
-#### [Introdução](introducao/fundamentos-arquitetura.qmd)
+#### [Introdução](introducao/introducao.qmd)
 
-Arquitetura, qualidade de dados, HPC, governança, padrões, persistência e preservação.
+Contexto, objetivos e organização do documento.
 :::
 
 ::: {.pf-card}
-<i class="bi bi-sliders"></i>
+<i class="bi bi-diagram-3"></i>
 
-#### [Fundamentação teórica](teoria/aprendizado-supervisionado.qmd)
+#### [Fundamentos, teoria e métodos](fundamentos/ontologia-padroes-normas.qmd)
 
-Aprendizado supervisionado, boosting, validação, otimização, desbalanceamento e leaderboard.
+Ontologia, padrões e normas que orientam a Fábrica Preditiva.
 :::
 
 ::: {.pf-card}
 <i class="bi bi-gear-wide-connected"></i>
 
-#### [Funcionamento do pipeline](pipeline/visao-geral.qmd)
+#### [Implementação](implementacao/execucao.qmd)
 
-Etapas do pipeline na ordem de execução, com links para as funções de cada etapa.
+Execução do pipeline, resultados e referência de funções.
 :::
 
 ::: {.pf-card}
 <i class="bi bi-braces"></i>
 
-#### [Referência das funções](referencia/index.qmd)
+#### [Referência de funções](referencia/index.qmd)
 
 Uma página por função, gerada pela `RenderRoxygenToQuarto`, na ordem do pipeline.
 :::
 
 ::: {.pf-card}
-<i class="bi bi-ui-checks-grid"></i>
+<i class="bi bi-journal-text"></i>
 
-#### [Recursos interativos](apendices/recursos-interativos.qmd)
+#### [Glossário](apendices/glossario.qmd)
 
-Demonstração de todos os componentes interativos do livro.
+Termos técnicos na denominação original, com definição em português.
 :::
 
 :::

@@ -37,22 +37,25 @@ JavaScript do livro, para que a busca funcione em `file://`.
 |---|---|
 | `_quarto.yml` | Livro: partes, apêndices, tema e opções globais |
 | `index.qmd` | Página inicial com cartões de navegação |
-| `introducao/` | Parte I: Introdução |
-| `teoria/` | Parte II: Fundamentação teórica |
-| `pipeline/` | Parte III: Funcionamento do pipeline, com as funções de cada etapa |
-| `referencia/` | Parte IV: Referência das funções (`index.qmd`, `ordem-pipeline.csv`) |
+| `prefacio.qmd` | Prefácio (projeto UFRGS e Banrisul) |
+| `introducao/` | Introdução |
+| `fundamentos/` | Parte Fundamentos, teoria e métodos: Ontologia, padrões e normas |
+| `implementacao/` | Parte Implementação: Execução e Resultados |
+| `referencia/` | Parte Implementação: Referência de funções (`index.qmd`, `ordem-pipeline.csv`) |
 | `referencia/funcoes/` | Páginas `.qmd` geradas pela `RenderRoxygenToQuarto`, uma por função |
-| `apendices/` | Glossário, recursos interativos (demonstração) e referências bibliográficas |
+| `apendices/` | Apêndices: Referências e Glossário; `recursos-interativos.qmd` é o catálogo de componentes para quem escreve (fora do livro) |
+| `glossario.yaml` | Cadastro único dos termos do glossário |
+| `_extensions/glossario/` | Filtro do glossário: marcação no texto, dicas e geração do apêndice |
 | `_interativos/` | Um arquivo por componente interativo, usado com `include` nos capítulos |
 | `widgets/` | Páginas HTML dos componentes e o núcleo `pf-metrics.js`/`pf-metrics.css` |
-| `recursos/` | Cópias locais de d3, Plot e Font Awesome; ajuste de altura dos iframes |
+| `recursos/` | Cópias locais de d3, Plot e Font Awesome; ajuste de altura dos iframes; botão de acessibilidade |
 | `ebook_pdf.qmd` | Ordem dos capítulos no PDF |
 | `estilo/` | Temas claro e escuro (SCSS) e estilos comuns (`pf.css`) |
 | `scripts/funcoes.R` | Gera as páginas de funções e os índices na ordem do pipeline |
 | `scripts/busca-offline.R` | Habilita a busca em `file://` após a renderização |
 | `referencias.bib`, `abnt.csl` | Bibliografia única do livro e estilo ABNT |
 
-## Referência das funções
+## Referência de funções
 
 As páginas ficam em `referencia/funcoes/` e são geradas pela função `RenderRoxygenToQuarto` do
 projeto predictive.factory. O caminho mais simples é:
@@ -64,10 +67,9 @@ Rscript scripts/funcoes.R ../predictive.factory
 O script carrega `Funcoes/RenderRoxygenToQuarto.R` do projeto, gera um `.qmd` por função em
 `referencia/funcoes/` e depois:
 
-- monta o índice da Parte IV na ordem do pipeline, conforme `referencia/ordem-pipeline.csv`;
+- monta o índice da Referência de funções na ordem do pipeline, conforme `referencia/ordem-pipeline.csv`;
   as funções sem uso ficam na seção **Fora do pipeline**;
 - atualiza a lista de páginas no `_quarto.yml` (entre os marcadores `# >>> funcoes` e `# <<< funcoes`);
-- gera `pipeline/_funcoes-<etapa>.qmd`, a tabela de funções incluída em cada capítulo do pipeline;
 - gera `_referencia-pdf.qmd` para o PDF.
 
 Também é possível rodar a `RenderRoxygenToQuarto` direto no projeto, com
@@ -78,6 +80,49 @@ sem argumentos para refazer os índices. Uma função nova que não esteja no CS
 As citações do roxygen2 (`@references` com `- @chave`) são resolvidas pelo `referencias.bib`, que
 é a bibliografia única do livro.
 
+## Glossário
+
+Cada termo é cadastrado **uma única vez** em `glossario.yaml`: a chave é o termo na denominação
+original (em inglês) e o valor é a definição em português.
+
+```yaml
+"feature store": >-
+  Repositório organizado de variáveis preparadas para uso por modelos
+  de aprendizado de máquina.
+```
+
+Para marcar uma ocorrência no texto, em qualquer capítulo e em qualquer pasta, basta envolver o
+termo; não há caminho nem âncora a informar:
+
+```markdown
+O [feature store]{.gl} reúne as variáveis do modelo.
+As [feature stores]{.gl key="feature store"} ...   <!-- forma flexionada -->
+```
+
+Repita a marcação quantas vezes quiser, inclusive no mesmo capítulo. Nas páginas de funções, a
+marcação vai no cabeçalho roxygen2 (por exemplo, em `@description`) e é preservada pela
+`RenderRoxygenToQuarto`.
+
+Ao renderizar, o filtro `_extensions/glossario`:
+
+- transforma cada termo marcado em link para o verbete, com sublinhado pontilhado turquesa, a cor
+  do texto preservada e a definição em uma dica (mouse ou foco do teclado; Esc fecha);
+- gera o apêndice **Glossário** com todos os termos do YAML em ordem alfabética, inclusive os que
+  ainda não foram citados, com âncoras previsíveis (`gl-feature-store`);
+- mostra em cada verbete o controle **Voltar à leitura**, só quando o leitor veio de um capítulo;
+  o retorno usa o histórico do navegador e restaura a posição de leitura;
+- no PDF, transforma cada termo em link interno para o verbete;
+- avisa na renderização quando um termo marcado não está cadastrado ou quando dois termos geram a
+  mesma âncora.
+
+Depois de alterar uma definição no YAML, basta renderizar de novo: dicas e verbetes são refeitos.
+
+## Acessibilidade
+
+O botão no canto inferior direito de cada página abre um painel com tamanho do texto, espaçamento
+ampliado, sublinhado em todos os links e redução de animações. As escolhas ficam salvas no
+navegador e valem em todas as páginas. O código está em `recursos/acessibilidade.html`.
+
 ## Componentes interativos
 
 Cada componente tem um arquivo em `_interativos/` e entra no capítulo com uma linha:
@@ -86,7 +131,9 @@ Cada componente tem um arquivo em `_interativos/` e entra no capítulo com uma l
 {{< include ../_interativos/roc-auc.qmd >}}
 ```
 
-A página **Recursos interativos**, no apêndice, mostra todos eles.
+A página `apendices/recursos-interativos.qmd` é o catálogo de todos eles, para quem escreve. Ela
+não faz parte do livro; para consultá-la, inclua-a temporariamente em `book.appendices` no
+`_quarto.yml`.
 
 ## Shields
 

@@ -25,43 +25,22 @@ book:
   sidebar:
     style: floating
     logo: images/icon.png
+    logo-alt: "predictive.factory: página inicial"
     collapse-level: 1
   page-footer:
     left: "predictive.factory · Documentação técnica"
     right: "Construído com Quarto · funciona sem internet e sem servidor"
   chapters:
     - index.qmd
-    - part: "Introdução"
+    - prefacio.qmd
+    - introducao/introducao.qmd
+    - part: "Fundamentos, teoria e métodos"
       chapters:
-        - introducao/fundamentos-arquitetura.qmd
-        - introducao/qualidade-dados.qmd
-        - introducao/modelagem-dados.qmd
-        - introducao/infraestrutura-hpc.qmd
-        - introducao/governanca-bancaria.qmd
-        - introducao/padroes-metadados.qmd
-        - introducao/engenharia-software.qmd
-        - introducao/persistencia-oracle.qmd
-        - introducao/preservacao-modelo.qmd
-        - introducao/evolucao-tecnologica.qmd
-        - introducao/matriz-aderencia.qmd
-    - part: "Fundamentação teórica"
+        - fundamentos/ontologia-padroes-normas.qmd
+    - part: "Implementação"
       chapters:
-        - teoria/aprendizado-supervisionado.qmd
-        - teoria/arvores-boosting.qmd
-        - teoria/validacao-metricas.qmd
-        - teoria/otimizacao-hiperparametros.qmd
-        - teoria/desbalanceamento-classes.qmd
-        - teoria/avaliacao-leaderboard.qmd
-    - part: "Funcionamento do pipeline"
-      chapters:
-        - pipeline/visao-geral.qmd
-        - pipeline/configuracao-execucao.qmd
-        - pipeline/dados-features.qmd
-        - pipeline/modelagem-tuning.qmd
-        - pipeline/avaliacao-predicao.qmd
-        - pipeline/publicacao-registro.qmd
-    - part: "Referência das funções"
-      chapters:
+        - implementacao/execucao.qmd
+        - implementacao/resultados.qmd
         - referencia/index.qmd
         # >>> funcoes: lista gerada por scripts/funcoes.R
         - referencia/funcoes/DefineOptionsSetup.qmd
@@ -144,9 +123,8 @@ book:
         - referencia/funcoes/RenderRoxygenToQuarto.qmd
         # <<< funcoes
   appendices:
-    - apendices/glossario.qmd
-    - apendices/recursos-interativos.qmd
     - apendices/referencias.qmd
+    - apendices/glossario.qmd
 
 format:
   html:
@@ -174,8 +152,17 @@ format:
     lightbox: auto
     link-external-newwindow: true
     date-modified: last-modified
+    include-in-header:
+      - file: recursos/acessibilidade.html
     include-after-body:
       - file: recursos/ajuste-iframes.html
+
+# Glossario: termos cadastrados em glossario.yaml e marcados no texto com [termo]{.gl}
+filters:
+  - glossario
+glossario:
+  arquivo: glossario.yaml
+  pagina: apendices/glossario.qmd
 
 lang: pt-BR
 date-format: "DD/MM/YYYY"

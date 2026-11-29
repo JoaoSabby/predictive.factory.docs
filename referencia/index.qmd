@@ -1,4 +1,4 @@
-# Referência das funções {#referencia-de-funcoes}
+# Referência de funções {#referencia-de-funcoes}
 
 Uma página por função do predictive.factory, gerada pela `RenderRoxygenToQuarto()` a partir do
 cabeçalho roxygen2 de cada arquivo em `Funcoes/`. As funções estão agrupadas pelas etapas do

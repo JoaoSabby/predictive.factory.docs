@@ -8,37 +8,37 @@
     <li><button type="button" class="pf-etapa"
         data-titulo="Contrato de dados"
         data-texto="Valida esquema, tipos e ausência de vazamento temporal antes de alocar qualquer matriz."
-        data-link="introducao/padroes-metadados.html">
+        data-link="fundamentos/ontologia-padroes-normas.html">
       <span class="pf-etapa-icone"><i class="bi bi-file-earmark-check"></i></span>
       <span class="pf-etapa-nome">Contrato</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Particionamento"
         data-texto="Separa treino, validação e teste antes de qualquer estatística ser estimada."
-        data-link="teoria/validacao-metricas.html">
+        data-link="referencia/index.html">
       <span class="pf-etapa-icone"><i class="bi bi-layout-split"></i></span>
       <span class="pf-etapa-nome">Partição</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Pré-processamento na dobra"
         data-texto="Escala, imputação e codificação ajustadas somente com os dados de treino de cada dobra."
-        data-link="pipeline/visao-geral.html">
+        data-link="referencia/index.html">
       <span class="pf-etapa-icone"><i class="bi bi-sliders"></i></span>
       <span class="pf-etapa-nome">Preparo</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Balanceamento"
         data-texto="ADASYN reforça a fronteira da classe rara e NearMiss remove redundâncias da majoritária."
-        data-link="teoria/desbalanceamento-classes.html">
+        data-link="referencia/index.html">
       <span class="pf-etapa-icone"><i class="bi bi-symmetry-vertical"></i></span>
       <span class="pf-etapa-nome">Balanceamento</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Modelagem e ajuste"
         data-texto="Busca de hiperparâmetros com métricas auditadas nas dobras e ajuste do modelo vencedor."
-        data-link="pipeline/modelagem-tuning.html">
+        data-link="referencia/index.html">
       <span class="pf-etapa-icone"><i class="bi bi-cpu"></i></span>
       <span class="pf-etapa-nome">Modelagem</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Avaliação e registro"
         data-texto="Comparação no leaderboard, promoção do modelo e artefato congelado para escoragem em lote."
-        data-link="teoria/avaliacao-leaderboard.html">
+        data-link="referencia/index.html">
       <span class="pf-etapa-icone"><i class="bi bi-trophy"></i></span>
       <span class="pf-etapa-nome">Registro</span></button></li>
   </ol>

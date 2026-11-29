@@ -1,0 +1,12 @@
+# TODO {#todo}
+
+Pendências da documentação. Marque `[x]` ao concluir e remova o item na versão seguinte.
+
+- [ ] Escrever o Prefácio (projeto UFRGS e Banrisul).
+- [ ] Escrever a Introdução.
+- [ ] Escrever o capítulo Ontologia, padrões e normas.
+- [ ] Escrever os capítulos Execução e Resultados.
+- [ ] Cadastrar as definições do glossário (`glossario.yaml`) e marcar os termos no texto.
+- [ ] `TuneModelBoundsXGBoost`: deixar em uma única linha a fórmula `[\log_{10} 0{,}015; \log_{10} 0{,}08]`
+      no roxygen2; enquanto estiver quebrada na tabela, o PDF não compila.
+- [ ] `RenderRoxygenToQuarto`: incluir texto alternativo no selo de ciclo de vida das páginas de funções.

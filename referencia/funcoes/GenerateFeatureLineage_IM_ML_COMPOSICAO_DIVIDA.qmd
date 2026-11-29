@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA"
-subtitle: "Gerar o Feature Group de Composição de Dívida"
+subtitle: "Gerar a Linhagem de Features de Composição de Dívida"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Identifica os clientes válidos com conta de composição de dívida, consignada ou não
 consignada, em algum mês da janela de agregação.
@@ -49,7 +49,7 @@ selecionados os clientes distintos com essas contas em `MTB_EFETIVO_MENSAL`, com
 `COD_CONTA_BIB` positivo, na janela de agregação.
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_COMPOSICAO_DIVIDA_{SUFIXO}`, executa a consulta no Oracle por meio de `dbplyr` e
 grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de
 mesmo nome. A função é descoberta pelos pipelines de dados por meio do prefixo
@@ -72,7 +72,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_COMPOSICAO_DIVIDA_{SUFIXO}` no Oracle.
 - cria e remove a tabela temporária `IM_TMP_CDT_{SUFIXO}`, por meio de
   `DbCleanTablesMemory()`.
@@ -158,7 +158,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -167,4 +167,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

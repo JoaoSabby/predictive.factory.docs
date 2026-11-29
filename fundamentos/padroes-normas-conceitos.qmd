@@ -1,0 +1,365 @@
+# Padrões, normas e conceitos {#padroes-normas-conceitos}
+
+<!--
+Versão 2. Fontes verificadas em 29 de novembro de 2026.
+Vocabulário do projeto extraído dos cabeçalhos roxygen2 das funções (versão 0.1.0).
+Termos marcados com [termo]{.gl} ou [texto]{.gl key="termo"} remetem ao glossário.
+-->
+
+A Predictive Factory apoia-se em normas técnicas, padrões internacionais e conceitos
+científicos consolidados, adotados por instituições financeiras e por seus reguladores.
+Este capítulo situa o projeto no contexto regulatório bancário, apresenta as normas e os
+padrões que orientam sua estrutura e seu vocabulário e introduz os conceitos de
+[organização do conhecimento]{.gl key="knowledge organization"} que sustentam os
+capítulos seguintes. Os exemplos provêm das funções do projeto e de sua documentação.
+
+## Normas, regulação e contexto bancário {#sec-contexto-bancario}
+
+A regulação bancária não trata o aprendizado de máquina como tema isolado. Ela o alcança
+pela gestão de risco de [modelo]{.gl key="model"}, pela qualidade e rastreabilidade dos
+dados e pela proteção de dados pessoais. No plano internacional, os princípios do Comitê
+de Basileia para agregação de dados de risco (BCBS 239) estabeleceram exigências de
+exatidão, integridade e rastreabilidade [@bcbs239]. Nos Estados Unidos, a orientação
+interagências SR 26-2, de abril de 2026, substituiu a SR 11-7 e manteve a gestão de risco
+de modelo baseada em inventário, documentação e validação, agora com abordagem
+proporcional ao risco [@sr262]. No Reino Unido, a SS1/23 da Prudential Regulation
+Authority fixou princípios equivalentes [@prass123]. Na União Europeia, o Regulamento
+(UE) 2024/1689 classifica como de alto risco os sistemas de IA destinados a avaliar a
+capacidade de crédito de pessoas físicas [@euaiact]; após a alteração de 2026, essas
+obrigações aplicam-se a partir de 2 de dezembro de 2027 [@fpf2026].
+
+No Brasil, o Banco Central não dispõe de norma específica sobre inteligência artificial.
+O tema é alcançado pela estrutura de gerenciamento de riscos [@cmn4557], pelas regras de
+segurança cibernética e de contratação de nuvem [@cmn4893; @cmn5274] e pela Lei Geral de
+Proteção de Dados, que assegura a revisão de decisões automatizadas [@lgpd, art. 20]. A
+Resolução Conjunta nº 18/2025, inspirada no BCBS 239, tornou obrigatória a política de
+qualidade das informações prestadas ao Banco Central, inclusive a manutenção de
+[dicionário de dados]{.gl key="data dictionary"}, com vigência desde 1º de janeiro de 2026
+e adequação até 31 de dezembro de 2026 [@rc18].
+
+: Normas e referências regulatórias relacionadas ao projeto {#tbl-regulacao tbl-colwidths="[27,20,23,30]"}
+
+| Norma ou referência | Emissor | Objeto | Relação com o projeto |
+|:---|:---|:---|:---|
+| [BCBS 239](https://www.bis.org/publ/bcbs239.htm) (2013) | Comitê de Basileia (BIS) | Agregação de dados de risco e relatórios | Exatidão, integridade e rastreabilidade dos dados |
+| [SR 26-2](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) (2026), substitui a SR 11-7 | Federal Reserve, OCC e FDIC | Gestão de risco de modelo | Inventário, documentação e validação de modelos |
+| [SS1/23](https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss) (2023) | Prudential Regulation Authority (Reino Unido) | Princípios de gestão de risco de modelo | Governança do ciclo de vida do modelo |
+| [Regulamento (UE) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) (AI Act) | União Europeia | IA; avaliação de crédito como alto risco | Documentação técnica, registros e supervisão humana |
+| [Diretiva (UE) 2015/2366](https://eur-lex.europa.eu/eli/dir/2015/2366/oj) (PSD2) | União Europeia | Serviços de pagamento; acesso de terceiros às contas | Origem regulatória do Open Banking |
+| [ISO/IEC 42001:2023](https://www.iso.org/standard/42001) | ISO/IEC JTC 1/SC 42 | Sistema de gestão de IA | Governança organizacional da IA |
+| [NIST AI RMF 1.0](https://www.nist.gov/itl/ai-risk-management-framework) (2023) | NIST (EUA) | Gestão de riscos de IA | Identificação e tratamento de riscos |
+| [Resolução CMN nº 4.557/2017](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o&numero=4557) | CMN | Gerenciamento de riscos e de capital | Estrutura de gerenciamento contínuo e integrado dos riscos relevantes |
+| [Resolução Conjunta nº 18/2025](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18) | CMN e BCB | Qualidade das informações | Dicionário de dados, validação e trilhas de auditoria |
+| [Resolução CMN nº 4.893/2021](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893), alterada pela nº 5.274/2025 | CMN | Segurança cibernética e nuvem | Processamento e armazenamento de dados |
+| [Resolução Conjunta nº 1/2020](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1) | CMN e BCB | Open Finance | Contexto do compartilhamento de dados [@brito2025] |
+| [Lei nº 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) (LGPD), art. 20 | Congresso Nacional | Proteção de dados pessoais | Revisão de decisões automatizadas |
+| [PL nº 2.338/2023](https://www25.senado.leg.br/web/atividade/materias/-/materia/157233) | Câmara dos Deputados (em tramitação) | Marco legal da IA | Acompanhamento regulatório (@sec-tramitacao) |
+
+A auditoria é o ponto em que essas exigências convergem. O DAMA-DMBOK, referência
+profissional em gestão de dados, organiza governança, [metadados]{.gl key="metadata"},
+qualidade e segurança dos dados em áreas de conhecimento interdependentes, e trata a
+rastreabilidade como condição da confiança nos dados [@dama2017; @damarevised]. No
+projeto, cada [node]{.gl} do pipeline executado grava uma linha no arquivo de auditoria
+do dia, com nome, horários, duração, memória disponível e situação da execução
+(`LogNodeRunAudit()`), o que constitui uma [trilha de auditoria]{.gl key="audit trail"}.
+
+### Inteligência artificial e dados em tramitação legislativa {#sec-tramitacao}
+
+O marco legal brasileiro da IA ainda está em
+[tramitação legislativa]{.gl key="tramitação legislativa"}. O PL 2.338/2023, apresentado
+pelo senador Rodrigo Pacheco, foi aprovado pelo Senado em 10 de dezembro de 2024, na forma
+do substitutivo do relator, senador Eduardo Gomes, e remetido à Câmara dos Deputados em
+17 de março de 2025 [@pl2338]. A Câmara criou comissão especial para examiná-lo em abril
+de 2025, com relatoria do deputado Aguinaldo Ribeiro; em outubro de 2026, o projeto
+aguardava o parecer do relator, em regime de prioridade [@pl2338camara]. O texto classifica
+os sistemas de IA por grau de risco e exige avaliação de impacto dos sistemas de alto
+risco. Em dezembro de 2025, o Poder Executivo enviou o PL 6.237/2025, que institui o
+Sistema Nacional para Desenvolvimento, Regulação e Governança de Inteligência Artificial
+(SIA); a iniciativa do Executivo supre o vício de iniciativa da parte de governança do
+texto do Senado [@pl6237].
+
+Outras propostas estão em estágio inicial. Em agosto de 2026, a Comissão de Ciência,
+Tecnologia e Inovação da Câmara aprovou substitutivo ao PL 6.706/2025, que estende ao uso
+de dados por sistemas de IA as normas de proteção de dados do Marco Civil da Internet; a
+versão original previa auditorias preventivas em sistemas usados em decisões de alto
+impacto social [@pl6706]. Em fevereiro de 2026, o PL 704/2026 propôs princípios e
+prioridades para o uso da IA em todos os setores, e o PL 762/2026, avaliação de impacto
+para sistemas de alto impacto [@pl704]. No plano infralegal, a agenda regulatória da
+Agência Nacional de Proteção de Dados para 2025-2026 inclui parâmetros interpretativos
+para o art. 20 da LGPD, que trata da revisão de decisões automatizadas [@anpdagenda].
+Modelos que orientam ações sobre clientes situam-se nesse campo; a documentação e a trilha
+de auditoria do projeto antecipam as exigências comuns a essas propostas.
+
+### Open Banking e Open Finance {#sec-open-banking}
+
+O [Open Banking]{.gl key="open banking"} nasceu na Europa. A Diretiva (UE) 2015/2366
+(PSD2) submeteu à regulação os prestadores terceiros de serviços de informação sobre
+contas e de iniciação de pagamentos e obrigou os bancos a conceder-lhes acesso às contas,
+com consentimento do cliente [@psd2]. No Reino Unido, a ordem da Competition and Markets
+Authority de 2017 determinou aos nove maiores bancos o desenvolvimento de padrões abertos
+de [API]{.gl} para leitura de dados e iniciação de pagamentos [@cmaorder]. O padrão
+britânico resultante adota o perfil de segurança FAPI, da OpenID Foundation, que protege
+APIs REST com mensagens em JSON por um perfil reforçado de OAuth [@obukfapi].
+
+O Brasil adaptou esse modelo e ampliou seu escopo. A Resolução Conjunta nº 1/2020
+instituiu o Open Banking, depois denominado [Open Finance]{.gl key="open finance"}, que
+abrange também seguros, investimentos e previdência [@rc1]. O Manual de APIs do Open
+Finance define interfaces RESTful especificadas em OpenAPI [@in615], e o perfil de
+segurança FAPI-BR deriva do FAPI 1 Advanced, com assinatura de mensagens JSON (JWS e JWT)
+[@fapibr]. Estudo do Banco de Compensações Internacionais sobre a experiência
+internacional associa o êxito do Open Finance a protocolos padronizados de compartilhamento
+de dados e à interoperabilidade [@bis168]. Nesse ecossistema, @brito2025, trabalho
+apresentado nos workshops do ECML PKDD 2024, em Vilnius, Lituânia, propôs arcabouço para
+predizer e explicar a propensão dos clientes de uma instituição financeira brasileira a
+compartilhar dados pelo Open Finance. O trabalho integra a base científica do projeto
+(@sec-base-cientifica).
+
+## Normas, padrões e especificações {#sec-normas-padroes}
+
+### Distinção entre norma, padrão e especificação
+
+[Norma]{.gl key="standard"} provém do latim *norma*, esquadro de carpinteiro e, por
+extensão, regra [@cunha2010]. No sentido técnico, é o documento estabelecido por
+consenso e aprovado por organismo reconhecido, que fixa regras ou características para
+uso comum e repetido [@isoguide2]. [Padrão]{.gl key="standard"}, do latim medieval
+*patronus*, designa também o modelo de referência adotado amplamente sem homologação
+formal, como o SemVer. [Especificação]{.gl key="specification"} é o documento técnico que
+descreve com precisão um formato ou comportamento, como as especificações do W3C e da
+IETF. A distinção informa o grau de respaldo de cada referência adotada.
+
+Até o formato de um arquivo segue norma. O [JSON]{.gl key="JSON"} é definido pela RFC
+8259 da IETF e pela ECMA-404 [@rfc8259; @ecma404] e é o formato das mensagens das APIs do
+Open Banking e do Open Finance (@sec-open-banking). O [YAML]{.gl key="YAML"}, usado no
+arquivo `_PredictiveModelRunConfig.yaml` de configuração da execução do modelo, segue a
+especificação YAML 1.2.2 [@yaml122]. O [JSON Schema]{.gl key="JSON Schema"} é uma
+especificação construída sobre o JSON para descrever e validar documentos [@jsonschema];
+o projeto que o mantém declarou-se independente de fundações em 2025 [@jsonschemastable].
+
+### Organismos de normalização
+
+A ISO e a IEC mantêm o comitê técnico conjunto ISO/IEC JTC 1, de tecnologia da
+informação. Nele, o subcomitê SC 32 responde por gestão e intercâmbio de dados, inclusive
+SQL e registros de metadados, e o SC 42 por inteligência artificial [@jtc1]. Completam o
+quadro o W3C, a IETF, a Ecma International, a OpenID Foundation, a Linux Foundation (por
+meio da LF AI & Data e da OpenSSF), o Transaction Processing Performance Council (TPC), o
+MLCommons e a DAMA International.
+
+### Versionamento do projeto
+
+A Predictive Factory está na versão 0.1.0. Pelo
+[versionamento semântico]{.gl key="semantic versioning"} (SemVer), a versão maior zero
+destina-se ao desenvolvimento inicial: a interface pública pode mudar a qualquer momento
+e não deve ser considerada estável [@semver]. Cada função declara, no cabeçalho roxygen2,
+o estágio de ciclo de vida *experimental*, convenção do pacote `lifecycle` para funções
+ainda sujeitas a mudanças [@lifecycle]. As duas convenções dão lastro normativo à
+maturidade do projeto, sem estágios próprios.
+
+### Padrões e normas adotados
+
+Na @tbl-padroes, a coluna Situação indica se a referência está aplicada no código ou na
+documentação do projeto (adotado) ou se orienta decisões ainda não implementadas
+(referência). A classificação segue a evidência nas funções e em seus cabeçalhos
+roxygen2, critério que permite à auditoria verificar cada indicação. A última coluna
+relaciona a referência ao setor bancário.
+
+: Padrões, normas e referências do projeto {#tbl-padroes tbl-colwidths="[13,25,10,24,28]"}
+
+| Área | Referência e organismo | Situação | Finalidade no projeto | Relação com o setor bancário |
+|:---|:---|:---|:---|:---|
+| Trabalho terminológico | [ISO 704:2022](https://www.iso.org/standard/79077.html); [ISO 1087:2019](https://www.iso.org/standard/62330.html) (ISO/TC 37) | adotado | Conceitos, termos e definições dos verbetes | Base terminológica do dicionário de dados exigido pela Resolução Conjunta nº 18/2025 [@rc18] |
+| Tesauros | [ISO 25964-1:2011](https://www.iso.org/standard/53657.html) (ISO/TC 46) | referência | Relações de equivalência, hierarquia e associação entre termos | Glossários de negócio da governança de dados [@dama2017] |
+| Vocabulários na Web | [W3C SKOS](https://www.w3.org/TR/skos-reference/) (2009) | referência | Representação do glossário como esquema de conceitos | Publicação interoperável de glossários de negócio |
+| Ontologia de alto nível | [ISO/IEC 21838-2:2021](https://www.iso.org/standard/74572.html) (BFO; JTC 1/SC 32) | referência | Distinção entre entidades que persistem e processos | Uso indireto, na modelagem conceitual dos dados |
+| Terminologia de IA | [ISO/IEC 22989:2022](https://www.iso.org/standard/74296.html) (JTC 1/SC 42) | adotado | Conceitos e termos de IA e aprendizado de máquina | Vocabulário comum entre desenvolvedores, validadores e auditores de modelos |
+| Arquitetura de ML | [ISO/IEC 23053:2022](https://www.iso.org/standard/74438.html) (JTC 1/SC 42) | referência | Componentes e funções de sistemas baseados em ML | Descrição do sistema na documentação técnica do AI Act [@euaiact] |
+| Ciclo de vida de IA | [ISO/IEC 5338:2023](https://www.iso.org/standard/81118.html) (JTC 1/SC 42) | referência | Processos do ciclo de vida e sua relação com MLOps | Ciclo de vida do modelo na SR 26-2 e na SS1/23 [@sr262; @prass123] |
+| Qualidade de dados para ML | [ISO/IEC 5259-1:2024](https://www.iso.org/standard/81088.html) (JTC 1/SC 42) | referência | Vocabulário de qualidade dos dados de análise e ML | Qualidade de dados exigida pelo BCBS 239 e pela Resolução Conjunta nº 18/2025 |
+| Registro de metadados | [ISO/IEC 11179-3:2023](https://www.iso.org/standard/78915.html) (JTC 1/SC 32) | referência | Metamodelo do registro de metadados | Dicionários de dados e metadados de risco [@bcbs239] |
+| Nomenclatura | [ISO/IEC 11179-5:2015](https://www.iso.org/standard/60341.html), em revisão (JTC 1/SC 32) | adotado | Regras de formação dos nomes de funções e elementos de dados | Rastreabilidade entre nome, conceito e dado |
+| Gestão de dados | [DAMA-DMBOK](https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/), 2ª ed. revisada, 2024 (DAMA) | adotado | Governança, metadados, qualidade e auditoria dos dados | Referência profissional da governança de dados bancários |
+| Catálogo de dados | [W3C DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) (2024) | referência | Descrição de catálogos, conjuntos de dados e distribuições | Inventário de dados de risco [@bcbs239] |
+| Mensagens financeiras | [ISO 20022](https://www.iso20022.org/) (ISO/TC 68) | referência | Vocabulário de dados financeiros | Padrão internacional de mensagens financeiras [@iso20022] |
+| Linguagem de consulta | [ISO/IEC 9075-2:2023](https://www.iso.org/standard/76584.html), SQL/Foundation (JTC 1/SC 32) | adotado | Consultas de composição de features e do `TARGET` | Linguagem dos bancos de dados relacionais das instituições |
+| Fonte de dados | [Oracle Database 19c EE](https://docs.oracle.com/en/database/oracle/oracle-database/19/), 19.32 ou superior (Oracle) | adotado | Composição das features e do `TARGET`; *data warehouse*, *In-Memory* e ML no banco | Processamento analítico junto aos dados, sem cópia para fora do banco |
+| Desempenho analítico | [TPC-H 3.0.1](https://www.tpc.org/tpch/); [TPC-DS 4.0.0](https://www.tpc.org/tpcds/) (TPC) | referência | Referência de desempenho para bancos analíticos | Dimensionamento de plataformas analíticas |
+| Intercâmbio de dados | [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259) (IETF); [ECMA-404](https://ecma-international.org/publications-and-standards/standards/ecma-404/) (Ecma) | adotado | Sintaxe JSON; o modelo ajustado é gravado em JSON | Formato das APIs do Open Banking e do Open Finance [@obukfapi; @fapibr] |
+| Configuração | [YAML 1.2.2](https://yaml.org/spec/1.2.2/) (2021) | adotado | Arquivos de configuração da execução | Configuração declarativa, versionável e auditável |
+| Estrutura do contrato | [JSON Schema 2020-12](https://json-schema.org/draft/2020-12) (projeto JSON Schema) | referência | Validação do envelope, de tipos e de restrições | Base dos esquemas OpenAPI das APIs do Open Finance [@in615] |
+| Semântica do contrato | [W3C JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) (2020) | referência | Associação dos termos a identificadores semânticos via `@context` | Interoperabilidade semântica de metadados |
+| Contratos de dados | [ODCS](https://bitol-io.github.io/open-data-contract-standard/) 3.0.0; vigente: 3.2.0, 2026 (Bitol, LF AI & Data) | referência | Esquemas, regras de qualidade e acordos de nível de serviço | Acordos entre produtores e consumidores de dados, verificáveis em auditoria |
+| Identificação | [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562), UUIDv7 (IETF) | referência | Identificadores ordenáveis pelo instante de geração | Identificação de eventos em trilhas de auditoria |
+| Data e hora | [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339), atualizada pela [RFC 9557](https://www.rfc-editor.org/rfc/rfc9557) (IETF) | referência | Representação de instantes | Carimbo de tempo inequívoco de registros |
+| Versionamento | [SemVer 2.0.0](https://semver.org/lang/pt-BR/spec/v2.0.0.html) | adotado | Versão 0.1.0 do projeto; `MAJOR.MINOR.PATCH` de artefatos | Versões de modelos no inventário exigido pela SR 26-2 [@sr262] |
+| Orquestração | [`targets`](https://docs.ropensci.org/targets/) (rOpenSci) | adotado | Pipeline como grafo de nodes, com execução apenas do que mudou [@landau2021] | Reprodutibilidade dos resultados submetidos à validação independente |
+| Linhagem | [OpenLineage](https://openlineage.io/docs/), esquema `RunEvent` 2.0.2 (LF AI & Data) | referência | Eventos de execução (*Run*), *jobs* e conjuntos de entrada e saída [@openlineage] | Linhagem de dados exigida pelo BCBS 239 |
+| Proveniência | [SLSA 1.2](https://slsa.dev/spec/v1.2/); predicado [`provenance/v1`](https://slsa.dev/provenance/v1) (OpenSSF) | referência | Atestação de como e por qual executor um artefato foi produzido | Segurança da cadeia de software [@cmn4893] |
+| Inventário de componentes | [CycloneDX 1.7 / ECMA-424](https://ecma-international.org/publications-and-standards/standards/ecma-424/), 2ª ed., 2025 (OWASP; Ecma TC54) | referência | Inventário de software, modelos e dados | Gestão de componentes de terceiros [@cmn4893] |
+| Componentes e licenças | [SPDX 3.0.1](https://spdx.dev/); [ISO/IEC 5962:2021](https://www.iso.org/standard/81870.html), SPDX 2.2.1 (Linux Foundation) | referência | Componentes, licenças e relações de proveniência | Conformidade de licenças de software |
+| Intercâmbio de modelos | [ONNX](https://onnx.ai/) (LF AI & Data) | referência | Representação de modelos independente de biblioteca [@onnx] | Portabilidade de modelos entre plataformas |
+| Desempenho de sistemas de ML | [MLPerf](https://mlcommons.org/benchmarks/), Training e Inference v6.1, 2026 (MLCommons) | referência | Referência de desempenho de *hardware* e *software* de ML | Dimensionamento de infraestrutura de ML |
+| Operação de modelos | [MLOps]{.gl key="MLOps"} [@kreuzberger2023; @eken2025] | adotado | Pipeline reprodutível, registro, telemetria e auditoria das execuções | Validação e monitoramento contínuos [@sr262; @prass123] |
+| Operação de dados | [DataOps]{.gl key="DataOps"} [@munappy2020] | referência | Automação, validação e observabilidade dos fluxos de dados | Qualidade e tempestividade dos dados [@bcbs239] |
+| Operação de bancos de dados | [DBOps]{.gl key="DBOps"} [@doradb; @campbell2017] | referência | Versionamento e implantação de mudanças em esquemas e objetos | Controle de mudanças auditável |
+| Documentação de modelos | [Model Cards](https://doi.org/10.1145/3287560.3287596) [@mitchell2019] | referência | Relato padronizado do modelo publicado | Documentação de modelo exigida pela SR 26-2 e pela SS1/23 |
+| Bibliotecas de modelagem e de métricas | Documentação oficial de cada pacote R | adotado | Detalhadas no capítulo de Análise preditiva | — |
+| Convenções internas | Convenções da Predictive Factory | adotado | Nomes de funções, variáveis, tabelas e artefatos | — |
+| Obras de referência | [Encyclopedia of Machine Learning and Data Science](https://doi.org/10.1007/978-1-4899-7502-7); [Encyclopedia of Machine Learning and Data Mining](https://doi.org/10.1007/978-1-4899-7687-1); [International Encyclopedia of Statistical Science](https://doi.org/10.1007/978-3-662-69359-9); [Encyclopedia of Big Data](https://doi.org/10.1007/978-3-319-32001-4); [Springer Series in the Data Sciences](https://link.springer.com/series/13852) (Springer) | referência | Definições de ML, mineração de dados, estatística e ciência de dados | — |
+
+### Base científica do projeto {#sec-base-cientifica}
+
+A referência científica da Predictive Factory é o arcabouço de @brito2024 para predição
+de *churn* no varejo bancário, que encadeia etapas de preparação de dados, engenharia de
+[features]{.gl key="feature"}, tratamento de desbalanceamento e modelagem. O trabalho
+subsequente de @brito2025 aplica arcabouço semelhante à predição do compartilhamento de
+dados no Open Finance, com dados de instituição financeira brasileira (@sec-open-banking).
+As etapas de modelagem são detalhadas no capítulo de Análise preditiva.
+
+## Organização do conhecimento {#sec-organizacao-conhecimento}
+
+A organização do conhecimento estuda a descrição, a representação e a classificação de
+conceitos e documentos [@hjorland2008]. No projeto, ela assegura que cada elemento tenha
+um significado único, um termo preferencial, uma definição registrada e um nome
+consistente em cada implementação.
+
+### Conceito, termo e verbete
+
+[Conceito]{.gl key="concept"} é a unidade de conhecimento; [termo]{.gl key="term"} é a
+designação verbal do conceito em uma linguagem de especialidade [@iso1087; @iso704]. Um
+mesmo termo pode designar conceitos distintos, e o projeto separa as formas. `TARGET`, em
+maiúsculas, é a [variável-alvo]{.gl key="target"}, isto é, a variável dependente do
+modelo preditivo; `targets` é o pacote R de pipelines [@landau2021]; e cada etapa
+declarada com `tar_target()` é um node, o nó do grafo do pipeline, termo que o Apache
+Hamilton também usa em Python [@hamilton]. Inversamente, um mesmo conceito pode receber
+termos diferentes: as funções usavam *Run* (`ConfigurePredictiveModelRun()`) e
+*Execution* (`InitializeTargetExecution()`) para designar a execução. A versão 0.1.0
+padronizou *Run*, termo do OpenLineage [@openlineage], como em `InitializeNodeRun()`.
+Registrar essas relações evita ambiguidades na documentação e no código.
+
+O [verbete]{.gl key="glossary entry"}, diminutivo de *verbo* (do latim *verbum*,
+"palavra"), é a unidade do [glossário]{.gl key="glossary"} que reúne termo, definição,
+exemplo e fontes [@cunha2010]. No glossário deste guia, o verbete mantém o termo no idioma
+original, em geral o inglês, com a definição em português. A escolha conecta o leitor ao
+termo de maior circulação internacional e facilita a consulta às normas e à literatura.
+
+### Elementos da organização do conhecimento
+
+: Elementos da organização do conhecimento, com exemplos do projeto {#tbl-elementos tbl-colwidths="[19,24,57]"}
+
+| Elemento | Pergunta que resolve | Exemplo no projeto |
+|:---|:---|:---|
+| [Taxonomia]{.gl key="taxonomy"} | De que tipo é? | Um modelo preditivo binário é um tipo de modelo de classificação. |
+| [Ontologia]{.gl key="ontology"} | Com o que se relaciona e de que forma? | Um node do pipeline produz um [artefato]{.gl key="artifact"}; o modelo preditivo é identificado no registro pelo alvo de predição, pela data de referência, pelo horizonte e pelas janelas. |
+| [Terminologia]{.gl key="terminology"} | Qual termo designa o conceito? | *Feature group* designa o conjunto de features cuja linhagem é gerada por uma função `GenerateFeatureLineage_IM_ML_*`. |
+| Verbete | Onde se registra a definição? | O verbete *feature store* reúne definição, exemplo e fontes no glossário. |
+| [Nomenclatura]{.gl key="nomenclature"} | Como o elemento recebe nome em cada implementação? | `Publish_ML_MODEL_REGISTRY()` em R, `ML_MODEL_REGISTRY` no Oracle e `runId` no OpenLineage. |
+
+A taxonomia, do grego *táxis* ("ordem") e *nómos* ("lei"), organiza os conceitos do mais
+geral ao mais específico [@cunha2010]. As famílias declaradas nos cabeçalhos das funções
+(`@family`) formam uma taxonomia do código, com doze classes, entre elas Geração de
+[Feature Groups]{.gl key="feature group"}, [Feature Store]{.gl key="feature store"},
+Construção do Pipeline, Publicação do Modelo e Registro de Execução. A
+[ontologia]{.gl key="ontology"}, do grego *ón*, *óntos* ("ente") e *lógos* ("estudo"),
+explicita classes, relações e axiomas do domínio [@gruber1993]. A norma ISO/IEC 21838-2
+distingue entidades que persistem, como um artefato, de processos que ocorrem no tempo,
+como uma execução [@iso218382; @arp2015].
+
+### Termos correlatos
+
+: Termos da organização do conhecimento e o que organizam {#tbl-termos tbl-colwidths="[20,22,58]"}
+
+| Aspecto | Termo | O que organiza |
+|:---|:---|:---|
+| Significado | [Semântica]{.gl key="semantics"} | O significado dos termos e das representações. Ex.: o que a data de referência representa em cada feature group. |
+| Significado | Conceito | A unidade de conhecimento designada por um termo. Ex.: o conceito de *feature store* designado pelas tabelas `IM_ML_FEATURE_STORE_{SUFIXO}` e `ML_FEATURE_STORE`. |
+| Termos | Terminologia | O conjunto de termos de um domínio e sua relação com os conceitos. |
+| Termos | [Vocabulário controlado]{.gl key="controlled vocabulary"} | Os valores autorizados e suas formas preferenciais. Ex.: os três níveis da coluna `TARGET_PROB_LEVEL`. |
+| Termos | Nomenclatura | As regras de formação de nomes. Ex.: funções em PascalCase iniciadas por verbo, variáveis em camelCase e tabelas em maiúsculas com prefixo `ML_` ou `IM_ML_`. |
+| Definições | Glossário | A coleção de verbetes que documentam os termos. |
+| Classificação | Taxonomia | A hierarquia de conceitos. Ex.: modelo preditivo → modelo de classificação → modelo preditivo binário. |
+| Classificação | [Classificação facetada]{.gl key="faceted classification"} | A classificação por dimensões independentes. Ex.: um artefato classificado por formato (Parquet ou qs2), por fase (treino ou predição) e por família de função. |
+| Classificação e recuperação | [Tesauro]{.gl key="thesaurus"} | O vocabulário estruturado com relações de equivalência, hierarquia e associação [@iso259641]. Ex.: aprendizado supervisionado é mais amplo que classificação; classificação associa-se a matriz de confusão. |
+| Relações | [Modelo conceitual]{.gl key="conceptual model"} | As entidades do domínio e suas relações. Ex.: a feature store une, por `SEQUENCIA_CLIENTE`, os clientes válidos e os feature groups. |
+| Relações e axiomas | Ontologia | Classes, propriedades, relações e axiomas que explicitam o significado das entidades. |
+| Metadados técnicos | Dicionário de dados | Nome, tipo, unidade, domínio de valores e regras de cada elemento. Ex.: a seção Dicionário de Features dos cabeçalhos das funções de feature groups. |
+| Inventário | [Catálogo de dados]{.gl key="data catalog"} | Os ativos de dados, sua localização, descrição e responsáveis. Ex.: a tabela `IM_ML_FEATURE_CATALOG`, que cataloga escopo, tipo e nome de cada feature. |
+
+O tesauro, do latim *thesaurus* ("tesouro", "depósito"), ocupa posição intermediária
+entre o glossário, que define termos, e a ontologia, que formaliza relações; o W3C SKOS é
+sua representação usual na Web [@skos; @cunha2010].
+
+### Estrutura conceitual
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-organizacao-conhecimento
+%%| fig-cap: "Camadas da organização do conhecimento na Predictive Factory."
+flowchart TD
+    C["<b>Camada conceitual</b><br/>conceito · taxonomia · tesauro · ontologia"]
+    T["<b>Camada terminológica</b><br/>termo · vocabulário controlado · glossário e verbetes"]
+    I["<b>Camada de implementação</b><br/>nomenclatura · dicionário de dados · catálogo de dados · esquemas e contratos"]
+    C -->|"o conceito é designado por um termo"| T
+    T -->|"o termo é implementado por um nome"| I
+    C -.->|"a ontologia fundamenta os esquemas"| I
+```
+
+A camada conceitual responde pelo significado; a terminológica, pela designação e pela
+definição; a de implementação, pelos nomes, pelos dicionários, pelos catálogos e pelos
+esquemas que materializam os conceitos no código e no banco de dados
+(@fig-organizacao-conhecimento).
+
+## Conceitos primários do processo preditivo {#sec-conceitos-primarios}
+
+### Modelo, método, técnica e algoritmo
+
+A etimologia distingue termos frequentemente usados como sinônimos [@cunha2010]:
+
+- **[Modelo]{.gl key="model"}**, do italiano *modello*, derivado do latim *modulus*, diminutivo de *modus*
+  ("medida"): representação simplificada de um fenômeno. Em aprendizado de máquina, o
+  modelo é a construção matemática que produz inferência ou predição a
+  partir de dados de entrada [@iso22989]. Todo modelo é uma aproximação [@box1976].
+- **[Método]{.gl key="method"}**, do grego *méthodos* (*metá*, "através de", e *hodós*, "caminho"): o
+  procedimento ordenado para atingir um fim, como a validação cruzada.
+- **[Técnica]{.gl key="technique"}**, do grego *tékhnē* ("arte", "ofício"): o modo prático de executar uma etapa
+  do método, como a subamostragem aleatória.
+- **[Algoritmo]{.gl key="algorithm"}**, do nome do matemático persa al-Khwārizmī: a sequência finita e
+  inequívoca de instruções que implementa uma técnica.
+
+No projeto, o termo preferencial é **modelo preditivo**. Ele é identificado no registro
+pela combinação do alvo de predição informado a `RunPipeline()` (`targetModel`), da data
+de referência, do horizonte e das janelas (`CheckPredictiveModelExists()`).
+[Dado]{.gl key="data"}, do latim *datum* ("o que é dado"), é a matéria-prima de todos
+esses elementos.
+
+### Pipeline
+
+[Pipeline]{.gl key="pipeline"}, do inglês *pipe* ("tubo") e *line* ("linha"), designa a
+sequência de etapas em que a saída de uma alimenta a seguinte [@etymonline]. Os sistemas
+que gerenciam pipelines distinguem-se pela unidade de trabalho, pela forma de declarar
+dependências e pelo ambiente de execução [@suter2025]: há gerenciadores de dependência
+derivados do Make, orquestradores de fluxos agendados e plataformas de ciclo de vida de
+ML. O projeto adota o pacote R `targets`, que declara o pipeline como grafo de
+dependências e executa apenas as etapas desatualizadas [@landau2021]. Cada etapa é um
+[node]{.gl}, e cada execução de um node é um *Run*, registrado por `LogNodeRun()`. A
+justificativa da escolha é apresentada no capítulo de Execução.
+
+### Publicação
+
+[Publicação]{.gl key="publish"}, do latim *publicare* ("tornar público"), designa no
+projeto o registro persistente do que o pipeline produziu: `Publish_ML_MODEL_REGISTRY()`
+registra os metadados do ambiente de execução do modelo preditivo, e
+`Publish_ML_FEATURE_STORE()` grava a feature store na tabela persistente
+`ML_FEATURE_STORE`. O [registro]{.gl key="registry"} é o inventário consultável dos
+modelos, como exige a gestão de risco de modelo [@sr262]. Os
+[Model Cards]{.gl key="model card"} propõem um relato padronizado do modelo publicado,
+com uso pretendido, dados de avaliação e limitações [@mitchell2019]; análise de 32.111
+desses relatos mostrou que a documentação ainda é desigual entre seções [@liang2024]. O
+formato adotado pelo projeto é tratado no capítulo de Resultados.
+
+## Síntese {#sec-sintese-padroes}
+
+O capítulo situou a Predictive Factory no contexto regulatório bancário, inclusive nas
+propostas legislativas em curso e no Open Finance, reuniu as normas e os padrões que
+respaldam sua estrutura e definiu os conceitos de organização do conhecimento que ordenam
+seu vocabulário. O capítulo seguinte, de Ciência de dados, usa esses conceitos para
+tratar da engenharia de dados, das modalidades de análise e da governança dos dados.

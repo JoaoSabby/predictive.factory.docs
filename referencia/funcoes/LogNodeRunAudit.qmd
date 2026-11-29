@@ -1,12 +1,12 @@
 ---
-title: "LogPipelineExecutionRegistry"
-subtitle: "Gravar a Linha de Auditoria da Execução de um Target"
+title: "LogNodeRunAudit"
+subtitle: "Gravar a Linha de Auditoria da Execução de um Node"
 ---
 
 ## Uso
 
 ```r
-LogPipelineExecutionRegistry(
+LogNodeRunAudit(
   logsRegistryPath,
   targetName,
   masterPid,
@@ -22,10 +22,10 @@ LogPipelineExecutionRegistry(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Acrescenta ao arquivo de auditoria do dia uma linha delimitada por `|` com o nome do
-target, os PIDs, os horários, a duração, a memória disponível e o status da execução.
+node, os PIDs, os horários, a duração, a memória disponível e o status da execução.
 
 ## Parâmetros
 
@@ -100,7 +100,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Exemplos
 
 ```r
-LogPipelineExecutionRegistry(
+LogNodeRunAudit(
   logsRegistryPath = tempdir(),
   targetName = "exemplo",
   masterPid = "",
@@ -118,13 +118,13 @@ LogPipelineExecutionRegistry(
 
 **Registro de Execução**
 
-- [LogPipelineExecution](LogPipelineExecution.qmd)
-- [LogPipelineExecutionTelemetry](LogPipelineExecutionTelemetry.qmd)
-- [LogPipelineExecutionTraces](LogPipelineExecutionTraces.qmd)
+- [LogNodeRun](LogNodeRun.qmd)
+- [LogNodeRunTelemetry](LogNodeRunTelemetry.qmd)
+- [LogNodeRunTraces](LogNodeRunTraces.qmd)
 
 ## Ver também
 
-- [LogPipelineExecution](LogPipelineExecution.qmd)
+- [LogNodeRun](LogNodeRun.qmd)
 
 ## Referências
 
@@ -132,4 +132,4 @@ LogPipelineExecutionRegistry(
 
 ---
 
-*Gerado a partir de `LogPipelineExecutionRegistry.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunAudit.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -11,7 +11,7 @@ BalanceClassAdanear(database, balanceClassConfig, nThreads)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Balanceia a base de treino combinando sobreamostragem sintética adaptativa (ADASYN) da
 classe minoritária e subamostragem NearMiss da classe majoritária, por meio de
@@ -88,4 +88,4 @@ balancedDataset <- BalanceClassAdanear(
 
 ---
 
-*Gerado a partir de `BalanceClassAdanear.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClassAdanear.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

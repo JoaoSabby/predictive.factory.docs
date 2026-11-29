@@ -23,6 +23,11 @@ Saída:
   - PDF e demais formatos: link interno para o verbete (#gl-<termo>).
 Avisos na renderização: termo marcado sem cadastro e âncoras repetidas.
 
+Termo marcado sem cadastro: aparece em vermelho no texto (classe gl-pendente no HTML,
+\textcolor{red} no PDF) e é listado em glossario.log, na raiz do projeto, com o
+documento de origem. A renderização HTML de cada documento atualiza somente as linhas
+desse documento; as demais são preservadas.
+
 Configuração opcional no _quarto.yml (valores padrão abaixo):
 
   glossario:
@@ -34,8 +39,15 @@ Configuração opcional no _quarto.yml (valores padrão abaixo):
 local arquivoYaml = "glossario.yaml"
 local paginaGlossario = "apendices/glossario.qmd"
 
+-- Arquivo de registro dos termos marcados sem cadastro
+local arquivoLog = "glossario.log"
+
 -- Verbetes lidos do YAML: chave em minúsculas -> {termo, ancora, definicao, dica}
 local verbetes = {}
+
+-- Termos sem cadastro encontrados no documento atual (sem repetição)
+local pendentes = {}
+local pendentesVistos = {}
 local ordemTermos = {}
 local carregado = false
 
@@ -193,15 +205,34 @@ local function gerarApendice(div)
   return div
 end
 
+-- Termo sem cadastro: registra para o glossario.log e destaca em vermelho
+local function marcarPendente(chave, conteudo)
+  quarto.log.warning("glossario: termo marcado sem cadastro em " .. arquivoYaml .. ": '" ..
+                     chave .. "' (" .. caminhoAtual() .. ")")
+  if not pendentesVistos[chave] then
+    pendentesVistos[chave] = true
+    table.insert(pendentes, chave)
+  end
+  if quarto.doc.is_format("html") then
+    return pandoc.Span(conteudo, pandoc.Attr("", {"gl-pendente"},
+                       {{"title", "Termo sem cadastro no glossário: " .. chave}}))
+  end
+  if quarto.doc.is_format("latex") then
+    local inlines = pandoc.Inlines({pandoc.RawInline("latex", "\\textcolor{red}{")})
+    inlines:extend(conteudo)
+    inlines:insert(pandoc.RawInline("latex", "}"))
+    return inlines
+  end
+  return conteudo
+end
+
 -- Etapa 3: transforma cada termo marcado em link para o verbete
 local function marcarTermo(span)
   if not span.classes:includes("gl") then return nil end
   local chave = span.attributes["key"] or pandoc.utils.stringify(span.content)
   local verbete = verbetes[pandoc.text.lower(chave)]
   if not verbete then
-    quarto.log.warning("glossario: termo marcado sem cadastro em " .. arquivoYaml .. ": '" ..
-                       chave .. "' (" .. caminhoAtual() .. ")")
-    return span.content
+    return marcarPendente(chave, span.content)
   end
   if quarto.doc.is_format("html") then
     return pandoc.Link(span.content, destino(verbete.ancora), "",
@@ -210,8 +241,46 @@ local function marcarTermo(span)
   return pandoc.Link(span.content, destino(verbete.ancora))
 end
 
+-- Etapa 4: atualiza o glossario.log com os termos sem cadastro do documento atual.
+-- Só a renderização HTML grava o registro, pois o PDF reúne vários capítulos em um
+-- único documento. Cada linha tem o documento e o termo, separados por tabulação.
+local function gravarLog(doc)
+  if not quarto.doc.is_format("html") then return nil end
+  local atual = caminhoAtual()
+  local caminho = pandoc.path.join({pastaProjeto(), arquivoLog})
+  local cabecalho = "# Termos marcados sem cadastro em " .. arquivoYaml ..
+                    ". Gerado pelo filtro glossario; não editar."
+  -- Mantém as linhas dos outros documentos
+  local linhas = {}
+  local existente = io.open(caminho, "r")
+  if existente then
+    for linha in existente:lines() do
+      local documento = linha:match("^([^\t#][^\t]*)\t")
+      if documento and documento ~= atual then
+        table.insert(linhas, linha)
+      end
+    end
+    existente:close()
+  end
+  -- Acrescenta as linhas do documento atual
+  for _, chave in ipairs(pendentes) do
+    table.insert(linhas, atual .. "\t" .. chave)
+  end
+  table.sort(linhas)
+  local saida = io.open(caminho, "w")
+  if not saida then
+    quarto.log.warning("glossario: não foi possível gravar " .. caminho)
+    return nil
+  end
+  saida:write(cabecalho, "\n")
+  for _, linha in ipairs(linhas) do saida:write(linha, "\n") end
+  saida:close()
+  return nil
+end
+
 return {
   {Meta = lerConfiguracao},
   {Div = gerarApendice},
-  {Span = marcarTermo}
+  {Span = marcarTermo},
+  {Pandoc = gravarLog}
 }

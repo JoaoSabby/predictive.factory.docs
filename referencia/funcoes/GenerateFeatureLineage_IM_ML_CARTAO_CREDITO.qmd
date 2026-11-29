@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO"
-subtitle: "Gerar o Feature Group de Cartão de Crédito"
+subtitle: "Gerar a Linhagem de Features de Cartão de Crédito"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_CARTAO_CREDITO(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Identifica, na data de referência, se o cliente válido possui cartão de crédito e se
 utiliza o limite do cartão, a partir dos saldos de `MTB_EFETIVO_MENSAL` classificados
@@ -55,7 +55,7 @@ Os dois conjuntos são somados por cliente e unidos por `full_join()`. Cada indi
 no outro conjunto.
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_CARTAO_CREDITO_{SUFIXO}`, executa a consulta no Oracle por meio de `dbplyr` e
 grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de
 mesmo nome. A função é descoberta pelos pipelines de dados por meio do prefixo
@@ -78,7 +78,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_CARTAO_CREDITO_{SUFIXO}` no Oracle.
 
 ## Linhagem de Dados
@@ -162,7 +162,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_CARTAO_CREDITO(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -171,4 +171,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_CARTAO_CREDITO(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

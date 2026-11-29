@@ -11,7 +11,7 @@ FitModelXGBoost(trainingSet, hyperParams)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Ajusta o modelo XGBoost binário final com os hiperparâmetros otimizados, salva o modelo
 em formato JSON compactado em `.zip` na pasta de artefatos e retorna o caminho do
@@ -63,7 +63,7 @@ calculada, mas não é usada, pois o argumento `base_margin` está comentado.
 :::
 
 A semente do XGBoost é `42`. A divisão interna não fixa semente; sua reprodutibilidade
-depende da semente por target definida em `tar_option_set(seed = 42L)`.
+depende da semente por node definida em `tar_option_set(seed = 42L)`.
 
 ## Ciclo de Vida
 
@@ -94,8 +94,8 @@ fileModel <- FitModelXGBoost(trainingSet = trainingSet, hyperParams = hyperParam
 
 - [FitModel](FitModel.qmd)
 - [FitModelLightGBM](FitModelLightGBM.qmd)
-- [PrepareDataModel](PrepareDataModel.qmd)
 - [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [PrepareModelData](PrepareModelData.qmd)
 
 ## Ver também
 
@@ -113,4 +113,4 @@ fileModel <- FitModelXGBoost(trainingSet = trainingSet, hyperParams = hyperParam
 
 ---
 
-*Gerado a partir de `FitModelXGBoost.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

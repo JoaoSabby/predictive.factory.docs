@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO"
-subtitle: "Gerar o Feature Group de Portabilidade de Crédito"
+subtitle: "Gerar a Linhagem de Features de Portabilidade de Crédito"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Calcula, para cada cliente válido, as medianas mensais dos valores de portabilidade de
 crédito de entrada e de saída na janela de agregação, o valor líquido de saída e
@@ -62,7 +62,7 @@ em que $\tilde{S}_c$ e $\tilde{E}_c$ são as medianas mensais de saída e de
 entrada.
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_PORTABILIDADE_CREDITO_{SUFIXO}`, executa a consulta no Oracle por meio de
 `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela
 anterior de mesmo nome. A função é descoberta pelos pipelines de dados por meio do
@@ -93,7 +93,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_PORTABILIDADE_CREDITO_{SUFIXO}` no
   Oracle.
 
@@ -195,7 +195,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -206,4 +206,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

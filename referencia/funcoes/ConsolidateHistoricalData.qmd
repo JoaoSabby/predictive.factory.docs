@@ -11,7 +11,7 @@ ConsolidateHistoricalData(table_TARGET, modelingTable_FEATURE_STORE)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Une a tabela do alvo e a feature store de treino por `SEQUENCIA_CLIENTE`, traz o
 resultado para a memória do R e converte o alvo binário em fator com níveis `"Sim"` e
@@ -75,7 +75,7 @@ historicalData <- ConsolidateHistoricalData(
 
 **Feature Store**
 
-- [CheckFeatureStore](CheckFeatureStore.qmd)
+- [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
 - [CreateTable_IM_ML_FEATURE_CATALOG](CreateTable_IM_ML_FEATURE_CATALOG.qmd)
 - [DefineValidCustomers](DefineValidCustomers.qmd)
@@ -84,7 +84,7 @@ historicalData <- ConsolidateHistoricalData(
 ## Ver também
 
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [PrepareDataModel](PrepareDataModel.qmd)
+- [PrepareModelData](PrepareModelData.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 
 ## Referências
@@ -94,4 +94,4 @@ historicalData <- ConsolidateHistoricalData(
 
 ---
 
-*Gerado a partir de `ConsolidateHistoricalData.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConsolidateHistoricalData.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

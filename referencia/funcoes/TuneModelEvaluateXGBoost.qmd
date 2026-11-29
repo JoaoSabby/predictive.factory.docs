@@ -11,7 +11,7 @@ TuneModelEvaluateXGBoost(xgbTuneSetTrain, xgbTuneSetValid, xgbTuneSetTest, param
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Ajusta um modelo XGBoost com os hiperparâmetros candidatos na porção de treino do fold,
 com parada antecipada na porção de validação, e mede a área sob a curva precisão-recall
@@ -73,7 +73,7 @@ performanceResult <- TuneModelEvaluateXGBoost(
 - [TuneModelBoundsLightGBM](TuneModelBoundsLightGBM.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
-- [TuneModelLastGrid](TuneModelLastGrid.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 
 ## Ver também
@@ -89,4 +89,4 @@ performanceResult <- TuneModelEvaluateXGBoost(
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

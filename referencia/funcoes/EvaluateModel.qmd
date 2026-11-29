@@ -11,7 +11,7 @@ EvaluateModel(fileModel, holdoutSet)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Carrega o modelo XGBoost ajustado, aplica-o à base de teste (holdout) e calcula as
 métricas de desempenho binário definidas em `EstimateBinaryPerformance`.
@@ -61,8 +61,8 @@ performanceMetrics <- EvaluateModel(fileModel = fileModel, holdoutSet = holdoutS
 
 - [AddColumn_TARGET_PROB_LEVEL](AddColumn_TARGET_PROB_LEVEL.qmd)
 - [EstimateBinaryPerformance](EstimateBinaryPerformance.qmd)
-- [PredictModelXGBoost](PredictModelXGBoost.qmd)
 - [PredictModel](PredictModel.qmd)
+- [PredictModelXGBoost](PredictModelXGBoost.qmd)
 
 ## Ver também
 
@@ -77,4 +77,4 @@ performanceMetrics <- EvaluateModel(fileModel = fileModel, holdoutSet = holdoutS
 
 ---
 
-*Gerado a partir de `EvaluateModel.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModel.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

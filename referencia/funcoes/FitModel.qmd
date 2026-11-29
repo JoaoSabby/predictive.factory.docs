@@ -11,7 +11,7 @@ FitModel(trainingSet, hyperParams)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Ajusta o modelo preditivo final com a base de treino e os hiperparâmetros otimizados,
 delegando ao motor definido pela opção `predy_engine_model`.
@@ -51,7 +51,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Retorno
 
 Valor invisível retornado pela função do motor. Para XGBoost, o caminho do
-arquivo `.zip` do modelo, usado pelo target `fileModel` com `format = "file"`.
+arquivo `.zip` do modelo, usado pelo node `fileModel` com `format = "file"`.
 
 ## Exemplos
 
@@ -66,8 +66,8 @@ fileModel <- FitModel(trainingSet = trainingSet, hyperParams = hyperParams)
 
 - [FitModelLightGBM](FitModelLightGBM.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
-- [PrepareDataModel](PrepareDataModel.qmd)
 - [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [PrepareModelData](PrepareModelData.qmd)
 
 ## Ver também
 
@@ -84,4 +84,4 @@ fileModel <- FitModel(trainingSet = trainingSet, hyperParams = hyperParams)
 
 ---
 
-*Gerado a partir de `FitModel.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModel.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

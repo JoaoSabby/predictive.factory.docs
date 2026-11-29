@@ -39,7 +39,7 @@ JavaScript do livro, para que a busca funcione em `file://`.
 | `index.qmd` | Página inicial com cartões de navegação |
 | `prefacio.qmd` | Prefácio (projeto UFRGS e Banrisul) |
 | `introducao/` | Introdução |
-| `fundamentos/` | Parte Fundamentos, teoria e métodos: Ontologia, padrões e normas |
+| `fundamentos/` | Parte Fundamentos, teoria e métodos: Padrões, normas e conceitos |
 | `implementacao/` | Parte Implementação: Execução e Resultados |
 | `referencia/` | Parte Implementação: Referência de funções (`index.qmd`, `ordem-pipeline.csv`) |
 | `referencia/funcoes/` | Páginas `.qmd` geradas pela `RenderRoxygenToQuarto`, uma por função |

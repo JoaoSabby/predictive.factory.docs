@@ -34,7 +34,7 @@ Generate_IM_ML_FEATURE_STORE(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Une, por `SEQUENCIA_CLIENTE`, a tabela de clientes válidos e todas as tabelas de
 feature groups em uma única tabela in-memory `IM_ML_FEATURE_STORE_{SUFIXO}`, acrescida
@@ -80,7 +80,7 @@ nulos nas colunas daquele grupo.
 <i class="fa-solid fa-circle-info"></i> **Valores Padrão de Referência:**
 A lista padrão de `nomesTabelas` reflete um conjunto antigo de tabelas de predição e
 contém nomes que não seguem o padrão `_PREDICAO` (por exemplo, `IM_ML_SEGMENTO_GPC`).
-Nos pipelines, o argumento é sempre informado com os nomes retornados pelos targets
+Nos pipelines, o argumento é sempre informado com os nomes retornados pelos nodes
 `trainingFeatureGroupTable_*` ou `predictionFeatureGroupTable_*`.
 :::
 
@@ -159,7 +159,7 @@ tabelaFeatureStore <- Generate_IM_ML_FEATURE_STORE(
 
 **Feature Store**
 
-- [CheckFeatureStore](CheckFeatureStore.qmd)
+- [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
 - [CreateTable_IM_ML_FEATURE_CATALOG](CreateTable_IM_ML_FEATURE_CATALOG.qmd)
@@ -180,4 +180,4 @@ tabelaFeatureStore <- Generate_IM_ML_FEATURE_STORE(
 
 ---
 
-*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

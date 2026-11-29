@@ -11,9 +11,9 @@ BuildPipelineModeling()
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria os targets de modelagem: preparação dos dados históricos, divisão em treino e
+Cria os nodes de modelagem: preparação dos dados históricos, divisão em treino e
 teste, otimização de hiperparâmetros, ajuste do modelo final e avaliação do desempenho
 na base de teste.
 
@@ -21,15 +21,15 @@ na base de teste.
 
 A divisão treino e teste usa `rsample::initial_split()` estratificada por `TARGET`, com
 a proporção de treino definida pela opção `predy_training_set_prop`. A descrição do
-target de tuning informa o motor da opção `predy_engine_model`.
+node de tuning informa o motor da opção `predy_engine_model`.
 
-## Targets do Pipeline
+## Nodes do Pipeline
 
 +----------------------+--------------------------------------------------------------+
-| Target               | Descrição, comando e dependências                            |
+| Node                 | Descrição, comando e dependências                            |
 +======================+==============================================================+
 | `dataModel`          | Preprocessamento dos dados históricos. Comando:              |
-|                      | `PrepareDataModel()`. Depende de: `historicalData`.          |
+|                      | `PrepareModelData()`. Depende de: `historicalData`.          |
 +----------------------+--------------------------------------------------------------+
 | `splitSet`           | Divisão estratificada em treino e teste. Comando:            |
 |                      | `initial_split()`. Depende de: `dataModel`.                  |
@@ -66,7 +66,7 @@ Lista com sete objetos `tar_target`.
 ## Exemplos
 
 ```r
-# Pré-condição: opções definidas por DefineOptionsSetup()
+# Pré-condição: opções definidas por DefineOptions()
 listPipelineModeling <- BuildPipelineModeling()
 ```
 
@@ -78,15 +78,15 @@ listPipelineModeling <- BuildPipelineModeling()
 - [BuildPipelineBegin](BuildPipelineBegin.qmd)
 - [BuildPipelineFinish](BuildPipelineFinish.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
-- [BuildPipelinePublishing](BuildPipelinePublishing.qmd)
-- [MsgBuildPipeline](MsgBuildPipeline.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+- [ShowPipelineBuildMessage](ShowPipelineBuildMessage.qmd)
 
 ## Ver também
 
 - [BuildPipeline](BuildPipeline.qmd)
-- [PrepareDataModel](PrepareDataModel.qmd)
+- [PrepareModelData](PrepareModelData.qmd)
 - [TuneModel](TuneModel.qmd)
 - [FitModel](FitModel.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
@@ -99,4 +99,4 @@ listPipelineModeling <- BuildPipelineModeling()
 
 ---
 
-*Gerado a partir de `BuildPipelineModeling.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineModeling.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE"
-subtitle: "Gerar o Feature Group de Histórico Cadastral do Cliente"
+subtitle: "Gerar a Linhagem de Features de Histórico Cadastral do Cliente"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Seleciona, na data de referência, o estado civil, o nível de escolaridade e o tipo de
 cliente registrados em `HISTORICO_CLIENTE` para os clientes válidos.
@@ -46,7 +46,7 @@ As colunas são renomeadas e convertidas para texto de tamanho fixo, sem recodif
 de categorias.
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_HISTORICO_CLIENTE_{SUFIXO}`, executa a consulta no Oracle por meio de `dbplyr` e
 grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de
 mesmo nome. A função é descoberta pelos pipelines de dados por meio do prefixo
@@ -69,7 +69,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_HISTORICO_CLIENTE_{SUFIXO}` no Oracle.
 
 ## Linhagem de Dados
@@ -155,7 +155,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -164,4 +164,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

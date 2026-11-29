@@ -8,7 +8,7 @@
     <li><button type="button" class="pf-etapa"
         data-titulo="Contrato de dados"
         data-texto="Valida esquema, tipos e ausência de vazamento temporal antes de alocar qualquer matriz."
-        data-link="fundamentos/ontologia-padroes-normas.html">
+        data-link="fundamentos/padroes-normas-conceitos.html">
       <span class="pf-etapa-icone"><i class="bi bi-file-earmark-check"></i></span>
       <span class="pf-etapa-nome">Contrato</span></button></li>
     <li><button type="button" class="pf-etapa"

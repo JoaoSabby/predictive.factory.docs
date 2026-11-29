@@ -11,7 +11,7 @@ BalanceClass(database, balanceClassConfig, nThreads)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Aplica à base de treino o método de balanceamento de classes definido em
 `balanceClassConfig$method`.
@@ -80,4 +80,4 @@ balancedDataset <- BalanceClass(
 
 ---
 
-*Gerado a partir de `BalanceClass.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClass.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

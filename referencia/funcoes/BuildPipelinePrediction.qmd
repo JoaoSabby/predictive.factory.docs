@@ -1,35 +1,35 @@
 ---
-title: "BuildPipelinePredicting"
+title: "BuildPipelinePrediction"
 subtitle: "Construir o Pipeline de Inferência das Predições"
 ---
 
 ## Uso
 
 ```r
-BuildPipelinePredicting()
+BuildPipelinePrediction()
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria os targets que preparam a feature store de predição e aplicam o modelo ajustado
+Cria os nodes que preparam a feature store de predição e aplicam o modelo ajustado
 para gerar as predições do horizonte preditivo.
 
 ## Detalhes
 
 A predição é aplicada sobre a feature store de predição consolidada por
-`BuildPipelinePredictingData()`, com o mesmo preprocessamento usado na modelagem
-(`PrepareDataModel()`), e sobre o arquivo do modelo `fileModel` gerado por
+`BuildPipelinePredictionData()`, com o mesmo preprocessamento usado na modelagem
+(`PrepareModelData()`), e sobre o arquivo do modelo `fileModel` gerado por
 `BuildPipelineModeling()`.
 
-## Targets do Pipeline
+## Nodes do Pipeline
 
 +---------------------+---------------------------------------------------------------+
-| Target              | Descrição, comando e dependências                             |
+| Node                | Descrição, comando e dependências                             |
 +=====================+===============================================================+
 | `predictionData`    | Preprocessamento dos dados de inferência. Comando:            |
-|                     | `PrepareDataModel()`. Depende de:                             |
+|                     | `PrepareModelData()`. Depende de:                             |
 |                     | `predictionTable_FEATURE_STORE`.                              |
 +---------------------+---------------------------------------------------------------+
 | `predictionResults` | Inferência das predições do horizonte. Comando:               |
@@ -55,7 +55,7 @@ Lista invisível com dois objetos `tar_target`.
 ## Exemplos
 
 ```r
-listPipelinePredicting <- BuildPipelinePredicting()
+listPipelinePredicting <- BuildPipelinePrediction()
 ```
 
 ## Família
@@ -67,14 +67,14 @@ listPipelinePredicting <- BuildPipelinePredicting()
 - [BuildPipelineFinish](BuildPipelineFinish.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
-- [BuildPipelinePublishing](BuildPipelinePublishing.qmd)
-- [MsgBuildPipeline](MsgBuildPipeline.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+- [ShowPipelineBuildMessage](ShowPipelineBuildMessage.qmd)
 
 ## Ver também
 
 - [BuildPipeline](BuildPipeline.qmd)
-- [PrepareDataModel](PrepareDataModel.qmd)
+- [PrepareModelData](PrepareModelData.qmd)
 - [PredictModel](PredictModel.qmd)
 
 ## Referências
@@ -83,4 +83,4 @@ listPipelinePredicting <- BuildPipelinePredicting()
 
 ---
 
-*Gerado a partir de `BuildPipelinePredicting.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePrediction.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

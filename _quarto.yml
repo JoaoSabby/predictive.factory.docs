@@ -36,35 +36,35 @@ book:
     - introducao/introducao.qmd
     - part: "Fundamentos, teoria e métodos"
       chapters:
-        - fundamentos/ontologia-padroes-normas.qmd
+        - fundamentos/padroes-normas-conceitos.qmd
     - part: "Implementação"
       chapters:
         - implementacao/execucao.qmd
         - implementacao/resultados.qmd
         - referencia/index.qmd
         # >>> funcoes: lista gerada por scripts/funcoes.R
-        - referencia/funcoes/DefineOptionsSetup.qmd
+        - referencia/funcoes/DefineOptions.qmd
         - referencia/funcoes/RunPipeline.qmd
         - referencia/funcoes/CheckPredictiveModelExists.qmd
         - referencia/funcoes/ConfigurePredictiveModelRun.qmd
-        - referencia/funcoes/LoadModelRunConfig.qmd
+        - referencia/funcoes/LoadPredictiveModelRunConfig.qmd
         - referencia/funcoes/ShowStartupBanner.qmd
         - referencia/funcoes/CreateCrewControllerGroup.qmd
         - referencia/funcoes/BuildPipeline.qmd
-        - referencia/funcoes/MsgBuildPipeline.qmd
+        - referencia/funcoes/ShowPipelineBuildMessage.qmd
         - referencia/funcoes/BuildPipelineBegin.qmd
         - referencia/funcoes/BuildPipelineHistoricalData.qmd
         - referencia/funcoes/BuildPipelineModeling.qmd
-        - referencia/funcoes/BuildPipelinePredictingData.qmd
-        - referencia/funcoes/BuildPipelinePredicting.qmd
+        - referencia/funcoes/BuildPipelinePredictionData.qmd
+        - referencia/funcoes/BuildPipelinePrediction.qmd
         - referencia/funcoes/BuildPipelineFinish.qmd
-        - referencia/funcoes/InitializeTargetExecution.qmd
-        - referencia/funcoes/LogPipelineExecution.qmd
-        - referencia/funcoes/LogPipelineExecutionTraces.qmd
-        - referencia/funcoes/LogPipelineExecutionTelemetry.qmd
-        - referencia/funcoes/LogPipelineExecutionRegistry.qmd
-        - referencia/funcoes/TerminateTarget.qmd
-        - referencia/funcoes/CheckFeatureStore.qmd
+        - referencia/funcoes/InitializeNodeRun.qmd
+        - referencia/funcoes/LogNodeRun.qmd
+        - referencia/funcoes/LogNodeRunTraces.qmd
+        - referencia/funcoes/LogNodeRunTelemetry.qmd
+        - referencia/funcoes/LogNodeRunAudit.qmd
+        - referencia/funcoes/TerminateNodeRun.qmd
+        - referencia/funcoes/CheckFeatureStoreExists.qmd
         - referencia/funcoes/DefineValidCustomers.qmd
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.qmd
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.qmd
@@ -90,9 +90,9 @@ book:
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.qmd
         - referencia/funcoes/Generate_IM_ML_FEATURE_STORE.qmd
         - referencia/funcoes/ConsolidateHistoricalData.qmd
-        - referencia/funcoes/PrepareDataModel.qmd
+        - referencia/funcoes/PrepareModelData.qmd
         - referencia/funcoes/TuneModel.qmd
-        - referencia/funcoes/TuneModelLastGrid.qmd
+        - referencia/funcoes/TuneModelInitialGrid.qmd
         - referencia/funcoes/TuneModelBoundsXGBoost.qmd
         - referencia/funcoes/TuneModelResampleFoldsXGBoost.qmd
         - referencia/funcoes/BalanceClass.qmd
@@ -109,17 +109,17 @@ book:
         - referencia/funcoes/EstimateBinaryPerformance.qmd
         - referencia/funcoes/PredictModel.qmd
         - referencia/funcoes/AddColumn_TARGET_PROB_LEVEL.qmd
-        - referencia/funcoes/BuildPipelinePublishing.qmd
+        - referencia/funcoes/BuildPipelinePublication.qmd
         - referencia/funcoes/ConsolidatePredictionData.qmd
         - referencia/funcoes/CreateTable_IM_ML_FEATURE_CATALOG.qmd
-        - referencia/funcoes/LoadArtifacts.qmd
-        - referencia/funcoes/PersistArtifacts.qmd
+        - referencia/funcoes/LoadArtifact.qmd
+        - referencia/funcoes/PersistArtifact.qmd
         - referencia/funcoes/PrepareFitModelXGBoost.qmd
         - referencia/funcoes/PrepareTuneModelFoldsXGBoost.qmd
         - referencia/funcoes/PrepareTuneModelFoldXGBoost.qmd
         - referencia/funcoes/PrepareTuneModelFoldsLightGBM.qmd
-        - referencia/funcoes/PublishModelRegistry_ML_FEATURE_STORE.qmd
-        - referencia/funcoes/RegisterPredictiveModel.qmd
+        - referencia/funcoes/Publish_ML_FEATURE_STORE.qmd
+        - referencia/funcoes/Publish_ML_MODEL_REGISTRY.qmd
         - referencia/funcoes/RenderRoxygenToQuarto.qmd
         # <<< funcoes
   appendices:

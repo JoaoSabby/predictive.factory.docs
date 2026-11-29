@@ -11,21 +11,21 @@ BuildPipelineBegin()
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria o target `pipelineBegin`, que registra o início da execução e captura metadados do
+Cria o node `pipelineBegin`, que registra o início da execução e captura metadados do
 usuário, do processo, do servidor e da sessão R.
 
 ## Detalhes
 
-O target usa `tar_cue(mode = "always")` e, por isso, executa em toda chamada de
-`tar_make()`. Como `pipelineBegin` é dependência de `CheckFeatureStore()`, a cada
+O node usa `tar_cue(mode = "always")` e, por isso, executa em toda chamada de
+`tar_make()`. Como `pipelineBegin` é dependência de `CheckFeatureStoreExists()`, a cada
 execução a verificação da feature store também é refeita.
 
-## Targets do Pipeline
+## Nodes do Pipeline
 
 +-----------------+-------------------------------------------------------------------+
-| Target          | Descrição, comando e dependências                                 |
+| Node            | Descrição, comando e dependências                                 |
 +=================+===================================================================+
 | `pipelineBegin` | Inicialização do processo de modelagem. Comando: `list(Username,  |
 |                 | PID, ...)`. Depende de: nenhum.                                   |
@@ -64,10 +64,10 @@ listPipelineBegin <- BuildPipelineBegin()
 - [BuildPipelineFinish](BuildPipelineFinish.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
-- [BuildPipelinePublishing](BuildPipelinePublishing.qmd)
-- [MsgBuildPipeline](MsgBuildPipeline.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+- [ShowPipelineBuildMessage](ShowPipelineBuildMessage.qmd)
 
 ## Ver também
 
@@ -83,4 +83,4 @@ listPipelineBegin <- BuildPipelineBegin()
 
 ---
 
-*Gerado a partir de `BuildPipelineBegin.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineBegin.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

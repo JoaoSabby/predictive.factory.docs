@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO"
-subtitle: "Gerar o Feature Group de Crédito Tomado"
+subtitle: "Gerar a Linhagem de Features de Crédito Tomado"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Calcula, para cada cliente, as medianas mensais do crédito tomado no Sistema Financeiro
 Nacional e no Banrisul na janela de agregação, e a mediana da razão entre o crédito no
@@ -63,7 +63,7 @@ população válida; eles são descartados na junção à esquerda da feature st
 :::
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_TOMADOR_CREDITO_{SUFIXO}`, executa a consulta no Oracle por meio de `dbplyr` e
 grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de
 mesmo nome. A função é descoberta pelos pipelines de dados por meio do prefixo
@@ -85,7 +85,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_TOMADOR_CREDITO_{SUFIXO}` no Oracle.
 - cria e remove as tabelas temporárias `IM_TMP_ML_TOMADOR_CREDITO_TEMP1{SUFIXO}`,
   `IM_TMP_ML_TOMADOR_CREDITO_TEMP2{SUFIXO}` e
@@ -185,7 +185,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -195,4 +195,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

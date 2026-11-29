@@ -11,7 +11,7 @@ AddColumn_TARGET_PROB_LEVEL(database)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Acrescenta a coluna `TARGET_PROB_LEVEL`, que classifica a probabilidade prevista da
 classe positiva em três níveis.
@@ -67,8 +67,8 @@ AddColumn_TARGET_PROB_LEVEL(predicoes)
 
 - [EstimateBinaryPerformance](EstimateBinaryPerformance.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
-- [PredictModelXGBoost](PredictModelXGBoost.qmd)
 - [PredictModel](PredictModel.qmd)
+- [PredictModelXGBoost](PredictModelXGBoost.qmd)
 
 ## Ver também
 
@@ -80,4 +80,4 @@ AddColumn_TARGET_PROB_LEVEL(predicoes)
 
 ---
 
-*Gerado a partir de `AddColumn_TARGET_PROB_LEVEL.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `AddColumn_TARGET_PROB_LEVEL.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

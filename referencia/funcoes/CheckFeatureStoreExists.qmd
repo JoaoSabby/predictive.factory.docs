@@ -1,12 +1,12 @@
 ---
-title: "CheckFeatureStore"
+title: "CheckFeatureStoreExists"
 subtitle: "Verificar a Existência da Feature Store para o Contexto"
 ---
 
 ## Uso
 
 ```r
-CheckFeatureStore(
+CheckFeatureStoreExists(
   pipelineBegin,
   dataFeature,
   janelaAgregacao,
@@ -16,7 +16,7 @@ CheckFeatureStore(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Consulta a tabela `ML_FEATURE_STORE` para saber se os preditores já foram processados e
 persistidos para a data de referência e as janelas informadas.
@@ -25,7 +25,7 @@ persistidos para a data de referência e as janelas informadas.
 
 | Parâmetro | Descrição |
 |---|---|
-| `pipelineBegin` | Valor do target `pipelineBegin` (lista de metadados de inicialização). Usado apenas como dependência no grafo do `targets`. |
+| `pipelineBegin` | Valor do node `pipelineBegin` (lista de metadados de inicialização). Usado apenas como dependência no grafo do `targets`. |
 | `dataFeature` | Data de referência dos preditores (`Date` ou texto `"AAAA-MM-DD"`). |
 | `janelaAgregacao` | Inteiro com o número de meses de sumarização. |
 | `janelaHistorico` | Inteiro com o número de meses de profundidade histórica. |
@@ -41,7 +41,7 @@ O resultado alimenta o argumento `skip` de `tar_skip()` nos pipelines de dados: 
 a consolidação da feature store são ignoradas.
 
 O argumento `pipelineBegin` não é usado no corpo da função. Ele existe para criar a
-dependência entre o target de verificação e o target `pipelineBegin`, que é executado
+dependência entre o node de verificação e o node `pipelineBegin`, que é executado
 em toda chamada de `tar_make()`. Assim, a verificação é refeita a cada execução.
 
 ## Ciclo de Vida
@@ -62,7 +62,7 @@ Vetor lógico de comprimento 1: `TRUE` quando já existem registros em
 
 ```r
 # Pré-condição: conexão Oracle disponível
-featureStoreProcessed <- CheckFeatureStore(
+featureStoreProcessed <- CheckFeatureStoreExists(
   pipelineBegin = list(),
   dataFeature = as.Date("2025-10-01"),
   janelaAgregacao = 6L,
@@ -83,7 +83,7 @@ featureStoreProcessed <- CheckFeatureStore(
 ## Ver também
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
 - `tarchetypes::tar_skip`
 
 ## Referências
@@ -93,4 +93,4 @@ featureStoreProcessed <- CheckFeatureStore(
 
 ---
 
-*Gerado a partir de `CheckFeatureStore.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckFeatureStoreExists.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

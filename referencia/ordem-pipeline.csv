@@ -1,26 +1,26 @@
 etapa,funcao
-Configuração e execução,DefineOptionsSetup
+Configuração e execução,DefineOptions
 Configuração e execução,RunPipeline
 Configuração e execução,CheckPredictiveModelExists
 Configuração e execução,ConfigurePredictiveModelRun
-Configuração e execução,LoadModelRunConfig
+Configuração e execução,LoadPredictiveModelRunConfig
 Configuração e execução,ShowStartupBanner
 Configuração e execução,CreateCrewControllerGroup
 Construção do pipeline,BuildPipeline
-Construção do pipeline,MsgBuildPipeline
+Construção do pipeline,ShowPipelineBuildMessage
 Construção do pipeline,BuildPipelineBegin
 Construção do pipeline,BuildPipelineHistoricalData
 Construção do pipeline,BuildPipelineModeling
-Construção do pipeline,BuildPipelinePredictingData
-Construção do pipeline,BuildPipelinePredicting
+Construção do pipeline,BuildPipelinePredictionData
+Construção do pipeline,BuildPipelinePrediction
 Construção do pipeline,BuildPipelineFinish
-Execução e registro dos targets,InitializeTargetExecution
-Execução e registro dos targets,LogPipelineExecution
-Execução e registro dos targets,LogPipelineExecutionTraces
-Execução e registro dos targets,LogPipelineExecutionTelemetry
-Execução e registro dos targets,LogPipelineExecutionRegistry
-Execução e registro dos targets,TerminateTarget
-Feature store e população,CheckFeatureStore
+Execução e registro dos nodes,InitializeNodeRun
+Execução e registro dos nodes,LogNodeRun
+Execução e registro dos nodes,LogNodeRunTraces
+Execução e registro dos nodes,LogNodeRunTelemetry
+Execução e registro dos nodes,LogNodeRunAudit
+Execução e registro dos nodes,TerminateNodeRun
+Feature store e população,CheckFeatureStoreExists
 Feature store e população,DefineValidCustomers
 Feature groups,GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO
 Feature groups,GenerateFeatureLineage_IM_ML_CARTAO_CREDITO
@@ -46,9 +46,9 @@ Feature groups,GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO
 Feature groups,GenerateFeatureLineage_IM_ML_USO_DIGITAL
 Consolidação dos dados,Generate_IM_ML_FEATURE_STORE
 Consolidação dos dados,ConsolidateHistoricalData
-Preparação e modelagem,PrepareDataModel
+Preparação e modelagem,PrepareModelData
 Preparação e modelagem,TuneModel
-Preparação e modelagem,TuneModelLastGrid
+Preparação e modelagem,TuneModelInitialGrid
 Preparação e modelagem,TuneModelBoundsXGBoost
 Preparação e modelagem,TuneModelResampleFoldsXGBoost
 Preparação e modelagem,BalanceClass
@@ -65,15 +65,15 @@ Avaliação do modelo,PredictModelXGBoost
 Avaliação do modelo,EstimateBinaryPerformance
 Predição,PredictModel
 Fora do pipeline,AddColumn_TARGET_PROB_LEVEL
-Fora do pipeline,BuildPipelinePublishing
+Fora do pipeline,BuildPipelinePublication
 Fora do pipeline,ConsolidatePredictionData
 Fora do pipeline,CreateTable_IM_ML_FEATURE_CATALOG
-Fora do pipeline,LoadArtifacts
-Fora do pipeline,PersistArtifacts
+Fora do pipeline,LoadArtifact
+Fora do pipeline,PersistArtifact
 Fora do pipeline,PrepareFitModelXGBoost
 Fora do pipeline,PrepareTuneModelFoldsXGBoost
 Fora do pipeline,PrepareTuneModelFoldXGBoost
 Fora do pipeline,PrepareTuneModelFoldsLightGBM
-Fora do pipeline,PublishModelRegistry_ML_FEATURE_STORE
-Fora do pipeline,RegisterPredictiveModel
+Fora do pipeline,Publish_ML_FEATURE_STORE
+Fora do pipeline,Publish_ML_MODEL_REGISTRY
 Fora do pipeline,RenderRoxygenToQuarto

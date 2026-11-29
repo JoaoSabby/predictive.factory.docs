@@ -1,19 +1,19 @@
 ---
-title: "BuildPipelinePredictingData"
+title: "BuildPipelinePredictionData"
 subtitle: "Construir o Pipeline de Dados para Predição"
 ---
 
 ## Uso
 
 ```r
-BuildPipelinePredictingData()
+BuildPipelinePredictionData()
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria os targets de feature engineering da base de predição: verificação da feature
+Cria os nodes de feature engineering da base de predição: verificação da feature
 store, definição dos clientes válidos, geração de cada feature group e consolidação na
 feature store de predição.
 
@@ -21,7 +21,7 @@ feature store de predição.
 
 Segue a mesma estrutura de `BuildPipelineHistoricalData()`, com sufixo de tabela
 `"PREDICAO"` e datas de predição. Os feature groups são descobertos por `ls(pattern =
-"^GenerateFeatureLineage_IM_ML_")` e mapeados por `tar_map()` em targets
+"^GenerateFeatureLineage_IM_ML_")` e mapeados por `tar_map()` em nodes
 `predictionFeatureGroupTable_{GRUPO}`.
 
 Diferenças em relação ao pipeline de treino:
@@ -30,17 +30,17 @@ Diferenças em relação ao pipeline de treino:
   featureStoreProcessedPredicao`;
 - os feature groups de predição não definem o controlador `crew` dedicado e usam o
   controlador padrão de `_targets.R`;
-- o target de consolidação não define `deployment = "worker"`;
+- o node de consolidação não define `deployment = "worker"`;
 - não há geração de alvo, pois o alvo de predição ainda não é observado.
 
-## Targets do Pipeline
+## Nodes do Pipeline
 
 +---------------------------------------+---------------------------------------------+
-| Target                                | Descrição, comando e dependências           |
+| Node                                  | Descrição, comando e dependências           |
 +=======================================+=============================================+
 | `featureStoreProcessedPredicao`       | Verifica a feature store de predição.       |
-|                                       | Comando: `CheckFeatureStore()`. Depende de: |
-|                                       | `pipelineBegin`.                            |
+|                                       | Comando: `CheckFeatureStoreExists()`.       |
+|                                       | Depende de: `pipelineBegin`.                |
 +---------------------------------------+---------------------------------------------+
 | `tabelaClientesValidosPredicao`       | Define os clientes válidos de predição.     |
 |                                       | Comando: `DefineValidCustomers()`. Depende  |
@@ -66,17 +66,17 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 
 - escreve no console a etapa de progresso do pipeline;
 - depende dos objetos globais de datas de predição publicados por
-  `LoadModelRunConfig()`.
+  `LoadPredictiveModelRunConfig()`.
 
 ## Retorno
 
-Lista de objetos `tar_target`, incluindo os targets gerados por `tar_map()`.
+Lista de objetos `tar_target`, incluindo os nodes gerados por `tar_map()`.
 
 ## Exemplos
 
 ```r
-# Pré-condição: funções carregadas e configuração publicada por LoadModelRunConfig()
-listPipelinePredictingData <- BuildPipelinePredictingData()
+# Pré-condição: funções carregadas e configuração publicada por LoadPredictiveModelRunConfig()
+listPipelinePredictingData <- BuildPipelinePredictionData()
 ```
 
 ## Família
@@ -88,15 +88,15 @@ listPipelinePredictingData <- BuildPipelinePredictingData()
 - [BuildPipelineFinish](BuildPipelineFinish.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
-- [BuildPipelinePublishing](BuildPipelinePublishing.qmd)
-- [MsgBuildPipeline](MsgBuildPipeline.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+- [ShowPipelineBuildMessage](ShowPipelineBuildMessage.qmd)
 
 ## Ver também
 
 - [BuildPipeline](BuildPipeline.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
 - `tarchetypes::tar_map`
 
 ## Referências
@@ -105,4 +105,4 @@ listPipelinePredictingData <- BuildPipelinePredictingData()
 
 ---
 
-*Gerado a partir de `BuildPipelinePredictingData.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePredictionData.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

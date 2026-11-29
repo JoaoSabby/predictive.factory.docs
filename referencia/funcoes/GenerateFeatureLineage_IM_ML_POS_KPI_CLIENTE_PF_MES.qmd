@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES"
-subtitle: "Gerar o Feature Group de Indicadores do Cliente Pessoa Física"
+subtitle: "Gerar a Linhagem de Features de Indicadores do Cliente Pessoa Física"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Seleciona, na data de referência, o ciclo de vida, o segmento comercial, o tempo de
 coorte e a maturidade digital de cada cliente válido em `POS_KPI_CLIENTE_PF_MES`.
@@ -46,7 +46,7 @@ As colunas são renomeadas e convertidas para tipos de tamanho fixo, sem recodif
 de valores.
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_POS_KPI_CLIENTE_PF_MES_{SUFIXO}`, executa a consulta no Oracle por meio de
 `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela
 anterior de mesmo nome. A função é descoberta pelos pipelines de dados por meio do
@@ -69,7 +69,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_POS_KPI_CLIENTE_PF_MES_{SUFIXO}` no
   Oracle.
 
@@ -160,7 +160,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -169,4 +169,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

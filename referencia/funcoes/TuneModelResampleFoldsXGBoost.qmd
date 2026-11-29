@@ -11,7 +11,7 @@ TuneModelResampleFoldsXGBoost(tuneSet, params)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Divide a base de tuning em folds estratificados e, para cada fold, grava em disco as
 matrizes `xgb.DMatrix` de treino (balanceada e ponderada), de validação e de teste,
@@ -84,7 +84,7 @@ params$splits <- TuneModelResampleFoldsXGBoost(tuneSet, params)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
-- [TuneModelLastGrid](TuneModelLastGrid.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 
 ## Ver também
 
@@ -102,4 +102,4 @@ params$splits <- TuneModelResampleFoldsXGBoost(tuneSet, params)
 
 ---
 
-*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

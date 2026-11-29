@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO"
-subtitle: "Gerar o Feature Group de Margem de Contribuição"
+subtitle: "Gerar a Linhagem de Features de Margem de Contribuição"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Calcula, para cada cliente válido, medianas mensais da quantidade de produtos, do valor
 efetivo e da margem de contribuição, e a variabilidade mensal da margem, a partir da
@@ -59,7 +59,7 @@ apenas os meses presentes em $M_c$. O desvio padrão é nulo quando o cliente te
 :::
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_BHL_MARGEM_CONTRIBUICAO_{SUFIXO}`, executa a consulta no Oracle por meio de
 `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela
 anterior de mesmo nome. A função é descoberta pelos pipelines de dados por meio do
@@ -81,7 +81,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_BHL_MARGEM_CONTRIBUICAO_{SUFIXO}` no
   Oracle.
 
@@ -176,7 +176,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -186,4 +186,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

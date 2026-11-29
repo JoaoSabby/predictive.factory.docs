@@ -11,7 +11,7 @@ TuneModelEvaluateXGBoostFolds(params)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Avalia um conjunto candidato de hiperparâmetros em todos os folds, em paralelo, e
 retorna a média do desempenho no formato exigido por `BayesianOptimization()`.
@@ -64,7 +64,7 @@ tuneResult$Score
 - [TuneModelBoundsLightGBM](TuneModelBoundsLightGBM.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
-- [TuneModelLastGrid](TuneModelLastGrid.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 
 ## Ver também
@@ -81,4 +81,4 @@ tuneResult$Score
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

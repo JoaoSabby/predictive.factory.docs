@@ -11,7 +11,7 @@ PrepareFitModelXGBoost(fitSet, nThreads)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Converte a base de ajuste em matriz esparsa no formato coluna comprimida (CSC), sem
 criar matriz densa intermediária, e cria as matrizes `xgb.DMatrix` de treino e de
@@ -70,7 +70,7 @@ fitXGBoostSet <- PrepareFitModelXGBoost(fitSet = trainingSet, nThreads = 4L)
 - [FitModel](FitModel.qmd)
 - [FitModelLightGBM](FitModelLightGBM.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
-- [PrepareDataModel](PrepareDataModel.qmd)
+- [PrepareModelData](PrepareModelData.qmd)
 
 ## Ver também
 
@@ -84,4 +84,4 @@ fitXGBoostSet <- PrepareFitModelXGBoost(fitSet = trainingSet, nThreads = 4L)
 
 ---
 
-*Gerado a partir de `PrepareFitModelXGBoost.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareFitModelXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

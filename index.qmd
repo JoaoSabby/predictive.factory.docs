@@ -31,9 +31,9 @@ Contexto, objetivos e organização do documento.
 ::: {.pf-card}
 <i class="bi bi-diagram-3"></i>
 
-#### [Fundamentos, teoria e métodos](fundamentos/ontologia-padroes-normas.qmd)
+#### [Fundamentos, teoria e métodos](fundamentos/padroes-normas-conceitos.qmd)
 
-Ontologia, padrões e normas que orientam a Fábrica Preditiva.
+Padrões, normas e conceitos que orientam a Predictive Factory.
 :::
 
 ::: {.pf-card}

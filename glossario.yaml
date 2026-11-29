@@ -7,24 +7,228 @@
 #
 # Para marcar uma ocorrência no texto:    [feature store]{.gl}
 # Forma flexionada do termo:              [feature stores]{.gl key="feature store"}
+#
+# Versão 2: definições redigidas para revisão, com fontes entre colchetes (chaves de
+# referencias.bib) e remissões ao capítulo Padrões, normas e conceitos.
+
+"algorithm": >-
+  Sequência finita e inequívoca de instruções que, aplicada a uma entrada, produz uma
+  saída; implementa uma técnica. O termo deriva do nome do matemático persa al-Khwārizmī
+  [@cunha2010]. Ver @sec-conceitos-primarios.
+
+"API": >-
+  Interface de programação de aplicações: conjunto de operações, formatos e regras pelo
+  qual um sistema expõe dados ou funções a outros sistemas. No Open Finance, as APIs são
+  RESTful e especificadas em OpenAPI [@in615].
+
+"artifact": >-
+  Objeto produzido e persistido por uma etapa do pipeline, como um modelo ajustado, uma
+  base de dados ou um relatório, identificado e reutilizável pelas etapas seguintes. No
+  projeto, é gravado por `PersistArtifact()` e lido por `LoadArtifact()` [@landau2021].
 
 "AUC-PR": >-
-  A definir.
+  Área sob a curva de precisão e revocação. Resume o desempenho de um classificador
+  binário em todos os limiares de decisão e é mais informativa que a área sob a curva
+  ROC quando as classes são desbalanceadas [@davis2006; @saito2015].
+
+"audit trail": >-
+  Registro cronológico das ações executadas que permite reconstituir o que foi feito,
+  quando, por qual processo e com que resultado. No projeto, cada node executado grava
+  uma linha no arquivo de auditoria do dia, por meio de `LogNodeRunAudit()` [@dama2017;
+  @rc18].
+
+"concept": >-
+  Unidade de conhecimento criada por uma combinação única de características [@iso1087].
+
+"conceptual model": >-
+  Representação das entidades de um domínio e de suas relações, independente da
+  implementação em banco de dados ou em código [@dama2017].
+
+"controlled vocabulary": >-
+  Lista de termos autorizados, com forma preferencial definida, usada para descrever e
+  recuperar informação de modo consistente [@iso259641].
+
+"data": >-
+  Representação de fatos, conceitos ou instruções de forma adequada à comunicação, à
+  interpretação ou ao processamento. Do latim *datum*, "o que é dado" [@cunha2010;
+  @dama2017].
+
+"data catalog": >-
+  Inventário organizado dos ativos de dados, com metadados sobre localização, conteúdo,
+  responsáveis e uso. No projeto, a tabela `IM_ML_FEATURE_CATALOG` cataloga escopo, tipo
+  e nome de cada feature [@dama2017].
+
+"data dictionary": >-
+  Repositório que descreve cada elemento de dados: nome, definição, tipo, unidade,
+  domínio de valores e regras. A Resolução Conjunta nº 18/2025 exige sua manutenção para
+  as informações prestadas ao Banco Central [@rc18; @dama2017].
+
+"DataOps": >-
+  Conjunto de práticas que aplica automação, validação contínua e observabilidade aos
+  fluxos de dados, com o objetivo de entregar dados confiáveis com rapidez
+  [@munappy2020].
+
+"DBOps": >-
+  Aplicação de práticas de entrega contínua aos bancos de dados: versionamento, testes e
+  implantação automatizada de mudanças em esquemas e objetos [@doradb; @campbell2017].
+
+"faceted classification": >-
+  Classificação por dimensões independentes, as facetas, em que cada objeto recebe um
+  valor em cada faceta, em vez de uma única posição em uma hierarquia [@hjorland2008].
+
+"feature": >-
+  Propriedade mensurável de um objeto ou evento, usada como entrada do modelo preditivo
+  [@iso22989]. No projeto, cada feature é calculada por cliente (`SEQUENCIA_CLIENTE`) e
+  data de referência.
 
 "feature group": >-
-  A definir.
+  Conjunto de features calculadas por uma mesma função, para a mesma unidade de
+  observação e as mesmas datas. No projeto, a linhagem de cada feature group é gerada
+  por uma função `GenerateFeatureLineage_IM_ML_*` [@hermann2017].
 
 "feature store": >-
-  A definir.
+  Repositório que reúne features preparadas, com linhagem e datas de referência, para
+  reuso no treinamento e na predição de diferentes modelos; as features não são
+  exclusivas de um modelo. No projeto, corresponde às tabelas
+  `IM_ML_FEATURE_STORE_{SUFIXO}` e `ML_FEATURE_STORE` [@hermann2017].
+
+"glossary": >-
+  Lista de termos de um domínio com as respectivas definições [@iso1087].
+
+"glossary entry": >-
+  Unidade do glossário que reúne termo, definição, exemplo e fontes; corresponde ao
+  verbete [@iso1087; @cunha2010].
 
 "horizonte preditivo": >-
-  A definir.
+  Intervalo de tempo, em meses, entre a observação das features e o evento-alvo,
+  registrado na coluna `HORIZONTE_PREDITIVO`. Definição do projeto (`DefineOptions()`).
 
 "janela de agregação": >-
-  A definir.
+  Período, em meses, sobre o qual as features são agregadas, registrado na coluna
+  `JANELA_AGREGACAO`. Definição do projeto (`DefineOptions()`).
 
 "janela histórica": >-
-  A definir.
+  Extensão do histórico retrospectivo, em meses, considerada no cálculo das features,
+  registrada na coluna `JANELA_HISTORICO`. Definição do projeto (`DefineOptions()`).
+
+"JSON": >-
+  JavaScript Object Notation: formato textual de intercâmbio de dados baseado em objetos
+  (pares nome e valor) e listas, definido pela RFC 8259 e pela ECMA-404 [@rfc8259;
+  @ecma404].
+
+"JSON Schema": >-
+  Vocabulário, expresso em JSON, para descrever e validar a estrutura, os tipos e as
+  restrições de documentos JSON [@jsonschema].
+
+"knowledge organization": >-
+  Área que estuda a descrição, a representação e a classificação de conceitos e
+  documentos [@hjorland2008].
+
+"metadata": >-
+  Dados que descrevem outros dados, como definição, origem, formato, responsável e
+  regras de uso [@dama2017].
+
+"method": >-
+  Procedimento ordenado para atingir um fim, como a validação cruzada. Do grego
+  *méthodos*, "caminho através de" [@cunha2010]. Ver @sec-conceitos-primarios.
+
+"MLOps": >-
+  Conjunto de práticas que automatiza e governa o ciclo de vida de modelos de
+  aprendizado de máquina: treinamento, avaliação, versionamento, implantação e
+  monitoramento [@kreuzberger2023].
+
+"model": >-
+  Construção matemática que produz inferência ou predição a partir de dados de entrada
+  [@iso22989]. No projeto, o termo preferencial é modelo preditivo.
+
+"model card": >-
+  Documento padronizado que relata o uso pretendido, os dados de avaliação, as métricas
+  e as limitações de um modelo [@mitchell2019].
+
+"node": >-
+  Nó do grafo do pipeline: etapa com comando, dependências e resultado armazenado. No
+  pacote `targets`, é declarado com `tar_target()`; o Apache Hamilton usa o mesmo termo
+  em Python [@landau2021; @hamilton]. Cada execução de um node é um *Run*.
+
+"nomenclature": >-
+  Conjunto de regras de formação de nomes de um domínio ou sistema. No projeto, regras
+  para nomes de funções, variáveis, tabelas e artefatos [@iso704].
+
+"ontology": >-
+  Especificação explícita de uma conceitualização: classes, relações e axiomas de um
+  domínio [@gruber1993].
+
+"open banking": >-
+  Compartilhamento, com consentimento do cliente, de dados e serviços bancários com
+  terceiros por meio de APIs padronizadas. Surgiu na Europa, com a PSD2 e a ordem da
+  autoridade de concorrência britânica de 2017 [@psd2; @cmaorder].
+
+"open finance": >-
+  Extensão do Open Banking a outros produtos financeiros, como seguros, investimentos e
+  previdência. No Brasil, foi instituído pela Resolução Conjunta nº 1/2020 [@rc1;
+  @bis168].
+
+"pipeline": >-
+  Sequência de etapas em que a saída de uma alimenta a seguinte. No projeto, grafo de
+  nodes executado pelo pacote `targets`, que executa apenas as etapas desatualizadas
+  [@landau2021; @suter2025].
+
+"publish": >-
+  Registro persistente do que o pipeline produziu, para consulta e auditoria. No
+  projeto, realizado por `Publish_ML_MODEL_REGISTRY()` e `Publish_ML_FEATURE_STORE()`.
+  Do latim *publicare*, "tornar público" [@cunha2010].
+
+"registry": >-
+  Inventário consultável dos modelos e de seus metadados, exigido pela gestão de risco
+  de modelo [@sr262]. No projeto, a tabela `ML_MODEL_REGISTRY`.
+
+"semantic versioning": >-
+  Convenção de versão no formato `MAJOR.MINOR.PATCH`, em que cada componente sinaliza o
+  tipo de mudança; a versão maior zero indica desenvolvimento inicial, com interface
+  ainda instável [@semver].
+
+"semantics": >-
+  Estudo do significado; aplicado aos dados, o significado dos termos e das
+  representações [@hjorland2008].
+
+"specification": >-
+  Documento técnico que descreve com precisão um formato, uma interface ou um
+  comportamento, como as especificações do W3C e da IETF [@isoguide2].
+
+"standard": >-
+  Documento estabelecido por consenso e aprovado por organismo reconhecido, que fixa
+  regras, diretrizes ou características para uso comum e repetido; em português, norma.
+  O termo padrão designa também a referência adotada amplamente sem homologação formal
+  [@isoguide2].
 
 "target": >-
-  A definir.
+  Variável-alvo, ou variável dependente, cujo valor o modelo preditivo estima. No
+  projeto, a coluna `TARGET`, em maiúsculas; não se confunde com o pacote `targets` nem
+  com o node declarado por `tar_target()` [@hastie2009].
+
+"taxonomy": >-
+  Classificação hierárquica de conceitos, do mais geral ao mais específico. Do grego
+  *táxis*, "ordem", e *nómos*, "lei" [@hjorland2008; @cunha2010].
+
+"technique": >-
+  Modo prático de executar uma etapa de um método, como a subamostragem aleatória. Do
+  grego *tékhnē*, "arte", "ofício" [@cunha2010]. Ver @sec-conceitos-primarios.
+
+"term": >-
+  Designação verbal de um conceito em uma linguagem de especialidade [@iso1087].
+
+"terminology": >-
+  Conjunto de designações que pertencem a uma linguagem de especialidade [@iso1087].
+
+"thesaurus": >-
+  Vocabulário controlado estruturado por relações de equivalência, hierarquia e
+  associação entre termos [@iso259641].
+
+"tramitação legislativa": >-
+  Sequência de atos pelos quais um projeto de lei percorre as casas do Congresso
+  Nacional, das comissões ao plenário, até a sanção, o veto ou o arquivamento. Ver
+  @sec-tramitacao [@pl2338].
+
+"YAML": >-
+  Linguagem de serialização de dados legível por pessoas, usada em arquivos de
+  configuração; especificação YAML 1.2.2 [@yaml122].

@@ -14,7 +14,7 @@ RenderRoxygenToQuarto(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Lê o cabeçalho roxygen2 de cada arquivo de função informado, converte o conteúdo para
 Markdown do Quarto e grava uma página `.qmd` por função, com o nome da função definida
@@ -100,15 +100,11 @@ As marcações Rd são convertidas com tratamento de chaves aninhadas:
 +------------------------+---------------------------------------------------------+
 
 O selo `lifecycle::badge("estagio")` escrito como código R inline vira imagem com link
-para a descrição do estágio; o `.svg` é copiado do pacote lifecycle para a subpasta
+para a descrição do estágio, com texto alternativo "Ciclo de vida: <Estágio>" para leitores
+de tela e sem legenda de figura; o `.svg` é copiado do pacote lifecycle para a subpasta
 `figures`. Sem o pacote, o selo vira o nome do estágio em negrito. Callouts, ícones,
 tabelas em grade, listas `#.` e fórmulas `$...$` já estão em sintaxe do Quarto e são
 copiados sem alteração.
-
-As citações escritas como `@chave` em `references` são repassadas sem alteração. Na
-renderização, o Quarto resolve cada chave no arquivo `referencias.bib` do livro,
-formata a citação e reúne a obra no apêndice de referências, de modo que cada obra é
-cadastrada uma única vez.
 
 ::: {.callout-warning}
 <i class="fa-solid fa-triangle-exclamation"></i> **Seções Omitidas:**
@@ -202,4 +198,4 @@ qmdFiles <- RenderRoxygenToQuarto(
 
 ---
 
-*Gerado a partir de `RenderRoxygenToQuarto.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RenderRoxygenToQuarto.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -11,10 +11,10 @@ BuildPipeline()
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Monta a lista completa de targets do pipeline preditivo, concatenando os pipelines de
-cada fase e aplicando a todos os targets os ganchos de inicialização e de registro de
+Monta a lista completa de nodes do pipeline preditivo, concatenando os pipelines de
+cada fase e aplicando a todos os nodes os ganchos de inicialização e de registro de
 logs.
 
 ## Detalhes
@@ -25,23 +25,23 @@ executado por `tar_make()`. As fases são concatenadas na ordem:
 #. `BuildPipelineBegin()`: inicialização e metadados do ambiente;
 #. `BuildPipelineHistoricalData()`: feature engineering e alvo para modelagem;
 #. `BuildPipelineModeling()`: preparação, divisão, tuning, ajuste e avaliação;
-#. `BuildPipelinePredictingData()`: feature engineering para predição;
-#. `BuildPipelinePredicting()`: preparação dos dados e inferência;
+#. `BuildPipelinePredictionData()`: feature engineering para predição;
+#. `BuildPipelinePrediction()`: preparação dos dados e inferência;
 #. `BuildPipelineFinish()`: registro do término.
 
-`BuildPipelinePublishing()` está desativada por comentário. Em seguida:
+`BuildPipelinePublication()` está desativada por comentário. Em seguida:
 
-- `tar_hook_before()` insere `InitializeTargetExecution()` antes do comando de cada
-  target;
-- `tar_hook_outer()` envolve o comando de cada target (`.x`) em
-  `LogPipelineExecution()`, que registra traces, telemetria e registro de execução nas
+- `tar_hook_before()` insere `InitializeNodeRun()` antes do comando de cada
+  node;
+- `tar_hook_outer()` envolve o comando de cada node (`.x`) em
+  `LogNodeRun()`, que registra traces, telemetria e registro de execução nas
   pastas `logsTracesPath`, `logsTelemetryPath` e `logsRegistryPath`;
 - `purrr::compact()` remove elementos vazios da lista.
 
 ::: {.callout-note}
 <i class="fa-solid fa-sitemap"></i> **Objetos Globais:**
 Os caminhos de log são lidos do ambiente global, onde foram publicados por
-`LoadModelRunConfig()` em `_Setup.R`.
+`LoadPredictiveModelRunConfig()` em `_Setup.R`.
 :::
 
 ## Ciclo de Vida
@@ -74,20 +74,20 @@ BuildPipeline()
 - [BuildPipelineFinish](BuildPipelineFinish.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
-- [BuildPipelinePublishing](BuildPipelinePublishing.qmd)
-- [MsgBuildPipeline](MsgBuildPipeline.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+- [ShowPipelineBuildMessage](ShowPipelineBuildMessage.qmd)
 
 ## Ver também
 
 - [BuildPipelineBegin](BuildPipelineBegin.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
 - [BuildPipelineFinish](BuildPipelineFinish.qmd)
-- [LogPipelineExecution](LogPipelineExecution.qmd)
+- [LogNodeRun](LogNodeRun.qmd)
 - `tarchetypes::tar_hook_outer`
 
 ## Referências
@@ -97,4 +97,4 @@ BuildPipeline()
 
 ---
 
-*Gerado a partir de `BuildPipeline.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipeline.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

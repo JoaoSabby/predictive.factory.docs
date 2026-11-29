@@ -1,19 +1,19 @@
 ---
-title: "LoadArtifacts"
+title: "LoadArtifact"
 subtitle: "Carregar um Artefato Persistido em Parquet ou qs2"
 ---
 
 ## Uso
 
 ```r
-LoadArtifacts(fileArtifacts, msgProcess = TRUE)
+LoadArtifact(fileArtifacts, msgProcess = TRUE)
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Localiza e carrega um artefato gravado por `PersistArtifacts()`: tabelas em Parquet,
+Localiza e carrega um artefato gravado por `PersistArtifact()`: tabelas em Parquet,
 lidas por meio do DuckDB, ou demais objetos em formato `qs2`.
 
 ## Parâmetros
@@ -60,7 +60,7 @@ Retorna `FALSE` invisível quando o arquivo não é encontrado.
 ## Exemplos
 
 ```r
-dadosTreino <- LoadArtifacts(
+dadosTreino <- LoadArtifact(
   fileArtifacts = file.path(artifactsPath, "trainingSet.parquet")
 )
 ```
@@ -69,11 +69,11 @@ dadosTreino <- LoadArtifacts(
 
 **Persistência de Artefatos**
 
-- [PersistArtifacts](PersistArtifacts.qmd)
+- [PersistArtifact](PersistArtifact.qmd)
 
 ## Ver também
 
-- [PersistArtifacts](PersistArtifacts.qmd)
+- [PersistArtifact](PersistArtifact.qmd)
 - `qs2::qs_read`
 
 ## Referências
@@ -84,4 +84,4 @@ dadosTreino <- LoadArtifacts(
 
 ---
 
-*Gerado a partir de `LoadArtifacts.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadArtifact.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

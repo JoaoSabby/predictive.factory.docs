@@ -11,19 +11,19 @@ BuildPipelineFinish()
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria o target `pipelineFinish`, que registra o horário de término e a memória usada ao
+Cria o node `pipelineFinish`, que registra o horário de término e a memória usada ao
 final da execução do pipeline.
 
 ## Detalhes
 
-O target usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
+O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
 
-## Targets do Pipeline
+## Nodes do Pipeline
 
 +------------------+------------------------------------------------------------------+
-| Target           | Descrição, comando e dependências                                |
+| Node             | Descrição, comando e dependências                                |
 +==================+==================================================================+
 | `pipelineFinish` | Final do pipeline preditivo. Comando: `list(Final, UsedRAM)`.    |
 |                  | Depende de: nenhum.                                              |
@@ -56,10 +56,10 @@ listPipelineFinish <- BuildPipelineFinish()
 - [BuildPipelineBegin](BuildPipelineBegin.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
-- [BuildPipelinePublishing](BuildPipelinePublishing.qmd)
-- [MsgBuildPipeline](MsgBuildPipeline.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+- [ShowPipelineBuildMessage](ShowPipelineBuildMessage.qmd)
 
 ## Ver também
 
@@ -73,4 +73,4 @@ listPipelineFinish <- BuildPipelineFinish()
 
 ---
 
-*Gerado a partir de `BuildPipelineFinish.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineFinish.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

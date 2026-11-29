@@ -1,17 +1,17 @@
 ---
-title: "RegisterPredictiveModel"
+title: "Publish_ML_MODEL_REGISTRY"
 subtitle: "Registrar os Metadados do Modelo Preditivo"
 ---
 
 ## Uso
 
 ```r
-RegisterPredictiveModel(predictiveModel, modelRunConfig)
+Publish_ML_MODEL_REGISTRY(predictiveModel, modelRunConfig)
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Registra metadados do ambiente de execução do modelo preditivo. Na implementação atual,
 consulta apenas as versões dos pacotes carregados na sessão.
@@ -21,7 +21,7 @@ consulta apenas as versões dos pacotes carregados na sessão.
 | Parâmetro | Descrição |
 |---|---|
 | `predictiveModel` | Modelo preditivo final treinado. Não utilizado na implementação atual. |
-| `modelRunConfig` | Lista de configuração da execução, com a estrutura de `LoadModelRunConfig()`. Não utilizada na implementação atual. |
+| `modelRunConfig` | Lista de configuração da execução, com a estrutura de `LoadPredictiveModelRunConfig()`. Não utilizada na implementação atual. |
 
 ## Detalhes
 
@@ -32,8 +32,8 @@ A função chama `ConsultarVersoesPacotes()` com o vetor de pacotes carregados p
 <i class="fa-solid fa-circle-exclamation"></i> **Implementação Parcial:**
 Os argumentos `predictiveModel` e `modelRunConfig` são recebidos, mas não são
 utilizados no corpo da função, e o resultado de `ConsultarVersoesPacotes()` não é
-persistido nem retornado. A função está definida no arquivo `PublishModelRegistry.R`,
-cujo nome difere do nome da função, e não é chamada por nenhum pipeline do projeto.
+persistido nem retornado.
+A função não é chamada por nenhum pipeline do projeto.
 :::
 
 ## Ciclo de Vida
@@ -48,9 +48,9 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Exemplos
 
 ```r
-RegisterPredictiveModel(
+Publish_ML_MODEL_REGISTRY(
   predictiveModel = NULL,
-  modelRunConfig = LoadModelRunConfig()
+  modelRunConfig = LoadPredictiveModelRunConfig()
 )
 ```
 
@@ -58,11 +58,11 @@ RegisterPredictiveModel(
 
 **Publicação do Modelo**
 
-- [PublishModelRegistry_ML_FEATURE_STORE](PublishModelRegistry_ML_FEATURE_STORE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
 
 ## Ver também
 
-- [PublishModelRegistry_ML_FEATURE_STORE](PublishModelRegistry_ML_FEATURE_STORE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
 - `pacman::p_loaded`
 
 ## Referências
@@ -71,4 +71,4 @@ RegisterPredictiveModel(
 
 ---
 
-*Gerado a partir de `PublishModelRegistry.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

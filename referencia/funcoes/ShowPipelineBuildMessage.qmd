@@ -1,17 +1,17 @@
 ---
-title: "MsgBuildPipeline"
+title: "ShowPipelineBuildMessage"
 subtitle: "Exibir Mensagem de Construção de Pipeline"
 ---
 
 ## Uso
 
 ```r
-MsgBuildPipeline(pipelineName)
+ShowPipelineBuildMessage(pipelineName)
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Exibe no console uma etapa de progresso com o nome da função construtora que fez a
 chamada e a descrição do pipeline em construção.
@@ -25,7 +25,7 @@ chamada e a descrição do pipeline em construção.
 ## Detalhes
 
 O nome da função construtora é obtido de `sys.call(-1)`, isto é, da chamada que invocou
-`MsgBuildPipeline()`. Por isso, a função deve ser chamada diretamente dentro da função
+`ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da função
 construtora do pipeline, como em `BuildPipelineHistoricalData()`.
 
 ## Ciclo de Vida
@@ -46,7 +46,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 
 ```r
 BuildPipelineExemplo <- function(){
-  MsgBuildPipeline("feature engineering dos dados usados na modelagem")
+  ShowPipelineBuildMessage("feature engineering dos dados usados na modelagem")
 }
 BuildPipelineExemplo()
 ```
@@ -60,9 +60,9 @@ BuildPipelineExemplo()
 - [BuildPipelineFinish](BuildPipelineFinish.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
-- [BuildPipelinePublishing](BuildPipelinePublishing.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
 
 ## Ver também
 
@@ -75,4 +75,4 @@ BuildPipelineExemplo()
 
 ---
 
-*Gerado a partir de `MsgBuildPipeline.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowPipelineBuildMessage.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

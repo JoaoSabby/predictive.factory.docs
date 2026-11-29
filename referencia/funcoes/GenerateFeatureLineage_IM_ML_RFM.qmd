@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_RFM"
-subtitle: "Gerar o Feature Group de Recência, Frequência e Valor Monetário"
+subtitle: "Gerar a Linhagem de Features de Recência, Frequência e Valor Monetário"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_RFM(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Calcula, para cada cliente válido, indicadores de recência, frequência e valor
 monetário (RFM) de movimentações de crédito, de captação e de compras, a partir da
@@ -78,7 +78,7 @@ séries de até 99 meses. A janela histórica deve respeitar esse limite.
 :::
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída `IM_ML_RFM_{SUFIXO}`,
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída `IM_ML_RFM_{SUFIXO}`,
 executa a consulta no Oracle por meio de `dbplyr` e grava o resultado com
 `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de mesmo nome. A função
 é descoberta pelos pipelines de dados por meio do prefixo
@@ -96,7 +96,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_RFM_{SUFIXO}` no Oracle.
 - cria e remove as tabelas temporárias `IM_TMP_ML_RFM_1_{SUFIXO}` a
   `IM_TMP_ML_RFM_5_{SUFIXO}`, por meio de `DbDropMemoryTable()`;
@@ -246,7 +246,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_RFM(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -258,4 +258,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_RFM(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

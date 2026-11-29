@@ -11,7 +11,7 @@ CreateTable_IM_ML_FEATURE_CATALOG()
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Cria no Oracle a tabela in-memory `IM_ML_FEATURE_CATALOG`, destinada a catalogar o
 escopo, o tipo e o nome de cada feature, quando a tabela ainda não existe.
@@ -69,7 +69,7 @@ CreateTable_IM_ML_FEATURE_CATALOG()
 
 **Feature Store**
 
-- [CheckFeatureStore](CheckFeatureStore.qmd)
+- [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
 - [DefineValidCustomers](DefineValidCustomers.qmd)
@@ -87,4 +87,4 @@ CreateTable_IM_ML_FEATURE_CATALOG()
 
 ---
 
-*Gerado a partir de `CreateTable_IM_ML_FEATURE_CATALOG.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateTable_IM_ML_FEATURE_CATALOG.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

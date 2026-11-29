@@ -3,9 +3,11 @@
    Turquesa escuro no tema claro (contraste 3,7:1 com o branco) e turquesa no tema escuro. */
 :root {
   --gl-cor: #0d9488;
+  --gl-pendente: #b91c1c;
 }
 body.quarto-dark {
   --gl-cor: #40e0d0;
+  --gl-pendente: #fca5a5;
 }
 
 a.termo-glossario,
@@ -31,4 +33,15 @@ a.termo-glossario:hover {
 .gl-voltar {
   font-size: 0.9em;
   margin-top: -0.25rem;
+}
+
+/* Termo marcado sem cadastro em glossario.yaml: texto em vermelho, para revisão.
+   Vermelho escuro no tema claro (contraste 6,5:1 com o branco) e claro no tema escuro;
+   o sublinhado ondulado indica a pendência também a quem não distingue a cor. */
+.gl-pendente {
+  color: var(--gl-pendente);
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--gl-pendente);
+  text-underline-offset: 0.18em;
 }

@@ -49,7 +49,7 @@ format:
 \part{Fundamentos, teoria e métodos}
 ```
 
-{{< include fundamentos/ontologia-padroes-normas.qmd >}}
+{{< include fundamentos/padroes-normas-conceitos.qmd >}}
 
 ```{=latex}
 \part{Implementação}

@@ -1,17 +1,17 @@
 ---
-title: "LogPipelineExecutionTraces"
-subtitle: "Redirecionar a Saída do Console de um Target para Arquivo"
+title: "LogNodeRunTraces"
+subtitle: "Redirecionar a Saída do Console de um Node para Arquivo"
 ---
 
 ## Uso
 
 ```r
-LogPipelineExecutionTraces(logsTracesPath, targetName, sufixoTempo, isWorker)
+LogNodeRunTraces(logsTracesPath, targetName, sufixoTempo, isWorker)
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Abre o arquivo de trace `{targetName}_{sufixoTempo}.log` e redireciona para ele a saída
 padrão e as mensagens do processo que executa o target.
@@ -21,7 +21,7 @@ padrão e as mensagens do processo que executa o target.
 | Parâmetro | Descrição |
 |---|---|
 | `logsTracesPath` | Caminho da pasta de traces. |
-| `targetName` | Nome do target, usado no nome do arquivo. |
+| `targetName` | Nome do node, usado no nome do arquivo. |
 | `sufixoTempo` | Texto `AAAAMMDD_HHMMSS` que identifica a execução. |
 | `isWorker` | Lógico de comprimento 1: `TRUE` quando o processo é um worker. |
 
@@ -30,7 +30,7 @@ padrão e as mensagens do processo que executa o target.
 A saída padrão é redirecionada com `sink(split = !isWorker)`: no processo principal, a
 saída também continua no console; nos workers, vai apenas para o arquivo. As mensagens
 (`type = "message"`) vão apenas para o arquivo. O encerramento dos dois `sink()` e da
-conexão é feito no `on.exit()` de `LogPipelineExecution()`.
+conexão é feito no `on.exit()` de `LogNodeRun()`.
 
 ## Ciclo de Vida
 
@@ -49,7 +49,7 @@ Conexão de arquivo aberta, que deve ser fechada por quem chamou a função.
 ## Exemplos
 
 ```r
-conexaoTrace <- LogPipelineExecutionTraces(
+conexaoTrace <- LogNodeRunTraces(
   logsTracesPath = tempdir(),
   targetName = "exemplo",
   sufixoTempo = format(Sys.time(), "%Y%m%d_%H%M%S"),
@@ -63,13 +63,13 @@ sink(type = "message"); sink(); close(conexaoTrace)
 
 **Registro de Execução**
 
-- [LogPipelineExecution](LogPipelineExecution.qmd)
-- [LogPipelineExecutionRegistry](LogPipelineExecutionRegistry.qmd)
-- [LogPipelineExecutionTelemetry](LogPipelineExecutionTelemetry.qmd)
+- [LogNodeRun](LogNodeRun.qmd)
+- [LogNodeRunAudit](LogNodeRunAudit.qmd)
+- [LogNodeRunTelemetry](LogNodeRunTelemetry.qmd)
 
 ## Ver também
 
-- [LogPipelineExecution](LogPipelineExecution.qmd)
+- [LogNodeRun](LogNodeRun.qmd)
 - `base::sink`
 
 ## Referências
@@ -78,4 +78,4 @@ sink(type = "message"); sink(); close(conexaoTrace)
 
 ---
 
-*Gerado a partir de `LogPipelineExecutionTraces.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTraces.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

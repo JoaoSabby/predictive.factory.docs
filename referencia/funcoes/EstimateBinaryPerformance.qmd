@@ -20,7 +20,7 @@ EstimateBinaryPerformance(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Conjunto padronizado de métricas de classificação binária, criado por
 `yardstick::metric_set()`. Combina métricas baseadas em probabilidade e métricas
@@ -94,8 +94,8 @@ EstimateBinaryPerformance(
 
 - [AddColumn_TARGET_PROB_LEVEL](AddColumn_TARGET_PROB_LEVEL.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
-- [PredictModelXGBoost](PredictModelXGBoost.qmd)
 - [PredictModel](PredictModel.qmd)
+- [PredictModelXGBoost](PredictModelXGBoost.qmd)
 
 ## Ver também
 
@@ -113,4 +113,4 @@ EstimateBinaryPerformance(
 
 ---
 
-*Gerado a partir de `EstimateBinaryPerformance.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EstimateBinaryPerformance.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

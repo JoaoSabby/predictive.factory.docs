@@ -17,7 +17,7 @@ CheckPredictiveModelExists(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Consulta a tabela `ML_MODEL_REGISTRY` para saber se já existe modelo preditivo
 registrado para a combinação de alvo, data de referência, horizonte e janelas. Quando o
@@ -92,12 +92,12 @@ existeModelo <- CheckPredictiveModelExists(
 
 - [ConfigurePredictiveModelRun](ConfigurePredictiveModelRun.qmd)
 - [CreateCrewControllerGroup](CreateCrewControllerGroup.qmd)
-- [DefineOptionsSetup](DefineOptionsSetup.qmd)
-- [InitializeTargetExecution](InitializeTargetExecution.qmd)
-- [LoadModelRunConfig](LoadModelRunConfig.qmd)
+- [DefineOptions](DefineOptions.qmd)
+- [InitializeNodeRun](InitializeNodeRun.qmd)
+- [LoadPredictiveModelRunConfig](LoadPredictiveModelRunConfig.qmd)
 - [RunPipeline](RunPipeline.qmd)
 - [ShowStartupBanner](ShowStartupBanner.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Ver também
 
@@ -111,4 +111,4 @@ existeModelo <- CheckPredictiveModelExists(
 
 ---
 
-*Gerado a partir de `CheckPredictiveModelExists.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckPredictiveModelExists.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

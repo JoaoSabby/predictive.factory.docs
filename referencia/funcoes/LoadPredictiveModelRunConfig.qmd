@@ -1,21 +1,21 @@
 ---
-title: "LoadModelRunConfig"
+title: "LoadPredictiveModelRunConfig"
 subtitle: "Carregar a Configuração de Execução do Modelo Preditivo"
 ---
 
 ## Uso
 
 ```r
-LoadModelRunConfig()
+LoadPredictiveModelRunConfig()
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Lê o arquivo `_PredictiveModelRunConfig.yaml` do modelo em execução, converte a data de
 referência para `Date` e publica a configuração no ambiente global e nas opções da
-sessão, para uso pelos targets do pipeline.
+sessão, para uso pelos nodes do pipeline.
 
 ## Detalhes
 
@@ -27,7 +27,7 @@ desenvolvimento.
 O arquivo é procurado em
 `{DirDados}/gpc.predictive.factory/Dados/{idModel}/_PredictiveModelRunConfig.yaml`. Os
 elementos da configuração são expostos em quatro níveis no ambiente global: a lista
-completa e os conteúdos de `configs`, `paths` e `datas`. Por isso, os targets podem
+completa e os conteúdos de `configs`, `paths` e `datas`. Por isso, os nodes podem
 referenciar diretamente objetos como `dataFeatureTreino` ou `logsTracesPath`.
 
 ::: {.callout-warning}
@@ -59,7 +59,7 @@ execução é interrompida com erro quando o arquivo não existe.
 ```r
 # Pré-condição: configuração gravada por ConfigurePredictiveModelRun()
 Sys.setenv(GPC_PREDICTIVE_FACTORY_RUN_CONFIG = "DESERCAO_202601_P03_A06_H36")
-modelRunConfig <- LoadModelRunConfig()
+modelRunConfig <- LoadPredictiveModelRunConfig()
 ```
 
 ## Família
@@ -69,11 +69,11 @@ modelRunConfig <- LoadModelRunConfig()
 - [CheckPredictiveModelExists](CheckPredictiveModelExists.qmd)
 - [ConfigurePredictiveModelRun](ConfigurePredictiveModelRun.qmd)
 - [CreateCrewControllerGroup](CreateCrewControllerGroup.qmd)
-- [DefineOptionsSetup](DefineOptionsSetup.qmd)
-- [InitializeTargetExecution](InitializeTargetExecution.qmd)
+- [DefineOptions](DefineOptions.qmd)
+- [InitializeNodeRun](InitializeNodeRun.qmd)
 - [RunPipeline](RunPipeline.qmd)
 - [ShowStartupBanner](ShowStartupBanner.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Ver também
 
@@ -88,4 +88,4 @@ modelRunConfig <- LoadModelRunConfig()
 
 ---
 
-*Gerado a partir de `LoadModelRunConfig.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

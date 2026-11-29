@@ -20,7 +20,7 @@ PrepareTuneModelFoldXGBoost(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Divide um fold em treino, validação e teste e cria as matrizes `xgb.QuantileDMatrix`
 correspondentes, com as matrizes de validação e de teste quantizadas a partir da matriz
@@ -85,7 +85,7 @@ tuneFold <- PrepareTuneModelFoldXGBoost(
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
-- [TuneModelLastGrid](TuneModelLastGrid.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 
 ## Ver também
@@ -100,4 +100,4 @@ tuneFold <- PrepareTuneModelFoldXGBoost(
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldXGBoost.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareTuneModelFoldXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

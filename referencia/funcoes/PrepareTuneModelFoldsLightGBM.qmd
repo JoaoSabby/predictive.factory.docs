@@ -11,7 +11,7 @@ PrepareTuneModelFoldsLightGBM(tuneData, nFolds = 10L, fitThreads = 1L)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Valida o alvo, cria a matriz esparsa de preditores uma única vez, define folds
 estratificados de validação cruzada e prepara os objetos de cada fold para o tuning com
@@ -69,7 +69,7 @@ preparedTuneModel <- PrepareTuneModelFoldsLightGBM(tuneData = tuneSet, nFolds = 
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
-- [TuneModelLastGrid](TuneModelLastGrid.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 
 ## Ver também
@@ -86,4 +86,4 @@ preparedTuneModel <- PrepareTuneModelFoldsLightGBM(tuneData = tuneSet, nFolds = 
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldsLightGBM.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareTuneModelFoldsLightGBM.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

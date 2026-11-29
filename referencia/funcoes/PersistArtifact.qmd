@@ -1,17 +1,17 @@
 ---
-title: "PersistArtifacts"
+title: "PersistArtifact"
 subtitle: "Persistir um Artefato em Parquet ou qs2"
 ---
 
 ## Uso
 
 ```r
-PersistArtifacts(objeto, fileArtifacts, msgProcess = TRUE)
+PersistArtifact(objeto, fileArtifacts, msgProcess = TRUE)
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Grava um objeto em disco: tibbles em Parquet, por meio do DuckDB, e demais objetos em
 formato `qs2`, ajustando a extensão do arquivo ao formato.
@@ -63,7 +63,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Exemplos
 
 ```r
-PersistArtifacts(
+PersistArtifact(
   objeto = trainingSet,
   fileArtifacts = file.path(artifactsPath, "trainingSet")
 )
@@ -73,11 +73,11 @@ PersistArtifacts(
 
 **Persistência de Artefatos**
 
-- [LoadArtifacts](LoadArtifacts.qmd)
+- [LoadArtifact](LoadArtifact.qmd)
 
 ## Ver também
 
-- [LoadArtifacts](LoadArtifacts.qmd)
+- [LoadArtifact](LoadArtifact.qmd)
 - `qs2::qs_save`
 
 ## Referências
@@ -88,4 +88,4 @@ PersistArtifacts(
 
 ---
 
-*Gerado a partir de `PersistArtifacts.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PersistArtifact.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

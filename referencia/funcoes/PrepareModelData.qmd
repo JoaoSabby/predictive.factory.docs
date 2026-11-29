@@ -1,17 +1,17 @@
 ---
-title: "PrepareDataModel"
+title: "PrepareModelData"
 subtitle: "Preprocessar os Dados para o Modelo Preditivo"
 ---
 
 ## Uso
 
 ```r
-PrepareDataModel(dataset)
+PrepareModelData(dataset)
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Prepara uma base tabular para modelagem ou predição: imputa valores ausentes numéricos
 com zero, codifica variáveis de texto em indicadoras (one-hot), converte colunas
@@ -76,8 +76,8 @@ não forem removidas pelas etapas de moda e correlação.
 ## Exemplos
 
 ```r
-# Pré-condição: opções definidas por DefineOptionsSetup()
-dataModel <- PrepareDataModel(dataset = historicalData)
+# Pré-condição: opções definidas por DefineOptions()
+dataModel <- PrepareModelData(dataset = historicalData)
 ```
 
 ## Família
@@ -93,7 +93,7 @@ dataModel <- PrepareDataModel(dataset = historicalData)
 
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
 - `mltools::one_hot`
 
 ## Referências
@@ -104,4 +104,4 @@ dataModel <- PrepareDataModel(dataset = historicalData)
 
 ---
 
-*Gerado a partir de `PrepareDataModel.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareModelData.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

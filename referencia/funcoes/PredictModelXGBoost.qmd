@@ -17,7 +17,7 @@ PredictModelXGBoost(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Calcula a probabilidade da classe positiva com um modelo XGBoost binário e converte a
 probabilidade em classe predita por um ponto de corte.
@@ -92,4 +92,4 @@ predictionData <- PredictModelXGBoost(
 
 ---
 
-*Gerado a partir de `PredictModelXGBoost.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

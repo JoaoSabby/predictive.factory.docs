@@ -11,7 +11,7 @@ ConsolidatePredictionData(table_FEATURE_STORE)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Lê a feature store de predição do Oracle, seleciona as colunas de contexto e as
 features em ordem alfabética e aplica o preprocessamento dos dados.
@@ -26,8 +26,8 @@ features em ordem alfabética e aplica o preprocessamento dos dados.
 
 ::: {.callout-important}
 <i class="fa-solid fa-circle-exclamation"></i> **Função Fora do Pipeline:**
-A função não é chamada por nenhum pipeline: `BuildPipelinePredicting()` aplica
-`PrepareDataModel()` diretamente sobre `predictionTable_FEATURE_STORE`. Além disso,
+A função não é chamada por nenhum pipeline: `BuildPipelinePrediction()` aplica
+`PrepareModelData()` diretamente sobre `predictionTable_FEATURE_STORE`. Além disso,
 `PreprocessData()` não está definida em nenhum projeto do repositório, e a chamada
 termina com erro.
 :::
@@ -63,7 +63,7 @@ predictionData <- ConsolidatePredictionData(
 
 **Feature Store**
 
-- [CheckFeatureStore](CheckFeatureStore.qmd)
+- [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [CreateTable_IM_ML_FEATURE_CATALOG](CreateTable_IM_ML_FEATURE_CATALOG.qmd)
 - [DefineValidCustomers](DefineValidCustomers.qmd)
@@ -71,8 +71,8 @@ predictionData <- ConsolidatePredictionData(
 
 ## Ver também
 
-- [PrepareDataModel](PrepareDataModel.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
+- [PrepareModelData](PrepareModelData.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
 
 ## Referências
 
@@ -80,4 +80,4 @@ predictionData <- ConsolidatePredictionData(
 
 ---
 
-*Gerado a partir de `ConsolidatePredictionData.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConsolidatePredictionData.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -21,7 +21,7 @@ DefineValidCustomers(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Cria no Oracle a tabela in-memory `IM_ML_CLIENTES_VALIDOS_{SUFIXO}` com a população de
 clientes pessoa física elegíveis à modelagem ou à predição, isto é, ativos em todos os
@@ -73,7 +73,7 @@ se a coluna usar uma data sentinela no lugar de nulo.
 Quando `featureProcessed` é `TRUE`, a função retorna o nome da tabela sem executar a
 consulta. Os argumentos `janelaHistorico`, `dataHistoricaInicial` e
 `dataHistoricaFinal` não são usados no corpo da função; os valores padrão são de
-referência e são sobrescritos pelos targets `tabelaClientesValidosTreino` e
+referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
 `tabelaClientesValidosPredicao`.
 
 ## Ciclo de Vida
@@ -137,7 +137,7 @@ tabelaClientesValidos <- DefineValidCustomers(
 
 **Feature Store**
 
-- [CheckFeatureStore](CheckFeatureStore.qmd)
+- [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
 - [CreateTable_IM_ML_FEATURE_CATALOG](CreateTable_IM_ML_FEATURE_CATALOG.qmd)
@@ -156,4 +156,4 @@ tabelaClientesValidos <- DefineValidCustomers(
 
 ---
 
-*Gerado a partir de `DefineValidCustomers.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DefineValidCustomers.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

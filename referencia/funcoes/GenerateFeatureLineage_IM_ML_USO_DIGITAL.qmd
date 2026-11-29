@@ -1,6 +1,6 @@
 ---
 title: "GenerateFeatureLineage_IM_ML_USO_DIGITAL"
-subtitle: "Gerar o Feature Group de Uso de Canais Digitais"
+subtitle: "Gerar a Linhagem de Features de Uso de Canais Digitais"
 ---
 
 ## Uso
@@ -21,7 +21,7 @@ GenerateFeatureLineage_IM_ML_USO_DIGITAL(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Calcula, para cada cliente válido, a mediana mensal da quantidade de transações
 financeiras e de consultas realizadas no canal digital na janela de agregação.
@@ -51,7 +51,7 @@ $$\tilde{Q}_{c,t} = \mathrm{mediana}_{m} \sum_{i \in (c, m, t)} q_i$$
 
 
 A função segue o contrato comum dos feature groups: registra
-`on.exit(TerminateTarget())`, monta o nome da tabela de saída
+`on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_USO_DIGITAL_{SUFIXO}`, executa a consulta no Oracle por meio de `dbplyr` e grava
 o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de mesmo
 nome. A função é descoberta pelos pipelines de dados por meio do prefixo
@@ -73,7 +73,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Efeitos Colaterais
 
 - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de
-  `on.exit(TerminateTarget())`;
+  `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_USO_DIGITAL_{SUFIXO}` no Oracle.
 
 ## Linhagem de Dados
@@ -159,7 +159,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_USO_DIGITAL(
 
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Referências
 
@@ -168,4 +168,4 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_USO_DIGITAL(
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_USO_DIGITAL.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_USO_DIGITAL.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

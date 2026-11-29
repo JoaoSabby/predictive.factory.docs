@@ -11,7 +11,7 @@ TuneModel(trainingSet)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Executa a otimização bayesiana de hiperparâmetros do XGBoost, avaliando cada candidato
 pela média da área sob a curva precisão-recall em validação cruzada estratificada, e
@@ -51,7 +51,7 @@ em que $u_1$, $u_2$, $u_3$ e $u_4$ são `learning_rate_log10`,
 
 ::: {.callout-note}
 <i class="fa-solid fa-circle-info"></i> **Número de Avaliações:**
-Como `TuneModelLastGrid()` retorna `NULL`, a busca usa `init_points = 2` e `n_iter =
+Como `TuneModelInitialGrid()` retorna `NULL`, a busca usa `init_points = 2` e `n_iter =
 1`, isto é, três avaliações de candidatos. Com uma grade inicial, os valores passam a
 `0` e `10`.
 :::
@@ -97,7 +97,7 @@ Lista retornada por `BayesianOptimization()` (`Best_Par`, `Best_Value`,
 ## Exemplos
 
 ```r
-# Pré-condição: opções definidas por DefineOptionsSetup() e dataFeatureTreino global
+# Pré-condição: opções definidas por DefineOptions() e dataFeatureTreino global
 hyperParams <- TuneModel(trainingSet = trainingSet)
 hyperParams$results
 ```
@@ -113,7 +113,7 @@ hyperParams$results
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
-- [TuneModelLastGrid](TuneModelLastGrid.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 
 ## Ver também
@@ -134,4 +134,4 @@ hyperParams$results
 
 ---
 
-*Gerado a partir de `TuneModel.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModel.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -1,17 +1,17 @@
 ---
-title: "TuneModelLastGrid"
+title: "TuneModelInitialGrid"
 subtitle: "Recuperar a Grade Inicial da Otimização de Hiperparâmetros"
 ---
 
 ## Uso
 
 ```r
-TuneModelLastGrid(dataReferencia)
+TuneModelInitialGrid(dataReferencia)
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Ponto de extensão para fornecer à otimização bayesiana uma grade inicial de
 hiperparâmetros, por exemplo a partir de otimizações anteriores. Na implementação
@@ -42,7 +42,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Exemplos
 
 ```r
-TuneModelLastGrid(dataReferencia = "2025-10-01")
+TuneModelInitialGrid(dataReferencia = "2025-10-01")
 ```
 
 ## Família
@@ -70,4 +70,4 @@ TuneModelLastGrid(dataReferencia = "2025-10-01")
 
 ---
 
-*Gerado a partir de `TuneModelLastGrid.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelInitialGrid.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -11,7 +11,7 @@ CreateCrewControllerGroup()
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Cria o grupo de controladores `crew` usado pelo pipeline `targets`: um controlador de
 contingência com um worker e um controlador dedicado à geração dos feature groups.
@@ -20,18 +20,18 @@ contingência com um worker e um controlador dedicado à geração dos feature g
 
 O grupo contém dois controladores criados por `CreateCrewController()`:
 
-+--------------------------+--------------------------+-------------------------------+
-| Controlador              | Workers                  | Uso                           |
-+==========================+==========================+===============================+
-| `Fallback`               | 1                        | Contingência                  |
-+--------------------------+--------------------------+-------------------------------+
-| `GenerateFeatureLineage` | $\min(6,                 | Targets                       |
-|                          | \text{threads\_limit})$  | `GenerateFeatureLineage_*`    |
-+--------------------------+--------------------------+-------------------------------+
++--------------------------+----------------------------------+-------------------------------+
+| Controlador              | Workers                          | Uso                           |
++==========================+==================================+===============================+
+| `Fallback`               | 1                                | Contingência                  |
++--------------------------+----------------------------------+-------------------------------+
+| `GenerateFeatureLineage` | $\min(6, \text{threads\_limit})$ | Nodes                         |
+|                          |                                  | `GenerateFeatureLineage_*`    |
++--------------------------+----------------------------------+-------------------------------+
 
 O controlador `GenerateFeatureLineage` usa `Fallback` como `backup`. A opção
 `threads_limit` é lida com `getOption()`, sem prefixo `predy_`. O grupo é passado a
-`tar_option_set(controller = ...)` em `_targets.R`, e os targets são associados ao
+`tar_option_set(controller = ...)` em `_targets.R`, e os nodes são associados ao
 controlador por `tar_resources_crew(controller = "GenerateFeatureLineage")`.
 
 ## Ciclo de Vida
@@ -58,12 +58,12 @@ targets::tar_option_set(controller = crewControllerGroup)
 
 - [CheckPredictiveModelExists](CheckPredictiveModelExists.qmd)
 - [ConfigurePredictiveModelRun](ConfigurePredictiveModelRun.qmd)
-- [DefineOptionsSetup](DefineOptionsSetup.qmd)
-- [InitializeTargetExecution](InitializeTargetExecution.qmd)
-- [LoadModelRunConfig](LoadModelRunConfig.qmd)
+- [DefineOptions](DefineOptions.qmd)
+- [InitializeNodeRun](InitializeNodeRun.qmd)
+- [LoadPredictiveModelRunConfig](LoadPredictiveModelRunConfig.qmd)
 - [RunPipeline](RunPipeline.qmd)
 - [ShowStartupBanner](ShowStartupBanner.qmd)
-- [TerminateTarget](TerminateTarget.qmd)
+- [TerminateNodeRun](TerminateNodeRun.qmd)
 
 ## Ver também
 
@@ -77,4 +77,4 @@ targets::tar_option_set(controller = crewControllerGroup)
 
 ---
 
-*Gerado a partir de `CreateCrewControllerGroup.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateCrewControllerGroup.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

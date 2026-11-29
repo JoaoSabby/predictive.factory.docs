@@ -1,20 +1,20 @@
 ---
-title: "BuildPipelinePublishing"
+title: "BuildPipelinePublication"
 subtitle: "Construir o Pipeline de Publicação do Modelo"
 ---
 
 ## Uso
 
 ```r
-BuildPipelinePublishing()
+BuildPipelinePublication()
 ```
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Esqueleto do pipeline de publicação, armazenamento e registros finais do modelo
-preditivo. O target previsto ainda não tem nome nem comando definidos.
+preditivo. O node previsto ainda não tem nome nem comando definidos.
 
 ## Detalhes
 
@@ -25,10 +25,10 @@ função resulta em erro de `tar_target()`. A chamada em `BuildPipeline()` está
 desativada por comentário.
 :::
 
-## Targets do Pipeline
+## Nodes do Pipeline
 
 +-------------+-----------------------------------------------------------------------+
-| Target      | Descrição, comando e dependências                                     |
+| Node        | Descrição, comando e dependências                                     |
 +=============+=======================================================================+
 | (não        | Persistência dos resultados no banco de dados. Comando: (não          |
 | definido)   | definido). Depende de: (não definido).                                |
@@ -52,8 +52,8 @@ falha antes do retorno.
 ## Exemplos
 
 ```r
-# Desativada em BuildPipeline() até a definição do target de publicação
-listPipelinePublishing <- BuildPipelinePublishing()
+# Desativada em BuildPipeline() até a definição do node de publicação
+listPipelinePublishing <- BuildPipelinePublication()
 ```
 
 ## Família
@@ -65,14 +65,14 @@ listPipelinePublishing <- BuildPipelinePublishing()
 - [BuildPipelineFinish](BuildPipelineFinish.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelineModeling](BuildPipelineModeling.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
-- [BuildPipelinePredictingData](BuildPipelinePredictingData.qmd)
-- [MsgBuildPipeline](MsgBuildPipeline.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
+- [BuildPipelinePredictionData](BuildPipelinePredictionData.qmd)
+- [ShowPipelineBuildMessage](ShowPipelineBuildMessage.qmd)
 
 ## Ver também
 
 - [BuildPipeline](BuildPipeline.qmd)
-- [PublishModelRegistry_ML_FEATURE_STORE](PublishModelRegistry_ML_FEATURE_STORE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
 
 ## Referências
 
@@ -80,4 +80,4 @@ listPipelinePublishing <- BuildPipelinePublishing()
 
 ---
 
-*Gerado a partir de `BuildPipelinePublishing.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePublication.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -11,7 +11,7 @@ PrepareTuneModelFoldsXGBoost(tuneData, nFolds = 10L, fitThreads = 1L)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Cria folds estratificados de validação cruzada e, para cada fold, matrizes quantizadas
 `xgb.QuantileDMatrix` de treino, validação e teste, mantidas em memória, junto com os
@@ -77,7 +77,7 @@ preparedTuneModel <- PrepareTuneModelFoldsXGBoost(
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
-- [TuneModelLastGrid](TuneModelLastGrid.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 
 ## Ver também
@@ -93,4 +93,4 @@ preparedTuneModel <- PrepareTuneModelFoldsXGBoost(
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldsXGBoost.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareTuneModelFoldsXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

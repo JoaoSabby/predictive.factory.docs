@@ -11,7 +11,7 @@ PredictModel(fileModel, predictionData)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Carrega o modelo XGBoost do arquivo `.zip` gerado no ajuste, aplica-o à base de
 inferência e retorna, para cada cliente, a classe predita e a probabilidade da classe
@@ -22,7 +22,7 @@ positiva junto com os dados de entrada.
 | Parâmetro | Descrição |
 |---|---|
 | `fileModel` | Caminho do arquivo `.zip` com o modelo em JSON, retornado por `FitModelXGBoost()`. |
-| `predictionData` | Tibble preprocessada por `PrepareDataModel()`, com `SEQUENCIA_CLIENTE` e as features. |
+| `predictionData` | Tibble preprocessada por `PrepareModelData()`, com `SEQUENCIA_CLIENTE` e as features. |
 
 ## Detalhes
 
@@ -40,7 +40,7 @@ removidas por `ConsolidateHistoricalData()`. O XGBoost valida os nomes das featu
 pode rejeitar a predição quando os conjuntos diferem.
 :::
 
-A função está definida no arquivo `PredicteModel.R`, cujo nome difere do nome da
+A função está definida no arquivo `PredictModel.R`, cujo nome difere do nome da
 função.
 
 ## Ciclo de Vida
@@ -81,7 +81,7 @@ predictionResults <- PredictModel(
 
 - [PredictModelXGBoost](PredictModelXGBoost.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
-- [BuildPipelinePredicting](BuildPipelinePredicting.qmd)
+- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
 - `xgboost::xgb.load.raw`
 
 ## Referências
@@ -90,4 +90,4 @@ predictionResults <- PredictModel(
 
 ---
 
-*Gerado a partir de `PredicteModel.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModel.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

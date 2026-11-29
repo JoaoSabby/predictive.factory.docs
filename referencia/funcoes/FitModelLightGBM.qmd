@@ -11,7 +11,7 @@ FitModelLightGBM(dataTrain, dataValid, hyperParam)
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Ajusta um modelo LightGBM binário com parada antecipada, a partir de conjuntos
 `lgb.Dataset` de treino e validação e de hiperparâmetros na nomenclatura do
@@ -34,15 +34,15 @@ Os hiperparâmetros são convertidos para o LightGBM:
 +=========================+===========================================================+
 | `learn_rate`            | `learning_rate`                                           |
 +-------------------------+-----------------------------------------------------------+
-| `tree_depth`            | `max_depth`, arredondado, e `num_leaves` $= 2^{d} -   |
-|                         | 1$                                                        |
+| `tree_depth`            | `max_depth`, arredondado, e `num_leaves`                  |
+|                         | $= 2^{d} - 1$                                         |
 +-------------------------+-----------------------------------------------------------+
 | `loss_reduction`        | `min_gain_to_split`                                       |
 +-------------------------+-----------------------------------------------------------+
 | `sample_size`           | `bagging_fraction`, com `bagging_freq = 1`                |
 +-------------------------+-----------------------------------------------------------+
-| `mtry`                  | `feature_fraction` $= \min(\max(\mathrm{round}(mtry), |
-|                         | 1) / p, 1)$                                               |
+| `mtry`                  | `feature_fraction`                                        |
+|                         | $= \min(\max(\mathrm{round}(mtry), 1) / p, 1)$        |
 +-------------------------+-----------------------------------------------------------+
 | `trees`                 | `nrounds`                                                 |
 +-------------------------+-----------------------------------------------------------+
@@ -88,8 +88,8 @@ fittedModel <- FitModelLightGBM(
 
 - [FitModel](FitModel.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
-- [PrepareDataModel](PrepareDataModel.qmd)
 - [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [PrepareModelData](PrepareModelData.qmd)
 
 ## Ver também
 
@@ -105,4 +105,4 @@ fittedModel <- FitModelLightGBM(
 
 ---
 
-*Gerado a partir de `FitModelLightGBM.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelLightGBM.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

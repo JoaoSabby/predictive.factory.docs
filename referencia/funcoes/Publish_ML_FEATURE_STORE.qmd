@@ -1,12 +1,12 @@
 ---
-title: "PublishModelRegistry_ML_FEATURE_STORE"
+title: "Publish_ML_FEATURE_STORE"
 subtitle: "Publicar a Feature Store In-Memory na Tabela Persistente"
 ---
 
 ## Uso
 
 ```r
-PublishModelRegistry_ML_FEATURE_STORE(
+Publish_ML_FEATURE_STORE(
   dataFeature,
   janelaAgregacao,
   janelaHistorico,
@@ -19,7 +19,7 @@ PublishModelRegistry_ML_FEATURE_STORE(
 
 ## Descrição
 
-[![Experimental](figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Acrescenta os registros da feature store in-memory à tabela persistente
 `ML_FEATURE_STORE` e, em seguida, remove da memória do Oracle as tabelas com prefixo
@@ -93,7 +93,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ```r
 # Requer o objeto sufixo no ambiente de chamada
 sufixo <- "TREINO"
-PublishModelRegistry_ML_FEATURE_STORE(
+Publish_ML_FEATURE_STORE(
   dataFeature = "2025-10-01",
   janelaAgregacao = 6L,
   janelaHistorico = 36L,
@@ -108,13 +108,13 @@ PublishModelRegistry_ML_FEATURE_STORE(
 
 **Publicação do Modelo**
 
-- [RegisterPredictiveModel](RegisterPredictiveModel.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 
 ## Ver também
 
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [CheckFeatureStore](CheckFeatureStore.qmd)
-- [BuildPipelinePublishing](BuildPipelinePublishing.qmd)
+- [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
 
 ## Referências
 
@@ -122,4 +122,4 @@ PublishModelRegistry_ML_FEATURE_STORE(
 
 ---
 
-*Gerado a partir de `PublishModelRegistry_ML_FEATURE_STORE.R` em 26/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

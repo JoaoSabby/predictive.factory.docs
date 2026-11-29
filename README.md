@@ -43,7 +43,7 @@ JavaScript do livro, para que a busca funcione em `file://`.
 | `implementacao/` | Parte Implementação: Execução e Resultados |
 | `referencia/` | Parte Implementação: Referência de funções (`index.qmd`, `ordem-pipeline.csv`) |
 | `referencia/funcoes/` | Páginas `.qmd` geradas pela `RenderRoxygenToQuarto`, uma por função |
-| `apendices/` | Apêndices: Referências e Glossário; `recursos-interativos.qmd` é o catálogo de componentes para quem escreve (fora do livro) |
+| `apendices/` | Apêndices: Referências, Glossário, Recursos interativos (catálogo dos componentes) e TODO (pendências) |
 | `glossario.yaml` | Cadastro único dos termos do glossário |
 | `_extensions/glossario/` | Filtro do glossário: marcação no texto, dicas e geração do apêndice |
 | `_interativos/` | Um arquivo por componente interativo, usado com `include` nos capítulos |
@@ -131,9 +131,7 @@ Cada componente tem um arquivo em `_interativos/` e entra no capítulo com uma l
 {{< include ../_interativos/roc-auc.qmd >}}
 ```
 
-A página `apendices/recursos-interativos.qmd` é o catálogo de todos eles, para quem escreve. Ela
-não faz parte do livro; para consultá-la, inclua-a temporariamente em `book.appendices` no
-`_quarto.yml`.
+O apêndice **Recursos interativos** mostra todos eles (somente no site).
 
 ## Shields
 

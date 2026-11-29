@@ -64,6 +64,12 @@
   else { window.addEventListener("load", restaurarPosicao); }
   window.addEventListener("pageshow", function(ev){ if(ev.persisted){ restaurarPosicao(); } });
 
+  // Fora do apêndice e fora da origem (o leitor seguiu para outra página): a marca expira,
+  // para que "Voltar à leitura" nunca leve a uma página intermediária
+  if(!document.querySelector(".gl-voltar") && lerOrigem() && lerOrigem() !== paginaAtual){
+    gravarOrigem(null);
+  }
+
   // 4. No apêndice: mostra "Voltar à leitura" só quando o leitor veio de um termo marcado.
   //    O retorno usa o histórico, para o navegador restaurar a posição de leitura.
   var controles = document.querySelectorAll(".gl-voltar");

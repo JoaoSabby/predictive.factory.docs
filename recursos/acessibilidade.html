@@ -23,7 +23,9 @@
     text-decoration-line: underline !important;
   }
   html.pf-a11y-movimento,
-  html.pf-a11y-movimento * {
+  html.pf-a11y-movimento *,
+  html.pf-a11y-movimento *::before,
+  html.pf-a11y-movimento *::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
@@ -113,12 +115,12 @@
       '<button type="button" class="pf-a11y-opcao" data-acao="menor" aria-label="Diminuir texto">A−</button> ' +
       '<button type="button" class="pf-a11y-opcao" data-acao="maior" aria-label="Aumentar texto">A+</button>' +
       '</span></div>' +
-      '<div class="pf-a11y-linha"><span>Espaçamento ampliado</span>' +
-      '<button type="button" class="pf-a11y-opcao" data-opcao="espaco" aria-pressed="false">Não</button></div>' +
-      '<div class="pf-a11y-linha"><span>Sublinhar links</span>' +
-      '<button type="button" class="pf-a11y-opcao" data-opcao="links" aria-pressed="false">Não</button></div>' +
-      '<div class="pf-a11y-linha"><span>Reduzir animações</span>' +
-      '<button type="button" class="pf-a11y-opcao" data-opcao="movimento" aria-pressed="false">Não</button></div>' +
+      '<div class="pf-a11y-linha"><span id="pf-a11y-rotulo-espaco">Espaçamento ampliado</span>' +
+      '<button type="button" class="pf-a11y-opcao" data-opcao="espaco" aria-pressed="false" aria-labelledby="pf-a11y-rotulo-espaco">Não</button></div>' +
+      '<div class="pf-a11y-linha"><span id="pf-a11y-rotulo-links">Sublinhar links</span>' +
+      '<button type="button" class="pf-a11y-opcao" data-opcao="links" aria-pressed="false" aria-labelledby="pf-a11y-rotulo-links">Não</button></div>' +
+      '<div class="pf-a11y-linha"><span id="pf-a11y-rotulo-movimento">Reduzir animações</span>' +
+      '<button type="button" class="pf-a11y-opcao" data-opcao="movimento" aria-pressed="false" aria-labelledby="pf-a11y-rotulo-movimento">Não</button></div>' +
       '<div class="pf-a11y-linha"><span></span>' +
       '<button type="button" class="pf-a11y-opcao" data-acao="padrao">Restaurar padrão</button></div>';
 

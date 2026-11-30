@@ -1,0 +1,94 @@
+---
+title: "Publish_ML_FEATURE_GENERATION"
+subtitle: "Registrar uma Geração de Features"
+---
+
+## Uso
+
+```r
+Publish_ML_FEATURE_GENERATION(
+  dataFeature,
+  janelaAgregacao,
+  janelaHistorico,
+  publishTables
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Registra em `ML_FEATURE_GENERATION` a geração de features de uma data de referência,
+com a `LANDMARK_WINDOW` e a `SUMMARY_WINDOW`, e devolve o seu identificador. Se a
+geração já está registrada, devolve o identificador existente.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `dataFeature` | Data de referência das features (`Date` ou texto `"AAAA-MM-DD"`). |
+| `janelaAgregacao` | Inteiro com a `SUMMARY_WINDOW`, em meses. |
+| `janelaHistorico` | Inteiro com a `LANDMARK_WINDOW`, em meses. |
+| `publishTables` | Vetor com os nomes das tabelas criadas no DuckDB. Usado apenas como dependência do pipeline. |
+
+## Detalhes
+
+A geração é identificada pela combinação de `DATA_REFERENCIA`, `LANDMARK_WINDOW` e
+`SUMMARY_WINDOW`, que é a chave única da tabela. A data de referência é gravada no
+primeiro dia do mês, como exige a restrição da tabela. O identificador é gerado pela
+sequência criada por `DuckdbCreateTableFromOracle()` a partir da coluna identity do
+Oracle.
+
+A função é executada antes das lineages: cada `GenerateFeatureLineage_IM_ML_*()` usa a
+geração para gravar o seu SQL em `ML_FEATURE_LINEAGE`. Em `LINEAGE_CONTRACT` fica a
+lista das lineages descobertas no ambiente.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
+pode mudar entre versões 0.x sem garantia de compatibilidade.
+
+## Efeitos Colaterais
+
+- insere um registro em `ML_FEATURE_GENERATION` no DuckDB, quando ainda não existe.
+
+## Retorno
+
+Inteiro com `ID_ML_FEATURE_GENERATION`.
+
+## Exemplos
+
+```r
+Publish_ML_FEATURE_GENERATION(
+  dataFeature = "2026-08-31",
+  janelaAgregacao = 6L,
+  janelaHistorico = 36L,
+  publishTables = publishTables
+)
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_LIBRARY](Publish_ML_LIBRARY.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+
+## Ver também
+
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+
+## Referências
+
+DuckDB. *INSERT Statement*.
+<https://duckdb.org/docs/sql/statements/insert>
+
+---
+
+*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

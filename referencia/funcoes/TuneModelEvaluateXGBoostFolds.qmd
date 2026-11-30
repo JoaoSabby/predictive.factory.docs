@@ -1,6 +1,6 @@
 ---
 title: "TuneModelEvaluateXGBoostFolds"
-subtitle: "Avaliar um Candidato de Hiperparâmetros na Validação Cruzada"
+subtitle: "Avaliar um Candidato de Hiperparâmetros na Cross-Validation"
 ---
 
 ## Uso
@@ -55,7 +55,7 @@ tuneResult$Score
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
@@ -76,9 +76,12 @@ tuneResult$Score
 
 ## Referências
 
-- @kohavi1995
-- @furrr
+Kohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation
+and model selection. Proceedings of the 14th IJCAI, 1137-1143.
+
+furrr: Apply Mapping Functions in Parallel using Futures.
+<https://furrr.futureverse.org/>
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

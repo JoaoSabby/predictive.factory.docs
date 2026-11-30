@@ -1,6 +1,6 @@
 ---
 title: "Generate_IM_ML_FEATURE_STORE"
-subtitle: "Consolidar os Feature Groups na Feature Store In-Memory"
+subtitle: "Consolidar as Lineages na Feature Store In-Memory"
 ---
 
 ## Uso
@@ -37,14 +37,14 @@ Generate_IM_ML_FEATURE_STORE(
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Une, por `SEQUENCIA_CLIENTE`, a tabela de clientes válidos e todas as tabelas de
-feature groups em uma única tabela in-memory `IM_ML_FEATURE_STORE_{SUFIXO}`, acrescida
+lineages em uma única tabela in-memory `IM_ML_FEATURE_STORE_{SUFIXO}`, acrescida
 das colunas de contexto da referência e das janelas.
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
-| `nomesTabelas` | Lista de nomes de tabelas de feature groups no Oracle. O valor padrão é uma lista de referência com 23 tabelas de predição. |
+| `nomesTabelas` | Lista de nomes de tabelas de lineages no Oracle. O valor padrão é uma lista de referência com 23 tabelas de predição. |
 | `tabelaClientesValidos` | Vetor de caracteres de comprimento 1 com o nome da tabela de clientes válidos, base das junções. |
 | `sufixoTabela` | Vetor de caracteres; o primeiro elemento, em maiúsculas, compõe os nomes do join group e da tabela de saída (padrão: `""`). |
 | `dataFeature` | Data de referência dos preditores, gravada em `DATA_REFERENCIA_FEATURE`. |
@@ -64,7 +64,7 @@ A consolidação é executada no Oracle em uma única consulta:
    junções em tabelas in-memory;
 #. parte da tabela de clientes válidos, com os hints `FULL`, `USE_HASH` para as tabelas
    de features e `PARALLEL 8`;
-#. aplica `left_join()` sucessivos com cada tabela de feature group, por meio de
+#. aplica `left_join()` sucessivos com cada tabela de lineage, por meio de
    `purrr::reduce()`;
 #. acrescenta `DATA_REFERENCIA_FEATURE`, `JANELA_AGREGACAO` e `JANELA_HISTORICO` e
    converte os tipos com `DbCast()`;
@@ -72,8 +72,8 @@ A consolidação é executada no Oracle em uma única consulta:
    inserção.
 
 Como as junções são `left_join()` a partir da população válida, o número de linhas da
-feature store é igual ao número de clientes válidos, desde que cada feature group tenha
-no máximo uma linha por cliente. Clientes sem registro em um feature group recebem
+feature store é igual ao número de clientes válidos, desde que cada lineage tenha
+no máximo uma linha por cliente. Clientes sem registro em uma lineage recebem
 nulos nas colunas daquele grupo.
 
 ::: {.callout-note}
@@ -81,7 +81,7 @@ nulos nas colunas daquele grupo.
 A lista padrão de `nomesTabelas` reflete um conjunto antigo de tabelas de predição e
 contém nomes que não seguem o padrão `_PREDICAO` (por exemplo, `IM_ML_SEGMENTO_GPC`).
 Nos pipelines, o argumento é sempre informado com os nomes retornados pelos nodes
-`trainingFeatureGroupTable_*` ou `predictionFeatureGroupTable_*`.
+`trainingLineageTable_*` ou `predictionLineageTable_*`.
 :::
 
 Os argumentos `dataAgregacaoInicial`, `dataAgregacaoFinal`, `dataHistoricaInicial` e
@@ -105,7 +105,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 | Tabelas de origem   | `tabelaClientesValidos` e as tabelas `IM_ML_{GRUPO}_{SUFIXO}` |
 |                     | de `nomesTabelas`                                             |
 +---------------------+---------------------------------------------------------------+
-| Filtro de período   | nenhum; o período já está aplicado em cada feature group      |
+| Filtro de período   | nenhum; o período já está aplicado em cada lineage      |
 +---------------------+---------------------------------------------------------------+
 | Chave de junção     | `SEQUENCIA_CLIENTE`                                           |
 +---------------------+---------------------------------------------------------------+
@@ -128,7 +128,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 +---------------------------+---------------------------------------------------------+
 | `JANELA_HISTORICO`        | Janela histórica em meses, inteiro de dois dígitos      |
 +---------------------------+---------------------------------------------------------+
-| demais colunas            | Preditores de cada feature group, conforme a função     |
+| demais colunas            | Preditores de cada lineage, conforme a função     |
 |                           | `GenerateFeatureLineage_IM_ML_*` correspondente         |
 +---------------------------+---------------------------------------------------------+
 
@@ -140,7 +140,7 @@ Vetor de caracteres de comprimento 1, invisível, com o nome da tabela
 ## Exemplos
 
 ```r
-# Pré-condição: tabelas de feature groups criadas no Oracle
+# Pré-condição: tabelas de lineages criadas no Oracle
 tabelaFeatureStore <- Generate_IM_ML_FEATURE_STORE(
   nomesTabelas = list("IM_ML_CLIENTE_TREINO", "IM_ML_RFM_TREINO"),
   tabelaClientesValidos = "IM_ML_CLIENTES_VALIDOS_TREINO",
@@ -162,7 +162,6 @@ tabelaFeatureStore <- Generate_IM_ML_FEATURE_STORE(
 - [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
-- [CreateTable_IM_ML_FEATURE_CATALOG](CreateTable_IM_ML_FEATURE_CATALOG.qmd)
 - [DefineValidCustomers](DefineValidCustomers.qmd)
 
 ## Ver também
@@ -174,10 +173,16 @@ tabelaFeatureStore <- Generate_IM_ML_FEATURE_STORE(
 
 ## Referências
 
-- @hermann2017
-- @oracleinmemoryguide19
-- @dbplyr
+Hermann, J., & Del Balso, M. (2017). Meet Michelangelo: Uber's Machine Learning
+Platform. Uber Engineering Blog.
+<https://www.uber.com/blog/michelangelo-machine-learning-platform/>
+
+Oracle Database In-Memory Guide: Join Groups.
+<https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/>
+
+dbplyr: A dplyr back end for databases.
+<https://dbplyr.tidyverse.org/>
 
 ---
 
-*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

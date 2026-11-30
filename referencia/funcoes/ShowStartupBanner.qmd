@@ -78,8 +78,9 @@ ShowStartupBanner(modelRunConfig)
 
 ## Referências
 
-- @cli
+cli: Helpers for Developing Command Line Interfaces.
+<https://cli.r-lib.org/>
 
 ---
 
-*Gerado a partir de `ShowStartupBanner.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowStartupBanner.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

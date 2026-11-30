@@ -74,8 +74,9 @@ sink(type = "message"); sink(); close(conexaoTrace)
 
 ## Referências
 
-- @rsink
+R Core Team. sink: Send R Output to a File.
+<https://stat.ethz.ch/R-manual/R-devel/library/base/html/sink.html>
 
 ---
 
-*Gerado a partir de `LogNodeRunTraces.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTraces.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

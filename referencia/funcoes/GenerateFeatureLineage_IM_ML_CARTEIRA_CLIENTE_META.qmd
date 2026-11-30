@@ -46,7 +46,7 @@ O indicador `Ve2FunciBanrisul` é `TRUE` quando `COD_FUNCIONARIO` não é nulo e
 caso contrário. Não há agregação por cliente: a tabela de saída tem uma linha por
 registro de `CARTEIRA_CLIENTE_META` no mês de `dataFeature`.
 
-A função segue o contrato comum dos feature groups: registra
+A função segue o contrato comum das lineages: registra
 `on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
 `IM_ML_CARTEIRA_CLIENTE_META_{SUFIXO}`, executa a consulta no Oracle por meio de
 `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela
@@ -73,6 +73,8 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
   `on.exit(TerminateNodeRun())`;
 - remove, se existir, e recria a tabela `IM_ML_CARTEIRA_CLIENTE_META_{SUFIXO}` no
   Oracle.
+- grava o SQL das tabelas geradas em `ML_FEATURE_LINEAGE`, por meio de
+  `Publish_ML_FEATURE_LINEAGE()`.
 
 ## Linhagem de Dados
 
@@ -125,7 +127,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META(
 
 ## Família
 
-**Geração de Feature Groups**
+**Feature Lineage**
 
 - [GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO](GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.qmd)
 - [GenerateFeatureLineage_IM_ML_CARTAO_CREDITO](GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.qmd)
@@ -148,6 +150,7 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META(
 - [GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP](GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.qmd)
 - [GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO](GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.qmd)
 - [GenerateFeatureLineage_IM_ML_USO_DIGITAL](GenerateFeatureLineage_IM_ML_USO_DIGITAL.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
 
 ## Ver também
 
@@ -157,9 +160,12 @@ tabelaFeature <- GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META(
 
 ## Referências
 
-- @oracleinmemoryguide19
-- @dbplyr
+Oracle Database In-Memory Guide.
+<https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/>
+
+dbplyr: A dplyr back end for databases.
+<https://dbplyr.tidyverse.org/>
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -19,8 +19,9 @@ para gerar as predições do horizonte preditivo.
 ## Detalhes
 
 A predição é aplicada sobre a feature store de predição consolidada por
-`BuildPipelinePredictionData()`, com o mesmo preprocessamento usado na modelagem
-(`PrepareModelData()`), e sobre o arquivo do modelo `fileModel` gerado por
+`BuildPipelinePredictionData()`, com o mesmo data preprocessing usado na modelagem e
+as mesmas features do modelo (`selectedFeatures`), por meio de
+`ConsolidatePredictionData()`, e sobre o arquivo do modelo `fileModel` gerado por
 `BuildPipelineModeling()`.
 
 ## Nodes do Pipeline
@@ -28,9 +29,9 @@ A predição é aplicada sobre a feature store de predição consolidada por
 +---------------------+---------------------------------------------------------------+
 | Node                | Descrição, comando e dependências                             |
 +=====================+===============================================================+
-| `predictionData`    | Preprocessamento dos dados de inferência. Comando:            |
-|                     | `PrepareModelData()`. Depende de:                             |
-|                     | `predictionTable_FEATURE_STORE`.                              |
+| `predictionData`    | Data preprocessing dos dados de inferência com as features do |
+|                     | modelo. Comando: `ConsolidatePredictionData()`. Depende de:   |
+|                     | `predictionTable_FEATURE_STORE`, `selectedFeatures`.          |
 +---------------------+---------------------------------------------------------------+
 | `predictionResults` | Inferência das predições do horizonte. Comando:               |
 |                     | `PredictModel()`. Depende de: `fileModel`, `predictionData`.  |
@@ -74,13 +75,14 @@ listPipelinePredicting <- BuildPipelinePrediction()
 ## Ver também
 
 - [BuildPipeline](BuildPipeline.qmd)
-- [PrepareModelData](PrepareModelData.qmd)
+- [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
 - [PredictModel](PredictModel.qmd)
 
 ## Referências
 
-- @targets
+The targets R Package User Manual.
+<https://books.ropensci.org/targets/>
 
 ---
 
-*Gerado a partir de `BuildPipelinePrediction.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePrediction.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

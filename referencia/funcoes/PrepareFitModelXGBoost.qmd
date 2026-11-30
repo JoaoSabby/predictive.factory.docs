@@ -70,7 +70,8 @@ fitXGBoostSet <- PrepareFitModelXGBoost(fitSet = trainingSet, nThreads = 4L)
 - [FitModel](FitModel.qmd)
 - [FitModelLightGBM](FitModelLightGBM.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
-- [PrepareModelData](PrepareModelData.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
 
 ## Ver também
 
@@ -79,9 +80,13 @@ fitXGBoostSet <- PrepareFitModelXGBoost(fitSet = trainingSet, nThreads = 4L)
 
 ## Referências
 
-- @duff1989
-- @matrixpkg
+Duff, I. S., Grimes, R. G., & Lewis, J. G. (1989). Sparse matrix test problems. ACM
+Transactions on Mathematical Software, 15(1), 1-14.
+<https://doi.org/10.1145/62038.62043>
+
+Matrix: Sparse and Dense Matrix Classes and Methods.
+<https://cran.r-project.org/package=Matrix>
 
 ---
 
-*Gerado a partir de `PrepareFitModelXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareFitModelXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

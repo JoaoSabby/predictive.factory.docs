@@ -35,6 +35,11 @@ format:
     include-in-header:
       text: |
         \usepackage{fvextra}
+        % Limita figuras e diagramas a area util da pagina, preservando a proporcao
+        \usepackage[export]{adjustbox}
+        \let\pfIncludeGraphics\includegraphics
+        \renewcommand{\includegraphics}[2][]{\pfIncludeGraphics[#1,max width=\linewidth,max totalheight=0.75\textheight]{#2}}
+        \titlehead{\centering\includegraphics[width=4cm]{images/logo-banrisul-ufrgs.png}}
         \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\footnotesize}
         \setlength{\emergencystretch}{3em}
 ---
@@ -51,13 +56,23 @@ format:
 
 {{< include fundamentos/padroes-normas-conceitos.qmd >}}
 
+{{< include fundamentos/teoria-metodos.qmd >}}
+
+```{=latex}
+\part{Arquitetura e operação}
+```
+
+{{< include arquitetura/fluxo-execucao.qmd >}}
+
+{{< include arquitetura/modelagem-dados.qmd >}}
+
+{{< include arquitetura/contratos-artefatos.qmd >}}
+
+{{< include arquitetura/execucao.qmd >}}
+
 ```{=latex}
 \part{Implementação}
 ```
-
-{{< include implementacao/execucao.qmd >}}
-
-{{< include implementacao/resultados.qmd >}}
 
 # Referência de funções {#referencia-de-funcoes-pdf}
 

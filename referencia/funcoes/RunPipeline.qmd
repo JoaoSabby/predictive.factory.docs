@@ -110,10 +110,17 @@ RunPipeline(
 
 ## Referências
 
-- @landau2021
-- @targets
-- @crew
+Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
+pipeline toolkit for reproducibility and high-performance computing. Journal of Open
+Source Software, 6(57), 2959.
+<https://doi.org/10.21105/joss.02959>
+
+The targets R Package User Manual.
+<https://books.ropensci.org/targets/>
+
+crew: A Distributed Worker Launcher Framework.
+<https://wlandau.github.io/crew/>
 
 ---
 
-*Gerado a partir de `RunPipeline.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RunPipeline.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

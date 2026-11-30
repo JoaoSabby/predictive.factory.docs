@@ -1,9 +1,10 @@
 ---
-title: "predictive.factory"
-subtitle: "Documentação técnica, arquitetura e guias interativos"
-author: "João Batista Gonçalves de Brito"
 toc: false
+number-sections: false
 ---
+
+# predictive.factory {.unnumbered}
+
 
 {{< include _capa.qmd >}}
 
@@ -13,7 +14,11 @@ toc: false
 
 ::: {.pf-resumo}
 <!-- Apresentação do projeto em um parágrafo. -->
-Espaço reservado para a apresentação da Fábrica Preditiva.
+A Predictive Factory é o motor que transforma o framework de customer churn prediction de
+@brito2024 em um pipeline corporativo de Machine Learning. A partir de uma data de
+referência, ela gera as features no Oracle Database, treina e avalia um modelo XGBoost para
+cada target e publica as predições, os artefatos e a lineage de cada execução. Este guia
+reúne os fundamentos, a arquitetura e a referência de todas as funções do projeto.
 :::
 
 ## Estrutura do documento
@@ -33,15 +38,15 @@ Contexto, objetivos e organização do documento.
 
 #### [Fundamentos, teoria e métodos](fundamentos/padroes-normas-conceitos.qmd)
 
-Padrões, normas e conceitos que orientam a Predictive Factory.
+Padrões, normas e conceitos, e os métodos de Machine Learning com componentes interativos.
 :::
 
 ::: {.pf-card}
 <i class="bi bi-gear-wide-connected"></i>
 
-#### [Implementação](implementacao/execucao.qmd)
+#### [Arquitetura e operação](arquitetura/fluxo-execucao.qmd)
 
-Execução do pipeline, resultados e referência de funções.
+Fluxo de execução, modelagem de dados, contratos de artefatos e execução do pipeline.
 :::
 
 ::: {.pf-card}
@@ -49,7 +54,7 @@ Execução do pipeline, resultados e referência de funções.
 
 #### [Referência de funções](referencia/index.qmd)
 
-Uma página por função, gerada pela `RenderRoxygenToQuarto`, na ordem do pipeline.
+Implementação: uma página por função, gerada pela `RenderRoxygenToQuarto`, na ordem do pipeline.
 :::
 
 ::: {.pf-card}

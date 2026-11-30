@@ -24,8 +24,8 @@ book:
   bread-crumbs: true
   sidebar:
     style: floating
-    logo: images/icon.png
-    logo-alt: "predictive.factory: página inicial"
+    logo: images/logo-banrisul-ufrgs.png
+    logo-alt: "Banrisul e UFRGS: página inicial do predictive.factory"
     collapse-level: 1
   page-footer:
     left: "predictive.factory · Documentação técnica"
@@ -37,10 +37,15 @@ book:
     - part: "Fundamentos, teoria e métodos"
       chapters:
         - fundamentos/padroes-normas-conceitos.qmd
+        - fundamentos/teoria-metodos.qmd
+    - part: "Arquitetura e operação"
+      chapters:
+        - arquitetura/fluxo-execucao.qmd
+        - arquitetura/modelagem-dados.qmd
+        - arquitetura/contratos-artefatos.qmd
+        - arquitetura/execucao.qmd
     - part: "Implementação"
       chapters:
-        - implementacao/execucao.qmd
-        - implementacao/resultados.qmd
         - referencia/index.qmd
         # >>> funcoes: lista gerada por scripts/funcoes.R
         - referencia/funcoes/DefineOptions.qmd
@@ -57,6 +62,7 @@ book:
         - referencia/funcoes/BuildPipelineModeling.qmd
         - referencia/funcoes/BuildPipelinePredictionData.qmd
         - referencia/funcoes/BuildPipelinePrediction.qmd
+        - referencia/funcoes/BuildPipelinePublication.qmd
         - referencia/funcoes/BuildPipelineFinish.qmd
         - referencia/funcoes/InitializeNodeRun.qmd
         - referencia/funcoes/LogNodeRun.qmd
@@ -89,8 +95,10 @@ book:
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.qmd
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.qmd
         - referencia/funcoes/Generate_IM_ML_FEATURE_STORE.qmd
+        - referencia/funcoes/Generate_TARGET.qmd
         - referencia/funcoes/ConsolidateHistoricalData.qmd
-        - referencia/funcoes/PrepareModelData.qmd
+        - referencia/funcoes/PreprocessFeatures.qmd
+        - referencia/funcoes/SelectFeatures.qmd
         - referencia/funcoes/TuneModel.qmd
         - referencia/funcoes/TuneModelInitialGrid.qmd
         - referencia/funcoes/TuneModelBoundsXGBoost.qmd
@@ -107,26 +115,29 @@ book:
         - referencia/funcoes/EvaluateModel.qmd
         - referencia/funcoes/PredictModelXGBoost.qmd
         - referencia/funcoes/EstimateBinaryPerformance.qmd
-        - referencia/funcoes/PredictModel.qmd
-        - referencia/funcoes/AddColumn_TARGET_PROB_LEVEL.qmd
-        - referencia/funcoes/BuildPipelinePublication.qmd
         - referencia/funcoes/ConsolidatePredictionData.qmd
-        - referencia/funcoes/CreateTable_IM_ML_FEATURE_CATALOG.qmd
+        - referencia/funcoes/PredictModel.qmd
+        - referencia/funcoes/DuckdbCreateTableFromOracle.qmd
+        - referencia/funcoes/Publish_ML_LIBRARY.qmd
+        - referencia/funcoes/Publish_ML_FEATURE_GENERATION.qmd
+        - referencia/funcoes/Publish_ML_FEATURE_LINEAGE.qmd
+        - referencia/funcoes/Publish_ML_FEATURE_STORE.qmd
+        - referencia/funcoes/Publish_ML_MODEL_REGISTRY.qmd
+        - referencia/funcoes/Publish_ML_MODEL_TARGET.qmd
+        - referencia/funcoes/Publish_ML_MODEL_ARTIFACT.qmd
+        - referencia/funcoes/Publish_ML_MODEL_PREDICTION.qmd
         - referencia/funcoes/LoadArtifact.qmd
         - referencia/funcoes/PersistArtifact.qmd
         - referencia/funcoes/PrepareFitModelXGBoost.qmd
         - referencia/funcoes/PrepareTuneModelFoldsXGBoost.qmd
         - referencia/funcoes/PrepareTuneModelFoldXGBoost.qmd
         - referencia/funcoes/PrepareTuneModelFoldsLightGBM.qmd
-        - referencia/funcoes/Publish_ML_FEATURE_STORE.qmd
-        - referencia/funcoes/Publish_ML_MODEL_REGISTRY.qmd
         - referencia/funcoes/RenderRoxygenToQuarto.qmd
         # <<< funcoes
   appendices:
     - apendices/referencias.qmd
     - apendices/glossario.qmd
     - apendices/recursos-interativos.qmd
-    - apendices/todo.qmd
 
 format:
   html:
@@ -141,7 +152,7 @@ format:
     toc-depth: 3
     toc-expand: 2
     toc-title: "Nesta página"
-    number-sections: false
+    number-sections: true
     # MathML: as formulas sao desenhadas pelo proprio navegador, sem MathJax e sem internet
     html-math-method: mathml
     code-copy: true

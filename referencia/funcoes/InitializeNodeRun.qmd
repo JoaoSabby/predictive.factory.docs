@@ -64,9 +64,12 @@ InitializeNodeRun()
 
 ## Referências
 
-- @tarchetypes
-- @dbi
+tarchetypes: Archetypes for Targets.
+<https://docs.ropensci.org/tarchetypes/>
+
+DBI: R Database Interface.
+<https://dbi.r-dbi.org/>
 
 ---
 
-*Gerado a partir de `InitializeNodeRun.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `InitializeNodeRun.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

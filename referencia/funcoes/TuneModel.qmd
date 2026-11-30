@@ -14,7 +14,7 @@ TuneModel(trainingSet)
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Executa a otimização bayesiana de hiperparâmetros do XGBoost, avaliando cada candidato
-pela média da área sob a curva precisão-recall em validação cruzada estratificada, e
+pela média da área sob a curva precisão-recall em cross-validation estratificada, e
 retorna o melhor conjunto já convertido para a escala do modelo.
 
 ## Parâmetros
@@ -104,7 +104,7 @@ hyperParams$results
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
@@ -126,12 +126,24 @@ hyperParams$results
 
 ## Referências
 
-- @mockus1975
-- @jones1998
-- @snoek2012
-- @shahriari2016
-- @rbayesopt
+Mockus, J. (1975). On Bayesian methods for seeking the extremum. Optimization
+Techniques IFIP Technical Conference, 400-404.
+
+Jones, D. R., Schonlau, M., & Welch, W. J. (1998). Efficient global optimization of
+expensive black-box functions. Journal of Global Optimization, 13(4), 455-492.
+<https://doi.org/10.1023/A:1008306431147>
+
+Snoek, J., Larochelle, H., & Adams, R. P. (2012). Practical Bayesian optimization of
+machine learning algorithms. Advances in Neural Information Processing Systems 25.
+
+Shahriari, B., Swersky, K., Wang, Z., Adams, R. P., & de Freitas, N. (2016). Taking the
+human out of the loop: A review of Bayesian optimization. Proceedings of the IEEE,
+104(1), 148-175.
+<https://doi.org/10.1109/JPROC.2015.2494218>
+
+rBayesianOptimization: Bayesian Optimization of Hyperparameters.
+<https://cran.r-project.org/package=rBayesianOptimization>
 
 ---
 
-*Gerado a partir de `TuneModel.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModel.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

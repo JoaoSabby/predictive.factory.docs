@@ -64,7 +64,7 @@ performanceResult <- TuneModelEvaluateXGBoost(
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
@@ -84,9 +84,14 @@ performanceResult <- TuneModelEvaluateXGBoost(
 
 ## Referências
 
-- @davis2006
-- @prechelt1998
+Davis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC
+curves. Proceedings of the 23rd ICML, 233-240.
+<https://doi.org/10.1145/1143844.1143874>
+
+Prechelt, L. (1998). Early stopping: but when? Neural Networks: Tricks of the Trade,
+Lecture Notes in Computer Science, 1524, 55-69.
+<https://doi.org/10.1007/3-540-49430-8_3>
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

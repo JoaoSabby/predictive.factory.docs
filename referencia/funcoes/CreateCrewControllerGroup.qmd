@@ -14,7 +14,7 @@ CreateCrewControllerGroup()
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Cria o grupo de controladores `crew` usado pelo pipeline `targets`: um controlador de
-contingência com um worker e um controlador dedicado à geração dos feature groups.
+contingência com um worker e um controlador dedicado à geração das lineages.
 
 ## Detalhes
 
@@ -72,9 +72,12 @@ targets::tar_option_set(controller = crewControllerGroup)
 
 ## Referências
 
-- @crew
-- @targets
+Landau, W. M. crew: A Distributed Worker Launcher Framework.
+<https://wlandau.github.io/crew/>
+
+The targets R Package User Manual: Distributed computing.
+<https://books.ropensci.org/targets/crew.html>
 
 ---
 
-*Gerado a partir de `CreateCrewControllerGroup.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateCrewControllerGroup.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

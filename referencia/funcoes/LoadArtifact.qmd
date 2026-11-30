@@ -78,10 +78,16 @@ dadosTreino <- LoadArtifact(
 
 ## Referências
 
-- @raasveldt2019
-- @parquet
-- @qs2
+Raasveldt, M., & Mühleisen, H. (2019). DuckDB: an Embeddable Analytical Database.
+Proceedings of the 2019 International Conference on Management of Data, 1981-1984.
+<https://doi.org/10.1145/3299869.3320212>
+
+Apache Parquet Documentation.
+<https://parquet.apache.org/docs/>
+
+qs2: Efficient Serialization of R Objects.
+<https://cran.r-project.org/package=qs2>
 
 ---
 
-*Gerado a partir de `LoadArtifact.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadArtifact.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

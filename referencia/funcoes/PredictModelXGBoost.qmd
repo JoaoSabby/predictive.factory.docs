@@ -73,7 +73,6 @@ predictionData <- PredictModelXGBoost(
 
 **Avaliação do Modelo**
 
-- [AddColumn_TARGET_PROB_LEVEL](AddColumn_TARGET_PROB_LEVEL.qmd)
 - [EstimateBinaryPerformance](EstimateBinaryPerformance.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
 - [PredictModel](PredictModel.qmd)
@@ -87,9 +86,14 @@ predictionData <- PredictModelXGBoost(
 
 ## Referências
 
-- @chen2016
-- @friedman2001
+Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings
+of the 22nd ACM SIGKDD, 785-794.
+<https://doi.org/10.1145/2939672.2939785>
+
+Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The
+Annals of Statistics, 29(5), 1189-1232.
+<https://doi.org/10.1214/aos/1013203451>
 
 ---
 
-*Gerado a partir de `PredictModelXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

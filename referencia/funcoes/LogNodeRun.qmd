@@ -105,10 +105,16 @@ resultado <- LogNodeRun(
 
 ## Referências
 
-- @sigelman2010
-- @tarchetypes
-- @autometric
+Sigelman, B. H., Barroso, L. A., Burrows, M., et al. (2010). Dapper, a Large-Scale
+Distributed Systems Tracing Infrastructure. Google Technical Report dapper-2010-1.
+<https://research.google/pubs/pub36356/>
+
+tarchetypes: Target hooks.
+<https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html>
+
+autometric: Background Resource Logging.
+<https://wlandau.github.io/autometric/>
 
 ---
 
-*Gerado a partir de `LogNodeRun.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRun.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

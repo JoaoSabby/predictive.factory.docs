@@ -14,48 +14,49 @@ BuildPipelinePredictionData()
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Cria os nodes de feature engineering da base de predição: verificação da feature
-store, definição dos clientes válidos, geração de cada feature group e consolidação na
-feature store de predição.
+store, definição dos clientes válidos, geração de cada lineage de features e
+consolidação na feature store de predição.
 
 ## Detalhes
 
 Segue a mesma estrutura de `BuildPipelineHistoricalData()`, com sufixo de tabela
-`"PREDICAO"` e datas de predição. Os feature groups são descobertos por `ls(pattern =
-"^GenerateFeatureLineage_IM_ML_")` e mapeados por `tar_map()` em nodes
-`predictionFeatureGroupTable_{GRUPO}`.
+`"PREDICAO"` e datas de predição. As lineages são descobertas por `ls(pattern =
+"^GenerateFeatureLineage_IM_ML_")` e mapeadas por `tar_map()` em nodes
+`predictionLineageTable_{X}`. O comando de cada node referencia
+`featureGenerationPredicao`, que registra a geração de features antes das lineages.
 
 Diferenças em relação ao pipeline de treino:
 
 - a definição dos clientes válidos também usa `tar_skip()` e recebe `featureProcessed =
   featureStoreProcessedPredicao`;
-- os feature groups de predição não definem o controlador `crew` dedicado e usam o
+- as lineages de predição não definem o controlador `crew` dedicado e usam o
   controlador padrão de `_targets.R`;
 - o node de consolidação não define `deployment = "worker"`;
-- não há geração de alvo, pois o alvo de predição ainda não é observado.
+- não há geração de target, pois o evento de predição ainda não é observado.
 
 ## Nodes do Pipeline
 
-+---------------------------------------+---------------------------------------------+
-| Node                                  | Descrição, comando e dependências           |
-+=======================================+=============================================+
-| `featureStoreProcessedPredicao`       | Verifica a feature store de predição.       |
-|                                       | Comando: `CheckFeatureStoreExists()`.       |
-|                                       | Depende de: `pipelineBegin`.                |
-+---------------------------------------+---------------------------------------------+
-| `tabelaClientesValidosPredicao`       | Define os clientes válidos de predição.     |
-|                                       | Comando: `DefineValidCustomers()`. Depende  |
-|                                       | de: `featureStoreProcessedPredicao`.        |
-+---------------------------------------+---------------------------------------------+
-| `predictionFeatureGroupTable_{GRUPO}` | Gera cada feature group de predição.        |
-|                                       | Comando:                                    |
-|                                       | `GenerateFeatureLineage_IM_ML_{GRUPO}()`.   |
-|                                       | Depende de:                                 |
-|                                       | `tabelaClientesValidosPredicao`.            |
-+---------------------------------------+---------------------------------------------+
-| `predictionTable_FEATURE_STORE`       | Consolida `IM_ML_FEATURE_STORE_PREDICAO`.   |
-|                                       | Comando: `Generate_IM_ML_FEATURE_STORE()`.  |
-|                                       | Depende de: feature groups de predição.     |
-+---------------------------------------+---------------------------------------------+
++---------------------------------+---------------------------------------------------+
+| Node                            | Descrição, comando e dependências                 |
++=================================+===================================================+
+| `featureStoreProcessedPredicao` | Verifica a feature store de predição. Comando:    |
+|                                 | `CheckFeatureStoreExists()`. Depende de:          |
+|                                 | `pipelineBegin`.                                  |
++---------------------------------+---------------------------------------------------+
+| `tabelaClientesValidosPredicao` | Define os clientes válidos de predição. Comando:  |
+|                                 | `DefineValidCustomers()`. Depende de:             |
+|                                 | `featureStoreProcessedPredicao`.                  |
++---------------------------------+---------------------------------------------------+
+| `predictionLineageTable_{X}`    | Gera cada lineage de predição e grava o seu SQL   |
+|                                 | em `ML_FEATURE_LINEAGE`. Comando:                 |
+|                                 | `GenerateFeatureLineage_IM_ML_{X}()`. Depende de: |
+|                                 | `tabelaClientesValidosPredicao`,                  |
+|                                 | `featureGenerationPredicao`.                      |
++---------------------------------+---------------------------------------------------+
+| `predictionTable_FEATURE_STORE` | Consolida `IM_ML_FEATURE_STORE_PREDICAO`.         |
+|                                 | Comando: `Generate_IM_ML_FEATURE_STORE()`.        |
+|                                 | Depende de: lineages de predição.                 |
++---------------------------------+---------------------------------------------------+
 
 ## Ciclo de Vida
 
@@ -101,8 +102,9 @@ listPipelinePredictingData <- BuildPipelinePredictionData()
 
 ## Referências
 
-- @tarchetypes
+tarchetypes: Static branching with tar_map.
+<https://docs.ropensci.org/tarchetypes/reference/tar_map.html>
 
 ---
 
-*Gerado a partir de `BuildPipelinePredictionData.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePredictionData.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

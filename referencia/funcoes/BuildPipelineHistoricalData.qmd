@@ -14,58 +14,63 @@ BuildPipelineHistoricalData()
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Cria os nodes de feature engineering da base de treino: verificação da feature store,
-definição dos clientes válidos, geração de cada feature group, consolidação na feature
-store de treino, geração do alvo e consolidação dos dados históricos.
+definição dos clientes válidos, geração de cada lineage de features, consolidação na
+feature store de treino, geração do target e consolidação dos dados históricos.
 
 ## Detalhes
 
-Os feature groups são descobertos dinamicamente: `tar_map()` cria um node para cada
-função do ambiente global cujo nome começa com `GenerateFeatureLineage_IM_ML_`. O nome
-de cada node é `trainingFeatureGroupTable_{GRUPO}`, em que `{GRUPO}` é o sufixo da
-função (por exemplo, `RFM`). Assim, um novo feature group passa a fazer parte do
-pipeline apenas pela criação da função correspondente em `Funcoes/`.
+As lineages são descobertas dinamicamente: `tar_map()` cria um node para cada função do
+ambiente global cujo nome começa com `GenerateFeatureLineage_IM_ML_`. O nome de cada
+node é `trainingLineageTable_{X}`, em que `{X}` é o sufixo da função (por exemplo,
+`RFM`). Assim, uma nova lineage passa a fazer parte do pipeline apenas pela criação da
+função correspondente em `Funcoes/`.
+
+Cada lineage grava a sua consulta SQL em `ML_FEATURE_LINEAGE` por meio de
+`Publish_ML_FEATURE_LINEAGE()`. Por isso, o comando de cada node referencia
+`featureGenerationTreino`, node de `BuildPipelinePublication()` que registra a geração
+de features em `ML_FEATURE_GENERATION` antes das lineages.
 
 Os nodes de geração usam `tar_skip()` com `skip = featureStoreProcessedTreino`:
 quando a feature store de treino já existe, a geração é ignorada. Todos os nodes usam
-`deployment = "worker"`, e os feature groups usam o controlador `crew`
+`deployment = "worker"`, e as lineages usam o controlador `crew`
 `GenerateFeatureLineage`.
 
 ::: {.callout-note}
 <i class="fa-solid fa-link"></i> **Dependência Externa:**
-`GenerateTarget()` não pertence ao predictive.factory: deve ser definida pelo projeto
-cliente (por exemplo, `predictive.desercao/Funcoes`).
+`Generate_TARGET()` não pertence ao predictive.factory: é definida por cada projeto
+preditivo (por exemplo, `gpc.predictive.of_inflow/Funcoes`).
 :::
 
 ## Nodes do Pipeline
 
-+-------------------------------------+-----------------------------------------------+
-| Node                                | Descrição, comando e dependências             |
-+=====================================+===============================================+
-| `featureStoreProcessedTreino`       | Verifica a feature store de treino. Comando:  |
-|                                     | `CheckFeatureStoreExists()`. Depende de:      |
-|                                     | `pipelineBegin`.                              |
-+-------------------------------------+-----------------------------------------------+
-| `tabelaClientesValidosTreino`       | Define os clientes válidos de treino.         |
-|                                     | Comando: `DefineValidCustomers()`. Depende    |
-|                                     | de: configuração.                             |
-+-------------------------------------+-----------------------------------------------+
-| `trainingFeatureGroupTable_{GRUPO}` | Gera cada feature group de treino. Comando:   |
-|                                     | `GenerateFeatureLineage_IM_ML_{GRUPO}()`.     |
-|                                     | Depende de: `tabelaClientesValidosTreino`.    |
-+-------------------------------------+-----------------------------------------------+
-| `modelingTable_FEATURE_STORE`       | Consolida `IM_ML_FEATURE_STORE_TREINO`.       |
-|                                     | Comando: `Generate_IM_ML_FEATURE_STORE()`.    |
-|                                     | Depende de: feature groups de treino.         |
-+-------------------------------------+-----------------------------------------------+
-| `table_TARGET`                      | Gera o alvo de treino. Comando:               |
-|                                     | `GenerateTarget()`. Depende de:               |
-|                                     | `tabelaClientesValidosTreino`.                |
-+-------------------------------------+-----------------------------------------------+
-| `historicalData`                    | Consolida preditores e alvo. Comando:         |
-|                                     | `ConsolidateHistoricalData()`. Depende de:    |
-|                                     | `table_TARGET`,                               |
-|                                     | `modelingTable_FEATURE_STORE`.                |
-+-------------------------------------+-----------------------------------------------+
++-------------------------------+-----------------------------------------------------+
+| Node                          | Descrição, comando e dependências                   |
++===============================+=====================================================+
+| `featureStoreProcessedTreino` | Verifica a feature store de treino. Comando:        |
+|                               | `CheckFeatureStoreExists()`. Depende de:            |
+|                               | `pipelineBegin`.                                    |
++-------------------------------+-----------------------------------------------------+
+| `tabelaClientesValidosTreino` | Define os clientes válidos de treino. Comando:      |
+|                               | `DefineValidCustomers()`. Depende de: configuração. |
++-------------------------------+-----------------------------------------------------+
+| `trainingLineageTable_{X}`    | Gera cada lineage de treino e grava o seu SQL em    |
+|                               | `ML_FEATURE_LINEAGE`. Comando:                      |
+|                               | `GenerateFeatureLineage_IM_ML_{X}()`. Depende de:   |
+|                               | `tabelaClientesValidosTreino`,                      |
+|                               | `featureGenerationTreino`.                          |
++-------------------------------+-----------------------------------------------------+
+| `modelingTable_FEATURE_STORE` | Consolida `IM_ML_FEATURE_STORE_TREINO`. Comando:    |
+|                               | `Generate_IM_ML_FEATURE_STORE()`. Depende de:       |
+|                               | lineages de treino.                                 |
++-------------------------------+-----------------------------------------------------+
+| `table_TARGET`                | Gera o target de treino. Comando:                   |
+|                               | `Generate_TARGET()`. Depende de:                    |
+|                               | `tabelaClientesValidosTreino`.                      |
++-------------------------------+-----------------------------------------------------+
+| `historicalData`              | Consolida features e target. Comando:               |
+|                               | `ConsolidateHistoricalData()`. Depende de:          |
+|                               | `table_TARGET`, `modelingTable_FEATURE_STORE`.      |
++-------------------------------+-----------------------------------------------------+
 
 Nenhum node informa `format`; vale o padrão `"qs"` de `_targets.R`.
 
@@ -117,9 +122,14 @@ listPipelineTrainingData <- BuildPipelineHistoricalData()
 
 ## Referências
 
-- @landau2021
-- @tarchetypes
+Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
+pipeline toolkit for reproducibility and high-performance computing. Journal of Open
+Source Software, 6(57), 2959.
+<https://doi.org/10.21105/joss.02959>
+
+tarchetypes: Static branching with tar_map.
+<https://docs.ropensci.org/tarchetypes/reference/tar_map.html>
 
 ---
 
-*Gerado a partir de `BuildPipelineHistoricalData.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineHistoricalData.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

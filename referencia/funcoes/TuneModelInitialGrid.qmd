@@ -1,6 +1,6 @@
 ---
 title: "TuneModelInitialGrid"
-subtitle: "Recuperar a Grade Inicial da Otimização de Hiperparâmetros"
+subtitle: "Recuperar a Grade Inicial da Hyperparameter Tuning"
 ---
 
 ## Uso
@@ -47,7 +47,7 @@ TuneModelInitialGrid(dataReferencia = "2025-10-01")
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
@@ -66,8 +66,11 @@ TuneModelInitialGrid(dataReferencia = "2025-10-01")
 
 ## Referências
 
-- @feurer2015
+Feurer, M., Springenberg, J. T., & Hutter, F. (2015). Initializing Bayesian
+hyperparameter optimization via meta-learning. Proceedings of the AAAI Conference on
+Artificial Intelligence, 29(1).
+<https://doi.org/10.1609/aaai.v29i1.9354>
 
 ---
 
-*Gerado a partir de `TuneModelInitialGrid.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelInitialGrid.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

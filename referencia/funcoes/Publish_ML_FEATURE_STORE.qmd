@@ -1,61 +1,40 @@
 ---
 title: "Publish_ML_FEATURE_STORE"
-subtitle: "Publicar a Feature Store In-Memory na Tabela Persistente"
+subtitle: "Publicar a Feature Store no DuckDB"
 ---
 
 ## Uso
 
 ```r
-Publish_ML_FEATURE_STORE(
-  dataFeature,
-  janelaAgregacao,
-  janelaHistorico,
-  dataAgregacaoInicial,
-  dataAgregacaoFinal,
-  dataHistoricaInicial,
-  dataHistoricaFinal
-)
+Publish_ML_FEATURE_STORE(table_FEATURE_STORE, featureGeneration)
 ```
 
 ## Descrição
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Acrescenta os registros da feature store in-memory à tabela persistente
-`ML_FEATURE_STORE` e, em seguida, remove da memória do Oracle as tabelas com prefixo
-`IM_ML_`.
+Copia a feature store in-memory do Oracle (`IM_ML_FEATURE_STORE_{SUFIXO}`) para a tabela
+`ML_FEATURE_STORE` do DuckDB, com o identificador da geração de features. É executada
+logo após a consolidação da feature store, antes do data preprocessing.
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
-| `dataFeature` | Data de referência dos preditores. Não utilizada no corpo da função. |
-| `janelaAgregacao` | Inteiro com a janela de agregação. Não utilizado no corpo da função. |
-| `janelaHistorico` | Inteiro com a janela histórica. Não utilizado no corpo da função. |
-| `dataAgregacaoInicial` | Data inicial da janela de agregação. Não utilizada no corpo da função. |
-| `dataAgregacaoFinal` | Data final da janela de agregação. Não utilizada no corpo da função. |
-| `dataHistoricaInicial` | Data inicial da janela histórica. Não utilizada no corpo da função. |
-| `dataHistoricaFinal` | Data final da janela histórica. Não utilizada no corpo da função. |
+| `table_FEATURE_STORE` | Nome da feature store in-memory no Oracle, produzido por `Generate_IM_ML_FEATURE_STORE()`. |
+| `featureGeneration` | Inteiro com `ID_ML_FEATURE_GENERATION`, produzido por `Publish_ML_FEATURE_GENERATION()`. |
 
 ## Detalhes
 
-A cópia é feita por `DbAppendFromTable()`, que cria a tabela de destino quando ela não
-existe ou acrescenta os registros, com índice nas colunas `SEQUENCIA_CLIENTE`,
-`DATA_REFERENCIA`, `JANELA_AGREGACAO` e `JANELA_HISTORICO`.
+A cópia é feita dentro do DuckDB, do catálogo `O` (Oracle) para o catálogo `Q` (Quack).
+As colunas são associadas pelo nome; quando a coluna `DATA_REFERENCIA` não existe na
+origem, é usada `DATA_REFERENCIA_FEATURE`, e a data é gravada no primeiro dia do mês. As
+colunas de `ML_FEATURE_STORE` ausentes na origem recebem nulo e são informadas no
+console. Os registros anteriores da mesma geração são substituídos, o que torna a
+gravação idempotente.
 
-::: {.callout-important}
-<i class="fa-solid fa-circle-exclamation"></i> **Implementação Incompleta:**
-O nome da tabela de origem é montado com a variável `sufixo`, que não é argumento da
-função. Sem um objeto `sufixo` no ambiente de chamada, a execução termina com erro.
-Nenhum dos sete argumentos é usado no corpo da função, e a função não é chamada por
-nenhum pipeline do projeto.
-:::
-
-::: {.callout-warning}
-<i class="fa-solid fa-triangle-exclamation"></i> **Limpeza Ampla:**
-`DbCleanTablesMemory(prefixoTabelas = "IM_ML_")` remove todas as tabelas in-memory com
-prefixo `IM_ML_`, inclusive feature groups e feature stores de outras execuções.
-:::
+As features são publicadas antes do one-hot encoding e da feature selection, para que
+fiquem disponíveis a outros modelos e análises com os valores originais.
 
 ## Ciclo de Vida
 
@@ -64,43 +43,19 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 
 ## Efeitos Colaterais
 
-- cria ou acrescenta registros na tabela `ML_FEATURE_STORE`;
-- remove do Oracle as tabelas com prefixo `IM_ML_`.
-
-## Linhagem de Dados
-
-+---------------------+---------------------------------------------------------------+
-| Elemento            | Valor                                                         |
-+=====================+===============================================================+
-| Tabelas de origem   | `IM_ML_FEATURE_STORE_{SUFIXO}`                                |
-+---------------------+---------------------------------------------------------------+
-| Filtro de período   | nenhum                                                        |
-+---------------------+---------------------------------------------------------------+
-| Chave de junção     | nenhuma; índice em `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA`,    |
-|                     | `JANELA_AGREGACAO`, `JANELA_HISTORICO`                        |
-+---------------------+---------------------------------------------------------------+
-| Tabelas temporárias | nenhuma                                                       |
-+---------------------+---------------------------------------------------------------+
-| Tabela de saída     | `ML_FEATURE_STORE`                                            |
-+---------------------+---------------------------------------------------------------+
+- remove e insere os registros da geração em `ML_FEATURE_STORE` no DuckDB;
+- escreve no console as colunas ausentes na origem.
 
 ## Retorno
 
-`TRUE` invisível.
+Número de registros gravados, invisível.
 
 ## Exemplos
 
 ```r
-# Requer o objeto sufixo no ambiente de chamada
-sufixo <- "TREINO"
 Publish_ML_FEATURE_STORE(
-  dataFeature = "2025-10-01",
-  janelaAgregacao = 6L,
-  janelaHistorico = 36L,
-  dataAgregacaoInicial = "2025-05-01",
-  dataAgregacaoFinal = "2025-10-31",
-  dataHistoricaInicial = "2022-11-01",
-  dataHistoricaFinal = "2025-10-31"
+  table_FEATURE_STORE = "IM_ML_FEATURE_STORE_TREINO",
+  featureGeneration = featureGenerationTreino
 )
 ```
 
@@ -108,18 +63,27 @@ Publish_ML_FEATURE_STORE(
 
 **Publicação do Modelo**
 
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_LIBRARY](Publish_ML_LIBRARY.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
 
 ## Ver também
 
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
 - [BuildPipelinePublication](BuildPipelinePublication.qmd)
 
 ## Referências
 
-- @oracleinmemoryguide19
+Hermann, J., & Del Balso, M. (2017). Meet Michelangelo: Uber's Machine Learning Platform.
+<https://www.uber.com/blog/michelangelo-machine-learning-platform/>
+
+DuckDB. *INSERT Statement*.
+<https://duckdb.org/docs/sql/statements/insert>
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

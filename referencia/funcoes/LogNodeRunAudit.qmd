@@ -128,8 +128,10 @@ LogNodeRunAudit(
 
 ## Referências
 
-- @rfc4180
+RFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files, usado
+como referência para arquivos delimitados.
+<https://www.rfc-editor.org/rfc/rfc4180>
 
 ---
 
-*Gerado a partir de `LogNodeRunAudit.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunAudit.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

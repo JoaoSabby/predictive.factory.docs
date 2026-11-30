@@ -1,0 +1,306 @@
+# Teoria e métodos {#sec-teoria-metodos}
+
+<!--
+Sintese de Brito et al. (2024) adaptada ao que foi implementado no predictive.factory.
+Os componentes interativos ficam em _interativos/ e sao incluidos com caminho relativo.
+-->
+
+A Predictive Factory é a adequação de uma pesquisa científica ao ambiente corporativo. O
+método de referência é o framework de customer churn prediction proposto e validado por
+@brito2024 com dados de um grande banco do Rio Grande do Sul: mais de 3 milhões de
+clientes e cerca de 170 milhões de transações em 36 meses. O artigo mostrou que o ganho
+de desempenho não depende apenas do algoritmo de classificação, mas sobretudo da
+preparação dos dados: feature engineering orientada pelo comportamento do cliente e
+imbalanced data treatment antes do treino do modelo.
+
+Este capítulo apresenta os métodos do artigo na ordem em que o pipeline os executa e
+indica, em cada etapa, como eles foram adaptados para produção. Os componentes
+interativos permitem experimentar cada conceito com dados sintéticos.
+
+## Da pesquisa ao ambiente corporativo {#sec-pesquisa-producao}
+
+Uma pesquisa precisa demonstrar que o método funciona; um sistema corporativo precisa
+executá-lo todo mês, no prazo, com rastreabilidade e para mais de um target. A
+@tbl-artigo-implementacao resume as decisões tomadas nessa passagem.
+
+: Do artigo à implementação {#tbl-artigo-implementacao tbl-colwidths="[22,39,39]"}
+
+| Dimensão | @brito2024 | predictive.factory |
+|:---|:---|:---|
+| Problema | Churn de clientes pessoa física | Três targets binários: deserção (`DESERCAO`), entrada de consentimento de Open Finance (`OF_INFLOW`) e saída (`OF_OUTFLOW`) |
+| Feature engineering | RFM agregado e RFM por categoria de produto (RFM/P) | 22 lineages de features geradas no Oracle Database e consolidadas na feature store |
+| Janelas temporais | 36 meses de histórico; mediana dos últimos 6 períodos | `LANDMARK_WINDOW` de 36 meses, `SUMMARY_WINDOW` de 6 meses e horizonte preditivo de 3 meses, parametrizáveis |
+| Imbalanced data treatment | ADASYN seguido de NearMiss | ADASYN com NearMiss (`sbyadanear`) ou random undersampling, escolhido por opção; aplicado só na base de treino |
+| Feature selection | Não aplicada | Filtros não supervisionados de zero variance, near-zero variance e correlation, calculados só no treino |
+| Algoritmos | XGBoost e elastic net | XGBoost; LightGBM preparado como alternativa |
+| Hyperparameter tuning | Bayesian optimization, 10-fold cross-validation, PR-AUC | Bayesian optimization, 5-fold cross-validation estratificada, PR-AUC |
+| Validação final | 100-fold cross-validation | Holdout estratificado de 10%, por decisão do cliente em razão do tempo de processamento |
+| Saída | Métricas de desempenho | Probabilidade, classe, faixa de risco (verde, amarela e vermelha) e artefatos registrados |
+
+O fluxo completo, do dado bruto à predição, está na @fig-framework. As fases do artigo
+(preprocessing e model training and testing) foram mantidas; a implementação acrescenta a
+fase de geração das features e a de publicação dos resultados.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-framework
+%%| fig-cap: "Framework de Brito et al. (2024) adaptado ao predictive.factory"
+flowchart TB
+  subgraph G["Geração dos dados"]
+    direction LR
+    A["22 lineages<br/>de features"] --> B["Feature store"]
+    T["Target"] --> C["Consolidação"]
+    B --> C
+  end
+  subgraph P["Preprocessing"]
+    direction LR
+    D["Missing values imputation<br/>e one-hot encoding"] --> E["Split treino e holdout<br/>90% e 10%"]
+    E --> F["Feature selection<br/>filtros"]
+  end
+  subgraph M["Model training and testing"]
+    direction LR
+    H["Bayesian optimization<br/>5-fold CV"] --> I["Ajuste final<br/>XGBoost"]
+    I --> J["Avaliação<br/>no holdout"]
+  end
+  subgraph O["Predição e publicação"]
+    direction LR
+    K["Predição<br/>mesmas features"] --> L["Faixa de risco<br/>e registro"]
+  end
+  G --> P
+  P --> M
+  M --> O
+
+  classDef dados fill:#e6f6f3,stroke:#2c7a7b,color:#1d4044
+  classDef prep fill:#e8f1fb,stroke:#2b6cb0,color:#1a365d
+  classDef modelo fill:#f3ecfb,stroke:#6b46c1,color:#322659
+  classDef pub fill:#edf7ed,stroke:#2f855a,color:#1c4532
+  class A,B,T,C dados
+  class D,E,F prep
+  class H,I,J modelo
+  class K,L pub
+  style G fill:#f7fafc,stroke:#2c7a7b,color:#1d4044
+  style P fill:#f7fafc,stroke:#2b6cb0,color:#1a365d
+  style M fill:#f7fafc,stroke:#6b46c1,color:#322659
+  style O fill:#f7fafc,stroke:#2f855a,color:#1c4532
+```
+
+## O problema de classificação {#sec-problema}
+
+Cada target é um evento binário observado no horizonte preditivo: o cliente deserta ou
+não, concede um consentimento de Open Finance ou não, revoga um consentimento ou não. O
+modelo estima a probabilidade do evento para cada cliente, a partir do seu comportamento
+anterior à data de referência.
+
+Eventos desse tipo são raros. No estudo de referência, os clientes que encerraram o
+relacionamento eram 2,25% da base [@brito2024]. Com uma classe tão rara, um modelo que
+declara "nenhum cliente sai" acerta 97,75% das vezes e não tem utilidade alguma. Por isso
+o framework aplica imbalanced data treatment antes do treino e mede o desempenho com métricas
+adequadas a classes raras (@sec-metricas).
+
+## Janelas temporais {#sec-janelas}
+
+Para evitar data leakage, as features são calculadas somente com dados anteriores ao
+período do target. Três parâmetros organizam o tempo:
+
+- **Horizonte preditivo** (`horizontePreditivo`): meses em que o evento é observado.
+- **`SUMMARY_WINDOW`** (`janelaAgregacao`): meses usados nas agregações de curto prazo,
+  como a mediana dos últimos seis períodos adotada no artigo.
+- **`LANDMARK_WINDOW`** (`janelaHistorico`): meses de histórico usados nas features de
+  longo prazo, como recência e marcos do relacionamento.
+
+A @fig-janelas mostra as janelas para a data de referência 1º/11/2026, com horizonte de 3
+meses, `SUMMARY_WINDOW` de 6 e `LANDMARK_WINDOW` de 36. No treino, o target é observado
+entre setembro e novembro de 2026 e as features terminam em 31 de agosto. Na predição, as
+features vão até 30 de novembro e o evento previsto ocorre nos três meses seguintes.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-janelas
+%%| fig-cap: "Janelas de treino e de predição para a data de referência 1º/11/2026"
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %m/%Y
+  section Treino
+  LANDMARK_WINDOW (36 meses)  :a1, 2023-09-01, 2026-08-31
+  SUMMARY_WINDOW (6 meses)    :a2, 2026-03-01, 2026-08-31
+  Target (horizonte de 3 meses) :crit, a3, 2026-09-01, 2026-11-30
+  section Predição
+  LANDMARK_WINDOW (36 meses)  :b1, 2023-12-01, 2026-11-30
+  SUMMARY_WINDOW (6 meses)    :b2, 2026-06-01, 2026-11-30
+  Evento previsto             :crit, b3, 2026-12-01, 2027-02-28
+```
+
+## Feature engineering {#sec-feature-engineering}
+
+Feature engineering é a criação de representações dos dados que tornam os padrões mais
+fáceis de aprender [@kuhn2019]. O artigo partiu de 32 features originais e criou 28 novas
+com base no conceito de recency, frequency e monetary value (RFM) [@fader2005]:
+
+- **Recency:** meses desde a última compra, no total e por categoria de produto.
+- **Frequency:** meses consecutivos com compra, incidência de compra e número de
+  transações.
+- **Monetary value:** valor transacionado, margem de contribuição e volumes por categoria.
+
+Além do RFM agregado, o artigo desagregou as medidas por categoria de produto (RFM/P),
+seguindo @heldt2021, com crédito, investimentos e cartões como categorias. Para variáveis
+categóricas e binárias, usou o valor mais recente; para as contínuas, a mediana dos
+últimos seis períodos [@brito2024].
+
+Na implementação, cada conjunto de features tem uma origem rastreável, a sua lineage. As
+22 funções `GenerateFeatureLineage_IM_ML_*` geram, no Oracle Database, as features de
+cada tema (cliente, cartão de crédito, risco, Open Finance, uso digital, RFM e outros), e
+`Generate_IM_ML_FEATURE_STORE()` as consolida na feature store. A consulta SQL de cada
+lineage é gravada em `ML_FEATURE_LINEAGE`, para que qualquer feature possa ser
+reproduzida a partir da sua origem.
+
+## Missing values imputation e encoding {#sec-preprocessing}
+
+Antes do treino, `PreprocessFeatures()` deixa os dados em formato numérico e completo:
+
+- **Missing values imputation:** valores ausentes são substituídos por zero. Na maioria
+  das features, a ausência indica que não houve o evento (sem transação, sem saldo), e o
+  zero é o valor de domínio correto.
+- **One-hot encoding:** cada categoria de uma variável categórica vira uma coluna binária
+  [@kuhn2019].
+- **Features binárias:** colunas com apenas 0 e 1 são convertidas em lógicas.
+
+Na predição, a mesma função recebe a lista de features do modelo e alinha as colunas:
+uma categoria do treino ausente na predição vira coluna de zeros e uma categoria nova é
+descartada. Assim, o modelo sempre recebe exatamente as colunas com que foi treinado.
+
+## Divisão treino e teste {#sec-divisao}
+
+A base consolidada é dividida em treino (90%) e holdout (10%), com estratificação pelo
+target para manter a proporção de eventos nas duas partes. O holdout não participa de
+nenhuma decisão do modelo: nem da feature selection, nem do imbalanced data treatment, nem do tuning.
+Ele só é usado na avaliação final.
+
+{{< include /_interativos/split-treino-teste.qmd >}}
+
+## Feature selection {#sec-feature-selection}
+
+Feature selection reduz o número de features sem perder informação útil. @guyon2003
+classificam os métodos em três famílias: filter, que avaliam cada feature
+independentemente do modelo; wrapper, que avaliam subconjuntos treinando o modelo; e
+embedded, em que a seleção faz parte do próprio algoritmo. A implementação usa três
+filtros não supervisionados, que não consultam o target [@kuhn2019]:
+
+1. **Zero variance:** remove features constantes.
+2. **Near-zero variance:** remove features em que o valor mais frequente (a moda) ocupa
+   99,5% ou mais dos registros (opção `predy_features_modal_frequency_threshold`).
+3. **Correlation:** em cada par com correlação de 0,995 ou mais, mantém só uma feature
+   (opção `predy_features_correlation_threshold`).
+
+`SelectFeatures()` calcula os filtros somente na base de treino e devolve a lista das
+features mantidas. Essa lista é aplicada ao holdout e à predição e fica registrada como o
+artefato `SELECT_FEATURES_FILTER`. O XGBoost faz, além disso, uma seleção embedded:
+features sem ganho de informação não são usadas nas árvores.
+
+## Imbalanced data treatment {#sec-imbalanced}
+
+Com uma classe rara, o algoritmo tende a aprender só a classe majoritária. O artigo
+combinou duas técnicas, nesta ordem [@brito2024]:
+
+- **Oversampling com ADASYN:** o adaptive synthetic sampling gera clientes sintéticos da
+  classe rara, em maior número onde ela é mais difícil de separar da majoritária, isto é,
+  na fronteira entre as classes [@he2008].
+- **Undersampling com NearMiss:** remove clientes da classe majoritária redundantes ou
+  ruidosos, mantendo os mais próximos da fronteira [@mani2003].
+
+No estudo, a combinação levou a base de 2,25% para 50% de eventos sem alterar a
+distribuição das features, o que foi verificado pelo teste de Kolmogorov-Smirnov
+(p-valores entre 0,9 e 1). Essa configuração, com XGBoost, teve o melhor desempenho entre
+18 alternativas, com PR-AUC média de 0,95 em 100 folds [@brito2024].
+
+{{< include /_interativos/sby-conceptual.qmd >}}
+
+Na implementação, `BalanceClass()` aplica o método definido na opção
+`predy_balance_class`: ADASYN com NearMiss, pela biblioteca `sbyadanear`, ou random
+undersampling, que é mais rápido e é o padrão atual. O imbalanced data treatment é aplicado somente na
+parte de treino de cada fold, nunca nos dados de validação ou de teste, que mantêm a
+proporção real de eventos. No ajuste final, os eventos recebem peso 10 e o modelo parte da
+proporção de eventos observada (base margin).
+
+O ADASYN e o NearMiss procuram vizinhos mais próximos, operação cara com milhões de
+clientes. A biblioteca `sbyadanear` foi escrita para o servidor do projeto, com
+instruções vetoriais AVX-512 e a biblioteca oneMKL.
+
+{{< include /_interativos/sby-avx512.qmd >}}
+
+## XGBoost {#sec-xgboost}
+
+O XGBoost é um algoritmo de gradient boosting: constrói árvores de decisão em sequência,
+cada uma corrigindo os erros das anteriores [@chen2016]. A predição para o cliente
+$i$ é a soma das $K$ árvores, e o treino minimiza uma função de perda regularizada:
+
+$$
+\hat{y}_i = \sum_{k=1}^{K} f_k(\mathbf{x}_i), \qquad
+\mathcal{L} = \sum_{i} l(y_i, \hat{y}_i) + \sum_{k} \left( \gamma T_k + \tfrac{1}{2}\lambda \lVert w_k \rVert^2 \right)
+$$
+
+em que $l$ é a log loss, $T_k$ é o número de folhas da árvore $k$ e $w_k$ são os pesos das
+folhas. Os termos $\gamma$ e $\lambda$ penalizam árvores complexas e reduzem o
+overfitting. O componente abaixo mostra o efeito do número de árvores, da taxa de
+aprendizado e da profundidade.
+
+{{< include /_interativos/gb-playground.qmd >}}
+
+Cada árvore pode ser inspecionada: o caminho de um cliente até a folha mostra quais
+features e limiares levaram à sua probabilidade.
+
+{{< include /_interativos/supertree.qmd >}}
+
+## Hyperparameter tuning {#sec-tuning}
+
+Os hiperparâmetros do XGBoost (número de árvores, profundidade, taxa de aprendizado,
+amostragem de linhas e colunas, regularização) não são aprendidos no treino e precisam ser
+escolhidos. A Bayesian optimization trata o desempenho do modelo como uma função
+desconhecida dos hiperparâmetros: ajusta um modelo probabilístico (um processo
+gaussiano) aos resultados já obtidos e escolhe o próximo ponto pelo expected improvement,
+equilibrando exploração e aproveitamento [@snoek2012; @shahriari2016].
+
+Cada ponto avaliado é medido por 5-fold cross-validation estratificada na base de treino.
+Em cada fold, 80% da parte de análise é balanceada e usada no treino e 20% servem para o
+early stopping; o fold de avaliação mede a PR-AUC. O tuning maximiza a PR-AUC média dos
+cinco folds, a mesma métrica do artigo [@kohavi1995].
+
+{{< include /_interativos/validacao-cruzada.qmd >}}
+
+## Métricas de desempenho {#sec-metricas}
+
+O modelo ajustado é avaliado no holdout, com a proporção real de eventos. A métrica
+principal é a área sob a curva de precisão e revocação (PR-AUC). Com classes raras, ela é
+mais informativa que a área sob a curva ROC (ROC-AUC), porque a ROC-AUC pode ser alta
+mesmo quando a maioria dos clientes apontados como evento não é evento
+[@saito2015; @davis2006]. As duas curvas estão abaixo; compare o comportamento delas
+quando a proporção de eventos diminui.
+
+{{< include /_interativos/roc-auc.qmd >}}
+
+{{< include /_interativos/pr-auc.qmd >}}
+
+Com o limiar de 0,5 (opção `predy_positive_class_threshold`), `EstimateBinaryPerformance()`
+calcula também accuracy, sensitivity (recall), specificity e as demais métricas da matriz
+de confusão. A separação entre as distribuições de probabilidade das duas classes mostra,
+de forma visual, a capacidade de discriminação do modelo.
+
+{{< include /_interativos/plot-escores.qmd >}}
+
+Os modelos de diferentes execuções e targets são comparados lado a lado pelas mesmas
+métricas.
+
+{{< include /_interativos/formattable.qmd >}}
+
+## Faixas de risco {#sec-faixas-risco}
+
+Para uso pelas áreas de negócio, a probabilidade de cada cliente é convertida em uma faixa
+de risco, gravada em `PREDICTION_DETAILS`:
+
+- **Verde:** probabilidade abaixo do limiar de 0,5.
+- **Amarela:** probabilidade entre o limiar e a mediana das probabilidades acima dele.
+- **Vermelha:** probabilidade igual ou acima dessa mediana.
+
+A faixa vermelha concentra a metade dos clientes previstos como evento com maior
+probabilidade, que são os candidatos prioritários às ações de retenção.

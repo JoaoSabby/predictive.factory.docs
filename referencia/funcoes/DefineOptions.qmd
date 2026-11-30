@@ -15,7 +15,7 @@ DefineOptions()
 
 Registra, com o pacote `options`, as 13 opções `predy_*` que parametrizam o motor de
 modelagem, o tuning, os limites de threads, as colunas de contexto, a seleção de
-features, a divisão treino e teste e o balanceamento de classes.
+features, a divisão treino e teste e o imbalanced data treatment.
 
 ## Detalhes
 
@@ -104,8 +104,9 @@ options::opt("predy_engine_model")
 
 ## Referências
 
-- @optionspkg
+options: Simple, Consistent Package Options.
+<https://dgkf.github.io/options/>
 
 ---
 
-*Gerado a partir de `DefineOptions.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DefineOptions.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

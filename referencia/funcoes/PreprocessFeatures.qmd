@@ -1,0 +1,114 @@
+---
+title: "PreprocessFeatures"
+subtitle: "Preprocessar as Features para Modelagem ou Predição"
+---
+
+## Uso
+
+```r
+PreprocessFeatures(dataset, selectedFeatures = NULL)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Aplica o data preprocessing que deixa a base numérica e completa: missing values
+imputation com zero, one-hot encoding das variáveis de texto e conversão das colunas
+binárias em lógicas. Na predição, recebe a lista de features do modelo e alinha as
+colunas a ela.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `dataset` | Data frame ou tibble com a coluna `TARGET` (quando houver), as colunas de contexto (`predy_columns_key_context`) e as features. |
+| `selectedFeatures` | Vetor de caracteres com as features do modelo, produzido por `SelectFeatures()`. `NULL` (padrão) na modelagem; obrigatório na predição. |
+
+## Detalhes
+
+O número de threads é $\min(12, \text{predy\_threads\_limit})$ e configura
+`collapse` e `data.table`. As etapas são:
+
+#. colunas inteiras: ausentes substituídos por `0L`;
+#. colunas `double` que não são datas: ausentes substituídos por `0` e valores
+   arredondados a seis casas;
+#. colunas de texto que não são de contexto: convertidas em indicadoras por
+   `mltools::one_hot()`, com remoção da coluna original;
+#. colunas cujos valores pertencem a $\{0, 1\}$: convertidas para lógicas;
+#. quando `selectedFeatures` é informado, alinhamento das colunas: as features ausentes
+   na base são criadas com zero (ou `FALSE`), com aviso no console, e as colunas que não
+   são features do modelo nem de contexto são descartadas.
+
+Na maioria das features do projeto, a ausência de valor indica ausência do evento (sem
+transação, sem saldo), e zero é o valor de domínio correto. A feature selection não é
+feita aqui, mas em `SelectFeatures()`, somente sobre a base de treino.
+
+::: {.callout-important}
+<i class="fa-solid fa-circle-exclamation"></i> **Treino e Predição:**
+O one-hot encoding depende das categorias presentes na base. Por isso, na predição, a
+função deve receber `selectedFeatures`: o modelo recebe exatamente as colunas com que
+foi treinado, mesmo que uma categoria não apareça na data de predição.
+:::
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
+pode mudar entre versões 0.x sem garantia de compatibilidade. Substitui a parte de
+data preprocessing de `PrepareModelData()`.
+
+## Efeitos Colaterais
+
+- altera a configuração global de threads de `collapse` e `data.table`;
+- escreve no console as etapas de progresso e o aviso de features ausentes.
+
+## Retorno
+
+Tibble com `TARGET` (quando houver), as colunas de contexto e as features
+preprocessadas.
+
+## Exemplos
+
+```r
+# Modelagem: preprocessing da base historica
+dataModel <- PreprocessFeatures(dataset = historicalData)
+
+# Predicao: mesmas colunas do modelo
+predictionData <- PreprocessFeatures(
+  dataset = dadosPredicao,
+  selectedFeatures = selectedFeatures
+)
+```
+
+## Família
+
+**Modelagem Preditiva**
+
+- [FitModel](FitModel.qmd)
+- [FitModelLightGBM](FitModelLightGBM.qmd)
+- [FitModelXGBoost](FitModelXGBoost.qmd)
+- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
+
+## Ver também
+
+- [SelectFeatures](SelectFeatures.qmd)
+- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
+- [BuildPipelineModeling](BuildPipelineModeling.qmd)
+- `mltools::one_hot`
+
+## Referências
+
+Kuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach
+for Predictive Models. Chapman and Hall/CRC. Capítulos 5 (Encoding Categorical
+Predictors) e 8 (Handling Missing Data).
+<https://www.feat.engineering/>
+
+Brito, J. B. G. et al. (2024). A framework to improve churn prediction performance in
+retail banking. Financial Innovation, 10, 17.
+<https://doi.org/10.1186/s40854-023-00558-3>
+
+---
+
+*Gerado a partir de `PreprocessFeatures.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

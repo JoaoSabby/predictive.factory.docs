@@ -72,8 +72,9 @@ autometric::log_stop()
 
 ## Referências
 
-- @autometric
+autometric: Background Resource Logging.
+<https://wlandau.github.io/autometric/>
 
 ---
 
-*Gerado a partir de `LogNodeRunTelemetry.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTelemetry.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

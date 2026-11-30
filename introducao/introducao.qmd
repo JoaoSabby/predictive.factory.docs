@@ -1,3 +1,44 @@
-# Introdução {#introducao}
+# Introdução {#sec-introducao}
 
-<!-- Conteúdo a ser escrito. -->
+A Predictive Factory é o motor de modelagem preditiva desenvolvido no projeto da
+Universidade Federal do Rio Grande do Sul (UFRGS) com o Banco do Estado do Rio Grande do
+Sul (Banrisul). Ela leva para a operação mensal do banco o método de customer churn
+prediction publicado por @brito2024: gera as features a partir dos dados do Oracle
+Database, treina e avalia um modelo de Machine Learning para cada target e publica as
+predições com rastreabilidade de ponta a ponta.
+
+O mesmo motor atende a três projetos preditivos: a deserção de clientes (`DESERCAO`) e a
+entrada e a saída de consentimentos de Open Finance (`OF_INFLOW` e `OF_OUTFLOW`). Cada
+projeto define apenas o seu evento; a geração das features, a modelagem, a predição e a
+publicação são comuns.
+
+## Objetivo deste guia {#sec-objetivo-guia}
+
+Este Technical Guide documenta o método, a arquitetura e o código da Predictive Factory,
+para que as equipes de Data Science, de dados e de negócio possam entender, operar e
+evoluir o motor. Ele substitui os relatórios técnicos dos entregáveis anteriores no que se
+refere ao modelo e à sua implementação.
+
+## Organização {#sec-organizacao-guia}
+
+O guia tem três partes:
+
+- **Fundamentos, teoria e métodos:** os padrões, as normas e os conceitos que orientam o
+  projeto (@sec-padroes-normas-conceitos) e os métodos de Machine Learning adaptados do
+  artigo de referência, com componentes interativos (@sec-teoria-metodos).
+- **Arquitetura e operação:** o fluxo de execução (@sec-fluxo-execucao), a modelagem das
+  tabelas no Oracle Database e no DuckDB (@sec-modelagem-dados), os contratos dos artefatos
+  (@sec-contratos-artefatos) e a forma de executar o pipeline (@sec-execucao).
+- **Implementação:** a referência das funções, uma página por função, gerada a partir da
+  documentação do código.
+
+Os apêndices reúnem as referências, o glossário e a galeria dos componentes interativos.
+
+## Convenções {#sec-convencoes-guia}
+
+O texto é escrito em português, mas os termos técnicos de uso internacional são mantidos
+no original em inglês, como Machine Learning, feature engineering, feature selection e
+missing values imputation. São esses os termos usados nas normas e na literatura, e são
+eles que permitem buscar referências. Os termos marcados com sublinhado pontilhado têm
+definição no glossário. As siglas de instituições seguem a forma conhecida, como Banco
+Central do Brasil (BACEN).

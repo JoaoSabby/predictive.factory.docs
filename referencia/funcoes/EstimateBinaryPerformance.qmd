@@ -92,7 +92,6 @@ EstimateBinaryPerformance(
 
 **Avaliação do Modelo**
 
-- [AddColumn_TARGET_PROB_LEVEL](AddColumn_TARGET_PROB_LEVEL.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
 - [PredictModel](PredictModel.qmd)
 - [PredictModelXGBoost](PredictModelXGBoost.qmd)
@@ -106,11 +105,22 @@ EstimateBinaryPerformance(
 
 ## Referências
 
-- @davis2006
-- @fawcett2006
-- @saito2015
-- @yardstick
+Davis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC
+curves. Proceedings of the 23rd ICML, 233-240.
+<https://doi.org/10.1145/1143844.1143874>
+
+Fawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters,
+27(8), 861-874.
+<https://doi.org/10.1016/j.patrec.2005.10.010>
+
+Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than
+the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE,
+10(3), e0118432.
+<https://doi.org/10.1371/journal.pone.0118432>
+
+yardstick: Tidy Characterizations of Model Performance.
+<https://yardstick.tidymodels.org/>
 
 ---
 
-*Gerado a partir de `EstimateBinaryPerformance.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EstimateBinaryPerformance.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

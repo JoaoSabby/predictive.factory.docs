@@ -55,13 +55,13 @@
 
 "data catalog": >-
   Inventário organizado dos ativos de dados, com metadados sobre localização, conteúdo,
-  responsáveis e uso. No projeto, a tabela `IM_ML_FEATURE_CATALOG` cataloga escopo, tipo
-  e nome de cada feature [@dama2017].
+  responsáveis e uso. No projeto, a tabela `ML_LIBRARY_ARTIFACT` cataloga os tipos de
+  artefato e seus contratos [@dama2017].
 
 "data dictionary": >-
   Repositório que descreve cada elemento de dados: nome, definição, tipo, unidade,
   domínio de valores e regras. A Resolução Conjunta nº 18/2025 exige sua manutenção para
-  as informações prestadas ao Banco Central [@rc18; @dama2017].
+  as informações prestadas ao Banco Central do Brasil (BACEN) [@rc18; @dama2017].
 
 "DataOps": >-
   Conjunto de práticas que aplica automação, validação contínua e observabilidade aos
@@ -80,11 +80,6 @@
   Propriedade mensurável de um objeto ou evento, usada como entrada do modelo preditivo
   [@iso22989]. No projeto, cada feature é calculada por cliente (`SEQUENCIA_CLIENTE`) e
   data de referência.
-
-"feature group": >-
-  Conjunto de features calculadas por uma mesma função, para a mesma unidade de
-  observação e as mesmas datas. No projeto, a linhagem de cada feature group é gerada
-  por uma função `GenerateFeatureLineage_IM_ML_*` [@hermann2017].
 
 "feature store": >-
   Repositório que reúne features preparadas, com linhagem e datas de referência, para
@@ -129,12 +124,12 @@
   regras de uso [@dama2017].
 
 "method": >-
-  Procedimento ordenado para atingir um fim, como a validação cruzada. Do grego
+  Procedimento ordenado para atingir um fim, como a cross-validation. Do grego
   *méthodos*, "caminho através de" [@cunha2010]. Ver @sec-conceitos-primarios.
 
 "MLOps": >-
   Conjunto de práticas que automatiza e governa o ciclo de vida de modelos de
-  aprendizado de máquina: treinamento, avaliação, versionamento, implantação e
+  Machine Learning: treinamento, avaliação, versionamento, implantação e
   monitoramento [@kreuzberger2023].
 
 "model": >-
@@ -174,9 +169,10 @@
   [@landau2021; @suter2025].
 
 "publish": >-
-  Registro persistente do que o pipeline produziu, para consulta e auditoria. No
-  projeto, realizado por `Publish_ML_MODEL_REGISTRY()` e `Publish_ML_FEATURE_STORE()`.
-  Do latim *publicare*, "tornar público" [@cunha2010].
+  Registro persistente do que o pipeline produziu, para consulta e reuso. No projeto,
+  cabe às funções `Publish_ML_*`, que gravam features, target, registro do modelo,
+  artefatos e predições nas tabelas `ML_*` do DuckDB. Do latim *publicare*, "tornar
+  público" [@cunha2010].
 
 "registry": >-
   Inventário consultável dos modelos e de seus metadados, exigido pela gestão de risco
@@ -211,7 +207,7 @@
   *táxis*, "ordem", e *nómos*, "lei" [@hjorland2008; @cunha2010].
 
 "technique": >-
-  Modo prático de executar uma etapa de um método, como a subamostragem aleatória. Do
+  Modo prático de executar uma etapa de um método, como o random undersampling. Do
   grego *tékhnē*, "arte", "ofício" [@cunha2010]. Ver @sec-conceitos-primarios.
 
 "term": >-
@@ -232,3 +228,30 @@
 "YAML": >-
   Linguagem de serialização de dados legível por pessoas, usada em arquivos de
   configuração; especificação YAML 1.2.2 [@yaml122].
+
+"lineage": >-
+  Origem rastreável de um dado: de onde vem, por quais transformações passou e em que
+  execução foi produzido. No projeto, cada função `GenerateFeatureLineage_IM_ML_*` gera um
+  conjunto de features e grava a sua consulta SQL em `ML_FEATURE_LINEAGE`
+  [@openlineage; @bcbs239].
+
+"feature engineering": >-
+  Criação de representações dos dados que tornam os padrões mais fáceis de aprender pelo
+  modelo, como as medidas de recency, frequency e monetary value (RFM) [@kuhn2019;
+  @brito2024]. Ver @sec-feature-engineering.
+
+"feature selection": >-
+  Redução do conjunto de features sem perda de informação útil. Os métodos dividem-se em
+  filter, wrapper e embedded [@guyon2003]. No projeto, `SelectFeatures()` aplica filtros
+  não supervisionados na base de treino. Ver @sec-feature-selection.
+
+"imbalanced data treatment": >-
+  Técnicas que reduzem o efeito de uma classe rara no aprendizado do modelo, como o
+  oversampling com ADASYN e o undersampling com NearMiss [@he2008; @mani2003; @brito2024].
+  Ver @sec-imbalanced.
+
+"missing values imputation": >-
+  Substituição de valores ausentes por valores estimados ou de domínio. No projeto, os
+  ausentes recebem zero em `PreprocessFeatures()`, porque indicam ausência do evento
+  [@kuhn2019]. Ver @sec-preprocessing.
+

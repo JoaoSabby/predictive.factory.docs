@@ -13,8 +13,8 @@ BalanceClassAdanear(database, balanceClassConfig, nThreads)
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Balanceia a base de treino combinando sobreamostragem sintética adaptativa (ADASYN) da
-classe minoritária e subamostragem NearMiss da classe majoritária, por meio de
+Balanceia a base de treino combinando oversampling sintética adaptativa (ADASYN) da
+classe minoritária e undersampling NearMiss da classe majoritária, por meio de
 `sbyadanear::sby_adanear_hpc()`.
 
 ## Parâmetros
@@ -71,7 +71,7 @@ balancedDataset <- BalanceClassAdanear(
 
 ## Família
 
-**Balanceamento de Classes**
+**Imbalanced Data Treatment**
 
 - [BalanceClass](BalanceClass.qmd)
 - [BalanceClassRandomUnder](BalanceClassRandomUnder.qmd)
@@ -83,9 +83,15 @@ balancedDataset <- BalanceClassAdanear(
 
 ## Referências
 
-- @he2008
-- @mani2003
+He, H., Bai, Y., Garcia, E. A., & Li, S. (2008). ADASYN: Adaptive synthetic sampling
+approach for imbalanced learning. IEEE International Joint Conference on Neural
+Networks, 1322-1328.
+<https://doi.org/10.1109/IJCNN.2008.4633969>
+
+Mani, I., & Zhang, I. (2003). kNN approach to unbalanced data distributions: a case
+study involving information extraction. Proceedings of the ICML Workshop on Learning
+from Imbalanced Datasets.
 
 ---
 
-*Gerado a partir de `BalanceClassAdanear.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClassAdanear.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

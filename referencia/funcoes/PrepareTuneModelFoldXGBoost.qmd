@@ -76,7 +76,7 @@ tuneFold <- PrepareTuneModelFoldXGBoost(
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
 - [PrepareTuneModelFoldsXGBoost](PrepareTuneModelFoldsXGBoost.qmd)
@@ -96,8 +96,10 @@ tuneFold <- PrepareTuneModelFoldXGBoost(
 
 ## Referências
 
-- @chen2016
+Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings
+of the 22nd ACM SIGKDD, 785-794. Seção 3.3: Weighted Quantile Sketch.
+<https://doi.org/10.1145/2939672.2939785>
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareTuneModelFoldXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

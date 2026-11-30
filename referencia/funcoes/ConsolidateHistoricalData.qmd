@@ -30,8 +30,10 @@ resultado para a memória do R e converte o alvo binário em fator com níveis `
    `modelingTable_FEATURE_STORE`; clientes sem alvo ou sem preditores são descartados;
 #. define as features como todas as colunas exceto `TARGET` e as colunas de contexto da
    opção `predy_columns_key_context`, em ordem alfabética;
-#. seleciona `TARGET` e as features, removendo as colunas de contexto, e coleta o
-   resultado com `collect()`;
+#. seleciona `SEQUENCIA_CLIENTE`, `TARGET` e as features, removendo as demais colunas
+   de contexto, e coleta o resultado com `collect()`. `SEQUENCIA_CLIENTE` é mantida
+   para que a divisão treino e holdout de cada cliente seja gravada em
+   `ML_MODEL_TARGET`; ela não é feature e é descartada por `SelectFeatures()`;
 #. converte `TARGET`: o valor `1` vira `"Sim"` e qualquer outro valor vira `"Nao"`,
    como fator não ordenado com níveis `c("Sim", "Nao")`.
 
@@ -77,21 +79,23 @@ historicalData <- ConsolidateHistoricalData(
 
 - [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
-- [CreateTable_IM_ML_FEATURE_CATALOG](CreateTable_IM_ML_FEATURE_CATALOG.qmd)
 - [DefineValidCustomers](DefineValidCustomers.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
 
 ## Ver também
 
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
-- [PrepareModelData](PrepareModelData.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 
 ## Referências
 
-- @dbplyr
-- @yardstick
+dbplyr: A dplyr back end for databases.
+<https://dbplyr.tidyverse.org/>
+
+yardstick: event_level e a classe positiva em métricas binárias.
+<https://yardstick.tidymodels.org/articles/metric-types.html>
 
 ---
 
-*Gerado a partir de `ConsolidateHistoricalData.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConsolidateHistoricalData.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

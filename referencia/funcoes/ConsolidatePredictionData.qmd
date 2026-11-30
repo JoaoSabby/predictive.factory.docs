@@ -6,7 +6,7 @@ subtitle: "Consolidar a Feature Store de Predição em Memória"
 ## Uso
 
 ```r
-ConsolidatePredictionData(table_FEATURE_STORE)
+ConsolidatePredictionData(table_FEATURE_STORE, selectedFeatures)
 ```
 
 ## Descrição
@@ -14,27 +14,23 @@ ConsolidatePredictionData(table_FEATURE_STORE)
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Lê a feature store de predição do Oracle, seleciona as colunas de contexto e as
-features em ordem alfabética e aplica o preprocessamento dos dados.
+features em ordem alfabética e aplica o data preprocessing com as mesmas features do
+modelo.
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
 | `table_FEATURE_STORE` | Vetor de caracteres de comprimento 1 com o nome da feature store de predição (`IM_ML_FEATURE_STORE_PREDICAO`). |
+| `selectedFeatures` | Vetor de caracteres com as features do modelo, produzido por `SelectFeatures()` no node `selectedFeatures`. |
 
 ## Detalhes
 
-::: {.callout-important}
-<i class="fa-solid fa-circle-exclamation"></i> **Função Fora do Pipeline:**
-A função não é chamada por nenhum pipeline: `BuildPipelinePrediction()` aplica
-`PrepareModelData()` diretamente sobre `predictionTable_FEATURE_STORE`. Além disso,
-`PreprocessData()` não está definida em nenhum projeto do repositório, e a chamada
-termina com erro.
-:::
-
-As features são todas as colunas da tabela, em ordem alfabética; as colunas de contexto
-da opção `predy_columns_key_context` também fazem parte dessa lista e são posicionadas
-no início.
+É chamada pelo node `predictionData` de `BuildPipelinePrediction()`. As features são
+todas as colunas da tabela, em ordem alfabética, e as colunas de contexto da opção
+`predy_columns_key_context` são posicionadas no início. O data preprocessing é feito
+por `PreprocessFeatures()` com `selectedFeatures`, de modo que a base de predição tenha
+exatamente as colunas usadas no treino do modelo.
 
 ## Ciclo de Vida
 
@@ -53,9 +49,10 @@ Tibble invisível com os dados preprocessados para predição.
 ## Exemplos
 
 ```r
-# Requer a definição de PreprocessData()
+# Requer a lista de features do modelo
 predictionData <- ConsolidatePredictionData(
-  table_FEATURE_STORE = "IM_ML_FEATURE_STORE_PREDICAO"
+  table_FEATURE_STORE = "IM_ML_FEATURE_STORE_PREDICAO",
+  selectedFeatures = selectedFeatures
 )
 ```
 
@@ -65,19 +62,20 @@ predictionData <- ConsolidatePredictionData(
 
 - [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
-- [CreateTable_IM_ML_FEATURE_CATALOG](CreateTable_IM_ML_FEATURE_CATALOG.qmd)
 - [DefineValidCustomers](DefineValidCustomers.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
 
 ## Ver também
 
-- [PrepareModelData](PrepareModelData.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
 - [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
 
 ## Referências
 
-- @dbplyr
+dbplyr: A dplyr back end for databases.
+<https://dbplyr.tidyverse.org/>
 
 ---
 
-*Gerado a partir de `ConsolidatePredictionData.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConsolidatePredictionData.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

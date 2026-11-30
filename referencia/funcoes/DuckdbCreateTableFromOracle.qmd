@@ -1,0 +1,113 @@
+---
+title: "DuckdbCreateTableFromOracle"
+subtitle: "Criar no DuckDB a Estrutura de uma Tabela do Oracle"
+---
+
+## Uso
+
+```r
+DuckdbCreateTableFromOracle(tableName, catalogDuckdb = "Q")
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Cria no DuckDB uma tabela vazia com a mesma estrutura de uma tabela do Oracle Database:
+colunas, tipos, chaves primária e únicas, `NOT NULL`, `CHECK`, chaves estrangeiras e
+colunas identity, todos com os mesmos nomes. Quando a tabela já existe no DuckDB, nada é
+alterado.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `tableName` | Nome da tabela no Oracle, no esquema do usuário da conexão. O mesmo nome é usado no DuckDB. |
+| `catalogDuckdb` | Catálogo do DuckDB onde a tabela é criada. O padrão `"Q"` é o catálogo do serviço Quack anexado por `DuckdbConnection()`. |
+
+## Detalhes
+
+A função lê o dicionário de dados do Oracle pela conexão `ConexaoDB()` e grava no
+DuckDB pela conexão `DuckdbConnection()`, no catálogo do serviço Quack. As etapas são:
+
+#. leitura das colunas em `ALL_TAB_COLUMNS`, na ordem de `COLUMN_ID`;
+#. leitura das constraints em `ALL_CONSTRAINTS` e `ALL_CONS_COLUMNS`;
+#. leitura das colunas identity em `ALL_TAB_IDENTITY_COLS`;
+#. conversão dos tipos (@tbl-tipos-oracle-duckdb);
+#. criação de uma `SEQUENCE` para cada coluna identity, com os mesmos parâmetros e
+   início no maior valor entre o `START WITH` e o maior identificador existente no
+   Oracle mais um;
+#. montagem de uma única instrução `CREATE TABLE IF NOT EXISTS`, porque o DuckDB não
+   aceita incluir constraints depois da criação.
+
+: Conversão de tipos {#tbl-tipos-oracle-duckdb}
+
+| Oracle | DuckDB |
+|:---|:---|
+| `NUMBER(p, 0)`, até 9 dígitos | `INTEGER` |
+| `NUMBER(p, 0)`, de 10 a 18 dígitos | `BIGINT` |
+| `NUMBER(p, s)` | `DECIMAL(p, s)` |
+| `NUMBER` sem precisão, `FLOAT`, `BINARY_DOUBLE` | `DOUBLE` |
+| `VARCHAR2`, `NVARCHAR2`, `CHAR`, `CLOB` | `VARCHAR` |
+| `DATE` | `DATE` |
+| `TIMESTAMP` e `TIMESTAMP WITH TIME ZONE` | `TIMESTAMP` e `TIMESTAMPTZ` |
+| `BLOB`, `RAW` | `BLOB` |
+| qualquer coluna com `CHECK (... IS JSON ...)` | `JSON` |
+
+As condições de `CHECK` são traduzidas: `REGEXP_LIKE` para `regexp_matches`,
+`TRUNC(coluna, 'MM')` para `date_trunc('month', coluna)`, `NVL2` para `CASE WHEN`,
+`NVL` para `coalesce`, `SYSDATE` e `SYSTIMESTAMP` para `current_date` e
+`current_timestamp`. As restrições `IS JSON` são substituídas pelo
+tipo `JSON`. As chaves estrangeiras são criadas apenas quando habilitadas no Oracle e
+quando a tabela referenciada já existe no DuckDB; as declaradas como
+`RELY DISABLE NOVALIDATE` servem ao otimizador do Oracle e não são replicadas.
+
+::: {.callout-warning}
+<i class="fa-solid fa-triangle-exclamation"></i> **Condições sem Tradução:**
+Se a criação falhar por causa de uma condição de `CHECK`, a tabela é criada sem as
+condições de `CHECK`, e cada condição omitida é informada no console.
+:::
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
+pode mudar entre versões 0.x sem garantia de compatibilidade.
+
+## Efeitos Colaterais
+
+- cria a tabela e as sequências no DuckDB, quando ainda não existem;
+- escreve no console as etapas de progresso e as condições não traduzidas.
+
+## Retorno
+
+Nome da tabela, invisível.
+
+## Exemplos
+
+```r
+# Cria no DuckDB as tabelas de publicacao do predictive.factory
+DuckdbCreateTableFromOracle("ML_FEATURE_GENERATION")
+DuckdbCreateTableFromOracle("ML_MODEL_REGISTRY")
+```
+
+## Família
+
+**Banco de Dados DuckDB**
+
+## Ver também
+
+- `DuckdbConnection`
+- `ConexaoDB`
+
+## Referências
+
+Oracle. *Oracle Database Reference 19c*: ALL_TAB_COLUMNS, ALL_CONSTRAINTS e
+ALL_TAB_IDENTITY_COLS.
+<https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/>
+
+DuckDB. *CREATE TABLE Statement* e *CREATE SEQUENCE Statement*.
+<https://duckdb.org/docs/sql/statements/create_table>
+
+---
+
+*Gerado a partir de `DuckdbCreateTableFromOracle.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

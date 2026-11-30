@@ -78,9 +78,12 @@ listPipelineBegin <- BuildPipelineBegin()
 
 ## Referências
 
-- @targets
-- @sessioninfo
+The targets R Package User Manual.
+<https://books.ropensci.org/targets/>
+
+sessioninfo: R Session Information.
+<https://sessioninfo.r-lib.org/>
 
 ---
 
-*Gerado a partir de `BuildPipelineBegin.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineBegin.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -189,13 +189,25 @@ qmdFiles <- RenderRoxygenToQuarto(
 
 ## Referências
 
-- @knuth1984
-- @roxygen2
-- @rmanual
-- @quarto
-- @pandoc
-- @lifecycle
+Knuth, D. E. (1984). Literate Programming. The Computer Journal, 27(2), 97-111.
+<https://doi.org/10.1093/comjnl/27.2.97>
+
+Wickham, H., Danenberg, P., Csárdi, G., & Eugster, M. roxygen2: In-Line Documentation
+for R.
+<https://roxygen2.r-lib.org/>
+
+R Core Team. Writing R Extensions: Writing R documentation files.
+<https://cran.r-project.org/doc/manuals/r-release/R-exts.html>
+
+Quarto: Markdown Basics, Callout Blocks e Document Options.
+<https://quarto.org/docs/authoring/markdown-basics.html>
+
+Pandoc User's Guide: Tables e Ordered Lists.
+<https://pandoc.org/MANUAL.html>
+
+Henry, L., & Wickham, H. lifecycle: Lifecycle stages.
+<https://lifecycle.r-lib.org/articles/stages.html>
 
 ---
 
-*Gerado a partir de `RenderRoxygenToQuarto.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RenderRoxygenToQuarto.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

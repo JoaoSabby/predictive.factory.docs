@@ -23,6 +23,7 @@
 | [BuildPipelineModeling](funcoes/BuildPipelineModeling.qmd) | Construir o Pipeline de Modelagem Preditiva |
 | [BuildPipelinePredictionData](funcoes/BuildPipelinePredictionData.qmd) | Construir o Pipeline de Dados para Predição |
 | [BuildPipelinePrediction](funcoes/BuildPipelinePrediction.qmd) | Construir o Pipeline de Inferência das Predições |
+| [BuildPipelinePublication](funcoes/BuildPipelinePublication.qmd) | Construir o Pipeline de Publicação dos Resultados |
 | [BuildPipelineFinish](funcoes/BuildPipelineFinish.qmd) | Construir o Pipeline de Finalização |
 
 ## Execução e registro dos nodes
@@ -43,7 +44,7 @@
 | [CheckFeatureStoreExists](funcoes/CheckFeatureStoreExists.qmd) | Verificar a Existência da Feature Store para o Contexto |
 | [DefineValidCustomers](funcoes/DefineValidCustomers.qmd) | Definir a Tabela de Clientes Válidos |
 
-## Feature groups
+## Feature lineage
 
 | Função | Descrição |
 |---|---|
@@ -74,22 +75,24 @@
 
 | Função | Descrição |
 |---|---|
-| [Generate_IM_ML_FEATURE_STORE](funcoes/Generate_IM_ML_FEATURE_STORE.qmd) | Consolidar os Feature Groups na Feature Store In-Memory |
+| [Generate_IM_ML_FEATURE_STORE](funcoes/Generate_IM_ML_FEATURE_STORE.qmd) | Consolidar as Lineages na Feature Store In-Memory |
+| [Generate_TARGET](funcoes/Generate_TARGET.qmd) | Gerar o Target OF_INFLOW |
 | [ConsolidateHistoricalData](funcoes/ConsolidateHistoricalData.qmd) | Consolidar Alvo e Preditores para Modelagem |
 
 ## Preparação e modelagem
 
 | Função | Descrição |
 |---|---|
-| [PrepareModelData](funcoes/PrepareModelData.qmd) | Preprocessar os Dados para o Modelo Preditivo |
+| [PreprocessFeatures](funcoes/PreprocessFeatures.qmd) | Preprocessar as Features para Modelagem ou Predição |
+| [SelectFeatures](funcoes/SelectFeatures.qmd) | Selecionar Features por Filtros Não Supervisionados |
 | [TuneModel](funcoes/TuneModel.qmd) | Otimizar os Hiperparâmetros do Modelo Binário por Busca Bayesiana |
-| [TuneModelInitialGrid](funcoes/TuneModelInitialGrid.qmd) | Recuperar a Grade Inicial da Otimização de Hiperparâmetros |
+| [TuneModelInitialGrid](funcoes/TuneModelInitialGrid.qmd) | Recuperar a Grade Inicial da Hyperparameter Tuning |
 | [TuneModelBoundsXGBoost](funcoes/TuneModelBoundsXGBoost.qmd) | Definir os Limites da Busca de Hiperparâmetros do XGBoost |
-| [TuneModelResampleFoldsXGBoost](funcoes/TuneModelResampleFoldsXGBoost.qmd) | Preparar os Folds de Validação Cruzada para o Tuning do XGBoost |
+| [TuneModelResampleFoldsXGBoost](funcoes/TuneModelResampleFoldsXGBoost.qmd) | Preparar os Folds de Cross-Validation para o Tuning do XGBoost |
 | [BalanceClass](funcoes/BalanceClass.qmd) | Balancear as Classes da Base de Treino |
-| [BalanceClassRandomUnder](funcoes/BalanceClassRandomUnder.qmd) | Balancear Classes por Subamostragem Aleatória |
+| [BalanceClassRandomUnder](funcoes/BalanceClassRandomUnder.qmd) | Balancear Classes por Undersampling Aleatória |
 | [BalanceClassAdanear](funcoes/BalanceClassAdanear.qmd) | Balancear Classes com ADASYN e NearMiss |
-| [TuneModelEvaluateXGBoostFolds](funcoes/TuneModelEvaluateXGBoostFolds.qmd) | Avaliar um Candidato de Hiperparâmetros na Validação Cruzada |
+| [TuneModelEvaluateXGBoostFolds](funcoes/TuneModelEvaluateXGBoostFolds.qmd) | Avaliar um Candidato de Hiperparâmetros na Cross-Validation |
 | [TuneModelEvaluateXGBoost](funcoes/TuneModelEvaluateXGBoost.qmd) | Avaliar um Candidato de Hiperparâmetros em um Fold |
 | [FitModel](funcoes/FitModel.qmd) | Ajustar o Modelo Preditivo Final |
 | [FitModelXGBoost](funcoes/FitModelXGBoost.qmd) | Ajustar o Modelo Final com XGBoost |
@@ -108,22 +111,31 @@
 
 | Função | Descrição |
 |---|---|
+| [ConsolidatePredictionData](funcoes/ConsolidatePredictionData.qmd) | Consolidar a Feature Store de Predição em Memória |
 | [PredictModel](funcoes/PredictModel.qmd) | Executar a Predição do Modelo sobre a Base de Inferência |
+
+## Publicação
+
+| Função | Descrição |
+|---|---|
+| [DuckdbCreateTableFromOracle](funcoes/DuckdbCreateTableFromOracle.qmd) | Criar no DuckDB a Estrutura de uma Tabela do Oracle |
+| [Publish_ML_LIBRARY](funcoes/Publish_ML_LIBRARY.qmd) | Copiar as Tabelas de Biblioteca do Oracle para o DuckDB |
+| [Publish_ML_FEATURE_GENERATION](funcoes/Publish_ML_FEATURE_GENERATION.qmd) | Registrar uma Geração de Features |
+| [Publish_ML_FEATURE_LINEAGE](funcoes/Publish_ML_FEATURE_LINEAGE.qmd) | Registrar o SQL de uma Lineage de Features |
+| [Publish_ML_FEATURE_STORE](funcoes/Publish_ML_FEATURE_STORE.qmd) | Publicar a Feature Store no DuckDB |
+| [Publish_ML_MODEL_REGISTRY](funcoes/Publish_ML_MODEL_REGISTRY.qmd) | Registrar o Modelo Preditivo |
+| [Publish_ML_MODEL_TARGET](funcoes/Publish_ML_MODEL_TARGET.qmd) | Publicar o Target do Modelo |
+| [Publish_ML_MODEL_ARTIFACT](funcoes/Publish_ML_MODEL_ARTIFACT.qmd) | Publicar os Artefatos do Modelo com Metadados de Instância |
+| [Publish_ML_MODEL_PREDICTION](funcoes/Publish_ML_MODEL_PREDICTION.qmd) | Publicar as Predições e as Faixas de Risco |
 
 ## Fora do pipeline
 
 | Função | Descrição |
 |---|---|
-| [AddColumn_TARGET_PROB_LEVEL](funcoes/AddColumn_TARGET_PROB_LEVEL.qmd) | Adicionar o Nível de Probabilidade da Predição |
-| [BuildPipelinePublication](funcoes/BuildPipelinePublication.qmd) | Construir o Pipeline de Publicação do Modelo |
-| [ConsolidatePredictionData](funcoes/ConsolidatePredictionData.qmd) | Consolidar a Feature Store de Predição em Memória |
-| [CreateTable_IM_ML_FEATURE_CATALOG](funcoes/CreateTable_IM_ML_FEATURE_CATALOG.qmd) | Criar a Tabela do Catálogo de Features |
 | [LoadArtifact](funcoes/LoadArtifact.qmd) | Carregar um Artefato Persistido em Parquet ou qs2 |
 | [PersistArtifact](funcoes/PersistArtifact.qmd) | Persistir um Artefato em Parquet ou qs2 |
 | [PrepareFitModelXGBoost](funcoes/PrepareFitModelXGBoost.qmd) | Preparar as Matrizes Esparsas de Ajuste do XGBoost |
 | [PrepareTuneModelFoldsXGBoost](funcoes/PrepareTuneModelFoldsXGBoost.qmd) | Preparar Folds Nativos do XGBoost em Memória |
 | [PrepareTuneModelFoldXGBoost](funcoes/PrepareTuneModelFoldXGBoost.qmd) | Preparar as Matrizes Quantizadas de um Fold do XGBoost |
 | [PrepareTuneModelFoldsLightGBM](funcoes/PrepareTuneModelFoldsLightGBM.qmd) | Preparar Folds Nativos do LightGBM |
-| [Publish_ML_FEATURE_STORE](funcoes/Publish_ML_FEATURE_STORE.qmd) | Publicar a Feature Store In-Memory na Tabela Persistente |
-| [Publish_ML_MODEL_REGISTRY](funcoes/Publish_ML_MODEL_REGISTRY.qmd) | Registrar os Metadados do Modelo Preditivo |
 | [RenderRoxygenToQuarto](funcoes/RenderRoxygenToQuarto.qmd) | Renderizar Cabeçalhos roxygen2 em Páginas Quarto |

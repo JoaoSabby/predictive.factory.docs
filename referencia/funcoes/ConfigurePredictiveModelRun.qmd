@@ -101,7 +101,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 ## Retorno
 
 Lista com os elementos `idModel`, `descricao`, `orquestrador`,
-`projeto_preditivo`, `funcao_definicao_target`, `configs` (parâmetros da execução),
+`projeto_preditivo`, `configs` (parâmetros da execução),
 `datas` (datas em texto `"AAAA-MM-DD"`, conforme a tabela de detalhes) e `paths`
 (caminhos das pastas e dos arquivos de configuração `_targets.R`, `.Renviron`,
 `.Rprofile` e `Makevars`).
@@ -142,10 +142,17 @@ modelRunConfig$datas$dataFeatureTreino
 
 ## Referências
 
-- @kaufman2012
-- @yaml12
-- @lubridate
+Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining:
+Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from
+Data, 6(4), 1-21.
+<https://doi.org/10.1145/2382577.2382579>
+
+YAML Ain't Markup Language, versão 1.2.
+<https://yaml.org/spec/1.2.2/>
+
+lubridate: Make Dealing with Dates a Little Easier.
+<https://lubridate.tidyverse.org/>
 
 ---
 
-*Gerado a partir de `ConfigurePredictiveModelRun.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConfigurePredictiveModelRun.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -64,7 +64,7 @@ tuneModelBounds <- TuneModelBoundsLightGBM()
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
@@ -84,8 +84,9 @@ tuneModelBounds <- TuneModelBoundsLightGBM()
 
 ## Referências
 
-- @lightgbmdocs
+LightGBM Documentation: Parameters Tuning.
+<https://lightgbm.readthedocs.io/en/latest/Parameters-Tuning.html>
 
 ---
 
-*Gerado a partir de `TuneModelBoundsLightGBM.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelBoundsLightGBM.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

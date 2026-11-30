@@ -69,8 +69,9 @@ listPipelineFinish <- BuildPipelineFinish()
 
 ## Referências
 
-- @targets
+The targets R Package User Manual.
+<https://books.ropensci.org/targets/>
 
 ---
 
-*Gerado a partir de `BuildPipelineFinish.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineFinish.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

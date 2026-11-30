@@ -67,7 +67,8 @@ fileModel <- FitModel(trainingSet = trainingSet, hyperParams = hyperParams)
 - [FitModelLightGBM](FitModelLightGBM.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
 - [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
-- [PrepareModelData](PrepareModelData.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
 
 ## Ver também
 
@@ -78,10 +79,16 @@ fileModel <- FitModel(trainingSet = trainingSet, hyperParams = hyperParams)
 
 ## Referências
 
-- @chen2016
-- @ke2017
-- @lightgbmdocs
+Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings
+of the 22nd ACM SIGKDD, 785-794.
+<https://doi.org/10.1145/2939672.2939785>
+
+Ke, G., Meng, Q., Finley, T., et al. (2017). LightGBM: A highly efficient gradient
+boosting decision tree. Advances in Neural Information Processing Systems 30.
+
+LightGBM Documentation.
+<https://lightgbm.readthedocs.io/>
 
 ---
 
-*Gerado a partir de `FitModel.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModel.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

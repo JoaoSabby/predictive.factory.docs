@@ -14,7 +14,7 @@ PrepareTuneModelFoldsLightGBM(tuneData, nFolds = 10L, fitThreads = 1L)
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Valida o alvo, cria a matriz esparsa de preditores uma única vez, define folds
-estratificados de validação cruzada e prepara os objetos de cada fold para o tuning com
+estratificados de cross-validation e prepara os objetos de cada fold para o tuning com
 LightGBM.
 
 ## Parâmetros
@@ -60,7 +60,7 @@ preparedTuneModel <- PrepareTuneModelFoldsLightGBM(tuneData = tuneSet, nFolds = 
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsXGBoost](PrepareTuneModelFoldsXGBoost.qmd)
@@ -81,9 +81,12 @@ preparedTuneModel <- PrepareTuneModelFoldsLightGBM(tuneData = tuneSet, nFolds = 
 
 ## Referências
 
-- @ke2017
-- @lightgbmdocs
+Ke, G., Meng, Q., Finley, T., et al. (2017). LightGBM: A highly efficient gradient
+boosting decision tree. Advances in Neural Information Processing Systems 30.
+
+LightGBM Documentation.
+<https://lightgbm.readthedocs.io/>
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldsLightGBM.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareTuneModelFoldsLightGBM.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

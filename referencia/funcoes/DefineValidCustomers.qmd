@@ -140,7 +140,6 @@ tabelaClientesValidos <- DefineValidCustomers(
 - [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
-- [CreateTable_IM_ML_FEATURE_CATALOG](CreateTable_IM_ML_FEATURE_CATALOG.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
 
 ## Ver também
@@ -151,9 +150,12 @@ tabelaClientesValidos <- DefineValidCustomers(
 
 ## Referências
 
-- @oracleinmemoryguide19
-- @dbplyr
+Oracle Database In-Memory Guide.
+<https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/>
+
+dbplyr: A dplyr back end for databases.
+<https://dbplyr.tidyverse.org/>
 
 ---
 
-*Gerado a partir de `DefineValidCustomers.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DefineValidCustomers.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -23,13 +23,16 @@ logs.
 executado por `tar_make()`. As fases são concatenadas na ordem:
 
 #. `BuildPipelineBegin()`: inicialização e metadados do ambiente;
-#. `BuildPipelineHistoricalData()`: feature engineering e alvo para modelagem;
-#. `BuildPipelineModeling()`: preparação, divisão, tuning, ajuste e avaliação;
+#. `BuildPipelineHistoricalData()`: feature engineering e target para modelagem;
+#. `BuildPipelineModeling()`: data preprocessing, divisão, feature selection, tuning,
+   ajuste e avaliação;
 #. `BuildPipelinePredictionData()`: feature engineering para predição;
 #. `BuildPipelinePrediction()`: preparação dos dados e inferência;
+#. `BuildPipelinePublication()`: gravação das tabelas `ML_*` no DuckDB;
 #. `BuildPipelineFinish()`: registro do término.
 
-`BuildPipelinePublication()` está desativada por comentário. Em seguida:
+A ordem das fases não define a ordem de execução: o `targets` executa cada node quando
+as suas dependências estão prontas. Em seguida:
 
 - `tar_hook_before()` insere `InitializeNodeRun()` antes do comando de cada
   node;
@@ -92,9 +95,14 @@ BuildPipeline()
 
 ## Referências
 
-- @landau2021
-- @tarchetypes
+Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
+pipeline toolkit for reproducibility and high-performance computing. Journal of Open
+Source Software, 6(57), 2959.
+<https://doi.org/10.21105/joss.02959>
+
+tarchetypes: Target hooks.
+<https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html>
 
 ---
 
-*Gerado a partir de `BuildPipeline.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipeline.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

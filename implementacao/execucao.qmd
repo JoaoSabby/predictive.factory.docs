@@ -1,3 +1,0 @@
-# Execução {#execucao}
-
-<!-- Conteúdo a ser escrito: como executar o pipeline. -->

@@ -95,7 +95,8 @@ fileModel <- FitModelXGBoost(trainingSet = trainingSet, hyperParams = hyperParam
 - [FitModel](FitModel.qmd)
 - [FitModelLightGBM](FitModelLightGBM.qmd)
 - [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
-- [PrepareModelData](PrepareModelData.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
 
 ## Ver também
 
@@ -107,10 +108,16 @@ fileModel <- FitModelXGBoost(trainingSet = trainingSet, hyperParams = hyperParam
 
 ## Referências
 
-- @chen2016
-- @elkan2001
-- @xgboostdocs
+Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings
+of the 22nd ACM SIGKDD, 785-794.
+<https://doi.org/10.1145/2939672.2939785>
+
+Elkan, C. (2001). The foundations of cost-sensitive learning. Proceedings of the 17th
+International Joint Conference on Artificial Intelligence, 973-978.
+
+XGBoost Documentation: Parameters.
+<https://xgboost.readthedocs.io/en/stable/parameter.html>
 
 ---
 
-*Gerado a partir de `FitModelXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

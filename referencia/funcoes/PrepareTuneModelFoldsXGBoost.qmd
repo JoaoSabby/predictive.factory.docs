@@ -13,7 +13,7 @@ PrepareTuneModelFoldsXGBoost(tuneData, nFolds = 10L, fitThreads = 1L)
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria folds estratificados de validação cruzada e, para cada fold, matrizes quantizadas
+Cria folds estratificados de cross-validation e, para cada fold, matrizes quantizadas
 `xgb.QuantileDMatrix` de treino, validação e teste, mantidas em memória, junto com os
 metadados de classes e features.
 
@@ -39,7 +39,7 @@ $$r = \frac{n_{neg}}{n_{pos}}$$
 <i class="fa-solid fa-circle-info"></i> **Uso no Projeto:**
 A função não é chamada pelo pipeline atual. O tuning usa
 `TuneModelResampleFoldsXGBoost()`, que grava as matrizes em disco e aplica
-balanceamento de classes.
+imbalanced data treatment.
 :::
 
 ## Ciclo de Vida
@@ -68,7 +68,7 @@ preparedTuneModel <- PrepareTuneModelFoldsXGBoost(
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
@@ -88,9 +88,12 @@ preparedTuneModel <- PrepareTuneModelFoldsXGBoost(
 
 ## Referências
 
-- @kohavi1995
-- @xgboostdocs
+Kohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation
+and model selection. Proceedings of the 14th IJCAI, 1137-1143.
+
+XGBoost Documentation: QuantileDMatrix.
+<https://xgboost.readthedocs.io/en/stable/python/python_api.html>
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldsXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareTuneModelFoldsXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

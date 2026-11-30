@@ -1,0 +1,180 @@
+# Modelagem de dados {#sec-modelagem-dados}
+
+<!-- Tabelas ML_* do Oracle Database 19.32 EE e espelho no DuckDB. -->
+
+Os resultados da Predictive Factory são gravados em nove tabelas com prefixo `ML_`. O
+Oracle Database 19c Enterprise Edition (19.32) é o canal externo, consultado pelas
+demais áreas; o DuckDB é o banco de dados local dos projetos e o espelho do Oracle para
+pesquisa e análise. As duas bases têm a mesma estrutura, com os mesmos nomes de tabelas,
+colunas e constraints.
+
+## Tabelas {#sec-tabelas-ml}
+
+As tabelas se dividem em três grupos (@tbl-tabelas-ml). As tabelas de biblioteca são
+carregadas uma vez, na criação, e descrevem os métodos e os tipos de artefato. As tabelas
+de features e de modelo são preenchidas a cada execução.
+
+: Tabelas `ML_*` da Predictive Factory {#tbl-tabelas-ml tbl-colwidths="[30,14,56]"}
+
+| Tabela | Grupo | Conteúdo |
+|:---|:---|:---|
+| `ML_LIBRARY_METHOD` | Biblioteca | Métodos usados pelo projeto (algoritmos, métricas, otimização e filtros), com definição matemática e referências |
+| `ML_LIBRARY_ARTIFACT` | Biblioteca | Tipos de artefato e o contrato JSON de cada tipo |
+| `ML_FEATURE_GENERATION` | Features | Cada geração de features: data de referência, `LANDMARK_WINDOW` e `SUMMARY_WINDOW` |
+| `ML_FEATURE_LINEAGE` | Features | A consulta SQL e o contrato de cada lineage de uma geração |
+| `ML_FEATURE_STORE` | Features | As features de cada cliente, por geração e data de referência |
+| `ML_MODEL_REGISTRY` | Modelo | Cada modelo preditivo: target, horizonte, geração de features e ambiente de execução |
+| `ML_MODEL_TARGET` | Modelo | O target de cada cliente, a data do evento e a parte da divisão (treino ou holdout) |
+| `ML_MODEL_ARTIFACT` | Modelo | Os artefatos do modelo (tuning, modelo ajustado, métricas, importâncias, features selecionadas e logs), com hash SHA-256 e metadados |
+| `ML_MODEL_PREDICTION` | Modelo | A probabilidade, a classe e os detalhes da predição de cada cliente, inclusive a faixa de risco |
+
+## Modelo entidade-relacionamento {#sec-modelo-er}
+
+As relações estão em dois diagramas. A @fig-modelo-er-features mostra a geração das
+features e a sua lineage; a @fig-modelo-er-modelo mostra o registro do modelo e o que cada
+execução produz.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-modelo-er-features
+%%| fig-cap: "Modelo entidade-relacionamento: geração de features"
+erDiagram
+    ML_FEATURE_GENERATION {
+        NUMBER ID_ML_FEATURE_GENERATION PK
+        DATE DATA_REFERENCIA UK
+        NUMBER LANDMARK_WINDOW UK
+        NUMBER SUMMARY_WINDOW UK
+    }
+    ML_FEATURE_LINEAGE {
+        NUMBER ID_ML_FEATURE_GENERATION PK, FK
+        VARCHAR2 LINEAGE_NAME PK
+        DATE DATA_REFERENCIA
+        BLOB LINEAGE_CONTRACT "JSON"
+        BLOB LINEAGE_SCRIPT "SQL"
+    }
+    ML_FEATURE_STORE {
+        NUMBER ID_ML_FEATURE_GENERATION PK, FK
+        DATE DATA_REFERENCIA PK
+        NUMBER SEQUENCIA_CLIENTE PK, FK
+        NUMBER features "109 colunas"
+    }
+    CLIENTE {
+        NUMBER SEQUENCIA_CLIENTE PK
+    }
+    ML_FEATURE_GENERATION ||--o{ ML_FEATURE_LINEAGE : "documenta"
+    ML_FEATURE_GENERATION ||--o{ ML_FEATURE_STORE : "agrupa"
+    CLIENTE ||--o{ ML_FEATURE_STORE : "RELY"
+```
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-modelo-er-modelo
+%%| fig-cap: "Modelo entidade-relacionamento: registro do modelo e resultados"
+erDiagram
+    ML_FEATURE_GENERATION {
+        NUMBER ID_ML_FEATURE_GENERATION PK
+    }
+    ML_MODEL_REGISTRY {
+        NUMBER ID_ML_MODEL_REGISTRY PK
+        DATE DATA_REFERENCIA
+        NUMBER ID_ML_FEATURE_GENERATION FK, UK
+        NUMBER PREDICTION_HORIZON UK
+        VARCHAR2 TARGET_MODEL UK
+    }
+    ML_LIBRARY_ARTIFACT {
+        NUMBER ID_ML_LIBRARY_ARTIFACT PK
+        VARCHAR2 ARTIFACT_OBJECT UK
+        BLOB ARTIFACT_CONTRACT "JSON"
+    }
+    ML_MODEL_ARTIFACT {
+        NUMBER ID_ML_MODEL_REGISTRY PK, FK
+        NUMBER ID_ML_LIBRARY_ARTIFACT PK, FK
+        VARCHAR2 CONTENT_HASH256
+        BLOB CONTENT_METADATA "JSON"
+    }
+    ML_MODEL_TARGET {
+        NUMBER ID_ML_MODEL_REGISTRY PK, FK
+        DATE DATA_REFERENCIA PK
+        NUMBER SEQUENCIA_CLIENTE PK, FK
+        NUMBER ID_ML_FEATURE_GENERATION FK
+        DATE EVENT_DATE
+        VARCHAR2 RESAMPLE_SPLIT
+        NUMBER TARGET_VALUE
+    }
+    ML_MODEL_PREDICTION {
+        NUMBER ID_ML_MODEL_REGISTRY PK, FK
+        DATE DATA_REFERENCIA PK
+        NUMBER SEQUENCIA_CLIENTE PK, FK
+        NUMBER ID_ML_FEATURE_GENERATION FK
+        NUMBER PREDICTION_VALUE
+        VARCHAR2 PREDICTION_DETAILS "JSON"
+    }
+    ML_FEATURE_GENERATION ||--o{ ML_MODEL_REGISTRY : "treina"
+    ML_FEATURE_GENERATION ||--o{ ML_MODEL_TARGET : "origina"
+    ML_FEATURE_GENERATION ||--o{ ML_MODEL_PREDICTION : "pontua"
+    ML_MODEL_REGISTRY ||--o{ ML_MODEL_TARGET : "rotula"
+    ML_MODEL_REGISTRY ||--o{ ML_MODEL_ARTIFACT : "produz"
+    ML_MODEL_REGISTRY ||--o{ ML_MODEL_PREDICTION : "prediz"
+    ML_LIBRARY_ARTIFACT ||--o{ ML_MODEL_ARTIFACT : "tipifica"
+```
+
+`ML_LIBRARY_METHOD` não tem relacionamento declarado: os identificadores dos métodos são
+referenciados nos contratos JSON dos artefatos (`ml_library_method_references`). As
+tabelas corporativas `CLIENTE`, `ESTADO_CIVIL`, `NIVEL_ESCOLARIDADE` e `SUREG` ligam-se às
+tabelas `ML_*` por chaves estrangeiras `RELY DISABLE NOVALIDATE`: a relação é declarada
+para o otimizador e para a documentação, sem custo de validação na carga.
+
+## Implementação no Oracle Database {#sec-oracle}
+
+O DDL de cada tabela está em um arquivo `create_table_predictive_factory_<TABELA>.sql`,
+com cabeçalho de documentação, e o script `create_table_predictive_factory.sql` executa
+todos na ordem das dependências. As escolhas principais são:
+
+- **Particionamento:** as tabelas de features, target e predição usam particionamento
+  composto, por intervalo mensal em `DATA_REFERENCIA` e por hash em `SEQUENCIA_CLIENTE`
+  (16 subpartições), com índices locais. Cada mês fica em uma partição, o que permite
+  consultar e manter uma data de referência sem varrer as demais.
+- **Compressão:** `ROW STORE COMPRESS ADVANCED` nas tabelas e `COMPRESS ADVANCED HIGH`
+  nos índices, com as licenças de Advanced Compression e Partitioning da instituição.
+- **Documentação no banco:** cada tabela e coluna é descrita por `ANNOTATIONS`, recurso
+  disponível desde a atualização 19.28, com `TABLE_ORIGIN 'PREDICTIVE_FACTORY'`.
+- **Identificadores:** `ID_ML_FEATURE_GENERATION` e `ID_ML_MODEL_REGISTRY` são colunas
+  identity (`GENERATED ALWAYS AS IDENTITY ... ORDER`).
+- **JSON:** contratos e metadados são gravados em `BLOB` com a restrição `IS JSON`.
+- **Padrões do cliente:** todas as cláusulas são declaradas, inclusive as de valor
+  padrão (`STORAGE`, `INITRANS`, `SEGMENT CREATION`, `LOGGING`), conforme a norma interna.
+
+## Espelho no DuckDB {#sec-duckdb}
+
+O DuckDB recebe as mesmas tabelas, criadas a partir do Oracle por
+`DuckdbCreateTableFromOracle()`. A função lê o dicionário do Oracle (colunas, tipos,
+chaves primárias e únicas, `NOT NULL`, `CHECK` e chaves estrangeiras) pelo catálogo
+anexado à conexão do DuckDB e cria a tabela com uma única instrução `CREATE TABLE`, já
+que o DuckDB não aceita incluir constraints depois. As condições de `CHECK` escritas com
+funções do Oracle são traduzidas para as equivalentes do DuckDB, como `IS JSON` para
+`json_valid()`. As colunas identity viram uma `SEQUENCE` com os mesmos parâmetros.
+
+A conexão é resolvida por `DuckdbConnection()`. Os workers do pipeline gravam pelo serviço
+Quack, que recebe as gravações de vários processos ao mesmo tempo em um único arquivo
+DuckDB.
+
+## Ordem de gravação {#sec-ordem-gravacao}
+
+As tabelas são gravadas assim que os dados ficam prontos, sem esperar o fim da execução
+(@tbl-ordem-gravacao). As features são gravadas logo após a consolidação, antes do
+preprocessing, para ficarem disponíveis a outros modelos e análises.
+
+: Ordem de gravação das tabelas em uma execução {#tbl-ordem-gravacao tbl-colwidths="[8,34,58]"}
+
+| Ordem | Função | Momento |
+|:---:|:---|:---|
+| 1 | `DuckdbCreateTableFromOracle()` | Início da publicação, para as tabelas que ainda não existem no DuckDB |
+| 2 | `Publish_ML_FEATURE_GENERATION()` | Antes das lineages; gera o identificador da geração |
+| 3 | `Publish_ML_MODEL_REGISTRY()` | Logo após a geração; registra o modelo e gera o seu identificador |
+| 4 | `GenerateFeatureLineage_IM_ML_*()` | Cada lineage grava a sua consulta SQL em `ML_FEATURE_LINEAGE` |
+| 5 | `Publish_ML_FEATURE_STORE()` | Após a consolidação da feature store, de treino e de predição |
+| 6 | `Publish_ML_MODEL_TARGET()` | Após `Generate_TARGET()`, com a parte da divisão de cada cliente |
+| 7 | `Publish_ML_MODEL_ARTIFACT()` | Após a avaliação do modelo |
+| 8 | `Publish_ML_MODEL_PREDICTION()` | Após a predição, com a faixa de risco em `PREDICTION_DETAILS` |

@@ -1,0 +1,124 @@
+---
+title: "Publish_ML_MODEL_ARTIFACT"
+subtitle: "Publicar os Artefatos do Modelo com Metadados de Instância"
+---
+
+## Uso
+
+```r
+Publish_ML_MODEL_ARTIFACT(
+  modelRegistry,
+  hyperParams,
+  fileModel,
+  performanceMetrics,
+  selectedFeatures,
+  publishLibrary
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Grava em `ML_MODEL_ARTIFACT` os artefatos produzidos pela modelagem, cada um com o hash
+SHA-256 do conteúdo e os metadados de instância exigidos pelo esquema
+`urn:predictive-factory:schemas:artifact-instance-metadata:v1`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `modelRegistry` | Inteiro com `ID_ML_MODEL_REGISTRY`. |
+| `hyperParams` | Resultado do hyperparameter tuning, produzido por `TuneModel()`. |
+| `fileModel` | Caminho do arquivo `.zip` com o modelo ajustado, produzido por `FitModel()`. |
+| `performanceMetrics` | Tibble com as métricas no holdout, produzida por `EvaluateModel()`. |
+| `selectedFeatures` | Vetor com as features mantidas por `SelectFeatures()`. |
+| `publishLibrary` | Nomes das tabelas de biblioteca copiadas por `Publish_ML_LIBRARY()`. Usado apenas como dependência do pipeline. |
+
+## Detalhes
+
+Os artefatos publicados são:
+
+| Artefato | Node de origem | Coluna de conteúdo |
+|:---|:---|:---|
+| `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` | `hyperParams` | `CONTENT_JSON` |
+| `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | `CONTENT_RAW_COMPRESS` |
+| `EVALUATE_MODEL_PERFORMANCE_BINARY` | `performanceMetrics` | `CONTENT_JSON` |
+| `SELECT_FEATURES_FILTER` | `selectedFeatures` | `CONTENT_JSON` |
+
+As métricas são gravadas no formato do contrato `EVALUATE_MODEL_PERFORMANCE_BINARY`:
+limiar de classificação e, para cada métrica, o identificador em `ML_LIBRARY_METHOD`,
+o nome e o valor. O tuning é gravado com os melhores hiperparâmetros (`best`) e o
+histórico da Bayesian optimization (`history`).
+
+O identificador e a versão do contrato de cada tipo são lidos do contrato gravado em
+`ML_LIBRARY_ARTIFACT.ARTIFACT_CONTRACT`. Os metadados de instância registram o hash e o
+tamanho do conteúdo, o node de origem, a duração do node (lida dos metadados do
+`targets`), o evento de execução do OpenLineage, a proveniência SLSA e o inventário de
+componentes CycloneDX.
+
+As versões dos pacotes não são fixas: são lidas na execução com `packageVersion()` e
+gravadas no inventário CycloneDX de cada artefato. Assim, cada artefato registra
+exatamente as versões com que foi produzido. Os registros anteriores do mesmo modelo
+são substituídos.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
+pode mudar entre versões 0.x sem garantia de compatibilidade.
+
+## Efeitos Colaterais
+
+- remove e insere os registros do modelo em `ML_MODEL_ARTIFACT` no DuckDB.
+
+## Retorno
+
+Vetor com os nomes dos artefatos gravados, invisível.
+
+## Exemplos
+
+```r
+Publish_ML_MODEL_ARTIFACT(
+  modelRegistry = modelRegistry,
+  hyperParams = hyperParams,
+  fileModel = fileModel,
+  performanceMetrics = performanceMetrics,
+  selectedFeatures = selectedFeatures,
+  publishLibrary = publishLibrary
+)
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_LIBRARY](Publish_ML_LIBRARY.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+
+## Ver também
+
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_LIBRARY](Publish_ML_LIBRARY.qmd)
+- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+
+## Referências
+
+OpenLineage. *OpenLineage Object Model*.
+<https://openlineage.io/docs/spec/object-model>
+
+SLSA. *Provenance v1*.
+<https://slsa.dev/provenance/v1>
+
+Ecma International (2025). ECMA-424: CycloneDX Bill of Materials Specification.
+<https://ecma-international.org/publications-and-standards/standards/ecma-424/>
+
+Davis, K. et al. (2024). RFC 9562: Universally Unique IDentifiers (UUIDs).
+<https://www.rfc-editor.org/rfc/rfc9562>
+
+---
+
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

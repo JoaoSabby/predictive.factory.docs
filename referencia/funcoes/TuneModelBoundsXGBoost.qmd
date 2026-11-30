@@ -60,7 +60,7 @@ tuneModelBounds <- TuneModelBoundsXGBoost()
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
@@ -80,9 +80,13 @@ tuneModelBounds <- TuneModelBoundsXGBoost()
 
 ## Referências
 
-- @bergstra2012
-- @xgboostdocs
+Bergstra, J., & Bengio, Y. (2012). Random search for hyper-parameter optimization.
+Journal of Machine Learning Research, 13, 281-305.
+<https://www.jmlr.org/papers/v13/bergstra12a.html>
+
+XGBoost Documentation: Parameters.
+<https://xgboost.readthedocs.io/en/stable/parameter.html>
 
 ---
 
-*Gerado a partir de `TuneModelBoundsXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelBoundsXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -89,7 +89,8 @@ fittedModel <- FitModelLightGBM(
 - [FitModel](FitModel.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
 - [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
-- [PrepareModelData](PrepareModelData.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
 
 ## Ver também
 
@@ -100,9 +101,12 @@ fittedModel <- FitModelLightGBM(
 
 ## Referências
 
-- @ke2017
-- @lightgbmdocs
+Ke, G., Meng, Q., Finley, T., et al. (2017). LightGBM: A highly efficient gradient
+boosting decision tree. Advances in Neural Information Processing Systems 30.
+
+LightGBM Documentation: Parameters.
+<https://lightgbm.readthedocs.io/en/latest/Parameters.html>
 
 ---
 
-*Gerado a partir de `FitModelLightGBM.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelLightGBM.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

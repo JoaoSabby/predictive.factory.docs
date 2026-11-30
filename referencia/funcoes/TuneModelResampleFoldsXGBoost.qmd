@@ -1,6 +1,6 @@
 ---
 title: "TuneModelResampleFoldsXGBoost"
-subtitle: "Preparar os Folds de Validação Cruzada para o Tuning do XGBoost"
+subtitle: "Preparar os Folds de Cross-Validation para o Tuning do XGBoost"
 ---
 
 ## Uso
@@ -74,7 +74,7 @@ params$splits <- TuneModelResampleFoldsXGBoost(tuneSet, params)
 
 ## Família
 
-**Otimização de Hiperparâmetros**
+**Hyperparameter Tuning**
 
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
@@ -96,10 +96,17 @@ params$splits <- TuneModelResampleFoldsXGBoost(tuneSet, params)
 
 ## Referências
 
-- @kohavi1995
-- @cawley2010
-- @rsample
+Kohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation
+and model selection. Proceedings of the 14th IJCAI, 1137-1143.
+
+Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and
+subsequent selection bias in performance evaluation. Journal of Machine Learning
+Research, 11, 2079-2107.
+<https://www.jmlr.org/papers/v11/cawley10a.html>
+
+rsample: General Resampling Infrastructure.
+<https://rsample.tidymodels.org/>
 
 ---
 
-*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

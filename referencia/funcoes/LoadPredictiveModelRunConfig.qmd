@@ -83,9 +83,12 @@ modelRunConfig <- LoadPredictiveModelRunConfig()
 
 ## Referências
 
-- @yaml12
-- @yamlpkg
+YAML Ain't Markup Language, versão 1.2.
+<https://yaml.org/spec/1.2.2/>
+
+yaml: Methods to Convert R Data to YAML and Back.
+<https://cran.r-project.org/package=yaml>
 
 ---
 
-*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 29/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

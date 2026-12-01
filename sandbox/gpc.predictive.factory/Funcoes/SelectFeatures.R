@@ -1,130 +1,226 @@
-#' @title Selecionar Features por Filtros Não Supervisionados
+#' @title Selecionar Features por Filtros e Fixar a Projeção do Modelo
 #'
 #' @usage
-#' SelectFeatures(trainingSet)
+#' SelectFeatures(
+#'   splitSet,
+#'   thresholdFrequency = opt("predy_features_modal_frequency_threshold"),
+#'   thresholdCorrelation = opt("predy_features_correlation_threshold"),
+#'   colunasChave = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE", "SPLIT_ROLE", "FOLD_ID")
+#' )
 #'
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Aplica feature selection pelo método filter sobre a base de treino e devolve a lista
-#' das features mantidas. Os três filtros são não supervisionados: zero variance,
-#' near-zero variance e correlation.
+#' Aplica a feature selection por filtros sobre a porção não holdout de `im.SPLIT_SET`
+#' e devolve o artefato `SELECT_FEATURES_FILTER`: as features numéricas e as
+#' categorias mantidas, os filtros aplicados e a projeção SQL que gera a matriz do
+#' modelo, usada no tuning, no ajuste, na avaliação e na predição.
 #'
 #' @details
-#' Os filtros são calculados somente na base de treino (`trainingSet`), para que o
-#' holdout não influencie nenhuma decisão do modelo. A lista resultante é aplicada ao
-#' treino, ao holdout e à predição. As colunas `TARGET` e de contexto
-#' (`predy_columns_key_context`) nunca são avaliadas. As etapas são:
+#' Cada categoria de uma feature categórica é tratada como uma coluna indicadora
+#' (one-hot) \eqn{\mathbb{1}[x = v]}. Para uma coluna \eqn{z} com frequência relativa
+#' da moda \eqn{f(z)} na porção de treino:
 #'
-#' #. **zero variance:** remove features constantes, por
-#'    `sbyops::sby_select_non_constant()`;
-#' #. **near-zero variance:** remove features cuja moda ocorre em proporção igual ou
-#'    superior a `predy_features_modal_frequency_threshold` (padrão 0,995), por
-#'    `sbyops::sby_select_modal_frequency()`;
-#' #. **correlation:** em cada par de features com correlação igual ou superior a
-#'    `predy_features_correlation_threshold` (padrão 0,995), mantém apenas uma, por
-#'    `sbyops::sby_select_correlation()`.
+#' | Ordem | Filtro | `ML_LIBRARY_METHOD` | Critério de remoção | Execução |
+#' |---|---|---|---|---|
+#' | 1 | zero variance | 8 | um único valor (\eqn{f(z) = 1}) | SQL (`UNPIVOT`) |
+#' | 2 | near-zero variance | 9 | \eqn{f(z) \ge} `thresholdFrequency` | SQL (`UNPIVOT`) |
+#' | 3 | correlação | 10 | \eqn{|\rho(z_i, z_j)| \ge} `thresholdCorrelation` | R (`sbyops`) |
 #'
-#' A lista é registrada como o artefato `SELECT_FEATURES_FILTER`, com os limiares usados,
-#' e os métodos correspondem aos identificadores 8 (`ZERO_VARIANCE_FILTER`), 9
-#' (`NEAR_ZERO_VARIANCE_FILTER`) e 10 (`CORRELATION_FILTER`) de `ML_LIBRARY_METHOD`.
+#' Para uma indicadora com proporção \eqn{p} de uns, \eqn{f = \max(p, 1 - p)}.
+#'
+#' Os dois primeiros filtros são calculados no DuckDB, com `UNPIVOT` das colunas e
+#' contagem por valor, sem trazer dados ao R. Apenas as colunas sobreviventes são
+#' projetadas e lidas por Arrow para o filtro de correlação
+#' (`sbyops::sby_select_correlation()`).
+#'
+#' A projeção SQL (`projection_sql`) contém, na ordem da matriz do modelo, as features
+#' numéricas e uma expressão `CASE WHEN <feature> = '<categoria>' THEN 1 ELSE 0 END`
+#' por categoria mantida, com alias `<FEATURE>_<CATEGORIA>`.
+#'
+#' ::: {.callout-note}
+#' **Estimativa levemente otimista no tuning:** os filtros são aplicados uma única vez
+#' sobre toda a porção não holdout, e não dentro de cada fold. As métricas dos folds
+#' podem, por isso, ser ligeiramente otimistas; o holdout (`TEST`) não participa da
+#' seleção e mantém a avaliação final isenta.
+#' :::
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(SelectFeatures, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "SelectFeatures_fluxo")`
 #'
-#' @section Funções Chamadas:
-#' `r flow_embed(flow_view_deps(SelectFeatures, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "SelectFeatures_dependencias")`
-#'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade. Substitui a parte de
-#' feature selection de `PrepareModelData()`.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (filtros de
+#' variância em SQL, categorias fixadas no treino e projeção SQL como artefato), em
+#' estágio experimental.
 #'
-#' @section Efeitos Colaterais:
-#' - altera a configuração de `sbyops` (limiares de uso de Fortran e BLAS e número de
-#'   threads);
-#' - escreve no console as etapas de progresso.
+#' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
+#' @param thresholdFrequency Limiar da frequência relativa da moda (padrão: opção
+#'   `predy_features_modal_frequency_threshold`).
+#' @param thresholdCorrelation Limiar da correlação absoluta (padrão: opção
+#'   `predy_features_correlation_threshold`).
+#' @param colunasChave Colunas que não são features.
 #'
-#' @param trainingSet Tibble de treino, produzido por `PreprocessFeatures()` e
-#'   `rsample::training()`, com `TARGET`, colunas de contexto e features.
+#' @returns Lista no formato do payload de `SELECT_FEATURES_FILTER`:
+#'   `numeric_features`, `categorical_features`, `filters`, `projection_sql` e
+#'   `feature_count`.
 #'
-#' @returns Vetor de caracteres com os nomes das features mantidas, em ordem alfabética.
+#' @family Modelagem
 #'
-#' @family Modelagem Preditiva
-#'
-#' @seealso \code{\link{PreprocessFeatures}}, \code{\link{BuildPipelineModeling}},
+#' @seealso \code{\link{FetchModelMatrix}}, \code{\link{PrepareDataPredict}},
 #'   \code{\link{Publish_ML_MODEL_ARTIFACT}}
 #'
 #' @references
-#' Guyon, I., & Elisseeff, A. (2003). An introduction to variable and feature selection.
-#' Journal of Machine Learning Research, 3, 1157-1182.
-#' \url{https://www.jmlr.org/papers/v3/guyon03a.html}
+#' Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.
+#' \url{https://doi.org/10.1007/978-1-4614-6849-3}
 #'
-#' Kuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach
-#' for Predictive Models. Chapman and Hall/CRC. Capítulo 10 (Feature Selection Overview).
-#' \url{https://www.feat.engineering/}
+#' Guyon, I., & Elisseeff, A. (2003). An Introduction to Variable and Feature
+#' Selection. Journal of Machine Learning Research, 3, 1157-1182.
+#' \url{https://www.jmlr.org/papers/v3/guyon03a.html}
 #'
 #' @examples
 #' \dontrun{
-#' # Pre-condicao: opcoes definidas por DefineOptions()
-#' selectedFeatures <- SelectFeatures(trainingSet = trainingSet)
+#' selectFeaturesFilter <- SelectFeatures(splitSet = "SPLIT_SET")
 #' }
 #'
-#' @importFrom sbyops sby_config sby_select_non_constant sby_select_modal_frequency
-#'   sby_select_correlation
+#' @importFrom DBI dbGetQuery dbQuoteIdentifier dbQuoteString
+#' @importFrom glue glue
 #'
 #' @export
-SelectFeatures <- function(trainingSet){
+SelectFeatures <- function(
+    splitSet,
+    thresholdFrequency = opt("predy_features_modal_frequency_threshold"),
+    thresholdCorrelation = opt("predy_features_correlation_threshold"),
+    colunasChave = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE", "SPLIT_ROLE", "FOLD_ID")
+){
+  ## Colunas candidatas
+  # Tipos das colunas de im.SPLIT_SET
+  colunas <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "
+      SELECT column_name, data_type FROM duckdb_columns()
+      WHERE database_name = 'im' AND table_name = ?
+      ORDER BY column_index
+    ",
+    params = list(splitSet)
+  )
+  colunas <- colunas[!(colunas$column_name %in% colunasChave) & toupper(colunas$data_type) != "DATE", ]
+  colunasTexto <- colunas$column_name[toupper(colunas$data_type) == "VARCHAR"]
+  colunasNumericas <- setdiff(colunas$column_name, colunasTexto)
+  sqlNumericas <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunasNumericas))
+  sqlTexto <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunasTexto))
 
-  ## Configuracao de threads
-  # Define o limite de threads do sbyops
-  cli_progress_step("Feature selection por filtros na base de treino")
-  nThreads <- min(12L, opt("predy_threads_limit"))
-  sbyops::sby_config(
-    sby_config_start_fortran = 10000L,
-    sby_config_start_blas = 100000L,
-    sby_config_max_threads = nThreads
+  ## Frequencia da moda das features numericas
+  # UNPIVOT na porcao de treino (TRAIN e VALID)
+  estatNumericas <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = glue::glue("
+      WITH U AS (
+        UNPIVOT (
+          SELECT {paste0('CAST(', sqlNumericas, ' AS DOUBLE) AS ', sqlNumericas, collapse = ', ')}
+          FROM im.{splitSet} WHERE SPLIT_ROLE <> 'TEST'
+        ) ON COLUMNS(*) INTO NAME FEATURE VALUE VALOR
+      ),
+      F AS (SELECT FEATURE, VALOR, count(*) AS N FROM U GROUP BY ALL)
+      SELECT FEATURE, count(*) AS N_DISTINCT, max(N) / sum(N) AS MODAL_FREQUENCY
+      FROM F GROUP BY FEATURE
+    ")
+  )
+  # Candidatas numericas: expressao e alias iguais ao nome da coluna
+  candidatas <- data.frame(
+    nome = estatNumericas$FEATURE,
+    origem = estatNumericas$FEATURE,
+    categoria = NA_character_,
+    expressao = as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), estatNumericas$FEATURE)),
+    zeroVariance = estatNumericas$N_DISTINCT == 1,
+    modalFrequency = as.numeric(estatNumericas$MODAL_FREQUENCY)
   )
 
-  # Colunas que nao sao avaliadas pelos filtros
-  colunasContexto <- opt("predy_columns_key_context")
+  ## Frequencia das categorias das features de texto
+  # Cada categoria e uma indicadora com proporcao p; moda = max(p, 1 - p)
+  if(length(colunasTexto) > 0L){
+    estatTexto <- DBI::dbGetQuery(
+      conn = DuckdbConnection(),
+      statement = glue::glue("
+        WITH U AS (
+          UNPIVOT (
+            SELECT {paste(sqlTexto, collapse = ', ')} FROM im.{splitSet} WHERE SPLIT_ROLE <> 'TEST'
+          ) ON COLUMNS(*) INTO NAME FEATURE VALUE CATEGORIA
+        ),
+        F AS (SELECT FEATURE, CATEGORIA, count(*) AS N FROM U GROUP BY ALL)
+        SELECT FEATURE, CATEGORIA, N / sum(N) OVER (PARTITION BY FEATURE) AS P
+        FROM F
+      ")
+    )
+    # Alias da indicadora: FEATURE_CATEGORIA com caracteres nao alfanumericos trocados por _
+    nomeIndicadora <- paste0(estatTexto$FEATURE, "_", gsub("[^A-Za-z0-9]+", "_", estatTexto$CATEGORIA))
+    candidatas <- rbind(
+      candidatas,
+      data.frame(
+        nome = nomeIndicadora,
+        origem = estatTexto$FEATURE,
+        categoria = estatTexto$CATEGORIA,
+        expressao = paste0(
+          "CASE WHEN ", DBI::dbQuoteIdentifier(DuckdbConnection(), estatTexto$FEATURE),
+          " = ", DBI::dbQuoteString(DuckdbConnection(), estatTexto$CATEGORIA), " THEN 1 ELSE 0 END"
+        ),
+        zeroVariance = estatTexto$P >= 1,
+        modalFrequency = pmax(estatTexto$P, 1 - estatTexto$P)
+      )
+    )
+  }
 
-  ## Zero variance
-  # Remove features constantes
-  cli_progress_step("Zero variance filter")
-  dataFeatures <- sbyops::sby_select_non_constant(
-    .data = trainingSet,
-    -any_of("TARGET"), -any_of(colunasContexto)
+  ## Filtros de variancia
+  # Zero variance e near-zero variance
+  removidasZero <- candidatas$nome[candidatas$zeroVariance]
+  removidasQuaseZero <- candidatas$nome[!candidatas$zeroVariance & candidatas$modalFrequency >= thresholdFrequency]
+  candidatas <- candidatas[!(candidatas$nome %in% c(removidasZero, removidasQuaseZero)), ]
+  candidatas <- candidatas[order(!is.na(candidatas$categoria), candidatas$nome), ]
+
+  ## Filtro de correlacao
+  # Projeta as sobreviventes na porcao de treino e le por Arrow
+  projecaoCandidatas <- paste0(
+    candidatas$expressao, " AS ", DBI::dbQuoteIdentifier(DuckdbConnection(), candidatas$nome),
+    collapse = ",\n  "
   )
-
-  ## Near-zero variance
-  # Remove features com moda excessivamente frequente
-  thresholdFrequency <- opt("predy_features_modal_frequency_threshold")
-  cli_progress_step("Near-zero variance filter: moda em {thresholdFrequency * 100}% ou mais dos registros")
-  dataFeatures <- sbyops::sby_select_modal_frequency(
-    .data = dataFeatures,
-    -any_of("TARGET"), -any_of(colunasContexto),
-    threshold = thresholdFrequency
+  dadosTreino <- FetchModelMatrix(
+    tabela = splitSet,
+    projectionSql = projecaoCandidatas,
+    condicao = "SPLIT_ROLE <> 'TEST'"
   )
-
-  ## Correlation
-  # Remove uma feature de cada par altamente correlacionado
-  thresholdCorrelation <- opt("predy_features_correlation_threshold")
-  cli_progress_step("Correlation filter: correlação de {thresholdCorrelation * 100}% ou mais")
-  dataFeatures <- sbyops::sby_select_correlation(
-    .data = dataFeatures,
-    -any_of("TARGET"), -any_of(colunasContexto),
+  # Correlacao absoluta entre as colunas da matriz
+  sbyops::sby_config(sby_config_max_threads = min(12L, opt("predy_threads_limit")))
+  mantidas <- colnames(sbyops::sby_select_correlation(
+    .data = dadosTreino$features,
+    tidyselect::everything(),
     threshold = thresholdCorrelation
+  ))
+  removidasCorrelacao <- setdiff(candidatas$nome, mantidas)
+  candidatas <- candidatas[candidatas$nome %in% mantidas, ]
+
+  ## Artefato SELECT_FEATURES_FILTER
+  # Features numericas, categorias por feature, filtros e projecao
+  numericas <- candidatas$nome[is.na(candidatas$categoria)]
+  categoricas <- candidatas[!is.na(candidatas$categoria), ]
+  selectFeaturesFilter <- list(
+    numeric_features = I(numericas),
+    categorical_features = lapply(split(categoricas$categoria, categoricas$origem), I),
+    filters = list(
+      list(id_ml_library_method = 8L, method_name = "ZERO_VARIANCE_FILTER", threshold = NA, removed = I(removidasZero)),
+      list(id_ml_library_method = 9L, method_name = "NEAR_ZERO_VARIANCE_FILTER", threshold = thresholdFrequency, removed = I(removidasQuaseZero)),
+      list(id_ml_library_method = 10L, method_name = "CORRELATION_FILTER", threshold = thresholdCorrelation, removed = I(removidasCorrelacao))
+    ),
+    projection_sql = paste0(
+      candidatas$expressao, " AS ", DBI::dbQuoteIdentifier(DuckdbConnection(), candidatas$nome),
+      collapse = ",\n  "
+    ),
+    feature_count = nrow(candidatas)
   )
+  cli::cli_alert_info("{nrow(candidatas)} coluna{?s} mantida{?s} na matriz do modelo")
 
   ## Retorno
-  # Lista das features mantidas
-  selectedFeatures <- sort(setdiff(colnames(dataFeatures), c("TARGET", colunasContexto)))
-  cli::cli_alert_info("{length(selectedFeatures)} features mantidas de {ncol(trainingSet) - sum(colnames(trainingSet) %in% c('TARGET', colunasContexto))}")
-  cli_progress_done()
-  return(selectedFeatures)
+  # Retorna o artefato
+  return(selectFeaturesFilter)
 }
 ####
 ## Fim

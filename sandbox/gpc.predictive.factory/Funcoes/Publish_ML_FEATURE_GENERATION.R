@@ -1,30 +1,39 @@
-#' @title Registrar uma Geração de Features
+#' @title Registrar a Geração de Features
 #'
 #' @usage
 #' Publish_ML_FEATURE_GENERATION(
 #'   dataFeatures,
 #'   summaryWindow,
 #'   landmarkWindow,
-#'   publishTables
+#'   featureGenerationProcessed
 #' )
 #'
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Registra em `ML_FEATURE_GENERATION` a geração de features de uma data de referência,
-#' com a `LANDMARK_WINDOW` e a `SUMMARY_WINDOW`, e devolve o seu identificador. Se a
-#' geração já está registrada, devolve o identificador existente.
+#' Devolve o identificador da geração de features do contexto. Quando o contexto já
+#' foi publicado, devolve o identificador definitivo do DuckDB físico (`d`); caso
+#' contrário, registra a geração no DuckDB em memória (`im`) com um identificador
+#' provisório e o devolve.
 #'
 #' @details
-#' A geração é identificada pela combinação de `DATA_REFERENCIA`, `LANDMARK_WINDOW` e
-#' `SUMMARY_WINDOW`, que é a chave única da tabela. A data de referência é gravada no
-#' primeiro dia do mês, como exige a restrição da tabela. O identificador é gerado pela
-#' sequência criada por `DuckdbCreateTableFromOracle()` a partir da coluna identity do
-#' Oracle.
+#' A geração é identificada pela chave natural `DATA_REFERENCIA`, `LANDMARK_WINDOW`
+#' e `SUMMARY_WINDOW`. Uma execução da Predictive Factory registra até duas gerações:
+#' a de treino (`dataModelFeatures`) e a de predição (`dataPredictionFeatures`).
 #'
-#' A função é executada antes das lineages: cada `GenerateFeatureLineage_IM_ML_*()` usa a
-#' geração para gravar o seu SQL em `ML_FEATURE_LINEAGE`. Em `LINEAGE_CONTRACT` fica a
-#' lista das lineages descobertas no ambiente.
+#' Identificador provisório: como as duas gerações convivem em `im`, o identificador
+#' provisório é o negativo do mês de referência no formato `AAAAMM`
+#' (ex.: `-202607`), o que o torna único na execução e distinguível dos
+#' identificadores definitivos, sempre positivos. `ConsolidateTables_ML()` troca o
+#' provisório pelo valor da sequence de `d`, obtido por `RETURNING`.
+#'
+#' O `LINEAGE_CONTRACT` da geração lista as lineages registradas no ambiente
+#' (`GenerateFeatureLineage_IM_ML_*`), a data de referência e as janelas.
+#'
+#' | `featureGenerationProcessed` | Origem do identificador | Gravação |
+#' |---|---|---|
+#' | `TRUE` | `d.ML_FEATURE_GENERATION` (definitivo) | nenhuma |
+#' | `FALSE` | provisório (`-AAAAMM`) | `im.ML_FEATURE_GENERATION` |
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(Publish_ML_FEATURE_GENERATION, prefix = "##", code = FALSE,
@@ -35,96 +44,111 @@
 #'   show_imports = "packages", lines = FALSE), "Publish_ML_FEATURE_GENERATION_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação
+#' em `im` com identificador provisório), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - insere um registro em `ML_FEATURE_GENERATION` no DuckDB, quando ainda não existe.
+#' - insere um registro em `im.ML_FEATURE_GENERATION` quando o contexto é novo.
 #'
-#' @param dataFeatures Data de referência das features (`Date` ou texto `"AAAA-MM-DD"`).
-#' @param summaryWindow Inteiro com a `SUMMARY_WINDOW`, em meses.
-#' @param landmarkWindow Inteiro com a `LANDMARK_WINDOW`, em meses.
-#' @param publishTables Vetor com os nomes das tabelas criadas no DuckDB. Usado apenas como
-#'   dependência do pipeline.
+#' @param dataFeatures Data de referência das features, no primeiro dia do mês.
+#' @param summaryWindow Inteiro com a summary window, em meses.
+#' @param landmarkWindow Inteiro com a landmark window, em meses.
+#' @param featureGenerationProcessed Lógico devolvido por
+#'   `CheckFeatureGenerationExists()`.
 #'
-#' @returns Inteiro com `ID_ML_FEATURE_GENERATION`.
+#' @returns Inteiro com `ID_ML_FEATURE_GENERATION`: positivo quando definitivo,
+#'   negativo quando provisório.
 #'
 #' @family Publicação do Modelo
 #'
-#' @seealso \code{\link{Publish_ML_FEATURE_LINEAGE}}, \code{\link{Publish_ML_FEATURE_STORE}},
-#'   \code{\link{BuildPipelinePublication}}
+#' @seealso \code{\link{CheckFeatureGenerationExists}},
+#'   \code{\link{ConsolidateTables_ML}}, \code{\link{Publish_ML_FEATURE_LINEAGE}}
 #'
 #' @references
-#' DuckDB. *INSERT Statement*.
-#' \url{https://duckdb.org/docs/sql/statements/insert}
+#' ISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3.
+#' \url{https://www.iso.org/standard/78915.html}
 #'
 #' @examples
 #' \dontrun{
 #' Publish_ML_FEATURE_GENERATION(
-#'   dataFeatures = "2026-08-31",
+#'   dataFeatures = as.Date("2026-07-01"),
 #'   summaryWindow = 6L,
 #'   landmarkWindow = 36L,
-#'   publishTables = publishTables
+#'   featureGenerationProcessed = FALSE
 #' )
 #' }
 #'
 #' @importFrom DBI dbGetQuery dbExecute
-#' @importFrom lubridate floor_date
 #' @importFrom jsonlite toJSON
+#' @importFrom lubridate floor_date
 #'
 #' @export
 Publish_ML_FEATURE_GENERATION <- function(
     dataFeatures,
     summaryWindow,
     landmarkWindow,
-    publishTables
+    featureGenerationProcessed
 ){
-
   ## Chave da geracao
   # Data de referencia no primeiro dia do mes
   dataGeracao <- lubridate::floor_date(as.Date(dataFeatures), unit = "month")
 
-  # Consulta a geracao existente
-  ConsultarGeracao <- function(){
-    DBI::dbGetQuery(
+  ## Contexto ja publicado
+  # Retorna o identificador definitivo do DuckDB fisico
+  if(isTRUE(featureGenerationProcessed)){
+    idGeracao <- DBI::dbGetQuery(
       conn = DuckdbConnection(),
       statement = "
-        SELECT ID_ML_FEATURE_GENERATION FROM Q.ML_FEATURE_GENERATION
+        SELECT ID_ML_FEATURE_GENERATION FROM d.ML_FEATURE_GENERATION
         WHERE DATA_REFERENCIA = ? AND LANDMARK_WINDOW = ? AND SUMMARY_WINDOW = ?
       ",
       params = list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow))
     )$ID_ML_FEATURE_GENERATION
+    if(length(idGeracao) == 0L){
+      stop(glue::glue("Geracao de features publicada no Oracle e ausente no DuckDB: {dataGeracao}"), call. = FALSE)
+    }
+    return(as.integer(idGeracao[1L]))
   }
 
-  ## Registro da geracao
-  # Insere somente se ainda nao existe
-  idGeracao <- ConsultarGeracao()
-  if(length(idGeracao) == 0L){
-    contratoGeracao <- jsonlite::toJSON(
-      x = list(
-        data_referencia = as.character(dataGeracao),
-        landmark_window = as.integer(landmarkWindow),
-        summary_window = as.integer(summaryWindow),
-        lineages = ls(pattern = "^GenerateFeatureLineage_IM_ML_", envir = .GlobalEnv) |>
-          sub(pattern = "^GenerateFeatureLineage_", replacement = "")
-      ),
-      auto_unbox = TRUE
+  ## Contexto novo
+  # Identificador provisorio: negativo do mes AAAAMM
+  idProvisorio <- -as.integer(format(dataGeracao, "%Y%m"))
+  # Contrato da geracao com as lineages registradas no ambiente
+  contratoGeracao <- jsonlite::toJSON(
+    x = list(
+      data_referencia = as.character(dataGeracao),
+      landmark_window = as.integer(landmarkWindow),
+      summary_window = as.integer(summaryWindow),
+      lineages = sub(
+        pattern = "^GenerateFeatureLineage_",
+        replacement = "",
+        x = ls(pattern = "^GenerateFeatureLineage_IM_ML_", envir = .GlobalEnv)
+      )
+    ),
+    auto_unbox = TRUE
+  )
+  # Substitui um registro provisorio anterior do mesmo contexto
+  DBI::dbExecute(
+    conn = DuckdbConnection(),
+    statement = "DELETE FROM im.ML_FEATURE_GENERATION WHERE ID_ML_FEATURE_GENERATION = ?",
+    params = list(idProvisorio)
+  )
+  DBI::dbExecute(
+    conn = DuckdbConnection(),
+    statement = "
+      INSERT INTO im.ML_FEATURE_GENERATION
+        (ID_ML_FEATURE_GENERATION, DATA_REFERENCIA, LANDMARK_WINDOW, SUMMARY_WINDOW, LINEAGE_CONTRACT)
+      VALUES (?, ?, ?, ?, ?)
+    ",
+    params = list(
+      idProvisorio, dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow),
+      blob::as_blob(list(charToRaw(enc2utf8(as.character(contratoGeracao)))))
     )
-    DBI::dbExecute(
-      conn = DuckdbConnection(),
-      statement = "
-        INSERT INTO Q.ML_FEATURE_GENERATION
-          (DATA_REFERENCIA, LANDMARK_WINDOW, SUMMARY_WINDOW, LINEAGE_CONTRACT)
-        VALUES (?, ?, ?, ?)
-      ",
-      params = list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow), as.character(contratoGeracao))
-    )
-    idGeracao <- ConsultarGeracao()
-  }
+  )
 
   ## Retorno
-  # Retorna o identificador da geracao
-  return(as.integer(idGeracao[1L]))
+  # Retorna o identificador provisorio
+  return(idProvisorio)
 }
 ####
 ## Fim

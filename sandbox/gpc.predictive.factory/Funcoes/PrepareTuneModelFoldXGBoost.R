@@ -1,191 +1,107 @@
-#' @title Preparar as Matrizes Quantizadas de um Fold do XGBoost
+#' @title Preparar as Matrizes XGBoost de um Fold do Tuning
 #'
 #' @usage
 #' PrepareTuneModelFoldXGBoost(
-#'   tuneDataFold,
-#'   tuneData,
-#'   labelData,
-#'   targetData,
-#'   positive,
-#'   negative,
-#'   features,
-#'   fitThreads
+#'   fold,
+#'   splitSet,
+#'   selectFeaturesFilter,
+#'   dirDMatrix,
+#'   nThreads
 #' )
 #'
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Divide um fold em treino, validação e teste e cria as matrizes `xgb.QuantileDMatrix`
-#' correspondentes, com as matrizes de validação e de teste quantizadas a partir da matriz
-#' de treino.
+#' Lê de `im.SPLIT_SET` as três porções de um fold da validação cruzada, aplica a
+#' projeção do filtro de features, balanceia a porção de ajuste e grava as três
+#' matrizes `xgb.DMatrix` em arquivos binários.
 #'
 #' @details
-#' A partição de análise do fold é dividida em 80% para treino e 20% para validação, de
-#' forma estratificada e com semente `42`; a partição de avaliação é o teste externo. As
-#' três matrizes usam `max_bin = 512`, `missing = NA` e os nomes de `features`. As
-#' matrizes de validação e de teste usam `ref = dataTrain`, de modo que os limites dos
-#' histogramas são definidos apenas pelos dados de treino. Não há balanceamento de
-#' classes.
+#' Para o fold \eqn{j}:
 #'
-#' @section Fluxo Lógico:
-#' `r flow_embed(flow_view(PrepareTuneModelFoldXGBoost, prefix = "##", code = FALSE,
-#'   narrow = TRUE), "PrepareTuneModelFoldXGBoost_fluxo")`
+#' | Porção | Condição em `im.SPLIT_SET` | Tratamento | Arquivo |
+#' |---|---|---|---|
+#' | ajuste | `SPLIT_ROLE = 'TRAIN' AND FOLD_ID <> j` | `BalanceClass()` e pesos | `xgb_dmatrix_fold_j_train.data` |
+#' | early stopping | `SPLIT_ROLE = 'VALID' AND FOLD_ID <> j` | nenhum | `xgb_dmatrix_fold_j_valid.data` |
+#' | avaliação | `SPLIT_ROLE <> 'TEST' AND FOLD_ID = j` | nenhum | `xgb_dmatrix_fold_j_test.data` |
 #'
-#' @section Funções Chamadas:
-#' `r flow_embed(flow_view_deps(PrepareTuneModelFoldXGBoost,
-#'   max_depth = 2, show_imports = "packages", lines = FALSE),
-#'   "PrepareTuneModelFoldXGBoost_dependencias")`
+#' As matrizes são gravadas uma vez, antes da Bayesian optimization, e relidas a cada
+#' avaliação de candidato por `TuneModelEvaluateXGBoostFold()`, o que evita repetir a
+#' leitura e o balanceamento.
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do
+#' fold em SQL a partir de `FOLD_ID`), em estágio experimental.
 #'
-#' @param tuneDataFold Objeto `rsplit` de `vfold_cv()` sobre a base de índices, com as
-#'   colunas `rowId` e `TARGET`.
-#' @param tuneData Data frame completo com `TARGET` e as features.
-#' @param labelData Vetor inteiro com o rótulo binário de cada linha (1 para a classe
-#'   positiva).
-#' @param targetData Fator com o alvo observado de cada linha.
-#' @param positive Rótulo da classe positiva.
-#' @param negative Rótulo da classe negativa.
-#' @param features Vetor de caracteres com os nomes das features.
-#' @param fitThreads Inteiro com o número de threads de construção das matrizes.
+#' @section Efeitos Colaterais:
+#' - grava três arquivos binários em `dirDMatrix`.
 #'
-#' @returns Lista invisível com `dataTrain`, `dataValid` e `dataTest` (objetos
-#'   `xgb.QuantileDMatrix`), `targetTest` (fator com níveis `positive` e `negative`),
-#'   `labelTest`, `positive`, `negative` e `features`.
+#' @param fold Inteiro com o número do fold.
+#' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
+#' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
+#' @param dirDMatrix Pasta dos arquivos das matrizes.
+#' @param nThreads Inteiro com o número de threads.
+#'
+#' @returns Lista com os caminhos `Train`, `Valid` e `Test`.
 #'
 #' @family Hyperparameter Tuning
 #'
-#' @seealso \code{\link{PrepareTuneModelFoldsXGBoost}}, \code{\link[rsample]{analysis}},
-#'   \code{\link[xgboost]{xgb.QuantileDMatrix}}
+#' @seealso \code{\link{TuneModelResampleFoldsXGBoost}}, \code{\link{FetchModelMatrix}},
+#'   \code{\link{BuildXGBoostDMatrix}}
 #'
 #' @references
-#' Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings
-#' of the 22nd ACM SIGKDD, 785-794. Seção 3.3: Weighted Quantile Sketch.
-#' \url{https://doi.org/10.1145/2939672.2939785}
+#' XGBoost. DMatrix binary format.
+#' \url{https://xgboost.readthedocs.io/en/stable/R-package/index.html}
 #'
 #' @examples
 #' \dontrun{
-#' tuneFold <- PrepareTuneModelFoldXGBoost(
-#'   tuneDataFold = tuneDataFolds$splits[[1]],
-#'   tuneData = tuneSet,
-#'   labelData = labelData,
-#'   targetData = tuneSet$TARGET,
-#'   positive = "Sim",
-#'   negative = "Nao",
-#'   features = setdiff(colnames(tuneSet), "TARGET"),
-#'   fitThreads = 4L
-#' )
+#' PrepareTuneModelFoldXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L)
 #' }
 #'
-#' @importFrom rsample analysis assessment initial_split training testing
-#' @importFrom xgboost xgb.QuantileDMatrix
+#' @importFrom xgboost xgb.DMatrix.save
 #'
 #' @export
 PrepareTuneModelFoldXGBoost <- function(
-    tuneDataFold,
-    tuneData,
-    labelData,
-    targetData,
-    positive,
-    negative,
-    features,
-    fitThreads
+    fold,
+    splitSet,
+    selectFeaturesFilter,
+    dirDMatrix,
+    nThreads
 ){
-  
-  ## Divisao em treino, validacao e teste
-  # Separa dados de modelagem e teste externo
-  modelIndexData <- analysis(tuneDataFold)
-  testIndexData <- assessment(tuneDataFold)
-  
-  # Divide dados de modelagem em treino e validacao
-  set.seed(42L)
-  modelSplit <- initial_split(
-    data = modelIndexData,
-    prop = 0.8,
-    strata = TARGET
+  ## Arquivos do fold
+  # Caminhos das tres matrizes
+  arquivos <- list(
+    Train = file.path(dirDMatrix, paste0("xgb_dmatrix_fold_", fold, "_train.data")),
+    Valid = file.path(dirDMatrix, paste0("xgb_dmatrix_fold_", fold, "_valid.data")),
+    Test  = file.path(dirDMatrix, paste0("xgb_dmatrix_fold_", fold, "_test.data"))
   )
-  
-  # Recupera indices de treino e validacao
-  trainIndexData <- training(modelSplit)
-  validIndexData <- testing(modelSplit)
-  
-  # Recupera indices originais
-  trainRows <- trainIndexData$rowId
-  validRows <- validIndexData$rowId
-  testRows <- testIndexData$rowId
-  
-  ## Separacao das matrizes e rotulos
-  # Separa matrizes do fold
-  matrixTrain <- tuneData[trainRows, , drop = FALSE]
-  matrixValid <- tuneData[validRows, , drop = FALSE]
-  matrixTest  <- tuneData[testRows, , drop = FALSE]
-  matrixTrain$TARGET <- NULL
-  matrixValid$TARGET <- NULL
-  matrixTest$TARGET <- NULL
-  
-  # Separa labels do fold
-  labelTrain <- labelData[trainRows]
-  labelValid <- labelData[validRows]
-  labelTest  <- labelData[testRows]
-  
-  # Separa alvo observado do teste externo
-  targetTest <- factor(
-    x = targetData[testRows],
-    levels = c(
-      positive, negative
+  # Condicoes de cada porcao
+  condicoes <- list(
+    Train = glue::glue("SPLIT_ROLE = 'TRAIN' AND FOLD_ID <> {as.integer(fold)}"),
+    Valid = glue::glue("SPLIT_ROLE = 'VALID' AND FOLD_ID <> {as.integer(fold)}"),
+    Test  = glue::glue("SPLIT_ROLE <> 'TEST' AND FOLD_ID = {as.integer(fold)}")
+  )
+
+  ## Gravacao das matrizes
+  # Balanceamento apenas na porcao de ajuste
+  for(parte in names(arquivos)){
+    xgboost::xgb.DMatrix.save(
+      dmatrix = BuildXGBoostDMatrix(
+        modelMatrix = FetchModelMatrix(
+          tabela = splitSet,
+          projectionSql = selectFeaturesFilter$projection_sql,
+          condicao = condicoes[[parte]]
+        ),
+        balancear = (parte == "Train"),
+        nThreads = nThreads
+      ),
+      fname = arquivos[[parte]]
     )
-  )
-  
-  ## Criacao das matrizes quantizadas
-  # Cria matriz quantizada de treino
-  dataTrain <- xgb.QuantileDMatrix(
-    data = matrixTrain,
-    label = labelTrain,
-    missing = NA,
-    feature_names = features,
-    max_bin = 512L,
-    nthread = fitThreads
-  )
+  }
 
-  # Cria matriz quantizada de validacao
-  dataValid <- xgb.QuantileDMatrix(
-    data = matrixValid,
-    label = labelValid,
-    missing = NA,
-    feature_names = features,
-    nthread = fitThreads,
-    max_bin = 512L,
-    ref = dataTrain
-  )
-  
-  # Cria matriz quantizada de teste
-  dataTest <- xgb.QuantileDMatrix(
-    data = matrixTest,
-    label = labelTest,
-    missing = NA,
-    feature_names = features,
-    nthread = fitThreads,
-    max_bin = 512L,
-    ref = dataTrain
-  )
-  
-  ## Retorno do fold preparado
-  # Organiza fold preparado
-  tuneFold <- list(
-    dataTrain = dataTrain,
-    dataValid = dataValid,
-    dataTest = dataTest,
-    targetTest = targetTest,
-    labelTest = labelTest,
-    positive = positive,
-    negative = negative,
-    features = features
-  )
-
-  # Retorna fold preparado
-  return(invisible(tuneFold))
+  ## Retorno
+  # Retorna os caminhos
+  return(arquivos)
 }
 ####
 ## Fim

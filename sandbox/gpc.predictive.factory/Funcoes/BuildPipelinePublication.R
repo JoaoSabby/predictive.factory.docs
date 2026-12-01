@@ -6,162 +6,69 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Cria os nodes que gravam os resultados da execução nas tabelas `ML_*` do DuckDB,
-#' espelho das tabelas do Oracle Database: geração de features, lineages, feature store,
-#' registro do modelo, target, artefatos e predições.
+#' Cria os nodes que publicam o registro do modelo, o target, os artefatos e as
+#' predições nas tabelas `ML_*` do DuckDB em memória (`im`), com identificadores
+#' provisórios.
 #'
 #' @details
-#' Os nodes são executados assim que as suas dependências ficam prontas, e não ao fim da
-#' execução. As features são gravadas logo após a consolidação da feature store, antes
-#' do data preprocessing; o target, após a divisão treino e holdout; os artefatos, após a
-#' avaliação; e as predições, após a inferência. A gravação das lineages é feita pelas
-#' próprias funções `GenerateFeatureLineage_IM_ML_*()`, que dependem de
-#' `featureGenerationTreino` e `featureGenerationPredicao`.
+#' A publicação dentro do grafo grava somente em `im`. A consolidação no DuckDB físico
+#' (`d`), com os identificadores definitivos, e a disponibilização no Oracle Database
+#' ocorrem uma única vez, após o término do `tar_make()`, em `RunPipeline()`
+#' (`ConsolidateTables_ML()` e `Deploy_ORACLE()`). Essa separação garante que o Oracle
+#' receba apenas execuções completas.
 #'
-#' As tabelas são criadas na ordem das chaves estrangeiras. As feature stores usam
-#' `tar_skip()`: quando a feature store da data já existe, não há tabela in-memory nova a
-#' publicar. Todas as gravações são idempotentes: uma nova execução substitui os
-#' registros da mesma geração ou do mesmo modelo.
-#'
-#' A telemetria consolidada da execução (`LOG_NODE_RUN_TELEMETRY`) não faz parte deste
-#' pipeline: é gravada depois do fim do `tar_make()`.
+#' A geração de features e a feature store são publicadas pelos builders de dados
+#' (`BuildPipelineHistoricalData()` e `BuildPipelinePredictionData()`), pois as lineages
+#' dependem do registro da geração.
 #'
 #' @section Nodes do Pipeline:
-#' +-------------------------------+-----------------------------------------------------+
-#' | Node                          | Descrição, comando e dependências                   |
-#' +===============================+=====================================================+
-#' | `publishTables`               | Cria no DuckDB as tabelas `ML_*` ausentes. Comando: |
-#' |                               | `DuckdbCreateTableFromOracle()`. Depende de:        |
-#' |                               | `pipelineBegin`.                                    |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `publishLibrary`              | Copia as tabelas de biblioteca. Comando:            |
-#' |                               | `Publish_ML_LIBRARY()`. Depende de:                 |
-#' |                               | `publishTables`.                                    |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `featureGenerationTreino`     | Registra a geração de features de treino. Comando:  |
-#' |                               | `Publish_ML_FEATURE_GENERATION()`. Depende de:      |
-#' |                               | `publishTables`.                                    |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `featureGenerationPredicao`   | Registra a geração de features de predição.         |
-#' |                               | Comando: `Publish_ML_FEATURE_GENERATION()`. Depende |
-#' |                               | de: `publishTables`.                                |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `modelRegistry`               | Registra o modelo. Comando:                         |
-#' |                               | `Publish_ML_MODEL_REGISTRY()`. Depende de:          |
-#' |                               | `featureGenerationTreino`.                          |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `publishFeatureStoreTreino`   | Grava a feature store de treino. Comando:           |
-#' |                               | `Publish_ML_FEATURE_STORE()`. Depende de:           |
-#' |                               | `modelingTable_FEATURE_STORE`,                      |
-#' |                               | `featureGenerationTreino`.                          |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `publishFeatureStorePredicao` | Grava a feature store de predição. Comando:         |
-#' |                               | `Publish_ML_FEATURE_STORE()`. Depende de:           |
-#' |                               | `predictionTable_FEATURE_STORE`,                    |
-#' |                               | `featureGenerationPredicao`.                        |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `publishTarget`               | Grava o target e a divisão treino e holdout.        |
-#' |                               | Comando: `Publish_ML_MODEL_TARGET()`. Depende de:   |
-#' |                               | `modelRegistry`, `splitSet`.                        |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `publishArtifacts`            | Grava os artefatos do modelo. Comando:              |
-#' |                               | `Publish_ML_MODEL_ARTIFACT()`. Depende de:          |
-#' |                               | `modelRegistry`, `hyperParams`, `fileModel`,        |
-#' |                               | `performanceMetrics`, `selectedFeatures`,           |
-#' |                               | `publishLibrary`.                                   |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `publishPrediction`           | Grava as predições e as faixas de risco. Comando:   |
-#' |                               | `Publish_ML_MODEL_PREDICTION()`. Depende de:        |
-#' |                               | `modelRegistry`, `featureGenerationPredicao`,       |
-#' |                               | `predictionResults`.                                |
-#' +-------------------------------+-----------------------------------------------------+
+#' | Node | Comando | Tabela |
+#' |---|---|---|
+#' | `modelRegistry` | `Publish_ML_MODEL_REGISTRY()` | `im.ML_MODEL_REGISTRY` |
+#' | `publishTarget` | `Publish_ML_MODEL_TARGET()` | `im.ML_MODEL_TARGET` |
+#' | `publishArtifacts` | `Publish_ML_MODEL_ARTIFACT()` | `im.ML_MODEL_ARTIFACT` |
+#' | `publishPrediction` | `Publish_ML_MODEL_PREDICTION()` | `im.ML_MODEL_PREDICTION` |
 #'
 #' @section Funções Chamadas:
-#' `r flow_embed(flow_view_deps(BuildPipelinePublication, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "BuildPipelinePublication_dependencias")`
+#' `r flow_embed(flow_view_deps(BuildPipelinePublication,
+#'   max_depth = 2, show_imports = "packages", lines = FALSE),
+#'   "BuildPipelinePublication_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (publicação em
+#' `im`; remoção de `publishTables` e `publishLibrary`), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - escreve no console a etapa de progresso do pipeline.
+#' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 #'
-#' @returns Lista com dez objetos `tar_target`.
+#' @returns Lista invisível de objetos `tar_target`.
 #'
 #' @family Construção do Pipeline
 #'
-#' @seealso \code{\link{BuildPipeline}}, \code{\link{DuckdbCreateTableFromOracle}},
-#'   \code{\link{Publish_ML_FEATURE_GENERATION}}, \code{\link{Publish_ML_MODEL_REGISTRY}},
-#'   \code{\link{Publish_ML_MODEL_ARTIFACT}}, \code{\link{Publish_ML_MODEL_PREDICTION}}
+#' @seealso \code{\link{Publish_ML_MODEL_REGISTRY}}, \code{\link{Publish_ML_MODEL_TARGET}},
+#'   \code{\link{Publish_ML_MODEL_ARTIFACT}}, \code{\link{Publish_ML_MODEL_PREDICTION}},
+#'   \code{\link{ConsolidateTables_ML}}, \code{\link{Deploy_ORACLE}}
 #'
 #' @references
-#' Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
-#' pipeline toolkit for reproducibility and high-performance computing. Journal of Open
-#' Source Software, 6(57), 2959.
-#' \url{https://doi.org/10.21105/joss.02959}
+#' ISO/IEC 5338:2023. Information technology: Artificial intelligence: AI system life
+#' cycle processes.
+#' \url{https://www.iso.org/standard/81118.html}
 #'
 #' @examples
 #' \dontrun{
-#' # Pre-condicao: configuracao carregada por LoadPredictiveModelRunConfig()
 #' listPipelinePublication <- BuildPipelinePublication()
 #' }
 #'
 #' @importFrom targets tar_target
-#' @importFrom tarchetypes tar_skip
 #'
 #' @export
 BuildPipelinePublication <- function(){
 
-  ## Construcao dos nodes de publicacao
-  # Constroi pipeline
+  ## Construcao dos nodes
+  # Nodes de publicacao em im
   listPipelinePublication <- list(
     tar_target(
-      description = "Cria no DuckDB as tabelas ML_* a partir do Oracle",
-      name = publishTables,
-      command = {
-        pipelineBegin
-        # Ordem das chaves estrangeiras
-        vapply(
-          X = c(
-            "ML_LIBRARY_METHOD", "ML_LIBRARY_ARTIFACT", "ML_FEATURE_GENERATION",
-            "ML_FEATURE_LINEAGE", "ML_FEATURE_STORE", "ML_MODEL_REGISTRY",
-            "ML_MODEL_TARGET", "ML_MODEL_ARTIFACT", "ML_MODEL_PREDICTION"
-          ),
-          FUN = DuckdbCreateTableFromOracle,
-          FUN.VALUE = character(1L)
-        )
-      }
-    ),
-    tar_target(
-      description = "Copia as tabelas de biblioteca para o DuckDB",
-      name = publishLibrary,
-      command = Publish_ML_LIBRARY(
-        publishTables = publishTables
-      )
-    ),
-    tar_target(
-      description = glue("Registra a geração de features de treino {dataModelFeatures}"),
-      name = featureGenerationTreino,
-      command = Publish_ML_FEATURE_GENERATION(
-        dataFeatures = dataModelFeatures,
-        summaryWindow = summaryWindow,
-        landmarkWindow = landmarkWindow,
-        publishTables = publishTables
-      )
-    ),
-    tar_target(
-      description = glue("Registra a geração de features de predição {dataPredictionFeatures}"),
-      name = featureGenerationPredicao,
-      command = Publish_ML_FEATURE_GENERATION(
-        dataFeatures = dataPredictionFeatures,
-        summaryWindow = summaryWindow,
-        landmarkWindow = landmarkWindow,
-        publishTables = publishTables
-      )
-    ),
-    tar_target(
-      description = glue("Registra o modelo {idModel}"),
+      description = glue("Registra o modelo {idModel} em im.ML_MODEL_REGISTRY"),
       name = modelRegistry,
       command = Publish_ML_MODEL_REGISTRY(
         featureGeneration = featureGenerationTreino,
@@ -170,48 +77,29 @@ BuildPipelinePublication <- function(){
         predictionHorizon = predictionHorizon
       )
     ),
-    tar_skip(
-      skip = featureStoreProcessedTreino,
-      description = "Grava a feature store de treino em ML_FEATURE_STORE",
-      name = publishFeatureStoreTreino,
-      command = Publish_ML_FEATURE_STORE(
-        table_FEATURE_STORE = modelingTable_FEATURE_STORE,
-        featureGeneration = featureGenerationTreino
-      )
-    ),
-    tar_skip(
-      skip = featureStoreProcessedPredicao,
-      description = "Grava a feature store de predição em ML_FEATURE_STORE",
-      name = publishFeatureStorePredicao,
-      command = Publish_ML_FEATURE_STORE(
-        table_FEATURE_STORE = predictionTable_FEATURE_STORE,
-        featureGeneration = featureGenerationPredicao
-      )
-    ),
     tar_target(
-      description = "Grava o target e a divisão treino e holdout em ML_MODEL_TARGET",
+      description = "Grava o target, a data do evento e a divisao da amostra em im.ML_MODEL_TARGET",
       name = publishTarget,
       command = Publish_ML_MODEL_TARGET(
         modelRegistry = modelRegistry,
         featureGeneration = featureGenerationTreino,
         splitSet = splitSet,
-        dataTarget = dataReferencia
+        dataReferencia = dataReferencia
       )
     ),
     tar_target(
-      description = "Grava os artefatos do modelo em ML_MODEL_ARTIFACT",
+      description = "Grava os artefatos do modelo em im.ML_MODEL_ARTIFACT",
       name = publishArtifacts,
       command = Publish_ML_MODEL_ARTIFACT(
         modelRegistry = modelRegistry,
         hyperParams = hyperParams,
         fileModel = fileModel,
         performanceMetrics = performanceMetrics,
-        selectedFeatures = selectedFeatures,
-        publishLibrary = publishLibrary
+        selectFeaturesFilter = selectFeaturesFilter
       )
     ),
     tar_target(
-      description = "Grava as predições e as faixas de risco em ML_MODEL_PREDICTION",
+      description = "Grava as predicoes e as faixas de risco em im.ML_MODEL_PREDICTION",
       name = publishPrediction,
       command = Publish_ML_MODEL_PREDICTION(
         modelRegistry = modelRegistry,
@@ -223,11 +111,11 @@ BuildPipelinePublication <- function(){
   )
 
   ## Exibicao da etapa de progresso
-  # Processo atual
-  ShowPipelineBuildMessage("publicação dos resultados nas tabelas ML_* do DuckDB")
+  # Mensagem padronizada
+  ShowPipelineBuildMessage("publicacao dos resultados nas tabelas ML_* do DuckDB em memoria")
 
   ## Retorno da lista de nodes
-  # Retorna list do pipeline
+  # Retorna lista do pipeline
   return(invisible(listPipelinePublication))
 }
 ####

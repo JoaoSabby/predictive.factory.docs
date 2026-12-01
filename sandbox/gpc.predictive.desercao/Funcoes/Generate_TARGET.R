@@ -18,16 +18,19 @@
 #' target.
 #'
 #' @details
-#' #. une os clientes válidos de treino aos clientes com `IND_ATIVO = "N"` em
-#'    `POS_KPI_CLIENTE_PF_MES`, com `DATA_REFERENCIA` entre `dataTargetStart` e
-#'    `dataTargetLimit`;
-#' #. atribui `TARGET = 1` a esses clientes e `0` aos demais;
-#' #. grava `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA_TARGET`, `HORIZONTE_PREDITIVO` e `TARGET`
-#'    com `DbCreateTableMemoryFromQuery()`.
+#' 1. une os clientes válidos de treino aos clientes com `IND_ATIVO = "N"` em
+#'     `POS_KPI_CLIENTE_PF_MES`, com `DATA_REFERENCIA` entre `dataTargetStart` e
+#'     `dataTargetLimit`;
+#' 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
+#' 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
+#'     própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro dia
+#'     do mês, pois o evento ocorre uma única vez por cliente;
+#' 1. grava `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA_TARGET`, `HORIZONTE_PREDITIVO`, `TARGET`
+#'     e `EVENT_DATE` com `DbCreateTableMemoryFromQuery()`.
 #'
-#' É chamada pelo node `table_TARGET` de `BuildPipelineHistoricalData()`, no
-#' predictive.factory. Cada projeto preditivo define a sua `Generate_TARGET()`; é a única
-#' função do pipeline que pertence ao projeto, e não ao motor.
+#' É chamada pelo node `table_TARGET` de `BuildPipelineHistoricalData()`,
+#' na Predictive Factory. Cada learning task define a sua `Generate_TARGET()`; é a única
+#' função do pipeline que pertence à learning task, e não à Predictive Factory.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(Generate_TARGET, prefix = "##", code = FALSE,
@@ -87,40 +90,52 @@ Generate_TARGET <- function(
     dataTargetLimit,
     predictionHorizon
 ){
-  
-  # Nome da tabela
+  ## Nome da tabela
+  # Tabela In-Memory do target no Oracle
   nomeTabela <- str_c("IM_ML_TARGET_", targetModel)
-  
-  # Monta tabela TARGET
-  Db(tabelaClientesValidosTreino) |> 
+
+  ## Data de referencia como literal SQL
+  # Data do evento dos negativos
+  literalDataReferencia <- str_c("DATE '", format(as.Date(dataReferencia), "%Y-%m-%d"), "'")
+
+  ## Montagem do target
+  # Primeiro mes do evento na janela do target para os positivos
+  Db(tabelaClientesValidosTreino) |>
     left_join(
-      Db("POS_KPI_CLIENTE_PF_MES") |> 
+      Db("POS_KPI_CLIENTE_PF_MES") |>
         filter(
           (IND_ATIVO == "N"),
           (DATA_REFERENCIA >= dataTargetStart),
           (DATA_REFERENCIA <= dataTargetLimit)
-        ) |> 
-        distinct(SEQUENCIA_CLIENTE) |> 
+        ) |>
+        group_by(SEQUENCIA_CLIENTE) |>
+        summarise(
+          EVENT_DATE = min(DATA_REFERENCIA, na.rm = TRUE),
+          .groups = "drop"
+        ) |>
         mutate(
-          TARGET = !!DbCastToLogical(TRUE)
+          TARGET = 1L
         ),
       by = "SEQUENCIA_CLIENTE"
-    ) |> 
+    ) |>
     transmute(
       SEQUENCIA_CLIENTE,
       DATA_REFERENCIA_TARGET = dataReferencia,
       HORIZONTE_PREDITIVO = predictionHorizon,
-      TARGET = coalesce(TARGET, as.integer(0L))
-    ) |> 
+      TARGET = coalesce(TARGET, 0L),
+      EVENT_DATE = !!sql(str_c("TRUNC(COALESCE(EVENT_DATE, ", literalDataReferencia, "), 'MM')"))
+    ) |>
     DbCast(
       SEQUENCIA_CLIENTE = DbCastTo_SEQUENCIA_CLIENTE(),
       DATA_REFERENCIA_TARGET = DbCastToDate(),
       HORIZONTE_PREDITIVO = DbCastToInteger(2L),
-      TARGET = DbCastToLogical()
-    ) |> 
+      TARGET = DbCastToLogical(),
+      EVENT_DATE = DbCastToDate()
+    ) |>
     DbCreateTableMemoryFromQuery(nomeTabela)
-  
-  # Retorna nome da tabela
+
+  ## Retorno
+  # Retorna o nome da tabela
   return(invisible(nomeTabela))
 }
 ####

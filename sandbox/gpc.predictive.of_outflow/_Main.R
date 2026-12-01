@@ -1,23 +1,63 @@
+#' @title Learning Task OF_OUTFLOW: Predição do Consentimento de Open Finance de Saída
+#'
+#' @description
+#' Ponto de entrada da learning task `gpc.predictive.of_outflow`: prepara o ambiente
+#' corporativo, carrega as funções da Predictive Factory e executa o pipeline do modelo
+#' de predição de saída de dados de Open Finance (Banrisul para instituições concorrentes).
+#'
+#' @details
+#' Etapas:
+#'
+#' 1. define a pasta da learning task como diretório de trabalho;
+#' 1. carrega o ambiente corporativo por `source("../gpc.predictive.factory/_Setup.R")`;
+#' 1. carrega as funções da Predictive Factory por
+#'     `SourceFuncoesProjeto("gpc.predictive.factory")`;
+#' 1. executa `RunPipeline()` com o target, a data de referência e as janelas.
+#'
+#' A learning task contribui com a função `Generate_TARGET()`, em `Funcoes/`, única
+#' parte do pipeline específica do problema. O target desta execução é
+#' `OF_OUTFLOW`.
+#'
+#' | Parâmetro | Valor | Significado |
+#' |---|---|---|
+#' | `dataReferencia` | `"2026-09-01"` | mês de referência, texto `AAAA-MM-01` |
+#' | `predictionHorizon` | `3L` | o evento é previsto até o 3º mês seguinte |
+#' | `summaryWindow` | `6L` | meses da summary window |
+#' | `landmarkWindow` | `36L` | meses da landmark window |
+#'
+#' @references
+#' Brito, J. B. G. et al. (2024). A framework to improve churn prediction performance
+#' in retail banking. Financial Innovation, 10, 17.
+#' https://doi.org/10.1186/s40854-023-00558-3
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+
 ####
-## Predicao do consentimento de Open Finance inflow (Banrisul ==> Concorrentes)
+## Predicao do consentimento de Open Finance outflow (Banrisul para concorrentes)
 #
 
 #### Setup ####
+# Pasta da learning task
 setwd(paste0(Sys.getenv("DirProjetos"), "/gpc.predictive.of_outflow/"))
 library(targets)
 options(basicPackages = TRUE)
+# Ambiente corporativo da Predictive Factory
 source("../gpc.predictive.factory/_Setup.R")
 
-# Funcoes da fabrica de modelos preditivos
+# Funcoes da Predictive Factory
 SourceFuncoesProjeto("gpc.predictive.factory")
 
-# Executa pipeline de predicao
+#### Execucao ####
+# Executa o pipeline preditivo
 RunPipeline(
-  targetModel = "OF_OUTFLOW",   # Nome do alvo do modelo
-  dataReferencia = "2026-09-01",
-  predictionHorizon = 3L,      # Quantidade de meses do horizonte de predicao
-  summaryWindow = 6L,         # Quantidade de meses passados para agregacoes
-  landmarkWindow = 36L         # Quantidade de meses passados para busca do historico
+  targetModel = "OF_OUTFLOW", # Nome do target do modelo
+  dataReferencia = "2026-09-01", # Data de referencia no formato AAAA-MM-01
+  predictionHorizon = 3L, # Horizonte preditivo: evento ate o terceiro mes seguinte
+  summaryWindow = 6L, # Meses da summary window (agregacoes)
+  landmarkWindow = 36L # Meses da landmark window (historico)
 )
 
 ####

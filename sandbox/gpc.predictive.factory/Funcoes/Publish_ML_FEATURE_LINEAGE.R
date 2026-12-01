@@ -1,9 +1,9 @@
-#' @title Registrar o SQL de uma Lineage de Features
+#' @title Registrar a Lineage de uma Feature Lineage
 #'
 #' @usage
 #' Publish_ML_FEATURE_LINEAGE(
 #'   lineageName,
-#'   lineageScript,
+#'   lineageSteps,
 #'   sufixoTabela,
 #'   dataFeatures,
 #'   summaryWindow,
@@ -13,22 +13,31 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Grava em `ML_FEATURE_LINEAGE` as instruções SQL que geraram as tabelas de uma lineage de
-#' features, para que cada feature possa ser reproduzida a partir da sua origem.
+#' Grava em `im.ML_FEATURE_LINEAGE` o registro de uma lineage da geração de
+#' features: o contrato da execução (`LINEAGE_CONTRACT`) e a auditoria de cada CTAS
+#' executado no Oracle Database (`LINEAGE_CONTENT`), no formato do artefato
+#' `GENERATE_FEATURE_LINEAGE`.
 #'
 #' @details
-#' É chamada ao final de cada `GenerateFeatureLineage_IM_ML_*()`. O SQL de cada tabela
-#' gerada é o texto devolvido por `DbCreateTableMemoryFromQuery()`; as instruções são
-#' gravadas na ordem de execução, separadas por ponto e vírgula, em `LINEAGE_SCRIPT`.
+#' Cada chamada de `DbCreateTableMemoryFromQuery()` devolve o documento de auditoria
+#' de um CTAS (`DbAudit()`). A lineage acumula esses documentos em `lineageSteps`, na
+#' ordem de execução, e os entrega a esta função, que monta o conteúdo:
 #'
-#' A geração é localizada em `ML_FEATURE_GENERATION` pela data de referência e pelas
-#' janelas, registrada antes por `Publish_ML_FEATURE_GENERATION()`. Um registro anterior da
-#' mesma lineage e da mesma geração é substituído, o que torna a gravação idempotente.
+#' ```json
+#' {"steps": [ {...auditoria do CTAS 1...}, ..., {...auditoria da tabela final...} ]}
+#' ```
 #'
-#' As lineages executam em paralelo nos workers do `crew`; cada uma grava pelo serviço
-#' Quack (catálogo `Q`), que aceita gravações simultâneas de vários processos no mesmo
-#' arquivo DuckDB. `LINEAGE_CONTRACT` registra, no formato do evento de execução do
-#' OpenLineage, o nome do job, a tabela de saída e as janelas.
+#' A tabela final da lineage é sempre o último item de `steps`. O conteúdo valida
+#' contra o `payload_schema` do contrato `GENERATE_FEATURE_LINEAGE` (cada item com
+#' `tag_id` no padrão `^CTAS_[A-Z0-9]{8}$`).
+#'
+#' O `LINEAGE_CONTRACT` segue o evento de execução do OpenLineage (`RunEvent`), com a
+#' tabela de saída e as facetas do contexto (data de referência e janelas).
+#'
+#' A geração é localizada em `im.ML_FEATURE_GENERATION` pela chave natural; o
+#' identificador é o provisório atribuído por `Publish_ML_FEATURE_GENERATION()`.
+#' Um registro anterior da mesma lineage e geração é substituído, o que permite
+#' reexecutar o node.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(Publish_ML_FEATURE_LINEAGE, prefix = "##", code = FALSE,
@@ -39,70 +48,65 @@
 #'   show_imports = "packages", lines = FALSE), "Publish_ML_FEATURE_LINEAGE_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
+#' (`LINEAGE_CONTENT` com a auditoria dos CTAS, gravação em `im`), em estágio
+#' experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - remove e insere o registro da lineage em `ML_FEATURE_LINEAGE` no DuckDB.
+#' - substitui o registro da lineage em `im.ML_FEATURE_LINEAGE`.
 #'
-#' @param lineageName Nome da lineage, igual ao sufixo da função (por exemplo,
-#'   `"IM_ML_RFM"`).
-#' @param lineageScript Vetor de caracteres com o SQL de cada tabela gerada, na ordem de
-#'   execução.
-#' @param sufixoTabela Sufixo das tabelas: `"TREINO"` ou `"PREDICAO"`.
-#' @param dataFeatures Data de referência das features.
-#' @param summaryWindow Inteiro com a `SUMMARY_WINDOW`, em meses.
-#' @param landmarkWindow Inteiro com a `LANDMARK_WINDOW`, em meses.
+#' @param lineageName Vetor de caracteres de comprimento 1 com o nome da lineage
+#'   (ex.: `"IM_ML_RFM"`).
+#' @param lineageSteps Lista com os documentos de auditoria devolvidos por
+#'   `DbCreateTableMemoryFromQuery()`, na ordem de execução.
+#' @param sufixoTabela Sufixo da tabela final (`"TREINO"` ou `"PREDICAO"`).
+#' @param dataFeatures Data de referência das features, no primeiro dia do mês.
+#' @param summaryWindow Inteiro com a summary window, em meses.
+#' @param landmarkWindow Inteiro com a landmark window, em meses.
 #'
-#' @returns Nome da lineage, invisível.
+#' @returns Vetor de caracteres, invisível, com o nome da lineage.
 #'
-#' @family Feature Lineage
+#' @family Publicação do Modelo
 #'
-#' @seealso \code{\link{Publish_ML_FEATURE_GENERATION}},
-#'   \code{\link{DbCreateTableMemoryFromQuery}}
+#' @seealso \code{\link{DbCreateTableMemoryFromQuery}}, \code{\link{DbAudit}},
+#'   \code{\link{Publish_ML_FEATURE_GENERATION}}
 #'
 #' @references
-#' OpenLineage. *OpenLineage Object Model*.
-#' \url{https://openlineage.io/docs/spec/object-model}
-#'
-#' Basel Committee on Banking Supervision (2013). Principles for effective risk data
-#' aggregation and risk reporting (BCBS 239).
-#' \url{https://www.bis.org/publ/bcbs239.htm}
+#' OpenLineage. Object Model and RunEvent specification 2.0.2.
+#' \url{https://openlineage.io/spec/2-0-2/OpenLineage.json}
 #'
 #' @examples
 #' \dontrun{
 #' Publish_ML_FEATURE_LINEAGE(
 #'   lineageName = "IM_ML_RFM",
-#'   lineageScript = sqlLineage,
+#'   lineageSteps = lineageSteps,
 #'   sufixoTabela = "TREINO",
-#'   dataFeatures = "2026-08-31",
+#'   dataFeatures = as.Date("2026-07-01"),
 #'   summaryWindow = 6L,
 #'   landmarkWindow = 36L
 #' )
 #' }
 #'
 #' @importFrom DBI dbGetQuery dbExecute
-#' @importFrom lubridate floor_date
 #' @importFrom jsonlite toJSON
-#' @importFrom blob as_blob
+#' @importFrom lubridate floor_date
 #'
 #' @export
 Publish_ML_FEATURE_LINEAGE <- function(
     lineageName,
-    lineageScript,
+    lineageSteps,
     sufixoTabela,
     dataFeatures,
     summaryWindow,
     landmarkWindow
 ){
-
   ## Localizacao da geracao
-  # Busca o identificador da geracao de features
+  # Busca o identificador provisorio da geracao em im
   dataGeracao <- lubridate::floor_date(as.Date(dataFeatures), unit = "month")
   idGeracao <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
     statement = "
-      SELECT ID_ML_FEATURE_GENERATION FROM Q.ML_FEATURE_GENERATION
+      SELECT ID_ML_FEATURE_GENERATION FROM im.ML_FEATURE_GENERATION
       WHERE DATA_REFERENCIA = ? AND LANDMARK_WINDOW = ? AND SUMMARY_WINDOW = ?
     ",
     params = list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow))
@@ -112,21 +116,27 @@ Publish_ML_FEATURE_LINEAGE <- function(
   }
 
   ## Conteudo da lineage
-  # SQL das tabelas, na ordem de execucao
-  scriptLineage <- paste0(paste(lineageScript, collapse = ";\n\n"), ";")
-
+  # Documentos de auditoria dos CTAS, na ordem de execucao
+  conteudoLineage <- paste0(
+    '{"steps":[',
+    paste(vapply(lineageSteps, as.character, character(1L)), collapse = ","),
+    "]}"
+  )
   # Contrato no formato do evento de execucao do OpenLineage
   contratoLineage <- jsonlite::toJSON(
     x = list(
       eventType = "COMPLETE",
       eventTime = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
       producer = "urn:predictive-factory:producer:r-predictive-factory",
+      schemaURL = "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
       job = list(namespace = "predictive_factory", name = tolower(lineageName)),
       outputs = list(list(namespace = "oracle", name = paste0(lineageName, "_", sufixoTabela))),
       facets = list(
+        artifact_object = "GENERATE_FEATURE_LINEAGE",
         data_referencia = as.character(dataGeracao),
         landmark_window = as.integer(landmarkWindow),
-        summary_window = as.integer(summaryWindow)
+        summary_window = as.integer(summaryWindow),
+        step_count = length(lineageSteps)
       )
     ),
     auto_unbox = TRUE
@@ -136,19 +146,20 @@ Publish_ML_FEATURE_LINEAGE <- function(
   # Substitui o registro anterior da mesma lineage e geracao
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM Q.ML_FEATURE_LINEAGE WHERE ID_ML_FEATURE_GENERATION = ? AND LINEAGE_NAME = ?",
-    params = list(as.integer(idGeracao), lineageName)
+    statement = "DELETE FROM im.ML_FEATURE_LINEAGE WHERE ID_ML_FEATURE_GENERATION = ? AND LINEAGE_NAME = ?",
+    params = list(as.integer(idGeracao[1L]), lineageName)
   )
   DBI::dbExecute(
     conn = DuckdbConnection(),
     statement = "
-      INSERT INTO Q.ML_FEATURE_LINEAGE
-        (ID_ML_FEATURE_GENERATION, LINEAGE_NAME, DATA_REFERENCIA, LINEAGE_CONTRACT, LINEAGE_SCRIPT)
+      INSERT INTO im.ML_FEATURE_LINEAGE
+        (ID_ML_FEATURE_GENERATION, LINEAGE_NAME, DATA_REFERENCIA, LINEAGE_CONTRACT, LINEAGE_CONTENT)
       VALUES (?, ?, ?, ?, ?)
     ",
     params = list(
-      as.integer(idGeracao), lineageName, dataGeracao, as.character(contratoLineage),
-      blob::as_blob(list(charToRaw(enc2utf8(scriptLineage))))
+      as.integer(idGeracao[1L]), lineageName, dataGeracao,
+      blob::as_blob(list(charToRaw(enc2utf8(as.character(contratoLineage))))),
+      blob::as_blob(list(charToRaw(enc2utf8(conteudoLineage))))
     )
   )
 

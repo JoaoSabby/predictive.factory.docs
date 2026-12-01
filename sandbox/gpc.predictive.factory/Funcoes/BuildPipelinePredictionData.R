@@ -6,48 +6,31 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Cria os nodes de feature engineering da base de predição: verificação da feature
-#' store, definição dos clientes válidos, geração de cada lineage de features e
-#' consolidação na feature store de predição.
+#' Cria os nodes de feature engineering da base de predição: verificação e registro da
+#' geração de features, definição dos clientes válidos, geração de cada lineage,
+#' consolidação na feature store e carga da feature store no DuckDB em memória.
 #'
 #' @details
-#' Segue a mesma estrutura de `BuildPipelineHistoricalData()`, com sufixo de tabela
-#' `"PREDICAO"` e datas de predição. As lineages são descobertas por `ls(pattern =
-#' "^GenerateFeatureLineage_IM_ML_")` e mapeadas por `tar_map()` em nodes
-#' `predictionLineageTable_{X}`. O comando de cada node referencia
-#' `featureGenerationPredicao`, que registra a geração de features antes das lineages.
+#' A estrutura espelha `BuildPipelineHistoricalData()`, com as datas de predição
+#' (`dataPredictionFeatures`, `dataPredictionFeaturesSummary`,
+#' `dataPredictionFeaturesSnapshot` e `dataPredictionFeaturesLandmark`) e o sufixo
+#' `PREDICAO`. Não há target: o evento da janela de predição ainda não ocorreu.
 #'
-#' Diferenças em relação ao pipeline de treino:
-#'
-#' - a definição dos clientes válidos também usa `tar_skip()` e recebe `featureProcessed =
-#'   featureStoreProcessedPredicao`;
-#' - as lineages de predição não definem o controlador `crew` dedicado e usam o
-#'   controlador padrão de `_targets.R`;
-#' - o node de consolidação não define `deployment = "worker"`;
-#' - não há geração de target, pois o evento de predição ainda não é observado.
+#' Reaproveitamento do contexto: quando a geração de features de predição já foi
+#' publicada no Oracle Database (`featureGenerationProcessedPredicao = TRUE`), a
+#' definição dos clientes válidos, as lineages e a composição da feature store retornam
+#' sem executar, e a feature store é lida do DuckDB físico. Esse caso é comum quando
+#' várias learning tasks rodam sobre a mesma data de referência.
 #'
 #' @section Nodes do Pipeline:
-#' +---------------------------------+---------------------------------------------------+
-#' | Node                            | Descrição, comando e dependências                 |
-#' +=================================+===================================================+
-#' | `featureStoreProcessedPredicao` | Verifica a feature store de predição. Comando:    |
-#' |                                 | `CheckFeatureStoreExists()`. Depende de:          |
-#' |                                 | `pipelineBegin`.                                  |
-#' +---------------------------------+---------------------------------------------------+
-#' | `tabelaClientesValidosPredicao` | Define os clientes válidos de predição. Comando:  |
-#' |                                 | `DefineValidCustomers()`. Depende de:             |
-#' |                                 | `featureStoreProcessedPredicao`.                  |
-#' +---------------------------------+---------------------------------------------------+
-#' | `predictionLineageTable_{X}`    | Gera cada lineage de predição e grava o seu SQL   |
-#' |                                 | em `ML_FEATURE_LINEAGE`. Comando:                 |
-#' |                                 | `GenerateFeatureLineage_IM_ML_{X}()`. Depende de: |
-#' |                                 | `tabelaClientesValidosPredicao`,                  |
-#' |                                 | `featureGenerationPredicao`.                      |
-#' +---------------------------------+---------------------------------------------------+
-#' | `predictionTable_FEATURE_STORE` | Consolida `IM_ML_FEATURE_STORE_PREDICAO`.         |
-#' |                                 | Comando: `Generate_IM_ML_FEATURE_STORE()`.        |
-#' |                                 | Depende de: lineages de predição.                 |
-#' +---------------------------------+---------------------------------------------------+
+#' | Node | Comando | Depende de |
+#' |---|---|---|
+#' | `featureGenerationProcessedPredicao` | `CheckFeatureGenerationExists()` | `tablesInitialized` |
+#' | `featureGenerationPredicao` | `Publish_ML_FEATURE_GENERATION()` | `featureGenerationProcessedPredicao` |
+#' | `tabelaClientesValidosPredicao` | `DefineValidCustomers()` | `featureGenerationProcessedPredicao` |
+#' | `predictionLineageTable_{X}` | `GenerateFeatureLineage_IM_ML_{X}()` | `tabelaClientesValidosPredicao`, `featureGenerationPredicao` |
+#' | `predictionTable_FEATURE_STORE` | `Generate_IM_ML_FEATURE_STORE()` | lineages de predição |
+#' | `featureStorePredicao` | `Publish_ML_FEATURE_STORE()` | `predictionTable_FEATURE_STORE`, `featureGenerationPredicao` |
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(BuildPipelinePredictionData,
@@ -55,58 +38,75 @@
 #'   "BuildPipelinePredictionData_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
+#' (reaproveitamento por `featureGenerationProcessed`, carga da feature store no
+#' DuckDB), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - escreve no console a etapa de progresso do pipeline;
-#' - depende dos objetos globais de datas de predição publicados por
-#'   `LoadPredictiveModelRunConfig()`.
+#' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 #'
-#' @returns Lista de objetos `tar_target`, incluindo os nodes gerados por `tar_map()`.
+#' @returns Lista invisível de objetos `tar_target`, incluindo os nodes gerados por
+#'   `tar_map()`.
 #'
 #' @family Construção do Pipeline
 #'
-#' @seealso \code{\link{BuildPipeline}}, \code{\link{BuildPipelineHistoricalData}},
-#'   \code{\link{BuildPipelinePrediction}}, \code{\link[tarchetypes]{tar_map}}
+#' @seealso \code{\link{BuildPipelineHistoricalData}}, \code{\link{BuildPipelinePrediction}},
+#'   \code{\link{CheckFeatureGenerationExists}}, \code{\link{Publish_ML_FEATURE_STORE}}
 #'
 #' @references
-#' tarchetypes: Static branching with tar_map.
-#' \url{https://docs.ropensci.org/tarchetypes/reference/tar_map.html}
+#' Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
+#' pipeline toolkit for reproducibility and high-performance computing. Journal of Open
+#' Source Software, 6(57), 2959.
+#' \url{https://doi.org/10.21105/joss.02959}
 #'
 #' @examples
 #' \dontrun{
-#' # Pré-condição: funções carregadas e configuração publicada por LoadPredictiveModelRunConfig()
 #' listPipelinePredictingData <- BuildPipelinePredictionData()
 #' }
 #'
-#' @importFrom targets tar_target
-#' @importFrom tarchetypes tar_map tar_skip
+#' @importFrom targets tar_target tar_resources tar_resources_crew
+#' @importFrom tarchetypes tar_map
 #'
 #' @export
 BuildPipelinePredictionData <- function(){
-  
-  ## Construcao dos nodes de dados para predicao
-  # Constroi pipeline
+
+  ## Lineages registradas no ambiente
+  # Funcoes GenerateFeatureLineage_IM_ML_* em ordem alfabetica
+  funcoesLineage <- ls(pattern = "^GenerateFeatureLineage_IM_ML_", sorted = TRUE, envir = .GlobalEnv)
+  # Nomes dos nodes de lineage de predicao
+  nodesLineage <- str_c("predictionLineageTable_", str_remove(funcoesLineage, "GenerateFeatureLineage_IM_ML_"))
+
+  ## Construcao dos nodes
+  # Nodes de feature engineering da predicao
   listPipelinePredictingData <- list(
     tar_target(
-      description = glue("Verifica se possui ML_FEATURE_STORE para predição na referência {dataPredictionFeatures}"),
-      name = featureStoreProcessedPredicao,
-      command = CheckFeatureStoreExists(
-        pipelineBegin = pipelineBegin,
+      description = glue("Verifica se a geracao de features de predicao {dataPredictionFeatures} ja foi publicada no Oracle"),
+      name = featureGenerationProcessedPredicao,
+      command = CheckFeatureGenerationExists(
+        tablesInitialized = tablesInitialized,
         dataFeatures = dataPredictionFeatures,
         summaryWindow = summaryWindow,
         landmarkWindow = landmarkWindow
       ),
       deployment = "worker"
-    ), 
-    tar_skip(
-      skip = featureStoreProcessedPredicao,
-      description = glue("Definição dos clientes validos para predição na referência {dataPredictionFeatures}"),
+    ),
+    tar_target(
+      description = glue("Registra a geracao de features de predicao {dataPredictionFeatures}"),
+      name = featureGenerationPredicao,
+      command = Publish_ML_FEATURE_GENERATION(
+        dataFeatures = dataPredictionFeatures,
+        summaryWindow = summaryWindow,
+        landmarkWindow = landmarkWindow,
+        featureGenerationProcessed = featureGenerationProcessedPredicao
+      ),
+      deployment = "worker"
+    ),
+    tar_target(
+      description = glue("Definicao dos clientes validos para predicao na referencia {dataPredictionFeatures}"),
       name = tabelaClientesValidosPredicao,
       command = DefineValidCustomers(
         sufixoTabela = "PREDICAO",
-        featureProcessed = featureStoreProcessedPredicao,
+        featureGenerationProcessed = featureGenerationProcessedPredicao,
         summaryWindow = summaryWindow,
         landmarkWindow = landmarkWindow,
         dataReferencia = dataPredictionFeatures,
@@ -117,77 +117,75 @@ BuildPipelinePredictionData <- function(){
       deployment = "worker"
     ),
     tar_map(
-      values = tibble(
-        Function = ls(
-          pattern = "^GenerateFeatureLineage_IM_ML_",
-          sorted = TRUE,
-          envir = .GlobalEnv
-        ) 
-      ) |> 
+      values = tibble(Function = funcoesLineage) |>
         mutate(
           Lineage = str_remove(Function, "GenerateFeatureLineage_IM_ML_"),
           Function = rlang::syms(Function),
-          Description = glue("Geração da lineage {Lineage} na tabela IM_ML_{Lineage}_PREDICAO")
+          Description = glue("Geracao da lineage {Lineage} na tabela IM_ML_{Lineage}_PREDICAO")
         ),
       names = Lineage,
       descriptions = Description,
       delimiter = "_",
-      tar_skip(
-        skip = featureStoreProcessedPredicao,
+      tar_target(
         name = predictionLineageTable,
-        # A referencia a featureGenerationPredicao garante o registro da geracao antes da lineage
         command = {
           featureGenerationPredicao
           Function(
-            sufixoTabela          = "PREDICAO",
+            sufixoTabela = "PREDICAO",
             tabelaClientesValidos = tabelaClientesValidosPredicao,
-            dataFeatures           = dataPredictionFeatures,
-            summaryWindow       = summaryWindow,
-            landmarkWindow       = landmarkWindow,
-            dataFeaturesSummary  = dataPredictionFeaturesSummary,
-            dataFeaturesSnapshot    = dataPredictionFeaturesSnapshot,
-            dataFeaturesLandmark  = dataPredictionFeaturesLandmark
+            dataFeatures = dataPredictionFeatures,
+            summaryWindow = summaryWindow,
+            landmarkWindow = landmarkWindow,
+            dataFeaturesSummary = dataPredictionFeaturesSummary,
+            dataFeaturesSnapshot = dataPredictionFeaturesSnapshot,
+            dataFeaturesLandmark = dataPredictionFeaturesLandmark,
+            featureGenerationProcessed = featureGenerationProcessedPredicao
           )
         },
+        resources = tar_resources(
+          crew = tar_resources_crew(
+            controller = "GenerateFeatureLineage"
+          )
+        ),
         deployment = "worker"
       )
     ),
-    tar_skip(
-      skip = featureStoreProcessedPredicao,
-      description = "Geração da tabela IM_ML_FEATURE_STORE_PREDICAO que consolida as lineages para predição",
+    tar_target(
+      description = "Consolida as lineages de predicao na tabela IM_ML_FEATURE_STORE_PREDICAO do Oracle",
       name = predictionTable_FEATURE_STORE,
       command = Generate_IM_ML_FEATURE_STORE(
         sufixoTabela = "PREDICAO",
-        nomesTabelas = list(!!!rlang::syms(
-          ls(
-            pattern = "^GenerateFeatureLineage_IM_ML_",
-            sorted = TRUE,
-            envir = .GlobalEnv
-          ) |> 
-            str_remove("GenerateFeatureLineage_IM_ML_") %>% 
-            str_c("predictionLineageTable_", .)
-        )),
+        nomesTabelas = list(!!!rlang::syms(nodesLineage)),
         tabelaClientesValidos = tabelaClientesValidosPredicao,
         dataFeatures = dataPredictionFeatures,
         summaryWindow = summaryWindow,
         landmarkWindow = landmarkWindow,
         dataFeaturesSummary = dataPredictionFeaturesSummary,
         dataFeaturesSnapshot = dataPredictionFeaturesSnapshot,
-        dataFeaturesLandmark = dataPredictionFeaturesLandmark
-      )
+        dataFeaturesLandmark = dataPredictionFeaturesLandmark,
+        featureGenerationProcessed = featureGenerationProcessedPredicao
+      ),
+      deployment = "worker"
+    ),
+    tar_target(
+      description = "Carrega a feature store de predicao em im.ML_FEATURE_STORE",
+      name = featureStorePredicao,
+      command = Publish_ML_FEATURE_STORE(
+        table_FEATURE_STORE = predictionTable_FEATURE_STORE,
+        featureGeneration = featureGenerationPredicao,
+        featureGenerationProcessed = featureGenerationProcessedPredicao
+      ),
+      deployment = "worker"
     )
   )
-  
+
   ## Exibicao da etapa de progresso
-  # Processo atual
-  pipelineName <- "feature engineering dos dados de predição"
-  cli_progress_step(
-    msg = "{cli::style_bold(cli::col_cyan('BuildPipelinePredictionData'))}: {cli::col_cyan(pipelineName)}"
-  )
-  
+  # Mensagem padronizada
+  ShowPipelineBuildMessage("feature engineering dos dados usados na predicao")
+
   ## Retorno da lista de nodes
-  # Retorna list pipeline
-  return(listPipelinePredictingData)
+  # Retorna lista do pipeline
+  return(invisible(listPipelinePredictingData))
 }
 ####
 ## Fim

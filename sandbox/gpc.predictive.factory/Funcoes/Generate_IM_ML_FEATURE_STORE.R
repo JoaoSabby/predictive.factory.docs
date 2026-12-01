@@ -23,7 +23,7 @@
 #'   dataFeaturesSummary,
 #'   dataFeaturesSnapshot,
 #'   dataFeaturesLandmark,
-#'   dataFeaturesSnapshot
+#'   featureGenerationProcessed = FALSE
 #' )
 #'
 #' @description
@@ -130,6 +130,10 @@
 #'   função.
 #' @param dataFeaturesLandmark Data inicial da janela histórica. Não utilizada no corpo da
 #'   função.
+#' @param featureGenerationProcessed Lógico devolvido por
+#'   `CheckFeatureGenerationExists()`. Quando `TRUE`, a função retorna o nome da tabela
+#'   sem executar, pois a feature store do contexto é lida do DuckDB físico por
+#'   `Publish_ML_FEATURE_STORE()` (padrão: `FALSE`).
 #'
 #' @returns Vetor de caracteres de comprimento 1, invisível, com o nome da tabela
 #'   `IM_ML_FEATURE_STORE_{SUFIXO}`.
@@ -202,12 +206,21 @@ Generate_IM_ML_FEATURE_STORE <- function(
     landmarkWindow,
     dataFeaturesSummary,
     dataFeaturesSnapshot,
-    dataFeaturesLandmark
+    dataFeaturesLandmark,
+    featureGenerationProcessed = FALSE
 ){
   
   ## Normalizacao do sufixo da tabela
   # Sufixo em maiusculo
   sufixoTabela <- str_to_upper(sufixoTabela[1L])
+  # Nome da tabela de saida
+  tabelaFeature <- str_c("IM_ML_FEATURE_STORE_", sufixoTabela)
+  
+  ## Contexto ja publicado
+  # Retorna o nome da tabela sem executar; a feature store e lida do DuckDB
+  if(isTRUE(featureGenerationProcessed)){
+    return(invisible(tabelaFeature))
+  }
   
   ## Criacao do join group
   # Cria join group para acelerar processamento de joins
@@ -218,9 +231,6 @@ Generate_IM_ML_FEATURE_STORE <- function(
   )
   
   ## Montagem das referencias das tabelas
-  # Monta nome da tabela
-  tabelaFeature <- str_c("IM_ML_FEATURE_STORE_", str_to_upper(sufixoTabela))
-  
   # Transforma os textos puros nos ponteiros virtuais de banco de dados
   listaPonteirosDbplyr <- map(nomesTabelas, Db, exibirTabela = FALSE, hintFULL = TRUE)
   

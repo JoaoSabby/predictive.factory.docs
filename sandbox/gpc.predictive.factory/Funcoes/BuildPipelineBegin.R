@@ -10,9 +10,10 @@
 #' usuário, do processo, do servidor e da sessão R.
 #'
 #' @details
-#' O node usa `tar_cue(mode = "always")` e, por isso, executa em toda chamada de
-#' `tar_make()`. Como `pipelineBegin` é dependência de `CheckFeatureStoreExists()`, a cada
-#' execução a verificação da feature store também é refeita.
+#' Os dois nodes usam `tar_cue(mode = "always")` e, por isso, executam em toda chamada de
+#' `tar_make()`. `tablesInitialized` prepara os catálogos DuckDB (`InitializeTables_ML()`)
+#' e é dependência de `CheckFeatureGenerationExists()`; assim, a cada execução as tabelas
+#' de `im` são recriadas e a verificação da geração de features é refeita.
 #'
 #' @section Nodes do Pipeline:
 #' +-----------------+-------------------------------------------------------------------+
@@ -20,6 +21,9 @@
 #' +=================+===================================================================+
 #' | `pipelineBegin` | Inicialização do processo de modelagem. Comando: `list(Username,  |
 #' |                 | PID, ...)`. Depende de: nenhum.                                   |
+#' +-----------------+-------------------------------------------------------------------+
+#' | `tablesInitial- | Prepara os catálogos `d` e `im`. Comando:                         |
+#' | ized`           | `InitializeTables_ML()`. Depende de: `pipelineBegin`.             |
 #' +-----------------+-------------------------------------------------------------------+
 #'
 #' A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
@@ -31,15 +35,15 @@
 #'   show_imports = "packages", lines = FALSE), "BuildPipelineBegin_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (node
+#' `tablesInitialized`), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso do pipeline e a encerra com
 #'   `cli_progress_done()`;
 #' - na execução do target: executa o comando de sistema `lscpu` duas vezes.
 #'
-#' @returns Lista com um objeto `tar_target` (`pipelineBegin`).
+#' @returns Lista com dois objetos `tar_target` (`pipelineBegin` e `tablesInitialized`).
 #'
 #' @family Construção do Pipeline
 #'
@@ -86,6 +90,16 @@ BuildPipelineBegin <- function(){
         SessionInfo  = sessioninfo::session_info()
       ),
       packages = character(),
+      cue = tar_cue(
+        mode = "always"
+      )
+    ),
+    tar_target(
+      description = "Preparacao das tabelas ML_* nos catalogos d e im do DuckDB",
+      name = tablesInitialized,
+      command = InitializeTables_ML(
+        pipelineBegin = pipelineBegin
+      ),
       cue = tar_cue(
         mode = "always"
       )

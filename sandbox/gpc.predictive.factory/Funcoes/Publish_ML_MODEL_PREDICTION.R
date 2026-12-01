@@ -37,13 +37,13 @@
 #'   show_imports = "packages", lines = FALSE), "Publish_ML_MODEL_PREDICTION_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
+#' `im` com identificadores provisórios), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - remove e insere os registros do modelo em `ML_MODEL_PREDICTION` no DuckDB.
+#' - remove e insere os registros do modelo em `im.ML_MODEL_PREDICTION`.
 #'
-#' @param modelRegistry Inteiro com `ID_ML_MODEL_REGISTRY`.
+#' @param modelRegistry Inteiro com o identificador provisório do modelo.
 #' @param featureGeneration Inteiro com `ID_ML_FEATURE_GENERATION` da geração de predição.
 #' @param predictionResults Tibble produzida por `PredictModel()`, com `SEQUENCIA_CLIENTE`,
 #'   `TARGET_PRED` e `TARGET_PROB`.
@@ -117,14 +117,14 @@ Publish_ML_MODEL_PREDICTION <- function(
   # Substitui os registros do modelo
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM Q.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?",
+    statement = "DELETE FROM im.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?",
     params = list(as.integer(modelRegistry))
   )
   duckdb::duckdb_register(conn = DuckdbConnection(), name = "TMP_ML_MODEL_PREDICTION", df = registros)
   on.exit(duckdb::duckdb_unregister(conn = DuckdbConnection(), name = "TMP_ML_MODEL_PREDICTION"), add = TRUE)
   qtdRegistros <- DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "INSERT INTO Q.ML_MODEL_PREDICTION BY NAME SELECT * FROM TMP_ML_MODEL_PREDICTION"
+    statement = "INSERT INTO im.ML_MODEL_PREDICTION BY NAME SELECT * FROM TMP_ML_MODEL_PREDICTION"
   )
 
   ## Retorno

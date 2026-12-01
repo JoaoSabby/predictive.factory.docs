@@ -14,21 +14,40 @@
 #'
 #' Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se o
 #' modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
-#' ainda não existe, gera a configuração de execução e dispara o pipeline `targets`.
+#' ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
+#' final, consolida e disponibiliza os resultados no Oracle Database.
 #'
 #' @details
 #' A identificação de uma execução é a combinação de `targetModel`, `dataReferencia`,
 #' `predictionHorizon`, `summaryWindow` e `landmarkWindow`. A função segue as etapas:
 #'
-#' #. converte `targetModel` para maiúsculas e valida o formato pela expressão regular
-#'    `^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$`: apenas letras, números e underline, sem underline
-#'    no início, no fim ou repetido;
-#' #. consulta `ML_MODEL_REGISTRY` por meio de `CheckPredictiveModelExists()`; se o modelo
-#'    existir, encerra sem reprocessar;
-#' #. cria pastas, datas e o arquivo YAML de configuração por meio de
-#'    `ConfigurePredictiveModelRun()`;
-#' #. executa `targets::tar_make()` com o script `_targets.R` do orquestrador, o
-#'    repositório do modelo como `store`, relatório `"balanced"` e workers `crew`.
+#' 1. converte `targetModel` para maiúsculas e valida o formato pela expressão regular
+#'     `^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$`: apenas letras, números e underline, sem underline
+#'     no início, no fim ou repetido;
+#' 1. consulta `ML_MODEL_REGISTRY` no Oracle por meio de `CheckPredictiveModelExists()`;
+#'     se o modelo existir, encerra sem reprocessar;
+#' 1. cria pastas, datas e o arquivo YAML de configuração por meio de
+#'     `ConfigurePredictiveModelRun()`;
+#' 1. executa `targets::tar_make()` com o script `_targets.R` do orquestrador, o
+#'     repositório do modelo como `store`, relatório `"balanced"` e workers `crew`; os
+#'     nodes publicam seus resultados no DuckDB em memória (`im`);
+#' 1. publica os artefatos de log da execução (`Publish_ML_MODEL_ARTIFACT_LOG()`);
+#' 1. consolida `im` no DuckDB físico (`d`), com os identificadores definitivos
+#'     (`ConsolidateTables_ML()`);
+#' 1. disponibiliza o modelo no Oracle Database (`Deploy_ORACLE()`);
+#' 1. remove as tabelas de `im` (`DropTables_ML_IM()`).
+#'
+#' As etapas posteriores ao `tar_make()` ficam fora do grafo do `targets` porque
+#' dependem do store completo (metadados, progresso e telemetria de todos os nodes) e
+#' porque a consolidação e o deploy devem ocorrer uma única vez, após o sucesso de todos
+#' os nodes.
+#'
+#' ::: {.callout-tip}
+#' **Falha no deploy:** se `Deploy_ORACLE()` falhar após a consolidação, o modelo já
+#' está em `d` com identificador definitivo. A chamada
+#' `Deploy_ORACLE(modelRegistry = <id>)` completa a disponibilização sem reprocessar o
+#' pipeline.
+#' :::
 #'
 #' ::: {.callout-note}
 #' <i class="fa-solid fa-database"></i> **Idempotência:**
@@ -45,8 +64,8 @@
 #'   show_imports = "packages", lines = FALSE), "RunPipeline_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (etapas de
+#' consolidação e deploy após o `tar_make()`), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
 #' - registra `on.exit(TerminateNodeRun())`, que fecha todas as conexões de banco de dados
@@ -55,8 +74,9 @@
 #'   por meio de `ConfigurePredictiveModelRun()`;
 #' - define a variável de ambiente `GPC_PREDICTIVE_FACTORY_RUN_CONFIG` e o lock de
 #'   execução do modelo;
-#' - executa o pipeline `targets`, que grava o repositório `_targets`, tabelas no banco
-#'   Oracle e artefatos do modelo.
+#' - executa o pipeline `targets`, que grava o repositório `_targets` e as tabelas `ML_*`
+#'   de `im`;
+#' - insere as tabelas `ML_*` em `d` e no Oracle Database e remove as tabelas de `im`.
 #'
 #' @param targetModel Vetor de caracteres de comprimento 1 com o nome do alvo de predição
 #'   (por exemplo, `"OF_INFLOW_AUTHORISED"`). É convertido para maiúsculas; a execução é
@@ -70,13 +90,15 @@
 #' @param landmarkWindow Inteiro com o número de meses de profundidade histórica dos
 #'   preditores (padrão: `36L`).
 #'
-#' @returns Retorna invisivelmente `TRUE`, tanto quando o modelo já existia quanto após a
-#'   execução do pipeline. Erros do pipeline são propagados por `tar_make()`.
+#' @returns Retorna invisivelmente `TRUE` quando o modelo já existia e, após a execução,
+#'   o identificador definitivo do modelo (`ID_ML_MODEL_REGISTRY`). Erros do pipeline são
+#'   propagados por `tar_make()`.
 #'
 #' @family Orquestração do Pipeline
 #'
 #' @seealso \code{\link{CheckPredictiveModelExists}},
 #'   \code{\link{ConfigurePredictiveModelRun}}, \code{\link{TerminateNodeRun}},
+#'   \code{\link{ConsolidateTables_ML}}, \code{\link{Deploy_ORACLE}},
 #'   \code{\link[targets]{tar_make}}
 #'
 #' @references
@@ -159,10 +181,21 @@ RunPipeline <- function(
     reporter = "balanced",
     use_crew = TRUE
   )
-  
-  # Retorno invisivel de sucesso
-  return(invisible(TRUE))
+
+  ## Publicacao apos o pipeline
+  # Artefatos de log da execucao
+  Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
+  # Consolidacao de im em d com identificadores definitivos
+  idsDefinitivos <- ConsolidateTables_ML()
+  # Disponibilizacao no Oracle
+  Deploy_ORACLE(modelRegistry = idsDefinitivos$modelRegistry)
+  # Remocao das tabelas da execucao em memoria
+  DropTables_ML_IM()
+
+  ## Retorno
+  # Retorna o identificador definitivo do modelo
+  return(invisible(idsDefinitivos$modelRegistry))
 }
-#####
+####
 ## Fim
 #

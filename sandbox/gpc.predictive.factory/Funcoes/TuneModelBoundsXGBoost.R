@@ -50,7 +50,7 @@
 #'
 #' @family Hyperparameter Tuning
 #'
-#' @seealso \code{\link{TuneModel}}, \code{\link{TuneModelBoundsLightGBM}},
+#' @seealso \code{\link{TuneModel}},
 #'   \code{\link[rBayesianOptimization]{BayesianOptimization}}
 #'
 #' @references

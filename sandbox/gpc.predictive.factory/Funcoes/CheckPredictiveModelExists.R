@@ -55,7 +55,7 @@
 #' - abre ou reutiliza a conexão com o banco Oracle por meio de `Db()`;
 #' - quando o modelo existe, escreve no console o status do pipeline, a chave de
 #'   identificação e as tabelas `ML_MODEL_PREDICTION` e
-#'   `VW_ML_MODEL_ARTIFACT_PERFORMANCE_METRICS`.
+#'   `VW_ML_MODEL_ARTIFACT_EVALUATE_MODEL_PERFORMANCE_BINARY`.
 #'
 #' @param targetModel Vetor de caracteres de comprimento 1 com o nome do alvo de predição,
 #'   já em maiúsculas.
@@ -95,6 +95,7 @@
 #' }
 #'
 #' @importFrom cli cli_text cli_rule cli_alert_success cli_h3 cli_bullets
+#' @importFrom dplyr inner_join select filter
 #'
 #' @export
 CheckPredictiveModelExists <- function(
@@ -107,13 +108,18 @@ CheckPredictiveModelExists <- function(
   
   ## Consulta ao registro de modelos
   # Verifica se o modelo ja foi criado (existe)
-  existsPredictiveModel <- Db("ML_MODEL_REGISTRY", exibirTabela = FALSE) |> 
+  existsPredictiveModel <- Db("ML_MODEL_REGISTRY", exibirTabela = FALSE) |>
+    inner_join(
+      Db("ML_FEATURE_GENERATION", exibirTabela = FALSE) |>
+        select(ID_ML_FEATURE_GENERATION, LANDMARK_WINDOW, SUMMARY_WINDOW),
+      by = "ID_ML_FEATURE_GENERATION"
+    ) |>
     filter(
-      DATA_REFERENCIA    == dataReferencia,     # Nesta data de referencia
-      LANDMARK_WINDOW    == landmarkWindow,    # para essa janela historica (ex. 36 meses)
-      SUMMARY_WINDOW     == summaryWindow,    # com sumarizacao dos ultimos meses (ex. 6 meses)
+      DATA_REFERENCIA    == dataReferencia,    # Nesta data de referencia
+      LANDMARK_WINDOW    == landmarkWindow,    # para essa landmark window (ex. 36 meses)
+      SUMMARY_WINDOW     == summaryWindow,     # com essa summary window (ex. 6 meses)
       PREDICTION_HORIZON == predictionHorizon, # com horizonte preditivo de ate n meses (ex. 3 meses)
-      TARGET_MODEL       == targetModel        # Com esse nome de alvo de predicao (ex. OF_INFLOW_AUTHORISED)  
+      TARGET_MODEL       == targetModel        # com esse nome de target (ex. OF_INFLOW_AUTHORISED)
     ) |>
     DbExists()
   
@@ -145,8 +151,8 @@ CheckPredictiveModelExists <- function(
     "v" = "Alvo (Target): {.val {targetModel}}",
     "v" = "Data de Referencia: {.val {dataReferencia}}",
     "v" = "Horizonte Preditivo: {.val {predictionHorizon}} meses",
-    "v" = "Janela de Agregacao: {.val {summaryWindow}} meses",
-    "v" = "Janela Historica: {.val {landmarkWindow}} meses"
+    "v" = "Summary window: {.val {summaryWindow}} meses",
+    "v" = "Landmark window: {.val {landmarkWindow}} meses"
   ))
   
   cli_text("")
@@ -155,7 +161,7 @@ CheckPredictiveModelExists <- function(
   cli_h3("🔗  Rastreabilidade no Banco de Dados Oracle")
   cli_bullets(c(
     "*" = "Predicoes consolidadas em: {.field ML_MODEL_PREDICTION}",
-    "*" = "Metricas de desempenho em: {.field VW_ML_MODEL_ARTIFACT_PERFORMANCE_METRICS}"
+    "*" = "Metricas de desempenho em: {.field VW_ML_MODEL_ARTIFACT_EVALUATE_MODEL_PERFORMANCE_BINARY}"
   ))
   
   # Retorna se encontrou o modelo preditivo

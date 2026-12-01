@@ -105,13 +105,9 @@ DefineOptions <- function(){
     desc = paste(
       "Motor de inferência utilizado no pipeline de modelagem preditiva.\n",
       "Tipagem: character.\n\n",
-      "Valores válidos:\n",
+      "Valor válido:\n",
       "* **xgboost**: Otimizado para expansão de árvores por histogramas com forte ",
-      "regularização $L1$ e $L2$ para mitigação de sobreajuste.\n",
-      "* **lightgbm**: Maximiza a velocidade em grandes bases utilizando crescimento ",
-      "folha a folha (leaf-wise) e amostragem baseada em gradiente (GOSS).\n",
-      "* **catboost**: Especializado no processamento nativo de variáveis categóricas ",
-      "via estatísticas de alvo ordenadas e uso de árvores simétricas alheias.\n"
+      "regularização $L1$ e $L2$ para mitigação de sobreajuste.\n"
     ),
     option_name = optionName,
     envvar_name = paste0("R_", toupper(optionName)),
@@ -434,10 +430,10 @@ DefineOptions <- function(){
     default = 0.90,
     desc = strwrap(
       paste0(
-        "Divisão do conjunto $modelData$:\n\n",
+        "Divisão do conjunto $dataModel$:\n\n",
         
         "$$\n",
-        "modelData = trainingSet \\cup holdoutSet\n",
+        "dataModel = trainingSet \\cup holdoutSet\n",
         "$$\n",
         
         "$$\n\n",
@@ -448,7 +444,7 @@ DefineOptions <- function(){
         "estratificada garante a proporção da classe nas porções:\n\n",
         
         "$$\n",
-        "P(TARGET=1 \\mid trainingSet) = P(TARGET=1 \\mid holdoutSet) = P(TARGET=1 \\mid modelData)\n",
+        "P(TARGET=1 \\mid trainingSet) = P(TARGET=1 \\mid holdoutSet) = P(TARGET=1 \\mid dataModel)\n",
         "$$\n\n"
       )  
     ),  

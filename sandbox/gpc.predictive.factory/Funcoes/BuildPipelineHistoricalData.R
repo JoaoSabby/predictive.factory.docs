@@ -6,64 +6,46 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Cria os nodes de feature engineering da base de treino: verificação da feature store,
-#' definição dos clientes válidos, geração de cada lineage de features, consolidação na
-#' feature store de treino, geração do target e consolidação dos dados históricos.
+#' Cria os nodes de feature engineering da base de treino: verificação e registro da
+#' geração de features, definição dos clientes válidos, geração de cada lineage,
+#' consolidação na feature store, carga da feature store no DuckDB em memória, geração
+#' do target e consolidação dos dados históricos.
 #'
 #' @details
 #' As lineages são descobertas dinamicamente: `tar_map()` cria um node para cada função do
 #' ambiente global cujo nome começa com `GenerateFeatureLineage_IM_ML_`. O nome de cada
 #' node é `trainingLineageTable_{X}`, em que `{X}` é o sufixo da função (por exemplo,
-#' `RFM`). Assim, uma nova lineage passa a fazer parte do pipeline apenas pela criação da
-#' função correspondente em `Funcoes/`.
+#' `RFM`). Uma nova lineage passa a fazer parte do pipeline apenas pela criação da função
+#' correspondente em `Funcoes/`.
 #'
-#' Cada lineage grava a sua consulta SQL em `ML_FEATURE_LINEAGE` por meio de
-#' `Publish_ML_FEATURE_LINEAGE()`. Por isso, o comando de cada node referencia
-#' `featureGenerationTreino`, node de `BuildPipelinePublication()` que registra a geração
-#' de features em `ML_FEATURE_GENERATION` antes das lineages.
+#' Reaproveitamento do contexto: `featureGenerationProcessedTreino` indica se a geração
+#' de features do contexto já foi publicada no Oracle Database. O valor é passado às
+#' lineages, à composição da feature store e à publicação, que retornam sem executar e
+#' leem a feature store do DuckDB físico. Os nodes continuam no grafo e são concluídos
+#' normalmente, o que mantém as dependências e o registro de execução de cada node.
 #'
-#' Os nodes de geração usam `tar_skip()` com `skip = featureStoreProcessedTreino`:
-#' quando a feature store de treino já existe, a geração é ignorada. Todos os nodes usam
-#' `deployment = "worker"`, e as lineages usam o controlador `crew`
-#' `GenerateFeatureLineage`.
+#' Os clientes válidos de treino são sempre definidos, pois são a base do target.
 #'
 #' ::: {.callout-note}
-#' <i class="fa-solid fa-link"></i> **Dependência Externa:**
-#' `Generate_TARGET()` não pertence ao predictive.factory: é definida por cada projeto
-#' preditivo (por exemplo, `gpc.predictive.of_inflow/Funcoes`).
+#' <i class="fa-solid fa-link"></i> **Dependência da learning task:**
+#' `Generate_TARGET()` não pertence à Predictive Factory: é definida por cada learning
+#' task (por exemplo, `gpc.predictive.of_inflow/Funcoes`).
 #' :::
 #'
 #' @section Nodes do Pipeline:
-#' +-------------------------------+-----------------------------------------------------+
-#' | Node                          | Descrição, comando e dependências                   |
-#' +===============================+=====================================================+
-#' | `featureStoreProcessedTreino` | Verifica a feature store de treino. Comando:        |
-#' |                               | `CheckFeatureStoreExists()`. Depende de:            |
-#' |                               | `pipelineBegin`.                                    |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `tabelaClientesValidosTreino` | Define os clientes válidos de treino. Comando:      |
-#' |                               | `DefineValidCustomers()`. Depende de: configuração. |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `trainingLineageTable_{X}`    | Gera cada lineage de treino e grava o seu SQL em    |
-#' |                               | `ML_FEATURE_LINEAGE`. Comando:                      |
-#' |                               | `GenerateFeatureLineage_IM_ML_{X}()`. Depende de:   |
-#' |                               | `tabelaClientesValidosTreino`,                      |
-#' |                               | `featureGenerationTreino`.                          |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `modelingTable_FEATURE_STORE` | Consolida `IM_ML_FEATURE_STORE_TREINO`. Comando:    |
-#' |                               | `Generate_IM_ML_FEATURE_STORE()`. Depende de:       |
-#' |                               | lineages de treino.                                 |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `table_TARGET`                | Gera o target de treino. Comando:                   |
-#' |                               | `Generate_TARGET()`. Depende de:                    |
-#' |                               | `tabelaClientesValidosTreino`.                      |
-#' +-------------------------------+-----------------------------------------------------+
-#' | `historicalData`              | Consolida features e target. Comando:               |
-#' |                               | `ConsolidateHistoricalData()`. Depende de:          |
-#' |                               | `table_TARGET`, `modelingTable_FEATURE_STORE`.      |
-#' +-------------------------------+-----------------------------------------------------+
+#' | Node | Comando | Depende de |
+#' |---|---|---|
+#' | `featureGenerationProcessedTreino` | `CheckFeatureGenerationExists()` | `tablesInitialized` |
+#' | `featureGenerationTreino` | `Publish_ML_FEATURE_GENERATION()` | `featureGenerationProcessedTreino` |
+#' | `tabelaClientesValidosTreino` | `DefineValidCustomers()` | configuração |
+#' | `trainingLineageTable_{X}` | `GenerateFeatureLineage_IM_ML_{X}()` | `tabelaClientesValidosTreino`, `featureGenerationTreino` |
+#' | `modelingTable_FEATURE_STORE` | `Generate_IM_ML_FEATURE_STORE()` | lineages de treino |
+#' | `featureStoreTreino` | `Publish_ML_FEATURE_STORE()` | `modelingTable_FEATURE_STORE`, `featureGenerationTreino` |
+#' | `table_TARGET` | `Generate_TARGET()` | `tabelaClientesValidosTreino` |
+#' | `historicalData` | `ConsolidateHistoricalData()` | `table_TARGET`, `featureStoreTreino` |
 #'
-#' Nenhum node informa `format`; vale o padrão `"qs"` de `_targets.R`.
+#' Todos os nodes usam `deployment = "worker"`; as lineages usam o controlador `crew`
+#' `GenerateFeatureLineage`.
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(BuildPipelineHistoricalData,
@@ -71,23 +53,24 @@
 #'   "BuildPipelineHistoricalData_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
+#' (reaproveitamento por `featureGenerationProcessed` em substituição a `tar_skip()`,
+#' carga da feature store no DuckDB), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`;
-#' - depende dos objetos globais de datas e janelas publicados por `LoadPredictiveModelRunConfig()`
-#'   (por exemplo, `dataModelFeatures` e `summaryWindow`).
+#' - depende dos objetos globais de datas e janelas publicados por
+#'   `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e `summaryWindow`).
 #'
 #' @returns Lista invisível de objetos `tar_target`, incluindo os nodes gerados por
 #'   `tar_map()`.
 #'
 #' @family Construção do Pipeline
 #'
-#' @seealso \code{\link{BuildPipeline}}, \code{\link{CheckFeatureStoreExists}},
+#' @seealso \code{\link{BuildPipeline}}, \code{\link{CheckFeatureGenerationExists}},
 #'   \code{\link{DefineValidCustomers}}, \code{\link{Generate_IM_ML_FEATURE_STORE}},
-#'   \code{\link{ConsolidateHistoricalData}}, \code{\link[tarchetypes]{tar_map}},
-#'   \code{\link[tarchetypes]{tar_skip}}
+#'   \code{\link{Publish_ML_FEATURE_STORE}}, \code{\link{ConsolidateHistoricalData}},
+#'   \code{\link[tarchetypes]{tar_map}}
 #'
 #' @references
 #' Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
@@ -105,19 +88,25 @@
 #' }
 #'
 #' @importFrom targets tar_target tar_resources tar_resources_crew
-#' @importFrom tarchetypes tar_map tar_skip
+#' @importFrom tarchetypes tar_map
 #'
 #' @export
 BuildPipelineHistoricalData <- function(){
-  
-  ## Construcao dos nodes de dados historicos
-  # Constroi pipeline
+
+  ## Lineages registradas no ambiente
+  # Funcoes GenerateFeatureLineage_IM_ML_* em ordem alfabetica
+  funcoesLineage <- ls(pattern = "^GenerateFeatureLineage_IM_ML_", sorted = TRUE, envir = .GlobalEnv)
+  # Nomes dos nodes de lineage de treino
+  nodesLineage <- str_c("trainingLineageTable_", str_remove(funcoesLineage, "GenerateFeatureLineage_IM_ML_"))
+
+  ## Construcao dos nodes
+  # Nodes de feature engineering do treino
   listPipelineTrainingData <- list(
     tar_target(
-      description = glue("Verifica se possui ML_FEATURE_STORE para treino na referência {dataModelFeatures}"),
-      name = featureStoreProcessedTreino,
-      command = CheckFeatureStoreExists(
-        pipelineBegin = pipelineBegin,
+      description = glue("Verifica se a geracao de features de treino {dataModelFeatures} ja foi publicada no Oracle"),
+      name = featureGenerationProcessedTreino,
+      command = CheckFeatureGenerationExists(
+        tablesInitialized = tablesInitialized,
         dataFeatures = dataModelFeatures,
         summaryWindow = summaryWindow,
         landmarkWindow = landmarkWindow
@@ -125,11 +114,22 @@ BuildPipelineHistoricalData <- function(){
       deployment = "worker"
     ),
     tar_target(
-      description = glue("Definição dos clientes validos para treino na referência {dataModelFeatures}"),
+      description = glue("Registra a geracao de features de treino {dataModelFeatures}"),
+      name = featureGenerationTreino,
+      command = Publish_ML_FEATURE_GENERATION(
+        dataFeatures = dataModelFeatures,
+        summaryWindow = summaryWindow,
+        landmarkWindow = landmarkWindow,
+        featureGenerationProcessed = featureGenerationProcessedTreino
+      ),
+      deployment = "worker"
+    ),
+    tar_target(
+      description = glue("Definicao dos clientes validos para treino na referencia {dataModelFeatures}"),
       name = tabelaClientesValidosTreino,
       command = DefineValidCustomers(
         sufixoTabela = "TREINO",
-        featureProcessed = FALSE,
+        featureGenerationProcessed = FALSE,
         summaryWindow = summaryWindow,
         landmarkWindow = landmarkWindow,
         dataReferencia = dataModelFeatures,
@@ -140,36 +140,29 @@ BuildPipelineHistoricalData <- function(){
       deployment = "worker"
     ),
     tar_map(
-      values = tibble(
-        Function = ls(
-          pattern = "^GenerateFeatureLineage_IM_ML_",
-          sorted = TRUE,
-          envir = .GlobalEnv
-        )
-      ) |>
+      values = tibble(Function = funcoesLineage) |>
         mutate(
           Lineage = str_remove(Function, "GenerateFeatureLineage_IM_ML_"),
           Function = syms(Function),
-          Description = glue("Geração da lineage {Lineage} na tabela IM_ML_{Lineage}_TREINO")
+          Description = glue("Geracao da lineage {Lineage} na tabela IM_ML_{Lineage}_TREINO")
         ),
       names = Lineage,
       descriptions = Description,
       delimiter = "_",
-      tar_skip(
-        skip = featureStoreProcessedTreino,
+      tar_target(
         name = trainingLineageTable,
-        # A referencia a featureGenerationTreino garante o registro da geracao antes da lineage
         command = {
           featureGenerationTreino
           Function(
-            sufixoTabela          = "TREINO",
+            sufixoTabela = "TREINO",
             tabelaClientesValidos = tabelaClientesValidosTreino,
-            dataFeatures           = dataModelFeatures,
-            summaryWindow       = summaryWindow,
-            landmarkWindow       = landmarkWindow,
-            dataFeaturesSummary  = dataModelFeaturesSummary,
-            dataFeaturesSnapshot    = dataModelFeaturesSnapshot,
-            dataFeaturesLandmark  = dataModelFeaturesLandmark
+            dataFeatures = dataModelFeatures,
+            summaryWindow = summaryWindow,
+            landmarkWindow = landmarkWindow,
+            dataFeaturesSummary = dataModelFeaturesSummary,
+            dataFeaturesSnapshot = dataModelFeaturesSnapshot,
+            dataFeaturesLandmark = dataModelFeaturesLandmark,
+            featureGenerationProcessed = featureGenerationProcessedTreino
           )
         },
         resources = tar_resources(
@@ -180,33 +173,35 @@ BuildPipelineHistoricalData <- function(){
         deployment = "worker"
       )
     ),
-    tar_skip(
-      skip = featureStoreProcessedTreino,
-      description = "Geração da tabela IM_ML_FEATURE_STORE_TREINO que consolida as lineages para treino do modelo",
+    tar_target(
+      description = "Consolida as lineages de treino na tabela IM_ML_FEATURE_STORE_TREINO do Oracle",
       name = modelingTable_FEATURE_STORE,
       command = Generate_IM_ML_FEATURE_STORE(
         sufixoTabela = "TREINO",
-        nomesTabelas = list(!!!rlang::syms(
-          ls(
-            pattern = "^GenerateFeatureLineage_IM_ML_",
-            sorted = TRUE,
-            envir = .GlobalEnv
-          ) |>
-            str_remove("GenerateFeatureLineage_IM_ML_") %>%
-            str_c("trainingLineageTable_", .)
-        )),
+        nomesTabelas = list(!!!rlang::syms(nodesLineage)),
         tabelaClientesValidos = tabelaClientesValidosTreino,
         dataFeatures = dataModelFeatures,
         summaryWindow = summaryWindow,
         landmarkWindow = landmarkWindow,
         dataFeaturesSummary = dataModelFeaturesSummary,
         dataFeaturesSnapshot = dataModelFeaturesSnapshot,
-        dataFeaturesLandmark = dataModelFeaturesLandmark
+        dataFeaturesLandmark = dataModelFeaturesLandmark,
+        featureGenerationProcessed = featureGenerationProcessedTreino
       ),
       deployment = "worker"
     ),
     tar_target(
-      description = glue("Geração do TARGET {targetModel} referente {dataReferencia}"),
+      description = "Carrega a feature store de treino em im.ML_FEATURE_STORE",
+      name = featureStoreTreino,
+      command = Publish_ML_FEATURE_STORE(
+        table_FEATURE_STORE = modelingTable_FEATURE_STORE,
+        featureGeneration = featureGenerationTreino,
+        featureGenerationProcessed = featureGenerationProcessedTreino
+      ),
+      deployment = "worker"
+    ),
+    tar_target(
+      description = glue("Geracao do TARGET {targetModel} referente {dataReferencia}"),
       name = table_TARGET,
       command = Generate_TARGET(
         tabelaClientesValidosTreino = tabelaClientesValidosTreino,
@@ -219,22 +214,23 @@ BuildPipelineHistoricalData <- function(){
       deployment = "worker"
     ),
     tar_target(
-      description = glue("Consolida dados historicos com TARGET {targetModel} no modelo {idModel}"),
+      description = glue("Consolida features e TARGET {targetModel} em im.HISTORICAL_DATA"),
       name = historicalData,
       command = ConsolidateHistoricalData(
         table_TARGET = table_TARGET,
-        modelingTable_FEATURE_STORE = modelingTable_FEATURE_STORE
+        featureStore = featureStoreTreino,
+        featureGeneration = featureGenerationTreino
       ),
       deployment = "worker"
     )
   )
-  
+
   ## Exibicao da etapa de progresso
-  # Processo atual
+  # Mensagem padronizada
   ShowPipelineBuildMessage("feature engineering dos dados usados na modelagem")
-  
+
   ## Retorno da lista de nodes
-  # Retorna list do pipeline
+  # Retorna lista do pipeline
   return(invisible(listPipelineTrainingData))
 }
 ####

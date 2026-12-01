@@ -62,38 +62,16 @@
 #'
 #' @export
 TuneModelEvaluateXGBoostFolds <- function(params){
-  
   ## Avaliacao paralela dos folds
-  # Processa folds
+  # Um fold por worker do plano future
   performanceResults <- furrr::future_map(
     .x = seq_along(params$splits),
-    .f = function(fold){
-      
-      # Processa avaliacao dos hiperparametros candidatos
-      TuneModelEvaluateXGBoost(
-        xgbTuneSetTrain = xgboost::xgb.DMatrix(
-          data = params$splits[[fold]]$Train,
-          silent = TRUE,
-          nthread = params$innerThreads
-        ),
-        xgbTuneSetValid = xgboost::xgb.DMatrix(
-          data = params$splits[[fold]]$Valid,
-          silent = TRUE,
-          nthread = params$innerThreads
-        ),
-        xgbTuneSetTest  = xgboost::xgb.DMatrix(
-          data = params$splits[[fold]]$Test,
-          silent = TRUE,
-          nthread = params$innerThreads
-        ),
-        params = params
-      )
-    },
-    # params = params
+    .f = TuneModelEvaluateXGBoostFold,
+    params = params,
     .options = furrr::furrr_options(
       seed = 42L,
       globals = list(
-        params = params,
+        TuneModelEvaluateXGBoostFold = TuneModelEvaluateXGBoostFold,
         TuneModelEvaluateXGBoost = TuneModelEvaluateXGBoost,
         PredictModelXGBoost = PredictModelXGBoost
       ),
@@ -101,23 +79,21 @@ TuneModelEvaluateXGBoostFolds <- function(params){
         "xgboost", "tibble", "dplyr", "cli",
         "tidyselect", "yardstick", "options", "progressr"
       ),
-      # Atribui exatamente um fold a cada future. Os folds de longa duracao
-      # permanecem agendaveis de forma independente, e nenhum worker recebe um
-      # chunk com varios folds enquanto outro worker compativel estiver livre.
       chunk_size = 1L
     )
   )
-  
-  ## Calculo do escore medio
-  # Retorna media de desempenhodos folds
+
+  ## Resultado no formato do BayesianOptimization
+  # Media da AUC-PR dos folds
   tuneResult <- list(
     Score = mean(unlist(performanceResults)),
     Pred = 0L
   )
-  
-  # Retorna desempenho medio
+
+  ## Retorno
+  # Retorna o resultado do candidato
   return(tuneResult)
 }
 ####
 ## Fim
-# 
+#

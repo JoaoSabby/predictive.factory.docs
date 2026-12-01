@@ -11,16 +11,20 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Registra o modelo preditivo em `ML_MODEL_REGISTRY` e devolve o seu identificador, usado
-#' na gravação do target, dos artefatos e das predições. Se o modelo já está registrado,
-#' devolve o identificador existente.
+#' Registra o modelo preditivo em `im.ML_MODEL_REGISTRY` com o identificador provisório
+#' `0` e o devolve, para uso na gravação do target, dos artefatos e das predições.
 #'
 #' @details
 #' O modelo é identificado pela geração de features de treino, pelo horizonte preditivo e
-#' pelo target, que formam a chave única da tabela. O registro é feito no início da
-#' execução, logo após a geração de features, porque todas as tabelas do modelo dependem do
-#' seu identificador. São gravados também o orquestrador (`TARGETS`) e a linguagem de
-#' execução (`R`).
+#' pelo target. Cada execução registra um único modelo, de modo que o identificador
+#' provisório `0` é único no catálogo `im`. `ConsolidateTables_ML()` insere o registro
+#' em `d.ML_MODEL_REGISTRY`, obtém o identificador definitivo da sequence por
+#' `RETURNING` e o propaga para `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e
+#' `ML_MODEL_PREDICTION`. São gravados também o orquestrador (`TARGETS`) e a linguagem
+#' de execução (`R`).
+#'
+#' A verificação de modelo já processado ocorre antes do `tar_make()`, em
+#' `CheckPredictiveModelExists()`, no Oracle Database.
 #'
 #' As versões dos pacotes usados não são gravadas no registro: elas ficam nos metadados de
 #' cada artefato, lidas na execução com `packageVersion()` (`Publish_ML_MODEL_ARTIFACT()`).
@@ -34,22 +38,22 @@
 #'   show_imports = "packages", lines = FALSE), "Publish_ML_MODEL_REGISTRY_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
+#' `im` com identificador provisório), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - insere um registro em `ML_MODEL_REGISTRY` no DuckDB, quando ainda não existe.
+#' - substitui o registro provisório em `im.ML_MODEL_REGISTRY`.
 #'
 #' @param featureGeneration Inteiro com `ID_ML_FEATURE_GENERATION` da geração de treino.
-#' @param targetModel Nome do target, em maiúsculas (por exemplo, `"OF_INFLOW"`).
+#' @param targetModel Nome do target, em maiúsculas (por exemplo, `"OF_INFLOW_AUTHORISED"`).
 #' @param dataReferencia Data de referência da execução, informada a `RunPipeline()`.
 #' @param predictionHorizon Inteiro com o horizonte preditivo, em meses.
 #'
-#' @returns Inteiro com `ID_ML_MODEL_REGISTRY`.
+#' @returns Inteiro `0L`, identificador provisório de `ID_ML_MODEL_REGISTRY`.
 #'
 #' @family Publicação do Modelo
 #'
-#' @seealso \code{\link{CheckPredictiveModelExists}}, \code{\link{Publish_ML_MODEL_ARTIFACT}},
+#' @seealso \code{\link{CheckPredictiveModelExists}}, \code{\link{ConsolidateTables_ML}}, \code{\link{Publish_ML_MODEL_ARTIFACT}},
 #'   \code{\link{BuildPipelinePublication}}
 #'
 #' @references
@@ -61,13 +65,13 @@
 #' \dontrun{
 #' Publish_ML_MODEL_REGISTRY(
 #'   featureGeneration = featureGenerationTreino,
-#'   targetModel = "OF_INFLOW",
+#'   targetModel = "OF_INFLOW_AUTHORISED",
 #'   dataReferencia = as.Date("2026-11-01"),
 #'   predictionHorizon = 3L
 #' )
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom DBI dbExecute
 #' @importFrom lubridate floor_date
 #'
 #' @export
@@ -77,43 +81,33 @@ Publish_ML_MODEL_REGISTRY <- function(
     dataReferencia,
     predictionHorizon
 ){
-
-  ## Consulta do registro
-  # Busca o modelo pela chave unica
-  ConsultarRegistro <- function(){
-    DBI::dbGetQuery(
-      conn = DuckdbConnection(),
-      statement = "
-        SELECT ID_ML_MODEL_REGISTRY FROM Q.ML_MODEL_REGISTRY
-        WHERE ID_ML_FEATURE_GENERATION = ? AND PREDICTION_HORIZON = ? AND TARGET_MODEL = ?
-      ",
-      params = list(as.integer(featureGeneration), as.integer(predictionHorizon), toupper(targetModel))
-    )$ID_ML_MODEL_REGISTRY
-  }
-
-  ## Registro do modelo
-  # Insere somente se ainda nao existe
-  idRegistro <- ConsultarRegistro()
-  if(length(idRegistro) == 0L){
-    DBI::dbExecute(
-      conn = DuckdbConnection(),
-      statement = "
-        INSERT INTO Q.ML_MODEL_REGISTRY
-          (DATA_REFERENCIA, ID_ML_FEATURE_GENERATION, PREDICTION_HORIZON, TARGET_MODEL,
-           ORCHESTRATOR, RUNTIME_LANGUAGE, CREATED_AT)
-        VALUES (?, ?, ?, ?, 'TARGETS', 'R', current_timestamp)
-      ",
-      params = list(
-        lubridate::floor_date(as.Date(dataReferencia), unit = "month"),
-        as.integer(featureGeneration), as.integer(predictionHorizon), toupper(targetModel)
-      )
+  ## Registro provisorio do modelo
+  # Identificador provisorio unico na execucao
+  idProvisorio <- 0L
+  # Substitui um registro provisorio anterior
+  DBI::dbExecute(
+    conn = DuckdbConnection(),
+    statement = "DELETE FROM im.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?",
+    params = list(idProvisorio)
+  )
+  DBI::dbExecute(
+    conn = DuckdbConnection(),
+    statement = "
+      INSERT INTO im.ML_MODEL_REGISTRY
+        (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, ID_ML_FEATURE_GENERATION, PREDICTION_HORIZON,
+         TARGET_MODEL, ORCHESTRATOR, RUNTIME_LANGUAGE, CREATED_AT)
+      VALUES (?, ?, ?, ?, ?, 'TARGETS', 'R', current_timestamp)
+    ",
+    params = list(
+      idProvisorio,
+      lubridate::floor_date(as.Date(dataReferencia), unit = "month"),
+      as.integer(featureGeneration), as.integer(predictionHorizon), toupper(targetModel)
     )
-    idRegistro <- ConsultarRegistro()
-  }
+  )
 
   ## Retorno
-  # Retorna o identificador do modelo
-  return(as.integer(idRegistro[1L]))
+  # Retorna o identificador provisorio do modelo
+  return(idProvisorio)
 }
 ####
 ## Fim

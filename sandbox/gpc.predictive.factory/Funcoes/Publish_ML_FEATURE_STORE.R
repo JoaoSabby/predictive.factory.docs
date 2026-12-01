@@ -1,25 +1,39 @@
-#' @title Publicar a Feature Store no DuckDB
+#' @title Publicar a Feature Store da Geração no DuckDB em Memória
 #'
 #' @usage
-#' Publish_ML_FEATURE_STORE(table_FEATURE_STORE, featureGeneration)
+#' Publish_ML_FEATURE_STORE(
+#'   table_FEATURE_STORE,
+#'   featureGeneration,
+#'   featureGenerationProcessed
+#' )
 #'
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Copia a feature store in-memory do Oracle (`IM_ML_FEATURE_STORE_{SUFIXO}`) para a tabela
-#' `ML_FEATURE_STORE` do DuckDB, com o identificador da geração de features. É executada
-#' logo após a consolidação da feature store, antes do data preprocessing.
+#' Carrega em `im.ML_FEATURE_STORE` a feature store da geração: a partir da tabela
+#' In-Memory do Oracle Database gerada na execução, quando o contexto é novo, ou a
+#' partir do DuckDB físico (`d`), quando o contexto já foi publicado.
 #'
 #' @details
-#' A cópia é feita dentro do DuckDB, do catálogo `O` (Oracle) para o catálogo `Q` (Quack).
-#' As colunas são associadas pelo nome; quando a coluna `DATA_REFERENCIA` não existe na
-#' origem, é usada `DATA_REFERENCIA_FEATURE`, e a data é gravada no primeiro dia do mês. As
-#' colunas de `ML_FEATURE_STORE` ausentes na origem recebem nulo e são informadas no
-#' console. Os registros anteriores da mesma geração são substituídos, o que torna a
-#' gravação idempotente.
+#' A feature store é o primeiro dos três estados das features: está no nível do
+#' contexto (data de referência, summary window e landmark window) e não contém o
+#' TARGET. As etapas seguintes (`ConsolidateHistoricalData()` e
+#' `PrepareDataPredict()`) leem as features de `im.ML_FEATURE_STORE`.
 #'
-#' As features são publicadas antes do one-hot encoding e da feature selection, para que
-#' fiquem disponíveis a outros modelos e análises com os valores originais.
+#' | `featureGenerationProcessed` | Origem | Identificador gravado |
+#' |---|---|---|
+#' | `FALSE` | `bulk.IM_ML_FEATURE_STORE_<SUFIXO>` (Oracle, via `oraduck`) | provisório |
+#' | `TRUE` | `d.ML_FEATURE_STORE` | definitivo |
+#'
+#' No caso de contexto novo, as colunas de `ML_FEATURE_STORE` são associadas por nome
+#' às colunas da tabela do Oracle: `ID_ML_FEATURE_GENERATION` recebe o identificador
+#' provisório, `DATA_REFERENCIA` é derivada de `DATA_REFERENCIA_FEATURE` e as colunas
+#' sem origem recebem `NULL`, com aviso. A tabela `IM_ML_FEATURE_STORE_<SUFIXO>` do
+#' Oracle é uma tabela In-Memory (`INMEMORY`) do schema, distinta do catálogo `im` do
+#' DuckDB.
+#'
+#' A leitura usa o catálogo `bulk` (extensão `oraduck`), que transfere o resultado em
+#' lotes de Arrow, adequado ao volume da feature store.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(Publish_ML_FEATURE_STORE, prefix = "##", code = FALSE,
@@ -30,76 +44,103 @@
 #'   show_imports = "packages", lines = FALSE), "Publish_ML_FEATURE_STORE_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (carga em
+#' `im` e reaproveitamento do contexto), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - remove e insere os registros da geração em `ML_FEATURE_STORE` no DuckDB;
-#' - escreve no console as colunas ausentes na origem.
+#' - substitui em `im.ML_FEATURE_STORE` as linhas da geração.
 #'
-#' @param table_FEATURE_STORE Nome da feature store in-memory no Oracle, produzido por
-#'   `Generate_IM_ML_FEATURE_STORE()`.
-#' @param featureGeneration Inteiro com `ID_ML_FEATURE_GENERATION`, produzido por
+#' @param table_FEATURE_STORE Nome da tabela In-Memory do Oracle devolvido por
+#'   `Generate_IM_ML_FEATURE_STORE()` (ex.: `"IM_ML_FEATURE_STORE_TREINO"`).
+#' @param featureGeneration Inteiro com `ID_ML_FEATURE_GENERATION` devolvido por
 #'   `Publish_ML_FEATURE_GENERATION()`.
+#' @param featureGenerationProcessed Lógico devolvido por
+#'   `CheckFeatureGenerationExists()`.
 #'
-#' @returns Número de registros gravados, invisível.
+#' @returns Inteiro, invisível, com o número de linhas carregadas.
 #'
 #' @family Publicação do Modelo
 #'
 #' @seealso \code{\link{Generate_IM_ML_FEATURE_STORE}},
-#'   \code{\link{Publish_ML_FEATURE_GENERATION}}, \code{\link{BuildPipelinePublication}}
+#'   \code{\link{ConsolidateHistoricalData}}, \code{\link{PrepareDataPredict}}
 #'
 #' @references
-#' Hermann, J., & Del Balso, M. (2017). Meet Michelangelo: Uber's Machine Learning Platform.
-#' \url{https://www.uber.com/blog/michelangelo-machine-learning-platform/}
+#' DuckDB. Arrow Integration.
+#' \url{https://duckdb.org/docs/guides/python/sql_on_arrow}
 #'
-#' DuckDB. *INSERT Statement*.
-#' \url{https://duckdb.org/docs/sql/statements/insert}
+#' Apache Arrow. Columnar Format Specification.
+#' \url{https://arrow.apache.org/docs/format/Columnar.html}
 #'
 #' @examples
 #' \dontrun{
 #' Publish_ML_FEATURE_STORE(
 #'   table_FEATURE_STORE = "IM_ML_FEATURE_STORE_TREINO",
-#'   featureGeneration = featureGenerationTreino
+#'   featureGeneration = -202607L,
+#'   featureGenerationProcessed = FALSE
 #' )
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom DBI dbGetQuery dbExecute dbQuoteIdentifier
 #' @importFrom glue glue
 #'
 #' @export
-Publish_ML_FEATURE_STORE <- function(table_FEATURE_STORE, featureGeneration){
-
-  ## Colunas de origem e destino
-  # Colunas da tabela de destino no DuckDB
-  colunasDestino <- DBI::dbGetQuery(
+Publish_ML_FEATURE_STORE <- function(
+    table_FEATURE_STORE,
+    featureGeneration,
+    featureGenerationProcessed
+){
+  ## Limpeza da geracao em im
+  # Remove linhas anteriores da mesma geracao
+  DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "SELECT column_name FROM duckdb_columns() WHERE database_name = 'Q' AND table_name = 'ML_FEATURE_STORE' ORDER BY column_index"
-  )$column_name
-
-  # Colunas da feature store no Oracle
-  colunasOrigem <- DBI::dbGetQuery(
-    conn = DuckdbConnection(),
-    statement = glue::glue("SELECT * FROM O.{table_FEATURE_STORE} LIMIT 0")
-  ) |>
-    colnames()
-
-  ## Lista de selecao
-  # Associa cada coluna de destino a sua origem
-  selecao <- vapply(
-    X = colunasDestino,
-    FUN = function(coluna){
-      if(coluna == "ID_ML_FEATURE_GENERATION") return(glue::glue("{featureGeneration} AS {coluna}"))
-      if(coluna == "DATA_REFERENCIA"){
-        origem <- if("DATA_REFERENCIA" %in% colunasOrigem) "DATA_REFERENCIA" else "DATA_REFERENCIA_FEATURE"
-        return(glue::glue("date_trunc('month', CAST({origem} AS DATE)) AS {coluna}"))
-      }
-      if(coluna %in% colunasOrigem) return(coluna)
-      return(glue::glue("NULL AS {coluna}"))
-    },
-    FUN.VALUE = character(1L)
+    statement = "DELETE FROM im.ML_FEATURE_STORE WHERE ID_ML_FEATURE_GENERATION = ?",
+    params = list(as.integer(featureGeneration))
   )
 
+  ## Contexto ja publicado
+  # Copia a feature store do DuckDB fisico
+  if(isTRUE(featureGenerationProcessed)){
+    qtdRegistros <- DBI::dbExecute(
+      conn = DuckdbConnection(),
+      statement = "
+        INSERT INTO im.ML_FEATURE_STORE BY NAME
+        SELECT * FROM d.ML_FEATURE_STORE WHERE ID_ML_FEATURE_GENERATION = ?
+      ",
+      params = list(as.integer(featureGeneration))
+    )
+    return(invisible(qtdRegistros))
+  }
+
+  ## Colunas de origem e destino
+  # Colunas da tabela de destino
+  colunasDestino <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "
+      SELECT column_name FROM duckdb_columns()
+      WHERE database_name = 'im' AND table_name = 'ML_FEATURE_STORE'
+      ORDER BY column_index
+    "
+  )$column_name
+  # Colunas da feature store In-Memory do Oracle
+  colunasOrigem <- colnames(DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = glue::glue("SELECT * FROM bulk.{table_FEATURE_STORE} LIMIT 0")
+  ))
+
+  ## Lista de selecao
+  # Coluna de mesmo nome ou nulo quando nao ha origem
+  colunasSql <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunasDestino))
+  selecao <- ifelse(
+    test = colunasDestino %in% colunasOrigem,
+    yes = colunasSql,
+    no = paste0("NULL AS ", colunasSql)
+  )
+  # Identificador provisorio e data de referencia
+  selecao[colunasDestino == "ID_ML_FEATURE_GENERATION"] <- glue::glue(
+    "{as.integer(featureGeneration)} AS ID_ML_FEATURE_GENERATION"
+  )
+  selecao[colunasDestino == "DATA_REFERENCIA"] <-
+    "CAST(date_trunc('month', CAST(DATA_REFERENCIA_FEATURE AS DATE)) AS DATE) AS DATA_REFERENCIA"
   # Informa as colunas sem origem
   semOrigem <- setdiff(colunasDestino, c(colunasOrigem, "ID_ML_FEATURE_GENERATION", "DATA_REFERENCIA"))
   if(length(semOrigem) > 0L){
@@ -107,17 +148,13 @@ Publish_ML_FEATURE_STORE <- function(table_FEATURE_STORE, featureGeneration){
   }
 
   ## Gravacao
-  # Substitui os registros da mesma geracao
-  DBI::dbExecute(
-    conn = DuckdbConnection(),
-    statement = glue::glue("DELETE FROM Q.ML_FEATURE_STORE WHERE ID_ML_FEATURE_GENERATION = {featureGeneration}")
-  )
+  # Carrega a feature store do Oracle em im
   qtdRegistros <- DBI::dbExecute(
     conn = DuckdbConnection(),
     statement = glue::glue("
-      INSERT INTO Q.ML_FEATURE_STORE ({paste(colunasDestino, collapse = ', ')})
+      INSERT INTO im.ML_FEATURE_STORE ({paste(colunasSql, collapse = ', ')})
       SELECT {paste(selecao, collapse = ', ')}
-      FROM O.{table_FEATURE_STORE}
+      FROM bulk.{table_FEATURE_STORE}
     ")
   )
 

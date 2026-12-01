@@ -16,12 +16,8 @@
 #' sob a curva precisão-recall da classe positiva na porção de teste:
 #' \deqn{\mathrm{AUC\text{-}PR} = \int_0^1 P(R) \, dR}
 #'
-#' ::: {.callout-important}
-#' <i class="fa-solid fa-circle-exclamation"></i> **Coluna Removida antes do Cálculo:**
-#' A seleção `dplyr::select(TARGET, .pred_class)` remove `.pred_positive`, usada em
-#' seguida por `yardstick::pr_auc_vec()`. O acesso `predictionData$.pred_positive` retorna
-#' `NULL` e o cálculo da métrica termina com erro.
-#' :::
+#' A predição mantém `TARGET` e `.pred_positive`, probabilidade da classe positiva usada
+#' por `yardstick::pr_auc_vec()`.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(TuneModelEvaluateXGBoost, prefix = "##", code = FALSE,
@@ -141,7 +137,7 @@ TuneModelEvaluateXGBoost <- function(
       TARGET = gabarito,
       .before = 1L
     ) |> 
-    dplyr::select(TARGET, .pred_class)
+    dplyr::select(TARGET, .pred_positive)
   
   ## Calculo da AUC-PR
   # Resultado do tuning

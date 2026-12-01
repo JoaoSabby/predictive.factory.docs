@@ -1,128 +1,88 @@
-#' @title Executar a Predição do Modelo sobre a Base de Inferência
+#' @title Calcular as Predições do Modelo
 #'
 #' @usage
-#' PredictModel(fileModel, predictionData)
+#' PredictModel(fileModel, predictionData, selectFeaturesFilter)
 #'
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Carrega o modelo XGBoost do arquivo `.zip` gerado no ajuste, aplica-o à base de
-#' inferência e retorna, para cada cliente, a classe predita e a probabilidade da classe
-#' positiva junto com as colunas de contexto.
+#' Aplica o modelo XGBoost à matriz de predição de `im.PREDICTION_DATA` e devolve, por
+#' cliente, a probabilidade do evento e a classe predita.
 #'
 #' @details
-#' #. extrai o JSON do modelo para `tempdir()` e carrega-o com `xgb.load.raw()`;
-#' #. constrói a `xgb.DMatrix` apenas com as features de `predictionData`, sem `TARGET` e
-#'    sem as colunas de contexto (`predy_columns_key_context`);
-#' #. aplica `PredictModelXGBoost()` com ponto de corte `0.5`;
-#' #. junta `TARGET_PRED` e `TARGET_PROB` às colunas de contexto e posiciona
-#'    `SEQUENCIA_CLIENTE` em primeiro lugar.
+#' A matriz é lida por Arrow (`FetchModelMatrix()`) com todas as colunas exceto
+#' `SEQUENCIA_CLIENTE`, já na ordem da projeção do filtro de features. A conferência do
+#' número de colunas com `feature_count` protege contra divergência entre treino e
+#' predição.
 #'
-#' Como `predictionData` é produzido por `ConsolidatePredictionData()` com as features do
-#' modelo, a matriz tem exatamente as colunas usadas no treino.
+#' A classe é atribuída por `PredictModelXGBoost()` com o ponto de corte da opção
+#' `predy_positive_class_threshold`. As faixas de risco (verde, amarelo e vermelho) são
+#' calculadas na publicação (`Publish_ML_MODEL_PREDICTION()`).
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(PredictModel, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PredictModel_fluxo")`
 #'
-#' @section Funções Chamadas:
-#' `r flow_embed(flow_view_deps(PredictModel, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "PredictModel_dependencias")`
-#'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
+#' `im.PREDICTION_DATA` por Arrow), em estágio experimental.
 #'
-#' @section Efeitos Colaterais:
-#' - extrai o arquivo JSON do modelo em `tempdir()`, sobrescrevendo arquivo existente.
+#' @param fileModel Caminho do arquivo do modelo, devolvido por `FitModel()`.
+#' @param predictionData Nome da tabela em `im` devolvido por `PrepareDataPredict()`.
+#' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
 #'
-#' @param fileModel Caminho do arquivo `.zip` com o modelo em JSON, retornado por
-#'   `FitModelXGBoost()`.
-#' @param predictionData Tibble produzida por `ConsolidatePredictionData()`, com as
-#'   colunas de contexto e as features do modelo.
+#' @returns Data frame com `SEQUENCIA_CLIENTE`, `TARGET_PRED` (fator com níveis `"Sim"` e
+#'   `"Nao"`) e `TARGET_PROB` (probabilidade do evento).
 #'
-#' @returns Tibble com `SEQUENCIA_CLIENTE`, `TARGET_PRED` (fator com níveis `"Sim"` e
-#'   `"Nao"`), `TARGET_PROB` (probabilidade de `"Sim"`) e as demais colunas de contexto
-#'   de `predictionData`.
+#' @family Predição
 #'
-#' @family Avaliação do Modelo
-#'
-#' @seealso \code{\link{PredictModelXGBoost}}, \code{\link{FitModelXGBoost}},
-#'   \code{\link{BuildPipelinePrediction}}, \code{\link[xgboost]{xgb.load.raw}}
+#' @seealso \code{\link{PrepareDataPredict}}, \code{\link{LoadModelXGBoost}},
+#'   \code{\link{Publish_ML_MODEL_PREDICTION}}
 #'
 #' @references
-#' XGBoost Documentation: Introduction to Model IO.
-#' \url{https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html}
+#' Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System.
+#' Proceedings of the 22nd ACM SIGKDD, 785-794.
+#' \url{https://doi.org/10.1145/2939672.2939785}
 #'
 #' @examples
 #' \dontrun{
-#' # Pré-condição: modelo ajustado e base de inferência preprocessada
-#' predictionResults <- PredictModel(
-#'   fileModel = fileModel,
-#'   predictionData = predictionData
-#' )
+#' predictionResults <- PredictModel(fileModel, "PREDICTION_DATA", selectFeaturesFilter)
 #' }
 #'
-#' @importFrom xgboost xgb.load.raw xgb.DMatrix
-#' @importFrom zip unzip
+#' @importFrom dplyr transmute
 #'
 #' @export
-PredictModel <- function(
-    fileModel,
-    predictionData
-){
-  
-  ## Carga do modelo
-  # Json file model
-  jsonFileModel <- zip::unzip(
-    zipfile = fileModel,
-    exdir = tempdir(),
-    overwrite = TRUE
+PredictModel <- function(fileModel, predictionData, selectFeaturesFilter){
+  ## Modelo e matriz de predicao
+  # Carrega o modelo e le a matriz por Arrow
+  fittedModel <- LoadModelXGBoost(fileModel)
+  matriz <- FetchModelMatrix(
+    tabela = predictionData,
+    projectionSql = "* EXCLUDE (SEQUENCIA_CLIENTE)",
+    colunasChave = "SEQUENCIA_CLIENTE"
   )
-  
-  # busca binario do modelo
-  dataRaw <- readBin(
-    con = jsonFileModel$path[1L],
-    what = "raw",
-    n = file.info(jsonFileModel$path[1L])$size
-  )
-  
-  # Carrega modelo
-  fittedModel <- xgb.load.raw(
-    buffer = dataRaw
-  )
-  
-  ## Construcao da matriz de predicao
-  # Gera matrix xgboost predictiion set
-  xgbPredictionData <- xgb.DMatrix(
-    data = predictionData |>
-      select(-any_of(c("TARGET", opt("predy_columns_key_context")))),
-    silent = TRUE,
-    nthread = opt("predy_threads_limit")
-  )
-  
-  ## Predicao e montagem do resultado
-  # Executa predicao
+  if(ncol(matriz$features) != selectFeaturesFilter$feature_count){
+    stop("Matriz de predicao diverge do filtro de features do modelo", call. = FALSE)
+  }
+
+  ## Predicao
+  # Classe e probabilidade por cliente
   predictingResults <- PredictModelXGBoost(
-    data = xgbPredictionData,
+    data = BuildXGBoostDMatrix(modelMatrix = matriz, balancear = FALSE),
     model = fittedModel,
     positive = "Sim",
     negative = "Nao"
-  ) |> 
+  ) |>
     transmute(
+      SEQUENCIA_CLIENTE = matriz$SEQUENCIA_CLIENTE,
       TARGET_PRED = .pred_class,
       TARGET_PROB = .pred_positive
-    ) |> 
-    bind_cols(
-      predictionData |>
-        select(any_of(opt("predy_columns_key_context")))
-    ) |> 
-    select(SEQUENCIA_CLIENTE, everything())
-  
-  ## Retorno das predicoes
-  # Retorna predicoes
+    )
+
+  ## Retorno
+  # Retorna as predicoes
   return(predictingResults)
 }
 ####
-##
-# 
+## Fim
+#

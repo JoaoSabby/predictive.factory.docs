@@ -2,7 +2,7 @@
 #'
 #' @usage
 #' DefineValidCustomers(
-#'   featureProcessed = FALSE,
+#'   featureGenerationProcessed = FALSE,
 #'   sufixoTabela = "TREINO",
 #'   dataReferencia = "2026-05-01",
 #'   summaryWindow = 6L,
@@ -45,7 +45,7 @@
 #' se a coluna usar uma data sentinela no lugar de nulo.
 #' :::
 #'
-#' Quando `featureProcessed` é `TRUE`, a função retorna o nome da tabela sem executar a
+#' Quando `featureGenerationProcessed` é `TRUE`, a função retorna o nome da tabela sem executar a
 #' consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
 #' `dataFeaturesSnapshot` não são usados no corpo da função; os valores padrão são de
 #' referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
@@ -93,7 +93,7 @@
 #' |                     | `DbCastTo_SEQUENCIA_CLIENTE()`                                |
 #' +---------------------+---------------------------------------------------------------+
 #'
-#' @param featureProcessed Lógico de comprimento 1. Quando `TRUE`, indica que a feature
+#' @param featureGenerationProcessed Lógico de comprimento 1. Quando `TRUE`, indica que a feature
 #'   store já existe e a tabela não é recriada (padrão: `FALSE`).
 #' @param sufixoTabela Vetor de caracteres; o primeiro elemento, em maiúsculas, compõe o
 #'   nome da tabela, como `"TREINO"` ou `"PREDICAO"` (padrão: `"TREINO"`).
@@ -129,7 +129,7 @@
 #' \dontrun{
 #' # Pré-condição: conexão Oracle disponível
 #' tabelaClientesValidos <- DefineValidCustomers(
-#'   featureProcessed = FALSE,
+#'   featureGenerationProcessed = FALSE,
 #'   sufixoTabela = "TREINO",
 #'   dataReferencia = "2025-10-01",
 #'   summaryWindow = 6L,
@@ -140,7 +140,7 @@
 #'
 #' @export
 DefineValidCustomers <- function(
-    featureProcessed = FALSE,
+    featureGenerationProcessed = FALSE,
     sufixoTabela = "TREINO",
     dataReferencia = "2026-05-01",
     summaryWindow = 6L,
@@ -157,7 +157,7 @@ DefineValidCustomers <- function(
   
   ## Retorno antecipado quando a feature store existe
   # Se ja processou
-  if(featureProcessed){
+  if(featureGenerationProcessed){
     # Retorna tabela final 
     return(invisible(tabelaClientesValidos))
   }

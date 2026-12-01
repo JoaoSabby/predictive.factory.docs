@@ -6,160 +6,115 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Cria os nodes de modelagem: data preprocessing da base histórica, divisão em treino e
-#' holdout, feature selection, hyperparameter tuning, ajuste do modelo final e avaliação
-#' do desempenho no holdout.
+#' Cria os nodes de modelagem: data preprocessing, divisão da amostra, feature
+#' selection, hyperparameter tuning, ajuste do modelo e avaliação no holdout.
 #'
 #' @details
-#' A divisão treino e holdout usa `rsample::initial_split()` estratificada por `TARGET`,
-#' com a proporção de treino definida pela opção `predy_training_set_prop`. A feature
-#' selection é calculada somente no treino, e a lista resultante é aplicada ao treino e
-#' ao holdout; assim, o holdout não influencia nenhuma decisão do modelo. A descrição do
-#' node de tuning informa o motor da opção `predy_engine_model`.
+#' A preparação dos dados ocorre em SQL no DuckDB em memória (`im`), sem trazer a base ao
+#' R; o R recebe, por Arrow, apenas as matrizes de cada etapa do XGBoost. Os nomes seguem
+#' o padrão `data*` para tabelas sem divisão e `*Set` para tabelas com divisão.
+#'
+#' ```{mermaid}
+#' flowchart LR
+#'   H[(im.HISTORICAL_DATA)] -->|PreprocessFeatures| M[(im.DATA_MODEL)]
+#'   M -->|ResampleDataModel| S[(im.SPLIT_SET)]
+#'   S -->|SelectFeatures| F[/selectFeaturesFilter/]
+#'   S & F -->|TuneModel| P[/hyperParams/]
+#'   S & F & P -->|FitModel| X[/fileModel/]
+#'   S & F & X -->|EvaluateModel| E[/performanceMetrics/]
+#' ```
 #'
 #' @section Nodes do Pipeline:
-#' +-----------------------+-------------------------------------------------------------+
-#' | Node                  | Descrição, comando e dependências                           |
-#' +=======================+=============================================================+
-#' | `dataModel`           | Data preprocessing da base histórica. Comando:              |
-#' |                       | `PreprocessFeatures()`. Depende de: `historicalData`.       |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `splitSet`            | Divisão estratificada em treino e holdout. Comando:         |
-#' |                       | `initial_split()`. Depende de: `dataModel`.                 |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `trainingSet`         | Porção de treino. Comando: `training()`. Depende de:        |
-#' |                       | `splitSet`.                                                 |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `holdoutSet`          | Porção de holdout. Comando: `testing()`. Depende de:        |
-#' |                       | `splitSet`.                                                 |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `selectedFeatures`    | Feature selection na base de treino. Comando:               |
-#' |                       | `SelectFeatures()`. Depende de: `trainingSet`.              |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `trainingSetFeatures` | Treino restrito a `TARGET` e às features selecionadas.      |
-#' |                       | Depende de: `trainingSet`, `selectedFeatures`.              |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `holdoutSetFeatures`  | Holdout restrito a `TARGET` e às features selecionadas.     |
-#' |                       | Depende de: `holdoutSet`, `selectedFeatures`.               |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `hyperParams`         | Hyperparameter tuning. Comando: `TuneModel()`. Depende de:  |
-#' |                       | `trainingSetFeatures`.                                      |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `fileModel`           | Ajuste do modelo preditivo. Comando: `FitModel()`. Formato: |
-#' |                       | `"file"`. Depende de: `trainingSetFeatures`, `hyperParams`. |
-#' +-----------------------+-------------------------------------------------------------+
-#' | `performanceMetrics`  | Desempenho no holdout. Comando: `EvaluateModel()`. Depende  |
-#' |                       | de: `fileModel`, `holdoutSetFeatures`.                      |
-#' +-----------------------+-------------------------------------------------------------+
+#' | Node | Comando | Resultado |
+#' |---|---|---|
+#' | `dataModel` | `PreprocessFeatures()` | `im.DATA_MODEL`: missing values imputation |
+#' | `splitSet` | `ResampleDataModel()` | `im.SPLIT_SET`: `SPLIT_ROLE` (`TRAIN`, `VALID`, `TEST`) e `FOLD_ID` |
+#' | `selectFeaturesFilter` | `SelectFeatures()` | artefato `SELECT_FEATURES_FILTER` |
+#' | `hyperParams` | `TuneModel()` | melhores hiperparâmetros e histórico |
+#' | `fileModel` | `FitModel()` | arquivo do modelo (`format = "file"`) |
+#' | `performanceMetrics` | `EvaluateModel()` | métricas no holdout (`TEST`) |
 #'
 #' @section Funções Chamadas:
-#' `r flow_embed(flow_view_deps(BuildPipelineModeling, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "BuildPipelineModeling_dependencias")`
+#' `r flow_embed(flow_view_deps(BuildPipelineModeling,
+#'   max_depth = 2, show_imports = "packages", lines = FALSE),
+#'   "BuildPipelineModeling_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (preparação
+#' em SQL no DuckDB, divisão determinística e filtro de features como artefato), em
+#' estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - escreve no console a etapa de progresso do pipeline.
+#' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 #'
-#' @returns Lista com dez objetos `tar_target`.
+#' @returns Lista invisível de objetos `tar_target`.
 #'
 #' @family Construção do Pipeline
 #'
-#' @seealso \code{\link{BuildPipeline}}, \code{\link{PreprocessFeatures}},
+#' @seealso \code{\link{PreprocessFeatures}}, \code{\link{ResampleDataModel}},
 #'   \code{\link{SelectFeatures}}, \code{\link{TuneModel}}, \code{\link{FitModel}},
-#'   \code{\link{EvaluateModel}}, \code{\link[rsample]{initial_split}}
+#'   \code{\link{EvaluateModel}}
 #'
 #' @references
-#' Hastie, T., Tibshirani, R., & Friedman, J. (2009). The Elements of Statistical Learning
-#' (2a ed.). Springer. Capítulo 7: Model Assessment and Selection.
-#' \url{https://hastie.su.domains/ElemStatLearn/}
-#'
-#' Brito, J. B. G. et al. (2024). A framework to improve churn prediction performance in
-#' retail banking. Financial Innovation, 10, 17.
+#' Brito, J. B. G. et al. (2024). A framework to improve churn prediction performance
+#' in retail banking. Financial Innovation, 10, 17.
 #' \url{https://doi.org/10.1186/s40854-023-00558-3}
 #'
-#' rsample: General Resampling Infrastructure.
-#' \url{https://rsample.tidymodels.org/}
+#' Kuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical
+#' Approach for Predictive Models. Chapman & Hall/CRC.
+#' \url{https://doi.org/10.1201/9781315108230}
 #'
 #' @examples
 #' \dontrun{
-#' # Pre-condicao: opcoes definidas por DefineOptions()
 #' listPipelineModeling <- BuildPipelineModeling()
 #' }
 #'
 #' @importFrom targets tar_target
-#' @importFrom rsample initial_split training testing
-#' @importFrom dplyr select all_of
 #'
 #' @export
 BuildPipelineModeling <- function(){
 
-  ## Construcao dos nodes de modelagem
-  # Constroi pipeline
+  ## Construcao dos nodes
+  # Nodes de modelagem
   listPipelineModeling <- list(
     tar_target(
-      description = "Data preprocessing dos dados históricos (historicalData) para dados de modelagem (dataModel)",
+      description = "Data preprocessing de im.HISTORICAL_DATA para im.DATA_MODEL",
       name = dataModel,
       command = PreprocessFeatures(
-        dataset = historicalData
-      )
+        historicalData = historicalData
+      ),
+      deployment = "worker"
     ),
     tar_target(
-      description = "Split dos dados de modelagem (dataModel) em treino (trainingSet) e holdout (holdoutSet)",
+      description = "Divisao estratificada em treino, validacao, holdout e folds (im.SPLIT_SET)",
       name = splitSet,
-      command = initial_split(
-        data = dataModel,
-        prop = opt("predy_training_set_prop"),
-        strata = "TARGET"
-      )
+      command = ResampleDataModel(
+        dataModel = dataModel
+      ),
+      deployment = "worker"
     ),
     tar_target(
-      description = "Extrai porção de treino (trainingSet)",
-      name = trainingSet,
-      command = training(
-        x = splitSet
-      )
-    ),
-    tar_target(
-      description = "Extrai porção de holdout (holdoutSet)",
-      name = holdoutSet,
-      command = testing(
-        x = splitSet
-      )
-    ),
-    tar_target(
-      description = "Feature selection por filtros na base de treino",
-      name = selectedFeatures,
+      description = "Feature selection por filtros na porcao de treino",
+      name = selectFeaturesFilter,
       command = SelectFeatures(
-        trainingSet = trainingSet
-      )
-    ),
-    tar_target(
-      description = "Restringe o treino ao TARGET e às features selecionadas",
-      name = trainingSetFeatures,
-      command = trainingSet |>
-        select(TARGET, all_of(selectedFeatures))
-    ),
-    tar_target(
-      description = "Restringe o holdout ao TARGET e às features selecionadas",
-      name = holdoutSetFeatures,
-      command = holdoutSet |>
-        select(TARGET, all_of(selectedFeatures))
+        splitSet = splitSet
+      ),
+      deployment = "worker"
     ),
     tar_target(
       description = glue("Hyperparameter tuning para {opt('predy_engine_model')}"),
       name = hyperParams,
       command = TuneModel(
-        trainingSet = trainingSetFeatures
+        splitSet = splitSet,
+        selectFeaturesFilter = selectFeaturesFilter
       )
     ),
     tar_target(
       description = "Ajuste do modelo preditivo",
       name = fileModel,
       command = FitModel(
-        trainingSet = trainingSetFeatures,
+        splitSet = splitSet,
+        selectFeaturesFilter = selectFeaturesFilter,
         hyperParams = hyperParams
       ),
       format = "file"
@@ -169,19 +124,19 @@ BuildPipelineModeling <- function(){
       name = performanceMetrics,
       command = EvaluateModel(
         fileModel = fileModel,
-        holdoutSet = holdoutSetFeatures
+        splitSet = splitSet,
+        selectFeaturesFilter = selectFeaturesFilter
       )
     )
   )
 
   ## Exibicao da etapa de progresso
-  # Processo atual
-  pipelineName <- "construção do modelo preditivo"
-  cli_progress_step("{cli::style_bold(cli::col_cyan('BuildPipelineModeling'))}: {cli::col_cyan(pipelineName)}")
+  # Mensagem padronizada
+  ShowPipelineBuildMessage("construcao do modelo preditivo")
 
   ## Retorno da lista de nodes
-  # Retorna list do pipeline
-  return(listPipelineModeling)
+  # Retorna lista do pipeline
+  return(invisible(listPipelineModeling))
 }
 ####
 ## Fim

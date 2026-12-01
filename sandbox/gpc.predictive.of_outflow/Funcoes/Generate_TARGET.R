@@ -18,19 +18,20 @@
 #' cujo primeiro consentimento de saída ocorreu no período do target.
 #'
 #' @details
-#' #. verifica se `ML_TARGET_{targetModel}` já tem a data de referência e o horizonte; se
-#'    tiver, devolve o nome dessa tabela sem reprocessar;
-#' #. atualiza o histórico do primeiro consentimento de saída até
-#'    `dataTargetLimit`, por meio de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
-#' #. une os clientes válidos de treino aos clientes com `PRIMEIRO_CONSENT_OUTFLOW` entre
-#'    `dataTargetStart` e `dataTargetLimit`;
-#' #. atribui `TARGET = 1` a esses clientes e `0` aos demais;
-#' #. grava `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA_TARGET`, `HORIZONTE_PREDITIVO` e `TARGET`
-#'    com `DbCreateTableMemoryFromQuery()`.
+#' 1. atualiza o histórico do primeiro consentimento de saída até
+#'     `dataTargetLimit`, por meio de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
+#' 1. une os clientes válidos de treino aos clientes com `PRIMEIRO_CONSENT_OUTFLOW` entre
+#'     `dataTargetStart` e `dataTargetLimit`;
+#' 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
+#' 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
+#'     própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro dia
+#'     do mês, pois o evento ocorre uma única vez por cliente;
+#' 1. grava `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA_TARGET`, `HORIZONTE_PREDITIVO`, `TARGET`
+#'     e `EVENT_DATE` com `DbCreateTableMemoryFromQuery()`.
 #'
-#' É chamada pelo node `table_TARGET` de `BuildPipelineHistoricalData()`, no
-#' predictive.factory. Cada projeto preditivo define a sua `Generate_TARGET()`; é a única
-#' função do pipeline que pertence ao projeto, e não ao motor.
+#' É chamada pelo node `table_TARGET` de `BuildPipelineHistoricalData()`,
+#' na Predictive Factory. Cada learning task define a sua `Generate_TARGET()`; é a única
+#' função do pipeline que pertence à learning task, e não à Predictive Factory.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(Generate_TARGET, prefix = "##", code = FALSE,
@@ -91,61 +92,55 @@ Generate_TARGET <- function(
     dataTargetLimit,
     predictionHorizon
 ){
-  
-  # Nome da tabela
-  nomeTabela <- str_c("ML_TARGET_", targetModel)
-  
-  # Verifica se ja possui a data referencia e horizonte de eventos
-  existeRegistro <- Db(nomeTabela) |> 
-    filter(
-      (DATA_REFERENCIA == dataReferencia),
-      (HORIZONTE_PREDITIVO == predictionHorizon)
-    ) |> 
-    DbExists()
-  
-  # Se tabela ja esta carregada na data de referencia
-  if(existeRegistro){
-    
-    # Retorna nome da tabela
-    return(invisible(nomeTabela))
-  }
-  
-  # Nome da tabela para In-Memory
-  nomeTabela <- str_c("IM_", nomeTabela)
-  
-  # Atualiza historico do primeiro consentimento de open finance outflow dos clientes
+  ## Nome da tabela
+  # Tabela In-Memory do target no Oracle
+  nomeTabela <- str_c("IM_ML_TARGET_", targetModel)
+
+  ## Atualizacao do historico de eventos
+  # Primeiro consentimento de open finance outflow dos clientes
   Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW(dataTargetLimit)
-  
-  # Monta tabela TARGET
-  Db(tabelaClientesValidosTreino) |> 
+
+  ## Data de referencia como literal SQL
+  # Data do evento dos negativos
+  literalDataReferencia <- str_c("DATE '", format(as.Date(dataReferencia), "%Y-%m-%d"), "'")
+
+  ## Montagem do target
+  # Primeiro mes do evento na janela do target para os positivos
+  Db(tabelaClientesValidosTreino) |>
     left_join(
-      Db("OF_HIST_PRIMEIRO_CONSENT_OUTFLOW") |> 
+      Db("OF_HIST_PRIMEIRO_CONSENT_OUTFLOW") |>
         filter(
           (PRIMEIRO_CONSENT_OUTFLOW >= dataTargetStart),
           (PRIMEIRO_CONSENT_OUTFLOW <= dataTargetLimit)
-        ) |> 
-        distinct(SEQUENCIA_CLIENTE) |> 
-        transmute(
-          SEQUENCIA_CLIENTE = !!DbCastTo_SEQUENCIA_CLIENTE(SEQUENCIA_CLIENTE),
-          TARGET = !!DbCastToLogical(TRUE)
+        ) |>
+        group_by(SEQUENCIA_CLIENTE) |>
+        summarise(
+          EVENT_DATE = min(PRIMEIRO_CONSENT_OUTFLOW, na.rm = TRUE),
+          .groups = "drop"
+        ) |>
+        mutate(
+          TARGET = 1L
         ),
       by = "SEQUENCIA_CLIENTE"
-    ) |> 
+    ) |>
     transmute(
       SEQUENCIA_CLIENTE,
       DATA_REFERENCIA_TARGET = dataReferencia,
       HORIZONTE_PREDITIVO = predictionHorizon,
-      TARGET = coalesce(TARGET, as.integer(0L))
-    ) |> 
+      TARGET = coalesce(TARGET, 0L),
+      EVENT_DATE = !!sql(str_c("TRUNC(COALESCE(EVENT_DATE, ", literalDataReferencia, "), 'MM')"))
+    ) |>
     DbCast(
       SEQUENCIA_CLIENTE = DbCastTo_SEQUENCIA_CLIENTE(),
       DATA_REFERENCIA_TARGET = DbCastToDate(),
       HORIZONTE_PREDITIVO = DbCastToInteger(2L),
-      TARGET = DbCastToLogical()
-    ) |> 
+      TARGET = DbCastToLogical(),
+      EVENT_DATE = DbCastToDate()
+    ) |>
     DbCreateTableMemoryFromQuery(nomeTabela)
-  
-  # Retorna 
+
+  ## Retorno
+  # Retorna o nome da tabela
   return(invisible(nomeTabela))
 }
 ####

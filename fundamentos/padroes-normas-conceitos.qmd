@@ -218,6 +218,52 @@ subsequente de @brito2025 aplica arcabouço semelhante à predição do comparti
 dados no Open Finance, com dados de instituição financeira brasileira (@sec-open-banking).
 As etapas de modelagem são detalhadas no capítulo Teoria e métodos (@sec-teoria-metodos).
 
+## Padrões da documentação {#sec-padroes-documentacao}
+
+Este guia, as páginas de referência das funções e os widgets seguem uma única tipografia e
+uma única norma de citação, tanto na versão web quanto na versão em PDF.
+
+### Tipografia {#sec-tipografia}
+
+A tipografia padrão da documentação é a família IBM Plex: IBM Plex Sans para o texto e
+IBM Plex Mono para código, identificadores e valores técnicos. A família foi desenhada por
+Mike Abbink, da IBM Brand & Experience Design, em colaboração com a Bold Monday, e é
+distribuída pela IBM sob a SIL Open Font License 1.1 [@ibmplex]. É a tipografia da
+linguagem de design da IBM [@ibmdesigntypeface] e do Carbon Design System, que a emprega em
+interfaces de software, painéis, tabelas de dados e documentação técnica
+[@carbontypography].
+
+: Características da IBM Plex relevantes para a documentação técnica {#tbl-tipografia tbl-colwidths="[30,70]"}
+
+| Característica | Efeito na leitura |
+|:---|:---|
+| Neo-grotesca com traços humanistas | Estrutura neutra, com terminais abertos e curvas que facilitam a leitura contínua |
+| Altura-x elevada | Minúsculas legíveis em corpos pequenos e em telas de média densidade |
+| Aberturas amplas (`a`, `c`, `e`, `g`, `s`) | Formas internas que não se fecham em tela, o que acelera o reconhecimento das palavras |
+| Glifos técnicos desambiguados | `1`, `l` e `I` distintos entre si, assim como `0` e `O`, o que evita leituras erradas em nomes de colunas e valores |
+| Algarismos tabulares (OpenType `tnum`) | Dígitos de mesma largura, alinhados em coluna nas tabelas de métricas e de parâmetros |
+| Família Sans e Mono coordenadas | Código inline e identificadores com proporção e peso próximos aos do texto corrido |
+
+A escolha segue a literatura de legibilidade: a altura-x, as aberturas e a diferenciação
+entre caracteres semelhantes são os traços com maior efeito no desempenho de leitura em
+tela [@bigelow2019; @beier2012], e a proporção entre corpo, entrelinha e medida da linha
+segue os fundamentos de @bringhurst2012.
+
+::: {.callout-note}
+**Uso sem acesso à internet:** os arquivos das fontes acompanham o projeto em
+`estilo/fontes/` (WOFF2 para a web e TrueType para o PDF). A versão web declara as fontes
+por `@font-face` com caminho local e não carrega recursos de servidores externos; o PDF é
+gerado pelo XeLaTeX a partir dos mesmos arquivos, sem instalar as fontes no sistema.
+:::
+
+### Citações e referências {#sec-citacoes-referencias}
+
+As citações e as referências seguem as normas da Associação Brasileira de Normas Técnicas:
+a NBR 10520, para as citações no texto, no sistema autor-data [@abnt10520], e a NBR 6023,
+para a elaboração da lista de referências [@abnt6023]. A formatação é aplicada pelo estilo
+CSL da ABNT (`abnt.csl`) sobre o arquivo BibTeX do projeto (`referencias.bib`), tanto na
+web quanto no PDF; a lista completa está na Bibliografia.
+
 ## Organização do conhecimento {#sec-organizacao-conhecimento}
 
 A organização do conhecimento estuda a descrição, a representação e a classificação de

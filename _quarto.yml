@@ -5,6 +5,7 @@ project:
     - widgets/
     - images/
     - recursos/
+    - estilo/fontes/
   post-render:
     - scripts/busca-offline.R
 

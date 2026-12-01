@@ -123,7 +123,7 @@ InitializeTables_ML <- function(
     tabelasBiblioteca = c("ML_LIBRARY_METHOD", "ML_LIBRARY_ARTIFACT")
 ){
   ## Tabelas existentes no DuckDB nativo
-  # Consulta o catalogo d
+  # Consulta o catalogo dk
   tabelasExistentes <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
     statement = "SELECT table_name FROM duckdb_tables() WHERE database_name = 'dk'"
@@ -131,7 +131,7 @@ InitializeTables_ML <- function(
   # Tabelas que possuem sequence no identificador
   tabelasSequencia <- c("ML_FEATURE_GENERATION", "ML_MODEL_REGISTRY")
 
-  ## Criacao e carga do historico no catalogo d
+  ## Criacao e carga do historico no catalogo dk
   # Percorre as tabelas na ordem das chaves estrangeiras
   for(tabela in setdiff(tabelasML, tabelasExistentes)){
     # Primeiro identificador da sequence, apos o maior ID publicado no Oracle

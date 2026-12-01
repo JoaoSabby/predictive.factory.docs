@@ -5,8 +5,10 @@ project:
     - widgets/
     - images/
     - recursos/
+    - estilo/fontes/
   post-render:
     - scripts/busca-offline.R
+    - scripts/icones-offline.R
 
 book:
   title: "Predictive Factory"
@@ -68,7 +70,7 @@ book:
         - referencia/funcoes/LogNodeRunAudit.qmd
         - referencia/funcoes/TerminateNodeRun.qmd
         - referencia/funcoes/CheckExecutionContext_IM.qmd
-        - referencia/funcoes/InitializeTables_ML.qmd
+        - referencia/funcoes/CreateMemoryTables.qmd
         - referencia/funcoes/ConsolidateTables_ML.qmd
         - referencia/funcoes/Deploy_ORACLE.qmd
         - referencia/funcoes/DropTables_ML_IM.qmd

@@ -218,6 +218,205 @@ subsequente de @brito2025 aplica arcabouço semelhante à predição do comparti
 dados no Open Finance, com dados de instituição financeira brasileira (@sec-open-banking).
 As etapas de modelagem são detalhadas no capítulo Teoria e métodos (@sec-teoria-metodos).
 
+## Padrões da documentação {#sec-padroes-documentacao}
+
+Este guia, as páginas de referência das funções e os widgets seguem uma única tipografia,
+uma única regra de nomes de funções e de tabelas e uma única norma de citação, tanto na versão web
+quanto na versão em PDF.
+
+### Tipografia {#sec-tipografia}
+
+A tipografia padrão da documentação é a família IBM Plex: IBM Plex Sans para o texto e
+IBM Plex Mono para código, identificadores e valores técnicos. A família foi desenhada por
+Mike Abbink, da IBM Brand & Experience Design, em colaboração com a Bold Monday, e é
+distribuída pela IBM sob a SIL Open Font License 1.1 [@ibmplex]. É a tipografia da
+linguagem de design da IBM [@ibmdesigntypeface] e do Carbon Design System, que a emprega em
+interfaces de software, painéis, tabelas de dados e documentação técnica
+[@carbontypography].
+
+: Características da IBM Plex relevantes para a documentação técnica {#tbl-tipografia tbl-colwidths="[30,70]"}
+
+| Característica | Efeito na leitura |
+|:---|:---|
+| Neo-grotesca com traços humanistas | Estrutura neutra, com terminais abertos e curvas que facilitam a leitura contínua |
+| Altura-x elevada | Minúsculas legíveis em corpos pequenos e em telas de média densidade |
+| Aberturas amplas (`a`, `c`, `e`, `g`, `s`) | Formas internas que não se fecham em tela, o que acelera o reconhecimento das palavras |
+| Glifos técnicos desambiguados | `1`, `l` e `I` distintos entre si, assim como `0` e `O`, o que evita leituras erradas em nomes de colunas e valores |
+| Algarismos tabulares (OpenType `tnum`) | Dígitos de mesma largura, alinhados em coluna nas tabelas de métricas e de parâmetros |
+| Família Sans e Mono coordenadas | Código inline e identificadores com proporção e peso próximos aos do texto corrido |
+
+A escolha segue a literatura de legibilidade: a altura-x, as aberturas e a diferenciação
+entre caracteres semelhantes são os traços com maior efeito no desempenho de leitura em
+tela [@bigelow2019; @beier2012], e a proporção entre corpo, entrelinha e medida da linha
+segue os fundamentos de @bringhurst2012.
+
+::: {.callout-note}
+**Uso sem acesso à internet:** os arquivos das fontes acompanham o projeto em
+`estilo/fontes/` (WOFF2 para a web e TrueType para o PDF). A versão web declara as fontes
+por `@font-face` com caminho local e não carrega recursos de servidores externos; o PDF é
+gerado pelo XeLaTeX a partir dos mesmos arquivos, sem instalar as fontes no sistema.
+:::
+
+### Nomes de funções {#sec-nomes-funcoes}
+
+Os nomes das funções chamadas pelas etapas do pipeline seguem o padrão
+**verbo + objeto direto + qualificador opcional**. Os componentes são escritos em inglês e
+concatenados em PascalCase, sem espaços; nomes técnicos preservam a capitalização
+convencional, como em `XGBoost`.
+
+: Componentes do nome de uma função {#tbl-nomes-funcoes tbl-colwidths="[18,52,30]"}
+
+| Componente | Regra | Exemplo |
+|:---|:---|:---|
+| Verbo | Forma base do verbo que expressa a operação | `Preprocess`, `Select`, `Fit`, `Build` |
+| Objeto direto | Entidade sobre a qual a função atua ou artefato que produz | `Features`, `Model`, `Pipeline` |
+| Qualificador | Quando necessário, algoritmo, estratégia, critério ou finalidade | `XGBoost`, `HistoricalData`, `Folds` |
+
+A regra é descrita a seguir na Extended Backus–Naur Form (EBNF), metanotação para regras
+de formação [@iso14977]. Cada produção define, à esquerda de `=`, um símbolo não terminal
+pela expressão à direita: a vírgula concatena os componentes na ordem indicada, a barra
+vertical separa alternativas, os colchetes admitem zero ou uma ocorrência e o ponto e
+vírgula encerra a produção. A primeira produção define a estrutura; as demais trazem um
+vocabulário ilustrativo, tirado das funções do projeto.
+
+```text
+NomeDeFuncao = Verbo, ObjetoDireto, [Qualificador] ;
+Verbo        = "Preprocess" | "Select" | "Fit" | "Build" | "Tune" ;
+ObjetoDireto = "Features" | "Model" | "Pipeline" ;
+Qualificador = "XGBoost" | "HistoricalData" | "ResampleFoldsXGBoost" ;
+```
+
+Cada percurso de Início a Fim no diagrama sintático da @fig-ebnf-funcoes corresponde a uma
+forma válida; o caminho direto do objeto ao fim representa a omissão do qualificador.
+
+```{mermaid}
+%%| label: fig-ebnf-funcoes
+%%| fig-cap: "Diagrama sintático do nome de uma função"
+flowchart LR
+  inicio((Início)) --> verbo[Verbo]
+  verbo --> objeto[Objeto direto]
+  objeto --> fim((Fim))
+  objeto --> qualificador[Qualificador]
+  qualificador --> fim
+```
+
+: Aplicação da regra no pipeline {#tbl-nomes-funcoes-exemplos tbl-colwidths="[40,60]"}
+
+| Função | Operação representada |
+|:---|:---|
+| `PreprocessFeatures` | Pré-processar as features (imputação e arredondamento) |
+| `SelectFeatures` | Selecionar as features pelos filtros de variância e de correlação |
+| `FitModelXGBoost` | Ajustar o modelo com XGBoost |
+| `BuildPipelineHistoricalData` | Construir a etapa do pipeline que gera os dados históricos |
+| `TuneModelResampleFoldsXGBoost` | Preparar os folds do hyperparameter tuning do XGBoost |
+
+Quando o objeto direto é uma tabela do banco de dados ou a variável alvo, o nome conserva o
+identificador em maiúsculas, separado do verbo por sublinhado, como em
+`Publish_ML_MODEL_REGISTRY`, `GenerateFeatureLineage_IM_ML_*` e `Generate_TARGET`. Variáveis
+seguem camelCase, e cada função fica em um arquivo próprio, `Funcoes/<NomeDaFuncao>.R`.
+
+### Regras do código R {#sec-regras-codigo-r}
+
+O R é uma linguagem vetorizada, e o código do projeto é escrito dessa forma. As operações
+são aplicadas a vetores inteiros, e as iterações usam a família `apply` ou as funções
+`map` dos pacotes `purrr` e `furrr`; o comando `for`, próprio de linguagens não
+vetorizadas, não é usado.
+
+Funções anônimas podem e devem ser usadas dentro de funções, como argumento das funções de
+iteração. O que não se admite é definir uma função nomeada dentro de outra: cada função
+nomeada fica em um arquivo próprio, `Funcoes/<NomeDaFuncao>.R`, com o seu cabeçalho
+roxygen2, para que entre na referência das funções. A única exceção é o adapter de
+`TuneModel()`, exigido pela interface do pacote `rBayesianOptimization`.
+
+### Nomes de tabelas e conexões {#sec-nomes-tabelas}
+
+As tabelas da Predictive Factory são nomeadas em maiúsculas, com os componentes separados
+por sublinhado, do mais geral ao mais específico: **domínio + escopo + objeto**. O domínio
+`ML` reúne as tabelas de Machine Learning; o escopo indica a área do processo (`MODEL`,
+`FEATURE` ou `LIBRARY`); e o objeto, a entidade guardada. A composição é análoga à dos
+princípios de nomes de elementos de dados da ISO/IEC 11179-5, em que um termo de contexto
+qualifica o termo seguinte [@iso11179p5].
+
+: Domínio, escopo e objeto das tabelas ML_* {#tbl-nomes-tabelas tbl-colwidths="[16,16,68]"}
+
+| Domínio | Escopo | Objetos |
+|:---|:---|:---|
+| `ML` | `MODEL` | `REGISTRY` (registro do modelo), `TARGET` (variável alvo), `ARTIFACT` (artefatos), `PREDICTION` (predições) |
+| `ML` | `FEATURE` | `GENERATION` (geração das features), `LINEAGE` (linhagens), `STORE` (feature store) |
+| `ML` | `LIBRARY` | `METHOD` (métodos), `ARTIFACT` (tipos de artefato) |
+
+O mesmo objeto pode aparecer em escopos diferentes: `ML_MODEL_ARTIFACT` guarda os
+artefatos de cada modelo, e `ML_LIBRARY_ARTIFACT`, o catálogo dos tipos de artefato. O
+escopo desfaz a ambiguidade.
+
+Nas consultas, o nome da tabela é precedido pelo prefixo da conexão do DuckDB, que indica
+onde a tabela está e por qual caminho é acessada.
+
+: Prefixos de conexão do DuckDB {#tbl-prefixos-conexao tbl-colwidths="[16,84]"}
+
+| Prefixo | Conexão |
+|:---|:---|
+| `im` | Banco em memória do DuckDB, pela conexão do Quack (porta 9496) |
+| `ora` | Oracle Database, pela extensão `oracle` |
+| `ora_bulk` | Oracle Database, pela extensão `oraduck`, para cargas em lote |
+| `dk` | Banco nativo do DuckDB, pela conexão do Quack (porta 9494) |
+| `arrow` | Dados em Arrow, pela conexão do Quack |
+
+Duas variações completam o padrão. As tabelas de trabalho no Oracle Database In-Memory
+levam o prefixo `IM_`, seguido do domínio, da entidade e, quando houver, do conjunto
+(`TREINO` ou `PREDICAO`), como em `IM_ML_FEATURE_STORE_TREINO` e `IM_ML_RFM_PREDICAO`. As
+views levam o prefixo `VW_`, seguido da tabela de origem e de um qualificador, como em
+`VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`. O prefixo de tabela `IM_`
+(Oracle In-Memory) não se confunde com o prefixo de conexão `im` (DuckDB em memória).
+
+```text
+NomeQualificado = [Conexao, "."], NomeTabela ;
+Conexao         = "im" | "ora" | "ora_bulk" | "dk" | "arrow" ;
+NomeTabela      = Dominio, "_", Escopo, "_", Objeto ;
+Dominio         = "ML" ;
+Escopo          = "MODEL" | "FEATURE" | "LIBRARY" ;
+Objeto          = "REGISTRY" | "TARGET" | "ARTIFACT" | "PREDICTION"
+                | "GENERATION" | "LINEAGE" | "STORE" | "METHOD" ;
+TabelaTrabalho  = "IM_", Dominio, "_", Entidade, ["_", Conjunto] ;
+Conjunto        = "TREINO" | "PREDICAO" ;
+NomeView        = "VW_", NomeTabela, "_", Qualificador ;
+```
+
+```{mermaid}
+%%| label: fig-ebnf-tabelas
+%%| fig-cap: "Diagrama sintático do nome qualificado de uma tabela ML_*"
+flowchart LR
+  inicio((Início)) --> conexao[Conexão]
+  conexao --> ponto(["."])
+  ponto --> dominio[Domínio]
+  inicio --> dominio
+  dominio --> escopo[Escopo]
+  escopo --> objeto[Objeto]
+  objeto --> fim((Fim))
+```
+
+### Lineage e provenance {#sec-lineage-provenance}
+
+Os dois termos descrevem a origem de um resultado, mas o projeto reserva cada um a um
+escopo. *[Lineage]{.gl key="lineage"}* pertence exclusivamente ao escopo das features: a
+geração de cada conjunto de features por uma função `GenerateFeatureLineage_IM_ML_*` e o
+seu registro em `ML_FEATURE_LINEAGE`. Fora desse escopo, o termo é
+*[provenance]{.gl key="provenance"}*: a origem dos artefatos de modelo
+(`ML_MODEL_ARTIFACT`) e da biblioteca (`ML_LIBRARY_ARTIFACT`) é a sua provenance.
+
+A distinção vale mesmo quando o padrão empregado é o mesmo. Os contratos dos artefatos de
+modelo e de biblioteca também registram a execução no formato do OpenLineage
+[@openlineage] e a atestação no predicado `provenance/v1` do SLSA; o nome do padrão não
+altera o termo do projeto, que continua sendo provenance.
+
+### Citações e referências {#sec-citacoes-referencias}
+
+As citações e as referências seguem as normas da Associação Brasileira de Normas Técnicas:
+a NBR 10520, para as citações no texto, no sistema autor-data [@abnt10520], e a NBR 6023,
+para a elaboração da lista de referências [@abnt6023]. A formatação é aplicada pelo estilo
+CSL da ABNT (`abnt.csl`) sobre o arquivo BibTeX do projeto (`referencias.bib`), tanto na
+web quanto no PDF; a lista completa está na Bibliografia.
+
 ## Organização do conhecimento {#sec-organizacao-conhecimento}
 
 A organização do conhecimento estuda a descrição, a representação e a classificação de
@@ -351,8 +550,8 @@ pipeline completo está na seção Fluxo completo (@sec-fluxo-completo).
 [Publicação]{.gl key="publish"}, do latim *publicare* ("tornar público"), designa no
 projeto o registro persistente do que o pipeline produziu. As funções `Publish_ML_*`,
 reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo,
-os artefatos e as predições nas tabelas `ML_*` do DuckDB, que são consolidadas no espelho
-físico e disponibilizadas no Oracle Database (@sec-fluxo-dados). O [registro]{.gl key="registry"} é o inventário
+os artefatos e as predições nas tabelas `ML_*` do DuckDB, que são consolidadas no banco
+nativo do DuckDB (`dk`) e disponibilizadas no Oracle Database (@sec-fluxo-dados). O [registro]{.gl key="registry"} é o inventário
 consultável dos modelos, como exige a gestão de risco de modelo [@sr262]. Os
 [Model Cards]{.gl key="model card"} propõem um relato padronizado do modelo publicado,
 com uso pretendido, dados de avaliação e limitações [@mitchell2019]; análise de 32.111

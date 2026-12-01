@@ -42,7 +42,7 @@
 | Função | Descrição |
 |---|---|
 | [CheckExecutionContext_IM](funcoes/CheckExecutionContext_IM.qmd) | Garantir que o DuckDB em Memória Pertence à Execução |
-| [InitializeTables_ML](funcoes/InitializeTables_ML.qmd) | Inicializar as Tabelas ML_* nos Catálogos DuckDB |
+| [CreateMemoryTables](funcoes/CreateMemoryTables.qmd) | Criar as Tabelas ML_* da Execução no Catálogo im |
 | [ConsolidateTables_ML](funcoes/ConsolidateTables_ML.qmd) | Consolidar as Publicações da Execução no DuckDB Físico |
 | [Deploy_ORACLE](funcoes/Deploy_ORACLE.qmd) | Disponibilizar os Resultados da Execução no Oracle Database |
 | [DropTables_ML_IM](funcoes/DropTables_ML_IM.qmd) | Remover as Tabelas do DuckDB em Memória |

@@ -1,0 +1,142 @@
+#' @title Gravar uma Instância de Artefato do Modelo
+#'
+#' @usage
+#' InsertModelArtifact(
+#'   modelRegistry,
+#'   artifactObject,
+#'   nodeName,
+#'   content,
+#'   pacotes,
+#'   durationSeconds = 0
+#' )
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#'
+#' Grava em `im.ML_MODEL_ARTIFACT` uma instância de artefato do modelo: o conteúdo na
+#' coluna correspondente ao armazenamento do tipo de artefato, o resumo SHA-256 e os
+#' metadados de instância.
+#'
+#' @details
+#' O tipo de artefato é localizado em `dk.ML_LIBRARY_ARTIFACT` por `ARTIFACT_OBJECT`. A
+#' coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`: `CONTENT_JSON` para documentos e
+#' tabelas em JSON e `CONTENT_RAW_COMPRESS` para o modelo serializado. A restrição
+#' `CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo preenchida.
+#'
+#' Fluxo:
+#'
+#' 1. Lê o identificador, o armazenamento e o contrato do tipo de artefato.
+#' 1. Converte `content` em bytes: `raw` é mantido; texto JSON é codificado em UTF-8.
+#' 1. Monta os metadados com `BuildArtifactMetadata()`.
+#' 1. Substitui a instância anterior do mesmo modelo e tipo e insere a nova.
+#'
+#' @section Ciclo de Vida:
+#' Função introduzida na versão 0.2.0 do projeto, extraída de
+#' `Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+#'
+#' @section Efeitos Colaterais:
+#' - substitui uma linha em `im.ML_MODEL_ARTIFACT`.
+#'
+#' @param modelRegistry Inteiro com o identificador do modelo.
+#' @param artifactObject Nome do tipo de artefato em `ML_LIBRARY_ARTIFACT`.
+#' @param nodeName Nome do node do `targets`, em snake_case.
+#' @param content Vetor `raw` (modelo serializado) ou texto JSON de comprimento 1.
+#' @param pacotes Vetor de caracteres com os pacotes R do BOM.
+#' @param durationSeconds Duração do node, em segundos (padrão: `0`).
+#'
+#' @returns Vetor de caracteres, invisível, com o resumo SHA-256 do conteúdo.
+#'
+#' @family Publicação do Modelo
+#'
+#' @seealso \code{\link{BuildArtifactMetadata}}, \code{\link{Publish_ML_MODEL_ARTIFACT}},
+#'   \code{\link{Publish_ML_MODEL_ARTIFACT_LOG}}
+#'
+#' @references
+#' NIST (2015). FIPS 180-4: Secure Hash Standard (SHS).
+#' \url{https://doi.org/10.6028/NIST.FIPS.180-4}
+#'
+#' @examples
+#' \dontrun{
+#' InsertModelArtifact(
+#'   modelRegistry = 0L,
+#'   artifactObject = "SELECT_FEATURES_FILTER",
+#'   nodeName = "select_features_filter",
+#'   content = jsonlite::toJSON(selectFeaturesFilter, auto_unbox = TRUE),
+#'   pacotes = c("targets", "duckdb")
+#' )
+#' }
+#'
+#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom digest digest
+#' @importFrom glue glue
+#' @importFrom jsonlite fromJSON
+#'
+#' @export
+InsertModelArtifact <- function(
+    modelRegistry,
+    artifactObject,
+    nodeName,
+    content,
+    pacotes,
+    durationSeconds = 0
+){
+  ## Tipo de artefato
+  # Identificador, armazenamento e contrato
+  tipoArtefato <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "
+      SELECT ID_ML_LIBRARY_ARTIFACT, ARTIFACT_STORAGE, decode(ARTIFACT_CONTRACT) AS ARTIFACT_CONTRACT
+      FROM dk.ML_LIBRARY_ARTIFACT WHERE ARTIFACT_OBJECT = ?
+    ",
+    params = list(artifactObject)
+  )
+  if(nrow(tipoArtefato) == 0L){
+    stop(glue::glue("Artefato {artifactObject} nao cadastrado em ML_LIBRARY_ARTIFACT"), call. = FALSE)
+  }
+
+  ## Conteudo e metadados
+  # Bytes do conteudo
+  bytes <- if(is.raw(content)) content else charToRaw(enc2utf8(as.character(content)))
+  # Metadados de instancia
+  metadados <- BuildArtifactMetadata(
+    artifactObject = artifactObject,
+    nodeName = nodeName,
+    contentBytes = bytes,
+    artifactContract = jsonlite::fromJSON(tipoArtefato$ARTIFACT_CONTRACT[1L], simplifyVector = FALSE),
+    modelRegistry = modelRegistry,
+    pacotes = pacotes,
+    durationSeconds = durationSeconds
+  )
+  # Coluna de destino conforme o armazenamento do tipo
+  colunaConteudo <- paste0("CONTENT_", tipoArtefato$ARTIFACT_STORAGE[1L])
+
+  ## Gravacao
+  # Substitui a instancia anterior do mesmo modelo e tipo
+  DBI::dbExecute(
+    conn = DuckdbConnection(),
+    statement = "DELETE FROM im.ML_MODEL_ARTIFACT WHERE ID_ML_MODEL_REGISTRY = ? AND ID_ML_LIBRARY_ARTIFACT = ?",
+    params = list(as.integer(modelRegistry), as.integer(tipoArtefato$ID_ML_LIBRARY_ARTIFACT[1L]))
+  )
+  DBI::dbExecute(
+    conn = DuckdbConnection(),
+    statement = glue::glue("
+      INSERT INTO im.ML_MODEL_ARTIFACT
+        (ID_ML_MODEL_REGISTRY, ID_ML_LIBRARY_ARTIFACT, CONTENT_HASH256, CONTENT_METADATA, {colunaConteudo})
+      VALUES (?, ?, ?, ?, ?)
+    "),
+    params = list(
+      as.integer(modelRegistry),
+      as.integer(tipoArtefato$ID_ML_LIBRARY_ARTIFACT[1L]),
+      digest::digest(bytes, algo = "sha256", serialize = FALSE),
+      blob::as_blob(list(charToRaw(enc2utf8(metadados)))),
+      blob::as_blob(list(bytes))
+    )
+  )
+
+  ## Retorno
+  # Retorna o resumo do conteudo
+  return(invisible(digest::digest(bytes, algo = "sha256", serialize = FALSE)))
+}
+####
+## Fim
+#

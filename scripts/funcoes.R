@@ -1,10 +1,10 @@
 # Gera e organiza a Referencia de funcoes (parte Implementacao do livro)
 #
 # Uso, a partir da raiz deste projeto:
-#   Rscript scripts/funcoes.R sandbox/gpc.predictive.factory   # gera as paginas e atualiza os indices
+#   Rscript scripts/funcoes.R ufrgs/gpc.predictive.factory   # gera as paginas e atualiza os indices
 #   Rscript scripts/funcoes.R                                   # so atualiza os indices
 # No console R:
-#   Sys.setenv(PF_PROJETO = "sandbox/gpc.predictive.factory")
+#   Sys.setenv(PF_PROJETO = "ufrgs/gpc.predictive.factory")
 #   source("scripts/funcoes.R", encoding = "UTF-8")
 #
 # Entrada:

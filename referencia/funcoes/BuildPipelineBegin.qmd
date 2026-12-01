@@ -19,9 +19,9 @@ usuário, do processo, do servidor e da sessão R.
 ## Detalhes
 
 Os dois nodes usam `tar_cue(mode = "always")` e, por isso, executam em toda chamada de
-`tar_make()`. `tablesInitialized` prepara os catálogos DuckDB (`InitializeTables_ML()`)
+`tar_make()`. `tablesInitialized` cria as tabelas da execução em `im` (`CreateMemoryTables()`)
 e é dependência de `CheckFeatureGenerationExists()`; assim, a cada execução as tabelas
-de `im` são recriadas e a verificação da geração de features é refeita.
+de `im` ausentes são criadas e a verificação da geração de features é refeita.
 
 ## Nodes do Pipeline
 
@@ -31,8 +31,8 @@ de `im` são recriadas e a verificação da geração de features é refeita.
 | `pipelineBegin` | Inicialização do processo de modelagem. Comando: `list(Username, |
 |                 | PID, ...)`. Depende de: nenhum.                                  |
 +-----------------+------------------------------------------------------------------+
-| `tablesInitial- | Prepara os catálogos `d` e `im`. Comando:                        |
-| ized`           | `InitializeTables_ML()`. Depende de: `pipelineBegin`.            |
+| `tablesInitial- | Cria as tabelas `ML_*` da execução em `im`. Comando:             |
+| ized`           | `CreateMemoryTables()`. Depende de: `pipelineBegin`.             |
 +-----------------+------------------------------------------------------------------+
 
 A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,

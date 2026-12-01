@@ -53,7 +53,7 @@ das colunas de contexto da referência e das janelas.
 | `dataFeaturesSummary` | Data inicial da janela de agregação. Não utilizada no corpo da função. |
 | `dataFeaturesSnapshot` | Data final da janela de agregação. Não utilizada no corpo da função. |
 | `dataFeaturesLandmark` | Data inicial da janela histórica. Não utilizada no corpo da função. |
-| `featureGenerationProcessed` | Lógico devolvido por `CheckFeatureGenerationExists()`. Quando `TRUE`, a função retorna o nome da tabela sem executar, pois a feature store do contexto é lida do DuckDB físico por `Publish_ML_FEATURE_STORE()` (padrão: `FALSE`). |
+| `featureGenerationProcessed` | Lógico devolvido por `CheckFeatureGenerationExists()`. Quando `TRUE`, a função retorna o nome da tabela sem executar, pois a feature store do contexto é lida do DuckDB nativo por `Publish_ML_FEATURE_STORE()` (padrão: `FALSE`). |
 
 ## Detalhes
 

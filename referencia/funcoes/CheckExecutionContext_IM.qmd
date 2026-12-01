@@ -66,15 +66,15 @@ CheckExecutionContext_IM(modelRunConfig$idModel, modelRunConfig$paths$modelPath)
 **Fluxo de Dados**
 
 - [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
 - [DeleteModelRun](DeleteModelRun.qmd)
 - [Deploy_ORACLE](Deploy_ORACLE.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
-- [InitializeTables_ML](InitializeTables_ML.qmd)
 
 ## Ver também
 
 - [RunPipeline](RunPipeline.qmd)
-- [InitializeTables_ML](InitializeTables_ML.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
 - `targets::tar_invalidate`
 

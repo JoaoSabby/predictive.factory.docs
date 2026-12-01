@@ -36,12 +36,12 @@ das lineages, da composição da feature store e da publicação.
 
 A geração de features é independente da learning task e do modelo: o mesmo
 contexto serve a qualquer target. Quando o contexto já foi publicado no Oracle, as
-lineages retornam sem executar e a feature store é lida do DuckDB físico (`d`),
+lineages retornam sem executar e a feature store é lida do DuckDB nativo (`dk`),
 que espelha o Oracle (`Publish_ML_FEATURE_STORE()`).
 
 O teste é feito no Oracle, e não no DuckDB, porque somente o Oracle garante que a
 geração foi concluída e disponibilizada (`Deploy_ORACLE()`); uma geração presente
-apenas em `d` pode pertencer a uma execução interrompida antes do deploy.
+apenas em `dk` pode pertencer a uma execução interrompida antes do deploy.
 
 A consulta usa `Db("ML_FEATURE_GENERATION")` (dbplyr sobre a conexão Oracle) e
 `DbExists()`, que traduz o teste em `EXISTS` sem trazer linhas para o R.

@@ -19,7 +19,7 @@ Publish_ML_FEATURE_GENERATION(
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Devolve o identificador da geração de features do contexto. Quando o contexto já
-foi publicado, devolve o identificador definitivo do DuckDB físico (`d`); caso
+foi publicado, devolve o identificador definitivo do DuckDB nativo (`dk`); caso
 contrário, registra a geração no DuckDB em memória (`im`) com um identificador
 provisório e o devolve.
 
@@ -42,14 +42,14 @@ Identificador provisório: como as duas gerações convivem em `im`, o identific
 provisório é o negativo do mês de referência no formato `AAAAMM`
 (ex.: `-202607`), o que o torna único na execução e distinguível dos
 identificadores definitivos, sempre positivos. `ConsolidateTables_ML()` troca o
-provisório pelo valor da sequence de `d`, obtido por `RETURNING`.
+provisório pelo valor da sequence de `dk`, obtido por `RETURNING`.
 
 O `LINEAGE_CONTRACT` da geração lista as lineages registradas no ambiente
 (`GenerateFeatureLineage_IM_ML_*`), a data de referência e as janelas.
 
 | `featureGenerationProcessed` | Origem do identificador | Gravação |
 |---|---|---|
-| `TRUE` | `d.ML_FEATURE_GENERATION` (definitivo) | nenhuma |
+| `TRUE` | `dk.ML_FEATURE_GENERATION` (definitivo) | nenhuma |
 | `FALSE` | provisório (`-AAAAMM`) | `im.ML_FEATURE_GENERATION` |
 
 ## Ciclo de Vida

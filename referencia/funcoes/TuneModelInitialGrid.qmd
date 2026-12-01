@@ -37,14 +37,16 @@ os devolve, nas escalas da busca, como grade inicial da Bayesian optimization
 
 O contexto é o mesmo `TARGET_MODEL`, `PREDICTION_HORIZON`, `SUMMARY_WINDOW` e
 `LANDMARK_WINDOW`, com `DATA_REFERENCIA` igual ao mês anterior ao da execução. A
-consulta usa a view `d.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, que
+consulta usa a view `dk.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, que
 expõe em colunas os candidatos gravados no artefato
 `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`.
 
 Os candidatos são convertidos para as escalas de `TuneModelBoundsXGBoost()`
 ($u_1 = \log_{10}\eta$, $u_2 = \log_2 w$, $u_3 = \log(1 + \gamma)$,
-$u_4 = \log_2\lambda$) e a coluna `Value` recebe o escore já observado. Os
-pontos fora dos limites atuais são descartados.
+$u_4 = \log_2\lambda$). O escore observado no mês anterior não é repassado:
+sem a coluna `Value`, `BayesianOptimization()` avalia cada candidato herdado nos folds
+do mês corrente, e os escores de meses diferentes não se misturam. Os pontos fora dos
+limites atuais são descartados.
 
 Encadeamento mensal: a execução de cada mês herda a busca do mês anterior. Com grade
 inicial, `TuneModel()` dispensa pontos aleatórios e concentra o orçamento em
@@ -66,7 +68,7 @@ na versão 0.2.0, em estágio experimental.
 
 ## Retorno
 
-Data frame com as colunas de `TuneModelBoundsXGBoost()` e `Value`, ou `NULL`
+Data frame com as colunas de `TuneModelBoundsXGBoost()`, ou `NULL`
 quando não há histórico.
 
 ## Exemplos

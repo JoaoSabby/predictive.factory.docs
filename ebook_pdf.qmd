@@ -24,9 +24,30 @@ format:
     papersize: a4
     pdf-engine: xelatex
     latex-auto-install: false
-    mainfont: DejaVu Serif
-    sansfont: DejaVu Sans
-    monofont: DejaVu Sans Mono
+    mainfont: IBM Plex Sans
+    mainfontoptions:
+      - Path=estilo/fontes/ttf/
+      - Extension=.ttf
+      - UprightFont=IBMPlexSans-Regular
+      - ItalicFont=IBMPlexSans-Italic
+      - BoldFont=IBMPlexSans-Bold
+      - BoldItalicFont=IBMPlexSans-BoldItalic
+    sansfont: IBM Plex Sans
+    sansfontoptions:
+      - Path=estilo/fontes/ttf/
+      - Extension=.ttf
+      - UprightFont=IBMPlexSans-Regular
+      - ItalicFont=IBMPlexSans-Italic
+      - BoldFont=IBMPlexSans-Bold
+      - BoldItalicFont=IBMPlexSans-BoldItalic
+    monofont: IBM Plex Mono
+    monofontoptions:
+      - Path=estilo/fontes/ttf/
+      - Extension=.ttf
+      - UprightFont=IBMPlexMono-Regular
+      - ItalicFont=IBMPlexMono-Italic
+      - BoldFont=IBMPlexMono-Bold
+      - Scale=MatchLowercase
     fontsize: 11pt
     colorlinks: true
     geometry:
@@ -56,6 +77,10 @@ format:
         \titlehead{\centering\includegraphics[width=4cm]{images/logo-banrisul-ufrgs.png}}
         \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\footnotesize}
         \setlength{\emergencystretch}{3em}
+        % Tabelas: corpo menor e quebra de linha permitida tambem na primeira palavra da celula
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{longtable}{\footnotesize\sloppy\setlength{\parskip}{0pt}}
+        \renewcommand{\arraybackslash}{\let\\\tabularnewline\leavevmode\nobreak\hspace{0pt}}
 ---
 
 <!-- Ordem dos capitulos no PDF. Os componentes interativos ficam apenas no site. -->

@@ -18,7 +18,7 @@ DeleteModelRun(
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Exclui do Oracle Database e do DuckDB físico (`d`) a execução mais recente de um
+Exclui do Oracle Database e do DuckDB nativo (`dk`) a execução mais recente de um
 contexto de modelo (target, horizonte preditivo, summary window e landmark window),
 permitindo reprocessá-la. Gerações de features são excluídas apenas quando nenhuma
 outra execução as utiliza.
@@ -47,7 +47,7 @@ Ordem de exclusão, conforme as chaves estrangeiras:
     `ML_FEATURE_STORE` e `ML_FEATURE_GENERATION`.
 
 As exclusões são feitas primeiro no Oracle, pela conexão de `ConexaoDB()`, e depois
-em `d`, pela conexão de `DuckdbConnection()`. Os identificadores são lidos de `d`,
+em `dk`, pela conexão de `DuckdbConnection()`. Os identificadores são lidos de `dk`,
 que espelha o Oracle e contém também execuções ainda não disponibilizadas.
 
 ::: {.callout-warning}
@@ -61,7 +61,7 @@ Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 
 ## Efeitos Colaterais
 
-- exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `d`.
+- exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `dk`.
 
 ## Retorno
 
@@ -85,9 +85,9 @@ DeleteModelRun(
 
 - [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
 - [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
 - [Deploy_ORACLE](Deploy_ORACLE.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
-- [InitializeTables_ML](InitializeTables_ML.qmd)
 
 ## Ver também
 

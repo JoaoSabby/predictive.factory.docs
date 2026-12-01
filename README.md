@@ -7,7 +7,7 @@
 
 Technical Guide da Predictive Factory, em Quarto, com tema claro e escuro, busca, componentes
 interativos e exportação PDF. O guia é a especificação da implementação: o código descrito está em
-`sandbox/`, com as pastas irmãs do servidor (`gpc.gerais`, `gpc.templates`,
+`ufrgs/`, com as pastas irmãs do servidor (`gpc.gerais`, `gpc.templates`,
 `gpc.predictive.factory` e as learning tasks `gpc.predictive.*`). Funciona **100% offline**: depois de renderizar, basta abrir `_book/index.html`
 com dois cliques, sem servidor local e sem internet. d3, Observable Plot e Font Awesome ficam em
 `recursos/`; as fórmulas usam MathML, nativo do navegador.
@@ -18,14 +18,14 @@ Requisitos: Quarto CLI 1.5 ou posterior no PATH e R. Para o PDF: XeLaTeX, `fvext
 
 ```r
 # RStudio Server, na raiz deste projeto
-Sys.setenv(PF_PROJETO = "sandbox/gpc.predictive.factory")  # pasta com Funcoes/*.R
+Sys.setenv(PF_PROJETO = "ufrgs/gpc.predictive.factory")  # pasta com Funcoes/*.R
 source("build.R", encoding = "UTF-8")              # funções + livro em _book/
 source("buildPdf.R", encoding = "UTF-8")           # PDF em ebook_pdf.pdf
 ```
 
 ```bash
 # Terminal
-Rscript scripts/funcoes.R sandbox/gpc.predictive.factory
+Rscript scripts/funcoes.R ufrgs/gpc.predictive.factory
 python3 scripts/features-catalogo.py   # catálogo de features (implementacao/_features-catalogo.qmd)
 Rscript scripts/json-viewer.R          # visualizador de contratos (widgets/json_viewer.html)
 bash scripts/diagramas.sh              # diagramas Mermaid 12 em SVG (images/diagramas/)
@@ -50,7 +50,7 @@ JavaScript do livro, para que a busca funcione em `file://`.
 | `referencia/funcoes/` | Páginas `.qmd` geradas pela `RenderRoxygenToQuarto`, uma por função da Predictive Factory |
 | `referencia/learning-tasks/` | Páginas das funções de cada learning task |
 | `apendices/` | Apêndices: Bibliografia, Glossário e TODO (pendências) |
-| `sandbox/` | Código especificado pelo guia, nas pastas irmãs do servidor |
+| `ufrgs/` | Código especificado pelo guia, nas pastas irmãs do servidor |
 | `diagramas/` | Fontes Mermaid 12 (ishikawa e treeView) e configuração do Mermaid CLI |
 | `dados/features-estudo.csv` | Nomes das features no estudo de referência, extraídos da análise descritiva |
 | `glossario.yaml` | Cadastro único dos termos do glossário |
@@ -62,7 +62,7 @@ JavaScript do livro, para que a busca funcione em `file://`.
 | `estilo/` | Temas claro e escuro (SCSS) e estilos comuns (`pf.css`) |
 | `scripts/funcoes.R` | Gera as páginas de funções e os índices na ordem do pipeline |
 | `scripts/features-catalogo.py` | Gera o catálogo de features por lineage |
-| `scripts/json-viewer.R` | Gera o visualizador de contratos a partir de `sandbox/.../sources` |
+| `scripts/json-viewer.R` | Gera o visualizador de contratos a partir de `ufrgs/.../sources` |
 | `scripts/diagramas.sh` | Renderiza `diagramas/*.mmd` em SVG com o Mermaid CLI |
 | `scripts/busca-offline.R` | Habilita a busca em `file://` após a renderização |
 | `referencias.bib`, `abnt.csl` | Bibliografia única do livro e estilo ABNT |
@@ -73,7 +73,7 @@ As páginas ficam em `referencia/funcoes/` e são geradas pela função `RenderR
 projeto predictive.factory. O caminho mais simples é:
 
 ```bash
-Rscript scripts/funcoes.R sandbox/gpc.predictive.factory
+Rscript scripts/funcoes.R ufrgs/gpc.predictive.factory
 ```
 
 O script carrega `Funcoes/RenderRoxygenToQuarto.R` do projeto, gera um `.qmd` por função em

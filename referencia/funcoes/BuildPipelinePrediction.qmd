@@ -1,6 +1,6 @@
 ---
 title: "BuildPipelinePrediction"
-subtitle: "Construir o Pipeline de Inferência das Predições"
+subtitle: "Construir o Pipeline de Predição"
 ---
 
 ## Uso
@@ -13,45 +13,36 @@ BuildPipelinePrediction()
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria os nodes que preparam a feature store de predição e aplicam o modelo ajustado
-para gerar as predições do horizonte preditivo.
+Cria os nodes que preparam a base de predição com o filtro de features do modelo e
+calculam as probabilidades de cada cliente.
 
 ## Detalhes
 
-A predição é aplicada sobre a feature store de predição consolidada por
-`BuildPipelinePredictionData()`, com o mesmo data preprocessing usado na modelagem e
-as mesmas features do modelo (`selectedFeatures`), por meio de
-`ConsolidatePredictionData()`, e sobre o arquivo do modelo `fileModel` gerado por
-`BuildPipelineModeling()`.
+A base de predição é preparada por `PrepareDataPredict()`, que aplica a mesma
+imputação de `PreprocessFeatures()` e a mesma projeção SQL guardada no artefato
+`SELECT_FEATURES_FILTER`. Assim, as colunas e categorias vistas pelo modelo na
+predição são exatamente as do treino; categorias inexistentes no treino resultam em
+zero em todas as colunas one-hot da feature.
 
 ## Nodes do Pipeline
 
-+---------------------+---------------------------------------------------------------+
-| Node                | Descrição, comando e dependências                             |
-+=====================+===============================================================+
-| `predictionData`    | Data preprocessing dos dados de inferência com as features do |
-|                     | modelo. Comando: `ConsolidatePredictionData()`. Depende de:   |
-|                     | `predictionTable_FEATURE_STORE`, `selectedFeatures`.          |
-+---------------------+---------------------------------------------------------------+
-| `predictionResults` | Inferência das predições do horizonte. Comando:               |
-|                     | `PredictModel()`. Depende de: `fileModel`, `predictionData`.  |
-+---------------------+---------------------------------------------------------------+
-
-A descrição de `predictionResults` informa `idModel` e o intervalo de
-`dataTargetPredicaoInicial` a `dataTargetPredicaoFinal`.
+| Node | Comando | Depende de |
+|---|---|---|
+| `predictionData` | `PrepareDataPredict()` | `featureStorePredicao`, `featureGenerationPredicao`, `selectFeaturesFilter` |
+| `predictionResults` | `PredictModel()` | `fileModel`, `predictionData`, `selectFeaturesFilter` |
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
+(`PrepareDataPredict()` com o filtro de features), em estágio experimental.
 
 ## Efeitos Colaterais
 
-- escreve no console a etapa de progresso do pipeline.
+- escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 
 ## Retorno
 
-Lista invisível com dois objetos `tar_target`.
+Lista invisível de objetos `tar_target`.
 
 ## Exemplos
 
@@ -74,15 +65,17 @@ listPipelinePredicting <- BuildPipelinePrediction()
 
 ## Ver também
 
-- [BuildPipeline](BuildPipeline.qmd)
-- [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
+- [PrepareDataPredict](PrepareDataPredict.qmd)
 - [PredictModel](PredictModel.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
 
 ## Referências
 
-The targets R Package User Manual.
-<https://books.ropensci.org/targets/>
+Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining:
+Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from
+Data, 6(4), 15.
+<https://doi.org/10.1145/2382577.2382579>
 
 ---
 
-*Gerado a partir de `BuildPipelinePrediction.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePrediction.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

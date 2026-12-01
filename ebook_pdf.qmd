@@ -1,12 +1,14 @@
 ---
-title: "predictive.factory"
-subtitle: "Documentação técnica e referência"
+title: "Predictive Factory"
+subtitle: "Technical Guide"
 author: "João Batista Gonçalves de Brito"
 date: today
 lang: pt-BR
 bibliography: referencias.bib
 csl: abnt.csl
 link-citations: true
+nocite: |
+  @montaigne1965
 # Glossario: o PDF nao herda os filtros do _quarto.yml
 filters:
   - glossario
@@ -32,6 +34,18 @@ format:
       - left=30mm
       - bottom=20mm
       - right=20mm
+    include-before-body:
+      text: |
+        \thispagestyle{empty}\vspace*{\fill}
+        \begin{flushright}
+        \begin{minipage}{0.72\linewidth}\raggedleft\itshape
+        ``Comme quelqu'un pourroit dire de moy que j'ay seulement faict icy un amas de fleurs
+        estrangeres, n'y ayant fourny du mien que le filet \`a les lier''\\[0.6em]
+        \upshape (MONTAIGNE, 1965, p. 1055)
+        \end{minipage}
+        \end{flushright}
+        \vspace*{\fill}
+        \clearpage
     include-in-header:
       text: |
         \usepackage{fvextra}
@@ -44,14 +58,15 @@ format:
         \setlength{\emergencystretch}{3em}
 ---
 
-<!-- Ordem dos capitulos no PDF. A pagina de recursos interativos fica apenas no site. -->
+<!-- Ordem dos capitulos no PDF. Os componentes interativos ficam apenas no site. -->
+
 
 {{< include prefacio.qmd >}}
 
 {{< include introducao/introducao.qmd >}}
 
 ```{=latex}
-\part{Fundamentos, teoria e métodos}
+\part{Fundamentos}
 ```
 
 {{< include fundamentos/padroes-normas-conceitos.qmd >}}
@@ -59,22 +74,16 @@ format:
 {{< include fundamentos/teoria-metodos.qmd >}}
 
 ```{=latex}
-\part{Arquitetura e operação}
-```
-
-{{< include arquitetura/fluxo-execucao.qmd >}}
-
-{{< include arquitetura/modelagem-dados.qmd >}}
-
-{{< include arquitetura/contratos-artefatos.qmd >}}
-
-{{< include arquitetura/execucao.qmd >}}
-
-```{=latex}
 \part{Implementação}
 ```
 
-# Referência de funções {#referencia-de-funcoes-pdf}
+{{< include implementacao/arquitetura.qmd >}}
+
+{{< include implementacao/features.qmd >}}
+
+{{< include implementacao/modeling.qmd >}}
+
+# Referências {#referencia-de-funcoes-pdf}
 
 {{< include _referencia-pdf.qmd >}}
 
@@ -83,7 +92,7 @@ format:
 \appendix
 ```
 
-# Referências {.unnumbered}
+# Bibliografia {.unnumbered}
 
 ::: {#refs}
 :::

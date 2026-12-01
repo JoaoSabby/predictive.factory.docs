@@ -1,0 +1,98 @@
+---
+title: "BuildXGBoostDMatrix"
+subtitle: "Construir a Matriz XGBoost a partir da Matriz do Modelo"
+---
+
+## Uso
+
+```r
+BuildXGBoostDMatrix(
+  modelMatrix,
+  balancear = FALSE,
+  pesoPositivo = 10L,
+  nThreads = opt("predy_threads_limit")
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Converte a lista devolvida por `FetchModelMatrix()` em `xgboost::xgb.DMatrix`, com
+rótulo, e, quando solicitado, aplica o imbalanced data treatment e os pesos de
+classe.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `modelMatrix` | Lista devolvida por `FetchModelMatrix()`. |
+| `balancear` | Lógico: aplica `BalanceClass()` e pesos (padrão: `FALSE`). |
+| `pesoPositivo` | Peso dos positivos quando `balancear = TRUE` (padrão: `10L`). |
+| `nThreads` | Inteiro com o número de threads (padrão: opção `predy_threads_limit`). |
+
+## Detalhes
+
+Com `balancear = TRUE`, as etapas são:
+
+1. monta um data frame com as features e `TARGET` como fator de níveis
+    `c("Sim", "Nao")`, formato esperado por `BalanceClass()`;
+1. aplica `BalanceClass()` com a configuração da opção `predy_balance_class`;
+1. atribui peso $w_i$ = `pesoPositivo` aos positivos e 1 aos negativos.
+
+O balanceamento é aplicado somente à porção de ajuste (`TRAIN` de cada fold e do
+modelo final); as porções de early stopping (`VALID`), de avaliação dos folds e de
+holdout (`TEST`) mantêm a distribuição original, o que preserva a estimativa de
+desempenho.
+
+Sem `TARGET` (predição), a matriz é criada sem rótulo.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Retorno
+
+Objeto `xgb.DMatrix`.
+
+## Exemplos
+
+```r
+dTrain <- BuildXGBoostDMatrix(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = 'TRAIN'"), balancear = TRUE)
+```
+
+## Família
+
+**Modelagem**
+
+- [BuildImputationSelect](BuildImputationSelect.qmd)
+- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [EvaluateModel](EvaluateModel.qmd)
+- [FetchModelMatrix](FetchModelMatrix.qmd)
+- [FitModel](FitModel.qmd)
+- [FitModelXGBoost](FitModelXGBoost.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [ResampleDataModel](ResampleDataModel.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
+
+## Ver também
+
+- [FetchModelMatrix](FetchModelMatrix.qmd)
+- [BalanceClass](BalanceClass.qmd)
+- `xgboost::xgb.DMatrix`
+
+## Referências
+
+Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System.
+Proceedings of the 22nd ACM SIGKDD, 785-794.
+<https://doi.org/10.1145/2939672.2939785>
+
+He, H., & Garcia, E. A. (2009). Learning from Imbalanced Data. IEEE Transactions on
+Knowledge and Data Engineering, 21(9), 1263-1284.
+<https://doi.org/10.1109/TKDE.2008.239>
+
+---
+
+*Gerado a partir de `BuildXGBoostDMatrix.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

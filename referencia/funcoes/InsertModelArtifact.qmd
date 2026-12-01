@@ -1,0 +1,106 @@
+---
+title: "InsertModelArtifact"
+subtitle: "Gravar uma Instância de Artefato do Modelo"
+---
+
+## Uso
+
+```r
+InsertModelArtifact(
+  modelRegistry,
+  artifactObject,
+  nodeName,
+  content,
+  pacotes,
+  durationSeconds = 0
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Grava em `im.ML_MODEL_ARTIFACT` uma instância de artefato do modelo: o conteúdo na
+coluna correspondente ao armazenamento do tipo de artefato, o resumo SHA-256 e os
+metadados de instância.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `modelRegistry` | Inteiro com o identificador do modelo. |
+| `artifactObject` | Nome do tipo de artefato em `ML_LIBRARY_ARTIFACT`. |
+| `nodeName` | Nome do node do `targets`, em snake_case. |
+| `content` | Vetor `raw` (modelo serializado) ou texto JSON de comprimento 1. |
+| `pacotes` | Vetor de caracteres com os pacotes R do BOM. |
+| `durationSeconds` | Duração do node, em segundos (padrão: `0`). |
+
+## Detalhes
+
+O tipo de artefato é localizado em `d.ML_LIBRARY_ARTIFACT` por `ARTIFACT_OBJECT`. A
+coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`: `CONTENT_JSON` para documentos e
+tabelas em JSON e `CONTENT_RAW_COMPRESS` para o modelo serializado. A restrição
+`CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo preenchida.
+
+Fluxo:
+
+1. Lê o identificador, o armazenamento e o contrato do tipo de artefato.
+1. Converte `content` em bytes: `raw` é mantido; texto JSON é codificado em UTF-8.
+1. Monta os metadados com `BuildArtifactMetadata()`.
+1. Substitui a instância anterior do mesmo modelo e tipo e insere a nova.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, extraída de
+`Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+
+## Efeitos Colaterais
+
+- substitui uma linha em `im.ML_MODEL_ARTIFACT`.
+
+## Retorno
+
+Vetor de caracteres, invisível, com o resumo SHA-256 do conteúdo.
+
+## Exemplos
+
+```r
+InsertModelArtifact(
+  modelRegistry = 0L,
+  artifactObject = "SELECT_FEATURES_FILTER",
+  nodeName = "select_features_filter",
+  content = jsonlite::toJSON(selectFeaturesFilter, auto_unbox = TRUE),
+  pacotes = c("targets", "duckdb")
+)
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [GenerateUUIDv7](GenerateUUIDv7.qmd)
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
+
+## Ver também
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+
+## Referências
+
+NIST (2015). FIPS 180-4: Secure Hash Standard (SHS).
+<https://doi.org/10.6028/NIST.FIPS.180-4>
+
+---
+
+*Gerado a partir de `InsertModelArtifact.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

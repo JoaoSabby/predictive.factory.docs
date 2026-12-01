@@ -1,86 +1,74 @@
 ---
 title: "PredictModel"
-subtitle: "Executar a Predição do Modelo sobre a Base de Inferência"
+subtitle: "Calcular as Predições do Modelo"
 ---
 
 ## Uso
 
 ```r
-PredictModel(fileModel, predictionData)
+PredictModel(fileModel, predictionData, selectFeaturesFilter)
 ```
 
 ## Descrição
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Carrega o modelo XGBoost do arquivo `.zip` gerado no ajuste, aplica-o à base de
-inferência e retorna, para cada cliente, a classe predita e a probabilidade da classe
-positiva junto com as colunas de contexto.
+Aplica o modelo XGBoost à matriz de predição de `im.PREDICTION_DATA` e devolve, por
+cliente, a probabilidade do evento e a classe predita.
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
-| `fileModel` | Caminho do arquivo `.zip` com o modelo em JSON, retornado por `FitModelXGBoost()`. |
-| `predictionData` | Tibble produzida por `ConsolidatePredictionData()`, com as colunas de contexto e as features do modelo. |
+| `fileModel` | Caminho do arquivo do modelo, devolvido por `FitModel()`. |
+| `predictionData` | Nome da tabela em `im` devolvido por `PrepareDataPredict()`. |
+| `selectFeaturesFilter` | Lista devolvida por `SelectFeatures()`. |
 
 ## Detalhes
 
-#. extrai o JSON do modelo para `tempdir()` e carrega-o com `xgb.load.raw()`;
-#. constrói a `xgb.DMatrix` apenas com as features de `predictionData`, sem `TARGET` e
-   sem as colunas de contexto (`predy_columns_key_context`);
-#. aplica `PredictModelXGBoost()` com ponto de corte `0.5`;
-#. junta `TARGET_PRED` e `TARGET_PROB` às colunas de contexto e posiciona
-   `SEQUENCIA_CLIENTE` em primeiro lugar.
+A matriz é lida por Arrow (`FetchModelMatrix()`) com todas as colunas exceto
+`SEQUENCIA_CLIENTE`, já na ordem da projeção do filtro de features. A conferência do
+número de colunas com `feature_count` protege contra divergência entre treino e
+predição.
 
-Como `predictionData` é produzido por `ConsolidatePredictionData()` com as features do
-modelo, a matriz tem exatamente as colunas usadas no treino.
+A classe é atribuída por `PredictModelXGBoost()` com o ponto de corte da opção
+`predy_positive_class_threshold`. As faixas de risco (verde, amarelo e vermelho) são
+calculadas na publicação (`Publish_ML_MODEL_PREDICTION()`).
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
-
-## Efeitos Colaterais
-
-- extrai o arquivo JSON do modelo em `tempdir()`, sobrescrevendo arquivo existente.
+Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
+`im.PREDICTION_DATA` por Arrow), em estágio experimental.
 
 ## Retorno
 
-Tibble com `SEQUENCIA_CLIENTE`, `TARGET_PRED` (fator com níveis `"Sim"` e
-`"Nao"`), `TARGET_PROB` (probabilidade de `"Sim"`) e as demais colunas de contexto
-de `predictionData`.
+Data frame com `SEQUENCIA_CLIENTE`, `TARGET_PRED` (fator com níveis `"Sim"` e
+`"Nao"`) e `TARGET_PROB` (probabilidade do evento).
 
 ## Exemplos
 
 ```r
-# Pré-condição: modelo ajustado e base de inferência preprocessada
-predictionResults <- PredictModel(
-  fileModel = fileModel,
-  predictionData = predictionData
-)
+predictionResults <- PredictModel(fileModel, "PREDICTION_DATA", selectFeaturesFilter)
 ```
 
 ## Família
 
-**Avaliação do Modelo**
+**Predição**
 
-- [EstimateBinaryPerformance](EstimateBinaryPerformance.qmd)
-- [EvaluateModel](EvaluateModel.qmd)
-- [PredictModelXGBoost](PredictModelXGBoost.qmd)
+- [PrepareDataPredict](PrepareDataPredict.qmd)
 
 ## Ver também
 
-- [PredictModelXGBoost](PredictModelXGBoost.qmd)
-- [FitModelXGBoost](FitModelXGBoost.qmd)
-- [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
-- `xgboost::xgb.load.raw`
+- [PrepareDataPredict](PrepareDataPredict.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 
 ## Referências
 
-XGBoost Documentation: Introduction to Model IO.
-<https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html>
+Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System.
+Proceedings of the 22nd ACM SIGKDD, 785-794.
+<https://doi.org/10.1145/2939672.2939785>
 
 ---
 
-*Gerado a partir de `PredictModel.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModel.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

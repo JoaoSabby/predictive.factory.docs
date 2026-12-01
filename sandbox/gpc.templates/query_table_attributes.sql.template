@@ -1,0 +1,51 @@
+/*
+#' @title Atributos da tabela criada pelo CTAS para a auditoria de linhagem
+#'
+#' @description
+#' Retorna a linha da tabela criada em `USER_TABLES`, acrescida de `OWNER`,
+#' `CREATED` e `LAST_DDL_TIME`, como um objeto JSON. Produz o nó
+#' `table_attributes` do contrato `GENERATE_FEATURE_LINEAGE`.
+#'
+#' @details
+#' Entrada: o placeholder `{{table_name}}`, substituído antes da execução pelo
+#' nome da tabela em maiúsculas. A tabela pertence ao schema da sessão, por isso
+#' as views `USER_*` bastam e não exigem privilégio adicional.
+#'
+#' Saída: uma linha com a coluna `NODE_CONTENT` (CLOB com JSON); zero linhas
+#' quando a tabela não existe. As chaves são os nomes das colunas de
+#' `USER_TABLES`, em maiúsculas, mais `OWNER` (usuário da sessão), `CREATED` e
+#' `LAST_DDL_TIME` (de `USER_OBJECTS`). O objeto traz, entre outros, número de
+#' linhas e blocos das estatísticas, compressão, paralelismo e atributos
+#' In-Memory (`INMEMORY`, `INMEMORY_PRIORITY`, `INMEMORY_COMPRESSION`).
+#'
+#' @references
+#' Oracle. Database Reference 19c: ALL_TABLES (USER_TABLES).
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TABLES.html
+#'
+#' Oracle. Database Reference 19c: ALL_OBJECTS (USER_OBJECTS).
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_OBJECTS.html
+#'
+#' Oracle. Database SQL Language Reference 19c: JSON_MERGEPATCH.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/JSON_MERGEPATCH.html
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+-- Atributos da tabela e datas de criacao e da ultima alteracao de DDL
+SELECT JSON_MERGEPATCH(
+         JSON_OBJECT(t.* RETURNING CLOB),
+         JSON_OBJECT(
+           'OWNER'         VALUE USER,
+           'CREATED'       VALUE TO_CHAR(o.created, 'YYYY-MM-DD"T"HH24:MI:SS'),
+           'LAST_DDL_TIME' VALUE TO_CHAR(o.last_ddl_time, 'YYYY-MM-DD"T"HH24:MI:SS')
+           RETURNING CLOB
+         )
+         RETURNING CLOB
+       ) AS node_content
+  FROM user_tables t
+  JOIN user_objects o
+    ON o.object_name = t.table_name
+   AND o.object_type = 'TABLE'
+ WHERE t.table_name = '{{table_name}}'

@@ -1,0 +1,57 @@
+/*
+#' @title Estatísticas por operação do plano do CTAS para a auditoria de linhagem
+#'
+#' @description
+#' Retorna as linhas de `V$SQL_PLAN_STATISTICS_ALL` do cursor do CTAS como um
+#' array JSON, com um objeto por operação do plano, ordenado por `ID`. Produz o
+#' nó `plan_operations` do contrato `GENERATE_FEATURE_LINEAGE`.
+#'
+#' @details
+#' Entrada: o placeholder `{{tag_id}}`, substituído antes da execução pelo
+#' identificador inserido no hint `QB_NAME` do CTAS. O cursor é localizado em
+#' `V$SQL` pelo texto do comando, restrito a `COMMAND_TYPE = 1` (`CREATE TABLE`),
+#' e ligado à view por `HASH_VALUE`, `ADDRESS` e `CHILD_NUMBER`.
+#'
+#' Havendo mais de um cursor com a tag, é usado o de execução mais recente
+#' (`LAST_ACTIVE_TIME`).
+#'
+#' Saída: uma linha com a coluna `NODE_CONTENT` (CLOB com JSON). Sem cursor
+#' localizado, o valor é nulo. As chaves de cada objeto são os nomes das
+#' colunas da view, em maiúsculas.
+#'
+#' Conteúdo principal, por operação: objeto acessado (`OBJECT_OWNER`,
+#' `OBJECT_NAME`), linhas estimadas e reais, buffers, leituras e escritas,
+#' tempo em microssegundos, memória das work areas (`LAST_MEMORY_USED`, em KB;
+#' `ESTIMATED_OPTIMAL_SIZE`), uso de temp em bytes (`LAST_TEMPSEG_SIZE`,
+#' `MAX_TEMPSEG_SIZE`, nulos sem spill) e modo de execução (`LAST_EXECUTION`:
+#' optimal, one pass ou multi-pass). Os valores reais exigem o hint
+#' `GATHER_PLAN_STATISTICS` no CTAS. Dispensa Diagnostics Pack e Tuning Pack.
+#'
+#' @references
+#' Oracle. Database Reference 19c: V$SQL_PLAN_STATISTICS_ALL.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SQL_PLAN_STATISTICS_ALL.html
+#'
+#' Oracle. Database SQL Language Reference 19c: JSON_OBJECT.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/JSON_OBJECT.html
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+WITH alvo AS (
+  -- Localiza o cursor do CTAS pela tag unica da execucao
+  SELECT hash_value, address, child_number
+    FROM v$sql
+   WHERE command_type = 1
+     AND sql_fulltext LIKE '%QB_NAME({{tag_id}})%'
+   ORDER BY last_active_time DESC
+   FETCH FIRST 1 ROW ONLY
+)
+-- Numeros por operacao: linhas, buffers, I/O, memoria e temp das work areas
+SELECT JSON_ARRAYAGG(JSON_OBJECT(p.* RETURNING CLOB) ORDER BY p.id RETURNING CLOB) AS node_content
+  FROM v$sql_plan_statistics_all p
+  JOIN alvo a
+    ON a.hash_value = p.hash_value
+   AND a.address = p.address
+   AND a.child_number = p.child_number

@@ -1,97 +1,116 @@
 ---
 title: "SelectFeatures"
-subtitle: "Selecionar Features por Filtros Não Supervisionados"
+subtitle: "Selecionar Features por Filtros e Fixar a Projeção do Modelo"
 ---
 
 ## Uso
 
 ```r
-SelectFeatures(trainingSet)
+SelectFeatures(
+  splitSet,
+  thresholdFrequency = opt("predy_features_modal_frequency_threshold"),
+  thresholdCorrelation = opt("predy_features_correlation_threshold"),
+  colunasChave = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE", "SPLIT_ROLE", "FOLD_ID")
+)
 ```
 
 ## Descrição
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Aplica feature selection pelo método filter sobre a base de treino e devolve a lista
-das features mantidas. Os três filtros são não supervisionados: zero variance,
-near-zero variance e correlation.
+Aplica a feature selection por filtros sobre a porção não holdout de `im.SPLIT_SET`
+e devolve o artefato `SELECT_FEATURES_FILTER`: as features numéricas e as
+categorias mantidas, os filtros aplicados e a projeção SQL que gera a matriz do
+modelo, usada no tuning, no ajuste, na avaliação e na predição.
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
-| `trainingSet` | Tibble de treino, produzido por `PreprocessFeatures()` e `rsample::training()`, com `TARGET`, colunas de contexto e features. |
+| `splitSet` | Nome da tabela em `im` devolvido por `ResampleDataModel()`. |
+| `thresholdFrequency` | Limiar da frequência relativa da moda (padrão: opção `predy_features_modal_frequency_threshold`). |
+| `thresholdCorrelation` | Limiar da correlação absoluta (padrão: opção `predy_features_correlation_threshold`). |
+| `colunasChave` | Colunas que não são features. |
 
 ## Detalhes
 
-Os filtros são calculados somente na base de treino (`trainingSet`), para que o
-holdout não influencie nenhuma decisão do modelo. A lista resultante é aplicada ao
-treino, ao holdout e à predição. As colunas `TARGET` e de contexto
-(`predy_columns_key_context`) nunca são avaliadas. As etapas são:
+Cada categoria de uma feature categórica é tratada como uma coluna indicadora
+(one-hot) $\mathbb{1}[x = v]$. Para uma coluna $z$ com frequência relativa
+da moda $f(z)$ na porção de treino:
 
-#. **zero variance:** remove features constantes, por
-   `sbyops::sby_select_non_constant()`;
-#. **near-zero variance:** remove features cuja moda ocorre em proporção igual ou
-   superior a `predy_features_modal_frequency_threshold` (padrão 0,995), por
-   `sbyops::sby_select_modal_frequency()`;
-#. **correlation:** em cada par de features com correlação igual ou superior a
-   `predy_features_correlation_threshold` (padrão 0,995), mantém apenas uma, por
-   `sbyops::sby_select_correlation()`.
+| Ordem | Filtro | `ML_LIBRARY_METHOD` | Critério de remoção | Execução |
+|---|---|---|---|---|
+| 1 | zero variance | 8 | um único valor ($f(z) = 1$) | SQL (`UNPIVOT`) |
+| 2 | near-zero variance | 9 | $f(z) \ge$ `thresholdFrequency` | SQL (`UNPIVOT`) |
+| 3 | correlação | 10 | $|\rho(z_i, z_j)| \ge$ `thresholdCorrelation` | R (`sbyops`) |
 
-A lista é registrada como o artefato `SELECT_FEATURES_FILTER`, com os limiares usados,
-e os métodos correspondem aos identificadores 8 (`ZERO_VARIANCE_FILTER`), 9
-(`NEAR_ZERO_VARIANCE_FILTER`) e 10 (`CORRELATION_FILTER`) de `ML_LIBRARY_METHOD`.
+Para uma indicadora com proporção $p$ de uns, $f = \max(p, 1 - p)$.
+
+Os dois primeiros filtros são calculados no DuckDB, com `UNPIVOT` das colunas e
+contagem por valor, sem trazer dados ao R. Apenas as colunas sobreviventes são
+projetadas e lidas por Arrow para o filtro de correlação
+(`sbyops::sby_select_correlation()`).
+
+A projeção SQL (`projection_sql`) contém, na ordem da matriz do modelo, as features
+numéricas e uma expressão `CASE WHEN <feature> = '<categoria>' THEN 1 ELSE 0 END`
+por categoria mantida, com alias `<FEATURE>_<CATEGORIA>`.
+
+::: {.callout-note}
+**Estimativa levemente otimista no tuning:** os filtros são aplicados uma única vez
+sobre toda a porção não holdout, e não dentro de cada fold. As métricas dos folds
+podem, por isso, ser ligeiramente otimistas; o holdout (`TEST`) não participa da
+seleção e mantém a avaliação final isenta.
+:::
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade. Substitui a parte de
-feature selection de `PrepareModelData()`.
-
-## Efeitos Colaterais
-
-- altera a configuração de `sbyops` (limiares de uso de Fortran e BLAS e número de
-  threads);
-- escreve no console as etapas de progresso.
+Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (filtros de
+variância em SQL, categorias fixadas no treino e projeção SQL como artefato), em
+estágio experimental.
 
 ## Retorno
 
-Vetor de caracteres com os nomes das features mantidas, em ordem alfabética.
+Lista no formato do payload de `SELECT_FEATURES_FILTER`:
+`numeric_features`, `categorical_features`, `filters`, `projection_sql` e
+`feature_count`.
 
 ## Exemplos
 
 ```r
-# Pre-condicao: opcoes definidas por DefineOptions()
-selectedFeatures <- SelectFeatures(trainingSet = trainingSet)
+selectFeaturesFilter <- SelectFeatures(splitSet = "SPLIT_SET")
 ```
 
 ## Família
 
-**Modelagem Preditiva**
+**Modelagem**
 
+- [BuildImputationSelect](BuildImputationSelect.qmd)
+- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
+- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [EvaluateModel](EvaluateModel.qmd)
+- [FetchModelMatrix](FetchModelMatrix.qmd)
 - [FitModel](FitModel.qmd)
-- [FitModelLightGBM](FitModelLightGBM.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
 - [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
 - [PreprocessFeatures](PreprocessFeatures.qmd)
+- [ResampleDataModel](ResampleDataModel.qmd)
 
 ## Ver também
 
-- [PreprocessFeatures](PreprocessFeatures.qmd)
-- [BuildPipelineModeling](BuildPipelineModeling.qmd)
+- [FetchModelMatrix](FetchModelMatrix.qmd)
+- [PrepareDataPredict](PrepareDataPredict.qmd)
 - [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 
 ## Referências
 
-Guyon, I., & Elisseeff, A. (2003). An introduction to variable and feature selection.
-Journal of Machine Learning Research, 3, 1157-1182.
-<https://www.jmlr.org/papers/v3/guyon03a.html>
+Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.
+<https://doi.org/10.1007/978-1-4614-6849-3>
 
-Kuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach
-for Predictive Models. Chapman and Hall/CRC. Capítulo 10 (Feature Selection Overview).
-<https://www.feat.engineering/>
+Guyon, I., & Elisseeff, A. (2003). An Introduction to Variable and Feature
+Selection. Journal of Machine Learning Research, 3, 1157-1182.
+<https://www.jmlr.org/papers/v3/guyon03a.html>
 
 ---
 
-*Gerado a partir de `SelectFeatures.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SelectFeatures.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

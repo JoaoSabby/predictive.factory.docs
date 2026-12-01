@@ -35,12 +35,8 @@ sob a curva precisão-recall da classe positiva na porção de teste:
 $$\mathrm{AUC\text{-}PR} = \int_0^1 P(R) \, dR$$
 
 
-::: {.callout-important}
-<i class="fa-solid fa-circle-exclamation"></i> **Coluna Removida antes do Cálculo:**
-A seleção `dplyr::select(TARGET, .pred_class)` remove `.pred_positive`, usada em
-seguida por `yardstick::pr_auc_vec()`. O acesso `predictionData$.pred_positive` retorna
-`NULL` e o cálculo da métrica termina com erro.
-:::
+A predição mantém `TARGET` e `.pred_positive`, probabilidade da classe positiva usada
+por `yardstick::pr_auc_vec()`.
 
 ## Ciclo de Vida
 
@@ -66,12 +62,12 @@ performanceResult <- TuneModelEvaluateXGBoost(
 
 **Hyperparameter Tuning**
 
+- [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
-- [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
-- [PrepareTuneModelFoldsXGBoost](PrepareTuneModelFoldsXGBoost.qmd)
 - [TuneModel](TuneModel.qmd)
-- [TuneModelBoundsLightGBM](TuneModelBoundsLightGBM.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
+- [TuneModelEvaluateFoldsAdapter](TuneModelEvaluateFoldsAdapter.qmd)
+- [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
@@ -94,4 +90,4 @@ Lecture Notes in Computer Science, 1524, 55-69.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -1,0 +1,46 @@
+/*
+#' @title DDL do espelho DuckDB da tabela ML_FEATURE_LINEAGE
+#'
+#' @description
+#' Cria no DuckDB físico (catálogo `d`) a tabela `ML_FEATURE_LINEAGE`, espelho da tabela do
+#' Oracle Database com os mesmos nomes de colunas e restrições. É executado por
+#' `InitializeTables_ML()` quando a tabela ainda não existe em `d`.
+#'
+#' @details
+#' Gerado a partir do DDL Oracle (`gpc.predictive.factory/oracle`) com as seguintes
+#' conversões: `NUMBER(p)` para `INTEGER` ou `BIGINT`, `NUMBER(p,s)` para
+#' `DECIMAL(p,s)`, `VARCHAR2` e `CLOB` para `VARCHAR`, `DATE` para `DATE` e `BLOB`
+#' para `BLOB`. As restrições declaradas por `ALTER TABLE` no Oracle entram no
+#' próprio `CREATE TABLE`, pois o DuckDB não aceita a inclusão posterior.
+#' `TRUNC(x, 'MM')` vira `date_trunc('month', x)`, `REGEXP_LIKE` vira
+#' `regexp_matches` e `IS JSON` vira `json_valid(decode(x))`. As chaves
+#' estrangeiras para tabelas fora do prefixo `ML_` não são criadas, pois essas
+#' tabelas não existem no DuckDB; no Oracle elas são `RELY DISABLE NOVALIDATE`.
+#'
+#' Placeholders: `{{catalog}}` (catálogo de destino).
+#'
+#' @references
+#' DuckDB. CREATE TABLE Statement.
+#' https://duckdb.org/docs/sql/statements/create_table
+#'
+#' DuckDB. Constraints.
+#' https://duckdb.org/docs/sql/constraints
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS {{catalog}}.ML_FEATURE_LINEAGE (
+  ID_ML_FEATURE_GENERATION                 INTEGER        NOT NULL,
+  LINEAGE_NAME                             VARCHAR        NOT NULL,
+  DATA_REFERENCIA                          DATE           NOT NULL,
+  LINEAGE_CONTRACT                         BLOB           NOT NULL,
+  LINEAGE_CONTENT                          BLOB           NOT NULL,
+  CONSTRAINT PK_ML_FEATURE_LINEAGE PRIMARY KEY ( ID_ML_FEATURE_GENERATION, LINEAGE_NAME ),
+  CONSTRAINT FK_ML_FEATURE_LINEAGE_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION) REFERENCES {{catalog}}.ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION),
+  CONSTRAINT CK_ML_FEATURE_LINEAGE_NAME CHECK ( regexp_matches(LINEAGE_NAME, '^[a-zA-Z][a-zA-Z0-9_\.]*([_][a-zA-Z0-9_\.]+)*$') ),
+  CONSTRAINT CK_ML_FEATURE_LINEAGE_CONTRACT CHECK ( json_valid(decode(LINEAGE_CONTRACT)) ),
+  CONSTRAINT CK_ML_FEATURE_LINEAGE_CONTENT CHECK ( json_valid(decode(LINEAGE_CONTENT)) )
+);

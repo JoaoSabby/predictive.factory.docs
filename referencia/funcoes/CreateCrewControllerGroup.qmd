@@ -20,14 +20,14 @@ contingência com um worker e um controlador dedicado à geração das lineages.
 
 O grupo contém dois controladores criados por `CreateCrewController()`:
 
-+--------------------------+----------------------------------+-------------------------------+
-| Controlador              | Workers                          | Uso                           |
-+==========================+==================================+===============================+
-| `Fallback`               | 1                                | Contingência                  |
-+--------------------------+----------------------------------+-------------------------------+
-| `GenerateFeatureLineage` | $\min(6, \text{threads\_limit})$ | Nodes                         |
-|                          |                                  | `GenerateFeatureLineage_*`    |
-+--------------------------+----------------------------------+-------------------------------+
++--------------------------+----------------------------------+----------------------------+
+| Controlador              | Workers                          | Uso                        |
++==========================+==================================+============================+
+| `Fallback`               | 1                                | Contingência               |
++--------------------------+----------------------------------+----------------------------+
+| `GenerateFeatureLineage` | $\min(6, \text{threads\_limit})$ | Nodes                      |
+|                          |                                  | `GenerateFeatureLineage_*` |
++--------------------------+----------------------------------+----------------------------+
 
 O controlador `GenerateFeatureLineage` usa `Fallback` como `backup`. A opção
 `threads_limit` é lida com `getOption()`, sem prefixo `predy_`. O grupo é passado a
@@ -80,4 +80,4 @@ The targets R Package User Manual: Distributed computing.
 
 ---
 
-*Gerado a partir de `CreateCrewControllerGroup.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateCrewControllerGroup.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

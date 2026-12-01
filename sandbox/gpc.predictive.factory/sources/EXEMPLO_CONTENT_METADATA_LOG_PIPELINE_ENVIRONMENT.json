@@ -1,0 +1,84 @@
+{
+  "contract_ref": {
+    "artifact_object": "LOG_PIPELINE_ENVIRONMENT",
+    "contract_id": "019ad420-0000-7000-8000-000000000006",
+    "contract_version": "1.0.0"
+  },
+  "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "byte_length": 1,
+  "created_at": "2026-11-30T01:29:00-03:00",
+  "node_name": "log_pipeline_environment",
+  "execution_metrics": {
+    "duration_seconds": 0.0,
+    "memory_mb": 0.0,
+    "status": "COMPLETED"
+  },
+  "lineage_openlineage": {
+    "eventType": "COMPLETE",
+    "eventTime": "2026-11-30T01:29:00-03:00",
+    "producer": "urn:predictive-factory:producer:r-sessioninfo",
+    "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+    "run": {
+      "runId": "019ad420-0000-7000-8000-000000000206"
+    },
+    "job": {
+      "namespace": "predictive_factory",
+      "name": "log_pipeline_environment"
+    },
+    "inputs": [],
+    "outputs": []
+  },
+  "provenance_and_bom": {
+    "slsa_provenance": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "subject": [
+        {
+          "name": "LOG_PIPELINE_ENVIRONMENT",
+          "digest": {
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      ],
+      "predicate": {
+        "buildDefinition": {
+          "buildType": "urn:predictive-factory:build:targets",
+          "externalParameters": {
+            "function": "sessioninfo::session_info"
+          }
+        },
+        "runDetails": {
+          "builder": {
+            "id": "urn:predictive-factory:builder:r"
+          },
+          "metadata": {
+            "invocationId": "019ad420-0000-7000-8000-000000000306",
+            "startedOn": "2026-11-30T01:29:00-03:00"
+          }
+        }
+      }
+    },
+    "cyclonedx_bom": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "serialNumber": "urn:uuid:019ad420-0000-7000-8000-000000000406",
+      "version": 1,
+      "metadata": {
+        "timestamp": "2026-11-30T01:29:00-03:00",
+        "component": {
+          "type": "application",
+          "name": "LOG_PIPELINE_ENVIRONMENT",
+          "version": "1.0.0"
+        }
+      },
+      "components": [
+        {
+          "type": "library",
+          "name": "sessioninfo",
+          "version": "1.2.4",
+          "purl": "pkg:cran/sessioninfo@1.2.4"
+        }
+      ]
+    }
+  }
+}

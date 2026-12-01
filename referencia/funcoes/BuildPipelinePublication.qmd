@@ -13,95 +13,47 @@ BuildPipelinePublication()
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria os nodes que gravam os resultados da execução nas tabelas `ML_*` do DuckDB,
-espelho das tabelas do Oracle Database: geração de features, lineages, feature store,
-registro do modelo, target, artefatos e predições.
+Cria os nodes que publicam o registro do modelo, o target, os artefatos e as
+predições nas tabelas `ML_*` do DuckDB em memória (`im`), com identificadores
+provisórios.
 
 ## Detalhes
 
-Os nodes são executados assim que as suas dependências ficam prontas, e não ao fim da
-execução. As features são gravadas logo após a consolidação da feature store, antes
-do data preprocessing; o target, após a divisão treino e holdout; os artefatos, após a
-avaliação; e as predições, após a inferência. A gravação das lineages é feita pelas
-próprias funções `GenerateFeatureLineage_IM_ML_*()`, que dependem de
-`featureGenerationTreino` e `featureGenerationPredicao`.
+A publicação dentro do grafo grava somente em `im`. A consolidação no DuckDB físico
+(`d`), com os identificadores definitivos, e a disponibilização no Oracle Database
+ocorrem uma única vez, após o término do `tar_make()`, em `RunPipeline()`
+(`ConsolidateTables_ML()` e `Deploy_ORACLE()`). Essa separação garante que o Oracle
+receba apenas execuções completas.
 
-As tabelas são criadas na ordem das chaves estrangeiras. As feature stores usam
-`tar_skip()`: quando a feature store da data já existe, não há tabela in-memory nova a
-publicar. Todas as gravações são idempotentes: uma nova execução substitui os
-registros da mesma geração ou do mesmo modelo.
-
-A telemetria consolidada da execução (`LOG_NODE_RUN_TELEMETRY`) não faz parte deste
-pipeline: é gravada depois do fim do `tar_make()`.
+A geração de features e a feature store são publicadas pelos builders de dados
+(`BuildPipelineHistoricalData()` e `BuildPipelinePredictionData()`), pois as lineages
+dependem do registro da geração.
 
 ## Nodes do Pipeline
 
-+-------------------------------+-----------------------------------------------------+
-| Node                          | Descrição, comando e dependências                   |
-+===============================+=====================================================+
-| `publishTables`               | Cria no DuckDB as tabelas `ML_*` ausentes. Comando: |
-|                               | `DuckdbCreateTableFromOracle()`. Depende de:        |
-|                               | `pipelineBegin`.                                    |
-+-------------------------------+-----------------------------------------------------+
-| `publishLibrary`              | Copia as tabelas de biblioteca. Comando:            |
-|                               | `Publish_ML_LIBRARY()`. Depende de:                 |
-|                               | `publishTables`.                                    |
-+-------------------------------+-----------------------------------------------------+
-| `featureGenerationTreino`     | Registra a geração de features de treino. Comando:  |
-|                               | `Publish_ML_FEATURE_GENERATION()`. Depende de:      |
-|                               | `publishTables`.                                    |
-+-------------------------------+-----------------------------------------------------+
-| `featureGenerationPredicao`   | Registra a geração de features de predição.         |
-|                               | Comando: `Publish_ML_FEATURE_GENERATION()`. Depende |
-|                               | de: `publishTables`.                                |
-+-------------------------------+-----------------------------------------------------+
-| `modelRegistry`               | Registra o modelo. Comando:                         |
-|                               | `Publish_ML_MODEL_REGISTRY()`. Depende de:          |
-|                               | `featureGenerationTreino`.                          |
-+-------------------------------+-----------------------------------------------------+
-| `publishFeatureStoreTreino`   | Grava a feature store de treino. Comando:           |
-|                               | `Publish_ML_FEATURE_STORE()`. Depende de:           |
-|                               | `modelingTable_FEATURE_STORE`,                      |
-|                               | `featureGenerationTreino`.                          |
-+-------------------------------+-----------------------------------------------------+
-| `publishFeatureStorePredicao` | Grava a feature store de predição. Comando:         |
-|                               | `Publish_ML_FEATURE_STORE()`. Depende de:           |
-|                               | `predictionTable_FEATURE_STORE`,                    |
-|                               | `featureGenerationPredicao`.                        |
-+-------------------------------+-----------------------------------------------------+
-| `publishTarget`               | Grava o target e a divisão treino e holdout.        |
-|                               | Comando: `Publish_ML_MODEL_TARGET()`. Depende de:   |
-|                               | `modelRegistry`, `splitSet`.                        |
-+-------------------------------+-----------------------------------------------------+
-| `publishArtifacts`            | Grava os artefatos do modelo. Comando:              |
-|                               | `Publish_ML_MODEL_ARTIFACT()`. Depende de:          |
-|                               | `modelRegistry`, `hyperParams`, `fileModel`,        |
-|                               | `performanceMetrics`, `selectedFeatures`,           |
-|                               | `publishLibrary`.                                   |
-+-------------------------------+-----------------------------------------------------+
-| `publishPrediction`           | Grava as predições e as faixas de risco. Comando:   |
-|                               | `Publish_ML_MODEL_PREDICTION()`. Depende de:        |
-|                               | `modelRegistry`, `featureGenerationPredicao`,       |
-|                               | `predictionResults`.                                |
-+-------------------------------+-----------------------------------------------------+
+| Node | Comando | Tabela |
+|---|---|---|
+| `modelRegistry` | `Publish_ML_MODEL_REGISTRY()` | `im.ML_MODEL_REGISTRY` |
+| `publishTarget` | `Publish_ML_MODEL_TARGET()` | `im.ML_MODEL_TARGET` |
+| `publishArtifacts` | `Publish_ML_MODEL_ARTIFACT()` | `im.ML_MODEL_ARTIFACT` |
+| `publishPrediction` | `Publish_ML_MODEL_PREDICTION()` | `im.ML_MODEL_PREDICTION` |
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (publicação em
+`im`; remoção de `publishTables` e `publishLibrary`), em estágio experimental.
 
 ## Efeitos Colaterais
 
-- escreve no console a etapa de progresso do pipeline.
+- escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 
 ## Retorno
 
-Lista com dez objetos `tar_target`.
+Lista invisível de objetos `tar_target`.
 
 ## Exemplos
 
 ```r
-# Pre-condicao: configuracao carregada por LoadPredictiveModelRunConfig()
 listPipelinePublication <- BuildPipelinePublication()
 ```
 
@@ -120,20 +72,19 @@ listPipelinePublication <- BuildPipelinePublication()
 
 ## Ver também
 
-- [BuildPipeline](BuildPipeline.qmd)
-- [DuckdbCreateTableFromOracle](DuckdbCreateTableFromOracle.qmd)
-- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
 - [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [Deploy_ORACLE](Deploy_ORACLE.qmd)
 
 ## Referências
 
-Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
-pipeline toolkit for reproducibility and high-performance computing. Journal of Open
-Source Software, 6(57), 2959.
-<https://doi.org/10.21105/joss.02959>
+ISO/IEC 5338:2023. Information technology: Artificial intelligence: AI system life
+cycle processes.
+<https://www.iso.org/standard/81118.html>
 
 ---
 
-*Gerado a partir de `BuildPipelinePublication.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePublication.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

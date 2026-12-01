@@ -13,70 +13,52 @@ BuildPipelinePredictionData()
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Cria os nodes de feature engineering da base de predição: verificação da feature
-store, definição dos clientes válidos, geração de cada lineage de features e
-consolidação na feature store de predição.
+Cria os nodes de feature engineering da base de predição: verificação e registro da
+geração de features, definição dos clientes válidos, geração de cada lineage,
+consolidação na feature store e carga da feature store no DuckDB em memória.
 
 ## Detalhes
 
-Segue a mesma estrutura de `BuildPipelineHistoricalData()`, com sufixo de tabela
-`"PREDICAO"` e datas de predição. As lineages são descobertas por `ls(pattern =
-"^GenerateFeatureLineage_IM_ML_")` e mapeadas por `tar_map()` em nodes
-`predictionLineageTable_{X}`. O comando de cada node referencia
-`featureGenerationPredicao`, que registra a geração de features antes das lineages.
+A estrutura espelha `BuildPipelineHistoricalData()`, com as datas de predição
+(`dataPredictionFeatures`, `dataPredictionFeaturesSummary`,
+`dataPredictionFeaturesSnapshot` e `dataPredictionFeaturesLandmark`) e o sufixo
+`PREDICAO`. Não há target: o evento da janela de predição ainda não ocorreu.
 
-Diferenças em relação ao pipeline de treino:
-
-- a definição dos clientes válidos também usa `tar_skip()` e recebe `featureProcessed =
-  featureStoreProcessedPredicao`;
-- as lineages de predição não definem o controlador `crew` dedicado e usam o
-  controlador padrão de `_targets.R`;
-- o node de consolidação não define `deployment = "worker"`;
-- não há geração de target, pois o evento de predição ainda não é observado.
+Reaproveitamento do contexto: quando a geração de features de predição já foi
+publicada no Oracle Database (`featureGenerationProcessedPredicao = TRUE`), a
+definição dos clientes válidos, as lineages e a composição da feature store retornam
+sem executar, e a feature store é lida do DuckDB físico. Esse caso é comum quando
+várias learning tasks rodam sobre a mesma data de referência.
 
 ## Nodes do Pipeline
 
-+---------------------------------+---------------------------------------------------+
-| Node                            | Descrição, comando e dependências                 |
-+=================================+===================================================+
-| `featureStoreProcessedPredicao` | Verifica a feature store de predição. Comando:    |
-|                                 | `CheckFeatureStoreExists()`. Depende de:          |
-|                                 | `pipelineBegin`.                                  |
-+---------------------------------+---------------------------------------------------+
-| `tabelaClientesValidosPredicao` | Define os clientes válidos de predição. Comando:  |
-|                                 | `DefineValidCustomers()`. Depende de:             |
-|                                 | `featureStoreProcessedPredicao`.                  |
-+---------------------------------+---------------------------------------------------+
-| `predictionLineageTable_{X}`    | Gera cada lineage de predição e grava o seu SQL   |
-|                                 | em `ML_FEATURE_LINEAGE`. Comando:                 |
-|                                 | `GenerateFeatureLineage_IM_ML_{X}()`. Depende de: |
-|                                 | `tabelaClientesValidosPredicao`,                  |
-|                                 | `featureGenerationPredicao`.                      |
-+---------------------------------+---------------------------------------------------+
-| `predictionTable_FEATURE_STORE` | Consolida `IM_ML_FEATURE_STORE_PREDICAO`.         |
-|                                 | Comando: `Generate_IM_ML_FEATURE_STORE()`.        |
-|                                 | Depende de: lineages de predição.                 |
-+---------------------------------+---------------------------------------------------+
+| Node | Comando | Depende de |
+|---|---|---|
+| `featureGenerationProcessedPredicao` | `CheckFeatureGenerationExists()` | `tablesInitialized` |
+| `featureGenerationPredicao` | `Publish_ML_FEATURE_GENERATION()` | `featureGenerationProcessedPredicao` |
+| `tabelaClientesValidosPredicao` | `DefineValidCustomers()` | `featureGenerationProcessedPredicao` |
+| `predictionLineageTable_{X}` | `GenerateFeatureLineage_IM_ML_{X}()` | `tabelaClientesValidosPredicao`, `featureGenerationPredicao` |
+| `predictionTable_FEATURE_STORE` | `Generate_IM_ML_FEATURE_STORE()` | lineages de predição |
+| `featureStorePredicao` | `Publish_ML_FEATURE_STORE()` | `predictionTable_FEATURE_STORE`, `featureGenerationPredicao` |
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
+(reaproveitamento por `featureGenerationProcessed`, carga da feature store no
+DuckDB), em estágio experimental.
 
 ## Efeitos Colaterais
 
-- escreve no console a etapa de progresso do pipeline;
-- depende dos objetos globais de datas de predição publicados por
-  `LoadPredictiveModelRunConfig()`.
+- escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 
 ## Retorno
 
-Lista de objetos `tar_target`, incluindo os nodes gerados por `tar_map()`.
+Lista invisível de objetos `tar_target`, incluindo os nodes gerados por
+`tar_map()`.
 
 ## Exemplos
 
 ```r
-# Pré-condição: funções carregadas e configuração publicada por LoadPredictiveModelRunConfig()
 listPipelinePredictingData <- BuildPipelinePredictionData()
 ```
 
@@ -95,16 +77,18 @@ listPipelinePredictingData <- BuildPipelinePredictionData()
 
 ## Ver também
 
-- [BuildPipeline](BuildPipeline.qmd)
 - [BuildPipelineHistoricalData](BuildPipelineHistoricalData.qmd)
 - [BuildPipelinePrediction](BuildPipelinePrediction.qmd)
-- `tarchetypes::tar_map`
+- [CheckFeatureGenerationExists](CheckFeatureGenerationExists.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
 
 ## Referências
 
-tarchetypes: Static branching with tar_map.
-<https://docs.ropensci.org/tarchetypes/reference/tar_map.html>
+Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
+pipeline toolkit for reproducibility and high-performance computing. Journal of Open
+Source Software, 6(57), 2959.
+<https://doi.org/10.21105/joss.02959>
 
 ---
 
-*Gerado a partir de `BuildPipelinePredictionData.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePredictionData.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

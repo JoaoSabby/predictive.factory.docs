@@ -28,7 +28,7 @@ O arquivo é procurado em
 `{DirDados}/gpc.predictive.factory/Dados/{idModel}/_PredictiveModelRunConfig.yaml`. Os
 elementos da configuração são expostos em quatro níveis no ambiente global: a lista
 completa e os conteúdos de `configs`, `paths` e `datas`. Por isso, os nodes podem
-referenciar diretamente objetos como `dataFeatureTreino` ou `logsTracesPath`.
+referenciar diretamente objetos como `dataModelFeatures` ou `logsTracesPath`.
 
 ::: {.callout-warning}
 <i class="fa-solid fa-triangle-exclamation"></i> **Escrita no Ambiente Global:**
@@ -91,4 +91,4 @@ yaml: Methods to Convert R Data to YAML and Back.
 
 ---
 
-*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

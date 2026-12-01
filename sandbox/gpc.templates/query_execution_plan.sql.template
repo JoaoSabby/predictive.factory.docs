@@ -1,0 +1,62 @@
+/*
+#' @title Plano de execução do CTAS para a auditoria de linhagem
+#'
+#' @description
+#' Retorna o plano de execução real do cursor do CTAS, formatado por
+#' `DBMS_XPLAN.DISPLAY_CURSOR`, como um array JSON com uma string por linha do
+#' plano. Produz o nó `execution_plan` do contrato `GENERATE_FEATURE_LINEAGE`.
+#'
+#' @details
+#' Entrada: o placeholder `{{tag_id}}`, substituído antes da execução pelo
+#' identificador inserido no hint `QB_NAME` do CTAS. O cursor é localizado em
+#' `V$SQL` pelo texto do comando, restrito a `COMMAND_TYPE = 1` (`CREATE TABLE`),
+#' o que exclui o bloco PL/SQL e a própria consulta.
+#'
+#' Havendo mais de um cursor com a tag, é usado o de execução mais recente
+#' (`LAST_ACTIVE_TIME`).
+#'
+#' Saída: uma linha com a coluna `NODE_CONTENT` (CLOB com JSON). Sem cursor
+#' localizado, o valor é nulo.
+#'
+#' O formato `ADVANCED ALLSTATS +ADAPTIVE +HINT_REPORT` traz estimativas,
+#' valores reais, predicados, projeção, aliases, outline, binds capturados,
+#' paralelismo, partições, plano adaptativo e relatório de hints. Os valores
+#' reais exigem o hint `GATHER_PLAN_STATISTICS` no CTAS. `ADVANCED` e
+#' `+HINT_REPORT` não constam da documentação oficial de `DBMS_XPLAN`; a
+#' alternativa documentada é `ALL ALLSTATS`, sem outline, binds capturados e
+#' relatório de hints. Dispensa Diagnostics Pack e Tuning Pack.
+#'
+#' @references
+#' Oracle. Database PL/SQL Packages and Types Reference 19c: DBMS_XPLAN.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html
+#'
+#' Oracle. Database SQL Language Reference 19c: JSON_OBJECT.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/JSON_OBJECT.html
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+WITH alvo AS (
+  -- Localiza o cursor do CTAS pela tag unica da execucao
+  SELECT sql_id, child_number
+    FROM v$sql
+   WHERE command_type = 1
+     AND sql_fulltext LIKE '%QB_NAME({{tag_id}})%'
+   ORDER BY last_active_time DESC
+   FETCH FIRST 1 ROW ONLY
+)
+-- Plano formatado: uma string por linha, na ordem original
+SELECT JSON_ARRAYAGG(x.plan_table_output ORDER BY x.rn RETURNING CLOB) AS node_content
+  FROM (
+         SELECT ROWNUM AS rn, p.plan_table_output
+           FROM alvo a,
+                TABLE(
+                  DBMS_XPLAN.DISPLAY_CURSOR(
+                    sql_id          => a.sql_id,
+                    cursor_child_no => a.child_number,
+                    format          => 'ADVANCED ALLSTATS +ADAPTIVE +HINT_REPORT'
+                  )
+                ) p
+       ) x

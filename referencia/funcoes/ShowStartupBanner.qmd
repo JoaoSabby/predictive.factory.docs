@@ -20,7 +20,7 @@ data e hora, o identificador do modelo e os parâmetros de contexto da execuçã
 
 | Parâmetro | Descrição |
 |---|---|
-| `modelRunConfig` | Lista de configuração do modelo, com a estrutura de `LoadPredictiveModelRunConfig()`. São usados `configs$targetModel`, `configs$dataReferencia`, `configs$horizontePreditivo`, `configs$janelaAgregacao` e `configs$janelaHistorico`. |
+| `modelRunConfig` | Lista de configuração do modelo, com a estrutura de `LoadPredictiveModelRunConfig()`. São usados `configs$targetModel`, `configs$dataReferencia`, `configs$predictionHorizon`, `configs$summaryWindow` e `configs$landmarkWindow`. |
 
 ## Detalhes
 
@@ -83,4 +83,4 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowStartupBanner.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowStartupBanner.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

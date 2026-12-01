@@ -1,0 +1,103 @@
+#' @title Montar a Lista de Seleção com Missing Values Imputation
+#'
+#' @usage
+#' BuildImputationSelect(
+#'   tabela,
+#'   colunasPreservadas = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE")
+#' )
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#'
+#' Lê os tipos das colunas de uma tabela do catálogo `im` e devolve a lista de seleção
+#' SQL que aplica a missing values imputation da Predictive Factory, usada no treino
+#' (`PreprocessFeatures()`) e na predição (`PrepareDataPredict()`).
+#'
+#' @details
+#' Regras por tipo de coluna, lido em `duckdb_columns()`:
+#'
+#' | Tipo DuckDB | Expressão |
+#' |---|---|
+#' | inteiros (`TINYINT` a `HUGEINT`) | `COALESCE(x, 0)` |
+#' | `DECIMAL`, `DOUBLE`, `FLOAT` | `ROUND(COALESCE(CAST(x AS DOUBLE), 0), 6)` |
+#' | `BOOLEAN` | `COALESCE(CAST(x AS INTEGER), 0)` |
+#' | `VARCHAR` | `COALESCE(x, 'NA')` |
+#' | demais (ex.: `DATE`) | `x` |
+#'
+#' Formalmente, para uma feature numérica \eqn{x} e um cliente \eqn{c},
+#' \deqn{\tilde{x}_c = \begin{cases} x_c, & x_c \neq \text{NULL} \\ 0, & x_c = \text{NULL}\end{cases}}
+#' e, para uma feature categórica com domínio \eqn{D}, o valor ausente passa a ser a
+#' categoria \eqn{\texttt{'NA'} \in D}. A ausência é, em geral, informativa no domínio
+#' bancário (ex.: cliente sem produto de crédito), o que justifica a imputação por zero.
+#'
+#' As colunas de `colunasPreservadas` são mantidas sem alteração.
+#'
+#' @section Ciclo de Vida:
+#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#'
+#' @param tabela Nome da tabela no catálogo `im`.
+#' @param colunasPreservadas Vetor de caracteres com as colunas mantidas sem imputação.
+#'
+#' @returns Vetor de caracteres com uma expressão SQL por coluna, já com o alias.
+#'
+#' @family Modelagem
+#'
+#' @seealso \code{\link{PreprocessFeatures}}, \code{\link{PrepareDataPredict}}
+#'
+#' @references
+#' Little, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data
+#' (3rd ed.). Wiley.
+#' \url{https://doi.org/10.1002/9781119482260}
+#'
+#' @examples
+#' \dontrun{
+#' BuildImputationSelect("HISTORICAL_DATA")
+#' }
+#'
+#' @importFrom DBI dbGetQuery dbQuoteIdentifier
+#'
+#' @export
+BuildImputationSelect <- function(
+    tabela,
+    colunasPreservadas = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE")
+){
+  ## Colunas e tipos
+  # Le os tipos da tabela em im
+  colunas <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "
+      SELECT column_name, data_type FROM duckdb_columns()
+      WHERE database_name = 'im' AND table_name = ?
+      ORDER BY column_index
+    ",
+    params = list(tabela)
+  )
+  nomeSql <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunas$column_name))
+  tipo <- toupper(colunas$data_type)
+
+  ## Expressoes por tipo
+  # Coluna sem alteracao por padrao
+  selecao <- nomeSql
+  # Inteiros
+  inteiro <- grepl("^(TINYINT|SMALLINT|INTEGER|BIGINT|HUGEINT|UTINYINT|USMALLINT|UINTEGER|UBIGINT)$", tipo)
+  selecao[inteiro] <- paste0("COALESCE(", nomeSql[inteiro], ", 0) AS ", nomeSql[inteiro])
+  # Decimais e ponto flutuante
+  decimal <- grepl("^(DECIMAL|DOUBLE|FLOAT|REAL)", tipo)
+  selecao[decimal] <- paste0("ROUND(COALESCE(CAST(", nomeSql[decimal], " AS DOUBLE), 0), 6) AS ", nomeSql[decimal])
+  # Logicos
+  logico <- tipo == "BOOLEAN"
+  selecao[logico] <- paste0("COALESCE(CAST(", nomeSql[logico], " AS INTEGER), 0) AS ", nomeSql[logico])
+  # Texto
+  texto <- tipo == "VARCHAR"
+  selecao[texto] <- paste0("COALESCE(", nomeSql[texto], ", 'NA') AS ", nomeSql[texto])
+  # Colunas preservadas
+  preservada <- colunas$column_name %in% colunasPreservadas
+  selecao[preservada] <- nomeSql[preservada]
+
+  ## Retorno
+  # Retorna a lista de selecao
+  return(selecao)
+}
+####
+## Fim
+#

@@ -1,0 +1,270 @@
+<!-- Gerado por scripts/features-catalogo.py. Nao editar a mao. -->
+
+: Lineages, aggregation windows e número de features (88 features; 69 com nome no estudo) {#tbl-lineages-resumo tbl-colwidths="[34,50,16]"}
+
+| Lineage | Aggregation windows | Features |
+|:---|:---|:---:|
+| [`BHL_MARGEM_CONTRIBUICAO`](#sec-lineage-bhl-margem-contribuicao) | snapshot, summary window | 4 |
+| [`CARTAO_CREDITO`](#sec-lineage-cartao-credito) | snapshot | 2 |
+| [`CARTEIRA_CLIENTE_META`](#sec-lineage-carteira-cliente-meta) | snapshot | 1 |
+| [`CLIENTE`](#sec-lineage-cliente) | snapshot | 2 |
+| [`COMPOSICAO_DIVIDA`](#sec-lineage-composicao-divida) | snapshot, summary window | 1 |
+| [`CREDITO_LIQUIDACAO`](#sec-lineage-credito-liquidacao) | snapshot | 1 |
+| [`DEBITO_AUTOMATICO`](#sec-lineage-debito-automatico) | snapshot | 2 |
+| [`FONTE_RENDA`](#sec-lineage-fonte-renda) | snapshot | 2 |
+| [`HISTORICO_AGENCIA`](#sec-lineage-historico-agencia) | snapshot | 3 |
+| [`HISTORICO_CLIENTE`](#sec-lineage-historico-cliente) | snapshot | 3 |
+| [`LIMITE_CLI_MES`](#sec-lineage-limite-cli-mes) | snapshot, summary window | 1 |
+| [`PERFIL_RISCO`](#sec-lineage-perfil-risco) | snapshot | 1 |
+| [`PORTABILIDADE_CREDITO`](#sec-lineage-portabilidade-credito) | snapshot, summary window | 7 |
+| [`PORTABILIDADE_SALARIO`](#sec-lineage-portabilidade-salario) | snapshot, summary window | 7 |
+| [`POS_KPI_CLIENTE_PF_MES`](#sec-lineage-pos-kpi-cliente-pf-mes) | snapshot | 4 |
+| [`RFM`](#sec-lineage-rfm) | snapshot, landmark window, summary window | 22 |
+| [`RISCO_CLIENTE`](#sec-lineage-risco-cliente) | snapshot, summary window | 9 |
+| [`SEGMENTO_PGC_BDQ`](#sec-lineage-segmento-pgc-bdq) | snapshot | 1 |
+| [`SHARE_WALLET`](#sec-lineage-share-wallet) | snapshot | 6 |
+| [`SLD_CONTA_CORR_POUP`](#sec-lineage-sld-conta-corr-poup) | snapshot, summary window | 2 |
+| [`TOMADOR_CREDITO`](#sec-lineage-tomador-credito) | snapshot, summary window | 5 |
+| [`USO_DIGITAL`](#sec-lineage-uso-digital) | snapshot, summary window | 2 |
+
+### BHL_MARGEM_CONTRIBUICAO {#sec-lineage-bhl-margem-contribuicao .unnumbered}
+
+*Gerar a Linhagem de Features de Margem de Contribuição.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VerQtdProdutos` | $\mathbb{Z}_{\ge 0}$ | Mediana mensal do número de produtos BACEN distintos (`COD_PRODUTO_BACEN`); inteiro | `DistinctProducts` |
+| `VerTotalMensalVlrEfetivo` | $\mathbb{R}_{\ge 0}$ | Mediana mensal da soma de `VLR_EFETIVO`; decimal (12, 2) | `EffectiveMonthlyTransact` |
+| `VerSdMensalVlrMc` | $\mathbb{R}_{\ge 0}$ | Desvio padrão amostral da soma mensal de `VLR_MC`; decimal (12, 4) | — |
+| `VerTotalMensalVlrMc` | $\mathbb{R}$ | Mediana mensal da soma de `VLR_MC`; decimal (12, 2) | `TotalContributionMargin` |
+
+### CARTAO_CREDITO {#sec-lineage-cartao-credito .unnumbered}
+
+*Gerar a Linhagem de Features de Cartão de Crédito.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VeqTemCartaoCredito` | $\{0, 1\}$ | Lógico: cliente com saldo em conta do grupo de gestão 105 | `HasCreditCard` |
+| `VeqUsaCartaoCredito` | $\{0, 1\}$ | Lógico: cliente com valor positivo no subgrupo 30107 | `UsedCreditCard` |
+
+### CARTEIRA_CLIENTE_META {#sec-lineage-carteira-cliente-meta .unnumbered}
+
+*Gerar a Linhagem de Features de Carteira de Clientes.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `Ve2FunciBanrisul` | $\{0, 1\}$ | Lógico: `TRUE` quando há funcionário vinculado (`COD_FUNCIONARIO` não nulo) | `DedicatedAccMgr` |
+
+### CLIENTE {#sec-lineage-cliente .unnumbered}
+
+*Gerar a Linhagem de Features de Dados Cadastrais do Cliente.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `Sexo` | $\{\texttt{F}, \texttt{M}\}$ | Sexo cadastral (`SEXO`); texto de um caractere | — |
+| `Idade` | $\{0, \ldots, 140\}$ | Idade em anos completos no fim do mês de referência; inteiro | — |
+
+### COMPOSICAO_DIVIDA {#sec-lineage-composicao-divida .unnumbered}
+
+*Gerar a Linhagem de Features de Composição de Dívida.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VeqPossuiComposicaoDivida` | $\{0, 1\}$ | Lógico: `TRUE` para clientes com conta de composição de dívida na janela | `DebtRenegotiation` |
+
+### CREDITO_LIQUIDACAO {#sec-lineage-credito-liquidacao .unnumbered}
+
+*Gerar a Linhagem de Features de Crédito em Liquidação.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VekPossuiCreditoLiquidacao` | $\{0, 1\}$ | Lógico: `TRUE` para clientes com operação em crédito em liquidação | `OverdueCredit` |
+
+### DEBITO_AUTOMATICO {#sec-lineage-debito-automatico .unnumbered}
+
+*Gerar a Linhagem de Features de Débito Automático.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VewQtdDebitoAutomatico` | $\mathbb{Z}_{\ge 0}$ | Número de registros de contas de débito automático no mês; inteiro de dois dígitos | `DirectDebitsCount` |
+| `VeqDebitoAutomatico` | $\{0, 1\}$ | Lógico: `TRUE` para clientes com débito automático | `AutoDebitUsage` |
+
+### FONTE_RENDA {#sec-lineage-fonte-renda .unnumbered}
+
+*Gerar a Linhagem de Features de Fonte de Renda.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `Ve6ValorRendimento` | $\mathbb{R}$ | Soma de `VALOR_RENDIMENTO` no mês; decimal (12, 2) | `TotalIncome` |
+| `Ve6ValorFolhaPgto` | $\mathbb{R}_{\ge 0}$ | Soma de `VALOR_FOLHA_PGTO` no mês; decimal (12, 2) | `PaycheckVal` |
+
+### HISTORICO_AGENCIA {#sec-lineage-historico-agencia .unnumbered}
+
+*Gerar a Linhagem de Features de Agência do Cliente.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `Vf4Sureg` | $\mathbb{Z}_{\ge 0}$ | Código da superintendência regional (`COD_SUREG`); texto de até quatro caracteres | `BranchRegion` |
+| `Vf4Categoria` | $\{\texttt{A}, \texttt{B}, \texttt{C}, \texttt{D}, \texttt{E}, \texttt{F}\}$ | Categoria da agência (`CATEGORIA`); texto de um caractere | `BranchCategory` |
+| `AgenciaDigital` | $\{0, 1\}$ | Lógico: `TRUE` quando `COD_AGENCIA == 1800` | — |
+
+### HISTORICO_CLIENTE {#sec-lineage-historico-cliente .unnumbered}
+
+*Gerar a Linhagem de Features de Histórico Cadastral do Cliente.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `EstadoCivil` | $\{1, \ldots, 7\}$ | Estado civil (`ESTADO_CIVIL`); texto de um caractere | `Single` |
+| `NivelEscolaridade` | $\{1, \ldots, 29\}$ | Nível de escolaridade (`COD_NIVEL_ESCOLARIDADE`); texto de dois caracteres | `ElemSchool` |
+| `TipoCliente` | $\{\texttt{GC}, \texttt{ON}, \texttt{PL}, \texttt{OU}\}$ | Tipo de cliente (`TIPO_CLIENTE`); texto de dois caracteres | `CustSegC` |
+
+### LIMITE_CLI_MES {#sec-lineage-limite-cli-mes .unnumbered}
+
+*Gerar a Linhagem de Features de Limite de Conta.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VepLimiteConta` | $\mathbb{R}_{\ge 0}$ | Mediana mensal da soma de `LIMITE_CONTA` positivo; decimal (12, 2) | `BankOverdraftLimit` |
+
+### PERFIL_RISCO {#sec-lineage-perfil-risco .unnumbered}
+
+*Gerar a Linhagem de Features de Perfil de Risco.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VeiIndFolhaBcoAtu` | $\{0, 1\}$ | Lógico: `TRUE` quando o cliente recebe folha de pagamento no banco | `SalaryWithBank` |
+
+### PORTABILIDADE_CREDITO {#sec-lineage-portabilidade-credito .unnumbered}
+
+*Gerar a Linhagem de Features de Portabilidade de Crédito.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `Vh5ValorPortabilidadeCreditoEntrada` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do valor de portabilidade de entrada; decimal (16, 2) | `InflowCreditPort` |
+| `Vh5ValorPortabilidadeCreditoSaida` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do valor de portabilidade de saída; decimal (16, 2) | `OutflowCreditPort` |
+| `Vh5TipoPortabilidadeCredito_E` | $\{0, 1\}$ | Lógico: somente entrada (entrada positiva e saída zero) | `CreditPortInflow` |
+| `Vh5TipoPortabilidadeCredito_S` | $\{0, 1\}$ | Lógico: somente saída (entrada zero e saída positiva) | `MonthCreditPort` |
+| `Vh5TipoPortabilidadeCredito_ES` | $\{0, 1\}$ | Lógico: entrada e saída iguais a zero | `AnyCreditPort` |
+| `Vh5ValorLiquidoPortabilidadeCreditoSaida` | $\mathbb{R}$ | Saída menos entrada; decimal (10, 2) | `NetCreditPort` |
+| `Vh5PossuiPortabilidadeCreditoSaida` | $\{0, 1\}$ | Lógico: valor líquido de saída positivo | `PrevCreditPort` |
+
+### PORTABILIDADE_SALARIO {#sec-lineage-portabilidade-salario .unnumbered}
+
+*Gerar a Linhagem de Features de Portabilidade de Salário.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `Vh4ValorPortabilidadeSalarioEntrada` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do valor de entrada; decimal (10, 2) | `InflowSalaryPort` |
+| `Vh4ValorPortabilidadeSalarioSaida` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do valor de saída; decimal (10, 2) | `OutflowSalaryPort` |
+| `Vh4TipoPortabilidadeSalario_E` | $\{0, 1\}$ | Lógico: somente entrada | `SalaryPortInflow` |
+| `Vh4TipoPortabilidadeSalario_S` | $\{0, 1\}$ | Lógico: somente saída | — |
+| `Vh4TipoPortabilidadeSalario_ES` | $\{0, 1\}$ | Lógico: entrada e saída positivas | — |
+| `Vh4ValorLiquidoPortabilidadeSalarioSaida` | $\mathbb{R}$ | Saída menos entrada; decimal (10, 2) | `NetSalaryPort` |
+| `Vh4PossuiPortabilidadeSalarioSaida` | $\{0, 1\}$ | Lógico: valor líquido de saída positivo | `SalaryPortOutflow` |
+
+### POS_KPI_CLIENTE_PF_MES {#sec-lineage-pos-kpi-cliente-pf-mes .unnumbered}
+
+*Gerar a Linhagem de Features de Indicadores do Cliente Pessoa Física.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `CicloVida` | $\mathbb{Z}_{\ge 0}$ | Ciclo de vida do cliente (`CICLO_VIDA`); inteiro de dois dígitos | `LifeCycleIBGE` |
+| `SegmentoComercial` | $\{51, 53, 54\}$ | Segmento comercial (`COD_SEGMENTO_COMERCIAL`); texto de dois caracteres | `CustSegA` |
+| `TempoCoorte` | $\mathbb{Z}_{\ge 0}$ | Tempo de coorte (`TEMPO_COORTE`); inteiro de três dígitos | `Cohort` |
+| `MaturidadeDigital` | $\{1, \ldots, 4\}$ | Maturidade digital (`MATURIDADE_DIGITAL`); texto de um caractere | `NoDigitalActivity` |
+
+### RFM {#sec-lineage-rfm .unnumbered}
+
+*Gerar a Linhagem de Features de Recência, Frequência e Valor Monetário.* Aggregation windows: snapshot, landmark window, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VeqCreditoSaldo` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do saldo de crédito na summary window; decimal (14, 2) | `TotalCreditValue` |
+| `VeqCaptacaoSaldo` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do saldo de captação na summary window; decimal (14, 2) | `TotalInvestValue` |
+| `VeqVolumeTransacoesMensaisTotal` | $\mathbb{R}$ | Mediana mensal do volume total; decimal (14, 2) | `MonthlyTransactedValue` |
+| `VeqIncidenciaCompra` | $\{0, 1\}$ | Lógico: movimento em `MTB_EFETIVO_MENSAL` no mês de referência | `PurchaseIncidence` |
+| `VfpIncidenciaCompraUso` | $\{0, 1\}$ | Lógico: compra em `TRANSACOES` no mês de referência | `MobileUseIncidence` |
+| `VeqCreditoIncidencia` | $\{0, 1\}$ | Lógico: saldo de crédito diferente de zero no mês de referência | `CreditPurchaseIncidence` |
+| `VeqCaptacaoIncidencia` | $\{0, 1\}$ | Lógico: saldo de captação diferente de zero no mês de referência | `InvestmentIncidence` |
+| `VeqQtdTransacoesMensaisUnica` | $\mathbb{Z}_{\ge 0}$ | Número de registros de movimento no mês de referência; inteiro | `MonthlyTransactions` |
+| `VeqRecenciaCompra` | $\mathbb{Z}_{\ge 0}$ | Meses desde o último movimento; inteiro | `PurchaseRecency` |
+| `VeqCreditoRecencia` | $\mathbb{Z}_{\ge 0}$ | Meses desde a última incidência de crédito; inteiro | `RecentCreditPurchase` |
+| `VeqCaptacaoRecencia` | $\mathbb{Z}_{\ge 0}$ | Meses desde a última incidência de captação; inteiro | `RecentInvestments` |
+| `VfpRecenciaCompraUso` | $\mathbb{Z}_{\ge 0}$ | Meses desde a última compra; inteiro | `RecentMobileUse` |
+| `VeqCreditoQtdReducao` | $\mathbb{Z}_{\ge 0}$ | Meses consecutivos de redução do saldo de crédito; inteiro | `TerminatedCredits` |
+| `VeqCaptacaoQtdReducao` | $\mathbb{Z}_{\ge 0}$ | Meses consecutivos de redução do saldo de captação; inteiro | `TerminatedInvestments` |
+| `VeqFreqMensalAcumulada` | $\mathbb{Z}_{\ge 0}$ | Meses acumulados com movimento | `PurchaseFreq` |
+| `VeqFreqMensalAcumuladaRelativa` | $\mathbb{R}_{\ge 0}$ | Fração dos meses da série com movimento; decimal (7, 6) | `RelPurchaseFreq` |
+| `VeqFreqMensalAcumuladaCredito` | $\mathbb{Z}_{\ge 0}$ | Meses acumulados com incidência de crédito | — |
+| `VeqFreqMensalAcumuladaCreditoRelativa` | $\mathbb{R}_{\ge 0}$ | Fração dos meses com incidência de crédito | — |
+| `VeqFreqMensalAcumuladaCaptacao` | $\mathbb{Z}_{\ge 0}$ | Meses acumulados com incidência de captação | — |
+| `VeqFreqMensalAcumuladaCaptacaoRelativa` | $\mathbb{R}_{\ge 0}$ | Fração dos meses com incidência de captação | — |
+| `VeqFreqMensalAcumuladaCompraUso` | $\mathbb{Z}_{\ge 0}$ | Meses acumulados com compra | — |
+| `VeqFreqMensalAcumuladaCompraUsoRelativa` | $\mathbb{R}_{\ge 0}$ | Fração dos meses com compra | — |
+
+### RISCO_CLIENTE {#sec-lineage-risco-cliente .unnumbered}
+
+*Gerar a Linhagem de Features de Risco e Limites do Cliente.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VegLimiteCalculado` | $\mathbb{R}_{\ge 0}$ | Mediana mensal de `LIMITE_CALCULADO`; decimal (12, 2) | `AdjBankCreditLimit` |
+| `VegLimiteFinal` | $\mathbb{R}_{\ge 0}$ | Mediana mensal de `LIMITE_FINAL`; decimal (12, 2) | `BankTotalLimit` |
+| `VegLimiteMaximo` | $\mathbb{R}_{\ge 0}$ | Mediana mensal de `LIMITE_MAXIMO`; decimal (12, 2) | `MaxBankLimit` |
+| `VegLimiteCartao` | $\mathbb{R}_{\ge 0}$ | Mediana mensal de `LIMITE_CARTAO`; decimal (12, 2) | `BankCardLimit` |
+| `VegClassificacaoRisco` | $\{1, \ldots, 12\}$ | Classificação de risco no mês de referência; texto de dois caracteres | `CreditScore` |
+| `VegTotScore` | $\mathbb{R}_{\ge 0}$ | Score total do cliente no mês de referência; decimal (2, 2) | `ContCreditScore` |
+| `VegPerfilCliente` | $\{1001, \ldots, 2999\}$ | Código do perfil do cliente; texto de quatro caracteres | `ProfProfile` |
+| `VegFuncPublico` | $\{0, 1\}$ | Lógico: perfil de funcionalismo público ou do Banrisul | `CivilServant` |
+| `VegTemCredito` | $\{0, 1\}$ | Lógico: `IND_TEM_CREDITO == "S"`; nulo quando o indicador é nulo | `HasCredit` |
+
+### SEGMENTO_PGC_BDQ {#sec-lineage-segmento-pgc-bdq .unnumbered}
+
+*Gerar a Linhagem de Features de Segmento PGC.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `Segmento` | $\{\texttt{AFI\_Tomador\_Superior}, \texttt{AFI\_Tomador}, \texttt{AFI\_Ambos}, \texttt{AFI\_Investidor}, \texttt{AFI\_Neutro}, \texttt{PER\_Tomador\_Superior}, \texttt{PER\_Tomador}, \texttt{PER\_Ambos}, \texttt{PER\_Investidor}, \texttt{PER\_Neutro}, \texttt{VAR\_Tomador\_Superior}, \texttt{VAR\_Tomador}, \texttt{VAR\_Ambos}, \texttt{VAR\_Investidor}, \texttt{VAR\_Neutro}\}$ | Descrição do segmento PGC com underline no lugar de espaços; texto de até 22 caracteres | `CustSegB` |
+
+### SHARE_WALLET {#sec-lineage-share-wallet .unnumbered}
+
+*Gerar a Linhagem de Features de Participação na Carteira de Crédito.* Aggregation windows: snapshot.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `Montante_BAN` | $\mathbb{R}_{\ge 0}$ | Soma dos montantes no Banrisul em todos os grupos | — |
+| `Montante_SFN` | $\mathbb{R}_{\ge 0}$ | Soma dos montantes no SFN em todos os grupos | — |
+| `ShareOfWallet_GERAL` | $\mathbb{R}_{\ge 0}$ | Participação geral do Banrisul, pela fórmula de detalhes | `WalletShare_Total` |
+| `QtdOperacoesSFN` | $\mathbb{Z}_{\ge 0}$ | Quantidade de operações no SFN; inteiro de quatro dígitos | — |
+| `QtdInstituicoesSFN` | $\mathbb{Z}_{\ge 0}$ | Quantidade de instituições financeiras no SFN; inteiro de quatro dígitos | — |
+| `QtdInstituicoesOUTRAS` | $\mathbb{Z}_{\ge 0}$ | $\max(\mathrm{QtdInstituicoesSFN} - 1, 0)$; inteiro de quatro dígitos | — |
+
+### SLD_CONTA_CORR_POUP {#sec-lineage-sld-conta-corr-poup .unnumbered}
+
+*Gerar a Linhagem de Features de Saldos em Conta Corrente e Poupança.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VeqSaldoVeqSaldoContaCorrente` | $\mathbb{R}_{\ge 0}$ | Mediana mensal da soma dos saldos em depósito à vista; decimal (10, 2) | — |
+| `VeqSaldoVeqSaldoPoupanca` | $\mathbb{R}_{\ge 0}$ | Mediana mensal da soma dos saldos em poupança; decimal (10, 2) | — |
+
+### TOMADOR_CREDITO {#sec-lineage-tomador-credito .unnumbered}
+
+*Gerar a Linhagem de Features de Crédito Tomado.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VelCreditoTomadoSFN_Ori` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do crédito tomado no SFN, sem imputação; decimal (12, 2) | `TotalNatSysCredit` |
+| `CreditoTomadoSFN` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do crédito no SFN, com imputação pelo valor do Banrisul; decimal (12, 2) | `NationalCredit` |
+| `VekCreditoTomadoBanrisul_Ori` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do crédito tomado no Banrisul, sem imputação; decimal (12, 2) | `TotalUnpaidCredit` |
+| `CreditoTomadoBanrisul` | $\mathbb{R}_{\ge 0}$ | Mediana mensal do crédito no Banrisul, com zero para meses ausentes; decimal (12, 2) | `TotalBankCredit` |
+| `RazaoCreditoTomado` | $\mathbb{R}_{\ge 0}$ | Mediana mensal da razão Banrisul sobre SFN, limitada a 1; decimal (7, 6) | `CreditRatio` |
+
+### USO_DIGITAL {#sec-lineage-uso-digital .unnumbered}
+
+*Gerar a Linhagem de Features de Uso de Canais Digitais.* Aggregation windows: snapshot, summary window.
+
+| Feature | Domínio | Descrição | Nome no estudo |
+|:---|:---|:---|:---|
+| `VfpQtdDigitalFinanceiro` | $\mathbb{Z}_{\ge 0}$ | Mediana mensal da quantidade de transações financeiras; inteiro de quatro dígitos | `MobileTransactions` |
+| `VfpQtdDigitalConsulta` | $\mathbb{Z}_{\ge 0}$ | Mediana mensal da quantidade de consultas; inteiro de quatro dígitos | `MobileInteractions` |

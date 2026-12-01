@@ -1,12 +1,14 @@
-# predictive.factory · documentação
+# Predictive Factory · Technical Guide
 
 ![R](images/badges/lang-r.svg) ![C++](images/badges/lang-cpp.svg) ![Fortran](images/badges/lang-fortran.svg)
 ![Quarto](images/badges/lang-quarto.svg) ![AVX-512](images/badges/tec-avx512.svg)
 ![Intel oneAPI](images/badges/tec-oneapi.svg) ![oneMKL](images/badges/tec-mkl.svg)
 ![DuckDB](images/badges/tec-duckdb.svg) ![Oracle Database](images/badges/tec-oracle.svg)
 
-Livro Quarto da Fábrica Preditiva, com tema claro e escuro, busca, componentes interativos e
-exportação PDF. Funciona **100% offline**: depois de renderizar, basta abrir `_book/index.html`
+Technical Guide da Predictive Factory, em Quarto, com tema claro e escuro, busca, componentes
+interativos e exportação PDF. O guia é a especificação da implementação: o código descrito está em
+`sandbox/`, com as pastas irmãs do servidor (`gpc.gerais`, `gpc.templates`,
+`gpc.predictive.factory` e as learning tasks `gpc.predictive.*`). Funciona **100% offline**: depois de renderizar, basta abrir `_book/index.html`
 com dois cliques, sem servidor local e sem internet. d3, Observable Plot e Font Awesome ficam em
 `recursos/`; as fórmulas usam MathML, nativo do navegador.
 
@@ -16,14 +18,17 @@ Requisitos: Quarto CLI 1.5 ou posterior no PATH e R. Para o PDF: XeLaTeX, `fvext
 
 ```r
 # RStudio Server, na raiz deste projeto
-Sys.setenv(PF_PROJETO = "../predictive.factory")  # pasta do projeto com Funcoes/*.R
+Sys.setenv(PF_PROJETO = "sandbox/gpc.predictive.factory")  # pasta com Funcoes/*.R
 source("build.R", encoding = "UTF-8")              # funções + livro em _book/
 source("buildPdf.R", encoding = "UTF-8")           # PDF em ebook_pdf.pdf
 ```
 
 ```bash
 # Terminal
-Rscript scripts/funcoes.R ../predictive.factory
+Rscript scripts/funcoes.R sandbox/gpc.predictive.factory
+python3 scripts/features-catalogo.py   # catálogo de features (implementacao/_features-catalogo.qmd)
+Rscript scripts/json-viewer.R          # visualizador de contratos (widgets/json_viewer.html)
+bash scripts/diagramas.sh              # diagramas Mermaid 12 em SVG (images/diagramas/)
 quarto render                      # livro em _book/
 quarto render ebook_pdf.qmd        # PDF
 ```
@@ -39,11 +44,15 @@ JavaScript do livro, para que a busca funcione em `file://`.
 | `index.qmd` | Página inicial com cartões de navegação |
 | `prefacio.qmd` | Prefácio (projeto UFRGS e Banrisul) |
 | `introducao/` | Introdução |
-| `fundamentos/` | Parte Fundamentos, teoria e métodos: Padrões, normas e conceitos |
-| `implementacao/` | Parte Implementação: Execução e Resultados |
-| `referencia/` | Parte Implementação: Referência de funções (`index.qmd`, `ordem-pipeline.csv`) |
-| `referencia/funcoes/` | Páginas `.qmd` geradas pela `RenderRoxygenToQuarto`, uma por função |
-| `apendices/` | Apêndices: Referências, Glossário, Recursos interativos (catálogo dos componentes) e TODO (pendências) |
+| `fundamentos/` | Parte Fundamentos: Padrões, normas e conceitos; Teoria e métodos |
+| `implementacao/` | Parte Implementação: Arquitetura, Features e Modeling |
+| `referencia/` | Parte Implementação: Referências (`index.qmd`, `ordem-pipeline.csv`) |
+| `referencia/funcoes/` | Páginas `.qmd` geradas pela `RenderRoxygenToQuarto`, uma por função da Predictive Factory |
+| `referencia/learning-tasks/` | Páginas das funções de cada learning task |
+| `apendices/` | Apêndices: Bibliografia, Glossário e TODO (pendências) |
+| `sandbox/` | Código especificado pelo guia, nas pastas irmãs do servidor |
+| `diagramas/` | Fontes Mermaid 12 (ishikawa e treeView) e configuração do Mermaid CLI |
+| `dados/features-estudo.csv` | Nomes das features no estudo de referência, extraídos da análise descritiva |
 | `glossario.yaml` | Cadastro único dos termos do glossário |
 | `_extensions/glossario/` | Filtro do glossário: marcação no texto, dicas e geração do apêndice |
 | `_interativos/` | Um arquivo por componente interativo, usado com `include` nos capítulos |
@@ -52,6 +61,9 @@ JavaScript do livro, para que a busca funcione em `file://`.
 | `ebook_pdf.qmd` | Ordem dos capítulos no PDF |
 | `estilo/` | Temas claro e escuro (SCSS) e estilos comuns (`pf.css`) |
 | `scripts/funcoes.R` | Gera as páginas de funções e os índices na ordem do pipeline |
+| `scripts/features-catalogo.py` | Gera o catálogo de features por lineage |
+| `scripts/json-viewer.R` | Gera o visualizador de contratos a partir de `sandbox/.../sources` |
+| `scripts/diagramas.sh` | Renderiza `diagramas/*.mmd` em SVG com o Mermaid CLI |
 | `scripts/busca-offline.R` | Habilita a busca em `file://` após a renderização |
 | `referencias.bib`, `abnt.csl` | Bibliografia única do livro e estilo ABNT |
 
@@ -61,7 +73,7 @@ As páginas ficam em `referencia/funcoes/` e são geradas pela função `RenderR
 projeto predictive.factory. O caminho mais simples é:
 
 ```bash
-Rscript scripts/funcoes.R ../predictive.factory
+Rscript scripts/funcoes.R sandbox/gpc.predictive.factory
 ```
 
 O script carrega `Funcoes/RenderRoxygenToQuarto.R` do projeto, gera um `.qmd` por função em
@@ -70,7 +82,9 @@ O script carrega `Funcoes/RenderRoxygenToQuarto.R` do projeto, gera um `.qmd` po
 - monta o índice da Referência de funções na ordem do pipeline, conforme `referencia/ordem-pipeline.csv`;
   as funções sem uso ficam na seção **Fora do pipeline**;
 - atualiza a lista de páginas no `_quarto.yml` (entre os marcadores `# >>> funcoes` e `# <<< funcoes`);
-- gera `_referencia-pdf.qmd` para o PDF.
+- gera `_referencia-pdf.qmd` para o PDF;
+- gera as páginas das learning tasks (pastas `gpc.predictive.*` irmãs do projeto) em
+  `referencia/learning-tasks/<task>/`.
 
 Também é possível rodar a `RenderRoxygenToQuarto` direto no projeto, com
 `pathOutputQmd = "<este repositório>/referencia/funcoes"`, e depois `Rscript scripts/funcoes.R`
@@ -131,7 +145,27 @@ Cada componente tem um arquivo em `_interativos/` e entra no capítulo com uma l
 {{< include ../_interativos/roc-auc.qmd >}}
 ```
 
-O apêndice **Recursos interativos** mostra todos eles (somente no site).
+Os arquivos de `_interativos/` contêm um `iframe` que aponta para uma página em `widgets/`; no
+PDF, o `iframe` é trocado por um aviso de texto. As páginas de `widgets/` usam apenas
+JavaScript clássico (`<script src>`), aceito pelo navegador em `file://`; por isso não há
+Observable JS nem módulos ES. A altura de cada `iframe` é ajustada por
+`recursos/ajuste-iframes.html`: o `id` do `iframe` deve ser `frame-<id>` e o widget deve chamar
+`PF.autoResize('<id>')`. Para criar um componente, copie `widgets/sampling_strategy.html` e um
+arquivo de `_interativos/` e troque o `id`, o título e o caminho.
+
+| Componente | Capítulo |
+|---|---|
+| `split-treino-teste`, `validacao-cruzada`, `roc-auc`, `pr-auc`, `plot-escores`, `formattable` | Teoria e métodos |
+| `sby-conceptual`, `sby-avx512`, `gb-playground`, `supertree` | Teoria e métodos |
+| `sampling-strategy` | Features |
+| `json-viewer`, `contract-dag` | Arquitetura |
+
+## Diagramas
+
+Os diagramas ficam no próprio capítulo, em blocos `{mermaid}`, com o Mermaid embarcado no
+Quarto. Os tipos que ele ainda não suporta (`ishikawa-beta` e `treeView-beta`, do Mermaid 12)
+ficam em `diagramas/*.mmd` e são convertidos em SVG por `scripts/diagramas.sh`, que usa o
+Mermaid CLI e um Chrome local (`diagramas/puppeteer.json`).
 
 ## Shields
 

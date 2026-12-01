@@ -1,0 +1,250 @@
+{
+  "$schema": "urn:predictive-factory:schemas:artifact-contract:compound:v2",
+  "$id": "urn:predictive-factory:schemas:artifact-contract:select-features-filter:v1",
+  "title": "select_features_filter_contract",
+  "description": "Contrato de artefato do resultado da feature selection por filtros: listas de features numéricas e categorias mantidas, limiares dos filtros e SQL de projeção com one-hot encoding, gerado por SelectFeatures() e reaplicado na predição por PrepareDataPredict().",
+  "charset_and_language": {
+    "encoding": "UTF-8",
+    "document_language": "pt_BR",
+    "terminology_language": "en_US",
+    "rule": "O documento é codificado em UTF-8 e redigido em pt_BR, mantendo os termos técnicos preferenciais e verbetes do vocabulário em en_US conforme a organização do conhecimento do projeto."
+  },
+  "naming_convention": {
+    "own_keys_case": "snake_case",
+    "rule": "Todas as chaves próprias do contrato utilizam snake_case; chaves exigidas por padrões externos mantêm sua grafia literal."
+  },
+  "editorial_style": {
+    "tone": [
+      "formal",
+      "impersonal",
+      "technical",
+      "didactic"
+    ],
+    "rule": "A redação textual e descritiva do contrato e de sua documentação associada mantém registro formal, impessoal, técnico e didático."
+  },
+  "normative_and_scientific_alignment": {
+    "alignment_purpose": "international_standards_and_scientific_literature_alignment",
+    "standards_and_specifications": [
+      {
+        "code": "ISO/IEC 11179-3:2023",
+        "title": "Information technology — Metadata registries (MDR) — Part 3: Metamodel for registry common facilities",
+        "issuer": "ISO/IEC JTC 1/SC 32",
+        "domain_role": "metadata_registry_and_naming",
+        "uri": "https://www.iso.org/standard/78915.html"
+      },
+      {
+        "code": "ISO/IEC 23053:2022",
+        "title": "Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML)",
+        "issuer": "ISO/IEC JTC 1/SC 42",
+        "domain_role": "ai_and_ml_lifecycle",
+        "uri": "https://www.iso.org/standard/74438.html"
+      }
+    ],
+    "knowledge_organization_layers": {
+      "conceptual_layer": {
+        "bfo_entity_category": "continuant_information_artifact",
+        "skos_concept_scheme": "urn:predictive-factory:skos:feature-selection",
+        "taxonomy_path": [
+          "predictive_model",
+          "binary_classification",
+          "feature_selection"
+        ]
+      },
+      "terminological_layer": {
+        "preferred_term": "filter_feature_selection",
+        "controlled_vocabulary_ref": "urn:predictive-factory:vocab:feature-selection",
+        "glossary_entry_id": "select_features_filter"
+      },
+      "implementation_layer": {
+        "nomenclature_convention": "snake_case_contract_and_uppercase_sql_identifiers",
+        "data_dictionary_ref": "urn:predictive-factory:dd:select-features-filter",
+        "data_catalog_ref": "urn:predictive-factory:dc:ml-library-method"
+      }
+    },
+    "scientific_references": [
+      {
+        "citation_key": "brito2024",
+        "authors": "Brito, J. B. G. et al.",
+        "year": 2024,
+        "title": "A Framework to Improve Churn Prediction Performance in Retail Banking",
+        "venue_or_doi": "https://doi.org/10.1186/s40854-023-00558-3"
+      },
+      {
+        "citation_key": "guyon2003",
+        "authors": "Guyon, I.; Elisseeff, A.",
+        "year": 2003,
+        "title": "An Introduction to Variable and Feature Selection",
+        "venue_or_doi": "https://www.jmlr.org/papers/v3/guyon03a.html"
+      },
+      {
+        "citation_key": "kuhn2019",
+        "authors": "Kuhn, M.; Johnson, K.",
+        "year": 2019,
+        "title": "Feature Engineering and Selection: A Practical Approach for Predictive Models",
+        "venue_or_doi": "https://www.feat.engineering/"
+      }
+    ]
+  },
+  "contract_identity": {
+    "contract_id": "019ad420-0000-7000-8000-000000000010",
+    "contract_version": "1.0.0",
+    "artifact_id": "019ad420-0000-7000-8000-000000000110",
+    "artifact_version": "1.0.0",
+    "artifact_kind": "feature_selection",
+    "created_at": "2026-11-30T01:29:00-03:00",
+    "dcat_distribution": {
+      "media_type": "application/json",
+      "storage_format": "JSON",
+      "uri_or_table": "urn:predictive-factory:artifacts:select_features_filter"
+    }
+  },
+  "governance_dama": {
+    "business_and_semantic_metadata": {
+      "domain_name": "predictive_analytics",
+      "function_family": "Feature Selection",
+      "iso11179_data_element_concept": "selected_feature_list",
+      "semantic_description": "Resultado de SelectFeatures() sobre o treino (SPLIT_ROLE = 'TRAIN') de im.DATA_MODEL: features numéricas e categorias mantidas pelos filtros ZERO_VARIANCE_FILTER e NEAR_ZERO_VARIANCE_FILTER (em SQL no DuckDB) e CORRELATION_FILTER (no R), os limiares usados e o SQL de projeção com o one-hot encoding, reaplicado por PrepareDataPredict() na predição."
+    },
+    "technical_metadata": {
+      "serialization_standard": "JSON Schema Draft 2020-12",
+      "encoding": "UTF-8",
+      "physical_schema_ref": "urn:predictive-factory:schemas:artifact-contract:select-features-filter:v1",
+      "storage_engine": "R / Oracle / DuckDB"
+    },
+    "operational_metadata": {
+      "pipeline_orchestrator": "targets",
+      "node_name": "select_features_filter",
+      "lifecycle_stage_iso5338": "feature_engineering"
+    }
+  },
+  "generating_tool": {
+    "tool_name": "sbyops",
+    "tool_ecosystem": "R",
+    "tool_version": "runtime",
+    "generation_role": "feature_generation",
+    "citation_extraction_command": "citation(\"sbyops\")",
+    "bibtex_json": [
+      {
+        "entry_type": "Manual",
+        "citation_key": "sbyops",
+        "fields": {
+          "title": "sbyops: operações numéricas de alto desempenho do projeto",
+          "author": "João Batista Gonçalves de Brito"
+        }
+      }
+    ]
+  },
+  "ml_library_method_references": [
+    {
+      "id_ml_library_method": 8,
+      "method_name": "ZERO_VARIANCE_FILTER",
+      "method_role": "feature_selection"
+    },
+    {
+      "id_ml_library_method": 9,
+      "method_name": "NEAR_ZERO_VARIANCE_FILTER",
+      "method_role": "feature_selection"
+    },
+    {
+      "id_ml_library_method": 10,
+      "method_name": "CORRELATION_FILTER",
+      "method_role": "feature_selection"
+    }
+  ],
+  "artifact_payload_contract": {
+    "payload_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "required": [
+        "numeric_features",
+        "categorical_features",
+        "filters",
+        "projection_sql",
+        "feature_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "numeric_features": {
+          "description": "Features numéricas e lógicas mantidas, na ordem da matriz do modelo.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "categorical_features": {
+          "description": "Features categóricas mantidas e suas categorias, fixadas no treino; cada categoria vira uma coluna 0/1 <FEATURE>_<CATEGORIA>.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "filters": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "id_ml_library_method",
+              "method_name",
+              "threshold",
+              "removed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id_ml_library_method": {
+                "type": "integer",
+                "enum": [
+                  8,
+                  9,
+                  10
+                ],
+                "description": "Identificador do método em ML_LIBRARY_METHOD."
+              },
+              "method_name": {
+                "type": "string",
+                "enum": [
+                  "ZERO_VARIANCE_FILTER",
+                  "NEAR_ZERO_VARIANCE_FILTER",
+                  "CORRELATION_FILTER"
+                ]
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Limiar do filtro (frequência da moda ou correlação absoluta); nulo para variância zero."
+              },
+              "removed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Features ou categorias removidas pelo filtro."
+              }
+            }
+          }
+        },
+        "projection_sql": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SELECT aplicado a im.DATA_MODEL ou à base de predição, com imputação, colunas mantidas e one-hot (CASE WHEN por categoria)."
+        },
+        "feature_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Número de colunas da matriz do modelo após o one-hot."
+        }
+      }
+    },
+    "payload_location": {
+      "mode": "embedded"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+---
+title: "ConvertTuneHistoryXGBoost"
+subtitle: "Converter o Histórico da Busca Bayesiana para o Contrato de Tuning"
+---
+
+## Uso
+
+```r
+ConvertTuneHistoryXGBoost(history, params, nrounds = 2000L)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Converte o histórico de `rBayesianOptimization::BayesianOptimization()`, expresso nas
+escalas transformadas da busca, em candidatos com os nomes e as escalas nativas do
+XGBoost, no formato do artefato `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `history` | Data frame `History` devolvido por `BayesianOptimization()`. |
+| `params` | Lista de parâmetros de `TuneModel()`, com `reg_alpha` e `max_delta_step`. |
+| `nrounds` | Inteiro com o limite de rodadas do tuning (padrão: `2000L`). |
+
+## Detalhes
+
+| Coluna do histórico | Campo do contrato | Conversão |
+|---|---|---|
+| `Round` | `candidate_id` | |
+| `learning_rate_log10` | `eta` | $10^u$ |
+| `max_depth` | `max_depth` | arredondamento |
+| `min_child_weight_log2` | `min_child_weight` | $2^u$ |
+| `subsample` | `subsample` | |
+| `colsample_bytree` | `colsample_bytree` | |
+| `min_split_loss_log1p` | `gamma` | $e^u - 1$ |
+| `reg_lambda_log2` | `lambda` | $2^u$ |
+| `Value` | `score` | AUC-PR média dos folds |
+
+`alpha` e `max_delta_step` são os valores fixos de `params`; `scale_pos_weight` é 1,
+pois o peso dos positivos é aplicado por observação (`BuildXGBoostDMatrix()`);
+`nrounds` é o limite de rodadas do tuning, com early stopping.
+
+O histórico convertido alimenta a view
+`VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, lida por
+`TuneModelInitialGrid()` nas execuções seguintes.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Retorno
+
+Data frame com um candidato por linha, nos campos do contrato.
+
+## Exemplos
+
+```r
+ConvertTuneHistoryXGBoost(hyperParams$History, params)
+```
+
+## Família
+
+**Hyperparameter Tuning**
+
+- [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
+- [TuneModel](TuneModel.qmd)
+- [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
+- [TuneModelEvaluateFoldsAdapter](TuneModelEvaluateFoldsAdapter.qmd)
+- [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
+- [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
+- [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
+- [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
+
+## Ver também
+
+- [TuneModel](TuneModel.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
+
+## Referências
+
+XGBoost Parameters.
+<https://xgboost.readthedocs.io/en/stable/parameter.html>
+
+---
+
+*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

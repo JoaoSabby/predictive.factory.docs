@@ -1,0 +1,126 @@
+#' @title Recuperar a Grade Inicial do Hyperparameter Tuning
+#'
+#' @usage
+#' TuneModelInitialGrid(
+#'   targetModel,
+#'   dataReferencia,
+#'   predictionHorizon,
+#'   summaryWindow,
+#'   landmarkWindow
+#' )
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#'
+#' Lê os candidatos avaliados no tuning do mesmo contexto de modelo no mês anterior e
+#' os devolve, nas escalas da busca, como grade inicial da Bayesian optimization
+#' (`init_grid_dt`).
+#'
+#' @details
+#' O contexto é o mesmo `TARGET_MODEL`, `PREDICTION_HORIZON`, `SUMMARY_WINDOW` e
+#' `LANDMARK_WINDOW`, com `DATA_REFERENCIA` igual ao mês anterior ao da execução. A
+#' consulta usa a view `d.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, que
+#' expõe em colunas os candidatos gravados no artefato
+#' `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`.
+#'
+#' Os candidatos são convertidos para as escalas de `TuneModelBoundsXGBoost()`
+#' (\eqn{u_1 = \log_{10}\eta}, \eqn{u_2 = \log_2 w}, \eqn{u_3 = \log(1 + \gamma)},
+#' \eqn{u_4 = \log_2\lambda}) e a coluna `Value` recebe o escore já observado. Os
+#' pontos fora dos limites atuais são descartados.
+#'
+#' Encadeamento mensal: a execução de cada mês herda a busca do mês anterior. Com grade
+#' inicial, `TuneModel()` dispensa pontos aleatórios e concentra o orçamento em
+#' iterações guiadas; sem histórico (primeira execução do contexto), devolve `NULL`.
+#'
+#' ```{mermaid}
+#' flowchart LR
+#'   A["M-1: TUNE_MODEL (candidates)"] --> V[(VW_..._TUNE_MODEL_...)]
+#'   V --> G["init_grid_dt de M"]
+#'   G --> B[BayesianOptimization M]
+#'   B --> C["M: TUNE_MODEL (candidates)"]
+#'   C -.-> D["init_grid_dt de M+1"]
+#' ```
+#'
+#' @section Ciclo de Vida:
+#' Função introduzida na versão 0.1.0 do projeto como ponto de extensão e implementada
+#' na versão 0.2.0, em estágio experimental.
+#'
+#' @param targetModel Nome do target, em maiúsculas.
+#' @param dataReferencia Data de referência da execução.
+#' @param predictionHorizon Inteiro com o horizonte preditivo, em meses.
+#' @param summaryWindow Inteiro com a summary window, em meses.
+#' @param landmarkWindow Inteiro com a landmark window, em meses.
+#'
+#' @returns Data frame com as colunas de `TuneModelBoundsXGBoost()` e `Value`, ou `NULL`
+#'   quando não há histórico.
+#'
+#' @family Hyperparameter Tuning
+#'
+#' @seealso \code{\link{TuneModel}}, \code{\link{ConvertTuneHistoryXGBoost}},
+#'   \code{\link{DeleteModelRun}}
+#'
+#' @references
+#' Feurer, M., Springenberg, J. T., & Hutter, F. (2015). Initializing Bayesian
+#' Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
+#' \url{https://doi.org/10.1609/aaai.v29i1.9354}
+#'
+#' @examples
+#' \dontrun{
+#' TuneModelInitialGrid("OF_INFLOW_AUTHORISED", as.Date("2026-10-01"), 3L, 6L, 36L)
+#' }
+#'
+#' @importFrom DBI dbGetQuery
+#' @importFrom lubridate floor_date %m-%
+#'
+#' @export
+TuneModelInitialGrid <- function(
+    targetModel,
+    dataReferencia,
+    predictionHorizon,
+    summaryWindow,
+    landmarkWindow
+){
+  ## Candidatos do mes anterior
+  # Mesmo contexto de modelo
+  dataAnterior <- lubridate::floor_date(as.Date(dataReferencia), unit = "month") %m-% months(1L)
+  candidatos <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "
+      SELECT
+        COLSAMPLE_BYTREE AS colsample_bytree,
+        log10(ETA) AS learning_rate_log10,
+        MAX_DEPTH AS max_depth,
+        log2(MIN_CHILD_WEIGHT) AS min_child_weight_log2,
+        ln(1 + GAMMA) AS min_split_loss_log1p,
+        SUBSAMPLE AS subsample,
+        log2(LAMBDA) AS reg_lambda_log2,
+        SCORE AS Value
+      FROM d.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC
+      WHERE TARGET_MODEL = ? AND PREDICTION_HORIZON = ? AND SUMMARY_WINDOW = ?
+        AND LANDMARK_WINDOW = ? AND DATA_REFERENCIA = ?
+    ",
+    params = list(toupper(targetModel), as.integer(predictionHorizon), as.integer(summaryWindow), as.integer(landmarkWindow), dataAnterior)
+  )
+  if(nrow(candidatos) == 0L){
+    return(NULL)
+  }
+
+  ## Candidatos dentro dos limites atuais
+  # Descarta pontos fora do espaco de busca
+  limites <- TuneModelBoundsXGBoost()
+  dentro <- rep(TRUE, nrow(candidatos))
+  for(parametro in names(limites)){
+    dentro <- dentro & candidatos[[parametro]] >= min(limites[[parametro]]) & candidatos[[parametro]] <= max(limites[[parametro]])
+  }
+  candidatos <- candidatos[dentro, c(names(limites), "Value"), drop = FALSE]
+  if(nrow(candidatos) == 0L){
+    return(NULL)
+  }
+
+  ## Retorno
+  # Retorna a grade inicial
+  return(candidatos)
+}
+####
+## Fim
+#

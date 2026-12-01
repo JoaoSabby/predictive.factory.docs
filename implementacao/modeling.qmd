@@ -1,0 +1,257 @@
+# Modeling {#sec-modeling}
+
+<!-- Preparacao em SQL, fluxo do targets, hiperparametros, encadeamento do tuning e
+     tabelas ML_MODEL_*. -->
+
+A modelagem transforma os dados históricos de uma learning task em um modelo XGBoost
+avaliado e em predições para o mês seguinte. A preparação ocorre em SQL no DuckDB em
+memória, sem trazer a base ao R; o R recebe, por Arrow, apenas as matrizes de cada etapa
+do XGBoost.
+
+## Preparação em SQL {#sec-preparacao-sql}
+
+A preparação tem quatro passos, cada um com uma função e uma tabela no catálogo `im`
+(@tbl-preparacao).
+
+: Passos da preparação dos dados de modelagem {#tbl-preparacao tbl-colwidths="[24,22,54]"}
+
+| Função | Resultado | O que faz |
+|:---|:---|:---|
+| `ConsolidateHistoricalData()` | `im.HISTORICAL_DATA` | Une a feature store de treino ao target da learning task (`bulk`) |
+| `PreprocessFeatures()` | `im.DATA_MODEL` | Missing values imputation, por tipo de coluna |
+| `ResampleDataModel()` | `im.SPLIT_SET` | Papel na divisão (`SPLIT_ROLE`) e fold (`FOLD_ID`) de cada cliente |
+| `SelectFeatures()` | artefato `SELECT_FEATURES_FILTER` | Filtros de variância em SQL, correlação no R e projeção SQL com one-hot |
+
+### Missing values imputation
+
+`BuildImputationSelect()` lê os tipos das colunas em `duckdb_columns()` e monta uma
+expressão por coluna: `COALESCE(x, 0)` para inteiros, `ROUND(COALESCE(x, 0), 6)` para
+decimais, `COALESCE(CAST(x AS INTEGER), 0)` para lógicos e `COALESCE(x, 'NA')` para
+texto. Na maioria das features, a ausência indica que não houve o evento, e o zero é o
+valor de domínio correto; em uma feature categórica, a ausência vira a categoria `'NA'`,
+que passa pelos mesmos filtros que as demais. A mesma função é usada na predição
+(`PrepareDataPredict()`).
+
+### Divisão da amostra {#sec-split}
+
+`ResampleDataModel()` atribui a cada cliente um papel e um fold de forma estratificada
+pelo TARGET e determinística: a ordem dentro de cada classe é dada por
+
+$$
+h(c) = \operatorname{md5}\left(\texttt{SEQUENCIA\_CLIENTE}_c \,\|\, \texttt{'|'} \,\|\, 42\right),
+$$
+
+e não por um gerador de números pseudoaleatórios. O mesmo cliente recebe sempre o mesmo
+papel, em qualquer execução, servidor ou versão de pacote. Em cada classe, os primeiros
+10% por $h$ formam o [holdout]{.gl} (`TEST`); entre os demais, 20% formam a porção de
+[early stopping]{.gl} (`VALID`) e o restante a porção de ajuste (`TRAIN`); `FOLD_ID`
+recebe $((r - 1) \bmod 5) + 1$, em que $r$ é a posição entre os não holdout. A
+@fig-split mostra as proporções.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-split
+%%| fig-cap: "Divisão da amostra em im.SPLIT_SET (proporções sobre o total)"
+sankey-beta
+DATA_MODEL,TEST holdout,10
+DATA_MODEL,Nao holdout,90
+Nao holdout,TRAIN ajuste,72
+Nao holdout,VALID early stopping,18
+TRAIN ajuste,Folds 1 a 5,72
+VALID early stopping,Folds 1 a 5,18
+```
+
+: Uso de cada porção {#tbl-split tbl-colwidths="[16,84]"}
+
+| Papel | Uso |
+|:---|:---|
+| `TRAIN` | Ajuste do XGBoost no tuning (folds diferentes do avaliado) e no modelo final; recebe o imbalanced data treatment |
+| `VALID` | Early stopping do XGBoost, no tuning e no modelo final, com a distribuição original das classes |
+| `TEST` | Avaliação final; nunca participa da feature selection, do tuning nem do ajuste |
+
+Como `FOLD_ID` é atribuído pela posição cíclica, cada fold recebe a mesma proporção de
+`TRAIN`, de `VALID` e de positivos. No fold $j$ do tuning, o ajuste usa `TRAIN` com
+`FOLD_ID` $\neq j$, o early stopping usa `VALID` com `FOLD_ID` $\neq j$ e a avaliação usa
+os não holdout com `FOLD_ID` $= j$.
+
+### Feature selection
+
+`SelectFeatures()` trata cada categoria de uma feature categórica como uma coluna
+indicadora e aplica três filtros na porção não holdout:
+
+1. **Zero variance**, em SQL: remove colunas com um único valor.
+1. **Near-zero variance**, em SQL: remove colunas em que a frequência relativa da moda é
+    de 99,5% ou mais; para uma indicadora com proporção $p$ de uns, a frequência da moda
+    é $\max(p, 1 - p)$.
+1. **Correlation**, no R: lê por Arrow apenas as colunas sobreviventes e, em cada par
+    com $|\rho| \ge 0{,}995$, mantém uma (`sbyops::sby_select_correlation()`).
+
+Os dois primeiros filtros usam `UNPIVOT` e contagem por valor no DuckDB, sem trazer
+dados ao R. O resultado é o artefato `SELECT_FEATURES_FILTER`, com as features numéricas,
+as categorias mantidas por feature, as colunas removidas por filtro e a projeção SQL que
+gera a matriz do modelo:
+
+```sql
+"TotalCreditValue" AS "TotalCreditValue",
+CASE WHEN "EstadoCivil" = 'CASADO' THEN 1 ELSE 0 END AS "EstadoCivil_CASADO",
+CASE WHEN "EstadoCivil" = 'SOLTEIRO' THEN 1 ELSE 0 END AS "EstadoCivil_SOLTEIRO"
+```
+
+A mesma projeção é usada no tuning, no ajuste, na avaliação e na predição. Uma categoria
+nova na predição resulta em zero em todas as indicadoras da feature; uma categoria do
+treino ausente na predição resulta em uma indicadora constante zero.
+
+::: {.callout-note}
+**Estimativa levemente otimista no tuning:** os filtros são aplicados uma vez sobre toda
+a porção não holdout, e não dentro de cada fold. As métricas dos folds podem ser
+ligeiramente otimistas; o holdout não participa da seleção e mantém a avaliação final
+isenta.
+:::
+
+## Fluxo do targets {#sec-fluxo-targets}
+
+A @fig-dag-modelagem mostra os nodes da modelagem, da predição e da publicação e as suas
+dependências.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-dag-modelagem
+%%| fig-cap: "Nodes da modelagem, da predição e da publicação no grafo do targets"
+flowchart TD
+  FST["featureStoreTreino"] --> HD["historicalData"]
+  TT["table_TARGET"] --> HD
+  HD --> DM["dataModel"]
+  DM --> SS["splitSet"]
+  SS --> SF["selectFeaturesFilter"]
+  SS --> HP["hyperParams"]
+  SF --> HP
+  HP --> FM["fileModel"]
+  SS --> FM
+  SF --> FM
+  FM --> PM["performanceMetrics"]
+  SS --> PM
+  SF --> PM
+  FSP["featureStorePredicao"] --> PDA["predictionData"]
+  SF --> PDA
+  PDA --> PR["predictionResults"]
+  FM --> PR
+  FGT["featureGenerationTreino"] --> MR["modelRegistry"]
+  MR --> PT["publishTarget"]
+  SS --> PT
+  MR --> PA["publishArtifacts"]
+  HP --> PA
+  FM --> PA
+  PM --> PA
+  SF --> PA
+  MR --> PP["publishPrediction"]
+  PR --> PP
+
+  classDef sql fill:#e6f6f3,stroke:#2c7a7b,color:#1d4044
+  classDef r fill:#f3ecfb,stroke:#6b46c1,color:#322659
+  classDef pub fill:#edf7ed,stroke:#2f855a,color:#1c4532
+  class HD,DM,SS,PDA sql
+  class SF,HP,FM,PM,PR r
+  class MR,PT,PA,PP pub
+```
+
+Em verde-água, os nodes executados em SQL no DuckDB; em lilás, os que usam o R e o
+XGBoost; em verde, as publicações em `im`.
+
+## Hiperparâmetros {#sec-hiperparametros}
+
+O tuning busca sete hiperparâmetros do XGBoost por Bayesian optimization, com processo
+gaussiano e aquisição por melhoria esperada [@snoek2012; @jones1998]. Os parâmetros com
+efeito multiplicativo são buscados em escala logarítmica (@tbl-limites), o que distribui
+melhor os pontos avaliados.
+
+: Espaço de busca dos hiperparâmetros (`TuneModelBoundsXGBoost()`) {#tbl-limites tbl-colwidths="[26,26,22,26]"}
+
+| Hiperparâmetro | Escala de busca | Limites | Conversão |
+|:---|:---|:---|:---|
+| `colsample_bytree` | linear | $[0{,}60;\ 1{,}0]$ | $u$ |
+| `learning_rate` ($\eta$) | $\log_{10}$ | $[0{,}015;\ 0{,}08]$ | $10^{u}$ |
+| `max_depth` | inteira | $\{3, \ldots, 10\}$ | arredondamento |
+| `min_child_weight` | $\log_2$ | $[1;\ 64]$ | $2^{u}$ |
+| `min_split_loss` ($\gamma$) | $\log(1 + \gamma)$ | $[0;\ 10]$ | $e^{u} - 1$ |
+| `reg_lambda` ($\lambda$) | $\log_2$ | $[0{,}1;\ 64]$ | $2^{u}$ |
+| `subsample` | linear | $[0{,}75;\ 1{,}0]$ | $u$ |
+
+`max_delta_step` e `reg_alpha` são fixos (opção `predy_engine_model_xgboost`). Cada
+candidato é avaliado pela média da PR-AUC nos cinco folds, com até 2.000 rodadas e early
+stopping de 50; os folds de cada candidato executam em paralelo. O modelo final usa os
+melhores hiperparâmetros, com até 6.000 rodadas, early stopping de 50 na porção `VALID`
+e peso 10 nos positivos da porção `TRAIN`.
+
+A função objetivo é `TuneModelEvaluateFoldsAdapter()`, em arquivo próprio: ela lê os
+parâmetros fixos da opção `predyTuneParams`, registrada por `TuneModel()`, converte o
+ponto da busca para a escala do XGBoost e chama a avaliação nos folds.
+
+## Encadeamento do tuning {#sec-tuning-encadeado}
+
+Cada execução grava todos os candidatos avaliados no artefato
+`TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, na escala do XGBoost
+(`ConvertTuneHistoryXGBoost()`). Na execução do mês seguinte, no mesmo contexto de
+modelo (`TARGET_MODEL`, `PREDICTION_HORIZON`, `SUMMARY_WINDOW` e `LANDMARK_WINDOW`),
+`TuneModelInitialGrid()` lê esses candidatos pela view
+`VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` e os entrega à otimização como
+grade inicial. A busca de cada mês parte do conhecimento acumulado nos meses anteriores
+[@feurer2015], e o orçamento é concentrado em iterações guiadas (@tbl-orcamento).
+
+: Orçamento da Bayesian optimization {#tbl-orcamento tbl-colwidths="[50,25,25]"}
+
+| Situação | Pontos aleatórios | Iterações guiadas |
+|:---|:---:|:---:|
+| Primeira execução do contexto (sem grade inicial) | 2 | 1 |
+| Execução com candidatos do mês anterior | 0 | 10 |
+
+A @fig-tuning-encadeado representa o encadeamento como um histórico de versões: cada mês
+é um commit que parte do anterior. Um reprocessamento, feito com `DeleteModelRun()`,
+funciona como um hotfix: exclui a última execução e a refaz, sem quebrar a cadeia. Por
+isso, apenas a última data de referência de um contexto pode ser excluída.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-tuning-encadeado
+%%| fig-cap: "Encadeamento mensal do tuning em um contexto de modelo e reprocessamento da última execução"
+gitGraph
+  commit id: "2026-07 sem grade"
+  commit id: "2026-08 grade de 07"
+  commit id: "2026-09 grade de 08" tag: "deploy"
+  branch reprocessamento
+  commit id: "DeleteModelRun 2026-09"
+  commit id: "2026-09 refeito"
+  checkout main
+  merge reprocessamento tag: "deploy"
+  commit id: "2026-10 grade de 09"
+```
+
+## Avaliação, predição e publicação {#sec-avaliacao-predicao}
+
+`EvaluateModel()` aplica o modelo à porção `TEST` e calcula PR-AUC, ROC-AUC,
+sensibilidade, especificidade e acurácia, com `Sim` como classe positiva
+[@saito2015; @fawcett2006]. Na predição, `PrepareDataPredict()` aplica à feature store
+de predição a mesma imputação e a mesma projeção do treino e grava a matriz em
+`im.PREDICTION_DATA`; `PredictModel()` confere o número de colunas com o artefato e
+calcula a probabilidade de cada cliente.
+
+`Publish_ML_MODEL_PREDICTION()` grava a probabilidade, a classe e a faixa de risco em
+`PREDICTION_DETAILS`: verde abaixo do limiar, amarela entre o limiar e a mediana das
+probabilidades acima dele, e vermelha acima da mediana (@sec-faixas-risco).
+
+## Tabelas ML_MODEL_* {#sec-tabelas-modelo}
+
+: Tabelas do modelo {#tbl-tabelas-modelo tbl-colwidths="[26,74]"}
+
+| Tabela | Colunas principais |
+|:---|:---|
+| `ML_MODEL_REGISTRY` | `ID_ML_MODEL_REGISTRY` (sequence de `d`), `DATA_REFERENCIA`, `ID_ML_FEATURE_GENERATION` (treino), `PREDICTION_HORIZON`, `TARGET_MODEL`, `ORCHESTRATOR`, `RUNTIME_LANGUAGE` |
+| `ML_MODEL_TARGET` | `SEQUENCIA_CLIENTE`, `EVENT_DATE`, `RESAMPLE_SPLIT` (`TRAIN`, `VALID`, `TEST`), `RESAMPLE_WEIGHT`, `TARGET_VALUE`, `TARGET_CLASS` |
+| `ML_MODEL_ARTIFACT` | `ID_ML_LIBRARY_ARTIFACT`, `CONTENT_HASH256`, `CONTENT_METADATA` e uma coluna de conteúdo (`CONTENT_JSON` ou `CONTENT_RAW_COMPRESS`) |
+| `ML_MODEL_PREDICTION` | `ID_ML_FEATURE_GENERATION` (predição), `SEQUENCIA_CLIENTE`, `PREDICTION_VALUE`, `PREDICTION_CLASS`, `PREDICTION_DETAILS` (JSON) |
+
+`ML_MODEL_TARGET` guarda, para cada cliente, o papel na divisão da amostra; com ele e com
+o artefato `SELECT_FEATURES_FILTER`, qualquer etapa da modelagem pode ser reproduzida a
+partir das tabelas, sem o store do `targets`.

@@ -3,7 +3,14 @@ toc: false
 number-sections: false
 ---
 
-# predictive.factory {.unnumbered}
+# Predictive Factory {.unnumbered}
+
+::: {.pf-epigrafe}
+“Comme quelqu’un pourroit dire de moy que j’ay seulement faict icy un amas de fleurs
+estrangeres, n’y ayant fourny du mien que le filet à les lier”
+
+<span class="pf-epigrafe-fonte">[@montaigne1965, p. 1055]</span>
+:::
 
 
 {{< include _capa.qmd >}}
@@ -14,11 +21,12 @@ number-sections: false
 
 ::: {.pf-resumo}
 <!-- Apresentação do projeto em um parágrafo. -->
-A Predictive Factory é o motor que transforma o framework de customer churn prediction de
-@brito2024 em um pipeline corporativo de Machine Learning. A partir de uma data de
-referência, ela gera as features no Oracle Database, treina e avalia um modelo XGBoost para
-cada target e publica as predições, os artefatos e a lineage de cada execução. Este guia
-reúne os fundamentos, a arquitetura e a referência de todas as funções do projeto.
+A Predictive Factory é a engine que transforma o framework de customer churn prediction
+de @brito2024 em um pipeline corporativo de Machine Learning. A partir de uma data de
+referência, ela gera as features no Oracle Database, treina e avalia um modelo XGBoost
+para cada learning task e disponibiliza no Oracle as predições, os artefatos e a lineage
+de cada execução. Este Technical Guide reúne os fundamentos, a arquitetura, as features,
+a modelagem e a referência de todas as funções, e é a especificação da implementação.
 :::
 
 ## Estrutura do documento
@@ -36,7 +44,7 @@ Contexto, objetivos e organização do documento.
 ::: {.pf-card}
 <i class="bi bi-diagram-3"></i>
 
-#### [Fundamentos, teoria e métodos](fundamentos/padroes-normas-conceitos.qmd)
+#### [Fundamentos](fundamentos/padroes-normas-conceitos.qmd)
 
 Padrões, normas e conceitos, e os métodos de Machine Learning com componentes interativos.
 :::
@@ -44,17 +52,33 @@ Padrões, normas e conceitos, e os métodos de Machine Learning com componentes 
 ::: {.pf-card}
 <i class="bi bi-gear-wide-connected"></i>
 
-#### [Arquitetura e operação](arquitetura/fluxo-execucao.qmd)
+#### [Arquitetura](implementacao/arquitetura.qmd)
 
-Fluxo de execução, modelagem de dados, contratos de artefatos e execução do pipeline.
+Fluxo completo, fluxo de dados entre Oracle, DuckDB, Arrow e R, modelo de dados, contratos, qualidade e infraestrutura.
+:::
+
+::: {.pf-card}
+<i class="bi bi-calendar-range"></i>
+
+#### [Features](implementacao/features.qmd)
+
+Sampling strategy, aggregation windows, catálogo de features e lineages auditadas.
+:::
+
+::: {.pf-card}
+<i class="bi bi-cpu"></i>
+
+#### [Modeling](implementacao/modeling.qmd)
+
+Preparação em SQL, divisão determinística, hiperparâmetros e encadeamento do tuning.
 :::
 
 ::: {.pf-card}
 <i class="bi bi-braces"></i>
 
-#### [Referência de funções](referencia/index.qmd)
+#### [Referências](referencia/index.qmd)
 
-Implementação: uma página por função, gerada pela `RenderRoxygenToQuarto`, na ordem do pipeline.
+Uma página por função da Predictive Factory e das learning tasks, gerada dos cabeçalhos roxygen.
 :::
 
 ::: {.pf-card}

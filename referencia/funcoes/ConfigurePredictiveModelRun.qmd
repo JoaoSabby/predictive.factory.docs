@@ -9,9 +9,9 @@ subtitle: "Configurar a Execução do Modelo Preditivo"
 ConfigurePredictiveModelRun(
   targetModel,
   dataReferencia,
-  horizontePreditivo,
-  janelaAgregacao,
-  janelaHistorico
+  predictionHorizon,
+  summaryWindow,
+  landmarkWindow
 )
 ```
 
@@ -29,9 +29,9 @@ configuração em YAML e registra o lock de execução.
 |---|---|
 | `targetModel` | Vetor de caracteres de comprimento 1 com o nome do alvo de predição, já validado por `RunPipeline()`. |
 | `dataReferencia` | Data de referência (`Date` ou texto `"AAAA-MM-DD"`). É convertida para o primeiro dia do mês por `DataNoPrimeiroDia()`. |
-| `horizontePreditivo` | Inteiro com o número de meses previstos à frente. |
-| `janelaAgregacao` | Inteiro com o número de meses de sumarização dos preditores. |
-| `janelaHistorico` | Inteiro com o número de meses de profundidade histórica. |
+| `predictionHorizon` | Inteiro com o número de meses previstos à frente. |
+| `summaryWindow` | Inteiro com o número de meses de sumarização dos preditores. |
+| `landmarkWindow` | Inteiro com o número de meses de profundidade histórica. |
 
 ## Detalhes
 
@@ -43,35 +43,35 @@ As datas são derivadas da data de referência $d$ (ajustada ao primeiro dia do 
 do horizonte $h$, da janela de agregação $a$ e da janela histórica $H$, em
 meses. Sendo $\mathrm{fim}(x)$ o último dia do mês de $x$:
 
-+---------------------------------------+-----------------------+
-| Data                                  | Fórmula               |
-+=======================================+=======================+
-| `dataTargetTreino`                    | $d$                   |
-+---------------------------------------+-----------------------+
-| `dataTargetTreinoInicial`             | $d - (h - 1)$         |
-+---------------------------------------+-----------------------+
-| `dataTargetTreinoFinal`               | $\mathrm{fim}(d)$     |
-+---------------------------------------+-----------------------+
-| `dataFeatureTreino` ($f$)             | $d - h$               |
-+---------------------------------------+-----------------------+
-| `dataFeatureTreinoAgregacaoInicial`   | $f - (a - 1)$         |
-+---------------------------------------+-----------------------+
-| `dataFeatureTreinoHistoricaInicial`   | $f - (H - 1)$         |
-+---------------------------------------+-----------------------+
-| `dataFeatureTreino*Final`             | $\mathrm{fim}(f)$     |
-+---------------------------------------+-----------------------+
-| `dataFeaturePredicao` ($p$)           | $d$                   |
-+---------------------------------------+-----------------------+
-| `dataFeaturePredicaoAgregacaoInicial` | $p - (a - 1)$         |
-+---------------------------------------+-----------------------+
-| `dataFeaturePredicaoHistoricaInicial` | $p - (H - 1)$         |
-+---------------------------------------+-----------------------+
-| `dataFeaturePredicao*Final`           | $\mathrm{fim}(p)$     |
-+---------------------------------------+-----------------------+
-| `dataTargetPredicaoInicial`           | $d + 1$               |
-+---------------------------------------+-----------------------+
-| `dataTargetPredicaoFinal`             | $\mathrm{fim}(d + h)$ |
-+---------------------------------------+-----------------------+
++----------------------------------+-----------------------+
+| Data                             | Fórmula               |
++==================================+=======================+
+| `dataReferencia`                 | $d$                   |
++----------------------------------+-----------------------+
+| `dataTargetStart`                | $d - (h - 1)$         |
++----------------------------------+-----------------------+
+| `dataTargetLimit`                | $\mathrm{fim}(d)$     |
++----------------------------------+-----------------------+
+| `dataModelFeatures` ($f$)        | $d - h$               |
++----------------------------------+-----------------------+
+| `dataModelFeaturesSummary`       | $f - (a - 1)$         |
++----------------------------------+-----------------------+
+| `dataModelFeaturesLandmark`      | $f - (H - 1)$         |
++----------------------------------+-----------------------+
+| `dataModelFeatures*Final`        | $\mathrm{fim}(f)$     |
++----------------------------------+-----------------------+
+| `dataPredictionFeatures` ($p$)   | $d$                   |
++----------------------------------+-----------------------+
+| `dataPredictionFeaturesSummary`  | $p - (a - 1)$         |
++----------------------------------+-----------------------+
+| `dataPredictionFeaturesLandmark` | $p - (H - 1)$         |
++----------------------------------+-----------------------+
+| `dataPredictionFeatures*Final`   | $\mathrm{fim}(p)$     |
++----------------------------------+-----------------------+
+| `dataPredictionHorizonStart`     | $d + 1$               |
++----------------------------------+-----------------------+
+| `dataPredictionHorizonLimit`     | $\mathrm{fim}(d + h)$ |
++----------------------------------+-----------------------+
 
 Assim, os preditores de treino terminam no mês imediatamente anterior à janela do alvo
 de treino, o que evita vazamento temporal entre preditores e alvo.
@@ -113,11 +113,11 @@ Lista com os elementos `idModel`, `descricao`, `orquestrador`,
 modelRunConfig <- ConfigurePredictiveModelRun(
   targetModel = "DESERCAO",
   dataReferencia = as.Date("2026-01-01"),
-  horizontePreditivo = 3L,
-  janelaAgregacao = 6L,
-  janelaHistorico = 36L
+  predictionHorizon = 3L,
+  summaryWindow = 6L,
+  landmarkWindow = 36L
 )
-modelRunConfig$datas$dataFeatureTreino
+modelRunConfig$datas$dataModelFeatures
 ```
 
 ## Família
@@ -155,4 +155,4 @@ lubridate: Make Dealing with Dates a Little Easier.
 
 ---
 
-*Gerado a partir de `ConfigurePredictiveModelRun.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConfigurePredictiveModelRun.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

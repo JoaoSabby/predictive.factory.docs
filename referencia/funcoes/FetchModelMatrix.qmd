@@ -1,0 +1,106 @@
+---
+title: "FetchModelMatrix"
+subtitle: "Ler a Matriz do Modelo do DuckDB por Arrow"
+---
+
+## Uso
+
+```r
+FetchModelMatrix(
+  tabela,
+  projectionSql,
+  condicao = "TRUE",
+  colunasChave = c("SEQUENCIA_CLIENTE", "TARGET")
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Executa no DuckDB em memória a projeção das features sobre uma tabela de `im`,
+filtrada por uma condição, e lê o resultado no R em formato colunar Apache Arrow,
+separando as features das colunas-chave.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `tabela` | Nome da tabela no catálogo `im`. |
+| `projectionSql` | Lista de seleção das features, em geral o `projection_sql` do artefato `SELECT_FEATURES_FILTER`. |
+| `condicao` | Condição SQL de filtro das linhas (padrão: `"TRUE"`). |
+| `colunasChave` | Colunas devolvidas à parte das features. Colunas ausentes na tabela são ignoradas. |
+
+## Detalhes
+
+A consulta executada é
+
+```sql
+SELECT <colunasChave>, <projectionSql> FROM im.<tabela> WHERE <condicao>
+```
+
+O resultado é transferido pelo protocolo Arrow (`DBI::dbSendQuery(arrow = TRUE)` e
+`duckdb::duckdb_fetch_arrow()`), sem conversão linha a linha, e convertido em data
+frame. A matriz resultante alimenta `xgboost::xgb.DMatrix()` no tuning, no ajuste,
+na avaliação e na predição.
+
+```{mermaid}
+flowchart LR
+  A[(im.SPLIT_SET)] -- "SELECT projection_sql WHERE condicao" --> B[DuckDB]
+  B -- "Arrow RecordBatch" --> C[R data.frame]
+  C --> D[xgb.DMatrix]
+```
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Retorno
+
+Lista com `features` (data frame das features, na ordem da projeção) e um
+elemento por coluna-chave presente (ex.: `SEQUENCIA_CLIENTE`, `TARGET`).
+
+## Exemplos
+
+```r
+treino <- FetchModelMatrix(
+  tabela = "SPLIT_SET",
+  projectionSql = selectFeaturesFilter$projection_sql,
+  condicao = "SPLIT_ROLE = 'TRAIN'"
+)
+```
+
+## Família
+
+**Modelagem**
+
+- [BuildImputationSelect](BuildImputationSelect.qmd)
+- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
+- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [EvaluateModel](EvaluateModel.qmd)
+- [FitModel](FitModel.qmd)
+- [FitModelXGBoost](FitModelXGBoost.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [ResampleDataModel](ResampleDataModel.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
+
+## Ver também
+
+- [SelectFeatures](SelectFeatures.qmd)
+- [TuneModel](TuneModel.qmd)
+- [FitModel](FitModel.qmd)
+- [PredictModel](PredictModel.qmd)
+
+## Referências
+
+Apache Arrow. Columnar Format Specification.
+<https://arrow.apache.org/docs/format/Columnar.html>
+
+DuckDB. R Client: Arrow integration.
+<https://duckdb.org/docs/api/r>
+
+---
+
+*Gerado a partir de `FetchModelMatrix.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

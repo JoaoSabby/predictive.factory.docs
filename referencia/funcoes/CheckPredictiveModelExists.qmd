@@ -9,9 +9,9 @@ subtitle: "Verificar a Existência do Modelo Preditivo no Registro"
 CheckPredictiveModelExists(
   targetModel,
   dataReferencia,
-  horizontePreditivo,
-  janelaAgregacao,
-  janelaHistorico
+  predictionHorizon,
+  summaryWindow,
+  landmarkWindow
 )
 ```
 
@@ -30,28 +30,28 @@ que os resultados podem ser consultados.
 |---|---|
 | `targetModel` | Vetor de caracteres de comprimento 1 com o nome do alvo de predição, já em maiúsculas. |
 | `dataReferencia` | Data de referência da execução (`Date` ou texto `"AAAA-MM-DD"`), comparada com `DATA_REFERENCIA`. |
-| `horizontePreditivo` | Inteiro com o número de meses de projeção, comparado com `PREDICTION_HORIZON`. |
-| `janelaAgregacao` | Inteiro com o número de meses de sumarização, comparado com `SUMMARY_WINDOW`. |
-| `janelaHistorico` | Inteiro com o número de meses de profundidade histórica, comparado com `LANDMARK_WINDOW`. |
+| `predictionHorizon` | Inteiro com o número de meses de projeção, comparado com `PREDICTION_HORIZON`. |
+| `summaryWindow` | Inteiro com o número de meses de sumarização, comparado com `SUMMARY_WINDOW`. |
+| `landmarkWindow` | Inteiro com o número de meses de profundidade histórica, comparado com `LANDMARK_WINDOW`. |
 
 ## Detalhes
 
 A consulta é traduzida para SQL por `dbplyr` e executada no banco Oracle. A chave de
 busca mapeia os argumentos para as colunas do registro:
 
-+----------------------+-------------------------------+
-| Argumento            | Coluna de `ML_MODEL_REGISTRY` |
-+======================+===============================+
-| `dataReferencia`     | `DATA_REFERENCIA`             |
-+----------------------+-------------------------------+
-| `janelaHistorico`    | `LANDMARK_WINDOW`             |
-+----------------------+-------------------------------+
-| `janelaAgregacao`    | `SUMMARY_WINDOW`              |
-+----------------------+-------------------------------+
-| `horizontePreditivo` | `PREDICTION_HORIZON`          |
-+----------------------+-------------------------------+
-| `targetModel`        | `TARGET_MODEL`                |
-+----------------------+-------------------------------+
++---------------------+-------------------------------+
+| Argumento           | Coluna de `ML_MODEL_REGISTRY` |
++=====================+===============================+
+| `dataReferencia`    | `DATA_REFERENCIA`             |
++---------------------+-------------------------------+
+| `landmarkWindow`    | `LANDMARK_WINDOW`             |
++---------------------+-------------------------------+
+| `summaryWindow`     | `SUMMARY_WINDOW`              |
++---------------------+-------------------------------+
+| `predictionHorizon` | `PREDICTION_HORIZON`          |
++---------------------+-------------------------------+
+| `targetModel`       | `TARGET_MODEL`                |
++---------------------+-------------------------------+
 
 A existência é avaliada por `DbExists()`, sem trazer as linhas para a memória do R.
 Quando o modelo não existe, a função retorna imediatamente, sem mensagens.
@@ -66,7 +66,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 - abre ou reutiliza a conexão com o banco Oracle por meio de `Db()`;
 - quando o modelo existe, escreve no console o status do pipeline, a chave de
   identificação e as tabelas `ML_MODEL_PREDICTION` e
-  `VW_ML_MODEL_ARTIFACT_PERFORMANCE_METRICS`.
+  `VW_ML_MODEL_ARTIFACT_EVALUATE_MODEL_PERFORMANCE_BINARY`.
 
 ## Retorno
 
@@ -80,9 +80,9 @@ Vetor lógico de comprimento 1: `TRUE` quando o modelo já está registrado e
 existeModelo <- CheckPredictiveModelExists(
   targetModel = "OF_INFLOW_AUTHORISED",
   dataReferencia = as.Date("2026-01-01"),
-  horizontePreditivo = 3L,
-  janelaAgregacao = 6L,
-  janelaHistorico = 36L
+  predictionHorizon = 3L,
+  summaryWindow = 6L,
+  landmarkWindow = 36L
 )
 ```
 
@@ -114,4 +114,4 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `CheckPredictiveModelExists.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckPredictiveModelExists.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

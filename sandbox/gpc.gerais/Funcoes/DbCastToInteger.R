@@ -1,0 +1,50 @@
+#' Wrapper para tipagem de inteiros no banco
+#'
+#' @param expressaoAlvo Nome da coluna ou valor (opcional)
+#' @param tamanho Quantidade de digitos permitidos
+#'
+#' @return Metadados em lista (para DbCast) ou instrucao sql (para mutate)
+#'
+#' @examples
+#' \dontrun{
+#' # Uso em lote no final do pipeline
+#' DbCast(
+#'   Cli = DbCastToInteger(9)
+#' )
+#' 
+#' # Uso inline cravando o tipo durante a criacao
+#' mutate(
+#'   rn = !!DbCastToInteger(Cli, 2)
+#' )
+#' }
+DbCastToInteger <- function(expressaoAlvo = NULL, tamanho = NULL){
+  
+  # Captura a expressao digitada antes do R tentar avaliar e gerar erro
+  capturaAlvo <- substitute(expressaoAlvo)
+  
+  # Verifica se o primeiro parametro e numerico indicando que o usuario omitiu o nome da coluna
+  if(is.null(tamanho) && is.numeric(capturaAlvo)){
+    
+    tamanho <- capturaAlvo
+    expressaoAlvo <- NULL
+    
+    # Aplica aspas do banco de dados caso o usuario tenha passado o nome da coluna limpo
+  } else if(is.name(capturaAlvo)){
+    
+    # Ajusta expressao alvo
+    expressaoAlvo <- str_c('"', as.character(capturaAlvo), '"')
+  }
+  
+  # Repassa os parametros devidamente ajustados para o motor central
+  resultado <- DbCastSQL(
+    tipo = "integer", 
+    expressaoAlvo = expressaoAlvo, 
+    tamanho = tamanho
+  )
+  
+  # Retorno da funcao
+  return(resultado)
+}
+####
+## Fim
+#

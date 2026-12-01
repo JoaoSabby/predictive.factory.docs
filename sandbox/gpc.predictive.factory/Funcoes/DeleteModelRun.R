@@ -1,0 +1,182 @@
+#' @title Excluir a Última Execução de um Contexto de Modelo
+#'
+#' @usage
+#' DeleteModelRun(
+#'   targetModel,
+#'   predictionHorizon,
+#'   summaryWindow,
+#'   landmarkWindow
+#' )
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#'
+#' Exclui do Oracle Database e do DuckDB físico (`d`) a execução mais recente de um
+#' contexto de modelo (target, horizonte preditivo, summary window e landmark window),
+#' permitindo reprocessá-la. Gerações de features são excluídas apenas quando nenhuma
+#' outra execução as utiliza.
+#'
+#' @details
+#' Somente a última `DATA_REFERENCIA` do contexto pode ser excluída: excluir uma
+#' execução intermediária quebraria a cadeia do hyperparameter tuning, pois
+#' `TuneModelInitialGrid()` usa o histórico do mês anterior como grade inicial.
+#'
+#' Ordem de exclusão, conforme as chaves estrangeiras:
+#'
+#' 1. `ML_MODEL_PREDICTION`, `ML_MODEL_ARTIFACT`, `ML_MODEL_TARGET` e
+#'     `ML_MODEL_REGISTRY` do modelo.
+#' 1. Para cada geração de features usada pelo modelo (treino e predição), se nenhum
+#'     outro registro, target ou predição a referencia: `ML_FEATURE_LINEAGE`,
+#'     `ML_FEATURE_STORE` e `ML_FEATURE_GENERATION`.
+#'
+#' As exclusões são feitas primeiro no Oracle, pela conexão de `ConexaoDB()`, e depois
+#' em `d`, pela conexão de `DuckdbConnection()`. Os identificadores são lidos de `d`,
+#' que espelha o Oracle e contém também execuções ainda não disponibilizadas.
+#'
+#' ::: {.callout-warning}
+#' **Operação irreversível:** os registros excluídos não podem ser recuperados pela
+#' Predictive Factory. A função informa o modelo localizado antes de excluir.
+#' :::
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DeleteModelRun, prefix = "##", code = FALSE,
+#'   narrow = TRUE), "DeleteModelRun_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DeleteModelRun, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE), "DeleteModelRun_dependencias")`
+#'
+#' @section Ciclo de Vida:
+#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#'
+#' @section Efeitos Colaterais:
+#' - exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `d`.
+#'
+#' @param targetModel Nome do target, em maiúsculas (ex.: `"OF_INFLOW_AUTHORISED"`).
+#' @param predictionHorizon Inteiro com o horizonte preditivo, em meses.
+#' @param summaryWindow Inteiro com a summary window, em meses.
+#' @param landmarkWindow Inteiro com a landmark window, em meses.
+#'
+#' @returns Lista, invisível, com `modelRegistry`, `dataReferencia` e as gerações
+#'   excluídas (`featureGeneration`).
+#'
+#' @family Fluxo de Dados
+#'
+#' @seealso \code{\link{Deploy_ORACLE}}, \code{\link{TuneModelInitialGrid}},
+#'   \code{\link{RunPipeline}}
+#'
+#' @references
+#' Oracle. Database SQL Language Reference 19c: DELETE.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/DELETE.html}
+#'
+#' @examples
+#' \dontrun{
+#' DeleteModelRun(
+#'   targetModel = "OF_INFLOW_AUTHORISED",
+#'   predictionHorizon = 3L,
+#'   summaryWindow = 6L,
+#'   landmarkWindow = 36L
+#' )
+#' }
+#'
+#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom glue glue
+#'
+#' @export
+DeleteModelRun <- function(
+    targetModel,
+    predictionHorizon,
+    summaryWindow,
+    landmarkWindow
+){
+  ## Localizacao da ultima execucao do contexto
+  # Registro mais recente para o target, horizonte e janelas
+  modelo <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "
+      SELECT r.ID_ML_MODEL_REGISTRY, r.DATA_REFERENCIA
+      FROM d.ML_MODEL_REGISTRY r
+      JOIN d.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+      WHERE r.TARGET_MODEL = ? AND r.PREDICTION_HORIZON = ?
+        AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
+      ORDER BY r.DATA_REFERENCIA DESC
+      LIMIT 1
+    ",
+    params = list(toupper(targetModel), as.integer(predictionHorizon), as.integer(summaryWindow), as.integer(landmarkWindow))
+  )
+  if(nrow(modelo) == 0L){
+    cli::cli_alert_warning("Nenhuma execucao encontrada para {.val {targetModel}}")
+    return(invisible(NULL))
+  }
+  idModelo <- as.integer(modelo$ID_ML_MODEL_REGISTRY[1L])
+  cli::cli_alert_info("Excluindo o modelo {.val {idModelo}} de {.val {modelo$DATA_REFERENCIA[1L]}}")
+
+  ## Geracoes de features usadas pelo modelo
+  # Treino (registro) e predicao (predicoes)
+  idsGeracao <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "
+      SELECT ID_ML_FEATURE_GENERATION FROM d.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?
+      UNION
+      SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM d.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?
+    ",
+    params = list(idModelo, idModelo)
+  )$ID_ML_FEATURE_GENERATION
+
+  ## Destinos da exclusao
+  # Oracle sem prefixo e DuckDB fisico com o catalogo d
+  destinos <- list(
+    list(conexao = ConexaoDB(), prefixo = ""),
+    list(conexao = DuckdbConnection(), prefixo = "d.")
+  )
+  # Tabelas do modelo na ordem inversa das chaves estrangeiras
+  tabelasModelo <- c("ML_MODEL_PREDICTION", "ML_MODEL_ARTIFACT", "ML_MODEL_TARGET", "ML_MODEL_REGISTRY")
+
+  ## Exclusao nos destinos
+  # Modelo e geracoes sem outro uso
+  geracoesExcluidas <- integer(0L)
+  for(destino in destinos){
+    # Registros do modelo
+    for(tabela in tabelasModelo){
+      DBI::dbExecute(
+        conn = destino$conexao,
+        statement = glue::glue("DELETE FROM {destino$prefixo}{tabela} WHERE ID_ML_MODEL_REGISTRY = {idModelo}")
+      )
+    }
+    # Geracoes sem outra referencia
+    for(idGeracao in idsGeracao){
+      emUso <- DBI::dbGetQuery(
+        conn = destino$conexao,
+        statement = glue::glue("
+          SELECT COUNT(*) AS N FROM (
+            SELECT ID_ML_FEATURE_GENERATION FROM {destino$prefixo}ML_MODEL_REGISTRY WHERE ID_ML_FEATURE_GENERATION = {idGeracao}
+            UNION ALL
+            SELECT ID_ML_FEATURE_GENERATION FROM {destino$prefixo}ML_MODEL_TARGET WHERE ID_ML_FEATURE_GENERATION = {idGeracao}
+            UNION ALL
+            SELECT ID_ML_FEATURE_GENERATION FROM {destino$prefixo}ML_MODEL_PREDICTION WHERE ID_ML_FEATURE_GENERATION = {idGeracao}
+          ) USO
+        ")
+      )[[1L]][1L]
+      if(as.numeric(emUso) == 0){
+        for(tabela in c("ML_FEATURE_LINEAGE", "ML_FEATURE_STORE", "ML_FEATURE_GENERATION")){
+          DBI::dbExecute(
+            conn = destino$conexao,
+            statement = glue::glue("DELETE FROM {destino$prefixo}{tabela} WHERE ID_ML_FEATURE_GENERATION = {idGeracao}")
+          )
+        }
+        geracoesExcluidas <- unique(c(geracoesExcluidas, as.integer(idGeracao)))
+      }
+    }
+  }
+
+  ## Retorno
+  # Retorna o modelo e as geracoes excluidas
+  return(invisible(list(
+    modelRegistry = idModelo,
+    dataReferencia = modelo$DATA_REFERENCIA[1L],
+    featureGeneration = geracoesExcluidas
+  )))
+}
+####
+## Fim
+#

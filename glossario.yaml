@@ -94,17 +94,22 @@
   Unidade do glossário que reúne termo, definição, exemplo e fontes; corresponde ao
   verbete [@iso1087; @cunha2010].
 
-"horizonte preditivo": >-
-  Intervalo de tempo, em meses, entre a observação das features e o evento-alvo,
-  registrado na coluna `HORIZONTE_PREDITIVO`. Definição do projeto (`DefineOptions()`).
+"prediction horizon": >-
+  Número de meses, a partir do mês seguinte à data de referência, em que o evento é
+  observado: com horizonte 3, prevê-se se o evento ocorre até o terceiro mês seguinte, e
+  não exatamente no terceiro. Parâmetro `predictionHorizon`, gravado em
+  `ML_MODEL_REGISTRY.PREDICTION_HORIZON`. Ver @sec-sampling-strategy.
 
-"janela de agregação": >-
-  Período, em meses, sobre o qual as features são agregadas, registrado na coluna
-  `JANELA_AGREGACAO`. Definição do projeto (`DefineOptions()`).
+"summary window": >-
+  Aggregation window que resume, em estatísticas como média, mínimo, máximo e mediana, os
+  últimos meses até o mês de referência das features. Parâmetro `summaryWindow`, gravado
+  em `ML_FEATURE_GENERATION.SUMMARY_WINDOW`. Ver @sec-aggregation-windows.
 
-"janela histórica": >-
-  Extensão do histórico retrospectivo, em meses, considerada no cálculo das features,
-  registrada na coluna `JANELA_HISTORICO`. Definição do projeto (`DefineOptions()`).
+"landmark window": >-
+  Aggregation window longa, ancorada em um marco (landmark) no passado, usada para
+  recência, frequência e eventos raros, como portabilidades e liquidações. Parâmetro
+  `landmarkWindow`, gravado em `ML_FEATURE_GENERATION.LANDMARK_WINDOW`. Ver
+  @sec-aggregation-windows.
 
 "JSON": >-
   JavaScript Object Notation: formato textual de intercâmbio de dados baseado em objetos
@@ -232,8 +237,8 @@
 "lineage": >-
   Origem rastreável de um dado: de onde vem, por quais transformações passou e em que
   execução foi produzido. No projeto, cada função `GenerateFeatureLineage_IM_ML_*` gera um
-  conjunto de features e grava a sua consulta SQL em `ML_FEATURE_LINEAGE`
-  [@openlineage; @bcbs239].
+  conjunto de features por uma sequência de CTAS no Oracle Database, e a auditoria de
+  cada CTAS é gravada em `ML_FEATURE_LINEAGE.LINEAGE_CONTENT` [@openlineage; @bcbs239].
 
 "feature engineering": >-
   Criação de representações dos dados que tornam os padrões mais fáceis de aprender pelo
@@ -255,3 +260,55 @@
   ausentes recebem zero em `PreprocessFeatures()`, porque indicam ausência do evento
   [@kuhn2019]. Ver @sec-preprocessing.
 
+
+"learning task": >-
+  Problema de aprendizado definido por um evento a prever (target) sobre uma população,
+  com período e horizonte próprios. No projeto, cada learning task é uma pasta
+  `gpc.predictive.<task>` com o seu `_Main.R` e a sua `Generate_TARGET()`; a Predictive
+  Factory executa o restante do pipeline. Ver @sec-arquitetura.
+
+"Predictive Factory": >-
+  Engine de modelagem preditiva do projeto: o conjunto de funções R em
+  `gpc.predictive.factory` que gera features, treina, avalia, prediz e publica os
+  resultados de qualquer learning task. Ver @sec-arquitetura.
+
+"aggregation window": >-
+  Intervalo de tempo sobre o qual os registros mensais de um cliente são agregados para
+  formar uma feature. O projeto usa três tipos: snapshot, summary window e landmark
+  window [@brito2024]. Ver @sec-aggregation-windows.
+
+"snapshot": >-
+  Aggregation window de um único instante: o valor da feature no último dia do mês de
+  referência das features (`dataModelFeaturesSnapshot` no treino). Ver
+  @sec-aggregation-windows.
+
+"data leakage": >-
+  Uso, no treino, de informação que não estaria disponível no momento da predição, o que
+  infla as métricas e degrada o modelo em produção [@kaufman2012]. No projeto, é evitado
+  pela separação temporal entre features e target e pela fixação das transformações no
+  treino. Ver @sec-sampling-strategy.
+
+"holdout": >-
+  Porção da amostra separada no início da modelagem e usada apenas na avaliação final;
+  não participa da feature selection, do tuning nem do ajuste. No projeto, são os registros
+  com `SPLIT_ROLE = 'TEST'` em `im.SPLIT_SET`. Ver @sec-split.
+
+"early stopping": >-
+  Interrupção do treino de um modelo iterativo quando a métrica em uma porção de validação
+  deixa de melhorar por um número fixo de rodadas [@prechelt1998]. No projeto, usa a
+  porção `VALID` de `im.SPLIT_SET`, com 50 rodadas de paciência.
+
+"deploy": >-
+  Na Predictive Factory, disponibilização dos resultados de uma execução no Oracle
+  Database, feita por `Deploy_ORACLE()` após a consolidação no DuckDB físico. Ver
+  @sec-fluxo-dados.
+
+"bind variable": >-
+  Variável declarada no bloco PL/SQL do CTAS e referenciada no texto SQL, em vez de um
+  valor literal escrito pelo R. Mantém constante o SQL renderizado (e o seu SHA-256) entre
+  meses; o valor de cada mês fica apenas na declaração. Ver @sec-lineages.
+
+"CTAS": >-
+  `CREATE TABLE AS SELECT`: comando que cria uma tabela a partir do resultado de uma
+  consulta. As lineages criam as tabelas In-Memory do Oracle por CTAS, cada um auditado por
+  `DbAudit()` [@oraclesqlref19].

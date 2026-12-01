@@ -1,0 +1,74 @@
+---
+title: "ReadZipEntryRaw"
+subtitle: "Ler os Bytes do Primeiro Arquivo de um Arquivo Compactado"
+---
+
+## Uso
+
+```r
+ReadZipEntryRaw(fileZip)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Extrai o primeiro arquivo de um `.zip` para a pasta temporária e devolve o seu conteúdo
+como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e não
+como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `fileZip` | Caminho do arquivo `.zip`. |
+
+## Detalhes
+
+O contrato registra `raw_format = "json"` e o resumo SHA-256 dos bytes do JSON; a
+compressão da coluna `CONTENT_RAW_COMPRESS` é feita pelo SecureFile do Oracle Database.
+Gravar o `.zip` tornaria o conteúdo incompatível com o formato registrado.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Retorno
+
+Vetor `raw` com o conteúdo do primeiro arquivo do `.zip`.
+
+## Exemplos
+
+```r
+bytesModelo <- ReadZipEntryRaw(fileModel)
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [GenerateUUIDv7](GenerateUUIDv7.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+
+## Ver também
+
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+
+## Referências
+
+XGBoost. Introduction to Model IO.
+<https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html>
+
+---
+
+*Gerado a partir de `ReadZipEntryRaw.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

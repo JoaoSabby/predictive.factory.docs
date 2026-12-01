@@ -22,12 +22,12 @@ O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
 
 ## Nodes do Pipeline
 
-+------------------+------------------------------------------------------------------+
-| Node             | Descrição, comando e dependências                                |
-+==================+==================================================================+
-| `pipelineFinish` | Final do pipeline preditivo. Comando: `list(Final, UsedRAM)`.    |
-|                  | Depende de: nenhum.                                              |
-+------------------+------------------------------------------------------------------+
++------------------+---------------------------------------------------------------+
+| Node             | Descrição, comando e dependências                             |
++==================+===============================================================+
+| `pipelineFinish` | Final do pipeline preditivo. Comando: `list(Final, UsedRAM)`. |
+|                  | Depende de: nenhum.                                           |
++------------------+---------------------------------------------------------------+
 
 ## Ciclo de Vida
 
@@ -74,4 +74,4 @@ The targets R Package User Manual.
 
 ---
 
-*Gerado a partir de `BuildPipelineFinish.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineFinish.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

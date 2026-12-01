@@ -1,0 +1,75 @@
+---
+title: "LoadModelXGBoost"
+subtitle: "Carregar o Modelo XGBoost do Arquivo Compactado"
+---
+
+## Uso
+
+```r
+LoadModelXGBoost(fileModel)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Descompacta o arquivo `predictive_model.zip` produzido por `FitModelXGBoost()` e
+carrega o modelo JSON como objeto `xgb.Booster`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `fileModel` | Caminho do arquivo `.zip` do modelo. |
+
+## Detalhes
+
+O modelo é gravado no formato JSON do XGBoost, independente de linguagem, o que
+permite carregá-lo também em Python, Java ou C++. A leitura usa
+`xgboost::xgb.load.raw()` sobre os bytes do JSON extraído em `tempdir()`.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, extraída de `EvaluateModel()` e
+`PredictModel()`, em estágio experimental.
+
+## Retorno
+
+Objeto `xgb.Booster`.
+
+## Exemplos
+
+```r
+modelo <- LoadModelXGBoost(fileModel)
+```
+
+## Família
+
+**Modelagem**
+
+- [BuildImputationSelect](BuildImputationSelect.qmd)
+- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
+- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [EvaluateModel](EvaluateModel.qmd)
+- [FetchModelMatrix](FetchModelMatrix.qmd)
+- [FitModel](FitModel.qmd)
+- [FitModelXGBoost](FitModelXGBoost.qmd)
+- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [ResampleDataModel](ResampleDataModel.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
+
+## Ver também
+
+- [FitModelXGBoost](FitModelXGBoost.qmd)
+- [EvaluateModel](EvaluateModel.qmd)
+- [PredictModel](PredictModel.qmd)
+
+## Referências
+
+XGBoost. Introduction to Model IO.
+<https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html>
+
+---
+
+*Gerado a partir de `LoadModelXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

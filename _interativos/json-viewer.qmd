@@ -1,0 +1,9 @@
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe id="frame-json-viewer" class="pf-frame" src="../widgets/json_viewer.html" title="Do meta-contrato ao objeto" loading="lazy"></iframe>
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+*Componente interativo disponível na versão HTML: do meta-contrato ao objeto.*
+:::

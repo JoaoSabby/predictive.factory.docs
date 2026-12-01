@@ -1,0 +1,80 @@
+---
+title: "GenerateUUIDv7"
+subtitle: "Gerar um Identificador UUID Versão 7"
+---
+
+## Uso
+
+```r
+GenerateUUIDv7()
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Gera um identificador UUID na versão 7 (RFC 9562), ordenável pelo instante de
+criação, usado nos identificadores de execução dos metadados de artefatos
+(`runId` do OpenLineage, `invocationId` do SLSA e `serialNumber` do CycloneDX).
+
+## Detalhes
+
+O UUIDv7 ocupa 128 bits, distribuídos como:
+
+| Bits | Conteúdo |
+|---|---|
+| 48 | instante Unix em milissegundos |
+| 4 | versão (`0111`) |
+| 12 | aleatórios |
+| 2 | variante (`10`) |
+| 62 | aleatórios |
+
+O instante é obtido de `Sys.time()`; os bits aleatórios, de `sample()`. A
+ordenação lexicográfica dos identificadores acompanha a ordem de criação, o que
+favorece índices e a leitura cronológica dos metadados.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, extraída de
+`Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+
+## Retorno
+
+Vetor de caracteres de comprimento 1 com o UUID no formato canônico de
+36 caracteres.
+
+## Exemplos
+
+```r
+GenerateUUIDv7()
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
+
+## Ver também
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+
+## Referências
+
+Davis, K., Peabody, B., & Leach, P. (2024). RFC 9562: Universally Unique
+IDentifiers (UUIDs). IETF.
+<https://www.rfc-editor.org/rfc/rfc9562>
+
+---
+
+*Gerado a partir de `GenerateUUIDv7.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

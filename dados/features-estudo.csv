@@ -1,0 +1,231 @@
+variavel,feature_estudo,label_estudo
+VfpQtdDigitalFinanceiro,MobileTransactions,Number of transactions and purchases in mobile channels
+VfpQtdDigitalConsulta,MobileInteractions,Number of interactions in mobile channels
+VeqCreditoSaldo,TotalCreditValue,Overall credit value
+MontanteSFN_EMPRESTIMO,NatSysLoans,Credit value taken in the whole national banking system - loans
+MontanteSFN_CARTAO,NatSysCreditCards,Credit value taken in the whole national banking system - credit cards
+MontanteSFN_LIMITE,NatSysCreditLimitUsed,Credit limit in the whole national banking system - limit already used
+VegTotScore,ContCreditScore,Credit score continuous
+VfpRecenciaCompraUso,RecentMobileUse,Mobile channels use recency
+MaturidadeDigital_1,NoDigitalActivity,Digital maturity - no digital activity
+VerTotalMensalVlrMc,TotalContributionMargin,Total contribution margin
+ShareOfWallet_LIMITE,WalletShare_CreditLimit,Share of wallet - credit limit
+EstadoCivil_6,Single,Marital status - single
+MontanteBANRISUL_LIMITE,BankCreditLimitUsed,Credit limit in the focal bank - limit already used
+VdySexo_F,Female,Gender - female
+Ve6ValorRendimento,TotalIncome,Overall income
+VelCreditoTomadoSFN_Ori,TotalNatSysCredit,Credit value taken in the whole national banking system - total across all credit services
+VeqVolumeTransacoesMensaisTotal,MonthlyTransactedValue,Monthly total transacted value
+VeqQtdTransacoesMensaisUnica,MonthlyTransactions,Number of distinct monthly transactions
+Vf4Categoria_B,BranchCategory_B,Category of the customer's bank branch - B
+ShareOfWallet_GERAL,WalletShare_Total,Share of wallet - over all credit services
+NivelEscolaridade_9,ElemSchool,Level of education - elementary school
+VegPerfilCliente_2022,ProfProfile_2022,Professional profile - 2022
+NivelEscolaridade_19,GradIncomplete,Level of education - graduate incomplete
+VegClassificacaoRisco_99,CreditScore_99,Categorical credit score - 99
+EstadoCivil_1,Married,Marital status - married
+NivelEscolaridade_7,ElemSchoolInc,Level of education - elementary school incomplete
+VerTotalMensalVlrEfetivo,EffectiveMonthlyTransact,Monthly effective total amount transacted
+Ve6ValorFolhaPgto,PaycheckVal,Paycheck value
+VegLimiteCartao,BankCardLimit,Credit limit in the focal bank - credit card limit
+VerQtdProdutos,DistinctProducts,Number of distinct products purchased
+VeqSaldoContaCorrente,CheckAccBalance,Checking account balance
+TempoCoorte,Cohort,Cohort
+ShareOfWallet_OUTROS,WalletShare_OtherCredit,Share of wallet - other credit products
+VeqSaldoPoupanca,SavingsAccBalance,Savings account balance
+VeqCaptacaoRecencia,RecentInvestments,Investment purchase recency
+MontanteSFN_CHEQUE_ESPECIAL,NatSysOverdraft,Credit value taken in the whole national banking system - overdraft protection
+MontanteBANRISUL_EMPRESTIMO,BankLoans,Credit value taken in the focal bank - loans
+MaturidadeDigital_3,DigitalPayments,Digital maturity - payments on digital channels
+VekPossuiCreditoLiquidacao,OverdueCredit,Whether the customer has any overdue credit
+RazaoCreditoTomado,CreditRatio,The ratio of total credit value taken in the focal bank over credit value taken in the whole national banking system
+EstadoCivil_4,Widowed,Marital status - widowed
+CreditoTomadoSFN,NationalCredit,Whether the customer takes the credit value in the whole national banking system
+NivelEscolaridade_13,HighSchool,Level of education - high school
+ShareOfWallet_EMPRESTIMO,WalletShare_Loans,Share of wallet - loans
+VfpIncidenciaCompraUso,MobileUseIncidence,Mobile channels use incidence
+MontanteSFN_IMOBILIARIO,NatSysMortgages,Credit value taken in the whole national banking system - mortgages
+CreditoTomadoBanrisul,TotalBankCredit,Credit value taken in the focal bank - Total across all credit services
+VekCreditoTomadoBanrisul_Ori,TotalUnpaidCredit,Outstanding Credit at Focal Bank - Total of all unpaid credit services
+MontanteBANRISUL_OUTROS,BankOtherCredit,Credit value taken in the focal bank - other credit services
+VeiIndFolhaBcoAtu,SalaryWithBank,Whether the customer has received a salary with the bank
+Vh4ValorPortabilidadeSalarioEntrada,InflowSalaryPort,Salary portability - inflow salary portability value
+VeqCreditoQtdReducao,TerminatedCredits,Number of credit contracts finished or terminated
+MontanteBANRISUL_CARTAO,BankCreditCards,Credit value taken in the focal bank - credit cards
+Vf4Categoria_A,BranchCategory_A,Category of the customer's bank branch - A
+ShareOfWallet_CARTAO,WalletShare_CC,Share of wallet - credit card
+VegLimiteCalculado,AdjBankCreditLimit,Credit limit in the focal bank - adjusted total limit available
+VewQtdDebitoAutomatico,DirectDebitsCount,Number of direct debits
+VegFuncPublico,CivilServant,Whether the customer is a civil servant
+VeqCaptacaoSaldo,TotalInvestValue,Overall investment value
+NivelEscolaridade_21,Graduate,Level of education - graduate
+Vf4Sureg_4,BranchRegion_4,Customer's bank branch region - 4
+MontanteBANRISUL_CHEQUE_ESPECIAL,BankOverdraft,Credit value taken in the focal bank - overdraft protection
+EstadoCivil_3,Separated,Marital status - separated
+VegPerfilCliente_2011,ProfProfile_2011,Professional profile - 2011
+VeqFreqMensalAcumulada,PurchaseFreq,Purchase frequency
+Vf4Sureg_6,BranchRegion_6,Customer's bank branch region - 6
+Vf4Sureg_37,BranchRegion_37,Customer's bank branch region - 37
+VegPerfilCliente_2006,ProfProfile_2006,Professional profile - 2006
+MontanteSFN_OUTROS,NatSysOtherCredit,Credit value taken in the whole national banking system - other credit services
+VegPerfilCliente_1011,ProfProfile_1011,Professional profile - 1011
+Vf4Categoria_E,BranchCategory_E,Category of the customer's bank branch - E
+MaturidadeDigital_2,DigitalQueries,Digital maturity - queries on digital channels
+Vf4Sureg_14,BranchRegion_14,Customer's bank branch region - 14
+Vf4Sureg_9,BranchRegion_9,Customer's bank branch region - 9
+VeqCaptacaoQtdReducao,TerminatedInvestments,Number of investment products terminated
+EstadoCivil_2,Divorced,Marital status - divorced
+CicloVida,LifeCycleIBGE,Life cycle phase according to the Brazilian Geography and Statistics Institute (IBGE)
+VegLimiteMaximo,MaxBankLimit,Credit limit in the focal bank - maximum total limit possible (for viability purposes)
+VegClassificacaoRisco_2,CreditScore_2,Categorical credit score - 2
+NivelEscolaridade_29,EduOther,Level of education - other
+Segmento_VAR Investidor,CustSegB_VI,Customer segment (method B) - VI
+Vf4Categoria_D,BranchCategory_D,Category of the customer's bank branch - D
+VeqCreditoRecencia,RecentCreditPurchase,Credit purchase recency
+NivelEscolaridade_23,PostGraduate,Level of education - pos-graduate
+EstadoCivil_5,CivilUnion,Marital status - civil union
+VegPerfilCliente_2001,ProfProfile_2001,Professional profile - 2001
+VeqCreditoIncidencia,CreditPurchaseIncidence,Credit purchase incidence
+Vf4Categoria_C,BranchCategory_C,Category of the customer's bank branch - C
+Vf4Sureg_7,BranchRegion_7,Customer's bank branch region - 7
+MontanteSFN_FINANCIAMENTO,NatSysFinancing,Credit value taken in the whole national banking system - financing
+VegClassificacaoRisco_1,CreditScore_1,Categorical credit score - 1
+VegPerfilCliente_2008,ProfProfile_2008,Professional profile - 2008
+MaturidadeDigital_4,DigitalInvestCredit,Digital maturity - invest or takes credit on digital channels
+Vf4Sureg_5,BranchRegion_5,Customer's bank branch region - 5
+VegPerfilCliente_1022,ProfProfile_1022,Professional profile - 1022
+VeqCaptacaoIncidencia,InvestmentIncidence,Investment purchase incidence
+VegClassificacaoRisco_8,CreditScore_8,Categorical credit score - 8
+VegClassificacaoRisco_5,CreditScore_5,Categorical credit score - 5
+Vf4Sureg_46,BranchRegion_46,Customer's bank branch region - 46
+Vf4Sureg_45,BranchRegion_45,Customer's bank branch region - 45
+VegClassificacaoRisco_7,CreditScore_7,Categorical credit score - 7
+VegClassificacaoRisco_NA,CreditScore_Undef,Categorical credit score - not defined
+ShareOfWallet_CHEQUE_ESPECIAL,WalletShare_OD,Share of wallet - overdraft protection
+Vf4Sureg_8,BranchRegion_8,Customer's bank branch region - 8
+NivelEscolaridade_11,HSIncomplete,Level of education - high school incomplete
+SegmentoComercial_53,CustSegA_2,Customer segment (method A) - 2
+VegClassificacaoRisco_10,CreditScore_10,Categorical credit score - 10
+Segmento_AFI Neutro,CustSegB_AN,Customer segment (method B) - AN
+Vf4Sureg_38,BranchRegion_38,Customer's bank branch region - 38
+NivelEscolaridade_25,Masters,Level of education - masters
+Vf4Categoria_F,BranchCategory_F,Category of the customer's bank branch - F
+Segmento_VAR Tomador Superior,CustSegB_VTS,Customer segment (method B) - VTS
+VegClassificacaoRisco_12,CreditScore_12,Categorical credit score - 12
+Segmento_VAR Ambos,CustSegB_VA,Customer segment (method B) - VA
+VegTemCredito,HasCredit,Whether the customer has any credit taken
+Segmento_PER Investidor,CustSegB_PI,Customer segment (method B) - PI
+VegClassificacaoRisco_4,CreditScore_4,Categorical credit score - 4
+VegPerfilCliente_2010,ProfProfile_2010,Professional profile - 2010
+Segmento_VAR Tomador,CustSegB_VT,Customer segment (method B) - VT
+VegClassificacaoRisco_6,CreditScore_6,Categorical credit score - 6
+VegClassificacaoRisco_9,CreditScore_9,Categorical credit score - 9
+Segmento_VAR Neutro,CustSegB_VN,Customer segment (method B) - VN
+TipoCliente_ON,CustSegC_MedVal,Customer segment (method C) - medium-value
+VegClassificacaoRisco_3,CreditScore_3,Categorical credit score - 3
+VegPerfilCliente_1010,ProfProfile_1010,Professional profile - 1010
+VegPerfilCliente_2002,ProfProfile_2002,Professional profile - 2002
+VegPerfilCliente_1001,ProfProfile_1001,Professional profile - 1001
+NivelEscolaridade_17,ProfTech,Level of education - professional technical
+VegPerfilCliente_2007,ProfProfile_2007,Professional profile - 2007
+Ve2FunciBanrisul,DedicatedAccMgr,Whether the customer has a dedicated account manager
+Segmento_PER Neutro,CustSegB_PN,Customer segment (method B) - PN
+VegPerfilCliente_2017,ProfProfile_2017,Professional profile - 2017
+SegmentoComercial_54,CustSegA_3,Customer segment (method A) - 3
+Segmento_PER Tomador,CustSegB_PT,Customer segment (method B) - PT
+SegmentoComercial_51,CustSegA_1,Customer segment (method A) - 1
+TipoCliente_PL,CustSegC_LowVal,Customer segment (method C) - low-value
+VegPerfilCliente_1002,ProfProfile_1002,Professional profile - 1002
+VegPerfilCliente_1021,ProfProfile_1021,Professional profile - 1021
+VeqTemCartaoCredito,HasCreditCard,Whether the customer has a credit card
+VeqUsaCartaoCredito,UsedCreditCard,Whether the customer has used a credit card
+ShareOfWallet_IMOBILIARIO,WalletShare_Mortgage,Share of wallet - mortgage
+MontanteBANRISUL_FINANCIAMENTO,BankFinancing,Credit value taken in the focal bank - financing
+Segmento_PER Tomador Superior,CustSegB_PTS,Customer segment (method B) - PTS
+MontanteBANRISUL_IMOBILIARIO,BankMortgages,Credit value taken in the focal bank - mortgages
+Segmento_AFI Investidor,CustSegB_AI,Customer segment (method B) - AI
+Segmento_PER Ambos,CustSegB_PA,Customer segment (method B) - PA
+Segmento_AFI Tomador,CustSegB_AT,Customer segment (method B) - AT
+NivelEscolaridade_15,ProfTechIncomplete,Level of education - professional technical incomplete
+TipoCliente_GC,CustSegC_HighVal,Customer segment (method C) - high-value
+VegPerfilCliente_2009,ProfProfile_2009,Professional profile - 2009
+VegClassificacaoRisco_11,CreditScore_11,Categorical credit score - 11
+VeqIncidenciaCompra,PurchaseIncidence,Purchase incidence
+VeqRecenciaCompra,PurchaseRecency,Purchase recency
+VeqFreqMensalAcumuladaRelativa,RelPurchaseFreq,Relative purchase frequency
+VeqPossuiComposicaoDivida,DebtRenegotiation,Whether the customer has done any debt renegotiation
+VepLimiteConta,BankOverdraftLimit,Credit limit in the focal bank - overdraft limit
+VegLimiteFinal,BankTotalLimit,Credit limit in the focal bank - total limit available
+VeqDebitoAutomatico,AutoDebitUsage,Whether the customer used automatic debit for paying bills
+Vh5ValorPortabilidadeCreditoEntrada,InflowCreditPort,Credit portability - inflow credit portability value
+Vh5ValorPortabilidadeCreditoSaida,OutflowCreditPort,Credit portability - outflow credit portability value
+Vh5PossuiPortabilidadeCreditoSaida,PrevCreditPort,Credit Portability - the customer has previously made a credit portability transfer
+Vh5ValorLiquidoPortabilidadeCreditoSaida,NetCreditPort,Credit portability - net credit portability value (inflow minus outflow)
+Vh4ValorPortabilidadeSalarioSaida,OutflowSalaryPort,Salary portability - outflow salary portability value
+Vh4PossuiPortabilidadeSalarioSaida,SalaryPortOutflow,Salary portability - Whether the customer has an outflow of salary portability
+Vh4ValorLiquidoPortabilidadeSalarioSaida,NetSalaryPort,Salary portability - net salary portability value (inflow - outflow)
+ShareOfWallet_FINANCIAMENTO,WalletShare_Financing,Share of wallet - financing
+VdySexo_M,Male,Gender - male
+VdySexo_NA,GenderUnknown,Gender - not informed
+VegPerfilCliente_1003,ProfProfile_1003,Professional profile - 1003
+VegPerfilCliente_1004,ProfProfile_1004,Professional profile - 1004
+VegPerfilCliente_1005,ProfProfile_1005,Professional profile - 1005
+VegPerfilCliente_1006,ProfProfile_1006,Professional profile - 1006
+VegPerfilCliente_1007,ProfProfile_1007,Professional profile - 1007
+VegPerfilCliente_1008,ProfProfile_1008,Professional profile - 1008
+VegPerfilCliente_1009,ProfProfile_1009,Professional profile - 1009
+VegPerfilCliente_1015,ProfProfile_1015,Professional profile - 1015
+VegPerfilCliente_1017,ProfProfile_1017,Professional profile - 1017
+VegPerfilCliente_1018,ProfProfile_1018,Professional profile - 1018
+VegPerfilCliente_1019,ProfProfile_1019,Professional profile - 1019
+VegPerfilCliente_1020,ProfProfile_1020,Professional profile - 1020
+VegPerfilCliente_1023,ProfProfile_1023,Professional profile - 1023
+VegPerfilCliente_1025,ProfProfile_1025,Professional profile - 1025
+VegPerfilCliente_1026,ProfProfile_1026,Professional profile - 1026
+VegPerfilCliente_1029,ProfProfile_1029,Professional profile - 1029
+VegPerfilCliente_1030,ProfProfile_1030,Professional profile - 1030
+VegPerfilCliente_1031,ProfProfile_1031,Professional profile - 1031
+VegPerfilCliente_1032,ProfProfile_1032,Professional profile - 1032
+VegPerfilCliente_1034,ProfProfile_1034,Professional profile - 1034
+VegPerfilCliente_2003,ProfProfile_2003,Professional profile - 2003
+VegPerfilCliente_2004,ProfProfile_2004,Professional profile - 2004
+VegPerfilCliente_2005,ProfProfile_2005,Professional profile - 2005
+VegPerfilCliente_2015,ProfProfile_2015,Professional profile - 2015
+VegPerfilCliente_2018,ProfProfile_2018,Professional profile - 2018
+VegPerfilCliente_2019,ProfProfile_2019,Professional profile - 2019
+VegPerfilCliente_2020,ProfProfile_2020,Professional profile - 2020
+VegPerfilCliente_2021,ProfProfile_2021,Professional profile - 2021
+VegPerfilCliente_2023,ProfProfile_2023,Professional profile - 2023
+VegPerfilCliente_2025,ProfProfile_2025,Professional profile - 2025
+VegPerfilCliente_2026,ProfProfile_2026,Professional profile - 2026
+VegPerfilCliente_2028,ProfProfile_2028,Professional profile - 2028
+VegPerfilCliente_2029,ProfProfile_2029,Professional profile - 2029
+VegPerfilCliente_2030,ProfProfile_2030,Professional profile - 2030
+VegPerfilCliente_2031,ProfProfile_2031,Professional profile - 2031
+VegPerfilCliente_2032,ProfProfile_2032,Professional profile - 2032
+VegPerfilCliente_2034,ProfProfile_2034,Professional profile - 2034
+VegPerfilCliente_NA,ProfProfile_none,Professional profile - not informed
+EstadoCivil_7,PartlyDivorced,Marital status - partially divorced
+EstadoCivil_NA,MaritalUnknown,Marital status - not informed
+NivelEscolaridade_3,Illiterate,Level of education - Illiterate
+NivelEscolaridade_5,FuncLiterate,Level of education - functional literate
+NivelEscolaridade_27,PhD,Level of education - Ph.D.
+NivelEscolaridade_NA,EduUnknown,Level of education - not informed
+TipoCliente_OU,CustSegC_Undef,Customer segment (method C) - not defined
+Vf4Sureg_0,BranchRegion_0,Customer's bank branch region - 0
+Vf4Sureg_1,BranchRegion_1,Customer's bank branch region - 1
+Vf4Sureg_2,BranchRegion_2,Customer's bank branch region - 2
+Vf4Sureg_3,BranchRegion_3,Customer's bank branch region - 3
+Vf4Sureg_15,BranchRegion_15,Customer's bank branch region - 15
+Vf4Sureg_34,BranchRegion_34,Customer's bank branch region - 34
+Vf4Categoria_NA,BranchCategory_none,Category of the customer's bank branch - not defined
+Vh5TipoPortabilidadeCredito_E,CreditPortInflow,Credit portability - whether the customer has an inflow of credit portability
+Vh5TipoPortabilidadeCredito_ES,AnyCreditPort,Credit portability - whether the customer has any credit portability (inflow or outflow)
+Vh5TipoPortabilidadeCredito_N,NoCreditPort,Credit portability - whether the customer does not have any credit portability
+Vh5TipoPortabilidadeCredito_S,MonthCreditPort,Credit Portability - the customer has made a credit portability transfer within the month
+Vh4TipoPortabilidadeSalario_E,SalaryPortInflow,Salary portability - Whether the customer has an inflow of salary portability
+Vh4TipoPortabilidadeSalario_N,NoSalaryPort,Salary portability - Whether the customer does not have any salary portability
+Segmento_AFI Ambos,CustSegB_AA,Customer segment (method B) - AA
+Segmento_AFI Tomador Superior,CustSegB_ATS,Customer segment (method B) - ATS
+Segmento_Inativo,CustSegB_Inactive,Customer segment (method B) - inactive
+Segmento_Nao identificado,CustSegB_Undef,Customer segment (method B) - not defined

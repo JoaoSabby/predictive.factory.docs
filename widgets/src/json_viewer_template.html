@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contratos: meta-contrato, contrato e objeto (offline)</title>
+<link rel="stylesheet" href="pf-metrics.css">
+<style>
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab { padding: 6px 12px; border-radius: 6px; border: 1px solid #3b4252; background: #171920; color: #cbd5e1; cursor: pointer; font-size: 12px; }
+  .tab.on { background: #0e639c; color: #fff; }
+  .tree { font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.55; max-height: 560px; overflow: auto; }
+  .tree details { margin-left: 14px; }
+  .tree summary { cursor: pointer; color: #9cdcfe; list-style: none; }
+  .tree summary::before { content: "\25B8"; color: #64748b; display: inline-block; width: 12px; }
+  .tree details[open] > summary::before { content: "\25BE"; }
+  .tree .leaf { margin-left: 26px; white-space: pre-wrap; word-break: break-word; }
+  .tree .k { color: #9cdcfe; } .tree .s { color: #ce9178; } .tree .n { color: #b5cea8; } .tree .b { color: #569cd6; } .tree .c { color: #64748b; }
+  .barra { display: flex; gap: 8px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="pf-wrap">
+  <div class="pf-title">Do meta-contrato ao objeto</div>
+  <div class="pf-sub">Três níveis do mesmo artefato: o <b>meta-contrato</b> (JSON Schema que todo contrato segue), o
+    <b>contrato</b> do tipo <code>SELECT_FEATURES_FILTER</code> e um <b>objeto</b> de exemplo, que valida contra o
+    <code>payload_schema</code> do contrato. Clique nos nós para expandir ou recolher.</div>
+  <div class="tabs" id="tabs"></div>
+  <div class="barra"><button class="pf-btn" id="abrir">Expandir tudo</button><button class="pf-btn" id="fechar">Recolher tudo</button></div>
+  <div class="pf-panel"><div class="tree" id="tree"></div></div>
+</div>
+<script id="dados" type="application/json">__DADOS__</script>
+<script src="pf-metrics.js"></script>
+<script>
+(function(){
+  const notify = PF.autoResize('json-viewer');
+  const dados = JSON.parse(document.getElementById('dados').textContent);
+  const nomes = Object.keys(dados);
+
+  /* Escapa texto para HTML */
+  function esc(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  /* Valor primitivo com cor por tipo */
+  function prim(v){
+    if(v === null) return '<span class="b">null</span>';
+    if(typeof v === 'string') return '<span class="s">"' + esc(v) + '"</span>';
+    if(typeof v === 'number') return '<span class="n">' + v + '</span>';
+    return '<span class="b">' + v + '</span>';
+  }
+
+  /* Monta a arvore recolhivel; abre os dois primeiros niveis */
+  function no(chave, v, nivel){
+    const rotulo = chave === null ? '' : '<span class="k">' + esc(chave) + '</span>: ';
+    if(v !== null && typeof v === 'object'){
+      const lista = Array.isArray(v);
+      const filhos = lista ? v.map(function(x, i){ return no('[' + i + ']', x, nivel + 1); }) :
+        Object.keys(v).map(function(k){ return no(k, v[k], nivel + 1); });
+      const resumo = lista ? '[ ' + v.length + ' itens ]' : '{ ' + Object.keys(v).length + ' chaves }';
+      return '<details' + (nivel < 2 ? ' open' : '') + '><summary>' + rotulo + '<span class="c">' + resumo + '</span></summary>' + filhos.join('') + '</details>';
+    }
+    return '<div class="leaf">' + rotulo + prim(v) + '</div>';
+  }
+
+  function mostrar(i){
+    document.querySelectorAll('.tab').forEach(function(t, k){ t.classList.toggle('on', k === i); });
+    document.getElementById('tree').innerHTML = no(null, dados[nomes[i]], 0);
+    notify();
+  }
+
+  document.getElementById('tabs').innerHTML = nomes.map(function(n, i){ return '<button class="tab" data-i="' + i + '">' + esc(n) + '</button>'; }).join('');
+  document.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click', function(){ mostrar(Number(t.dataset.i)); }); });
+  document.getElementById('abrir').addEventListener('click', function(){ document.querySelectorAll('#tree details').forEach(function(d){ d.open = true; }); notify(); });
+  document.getElementById('fechar').addEventListener('click', function(){ document.querySelectorAll('#tree details').forEach(function(d){ d.open = false; }); notify(); });
+  mostrar(1);
+})();
+</script>
+</body>
+</html>

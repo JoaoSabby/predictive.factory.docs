@@ -74,8 +74,6 @@ predictionData <- PredictModelXGBoost(
 **Avaliação do Modelo**
 
 - [EstimateBinaryPerformance](EstimateBinaryPerformance.qmd)
-- [EvaluateModel](EvaluateModel.qmd)
-- [PredictModel](PredictModel.qmd)
 
 ## Ver também
 
@@ -96,4 +94,4 @@ Annals of Statistics, 29(5), 1189-1232.
 
 ---
 
-*Gerado a partir de `PredictModelXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

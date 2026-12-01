@@ -48,20 +48,24 @@
 #' treino e predição.
 #' :::
 #'
-#' A função segue o contrato comum das lineages: registra
-#' `on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
-#' `IM_ML_SHARE_WALLET_{SUFIXO}`, executa a consulta no Oracle por meio de `dbplyr` e
-#' grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de
-#' mesmo nome. A função é descoberta pelos pipelines de dados por meio do prefixo
-#' `GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
-#' predição.
+#' A função segue o contrato comum das lineages: monta o nome da tabela de saída
+#' `IM_ML_SHARE_WALLET_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+#' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
+#' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
+#' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
+#' `lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
+#' em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
+#' pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
+#' para treino e uma vez para predição.
+#'
+#' As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
+#' variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
+#' data é referenciada por `DbBindVariables()`, de modo que o texto SQL renderizado pelo R
+#' (e o seu `query_sha256`) é o mesmo em todos os meses; apenas os valores declarados
+#' mudam.
 #'
 #' Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 #' `Generate_IM_ML_FEATURE_STORE()`.
-#'
-#' Os argumentos `summaryWindow`, `landmarkWindow`, `dataFeaturesSummary`,
-#' `dataFeaturesSnapshot`, `dataFeaturesLandmark`, `dataFeaturesSnapshot` não são usados no
-#' corpo da função; existem para manter a assinatura comum chamada por `tar_map()`.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_SHARE_WALLET,
@@ -89,21 +93,21 @@
 #'   `Publish_ML_FEATURE_LINEAGE()`.
 #'
 #' @section Linhagem de Dados:
-#' +---------------------+---------------------------------------------------------------+
-#' | Elemento            | Valor                                                         |
-#' +=====================+===============================================================+
-#' | Tabelas de origem   | `OPERACAO_SFN_BMZ`, `OPERACAO_BANRI`,                         |
-#' |                     | `BACEN_TAXONOMIA_MODALIDADE`, `RESP_CLIENTE_SFN`,             |
-#' |                     | `tabelaClientesValidos`                                       |
-#' +---------------------+---------------------------------------------------------------+
-#' | Filtro de período   | `DATA_REFERENCIA == dataFeatures`                              |
-#' +---------------------+---------------------------------------------------------------+
-#' | Chave de junção     | `SEQUENCIA_CLIENTE`; `COD_MODALIDADE`; `DESC_GRUPO`           |
-#' +---------------------+---------------------------------------------------------------+
-#' | Tabelas temporárias | `IM_TMP_ML_SHARE_WALLET_{SUFIXO}_SFN`, `..._BAN`, `..._SHW`   |
-#' +---------------------+---------------------------------------------------------------+
-#' | Tabela de saída     | `IM_ML_SHARE_WALLET_{SUFIXO}`                                 |
-#' +---------------------+---------------------------------------------------------------+
+#' +---------------------+-------------------------------------------------------------+
+#' | Elemento            | Valor                                                       |
+#' +=====================+=============================================================+
+#' | Tabelas de origem   | `OPERACAO_SFN_BMZ`, `OPERACAO_BANRI`,                       |
+#' |                     | `BACEN_TAXONOMIA_MODALIDADE`, `RESP_CLIENTE_SFN`,           |
+#' |                     | `tabelaClientesValidos`                                     |
+#' +---------------------+-------------------------------------------------------------+
+#' | Filtro de período   | `DATA_REFERENCIA == dataFeatures`                           |
+#' +---------------------+-------------------------------------------------------------+
+#' | Chave de junção     | `SEQUENCIA_CLIENTE`; `COD_MODALIDADE`; `DESC_GRUPO`         |
+#' +---------------------+-------------------------------------------------------------+
+#' | Tabelas temporárias | `IM_TMP_ML_SHARE_WALLET_{SUFIXO}_SFN`, `..._BAN`, `..._SHW` |
+#' +---------------------+-------------------------------------------------------------+
+#' | Tabela de saída     | `IM_ML_SHARE_WALLET_{SUFIXO}`                               |
+#' +---------------------+-------------------------------------------------------------+
 #'
 #' @section Dicionário de Features:
 #' +-------------------------+-----------------------------------------------------------+
@@ -143,19 +147,17 @@
 #'   `"TREINO"`, sobrescrito pelos pipelines.
 #' @param dataFeatures Data de referência dos preditores, no formato `"AAAA-MM-DD"`. Valor
 #'   padrão de referência: `ymd("2025-11-01")`, sobrescrito pelos pipelines.
-#' @param summaryWindow Inteiro com o número de meses da janela de agregação. Não
-#'   utilizado no corpo da função. Valor padrão de referência: `6L`, sobrescrito pelos
+#' @param summaryWindow Inteiro com o número de meses da summary window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `6L`, sobrescrito pelos
 #'   pipelines.
-#' @param landmarkWindow Inteiro com o número de meses da janela histórica. Não utilizado
-#'   no corpo da função. Valor padrão de referência: `36L`, sobrescrito pelos pipelines.
-#' @param dataFeaturesSummary Data inicial da janela de agregação, no formato
-#'   `"AAAA-MM-DD"`. Não utilizado no corpo da função. Valor padrão de referência:
+#' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `36L`, sobrescrito pelos pipelines.
+#' @param dataFeaturesSummary Data inicial da summary window, no formato
+#'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência:
 #'   `ymd("2025-06-01")`, sobrescrito pelos pipelines.
-#' @param dataFeaturesSnapshot Data final da janela de agregação, no formato `"AAAA-MM-DD"`.
-#'   Não utilizado no corpo da função. Valor padrão de referência: `ymd("2025-11-01")`,
+#' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.
+#'   Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `ymd("2025-11-01")`,
 #'   sobrescrito pelos pipelines.
-#' @param dataFeaturesLandmark Data inicial da janela histórica, no formato
-#'   `"AAAA-MM-DD"`. Não utilizado no corpo da função. Valor padrão de referência:
+#' @param dataFeaturesLandmark Data inicial da landmark window, no formato
+#'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência:
 #'   `ymd("2022-12-01")`, sobrescrito pelos pipelines.
 #'
 #' @param featureGenerationProcessed Valor lógico de comprimento 1. Quando `TRUE`, a

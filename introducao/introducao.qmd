@@ -1,38 +1,40 @@
 # Introdução {#sec-introducao}
 
-A Predictive Factory é o motor de modelagem preditiva desenvolvido no projeto da
+A [Predictive Factory]{.gl} é a engine de modelagem preditiva desenvolvida no projeto da
 Universidade Federal do Rio Grande do Sul (UFRGS) com o Banco do Estado do Rio Grande do
 Sul (Banrisul). Ela leva para a operação mensal do banco o método de customer churn
 prediction publicado por @brito2024: gera as features a partir dos dados do Oracle
 Database, treina e avalia um modelo de Machine Learning para cada target e publica as
 predições com rastreabilidade de ponta a ponta.
 
-O mesmo motor atende a três projetos preditivos: a deserção de clientes (`DESERCAO`) e a
-entrada e a saída de consentimentos de Open Finance (`OF_INFLOW` e `OF_OUTFLOW`). Cada
-projeto define apenas o seu evento; a geração das features, a modelagem, a predição e a
-publicação são comuns.
+A mesma Predictive Factory atende a três [learning tasks]{.gl key="learning task"}: a
+deserção de clientes (`DESERCAO`) e a entrada e a saída de consentimentos de Open Finance
+(`OF_INFLOW_AUTHORISED` e `OF_OUTFLOW`). Cada learning task define apenas o seu evento; a
+geração das features, a modelagem, a predição e a publicação são comuns.
 
 ## Objetivo deste guia {#sec-objetivo-guia}
 
 Este Technical Guide documenta o método, a arquitetura e o código da Predictive Factory,
 para que as equipes de Data Science, de dados e de negócio possam entender, operar e
-evoluir o motor. Ele substitui os relatórios técnicos dos entregáveis anteriores no que se
+evoluir o projeto. O guia é também a especificação da implementação: o código descrito
+está na pasta `sandbox/` do repositório, e a referência das funções é gerada dos seus
+cabeçalhos roxygen. Ele substitui os relatórios técnicos dos entregáveis anteriores no que se
 refere ao modelo e à sua implementação.
 
 ## Organização {#sec-organizacao-guia}
 
-O guia tem três partes:
+O guia tem duas partes e dois apêndices:
 
-- **Fundamentos, teoria e métodos:** os padrões, as normas e os conceitos que orientam o
-  projeto (@sec-padroes-normas-conceitos) e os métodos de Machine Learning adaptados do
-  artigo de referência, com componentes interativos (@sec-teoria-metodos).
-- **Arquitetura e operação:** o fluxo de execução (@sec-fluxo-execucao), a modelagem das
-  tabelas no Oracle Database e no DuckDB (@sec-modelagem-dados), os contratos dos artefatos
-  (@sec-contratos-artefatos) e a forma de executar o pipeline (@sec-execucao).
-- **Implementação:** a referência das funções, uma página por função, gerada a partir da
-  documentação do código.
-
-Os apêndices reúnem as referências, o glossário e a galeria dos componentes interativos.
+- **Fundamentos:** os padrões, as normas e os conceitos que orientam o projeto
+  (@sec-padroes-normas-conceitos) e os métodos de Machine Learning adaptados do artigo de
+  referência, com componentes interativos (@sec-teoria-metodos).
+- **Implementação:** a arquitetura, com o fluxo completo, o fluxo de dados entre Oracle,
+  DuckDB, Arrow e R, o modelo de dados, os contratos, a qualidade e a infraestrutura
+  (@sec-arquitetura); as features, com a sampling strategy, as aggregation windows e as
+  lineages (@sec-features); a modelagem, da preparação em SQL ao encadeamento do tuning
+  (@sec-modeling); e as referências das funções da Predictive Factory e das learning
+  tasks, uma página por função.
+- **Apêndices:** a bibliografia e o glossário.
 
 ## Convenções {#sec-convencoes-guia}
 

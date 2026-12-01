@@ -26,17 +26,17 @@ Aplica à base de treino o método de imbalanced data treatment definido em
 
 ## Detalhes
 
-+-----------------------------+-------------------------------------------------------+
-| `balanceClassConfig$method` | Ação                                                  |
-+=============================+=======================================================+
-| `"adanear"`                 | `BalanceClassAdanear()`: oversampling ADASYN e        |
-|                             | undersampling NearMiss                                |
-+-----------------------------+-------------------------------------------------------+
-| `"random_under"`            | `BalanceClassRandomUnder()`: random undersampling     |
-|                             | da classe majoritária                                 |
-+-----------------------------+-------------------------------------------------------+
-| outro valor                 | base retornada sem alteração                          |
-+-----------------------------+-------------------------------------------------------+
++-----------------------------+---------------------------------------------------+
+| `balanceClassConfig$method` | Ação                                              |
++=============================+===================================================+
+| `"adanear"`                 | `BalanceClassAdanear()`: oversampling ADASYN e    |
+|                             | undersampling NearMiss                            |
++-----------------------------+---------------------------------------------------+
+| `"random_under"`            | `BalanceClassRandomUnder()`: random undersampling |
+|                             | da classe majoritária                             |
++-----------------------------+---------------------------------------------------+
+| outro valor                 | base retornada sem alteração                      |
++-----------------------------+---------------------------------------------------+
 
 O balanceamento deve ser aplicado apenas às bases de ajuste, nunca às bases de
 validação ou de teste, para que as métricas reflitam a distribuição real das classes.
@@ -82,4 +82,4 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BalanceClass.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClass.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

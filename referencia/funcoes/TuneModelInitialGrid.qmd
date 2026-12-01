@@ -1,76 +1,106 @@
 ---
 title: "TuneModelInitialGrid"
-subtitle: "Recuperar a Grade Inicial da Hyperparameter Tuning"
+subtitle: "Recuperar a Grade Inicial do Hyperparameter Tuning"
 ---
 
 ## Uso
 
 ```r
-TuneModelInitialGrid(dataReferencia)
+TuneModelInitialGrid(
+  targetModel,
+  dataReferencia,
+  predictionHorizon,
+  summaryWindow,
+  landmarkWindow
+)
 ```
 
 ## Descrição
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Ponto de extensão para fornecer à otimização bayesiana uma grade inicial de
-hiperparâmetros, por exemplo a partir de otimizações anteriores. Na implementação
-atual, retorna sempre `NULL`.
+Lê os candidatos avaliados no tuning do mesmo contexto de modelo no mês anterior e
+os devolve, nas escalas da busca, como grade inicial da Bayesian optimization
+(`init_grid_dt`).
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
-| `dataReferencia` | Data de referência dos preditores de treino. Não utilizada no corpo da função. |
+| `targetModel` | Nome do target, em maiúsculas. |
+| `dataReferencia` | Data de referência da execução. |
+| `predictionHorizon` | Inteiro com o horizonte preditivo, em meses. |
+| `summaryWindow` | Inteiro com a summary window, em meses. |
+| `landmarkWindow` | Inteiro com a landmark window, em meses. |
 
 ## Detalhes
 
-`TuneModel()` usa o resultado para definir o número de avaliações: com `NULL`, a busca
-usa dois pontos iniciais aleatórios e uma iteração bayesiana; com uma grade, nenhum
-ponto aleatório e dez iterações. O argumento `dataReferencia` não é usado no corpo da
-função.
+O contexto é o mesmo `TARGET_MODEL`, `PREDICTION_HORIZON`, `SUMMARY_WINDOW` e
+`LANDMARK_WINDOW`, com `DATA_REFERENCIA` igual ao mês anterior ao da execução. A
+consulta usa a view `d.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, que
+expõe em colunas os candidatos gravados no artefato
+`TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`.
+
+Os candidatos são convertidos para as escalas de `TuneModelBoundsXGBoost()`
+($u_1 = \log_{10}\eta$, $u_2 = \log_2 w$, $u_3 = \log(1 + \gamma)$,
+$u_4 = \log_2\lambda$) e a coluna `Value` recebe o escore já observado. Os
+pontos fora dos limites atuais são descartados.
+
+Encadeamento mensal: a execução de cada mês herda a busca do mês anterior. Com grade
+inicial, `TuneModel()` dispensa pontos aleatórios e concentra o orçamento em
+iterações guiadas; sem histórico (primeira execução do contexto), devolve `NULL`.
+
+```{mermaid}
+flowchart LR
+  A["M-1: TUNE_MODEL (candidates)"] --> V[(VW_..._TUNE_MODEL_...)]
+  V --> G["init_grid_dt de M"]
+  G --> B[BayesianOptimization M]
+  B --> C["M: TUNE_MODEL (candidates)"]
+  C -.-> D["init_grid_dt de M+1"]
+```
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto como ponto de extensão e implementada
+na versão 0.2.0, em estágio experimental.
 
 ## Retorno
 
-`NULL` invisível.
+Data frame com as colunas de `TuneModelBoundsXGBoost()` e `Value`, ou `NULL`
+quando não há histórico.
 
 ## Exemplos
 
 ```r
-TuneModelInitialGrid(dataReferencia = "2025-10-01")
+TuneModelInitialGrid("OF_INFLOW_AUTHORISED", as.Date("2026-10-01"), 3L, 6L, 36L)
 ```
 
 ## Família
 
 **Hyperparameter Tuning**
 
+- [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
-- [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
-- [PrepareTuneModelFoldsXGBoost](PrepareTuneModelFoldsXGBoost.qmd)
 - [TuneModel](TuneModel.qmd)
-- [TuneModelBoundsLightGBM](TuneModelBoundsLightGBM.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
+- [TuneModelEvaluateFoldsAdapter](TuneModelEvaluateFoldsAdapter.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
+- [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 
 ## Ver também
 
 - [TuneModel](TuneModel.qmd)
-- `rBayesianOptimization::BayesianOptimization`
+- [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
+- [DeleteModelRun](DeleteModelRun.qmd)
 
 ## Referências
 
 Feurer, M., Springenberg, J. T., & Hutter, F. (2015). Initializing Bayesian
-hyperparameter optimization via meta-learning. Proceedings of the AAAI Conference on
-Artificial Intelligence, 29(1).
+Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
 <https://doi.org/10.1609/aaai.v29i1.9354>
 
 ---
 
-*Gerado a partir de `TuneModelInitialGrid.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelInitialGrid.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

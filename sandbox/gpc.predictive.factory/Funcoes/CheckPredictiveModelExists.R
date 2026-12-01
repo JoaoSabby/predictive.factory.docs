@@ -21,19 +21,19 @@
 #' A consulta é traduzida para SQL por `dbplyr` e executada no banco Oracle. A chave de
 #' busca mapeia os argumentos para as colunas do registro:
 #'
-#' +----------------------+-------------------------------+
-#' | Argumento            | Coluna de `ML_MODEL_REGISTRY` |
-#' +======================+===============================+
-#' | `dataReferencia`     | `DATA_REFERENCIA`             |
-#' +----------------------+-------------------------------+
+#' +---------------------+-------------------------------+
+#' | Argumento           | Coluna de `ML_MODEL_REGISTRY` |
+#' +=====================+===============================+
+#' | `dataReferencia`    | `DATA_REFERENCIA`             |
+#' +---------------------+-------------------------------+
 #' | `landmarkWindow`    | `LANDMARK_WINDOW`             |
-#' +----------------------+-------------------------------+
-#' | `summaryWindow`    | `SUMMARY_WINDOW`              |
-#' +----------------------+-------------------------------+
+#' +---------------------+-------------------------------+
+#' | `summaryWindow`     | `SUMMARY_WINDOW`              |
+#' +---------------------+-------------------------------+
 #' | `predictionHorizon` | `PREDICTION_HORIZON`          |
-#' +----------------------+-------------------------------+
-#' | `targetModel`        | `TARGET_MODEL`                |
-#' +----------------------+-------------------------------+
+#' +---------------------+-------------------------------+
+#' | `targetModel`       | `TARGET_MODEL`                |
+#' +---------------------+-------------------------------+
 #'
 #' A existência é avaliada por `DbExists()`, sem trazer as linhas para a memória do R.
 #' Quando o modelo não existe, a função retorna imediatamente, sem mensagens.

@@ -1,0 +1,104 @@
+---
+title: "DeleteModelRun"
+subtitle: "Excluir a Última Execução de um Contexto de Modelo"
+---
+
+## Uso
+
+```r
+DeleteModelRun(
+  targetModel,
+  predictionHorizon,
+  summaryWindow,
+  landmarkWindow
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Exclui do Oracle Database e do DuckDB físico (`d`) a execução mais recente de um
+contexto de modelo (target, horizonte preditivo, summary window e landmark window),
+permitindo reprocessá-la. Gerações de features são excluídas apenas quando nenhuma
+outra execução as utiliza.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `targetModel` | Nome do target, em maiúsculas (ex.: `"OF_INFLOW_AUTHORISED"`). |
+| `predictionHorizon` | Inteiro com o horizonte preditivo, em meses. |
+| `summaryWindow` | Inteiro com a summary window, em meses. |
+| `landmarkWindow` | Inteiro com a landmark window, em meses. |
+
+## Detalhes
+
+Somente a última `DATA_REFERENCIA` do contexto pode ser excluída: excluir uma
+execução intermediária quebraria a cadeia do hyperparameter tuning, pois
+`TuneModelInitialGrid()` usa o histórico do mês anterior como grade inicial.
+
+Ordem de exclusão, conforme as chaves estrangeiras:
+
+1. `ML_MODEL_PREDICTION`, `ML_MODEL_ARTIFACT`, `ML_MODEL_TARGET` e
+    `ML_MODEL_REGISTRY` do modelo.
+1. Para cada geração de features usada pelo modelo (treino e predição), se nenhum
+    outro registro, target ou predição a referencia: `ML_FEATURE_LINEAGE`,
+    `ML_FEATURE_STORE` e `ML_FEATURE_GENERATION`.
+
+As exclusões são feitas primeiro no Oracle, pela conexão de `ConexaoDB()`, e depois
+em `d`, pela conexão de `DuckdbConnection()`. Os identificadores são lidos de `d`,
+que espelha o Oracle e contém também execuções ainda não disponibilizadas.
+
+::: {.callout-warning}
+**Operação irreversível:** os registros excluídos não podem ser recuperados pela
+Predictive Factory. A função informa o modelo localizado antes de excluir.
+:::
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Efeitos Colaterais
+
+- exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `d`.
+
+## Retorno
+
+Lista, invisível, com `modelRegistry`, `dataReferencia` e as gerações
+excluídas (`featureGeneration`).
+
+## Exemplos
+
+```r
+DeleteModelRun(
+  targetModel = "OF_INFLOW_AUTHORISED",
+  predictionHorizon = 3L,
+  summaryWindow = 6L,
+  landmarkWindow = 36L
+)
+```
+
+## Família
+
+**Fluxo de Dados**
+
+- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [Deploy_ORACLE](Deploy_ORACLE.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+- [InitializeTables_ML](InitializeTables_ML.qmd)
+
+## Ver também
+
+- [Deploy_ORACLE](Deploy_ORACLE.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
+- [RunPipeline](RunPipeline.qmd)
+
+## Referências
+
+Oracle. Database SQL Language Reference 19c: DELETE.
+<https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/DELETE.html>
+
+---
+
+*Gerado a partir de `DeleteModelRun.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

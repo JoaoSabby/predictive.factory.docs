@@ -1,0 +1,107 @@
+---
+title: "TuneModelEvaluateFoldsAdapter"
+subtitle: "Adaptar um Ponto da Busca Bayesiana à Avaliação nos Folds"
+---
+
+## Uso
+
+```r
+TuneModelEvaluateFoldsAdapter(
+  colsample_bytree = 0.7285,
+  learning_rate_log10 = 1.5005,
+  max_depth = 3L,
+  min_child_weight_log2 = 0.7213,
+  min_split_loss_log1p = 0.8319,
+  subsample = 0.9909,
+  reg_lambda_log2 = 1.3515
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Função objetivo passada a `rBayesianOptimization::BayesianOptimization()`: recebe um
+ponto do espaço de busca, nas escalas transformadas, converte-o para a escala do
+XGBoost e devolve a AUC-PR média dos folds.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `colsample_bytree` | Proporção de colunas por árvore. |
+| `learning_rate_log10` | Logaritmo decimal da taxa de aprendizado. |
+| `max_depth` | Profundidade máxima da árvore. |
+| `min_child_weight_log2` | Logaritmo binário da soma mínima de hessianos. |
+| `min_split_loss_log1p` | $\log(1 + \gamma)$. |
+| `subsample` | Proporção de linhas por árvore. |
+| `reg_lambda_log2` | Logaritmo binário da penalidade L2. |
+
+## Detalhes
+
+Os parâmetros fixos da execução (`splits`, threads, classes e hiperparâmetros não
+otimizados) são lidos da opção `predyTuneParams`, registrada por `TuneModel()`. A
+leitura por opção substitui a definição da função objetivo dentro de `TuneModel()`,
+de acordo com o padrão do projeto de uma função por arquivo.
+
+Conversões:
+
+$$\eta = 10^{u_1}, \quad w = 2^{u_2}, \quad \gamma = e^{u_3} - 1, \quad \lambda = 2^{u_4}$$
+
+em que $u_1$, $u_2$, $u_3$ e $u_4$ são `learning_rate_log10`,
+`min_child_weight_log2`, `min_split_loss_log1p` e `reg_lambda_log2`; `max_depth` é
+arredondado.
+
+Com a opção `predy_tune_debug`, cada avaliação é registrada pelo pacote `logger` no
+namespace `debugger`, com os hiperparâmetros, o resultado e o tempo.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, extraída de `TuneModel()`, em estágio
+experimental.
+
+## Efeitos Colaterais
+
+- incrementa a opção `tmpCount`, contador de avaliações.
+
+## Retorno
+
+Lista com `Score` (AUC-PR média) e `Pred` (`0L`), formato exigido por
+`BayesianOptimization()`.
+
+## Exemplos
+
+```r
+options(predyTuneParams = params)
+TuneModelEvaluateFoldsAdapter()
+```
+
+## Família
+
+**Hyperparameter Tuning**
+
+- [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
+- [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
+- [TuneModel](TuneModel.qmd)
+- [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
+- [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
+- [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
+- [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
+- [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
+
+## Ver também
+
+- [TuneModel](TuneModel.qmd)
+- [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
+- [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
+
+## Referências
+
+Snoek, J., Larochelle, H., & Adams, R. P. (2012). Practical Bayesian Optimization of
+Machine Learning Algorithms. Advances in Neural Information Processing Systems 25.
+<https://arxiv.org/abs/1206.2944>
+
+---
+
+*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

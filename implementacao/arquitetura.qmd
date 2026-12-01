@@ -1,0 +1,574 @@
+# Arquitetura {#sec-arquitetura}
+
+<!-- Arquitetura da Predictive Factory: fluxo completo, fluxo de dados, modelo
+     entidade-relacionamento, contratos, qualidade e infraestrutura. -->
+
+A [Predictive Factory]{.gl} é a engine de modelagem preditiva do projeto: o conjunto de
+funções R, em `gpc.predictive.factory`, que gera as features, treina, avalia, prediz e
+publica os resultados de qualquer [learning task]{.gl}. Cada learning task é uma pasta
+`gpc.predictive.<task>` com o seu `_Main.R` e a sua `Generate_TARGET()`, que definem o
+evento a prever; todo o restante é comum. Três learning tasks usam a Predictive Factory:
+deserção de clientes (`DESERCAO`) e entrada e saída de consentimentos de Open Finance
+(`OF_INFLOW_AUTHORISED` e `OF_OUTFLOW`).
+
+A @fig-sandbox mostra a organização do código. As pastas são irmãs no servidor
+(`/soft/bdq/link/ufrgs/`) e estão reproduzidas na pasta `sandbox/` do repositório deste
+guia, que é a especificação da implementação.
+
+![Organização do código em pastas irmãs: funções corporativas, templates SQL, Predictive Factory e learning tasks](/images/diagramas/sandbox-tree.svg){#fig-sandbox fig-alt="Árvore de pastas do sandbox: gpc.gerais, gpc.templates, gpc.predictive.factory e as três learning tasks, com os arquivos principais de cada uma." width="100%"}
+
+## Fluxo completo {#sec-fluxo-completo}
+
+Uma execução começa no `_Main.R` da learning task e termina com os resultados
+disponíveis no Oracle Database. A cadeia de chamadas é:
+
+1. `_Main.R` define a pasta da learning task e carrega o ambiente corporativo por
+    `source("../gpc.predictive.factory/_Setup.R")`;
+1. `SourceFuncoesProjeto("gpc.predictive.factory")` carrega as funções da Predictive
+    Factory, uma por arquivo;
+1. `RunPipeline()` verifica se o modelo já existe no Oracle (nesse caso, encerra sem
+    reprocessar), calcula as datas e chama
+    `targets::tar_make()` com o script `_targets.R`, que monta o grafo por
+    `BuildPipeline()`;
+1. após o `tar_make()`, `RunPipeline()` publica os logs, consolida os resultados no
+    DuckDB físico, faz o [deploy]{.gl} no Oracle e libera a memória.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-fluxo-completo
+%%| fig-cap: "Fluxo completo de uma execução: dentro do grafo do targets, os resultados ficam no DuckDB em memória; depois dele, são consolidados e disponibilizados no Oracle"
+flowchart TB
+  subgraph PRE["Antes do grafo"]
+    direction LR
+    M(["_Main.R da learning task"]) --> S["_Setup.R e<br/>SourceFuncoesProjeto()"]
+    S --> R["RunPipeline()<br/>CheckPredictiveModelExists()"]
+    R --> C["ConfigurePredictiveModelRun()<br/>datas, pastas e lock"]
+  end
+  subgraph TM["tar_make()"]
+    direction LR
+    B["Begin<br/>tablesInitialized"] --> H["HistoricalData"]
+    B --> PD["PredictionData"]
+    H --> MO["Modeling"]
+    MO --> P["Prediction"]
+    PD --> P
+    P --> PU["Publication<br/>ML_* em im"]
+  end
+  subgraph POS["Depois do grafo"]
+    direction LR
+    L["Publish_ML_MODEL_ARTIFACT_LOG()"] --> CO["ConsolidateTables_ML()<br/>im → d"]
+    CO --> DE["Deploy_ORACLE()<br/>d → Oracle"]
+    DE --> DR(["DropTables_ML_IM()"])
+  end
+  PRE --> TM
+  TM --> POS
+
+  classDef task fill:#f7fafc,stroke:#4a5568,color:#1a202c
+  classDef grafo fill:#e8f1fb,stroke:#2b6cb0,color:#1a365d
+  classDef pos fill:#edf7ed,stroke:#2f855a,color:#1c4532
+  class M,S,R,C task
+  class B,H,PD,MO,P,PU grafo
+  class L,CO,DE,DR pos
+  style PRE fill:#ffffff,stroke:#a0aec0,color:#1a202c
+  style TM fill:#ffffff,stroke:#2b6cb0,color:#1a365d
+  style POS fill:#ffffff,stroke:#2f855a,color:#1c4532
+```
+
+O grafo do `targets` [@landau2021] ordena os nodes pelas dependências: um node executa
+quando os nodes de que depende estão prontos, e nodes independentes executam em paralelo
+pelos workers do `crew`. A geração das features de predição, por exemplo, ocorre ao
+mesmo tempo que a modelagem. As etapas posteriores ao `tar_make()` ficam fora do grafo
+porque dependem do store completo e devem ocorrer uma única vez, após o sucesso de todos
+os nodes.
+
+: Builders do grafo e nodes principais {#tbl-builders tbl-colwidths="[38,62]"}
+
+| Builder | Nodes |
+|:---|:---|
+| `BuildPipelineBegin()` | `pipelineBegin` (ambiente), `tablesInitialized` (`InitializeTables_ML()`) |
+| `BuildPipelineHistoricalData()` | geração e lineages de treino, `featureStoreTreino`, `table_TARGET`, `historicalData` |
+| `BuildPipelineModeling()` | `dataModel`, `splitSet`, `selectFeaturesFilter`, `hyperParams`, `fileModel`, `performanceMetrics` |
+| `BuildPipelinePredictionData()` | geração e lineages de predição, `featureStorePredicao` |
+| `BuildPipelinePrediction()` | `predictionData`, `predictionResults` |
+| `BuildPipelinePublication()` | `modelRegistry`, `publishTarget`, `publishArtifacts`, `publishPrediction` |
+| `BuildPipelineFinish()` | `pipelineFinish` |
+
+Dois hooks envolvem todos os nodes: `InitializeNodeRun()` prepara a sessão do worker e
+`LogNodeRun()` registra traces, telemetria de hardware e trilha de auditoria de cada node.
+
+## Fluxo de dados {#sec-fluxo-dados}
+
+Os dados atravessam quatro tecnologias: o Oracle Database, onde estão as tabelas de
+origem e onde as features são calculadas; o DuckDB, que mantém o espelho das tabelas
+`ML_*` e executa a preparação da modelagem; o Apache Arrow, formato colunar de troca
+entre o DuckDB e o R [@apachearrow]; e o R, que treina o XGBoost. Todo acesso ao DuckDB
+passa por `DuckdbConnection()`, que anexa cinco catálogos à mesma conexão
+(@tbl-catalogos).
+
+: Catálogos anexados à conexão do DuckDB {#tbl-catalogos tbl-colwidths="[10,28,62]"}
+
+| Catálogo | Destino | Uso |
+|:---:|:---|:---|
+| `o` | Oracle, extensão `oracle` | Consultas e testes de existência no Oracle |
+| `bulk` | Oracle, extensão `oraduck` | Leitura e escrita em lote: target, feature store e deploy |
+| `a` | Arrow | Troca de tabelas colunares com o R |
+| `d` | DuckDB físico | Espelho persistente das tabelas `ML_*`, com sequences |
+| `im` | DuckDB em memória | Publicações da execução e tabelas de modelagem |
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-oracle-duckdb-arrow-r
+%%| fig-cap: "Oracle Database, DuckDB, Apache Arrow e R: catálogos e sentido dos dados"
+architecture-beta
+  group ora(database)[Oracle Database 19c]
+  service src(database)[Tabelas de origem] in ora
+  service imo(server)[Tabelas IM In Memory] in ora
+  service mlo(database)[Tabelas ML] in ora
+
+  group duck(cloud)[DuckDB]
+  service ext(internet)[Extensoes oracle e oraduck] in duck
+  service mem(server)[Catalogo im em memoria] in duck
+  service fis(disk)[Catalogo d fisico] in duck
+
+  group rr(cloud)[Processo R]
+  service arw(disk)[Apache Arrow] in rr
+  service xgb(server)[XGBoost e targets] in rr
+
+  src:R -- L:imo
+  imo:B -- T:ext
+  ext:R -- L:mem
+  mem:B -- T:fis
+  fis:L -- R:mlo
+  mem:R -- L:arw
+  arw:R -- L:xgb
+```
+
+O sentido dos dados na @fig-oracle-duckdb-arrow-r é: as lineages calculam as features no
+Oracle, em tabelas In-Memory (`IM_ML_*`); a feature store e o target chegam ao catálogo
+`im` pelo `bulk`; a preparação da modelagem é feita em SQL no `im`, e apenas as matrizes
+de cada etapa do XGBoost chegam ao R, pelo Arrow; ao final, os resultados vão de `im`
+para `d` e de `d` para as tabelas `ML_*` do Oracle.
+
+::: {.callout-note}
+**`IM_` no Oracle e `im` no DuckDB:** as tabelas `IM_ML_*` são tabelas do schema no
+Oracle com a cláusula `INMEMORY`, unidas por join groups na composição da feature store
+e removidas ao final. O catálogo `im` é o banco em memória do DuckDB. Os nomes coincidem
+por indicarem processamento em memória, mas as tecnologias são distintas.
+:::
+
+### Ciclo de vida das tabelas
+
+A @fig-ciclo-tabelas mostra quando cada catálogo é escrito em uma execução.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-ciclo-tabelas
+%%| fig-cap: "Ciclo de vida das tabelas ML_* em uma execução"
+sequenceDiagram
+  autonumber
+  participant O as Oracle (o / bulk)
+  participant D as DuckDB físico (d)
+  participant IM as DuckDB em memória (im)
+  participant N as Nodes do targets
+  Note over O,IM: BuildPipelineBegin: InitializeTables_ML()
+  O->>D: DDL + histórico, se d.<TABELA> não existe
+  O->>D: novos registros de biblioteca
+  D->>IM: CREATE TABLE im.<TABELA> (estrutura, sem linhas)
+  Note over N,IM: Durante o tar_make()
+  N->>IM: Publish_ML_* com identificadores provisórios
+  O->>IM: feature store e target (bulk)
+  Note over O,IM: Após o tar_make(), em RunPipeline()
+  N->>IM: Publish_ML_MODEL_ARTIFACT_LOG()
+  IM->>D: ConsolidateTables_ML(): INSERT ... RETURNING ID
+  D->>O: Deploy_ORACLE(): somente o que ainda não está no Oracle
+  IM-->>IM: DropTables_ML_IM()
+```
+
+### Identificadores
+
+O Oracle não tem identity nas tabelas `ML_FEATURE_GENERATION` e `ML_MODEL_REGISTRY`: os
+identificadores são atribuídos pelas sequences do catálogo `d`, criadas por
+`InitializeTables_ML()` a partir do maior identificador já publicado no Oracle, mais um.
+Durante o grafo, as publicações em `im` usam identificadores provisórios
+(@tbl-identificadores), trocados pelos definitivos na consolidação.
+
+: Identificadores provisórios e definitivos {#tbl-identificadores tbl-colwidths="[30,30,40]"}
+
+| Tabela | Provisório em `im` | Definitivo |
+|:---|:---|:---|
+| `ML_MODEL_REGISTRY` | `0` (um modelo por execução) | `nextval` da sequence de `d`, por `RETURNING` |
+| `ML_FEATURE_GENERATION` | $-\text{AAAAMM}$ do mês da geração (ex.: `-202607`) | `nextval`, ou o identificador existente em `d` para a mesma chave natural |
+| Demais tabelas | herdam os identificadores acima | trocados na leitura de `im` por `SELECT * REPLACE (...)` |
+
+Duas propriedades do DuckDB orientam a consolidação. Uma transação grava em um único
+banco anexado; por isso, `ConsolidateTables_ML()` não altera `im` e faz toda a troca de
+identificadores na leitura, gravando apenas em `d`. E a sequence avança mesmo quando a
+inserção falha; uma falha deixa uma lacuna na numeração, sem efeito sobre a integridade
+referencial [@duckdbquack].
+
+### Reaproveitamento das features
+
+A geração de features depende só do contexto (data de referência das features, summary
+window e landmark window), e não da learning task. `CheckFeatureGenerationExists()`
+consulta `o.ML_FEATURE_GENERATION`; quando o contexto já foi publicado, as lineages e a
+composição da feature store retornam sem executar, e `Publish_ML_FEATURE_STORE()` lê a
+feature store de `d`. É o caso comum quando várias learning tasks rodam sobre a mesma
+data de referência: a primeira gera as features e as seguintes as reaproveitam.
+
+## Modelo entidade-relacionamento {#sec-modelo-er}
+
+Os resultados são gravados em nove tabelas com prefixo `ML_`, com a mesma estrutura no
+Oracle e no DuckDB (@tbl-tabelas-ml). As tabelas de biblioteca descrevem métodos e tipos
+de artefato; as de features e de modelo são preenchidas a cada execução.
+
+: Tabelas `ML_*` da Predictive Factory {#tbl-tabelas-ml tbl-colwidths="[30,14,56]"}
+
+| Tabela | Grupo | Conteúdo |
+|:---|:---|:---|
+| `ML_LIBRARY_METHOD` | Biblioteca | Métodos (algoritmos, métricas, otimização e filtros), com definição matemática e referências |
+| `ML_LIBRARY_ARTIFACT` | Biblioteca | Tipos de artefato e o contrato JSON de cada tipo |
+| `ML_FEATURE_GENERATION` | Features | Cada contexto de features: data de referência, landmark window e summary window |
+| `ML_FEATURE_LINEAGE` | Features | Contrato e auditoria dos CTAS de cada lineage da geração |
+| `ML_FEATURE_STORE` | Features | As features de cada cliente, por geração |
+| `ML_MODEL_REGISTRY` | Modelo | Cada modelo: target, horizonte, geração de features e ambiente |
+| `ML_MODEL_TARGET` | Modelo | Target, data do evento e papel na divisão da amostra de cada cliente |
+| `ML_MODEL_ARTIFACT` | Modelo | Artefatos do modelo e da execução, com SHA-256 e metadados |
+| `ML_MODEL_PREDICTION` | Modelo | Probabilidade, classe e detalhes da predição, inclusive a faixa de risco |
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-modelo-er-features
+%%| fig-cap: "Modelo entidade-relacionamento: geração de features"
+erDiagram
+    ML_FEATURE_GENERATION {
+        NUMBER ID_ML_FEATURE_GENERATION PK
+        DATE DATA_REFERENCIA UK
+        NUMBER LANDMARK_WINDOW UK
+        NUMBER SUMMARY_WINDOW UK
+        BLOB LINEAGE_CONTRACT "JSON"
+    }
+    ML_FEATURE_LINEAGE {
+        NUMBER ID_ML_FEATURE_GENERATION PK, FK
+        VARCHAR2 LINEAGE_NAME PK
+        DATE DATA_REFERENCIA
+        BLOB LINEAGE_CONTRACT "JSON"
+        BLOB LINEAGE_CONTENT "JSON: steps"
+    }
+    ML_FEATURE_STORE {
+        NUMBER ID_ML_FEATURE_GENERATION PK, FK
+        DATE DATA_REFERENCIA PK
+        NUMBER SEQUENCIA_CLIENTE PK, FK
+        NUMBER features "109 colunas"
+    }
+    CLIENTE {
+        NUMBER SEQUENCIA_CLIENTE PK
+    }
+    ML_FEATURE_GENERATION ||--o{ ML_FEATURE_LINEAGE : "documenta"
+    ML_FEATURE_GENERATION ||--o{ ML_FEATURE_STORE : "agrupa"
+    CLIENTE ||--o{ ML_FEATURE_STORE : "RELY"
+```
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-modelo-er-modelo
+%%| fig-cap: "Modelo entidade-relacionamento: registro do modelo e resultados"
+erDiagram
+    ML_FEATURE_GENERATION {
+        NUMBER ID_ML_FEATURE_GENERATION PK
+    }
+    ML_MODEL_REGISTRY {
+        NUMBER ID_ML_MODEL_REGISTRY PK
+        DATE DATA_REFERENCIA
+        NUMBER ID_ML_FEATURE_GENERATION FK
+        NUMBER PREDICTION_HORIZON
+        VARCHAR2 TARGET_MODEL
+    }
+    ML_LIBRARY_ARTIFACT {
+        NUMBER ID_ML_LIBRARY_ARTIFACT PK
+        VARCHAR2 ARTIFACT_OBJECT UK
+        BLOB ARTIFACT_CONTRACT "JSON"
+    }
+    ML_MODEL_ARTIFACT {
+        NUMBER ID_ML_MODEL_REGISTRY PK, FK
+        NUMBER ID_ML_LIBRARY_ARTIFACT PK, FK
+        VARCHAR2 CONTENT_HASH256
+        BLOB CONTENT_METADATA "JSON"
+    }
+    ML_MODEL_TARGET {
+        NUMBER ID_ML_MODEL_REGISTRY PK, FK
+        DATE DATA_REFERENCIA PK
+        NUMBER SEQUENCIA_CLIENTE PK, FK
+        NUMBER ID_ML_FEATURE_GENERATION FK
+        DATE EVENT_DATE
+        VARCHAR2 RESAMPLE_SPLIT "TRAIN, VALID, TEST"
+        NUMBER TARGET_VALUE
+    }
+    ML_MODEL_PREDICTION {
+        NUMBER ID_ML_MODEL_REGISTRY PK, FK
+        DATE DATA_REFERENCIA PK
+        NUMBER SEQUENCIA_CLIENTE PK, FK
+        NUMBER ID_ML_FEATURE_GENERATION FK
+        NUMBER PREDICTION_VALUE
+        VARCHAR2 PREDICTION_DETAILS "JSON"
+    }
+    ML_FEATURE_GENERATION ||--o{ ML_MODEL_REGISTRY : "treina"
+    ML_FEATURE_GENERATION ||--o{ ML_MODEL_TARGET : "origina"
+    ML_FEATURE_GENERATION ||--o{ ML_MODEL_PREDICTION : "pontua"
+    ML_MODEL_REGISTRY ||--o{ ML_MODEL_TARGET : "rotula"
+    ML_MODEL_REGISTRY ||--o{ ML_MODEL_ARTIFACT : "produz"
+    ML_MODEL_REGISTRY ||--o{ ML_MODEL_PREDICTION : "prediz"
+    ML_LIBRARY_ARTIFACT ||--o{ ML_MODEL_ARTIFACT : "tipifica"
+```
+
+`ML_LIBRARY_METHOD` não tem relacionamento declarado: os métodos são referenciados pelo
+identificador nos contratos JSON (`ml_library_method_references`). As tabelas
+corporativas, como `CLIENTE`, ligam-se às tabelas `ML_*` por chaves estrangeiras
+`RELY DISABLE NOVALIDATE`, declaradas para o otimizador e para a documentação, sem custo
+de validação na carga.
+
+### Implementação no Oracle Database
+
+O DDL de cada tabela está em `gpc.predictive.factory/oracle`, um arquivo por tabela com
+cabeçalho de documentação, e `create_table_predictive_factory.sql` executa todos na
+ordem das dependências:
+
+- **Particionamento:** features, target e predição usam particionamento composto, por
+  intervalo mensal em `DATA_REFERENCIA` e por hash em `SEQUENCIA_CLIENTE`, com índices
+  locais [@oracleadmin19].
+- **Compressão:** `ROW STORE COMPRESS ADVANCED` nas tabelas e `COMPRESS ADVANCED HIGH`
+  nos índices.
+- **Documentação no banco:** tabelas e colunas descritas por `ANNOTATIONS`
+  (atualização 19.28 ou posterior).
+- **JSON:** contratos, metadados e auditorias em `BLOB` com a restrição `IS JSON`
+  [@oraclejson19].
+- **Identificadores:** sem identity; os valores vêm das sequences do DuckDB físico.
+- **Padrões do cliente:** todas as cláusulas declaradas, inclusive as de valor padrão
+  (`STORAGE`, `INITRANS`, `SEGMENT CREATION`, `LOGGING`).
+
+### Espelho no DuckDB
+
+O DDL do espelho está em `gpc.templates/ddl_duckdb_ML_<TABELA>.sql.template`, com o
+placeholder `{{catalog}}` e, nas tabelas com sequence, `{{sequence_start}}`. As
+restrições do Oracle entram no próprio `CREATE TABLE`, já que o DuckDB não aceita
+incluí-las depois, e as funções do Oracle são traduzidas (`TRUNC` para `date_trunc`,
+`REGEXP_LIKE` para `regexp_matches`, `IS JSON` para `json_valid`). A view
+`VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` expõe em colunas os candidatos
+do tuning (@sec-tuning-encadeado); o nome das views segue o padrão `VW_` + tabela de
+origem + objeto.
+
+## Contratos {#sec-contratos}
+
+Cada [artefato]{.gl key="artifact"} produzido pelo pipeline tem um contrato: um documento
+JSON que diz o que o artefato é, quem o produz, em que formato é gravado, a que normas se
+alinha e qual é a estrutura do seu conteúdo. O contrato permite que outro sistema, em
+outra linguagem, leia o artefato sem consultar o código que o gerou. São três níveis
+(@fig-contrato-niveis).
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-contrato-niveis
+%%| fig-cap: "Meta-contrato, contrato e objeto"
+flowchart LR
+  MC["Meta-contrato v2<br/>JSON Schema 2020-12<br/>sources/"] -- "valida" --> CT["Contrato do tipo<br/>ML_LIBRARY_ARTIFACT.ARTIFACT_CONTRACT"]
+  CT -- "payload_schema valida" --> OB["Objeto<br/>ML_MODEL_ARTIFACT.CONTENT_*"]
+  IM["Esquema de instância v1"] -- "valida" --> MD["Metadados da instância<br/>ML_MODEL_ARTIFACT.CONTENT_METADATA"]
+  CT -- "contract_ref" --> MD
+  MD --> OL["OpenLineage"]
+  MD --> SL["SLSA"]
+  MD --> CX["CycloneDX"]
+```
+
+O componente abaixo mostra os três níveis do artefato `SELECT_FEATURES_FILTER`: o
+meta-contrato, o contrato do tipo e um objeto de exemplo, que valida contra o
+`payload_schema` do contrato.
+
+{{< include /_interativos/json-viewer.qmd >}}
+
+As versões dos pacotes não ficam fixas no contrato: são lidas na execução, com
+`packageVersion()`, e gravadas nos metadados de cada instância, no inventário CycloneDX
+(`BuildArtifactMetadata()`). O contrato continua válido quando um pacote é atualizado, e
+cada artefato registra as versões com que foi produzido.
+
+: Blocos do contrato de tipo {#tbl-contrato-blocos tbl-colwidths="[34,66]"}
+
+| Bloco | Conteúdo |
+|:---|:---|
+| `charset_and_language` | Codificação UTF-8, texto em português e termos técnicos em inglês |
+| `naming_convention` | Chaves próprias em snake_case; chaves de padrões externos com a grafia original |
+| `normative_and_scientific_alignment` | Normas ISO/IEC e referências científicas a que o artefato se alinha |
+| `contract_identity` | Identificadores UUIDv7, versões, tipo do artefato e distribuição DCAT |
+| `governance_dama` | Classificação, responsáveis e políticas, conforme o DAMA-DMBOK [@dama2017] |
+| `generating_tool` | Pacote ou função que produz o artefato e citação em BibTeX |
+| `ml_library_method_references` | Métodos de `ML_LIBRARY_METHOD` usados pelo artefato |
+| `artifact_payload_contract` | JSON Schema do conteúdo do artefato (`payload_schema`) |
+
+: Tipos de artefato em `ML_LIBRARY_ARTIFACT` {#tbl-artefatos tbl-colwidths="[6,44,12,38]"}
+
+| ID | Artefato | Domínio | Conteúdo |
+|:---:|:---|:---|:---|
+| 1 | `LOG_PIPELINE_ENVIRONMENT` | AUDIT | Ambiente da execução: sessão R, pacotes, CPU e memória |
+| 2 | `LOG_PIPELINE_MANIFEST` | AUDIT | Manifesto dos nodes do pipeline |
+| 3 | `LOG_PIPELINE_METADATA` | AUDIT | Metadados dos nodes ao fim da execução |
+| 4 | `LOG_PIPELINE_PROGRESS` | AUDIT | Situação de cada node |
+| 5 | `LOG_NODE_RUN_TELEMETRY` | AUDIT | Telemetria de hardware dos nodes |
+| 6 | `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` | MODEL | Candidatos e melhor candidato da Bayesian optimization |
+| 7 | `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | MODEL | Modelo XGBoost em JSON, compactado |
+| 8 | `EVALUATE_MODEL_PERFORMANCE_BINARY` | MODEL | Métricas no holdout |
+| 9 | `EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST` | EXPLAIN | Importância das features (gain, cover e frequency) |
+| 10 | `SELECT_FEATURES_FILTER` | MODEL | Features e categorias mantidas, filtros e projeção SQL |
+| 11 | `GENERATE_FEATURE_LINEAGE` | FEATURE | Auditoria dos CTAS de uma lineage (`steps`) |
+
+: Métodos em `ML_LIBRARY_METHOD` {#tbl-metodos tbl-colwidths="[6,36,58]"}
+
+| ID | Método | Uso no projeto |
+|:---:|:---|:---|
+| 1 | `XGBOOST` | Algoritmo de classificação [@chen2016] |
+| 2 | `PR_AUC` | Métrica principal do tuning e da avaliação [@saito2015] |
+| 3 | `ROC_AUC` | Métrica complementar [@fawcett2006] |
+| 4 | `SENSITIVITY` | Proporção de eventos identificados |
+| 5 | `SPECIFICITY` | Proporção de não eventos preservados |
+| 6 | `ACCURACY` | Proporção de classificações corretas |
+| 7 | `BAYESIAN_OPTIMIZATION` | Hyperparameter tuning [@snoek2012] |
+| 8 | `ZERO_VARIANCE_FILTER` | Feature selection: features constantes [@kuhn2019] |
+| 9 | `NEAR_ZERO_VARIANCE_FILTER` | Feature selection: moda acima do limiar [@kuhn2019] |
+| 10 | `CORRELATION_FILTER` | Feature selection: pares com correlação acima do limiar [@guyon2003] |
+
+O componente abaixo valida um contrato contra o meta-contrato e mostra o grafo do
+pipeline com o artefato produzido por cada node.
+
+{{< include /_interativos/contract-dag.qmd >}}
+
+## Qualidade e padrões {#sec-qualidade}
+
+A confiabilidade de uma predição depende de controles em várias frentes, não apenas do
+algoritmo. A @fig-qualidade organiza os controles da Predictive Factory em um diagrama de
+Ishikawa: cada espinha é uma fonte possível de falha, e cada item é o controle adotado.
+As normas e os conceitos que fundamentam esses controles estão em
+@sec-padroes-normas-conceitos.
+
+![Controles de qualidade da Predictive Factory, por fonte de falha](/images/diagramas/qualidade-ishikawa.svg){#fig-qualidade fig-alt="Diagrama de Ishikawa com o efeito predição confiável e rastreável e seis espinhas: dados, método, código, infraestrutura, governança e medição, cada uma com os controles adotados." width="100%"}
+
+: Controles e onde estão implementados {#tbl-controles tbl-colwidths="[22,40,38]"}
+
+| Frente | Controle | Implementação |
+|:---|:---|:---|
+| Dados | Separação temporal entre features e target | `ConfigurePredictiveModelRun()` (@sec-sampling-strategy) |
+| Dados | Auditoria de cada CTAS | `DbCreateTableMemoryFromQuery()` e `DbAudit()` (@sec-lineages) |
+| Método | Holdout fora da seleção e do tuning | `ResampleDataModel()`, `SelectFeatures()` (@sec-split) |
+| Método | Transformações fixadas no treino | projeção de `SELECT_FEATURES_FILTER` em `PrepareDataPredict()` |
+| Código | Uma função por arquivo, sem função aninhada, cabeçalho roxygen | `Funcoes/<Nome>.R`; esta referência é gerada dos cabeçalhos |
+| Código | SQL renderizado estável entre meses | [bind variables]{.gl key="bind variable"} em todas as lineages |
+| Governança | Contratos validados por JSON Schema | meta-contrato v2 e contratos em `sources/` |
+| Governança | Oracle recebe só execuções completas | `Deploy_ORACLE()` após `ConsolidateTables_ML()` |
+| Medição | Telemetria e trilha de auditoria por node | `LogNodeRun()` e `Publish_ML_MODEL_ARTIFACT_LOG()` |
+
+Os padrões de codificação também são controles: comentários de código impessoais e sem
+acentos, documentação completa em roxygen e nomes que seguem a terminologia
+internacional de Machine Learning. Para consulta às normas citadas, a plataforma
+[ISO Online Browsing Platform](https://www.iso.org/obp/ui/) dá acesso gratuito às
+definições dos termos; para um panorama das ferramentas de MLOps, a lista
+[awesome-mlops](https://github.com/visenger/awesome-mlops) é um bom ponto de partida.
+
+## Infraestrutura {#sec-infraestrutura}
+
+O pipeline executa no servidor de processamento da instituição, um Dell PowerEdge
+MX740c com dois processadores Intel Xeon Platinum 8260 [@dellmx740c; @intel8260], da
+segunda geração Xeon Scalable (Cascade Lake). A @fig-cascade-lake mostra a organização de
+um nó Cascade Lake-SP de dois soquetes, no exemplo da NASA: cada soquete (`Physical id`)
+tem os seus núcleos, com dois identificadores lógicos por núcleo físico
+(hyper-threading, como `0/40`), os seus controladores de memória e a sua memória local;
+os soquetes se comunicam pelo UltraPath Interconnect. O nó da NASA tem 20 núcleos por
+soquete, e o Xeon Platinum 8260 tem 24, mas a organização é a mesma.
+
+![Configuração de um nó Cascade Lake-SP: numeração dos núcleos físicos e lógicos, controladores de memória e UltraPath Interconnect. Fonte: NASA Advanced Supercomputing Division [@nasacascadelake].](/images/cascade_lake_processor_numbering.jpg){#fig-cascade-lake fig-alt="Esquema da NASA de um nó com dois soquetes Cascade Lake-SP: em cada soquete, 20 núcleos numerados com o par físico e lógico, dois controladores de memória com 48 GB DDR4 cada e interface PCI Express; os soquetes ligados pelo UltraPath Interconnect a 62,4 GB/s." width="75%"}
+
+Essa organização explica as escolhas de execução: o acesso à memória do outro soquete é
+mais lento que o acesso à memória local (NUMA). Por isso, `CreateNestedCluster()` lê a
+topologia com `lscpu`, agrupa os núcleos por nó NUMA e fixa cada worker do tuning em
+núcleos físicos exclusivos (`parallel::mcaffinity()`), e o `numactl` controla a política
+de memória por nó. A numeração dos núcleos lógicos indica quais identificadores
+compartilham o mesmo núcleo físico, o que orienta o limite de threads por processo.
+
+A pilha de software é compilada para essa microarquitetura (@tbl-pilha). Os termos de
+High Performance Computing seguem o glossário do HECC da NASA [@nasahecc].
+
+: Pilha de software do servidor {#tbl-pilha tbl-colwidths="[28,72]"}
+
+| Componente | Papel |
+|:---|:---|
+| Intel oneAPI DPC++/C++ e Fortran | Compilação do R, dos pacotes e do DuckDB para Cascade Lake [@intelcompiler; @oneapi] |
+| oneMKL e oneTBB | Álgebra linear e paralelismo de tarefas das bibliotecas numéricas [@intelmkl; @inteltbb] |
+| OpenMP | Paralelismo de threads do XGBoost e do imbalanced data treatment [@openmp; @intelopenmp] |
+| mimalloc | Alocador de memória com menor fragmentação [@leijen2019; @mimallocgithub] |
+| numactl, tuned e tuna | Afinidade de memória e CPU por nó NUMA e perfis de desempenho do sistema [@numactl; @oracletuned; @tunedgithub; @tuna] |
+| DuckDB | Banco analítico em memória e em disco [@raasveldt2019] |
+| Apache Arrow | Formato colunar de troca com o R [@apachearrow] |
+| Oracle Database 19c EE | Origem dos dados e destino dos resultados [@oracleinmemory19] |
+
+As bibliotecas compiladas usam as opções `-O3 -march=cascadelake -mtune=cascadelake`,
+que habilitam as instruções AVX-512 do processador. A análise de desempenho usa o Intel
+VTune Profiler.
+
+## Execução {#sec-execucao}
+
+A execução parte do `_Main.R` da learning task, no RStudio Server do servidor:
+
+```r
+RunPipeline(
+  targetModel = "OF_INFLOW_AUTHORISED", # Nome do target do modelo
+  dataReferencia = "2026-09-01",         # Data de referencia no formato AAAA-MM-01
+  predictionHorizon = 3L,               # Evento ate o terceiro mes seguinte
+  summaryWindow = 6L,                   # Meses da summary window
+  landmarkWindow = 36L                  # Meses da landmark window
+)
+```
+
+: Parâmetros de `RunPipeline()` {#tbl-parametros-run tbl-colwidths="[24,18,58]"}
+
+| Parâmetro | Padrão | Significado |
+|:---|:---|:---|
+| `targetModel` | obrigatório | Target da learning task, como `DESERCAO`, `OF_INFLOW_AUTHORISED` ou `OF_OUTFLOW` |
+| `dataReferencia` | `DbDataMax()` | Data de referência, no primeiro dia do mês |
+| `predictionHorizon` | `3L` | [Prediction horizon]{.gl key="prediction horizon"}, em meses |
+| `summaryWindow` | `6L` | [Summary window]{.gl key="summary window"}, em meses |
+| `landmarkWindow` | `36L` | [Landmark window]{.gl key="landmark window"}, em meses |
+
+O nome do target pode variar dentro da mesma learning task, para recortes do evento (por
+exemplo, `OF_INFLOW_AUTHORISED` e `OF_INFLOW_ALL`). Uma segunda chamada com os mesmos
+parâmetros não reprocessa o modelo: a existência do registro no Oracle interrompe a
+execução antes da geração dos dados. Se a execução for interrompida dentro do grafo, uma
+nova chamada retoma o pipeline: o `targets` executa apenas os nodes que não terminaram ou
+cujas dependências mudaram [@landau2021].
+
+: Principais opções da execução {#tbl-opcoes tbl-colwidths="[40,16,44]"}
+
+| Opção | Padrão | Uso |
+|:---|:---|:---|
+| `predy_engine_model` | `"xgboost"` | Algoritmo de classificação |
+| `predy_training_set_prop` | `0.90` | Proporção não holdout; o restante é o holdout |
+| `predy_tune_num_folds` | `5` | Folds da cross-validation do tuning |
+| `predy_positive_class_threshold` | `0.5` | Limiar de classificação e das faixas de risco |
+| `predy_features_modal_frequency_threshold` | `0.995` | Limiar do filtro de near-zero variance |
+| `predy_features_correlation_threshold` | `0.995` | Limiar do filtro de correlação |
+| `predy_balance_class` | `random_under` | Imbalanced data treatment (`adanear`, `random_under` ou `none`) |
+| `predy_threads_limit` | do servidor | Limite de threads por processo |
+
+Duas operações completam a rotina:
+
+- **Reprocessamento:** `DeleteModelRun(targetModel, predictionHorizon, summaryWindow,
+  landmarkWindow)` exclui do Oracle e de `d` a última execução do contexto, na ordem das
+  chaves estrangeiras; gerações de features só são excluídas quando nenhum outro modelo
+  as usa. Apenas a última data de referência pode ser excluída, para não quebrar o
+  encadeamento do tuning.
+- **Falha no deploy:** se `Deploy_ORACLE()` falhar após a consolidação, o modelo já está
+  em `d` com identificador definitivo; `Deploy_ORACLE(modelRegistry = <id>)` completa a
+  disponibilização, pois copia apenas as tabelas que o Oracle ainda não tem.
+
+Além das tabelas, cada execução grava, na pasta do modelo, o store `_targets`, os
+artefatos em `artifacts/`, os registros em `logs/` (telemetria, traces e auditoria) e o
+arquivo `_PredictiveModelRunConfig.yaml` com as datas e os parâmetros usados.

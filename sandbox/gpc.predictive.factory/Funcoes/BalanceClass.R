@@ -10,17 +10,17 @@
 #' `balanceClassConfig$method`.
 #'
 #' @details
-#' +-----------------------------+-------------------------------------------------------+
-#' | `balanceClassConfig$method` | Ação                                                  |
-#' +=============================+=======================================================+
-#' | `"adanear"`                 | `BalanceClassAdanear()`: oversampling ADASYN e        |
-#' |                             | undersampling NearMiss                                |
-#' +-----------------------------+-------------------------------------------------------+
-#' | `"random_under"`            | `BalanceClassRandomUnder()`: random undersampling     |
-#' |                             | da classe majoritária                                 |
-#' +-----------------------------+-------------------------------------------------------+
-#' | outro valor                 | base retornada sem alteração                          |
-#' +-----------------------------+-------------------------------------------------------+
+#' +-----------------------------+---------------------------------------------------+
+#' | `balanceClassConfig$method` | Ação                                              |
+#' +=============================+===================================================+
+#' | `"adanear"`                 | `BalanceClassAdanear()`: oversampling ADASYN e    |
+#' |                             | undersampling NearMiss                            |
+#' +-----------------------------+---------------------------------------------------+
+#' | `"random_under"`            | `BalanceClassRandomUnder()`: random undersampling |
+#' |                             | da classe majoritária                             |
+#' +-----------------------------+---------------------------------------------------+
+#' | outro valor                 | base retornada sem alteração                      |
+#' +-----------------------------+---------------------------------------------------+
 #'
 #' O balanceamento deve ser aplicado apenas às bases de ajuste, nunca às bases de
 #' validação ou de teste, para que as métricas reflitam a distribuição real das classes.

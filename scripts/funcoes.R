@@ -1,10 +1,10 @@
 # Gera e organiza a Referencia de funcoes (parte Implementacao do livro)
 #
 # Uso, a partir da raiz deste projeto:
-#   Rscript scripts/funcoes.R ../predictive.factory   # gera as paginas e atualiza os indices
-#   Rscript scripts/funcoes.R                          # so atualiza os indices
+#   Rscript scripts/funcoes.R sandbox/gpc.predictive.factory   # gera as paginas e atualiza os indices
+#   Rscript scripts/funcoes.R                                   # so atualiza os indices
 # No console R:
-#   Sys.setenv(PF_PROJETO = "../predictive.factory")
+#   Sys.setenv(PF_PROJETO = "sandbox/gpc.predictive.factory")
 #   source("scripts/funcoes.R", encoding = "UTF-8")
 #
 # Entrada:
@@ -12,9 +12,12 @@
 #     informada, a funcao RenderRoxygenToQuarto() do proprio projeto gera uma pagina .qmd por
 #     funcao em referencia/funcoes/. Sem a pasta, as paginas ja copiadas para referencia/funcoes/
 #     sao mantidas e apenas os indices sao refeitos;
-#   - referencia/ordem-pipeline.csv: etapa de cada funcao, na ordem do pipeline.
+#   - referencia/ordem-pipeline.csv: etapa de cada funcao, na ordem do pipeline;
+#   - learning tasks: pastas gpc.predictive.* irmas do projeto (exceto a propria
+#     gpc.predictive.factory), cada uma com as funcoes proprias em Funcoes/.
 # Saida:
 #   referencia/funcoes/<Funcao>.qmd          paginas de ajuda (geradas pela RenderRoxygenToQuarto)
+#   referencia/learning-tasks/<task>/*.qmd   paginas das funcoes de cada learning task
 #   _quarto.yml                              lista de capitulos da Referencia de funcoes, entre os marcadores
 #   referencia/_indice-funcoes.qmd           tabelas por etapa, incluidas em referencia/index.qmd
 #   _referencia-pdf.qmd                      paginas das funcoes como secoes, para o ebook_pdf.qmd
@@ -76,10 +79,45 @@ if(length(foraCsv) > 0L){
 }
 
 # Titulo de cada pagina, lido do subtitulo YAML
-ordem$titulo <- vapply(ordem$funcao, function(funcao){
-  LerCampoYaml(readLines(file.path(funcoesDir, paste0(funcao, ".qmd")), encoding = "UTF-8"),
-               "subtitle")
-}, character(1L))
+ordem$titulo <- character(nrow(ordem))
+for(i in seq_len(nrow(ordem))){
+  ordem$titulo[i] <- LerCampoYaml(
+    readLines(file.path(funcoesDir, paste0(ordem$funcao[i], ".qmd")), encoding = "UTF-8"),
+    "subtitle"
+  )
+}
+
+# Learning tasks: paginas das funcoes proprias de cada task, em pastas separadas
+tasksDir <- file.path("referencia", "learning-tasks")
+tasks <- data.frame(task = character(0L), funcao = character(0L), titulo = character(0L))
+if(nzchar(projetoPath)){
+  unlink(tasksDir, recursive = TRUE)
+  pastasTasks <- list.dirs(dirname(projetoPath), recursive = FALSE)
+  pastasTasks <- pastasTasks[grepl("^gpc\\.predictive\\.", basename(pastasTasks)) &
+                               basename(pastasTasks) != basename(projetoPath)]
+  for(pastaTask in pastasTasks){
+    RenderRoxygenToQuarto(
+      listFunctions = list.files(file.path(pastaTask, "Funcoes"), pattern = "\\.R$", full.names = TRUE),
+      pathOutputQmd = file.path(tasksDir, sub("^gpc\\.predictive\\.", "", basename(pastaTask)))
+    )
+    unlink(file.path(tasksDir, sub("^gpc\\.predictive\\.", "", basename(pastaTask)), "index.qmd"))
+  }
+  # Titulo das paginas com o nome da task, pois as funcoes se repetem entre tasks
+  for(paginaTask in list.files(tasksDir, pattern = "\\.qmd$", recursive = TRUE, full.names = TRUE)){
+    linhas <- readLines(paginaTask, encoding = "UTF-8")
+    linhas <- sub('^title: "(.*)"$', paste0('title: "\\1 · ', basename(dirname(paginaTask)), '"'), linhas)
+    writeLines(enc2utf8(linhas), paginaTask, useBytes = TRUE)
+  }
+}
+for(pastaTask in list.dirs(tasksDir, recursive = FALSE)){
+  for(arquivo in sort(list.files(pastaTask, pattern = "\\.qmd$"))){
+    tasks <- rbind(tasks, data.frame(
+      task = basename(pastaTask),
+      funcao = tools::file_path_sans_ext(arquivo),
+      titulo = LerCampoYaml(readLines(file.path(pastaTask, arquivo), encoding = "UTF-8"), "subtitle")
+    ))
+  }
+}
 
 # Atualiza a lista de capitulos da Referencia de funcoes no _quarto.yml, entre os marcadores
 quartoYml <- readLines("_quarto.yml", encoding = "UTF-8")
@@ -89,7 +127,10 @@ if(length(posInicio) != 1L || length(posFim) != 1L || posFim < posInicio){
   stop("Marcadores da lista de funcoes nao encontrados no _quarto.yml")
 }
 recuo <- sub("#.*$", "", quartoYml[posInicio])
-capitulos <- paste0(recuo, "- ", funcoesDir, "/", ordem$funcao, ".qmd")
+capitulos <- c(
+  paste0(recuo, "- ", funcoesDir, "/", ordem$funcao, ".qmd"),
+  paste0(recuo, "- ", tasksDir, "/", tasks$task, "/", tasks$funcao, ".qmd")
+)
 quartoYml <- c(quartoYml[seq_len(posInicio)], capitulos, quartoYml[posFim:length(quartoYml)])
 writeLines(enc2utf8(quartoYml), "_quarto.yml", useBytes = TRUE)
 
@@ -101,6 +142,12 @@ for(etapa in etapas){
   indice <- c(indice, "", paste0("## ", etapa), "", "| Função | Descrição |", "|---|---|",
               paste0("| [", bloco$funcao, "](funcoes/", bloco$funcao, ".qmd) | ",
                      gsub("|", "\\|", bloco$titulo, fixed = TRUE), " |"))
+}
+# Tabela das learning tasks
+if(nrow(tasks) > 0L){
+  indice <- c(indice, "", "## Learning tasks", "", "| Learning task | Função | Descrição |", "|---|---|---|",
+              paste0("| `gpc.predictive.", tasks$task, "` | [", tasks$funcao, "](learning-tasks/", tasks$task, "/",
+                     tasks$funcao, ".qmd) | ", gsub("|", "\\|", tasks$titulo, fixed = TRUE), " |"))
 }
 writeLines(enc2utf8(indice), file.path("referencia", "_indice-funcoes.qmd"), useBytes = TRUE)
 
@@ -118,6 +165,15 @@ for(funcao in ordem$funcao){
   corpo <- gsub("](figures/", "](referencia/funcoes/figures/", corpo, fixed = TRUE)
   pdf <- c(pdf, "", paste0("## ", funcao, " {#fn-", funcao, " .unnumbered}"), "",
            paste0("*", ordem$titulo[ordem$funcao == funcao], "*"), corpo)
+}
+for(i in seq_len(nrow(tasks))){
+  linhas <- readLines(file.path(tasksDir, tasks$task[i], paste0(tasks$funcao[i], ".qmd")), encoding = "UTF-8")
+  fimYaml <- which(linhas == "---")[2L]
+  corpo <- sub("^## ", "### ", linhas[(fimYaml + 1L):length(linhas)])
+  corpo <- corpo[!grepl("^\\[!\\[", corpo)]
+  corpo <- gsub("\\]\\(([A-Za-z0-9_.]+)\\.qmd\\)", "](#fn-\\1)", corpo)
+  pdf <- c(pdf, "", paste0("## ", tasks$funcao[i], " (", tasks$task[i], ") {#fn-", tasks$task[i], "-", tasks$funcao[i], " .unnumbered}"), "",
+           paste0("*", tasks$titulo[i], "*"), corpo)
 }
 writeLines(enc2utf8(pdf), "_referencia-pdf.qmd", useBytes = TRUE)
 

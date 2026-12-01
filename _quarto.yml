@@ -9,11 +9,11 @@ project:
     - scripts/busca-offline.R
 
 book:
-  title: "predictive.factory"
-  subtitle: "Documentação técnica, arquitetura e guias interativos"
+  title: "Predictive Factory"
+  subtitle: "Technical Guide"
   author:
     - name: "João Batista Gonçalves de Brito"
-  description: "Documentação técnica, arquitetura e guias interativos da Fábrica Preditiva."
+  description: "Technical Guide da Predictive Factory: fundamentos, arquitetura, features, modeling e referência das funções."
   favicon: images/favicon.png
   search:
     location: sidebar
@@ -25,27 +25,24 @@ book:
   sidebar:
     style: floating
     logo: images/logo-banrisul-ufrgs.png
-    logo-alt: "Banrisul e UFRGS: página inicial do predictive.factory"
+    logo-alt: "Banrisul e UFRGS: página inicial da Predictive Factory"
     collapse-level: 1
   page-footer:
-    left: "predictive.factory · Documentação técnica"
+    left: "Predictive Factory · Technical Guide"
     right: "Construído com Quarto · funciona sem internet e sem servidor"
   chapters:
     - index.qmd
     - prefacio.qmd
     - introducao/introducao.qmd
-    - part: "Fundamentos, teoria e métodos"
+    - part: "Fundamentos"
       chapters:
         - fundamentos/padroes-normas-conceitos.qmd
         - fundamentos/teoria-metodos.qmd
-    - part: "Arquitetura e operação"
-      chapters:
-        - arquitetura/fluxo-execucao.qmd
-        - arquitetura/modelagem-dados.qmd
-        - arquitetura/contratos-artefatos.qmd
-        - arquitetura/execucao.qmd
     - part: "Implementação"
       chapters:
+        - implementacao/arquitetura.qmd
+        - implementacao/features.qmd
+        - implementacao/modeling.qmd
         - referencia/index.qmd
         # >>> funcoes: lista gerada por scripts/funcoes.R
         - referencia/funcoes/DefineOptions.qmd
@@ -70,7 +67,12 @@ book:
         - referencia/funcoes/LogNodeRunTelemetry.qmd
         - referencia/funcoes/LogNodeRunAudit.qmd
         - referencia/funcoes/TerminateNodeRun.qmd
-        - referencia/funcoes/CheckFeatureStoreExists.qmd
+        - referencia/funcoes/InitializeTables_ML.qmd
+        - referencia/funcoes/ConsolidateTables_ML.qmd
+        - referencia/funcoes/Deploy_ORACLE.qmd
+        - referencia/funcoes/DropTables_ML_IM.qmd
+        - referencia/funcoes/DeleteModelRun.qmd
+        - referencia/funcoes/CheckFeatureGenerationExists.qmd
         - referencia/funcoes/DefineValidCustomers.qmd
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.qmd
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.qmd
@@ -95,49 +97,58 @@ book:
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.qmd
         - referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.qmd
         - referencia/funcoes/Generate_IM_ML_FEATURE_STORE.qmd
-        - referencia/funcoes/Generate_TARGET.qmd
         - referencia/funcoes/ConsolidateHistoricalData.qmd
+        - referencia/funcoes/BuildImputationSelect.qmd
         - referencia/funcoes/PreprocessFeatures.qmd
+        - referencia/funcoes/ResampleDataModel.qmd
         - referencia/funcoes/SelectFeatures.qmd
+        - referencia/funcoes/FetchModelMatrix.qmd
+        - referencia/funcoes/BuildXGBoostDMatrix.qmd
         - referencia/funcoes/TuneModel.qmd
         - referencia/funcoes/TuneModelInitialGrid.qmd
         - referencia/funcoes/TuneModelBoundsXGBoost.qmd
         - referencia/funcoes/TuneModelResampleFoldsXGBoost.qmd
+        - referencia/funcoes/PrepareTuneModelFoldXGBoost.qmd
         - referencia/funcoes/BalanceClass.qmd
         - referencia/funcoes/BalanceClassRandomUnder.qmd
         - referencia/funcoes/BalanceClassAdanear.qmd
+        - referencia/funcoes/TuneModelEvaluateFoldsAdapter.qmd
         - referencia/funcoes/TuneModelEvaluateXGBoostFolds.qmd
+        - referencia/funcoes/TuneModelEvaluateXGBoostFold.qmd
         - referencia/funcoes/TuneModelEvaluateXGBoost.qmd
+        - referencia/funcoes/ConvertTuneHistoryXGBoost.qmd
         - referencia/funcoes/FitModel.qmd
         - referencia/funcoes/FitModelXGBoost.qmd
-        - referencia/funcoes/FitModelLightGBM.qmd
-        - referencia/funcoes/TuneModelBoundsLightGBM.qmd
+        - referencia/funcoes/PrepareFitModelXGBoost.qmd
+        - referencia/funcoes/LoadModelXGBoost.qmd
         - referencia/funcoes/EvaluateModel.qmd
         - referencia/funcoes/PredictModelXGBoost.qmd
         - referencia/funcoes/EstimateBinaryPerformance.qmd
-        - referencia/funcoes/ConsolidatePredictionData.qmd
+        - referencia/funcoes/PrepareDataPredict.qmd
         - referencia/funcoes/PredictModel.qmd
-        - referencia/funcoes/DuckdbCreateTableFromOracle.qmd
-        - referencia/funcoes/Publish_ML_LIBRARY.qmd
         - referencia/funcoes/Publish_ML_FEATURE_GENERATION.qmd
         - referencia/funcoes/Publish_ML_FEATURE_LINEAGE.qmd
         - referencia/funcoes/Publish_ML_FEATURE_STORE.qmd
         - referencia/funcoes/Publish_ML_MODEL_REGISTRY.qmd
         - referencia/funcoes/Publish_ML_MODEL_TARGET.qmd
         - referencia/funcoes/Publish_ML_MODEL_ARTIFACT.qmd
+        - referencia/funcoes/InsertModelArtifact.qmd
+        - referencia/funcoes/BuildArtifactMetadata.qmd
+        - referencia/funcoes/GenerateUUIDv7.qmd
         - referencia/funcoes/Publish_ML_MODEL_PREDICTION.qmd
+        - referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.qmd
         - referencia/funcoes/LoadArtifact.qmd
         - referencia/funcoes/PersistArtifact.qmd
-        - referencia/funcoes/PrepareFitModelXGBoost.qmd
-        - referencia/funcoes/PrepareTuneModelFoldsXGBoost.qmd
-        - referencia/funcoes/PrepareTuneModelFoldXGBoost.qmd
-        - referencia/funcoes/PrepareTuneModelFoldsLightGBM.qmd
         - referencia/funcoes/RenderRoxygenToQuarto.qmd
+        - referencia/learning-tasks/desercao/Generate_TARGET.qmd
+        - referencia/learning-tasks/of_inflow/Generate_TARGET.qmd
+        - referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.qmd
+        - referencia/learning-tasks/of_outflow/Generate_TARGET.qmd
+        - referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.qmd
         # <<< funcoes
   appendices:
     - apendices/referencias.qmd
     - apendices/glossario.qmd
-    - apendices/recursos-interativos.qmd
 
 format:
   html:

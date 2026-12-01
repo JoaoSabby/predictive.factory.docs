@@ -1,5 +1,5 @@
 ---
-title: "Referências"
+title: "Bibliografia"
 ---
 
 ::: {#refs}

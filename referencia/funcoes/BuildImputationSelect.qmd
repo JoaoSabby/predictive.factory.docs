@@ -1,0 +1,95 @@
+---
+title: "BuildImputationSelect"
+subtitle: "Montar a Lista de Seleção com Missing Values Imputation"
+---
+
+## Uso
+
+```r
+BuildImputationSelect(
+  tabela,
+  colunasPreservadas = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE")
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Lê os tipos das colunas de uma tabela do catálogo `im` e devolve a lista de seleção
+SQL que aplica a missing values imputation da Predictive Factory, usada no treino
+(`PreprocessFeatures()`) e na predição (`PrepareDataPredict()`).
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `tabela` | Nome da tabela no catálogo `im`. |
+| `colunasPreservadas` | Vetor de caracteres com as colunas mantidas sem imputação. |
+
+## Detalhes
+
+Regras por tipo de coluna, lido em `duckdb_columns()`:
+
+| Tipo DuckDB | Expressão |
+|---|---|
+| inteiros (`TINYINT` a `HUGEINT`) | `COALESCE(x, 0)` |
+| `DECIMAL`, `DOUBLE`, `FLOAT` | `ROUND(COALESCE(CAST(x AS DOUBLE), 0), 6)` |
+| `BOOLEAN` | `COALESCE(CAST(x AS INTEGER), 0)` |
+| `VARCHAR` | `COALESCE(x, 'NA')` |
+| demais (ex.: `DATE`) | `x` |
+
+Formalmente, para uma feature numérica $x$ e um cliente $c$,
+
+$$\tilde{x}_c = \begin{cases} x_c, & x_c \neq \text{NULL} \\ 0, & x_c = \text{NULL}\end{cases}$$
+
+e, para uma feature categórica com domínio $D$, o valor ausente passa a ser a
+categoria $\texttt{'NA'} \in D$. A ausência é, em geral, informativa no domínio
+bancário (ex.: cliente sem produto de crédito), o que justifica a imputação por zero.
+
+As colunas de `colunasPreservadas` são mantidas sem alteração.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Retorno
+
+Vetor de caracteres com uma expressão SQL por coluna, já com o alias.
+
+## Exemplos
+
+```r
+BuildImputationSelect("HISTORICAL_DATA")
+```
+
+## Família
+
+**Modelagem**
+
+- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
+- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [EvaluateModel](EvaluateModel.qmd)
+- [FetchModelMatrix](FetchModelMatrix.qmd)
+- [FitModel](FitModel.qmd)
+- [FitModelXGBoost](FitModelXGBoost.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [ResampleDataModel](ResampleDataModel.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
+
+## Ver também
+
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [PrepareDataPredict](PrepareDataPredict.qmd)
+
+## Referências
+
+Little, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data
+(3rd ed.). Wiley.
+<https://doi.org/10.1002/9781119482260>
+
+---
+
+*Gerado a partir de `BuildImputationSelect.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

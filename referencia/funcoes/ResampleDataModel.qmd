@@ -1,0 +1,122 @@
+---
+title: "ResampleDataModel"
+subtitle: "Dividir os Dados de Modelagem em Treino, Validação, Holdout e Folds"
+---
+
+## Uso
+
+```r
+ResampleDataModel(
+  dataModel,
+  propHoldout = 1 - opt("predy_training_set_prop"),
+  propValid = 0.2,
+  nFolds = opt("predy_tune_num_folds"),
+  seed = 42L
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Atribui a cada cliente de `im.DATA_MODEL` um papel na divisão da amostra
+(`SPLIT_ROLE`) e um fold de validação cruzada (`FOLD_ID`), de forma estratificada
+pelo TARGET e determinística, e grava o resultado em `im.SPLIT_SET`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `dataModel` | Nome da tabela em `im` devolvido por `PreprocessFeatures()`. |
+| `propHoldout` | Proporção do holdout em cada classe (padrão: complemento da opção `predy_training_set_prop`, 0,10). |
+| `propValid` | Proporção de validação para early stopping entre os não holdout (padrão: `0.2`). |
+| `nFolds` | Inteiro com o número de folds (padrão: opção `predy_tune_num_folds`). |
+| `seed` | Inteiro concatenado à chave no hash (padrão: `42L`). |
+
+## Detalhes
+
+A ordem aleatória é dada por um hash, e não por um gerador de números
+pseudoaleatórios: para o cliente $c$,
+
+$$h(c) = \mathrm{md5}(\texttt{SEQUENCIA\_CLIENTE}_c \,\|\, \texttt{'|'} \,\|\, s)$$
+
+com semente $s$ = `seed`. O mesmo cliente recebe sempre o mesmo papel, em
+qualquer execução, servidor ou versão de pacote.
+
+Dentro de cada classe $k \in \{0, 1\}$, com $n_k$ clientes ordenados por
+$h$:
+
+1. os primeiros $\mathrm{round}(n_k \cdot p_{holdout})$ recebem `TEST` (holdout);
+1. entre os demais, ordenados pela mesma posição, os primeiros
+    $\mathrm{round}(m_k \cdot p_{valid})$ recebem `VALID` e o restante `TRAIN`;
+1. `FOLD_ID` $= ((r - 1) \bmod K) + 1$, em que $r$ é a posição entre os não
+    holdout e $K$ = `nFolds`; o holdout fica com `FOLD_ID` nulo.
+
+| `SPLIT_ROLE` | Uso |
+|---|---|
+| `TRAIN` | ajuste do XGBoost no tuning (folds) e no modelo final |
+| `VALID` | early stopping do XGBoost, no tuning e no modelo final |
+| `TEST` | holdout: avaliação final, nunca visto no tuning nem na feature selection |
+
+Como `FOLD_ID` é atribuído pela posição cíclica, cada fold recebe a mesma proporção de
+`TRAIN` e `VALID` e a mesma proporção de positivos. No fold $j$ do tuning, o
+ajuste usa `TRAIN` com `FOLD_ID` $\neq j$, o early stopping usa `VALID` com
+`FOLD_ID` $\neq j$ e a avaliação usa `FOLD_ID` $= j$.
+
+A validação é feita apenas por holdout e validação cruzada de `nFolds` folds, por
+decisão do ambiente corporativo; Brito et al. (2024) usaram 100 folds.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em substituição a
+`rsample::initial_split()` e `rsample::vfold_cv()`, em estágio experimental.
+
+## Efeitos Colaterais
+
+- recria a tabela `im.SPLIT_SET`.
+
+## Retorno
+
+Vetor de caracteres `"SPLIT_SET"`, nome da tabela em `im`.
+
+## Exemplos
+
+```r
+ResampleDataModel(dataModel = "DATA_MODEL")
+```
+
+## Família
+
+**Modelagem**
+
+- [BuildImputationSelect](BuildImputationSelect.qmd)
+- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
+- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [EvaluateModel](EvaluateModel.qmd)
+- [FetchModelMatrix](FetchModelMatrix.qmd)
+- [FitModel](FitModel.qmd)
+- [FitModelXGBoost](FitModelXGBoost.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
+
+## Ver também
+
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
+- [TuneModel](TuneModel.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+
+## Referências
+
+Kohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation
+and model selection. Proceedings of IJCAI 1995, 1137-1143.
+
+Brito, J. B. G. et al. (2024). A framework to improve churn prediction performance
+in retail banking. Financial Innovation, 10, 17.
+<https://doi.org/10.1186/s40854-023-00558-3>
+
+---
+
+*Gerado a partir de `ResampleDataModel.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

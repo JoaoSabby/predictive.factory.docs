@@ -17,7 +17,7 @@
 #'
 #' Cria no Oracle a tabela in-memory `IM_ML_CLIENTES_VALIDOS_{SUFIXO}` com a população de
 #' clientes pessoa física elegíveis à modelagem ou à predição, isto é, ativos em todos os
-#' meses da janela de agregação.
+#' meses da summary window.
 #'
 #' @details
 #' A consulta é montada com `dbplyr` e executada integralmente no banco. Um cliente é
@@ -68,30 +68,30 @@
 #'   por meio de `DbCreateTableMemoryFromQuery()`.
 #'
 #' @section Linhagem de Dados:
-#' +---------------------+---------------------------------------------------------------+
-#' | Elemento            | Valor                                                         |
-#' +=====================+===============================================================+
-#' | Tabelas de origem   | `POS_KPI_CLIENTE_PF_MES`, `CLIENTE`, `HISTORICO_CLIENTE`,     |
-#' |                     | `CONTA_BANRISUL`                                              |
-#' +---------------------+---------------------------------------------------------------+
+#' +---------------------+--------------------------------------------------------------+
+#' | Elemento            | Valor                                                        |
+#' +=====================+==============================================================+
+#' | Tabelas de origem   | `POS_KPI_CLIENTE_PF_MES`, `CLIENTE`, `HISTORICO_CLIENTE`,    |
+#' |                     | `CONTA_BANRISUL`                                             |
+#' +---------------------+--------------------------------------------------------------+
 #' | Filtro de período   | `DATA_REFERENCIA` entre `dataFeaturesSummary` e              |
-#' |                     | `dataFeaturesSnapshot`; `CONTA_BANRISUL` em `dataReferencia`    |
-#' +---------------------+---------------------------------------------------------------+
-#' | Chave de junção     | `SEQUENCIA_CLIENTE` (e `DATA_REFERENCIA` com                  |
-#' |                     | `HISTORICO_CLIENTE`)                                          |
-#' +---------------------+---------------------------------------------------------------+
-#' | Tabelas temporárias | nenhuma                                                       |
-#' +---------------------+---------------------------------------------------------------+
-#' | Tabela de saída     | `IM_ML_CLIENTES_VALIDOS_{SUFIXO}`                             |
-#' +---------------------+---------------------------------------------------------------+
+#' |                     | `dataFeaturesSnapshot`; `CONTA_BANRISUL` em `dataReferencia` |
+#' +---------------------+--------------------------------------------------------------+
+#' | Chave de junção     | `SEQUENCIA_CLIENTE` (e `DATA_REFERENCIA` com                 |
+#' |                     | `HISTORICO_CLIENTE`)                                         |
+#' +---------------------+--------------------------------------------------------------+
+#' | Tabelas temporárias | nenhuma                                                      |
+#' +---------------------+--------------------------------------------------------------+
+#' | Tabela de saída     | `IM_ML_CLIENTES_VALIDOS_{SUFIXO}`                            |
+#' +---------------------+--------------------------------------------------------------+
 #'
 #' @section Dicionário de Features:
-#' +---------------------+---------------------------------------------------------------+
-#' | Coluna              | Descrição                                                     |
-#' +=====================+===============================================================+
-#' | `SEQUENCIA_CLIENTE` | Identificador do cliente válido, convertido por               |
-#' |                     | `DbCastTo_SEQUENCIA_CLIENTE()`                                |
-#' +---------------------+---------------------------------------------------------------+
+#' +---------------------+-------------------------------------------------+
+#' | Coluna              | Descrição                                       |
+#' +=====================+=================================================+
+#' | `SEQUENCIA_CLIENTE` | Identificador do cliente válido, convertido por |
+#' |                     | `DbCastTo_SEQUENCIA_CLIENTE()`                  |
+#' +---------------------+-------------------------------------------------+
 #'
 #' @param featureGenerationProcessed Lógico de comprimento 1. Quando `TRUE`, indica que a feature
 #'   store já existe e a tabela não é recriada (padrão: `FALSE`).
@@ -101,13 +101,13 @@
 #'   referência: `"2026-05-01"`).
 #' @param summaryWindow Inteiro com o número de meses que o cliente deve estar ativo
 #'   (padrão: `6L`).
-#' @param landmarkWindow Inteiro com a janela histórica. Não utilizado no corpo da função
+#' @param landmarkWindow Inteiro com a landmark window. Não utilizado no corpo da função
 #'   (padrão: `36L`).
-#' @param dataFeaturesSummary Data inicial da janela de agregação (valor de referência:
+#' @param dataFeaturesSummary Data inicial da summary window (valor de referência:
 #'   `"2025-12-01"`).
-#' @param dataFeaturesSnapshot Data final da janela de agregação, também usada no critério
+#' @param dataFeaturesSnapshot Data final da summary window, também usada no critério
 #'   de óbito (valor de referência: `"2026-05-31"`).
-#' @param dataFeaturesLandmark Data inicial da janela histórica. Não utilizada no corpo da
+#' @param dataFeaturesLandmark Data inicial da landmark window. Não utilizada no corpo da
 #'   função (valor de referência: `"2023-06-01"`).
 #'
 #' @returns Vetor de caracteres de comprimento 1, invisível, com o nome da tabela

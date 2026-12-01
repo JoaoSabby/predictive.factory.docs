@@ -7,15 +7,14 @@ subtitle: "Definir a Tabela de Clientes Válidos"
 
 ```r
 DefineValidCustomers(
-  featureProcessed = FALSE,
+  featureGenerationProcessed = FALSE,
   sufixoTabela = "TREINO",
   dataReferencia = "2026-05-01",
-  janelaAgregacao = 6L,
-  janelaHistorico = 36L,
-  dataAgregacaoInicial = "2025-12-01",
-  dataAgregacaoFinal = "2026-05-31",
-  dataHistoricaInicial = "2023-06-01",
-  dataHistoricaFinal = "2026-05-31"
+  summaryWindow = 6L,
+  landmarkWindow = 36L,
+  dataFeaturesSummary = "2025-12-01",
+  dataFeaturesSnapshot = "2026-05-31",
+  dataFeaturesLandmark = "2023-06-01"
 )
 ```
 
@@ -25,21 +24,20 @@ DefineValidCustomers(
 
 Cria no Oracle a tabela in-memory `IM_ML_CLIENTES_VALIDOS_{SUFIXO}` com a população de
 clientes pessoa física elegíveis à modelagem ou à predição, isto é, ativos em todos os
-meses da janela de agregação.
+meses da summary window.
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
-| `featureProcessed` | Lógico de comprimento 1. Quando `TRUE`, indica que a feature store já existe e a tabela não é recriada (padrão: `FALSE`). |
+| `featureGenerationProcessed` | Lógico de comprimento 1. Quando `TRUE`, indica que a feature store já existe e a tabela não é recriada (padrão: `FALSE`). |
 | `sufixoTabela` | Vetor de caracteres; o primeiro elemento, em maiúsculas, compõe o nome da tabela, como `"TREINO"` ou `"PREDICAO"` (padrão: `"TREINO"`). |
 | `dataReferencia` | Data de referência usada no filtro de `CONTA_BANRISUL` (valor de referência: `"2026-05-01"`). |
-| `janelaAgregacao` | Inteiro com o número de meses que o cliente deve estar ativo (padrão: `6L`). |
-| `janelaHistorico` | Inteiro com a janela histórica. Não utilizado no corpo da função (padrão: `36L`). |
-| `dataAgregacaoInicial` | Data inicial da janela de agregação (valor de referência: `"2025-12-01"`). |
-| `dataAgregacaoFinal` | Data final da janela de agregação, também usada no critério de óbito (valor de referência: `"2026-05-31"`). |
-| `dataHistoricaInicial` | Data inicial da janela histórica. Não utilizada no corpo da função (valor de referência: `"2023-06-01"`). |
-| `dataHistoricaFinal` | Data final da janela histórica. Não utilizada no corpo da função (valor de referência: `"2026-05-31"`). |
+| `summaryWindow` | Inteiro com o número de meses que o cliente deve estar ativo (padrão: `6L`). |
+| `landmarkWindow` | Inteiro com a landmark window. Não utilizado no corpo da função (padrão: `36L`). |
+| `dataFeaturesSummary` | Data inicial da summary window (valor de referência: `"2025-12-01"`). |
+| `dataFeaturesSnapshot` | Data final da summary window, também usada no critério de óbito (valor de referência: `"2026-05-31"`). |
+| `dataFeaturesLandmark` | Data inicial da landmark window. Não utilizada no corpo da função (valor de referência: `"2023-06-01"`). |
 
 ## Detalhes
 
@@ -47,32 +45,32 @@ A consulta é montada com `dbplyr` e executada integralmente no banco. Um client
 válido quando atende a todos os critérios:
 
 #. em `POS_KPI_CLIENTE_PF_MES`, possui `IND_ATIVO == "S"` e `IDADE` entre 0 e 120 em
-   meses entre `dataAgregacaoInicial` e `dataAgregacaoFinal`;
+   meses entre `dataFeaturesSummary` e `dataFeaturesSnapshot`;
 #. em `CLIENTE`, possui `SEXO` igual a `"F"` ou `"M"`, `DATA_NASC_FUND` posterior a
-   1905-12-31 e `DATA_OBITO` posterior a `dataAgregacaoFinal`;
+   1905-12-31 e `DATA_OBITO` posterior a `dataFeaturesSnapshot`;
 #. em `HISTORICO_CLIENTE`, possui registro no mesmo mês de referência;
 #. em `CONTA_BANRISUL` na `dataReferencia`, não aparece somente como segundo titular
    (`SEQUENCIA_CLIENTE_TIT2`) sem nenhuma conta como titular;
 #. o número de meses distintos que atendem aos critérios anteriores é igual a
-   `janelaAgregacao`.
+   `summaryWindow`.
 
 Sendo $M_c$ o conjunto de meses válidos do cliente $c$ na janela, a condição
 final é:
 
 $$|M_c| = a$$
 
-em que $a$ é `janelaAgregacao`.
+em que $a$ é `summaryWindow`.
 
 ::: {.callout-warning}
 <i class="fa-solid fa-triangle-exclamation"></i> **Comparações com Nulos:**
-Em SQL, a comparação `DATA_OBITO > dataAgregacaoFinal` não é verdadeira quando
+Em SQL, a comparação `DATA_OBITO > dataFeaturesSnapshot` não é verdadeira quando
 `DATA_OBITO` é nulo. Clientes sem data de óbito preenchida só permanecem na população
 se a coluna usar uma data sentinela no lugar de nulo.
 :::
 
-Quando `featureProcessed` é `TRUE`, a função retorna o nome da tabela sem executar a
-consulta. Os argumentos `janelaHistorico`, `dataHistoricaInicial` e
-`dataHistoricaFinal` não são usados no corpo da função; os valores padrão são de
+Quando `featureGenerationProcessed` é `TRUE`, a função retorna o nome da tabela sem executar a
+consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
+`dataFeaturesSnapshot` não são usados no corpo da função; os valores padrão são de
 referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
 `tabelaClientesValidosPredicao`.
 
@@ -88,31 +86,31 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 
 ## Linhagem de Dados
 
-+---------------------+---------------------------------------------------------------+
-| Elemento            | Valor                                                         |
-+=====================+===============================================================+
-| Tabelas de origem   | `POS_KPI_CLIENTE_PF_MES`, `CLIENTE`, `HISTORICO_CLIENTE`,     |
-|                     | `CONTA_BANRISUL`                                              |
-+---------------------+---------------------------------------------------------------+
-| Filtro de período   | `DATA_REFERENCIA` entre `dataAgregacaoInicial` e              |
-|                     | `dataAgregacaoFinal`; `CONTA_BANRISUL` em `dataReferencia`    |
-+---------------------+---------------------------------------------------------------+
-| Chave de junção     | `SEQUENCIA_CLIENTE` (e `DATA_REFERENCIA` com                  |
-|                     | `HISTORICO_CLIENTE`)                                          |
-+---------------------+---------------------------------------------------------------+
-| Tabelas temporárias | nenhuma                                                       |
-+---------------------+---------------------------------------------------------------+
-| Tabela de saída     | `IM_ML_CLIENTES_VALIDOS_{SUFIXO}`                             |
-+---------------------+---------------------------------------------------------------+
++---------------------+--------------------------------------------------------------+
+| Elemento            | Valor                                                        |
++=====================+==============================================================+
+| Tabelas de origem   | `POS_KPI_CLIENTE_PF_MES`, `CLIENTE`, `HISTORICO_CLIENTE`,    |
+|                     | `CONTA_BANRISUL`                                             |
++---------------------+--------------------------------------------------------------+
+| Filtro de período   | `DATA_REFERENCIA` entre `dataFeaturesSummary` e              |
+|                     | `dataFeaturesSnapshot`; `CONTA_BANRISUL` em `dataReferencia` |
++---------------------+--------------------------------------------------------------+
+| Chave de junção     | `SEQUENCIA_CLIENTE` (e `DATA_REFERENCIA` com                 |
+|                     | `HISTORICO_CLIENTE`)                                         |
++---------------------+--------------------------------------------------------------+
+| Tabelas temporárias | nenhuma                                                      |
++---------------------+--------------------------------------------------------------+
+| Tabela de saída     | `IM_ML_CLIENTES_VALIDOS_{SUFIXO}`                            |
++---------------------+--------------------------------------------------------------+
 
 ## Dicionário de Features
 
-+---------------------+---------------------------------------------------------------+
-| Coluna              | Descrição                                                     |
-+=====================+===============================================================+
-| `SEQUENCIA_CLIENTE` | Identificador do cliente válido, convertido por               |
-|                     | `DbCastTo_SEQUENCIA_CLIENTE()`                                |
-+---------------------+---------------------------------------------------------------+
++---------------------+-------------------------------------------------+
+| Coluna              | Descrição                                       |
++=====================+=================================================+
+| `SEQUENCIA_CLIENTE` | Identificador do cliente válido, convertido por |
+|                     | `DbCastTo_SEQUENCIA_CLIENTE()`                  |
++---------------------+-------------------------------------------------+
 
 ## Retorno
 
@@ -124,12 +122,12 @@ Vetor de caracteres de comprimento 1, invisível, com o nome da tabela
 ```r
 # Pré-condição: conexão Oracle disponível
 tabelaClientesValidos <- DefineValidCustomers(
-  featureProcessed = FALSE,
+  featureGenerationProcessed = FALSE,
   sufixoTabela = "TREINO",
   dataReferencia = "2025-10-01",
-  janelaAgregacao = 6L,
-  dataAgregacaoInicial = "2025-05-01",
-  dataAgregacaoFinal = "2025-10-31"
+  summaryWindow = 6L,
+  dataFeaturesSummary = "2025-05-01",
+  dataFeaturesSnapshot = "2025-10-31"
 )
 ```
 
@@ -137,9 +135,6 @@ tabelaClientesValidos <- DefineValidCustomers(
 
 **Feature Store**
 
-- [CheckFeatureStoreExists](CheckFeatureStoreExists.qmd)
-- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
-- [ConsolidatePredictionData](ConsolidatePredictionData.qmd)
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
 
 ## Ver também
@@ -158,4 +153,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `DefineValidCustomers.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DefineValidCustomers.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

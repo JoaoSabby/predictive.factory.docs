@@ -1,0 +1,242 @@
+# Features {#sec-features}
+
+<!-- Sampling strategy, aggregation windows, lineages, estados das features e tabelas
+     ML_FEATURE_*. O catalogo de features e gerado por scripts/features-catalogo.py. -->
+
+Este capítulo descreve como as features são construídas: em que datas cada informação é
+observada, sobre quais janelas é agregada, como cada lineage é executada e auditada no
+Oracle Database e em que tabelas as features ficam.
+
+## Sampling strategy {#sec-sampling-strategy}
+
+A sampling strategy define, a partir de uma única data de referência, todas as datas da
+execução: o período em que o target é observado, a data de referência das features de
+treino e as janelas de agregação, e o mesmo para a predição. A regra central é a
+separação temporal: no treino, as features terminam no mês anterior ao primeiro mês do
+target, de modo que nenhuma informação do período do evento entre nas features
+([data leakage]{.gl}) [@kaufman2012].
+
+Sejam $r$ a data de referência (primeiro dia do mês), $H$ o
+[prediction horizon]{.gl key="prediction horizon"}, $S$ a
+[summary window]{.gl key="summary window"} e $L$ a
+[landmark window]{.gl key="landmark window"}, em meses; $r \oplus k$ desloca $r$ em $k$
+meses e $\lceil \cdot \rceil$ leva ao último dia do mês. As datas calculadas por
+`ConfigurePredictiveModelRun()` são:
+
+: Datas da sampling strategy {#tbl-datas-sampling tbl-colwidths="[36,30,34]"}
+
+| Configuração | Variável R | Definição |
+|:---|:---|:---|
+| `DATA_TARGET_START` | `dataTargetStart` | $r \oplus (-(H - 1))$ |
+| `DATA_TARGET_LIMIT` | `dataTargetLimit` | $\lceil r \rceil$ |
+| `DATA_MODEL_FEATURES` | `dataModelFeatures` | $f = \texttt{DATA\_TARGET\_START} \oplus (-1)$ |
+| `DATA_MODEL_FEATURES_SNAPSHOT` | `dataModelFeaturesSnapshot` | $\lceil f \rceil$ |
+| `DATA_MODEL_FEATURES_SUMMARY` | `dataModelFeaturesSummary` | $f \oplus (-(S - 1))$ |
+| `DATA_MODEL_FEATURES_LANDMARK` | `dataModelFeaturesLandmark` | $f \oplus (-(L - 1))$ |
+| `DATA_PREDICTION_FEATURES` | `dataPredictionFeatures` | $p = r$ |
+| `DATA_PREDICTION_FEATURES_SNAPSHOT` | `dataPredictionFeaturesSnapshot` | $\lceil p \rceil$ |
+| `DATA_PREDICTION_FEATURES_SUMMARY` | `dataPredictionFeaturesSummary` | $p \oplus (-(S - 1))$ |
+| `DATA_PREDICTION_FEATURES_LANDMARK` | `dataPredictionFeaturesLandmark` | $p \oplus (-(L - 1))$ |
+| `DATA_PREDICTION_HORIZON_START` | `dataPredictionHorizonStart` | $r \oplus 1$ |
+| `DATA_PREDICTION_HORIZON_LIMIT` | `dataPredictionHorizonLimit` | $\lceil r \oplus H \rceil$ |
+
+O prediction horizon indica que o evento ocorre **até** o mês $H$ após a data de
+referência, e não exatamente no mês $H$: com $H = 3$, o target positivo é qualquer
+cliente com o evento em algum dos três meses. O componente abaixo calcula todas as datas
+para qualquer data de referência e janelas; o valor inicial é o mês corrente.
+
+{{< include /_interativos/sampling-strategy.qmd >}}
+
+::: {.content-visible when-format="pdf"}
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-sampling-pdf
+%%| fig-cap: "Sampling strategy para a data de referência 1º/12/2026, H = 3, S = 6 e L = 36"
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %m/%Y
+  section Treino
+  Landmark window      :a1, 2023-10-01, 2026-09-30
+  Summary window       :a2, 2026-04-01, 2026-09-30
+  Target               :crit, a3, 2026-10-01, 2026-12-31
+  section Predição
+  Landmark window      :b1, 2024-01-01, 2026-12-31
+  Summary window       :b2, 2026-07-01, 2026-12-31
+  Horizonte previsto   :crit, b3, 2027-01-01, 2027-03-31
+```
+:::
+
+### O target: contribuição da learning task
+
+A única função que cada learning task escreve é `Generate_TARGET()`. Ela recebe os
+clientes válidos de treino e as datas `dataTargetStart` e `dataTargetLimit` e grava, no
+Oracle, a tabela `IM_ML_TARGET_<TARGET_MODEL>` com `TARGET` e `EVENT_DATE`. Para o
+cliente $c$ com eventos nos meses $E_c$:
+
+$$
+\texttt{TARGET}_c = \mathbb{1}\left[E_c \cap [\texttt{DATA\_TARGET\_START}, \texttt{DATA\_TARGET\_LIMIT}] \neq \emptyset\right]
+$$
+
+$$
+\texttt{EVENT\_DATE}_c = \begin{cases}
+\min\left(E_c \cap [\texttt{DATA\_TARGET\_START}, \texttt{DATA\_TARGET\_LIMIT}]\right), & \texttt{TARGET}_c = 1 \\
+\texttt{DATA\_REFERENCIA}, & \texttt{TARGET}_c = 0
+\end{cases}
+$$
+
+com `EVENT_DATE` truncada ao primeiro dia do mês. Nas learning tasks de Open Finance, o
+evento é o primeiro consentimento autorizado, mantido por
+`Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW()` e `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
+como é o primeiro, ocorre uma única vez por cliente. Em deserção, o evento é o primeiro
+mês com `IND_ATIVO = 'N'` na janela do target.
+
+## Aggregation windows {#sec-aggregation-windows}
+
+Cada feature resume o histórico mensal de um cliente sobre uma
+[aggregation window]{.gl}. Seja $x_{c,t}$ o valor mensal de uma medida para o cliente
+$c$ no mês $t$, e $f$ o mês de referência das features. A Predictive Factory usa três
+tipos de janela, seguindo @brito2024:
+
+: Tipos de aggregation window {#tbl-janelas tbl-colwidths="[18,42,40]"}
+
+| Janela | Definição | Uso típico |
+|:---|:---|:---|
+| [Snapshot]{.gl} | $x_c = x_{c,\lceil f \rceil}$: valor no último dia do mês de referência | Atributos cadastrais, saldos e situação no mês |
+| Summary window | $x_c = g\left(x_{c,f \oplus (-(S-1))}, \ldots, x_{c,f}\right)$, com $g$ mediana, média, mínimo, máximo ou desvio padrão | Comportamento recente, robusto a meses atípicos |
+| Landmark window | $x_c = h\left(\{t \in [f \oplus (-(L-1)), f] : x_{c,t} > 0\}\right)$, com $h$ recência ou frequência | Recência, frequência e eventos raros (RFM) |
+
+A mediana dos últimos seis meses, adotada no artigo de referência para as variáveis
+contínuas, é o caso $g = \operatorname{mediana}$ e $S = 6$. A landmark window de 36 meses
+permite medir recência e frequência de eventos pouco frequentes, como portabilidades e
+liquidações antecipadas.
+
+### Catálogo de features
+
+As tabelas a seguir listam as features de cada lineage, com o domínio e a descrição. O
+domínio vem das restrições `CHECK` da tabela `ML_FEATURE_STORE` no Oracle; quando não há
+restrição, é o conjunto numérico do tipo da coluna. Para o conjunto de clientes válidos
+$\mathcal{C}_f$ na data $f$, a notação $x \in D$ significa
+$\forall c \in \mathcal{C}_f,\ x_c \in D$; por exemplo, para o sexo do cadastro,
+$\forall c \in \mathcal{C}_f,\ \texttt{Sexo}_c \in \{\texttt{F}, \texttt{M}\}$. A coluna
+"Nome no estudo" indica o nome da feature no estudo de @brito2025, quando ela foi usada.
+
+{{< include /implementacao/_features-catalogo.qmd >}}
+
+## Lineages {#sec-lineages}
+
+Cada uma das 22 funções `GenerateFeatureLineage_IM_ML_*` calcula um grupo temático de
+features no Oracle Database, por uma sequência de comandos [CTAS]{.gl} que criam tabelas
+In-Memory. A @fig-lineage mostra o caminho de uma lineage até a feature store.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-lineage
+%%| fig-cap: "Execução de uma lineage: CTAS auditados, tabela final e composição da feature store"
+flowchart LR
+  subgraph O["Oracle Database"]
+    direction LR
+    S[("Tabelas de origem<br/>CLIENTE, TRANSACOES, ...")] --> C1["CTAS 1<br/>tabela temporária"]
+    C1 --> C2["CTAS 2"]
+    C2 --> CN["CTAS final<br/>IM_ML_&lt;LINEAGE&gt;_&lt;SUFIXO&gt;"]
+    CN --> JG["Join group<br/>SEQUENCIA_CLIENTE"]
+    JG --> FS[("IM_ML_FEATURE_STORE_&lt;SUFIXO&gt;")]
+  end
+  C1 -. "DbAudit()" .-> A["lineageSteps"]
+  C2 -. "DbAudit()" .-> A
+  CN -. "DbAudit()" .-> A
+  A --> P["Publish_ML_FEATURE_LINEAGE()<br/>LINEAGE_CONTENT = {steps}"]
+  FS --> PF["Publish_ML_FEATURE_STORE()<br/>im.ML_FEATURE_STORE"]
+```
+
+Três mecanismos garantem rastreabilidade e reprodutibilidade:
+
+- **Bind variables:** as datas e janelas formam a tibble `bindVariables`, declarada no
+  bloco PL/SQL do CTAS. `DbDeclareBindVariable()` converte cada valor em literal Oracle
+  (@tbl-literais) e, na consulta, `DbBindVariables("dataFeatures")` referencia a
+  variável. O texto SQL renderizado pelo R, e o seu SHA-256, é o mesmo em todos os meses;
+  apenas os valores declarados mudam.
+- **Auditoria por CTAS:** `DbCreateTableMemoryFromQuery()` insere no hint `QB_NAME` uma
+  tag `CTAS_` com oito caracteres de um UUID, executa o CTAS e devolve o documento de
+  `DbAudit()`, com oito nós de diagnóstico (@tbl-nos-auditoria). A lineage acumula esses
+  documentos em `lineageSteps`, e a tabela final é o último item.
+- **Reaproveitamento:** com `featureGenerationProcessed = TRUE`, a lineage retorna o nome
+  da tabela sem executar, pois o contexto já foi publicado.
+
+: Conversão de valores R em literais Oracle por `DbDeclareBindVariable()` {#tbl-literais tbl-colwidths="[32,68]"}
+
+| Valor em R | Literal declarado |
+|:---|:---|
+| `NA` | `NULL` |
+| `POSIXct` | `TO_DATE('AAAA-MM-DD HH24:MI:SS', 'YYYY-MM-DD HH24:MI:SS')` |
+| `Date` ou texto ISO | `DATE 'AAAA-MM-DD'` |
+| número | valor com até 15 dígitos, sem notação científica |
+| texto | entre apóstrofos, com apóstrofos internos duplicados |
+
+: Nós do documento de auditoria de cada CTAS {#tbl-nos-auditoria tbl-colwidths="[28,34,38]"}
+
+| Nó | Script em `gpc.templates` | Fonte no Oracle |
+|:---|:---|:---|
+| `execution_plan` | `query_execution_plan.sql.template` | `DBMS_XPLAN.DISPLAY_CURSOR` |
+| `cursor_statistics` | `query_cursor_statistics.sql.template` | `V$SQL` |
+| `plan_operations` | `query_plan_operations.sql.template` | `V$SQL_PLAN_STATISTICS_ALL` |
+| `optimizer_environment` | `query_optimizer_environment.sql.template` | `V$SQL_OPTIMIZER_ENV` |
+| `table_attributes` | `query_table_attributes.sql.template` | `USER_TABLES`, `USER_OBJECTS` |
+| `table_columns` | `query_table_columns.sql.template` | `USER_TAB_COLUMNS` |
+| `table_segments` | `query_table_segments.sql.template` | `USER_SEGMENTS` |
+| `inmemory_segments` | `query_inmemory_segments.sql.template` | `V$IM_SEGMENTS` |
+
+Os scripts de cursor localizam o CTAS pela tag e, quando há mais de um cursor, escolhem o
+mais recente por `LAST_ACTIVE_TIME`. O conteúdo de `ML_FEATURE_LINEAGE.LINEAGE_CONTENT`
+segue o contrato `GENERATE_FEATURE_LINEAGE` (@sec-contratos).
+
+::: {.callout-note}
+**Linhas e tempos reais do plano:** o template de CTAS não inclui o hint
+`GATHER_PLAN_STATISTICS`; por isso, `plan_operations` traz as estimativas do otimizador,
+e não as linhas e os tempos medidos na execução.
+:::
+
+## Três estados das features {#sec-estados-features}
+
+A mesma informação passa por três estados, cada um em um nível diferente
+(@fig-estados-features). Os nomes seguem o padrão `data*` para tabelas sem divisão da
+amostra e `*Set` para tabelas com divisão.
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-estados-features
+%%| fig-cap: "Três estados das features"
+stateDiagram-v2
+  direction LR
+  state "Feature store<br/>nível do contexto<br/>sem TARGET" as FS
+  state "historicalData<br/>nível da learning task<br/>com TARGET e EVENT_DATE" as HD
+  state "dataModel e splitSet<br/>nível do modelo<br/>transformados e divididos" as DM
+  [*] --> FS : lineages
+  FS --> HD : Generate_TARGET()<br/>ConsolidateHistoricalData()
+  HD --> DM : PreprocessFeatures()<br/>ResampleDataModel()
+  DM --> [*] : SelectFeatures()<br/>matriz do modelo
+```
+
+: Três estados das features {#tbl-estados tbl-colwidths="[22,22,56]"}
+
+| Estado | Onde | Conteúdo |
+|:---|:---|:---|
+| Feature store | `ML_FEATURE_STORE` (Oracle, `d` e `im`) | Features de cada cliente válido no contexto; reutilizável por qualquer learning task |
+| `historicalData` | `im.HISTORICAL_DATA` | Feature store de treino unida ao target da learning task |
+| `dataModel`, `splitSet` | `im.DATA_MODEL`, `im.SPLIT_SET` | Features após imputação; papel na divisão e fold de cada cliente |
+
+## Tabelas ML_FEATURE_* {#sec-tabelas-feature}
+
+: Tabelas de features {#tbl-tabelas-feature tbl-colwidths="[28,72]"}
+
+| Tabela | Colunas principais |
+|:---|:---|
+| `ML_FEATURE_GENERATION` | `ID_ML_FEATURE_GENERATION` (sequence de `d`), `DATA_REFERENCIA`, `LANDMARK_WINDOW`, `SUMMARY_WINDOW` (chave natural) e `LINEAGE_CONTRACT`, com as lineages registradas |
+| `ML_FEATURE_LINEAGE` | `ID_ML_FEATURE_GENERATION`, `LINEAGE_NAME`, `DATA_REFERENCIA`, `LINEAGE_CONTRACT` (evento OpenLineage) e `LINEAGE_CONTENT` (`{"steps": [...]}`, `BLOB IS JSON`) |
+| `ML_FEATURE_STORE` | `ID_ML_FEATURE_GENERATION`, `DATA_REFERENCIA`, `SEQUENCIA_CLIENTE` e 109 colunas de features, com domínios declarados por `CHECK` |
+
+As restrições de chave, de domínio e de formato JSON são as mesmas no Oracle e no
+espelho `d`. A tabela `ML_FEATURE_STORE` é particionada por mês de referência, o que
+permite ler uma geração sem varrer as demais.

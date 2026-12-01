@@ -88,7 +88,7 @@
 #' | Tabelas de origem   | `tabelaClientesValidos` e as tabelas `IM_ML_{GRUPO}_{SUFIXO}` |
 #' |                     | de `nomesTabelas`                                             |
 #' +---------------------+---------------------------------------------------------------+
-#' | Filtro de período   | nenhum; o período já está aplicado em cada lineage      |
+#' | Filtro de período   | nenhum; o período já está aplicado em cada lineage            |
 #' +---------------------+---------------------------------------------------------------+
 #' | Chave de junção     | `SEQUENCIA_CLIENTE`                                           |
 #' +---------------------+---------------------------------------------------------------+
@@ -98,21 +98,21 @@
 #' +---------------------+---------------------------------------------------------------+
 #'
 #' @section Dicionário de Features:
-#' +---------------------------+---------------------------------------------------------+
-#' | Coluna                    | Descrição                                               |
-#' +===========================+=========================================================+
-#' | `SEQUENCIA_CLIENTE`       | Identificador do cliente                                |
-#' +---------------------------+---------------------------------------------------------+
+#' +---------------------------+----------------------------------------------------------+
+#' | Coluna                    | Descrição                                                |
+#' +===========================+==========================================================+
+#' | `SEQUENCIA_CLIENTE`       | Identificador do cliente                                 |
+#' +---------------------------+----------------------------------------------------------+
 #' | `DATA_REFERENCIA_FEATURE` | Data de referência dos preditores (`dataFeatures`), tipo |
-#' |                           | data                                                    |
-#' +---------------------------+---------------------------------------------------------+
-#' | `JANELA_AGREGACAO`        | Janela de agregação em meses, inteiro de dois dígitos   |
-#' +---------------------------+---------------------------------------------------------+
-#' | `JANELA_HISTORICO`        | Janela histórica em meses, inteiro de dois dígitos      |
-#' +---------------------------+---------------------------------------------------------+
-#' | demais colunas            | Preditores de cada lineage, conforme a função     |
-#' |                           | `GenerateFeatureLineage_IM_ML_*` correspondente         |
-#' +---------------------------+---------------------------------------------------------+
+#' |                           | data                                                     |
+#' +---------------------------+----------------------------------------------------------+
+#' | `JANELA_AGREGACAO`        | Janela de agregação em meses, inteiro de dois dígitos    |
+#' +---------------------------+----------------------------------------------------------+
+#' | `JANELA_HISTORICO`        | Janela histórica em meses, inteiro de dois dígitos       |
+#' +---------------------------+----------------------------------------------------------+
+#' | demais colunas            | Preditores de cada lineage, conforme a função            |
+#' |                           | `GenerateFeatureLineage_IM_ML_*` correspondente          |
+#' +---------------------------+----------------------------------------------------------+
 #'
 #' @param nomesTabelas Lista de nomes de tabelas de lineages no Oracle. O valor
 #'   padrão é uma lista de referência com 23 tabelas de predição.

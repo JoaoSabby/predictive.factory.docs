@@ -26,23 +26,27 @@
 #' é tratada como agência digital; quando `COD_AGENCIA` é nulo, o indicador é nulo, pela
 #' tradução de `ifelse()` em `CASE WHEN` sem ramo `ELSE`.
 #'
-#' A função segue o contrato comum das lineages: registra
-#' `on.exit(TerminateNodeRun())`, monta o nome da tabela de saída
-#' `IM_ML_HISTORICO_AGENCIA_{SUFIXO}`, executa a consulta no Oracle por meio de `dbplyr` e
-#' grava o resultado com `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de
-#' mesmo nome. A função é descoberta pelos pipelines de dados por meio do prefixo
-#' `GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
-#' predição.
+#' A função segue o contrato comum das lineages: monta o nome da tabela de saída
+#' `IM_ML_HISTORICO_AGENCIA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+#' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
+#' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
+#' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
+#' `lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
+#' em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
+#' pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
+#' para treino e uma vez para predição.
+#'
+#' As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
+#' variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
+#' data é referenciada por `DbBindVariables()`, de modo que o texto SQL renderizado pelo R
+#' (e o seu `query_sha256`) é o mesmo em todos os meses; apenas os valores declarados
+#' mudam.
 #'
 #' A tabela de origem é filtrada no mês de `dataFeatures` sem agregação por cliente;
 #' espera-se um registro por cliente no mês. Clientes ausentes da tabela recebem valor
 #' nulo nas colunas deste grupo após a junção em `Generate_IM_ML_FEATURE_STORE()`. Se
 #' `HISTORICO_AGENCIA` tiver mais de uma categoria não nula para a mesma agência no mês, a
 #' junção replica as linhas do cliente.
-#'
-#' Os argumentos `summaryWindow`, `landmarkWindow`, `dataFeaturesSummary`,
-#' `dataFeaturesSnapshot`, `dataFeaturesLandmark`, `dataFeaturesSnapshot` não são usados no
-#' corpo da função; existem para manter a assinatura comum chamada por `tar_map()`.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA,
@@ -66,34 +70,34 @@
 #'   `Publish_ML_FEATURE_LINEAGE()`.
 #'
 #' @section Linhagem de Dados:
-#' +---------------------+---------------------------------------------------------------+
-#' | Elemento            | Valor                                                         |
-#' +=====================+===============================================================+
-#' | Tabelas de origem   | `POS_KPI_CLIENTE_PF_MES`, `HISTORICO_AGENCIA`,                |
-#' |                     | `tabelaClientesValidos`                                       |
-#' +---------------------+---------------------------------------------------------------+
-#' | Filtro de período   | `DATA_REFERENCIA == dataFeatures` nas duas tabelas             |
-#' +---------------------+---------------------------------------------------------------+
-#' | Chave de junção     | `SEQUENCIA_CLIENTE`; `COD_AGENCIA` com `COD_VISAO`            |
-#' +---------------------+---------------------------------------------------------------+
-#' | Tabelas temporárias | nenhuma                                                       |
-#' +---------------------+---------------------------------------------------------------+
-#' | Tabela de saída     | `IM_ML_HISTORICO_AGENCIA_{SUFIXO}`                            |
-#' +---------------------+---------------------------------------------------------------+
+#' +---------------------+----------------------------------------------------+
+#' | Elemento            | Valor                                              |
+#' +=====================+====================================================+
+#' | Tabelas de origem   | `POS_KPI_CLIENTE_PF_MES`, `HISTORICO_AGENCIA`,     |
+#' |                     | `tabelaClientesValidos`                            |
+#' +---------------------+----------------------------------------------------+
+#' | Filtro de período   | `DATA_REFERENCIA == dataFeatures` nas duas tabelas |
+#' +---------------------+----------------------------------------------------+
+#' | Chave de junção     | `SEQUENCIA_CLIENTE`; `COD_AGENCIA` com `COD_VISAO` |
+#' +---------------------+----------------------------------------------------+
+#' | Tabelas temporárias | nenhuma                                            |
+#' +---------------------+----------------------------------------------------+
+#' | Tabela de saída     | `IM_ML_HISTORICO_AGENCIA_{SUFIXO}`                 |
+#' +---------------------+----------------------------------------------------+
 #'
 #' @section Dicionário de Features:
-#' +---------------------+---------------------------------------------------------------+
-#' | Coluna              | Descrição                                                     |
-#' +=====================+===============================================================+
-#' | `SEQUENCIA_CLIENTE` | Identificador do cliente                                      |
-#' +---------------------+---------------------------------------------------------------+
-#' | `Vf4Sureg`          | Código da superintendência regional (`COD_SUREG`); texto de   |
-#' |                     | até quatro caracteres                                         |
-#' +---------------------+---------------------------------------------------------------+
-#' | `Vf4Categoria`      | Categoria da agência (`CATEGORIA`); texto de um caractere     |
-#' +---------------------+---------------------------------------------------------------+
-#' | `AgenciaDigital`    | Lógico: `TRUE` quando `COD_AGENCIA == 1800`                   |
-#' +---------------------+---------------------------------------------------------------+
+#' +---------------------+-------------------------------------------------------------+
+#' | Coluna              | Descrição                                                   |
+#' +=====================+=============================================================+
+#' | `SEQUENCIA_CLIENTE` | Identificador do cliente                                    |
+#' +---------------------+-------------------------------------------------------------+
+#' | `Vf4Sureg`          | Código da superintendência regional (`COD_SUREG`); texto de |
+#' |                     | até quatro caracteres                                       |
+#' +---------------------+-------------------------------------------------------------+
+#' | `Vf4Categoria`      | Categoria da agência (`CATEGORIA`); texto de um caractere   |
+#' +---------------------+-------------------------------------------------------------+
+#' | `AgenciaDigital`    | Lógico: `TRUE` quando `COD_AGENCIA == 1800`                 |
+#' +---------------------+-------------------------------------------------------------+
 #'
 #' @param tabelaClientesValidos Vetor de caracteres de comprimento 1 com o nome da tabela
 #'   de clientes válidos (`IM_ML_CLIENTES_VALIDOS_{SUFIXO}`), usada para restringir a
@@ -102,16 +106,14 @@
 #'   nome da tabela de saída, como `"TREINO"` ou `"PREDICAO"`. Valor padrão de referência:
 #'   `""`, sobrescrito pelos pipelines.
 #' @param dataFeatures Data de referência dos preditores, no formato `"AAAA-MM-DD"`.
-#' @param summaryWindow Inteiro com o número de meses da janela de agregação. Não
-#'   utilizado no corpo da função.
-#' @param landmarkWindow Inteiro com o número de meses da janela histórica. Não utilizado
-#'   no corpo da função.
-#' @param dataFeaturesSummary Data inicial da janela de agregação, no formato
-#'   `"AAAA-MM-DD"`. Não utilizado no corpo da função.
-#' @param dataFeaturesSnapshot Data final da janela de agregação, no formato `"AAAA-MM-DD"`.
-#'   Não utilizado no corpo da função.
-#' @param dataFeaturesLandmark Data inicial da janela histórica, no formato
-#'   `"AAAA-MM-DD"`. Não utilizado no corpo da função.
+#' @param summaryWindow Inteiro com o número de meses da summary window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
+#' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
+#' @param dataFeaturesSummary Data inicial da summary window, no formato
+#'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
+#' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.
+#'   Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
+#' @param dataFeaturesLandmark Data inicial da landmark window, no formato
+#'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
 #'
 #' @param featureGenerationProcessed Valor lógico de comprimento 1. Quando `TRUE`, a
 #'   geração de features do contexto já está no Oracle Database; a função apenas

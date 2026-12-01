@@ -92,8 +92,6 @@ EstimateBinaryPerformance(
 
 **Avaliação do Modelo**
 
-- [EvaluateModel](EvaluateModel.qmd)
-- [PredictModel](PredictModel.qmd)
 - [PredictModelXGBoost](PredictModelXGBoost.qmd)
 
 ## Ver também
@@ -123,4 +121,4 @@ yardstick: Tidy Characterizations of Model Performance.
 
 ---
 
-*Gerado a partir de `EstimateBinaryPerformance.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EstimateBinaryPerformance.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

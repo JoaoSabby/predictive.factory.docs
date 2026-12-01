@@ -1,6 +1,6 @@
 ---
 title: "Publish_ML_MODEL_ARTIFACT"
-subtitle: "Publicar os Artefatos do Modelo com Metadados de Instância"
+subtitle: "Publicar os Artefatos do Modelo Preditivo"
 ---
 
 ## Uso
@@ -11,8 +11,7 @@ Publish_ML_MODEL_ARTIFACT(
   hyperParams,
   fileModel,
   performanceMetrics,
-  selectedFeatures,
-  publishLibrary
+  selectFeaturesFilter
 )
 ```
 
@@ -20,71 +19,62 @@ Publish_ML_MODEL_ARTIFACT(
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Grava em `ML_MODEL_ARTIFACT` os artefatos produzidos pela modelagem, cada um com o hash
-SHA-256 do conteúdo e os metadados de instância exigidos pelo esquema
-`urn:predictive-factory:schemas:artifact-instance-metadata:v1`.
+Grava em `im.ML_MODEL_ARTIFACT` os quatro artefatos do modelo produzidos no
+pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de
+desempenho no holdout e o filtro da feature selection.
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
-| `modelRegistry` | Inteiro com `ID_ML_MODEL_REGISTRY`. |
-| `hyperParams` | Resultado do hyperparameter tuning, produzido por `TuneModel()`. |
-| `fileModel` | Caminho do arquivo `.zip` com o modelo ajustado, produzido por `FitModel()`. |
-| `performanceMetrics` | Tibble com as métricas no holdout, produzida por `EvaluateModel()`. |
-| `selectedFeatures` | Vetor com as features mantidas por `SelectFeatures()`. |
-| `publishLibrary` | Nomes das tabelas de biblioteca copiadas por `Publish_ML_LIBRARY()`. Usado apenas como dependência do pipeline. |
+| `modelRegistry` | Inteiro com o identificador provisório do modelo. |
+| `hyperParams` | Lista devolvida por `TuneModel()`, com `candidates` e `best`. |
+| `fileModel` | Caminho do arquivo compactado do modelo, devolvido por `FitModel()`. |
+| `performanceMetrics` | Data frame com `METRIC` e `ESTIMATE`, devolvido por `EvaluateModel()`. |
+| `selectFeaturesFilter` | Lista devolvida por `SelectFeatures()`. |
 
 ## Detalhes
 
-Os artefatos publicados são:
+Cada artefato corresponde a um tipo cadastrado em `ML_LIBRARY_ARTIFACT`, com seu
+contrato no meta-contrato da Predictive Factory:
 
-| Artefato | Node de origem | Coluna de conteúdo |
-|:---|:---|:---|
-| `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` | `hyperParams` | `CONTENT_JSON` |
-| `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | `CONTENT_RAW_COMPRESS` |
-| `EVALUATE_MODEL_PERFORMANCE_BINARY` | `performanceMetrics` | `CONTENT_JSON` |
-| `SELECT_FEATURES_FILTER` | `selectedFeatures` | `CONTENT_JSON` |
+| Tipo de artefato | Node de origem | Conteúdo | Coluna |
+|---|---|---|---|
+| `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` | `hyperParams` | candidatos avaliados e melhor candidato, na escala do XGBoost | `CONTENT_JSON` |
+| `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | modelo XGBoost em JSON compactado | `CONTENT_RAW_COMPRESS` |
+| `EVALUATE_MODEL_PERFORMANCE_BINARY` | `performanceMetrics` | limiar e métricas com o método de `ML_LIBRARY_METHOD` | `CONTENT_JSON` |
+| `SELECT_FEATURES_FILTER` | `selectFeaturesFilter` | listas de features, filtros e SQL de projeção | `CONTENT_JSON` |
 
-As métricas são gravadas no formato do contrato `EVALUATE_MODEL_PERFORMANCE_BINARY`:
-limiar de classificação e, para cada métrica, o identificador em `ML_LIBRARY_METHOD`,
-o nome e o valor. O tuning é gravado com os melhores hiperparâmetros (`best`) e o
-histórico da Bayesian optimization (`history`).
+O histórico do tuning é a fonte da view
+`VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, lida por
+`TuneModelInitialGrid()` nas execuções seguintes do mesmo contexto. O filtro da
+feature selection é reaplicado na predição por `PrepareDataPredict()`.
 
-O identificador e a versão do contrato de cada tipo são lidos do contrato gravado em
-`ML_LIBRARY_ARTIFACT.ARTIFACT_CONTRACT`. Os metadados de instância registram o hash e o
-tamanho do conteúdo, o node de origem, a duração do node (lida dos metadados do
-`targets`), o evento de execução do OpenLineage, a proveniência SLSA e o inventário de
-componentes CycloneDX.
-
-As versões dos pacotes não são fixas: são lidas na execução com `packageVersion()` e
-gravadas no inventário CycloneDX de cada artefato. Assim, cada artefato registra
-exatamente as versões com que foi produzido. Os registros anteriores do mesmo modelo
-são substituídos.
+A gravação de cada instância é feita por `InsertModelArtifact()`, que monta os
+metadados de integridade, linhagem e proveniência.
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
+`im`, filtro da feature selection com SQL de projeção), em estágio experimental.
 
 ## Efeitos Colaterais
 
-- remove e insere os registros do modelo em `ML_MODEL_ARTIFACT` no DuckDB.
+- substitui quatro linhas em `im.ML_MODEL_ARTIFACT`.
 
 ## Retorno
 
-Vetor com os nomes dos artefatos gravados, invisível.
+Vetor de caracteres, invisível, com os tipos de artefato gravados.
 
 ## Exemplos
 
 ```r
 Publish_ML_MODEL_ARTIFACT(
-  modelRegistry = modelRegistry,
+  modelRegistry = 0L,
   hyperParams = hyperParams,
   fileModel = fileModel,
   performanceMetrics = performanceMetrics,
-  selectedFeatures = selectedFeatures,
-  publishLibrary = publishLibrary
+  selectFeaturesFilter = selectFeaturesFilter
 )
 ```
 
@@ -92,33 +82,33 @@ Publish_ML_MODEL_ARTIFACT(
 
 **Publicação do Modelo**
 
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [GenerateUUIDv7](GenerateUUIDv7.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
 - [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
 - [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
-- [Publish_ML_LIBRARY](Publish_ML_LIBRARY.qmd)
+- [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
 
 ## Ver também
 
-- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
-- [Publish_ML_LIBRARY](Publish_ML_LIBRARY.qmd)
-- [BuildPipelinePublication](BuildPipelinePublication.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
+- [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
+- [PrepareDataPredict](PrepareDataPredict.qmd)
 
 ## Referências
 
-OpenLineage. *OpenLineage Object Model*.
-<https://openlineage.io/docs/spec/object-model>
+Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System.
+Proceedings of the 22nd ACM SIGKDD, 785-794.
+<https://doi.org/10.1145/2939672.2939785>
 
-SLSA. *Provenance v1*.
-<https://slsa.dev/provenance/v1>
-
-Ecma International (2025). ECMA-424: CycloneDX Bill of Materials Specification.
-<https://ecma-international.org/publications-and-standards/standards/ecma-424/>
-
-Davis, K. et al. (2024). RFC 9562: Universally Unique IDentifiers (UUIDs).
-<https://www.rfc-editor.org/rfc/rfc9562>
+ISO/IEC 23053:2022. Framework for Artificial Intelligence (AI) Systems Using
+Machine Learning (ML).
+<https://www.iso.org/standard/74438.html>
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

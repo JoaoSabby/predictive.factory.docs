@@ -344,18 +344,18 @@ derivados do Make, orquestradores de fluxos agendados e plataformas de ciclo de 
 Machine Learning. O projeto adota o pacote R `targets`, que declara o pipeline como grafo de
 dependências e executa apenas as etapas desatualizadas [@landau2021]. Cada etapa é um
 [node]{.gl}, e cada execução de um node é um *Run*, registrado por `LogNodeRun()`. O
-pipeline completo está no capítulo Fluxo de execução (@sec-fluxo-execucao).
+pipeline completo está na seção Fluxo completo (@sec-fluxo-completo).
 
 ### Publicação
 
 [Publicação]{.gl key="publish"}, do latim *publicare* ("tornar público"), designa no
 projeto o registro persistente do que o pipeline produziu. As funções `Publish_ML_*`,
-reunidas em `BuildPipelinePublication()`, gravam as features, o target, o registro do
-modelo, os artefatos e as predições nas tabelas `ML_*` do DuckDB, espelho das tabelas do
-Oracle Database (@sec-modelagem-dados). O [registro]{.gl key="registry"} é o inventário
+reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo,
+os artefatos e as predições nas tabelas `ML_*` do DuckDB, que são consolidadas no espelho
+físico e disponibilizadas no Oracle Database (@sec-fluxo-dados). O [registro]{.gl key="registry"} é o inventário
 consultável dos modelos, como exige a gestão de risco de modelo [@sr262]. Os
 [Model Cards]{.gl key="model card"} propõem um relato padronizado do modelo publicado,
 com uso pretendido, dados de avaliação e limitações [@mitchell2019]; análise de 32.111
 desses relatos mostrou que a documentação ainda é desigual entre seções [@liang2024]. No
 projeto, essas informações ficam no registro do modelo e nos contratos dos artefatos
-(@sec-contratos-artefatos).
+(@sec-contratos).

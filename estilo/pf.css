@@ -151,3 +151,17 @@ td, th { vertical-align: top; }
 @media (prefers-reduced-motion: reduce) {
   .pf-capa *, .pf-capa *::before, .pf-capa *::after { animation: none !important; transition: none !important; }
 }
+
+/* Epigrafe da capa */
+.pf-epigrafe {
+  max-width: 40rem;
+  margin: 0.5rem 0 1.75rem auto;
+  padding-left: 1rem;
+  border-left: 2px solid var(--bs-border-color, #d0d7de);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--bs-secondary-color, #57606a);
+}
+.pf-epigrafe p { margin-bottom: 0.35rem; }
+.pf-epigrafe-fonte { display: block; text-align: right; font-style: normal; font-size: 0.85rem; }

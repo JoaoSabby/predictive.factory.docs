@@ -62,12 +62,12 @@ tuneModelBounds <- TuneModelBoundsXGBoost()
 
 **Hyperparameter Tuning**
 
+- [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
-- [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
-- [PrepareTuneModelFoldsXGBoost](PrepareTuneModelFoldsXGBoost.qmd)
 - [TuneModel](TuneModel.qmd)
-- [TuneModelBoundsLightGBM](TuneModelBoundsLightGBM.qmd)
+- [TuneModelEvaluateFoldsAdapter](TuneModelEvaluateFoldsAdapter.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
+- [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
@@ -75,7 +75,6 @@ tuneModelBounds <- TuneModelBoundsXGBoost()
 ## Ver também
 
 - [TuneModel](TuneModel.qmd)
-- [TuneModelBoundsLightGBM](TuneModelBoundsLightGBM.qmd)
 - `rBayesianOptimization::BayesianOptimization`
 
 ## Referências
@@ -89,4 +88,4 @@ XGBoost Documentation: Parameters.
 
 ---
 
-*Gerado a partir de `TuneModelBoundsXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelBoundsXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

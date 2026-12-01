@@ -7,20 +7,20 @@
   <ol class="pf-capa-etapas">
     <li><button type="button" class="pf-etapa"
         data-titulo="Feature lineage"
-        data-texto="22 lineages geram as features no Oracle Database, e o SQL de cada uma fica registrado."
-        data-link="fundamentos/teoria-metodos.html#sec-feature-engineering">
+        data-texto="22 lineages geram as features no Oracle Database, com a auditoria de cada CTAS registrada."
+        data-link="implementacao/features.html#sec-lineages">
       <span class="pf-etapa-icone"><i class="bi bi-diagram-2"></i></span>
       <span class="pf-etapa-nome">Lineage</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Feature store e target"
-        data-texto="Consolida as features e o target de cada cliente e publica as features no DuckDB."
-        data-link="arquitetura/modelagem-dados.html">
+        data-texto="Carrega a feature store no DuckDB em memória e a une ao target da learning task."
+        data-link="implementacao/features.html#sec-estados-features">
       <span class="pf-etapa-icone"><i class="bi bi-database"></i></span>
       <span class="pf-etapa-nome">Feature store</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Data preprocessing"
-        data-texto="Missing values imputation, one-hot encoding e divisão estratificada em treino e holdout."
-        data-link="fundamentos/teoria-metodos.html#sec-preprocessing">
+        data-texto="Missing values imputation em SQL e divisão determinística em treino, early stopping, holdout e folds."
+        data-link="implementacao/modeling.html#sec-preparacao-sql">
       <span class="pf-etapa-icone"><i class="bi bi-sliders"></i></span>
       <span class="pf-etapa-nome">Preprocessing</span></button></li>
     <li><button type="button" class="pf-etapa"
@@ -31,14 +31,14 @@
       <span class="pf-etapa-nome">Seleção</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Modelagem"
-        data-texto="Imbalanced data treatment, Bayesian optimization com 5-fold cross-validation e XGBoost."
+        data-texto="Imbalanced data treatment, Bayesian optimization encadeada mês a mês, 5 folds e XGBoost."
         data-link="fundamentos/teoria-metodos.html#sec-tuning">
       <span class="pf-etapa-icone"><i class="bi bi-cpu"></i></span>
       <span class="pf-etapa-nome">Modelagem</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Avaliação e publicação"
-        data-texto="PR-AUC no holdout, predições com faixa de risco e registro nas tabelas ML_*."
-        data-link="arquitetura/fluxo-execucao.html">
+        data-texto="PR-AUC no holdout, predições com faixa de risco, consolidação no DuckDB e deploy no Oracle."
+        data-link="implementacao/arquitetura.html#sec-fluxo-dados">
       <span class="pf-etapa-icone"><i class="bi bi-trophy"></i></span>
       <span class="pf-etapa-nome">Publicação</span></button></li>
   </ol>

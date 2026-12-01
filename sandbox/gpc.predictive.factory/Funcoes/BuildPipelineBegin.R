@@ -16,15 +16,15 @@
 #' de `im` são recriadas e a verificação da geração de features é refeita.
 #'
 #' @section Nodes do Pipeline:
-#' +-----------------+-------------------------------------------------------------------+
-#' | Node            | Descrição, comando e dependências                                 |
-#' +=================+===================================================================+
-#' | `pipelineBegin` | Inicialização do processo de modelagem. Comando: `list(Username,  |
-#' |                 | PID, ...)`. Depende de: nenhum.                                   |
-#' +-----------------+-------------------------------------------------------------------+
-#' | `tablesInitial- | Prepara os catálogos `d` e `im`. Comando:                         |
-#' | ized`           | `InitializeTables_ML()`. Depende de: `pipelineBegin`.             |
-#' +-----------------+-------------------------------------------------------------------+
+#' +-----------------+------------------------------------------------------------------+
+#' | Node            | Descrição, comando e dependências                                |
+#' +=================+==================================================================+
+#' | `pipelineBegin` | Inicialização do processo de modelagem. Comando: `list(Username, |
+#' |                 | PID, ...)`. Depende de: nenhum.                                  |
+#' +-----------------+------------------------------------------------------------------+
+#' | `tablesInitial- | Prepara os catálogos `d` e `im`. Comando:                        |
+#' | ized`           | `InitializeTables_ML()`. Depende de: `pipelineBegin`.            |
+#' +-----------------+------------------------------------------------------------------+
 #'
 #' A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
 #' `Theads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (saída de

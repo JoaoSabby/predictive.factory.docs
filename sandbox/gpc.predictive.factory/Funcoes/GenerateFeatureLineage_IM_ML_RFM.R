@@ -17,21 +17,21 @@
 #'
 #' Calcula, para cada cliente válido, indicadores de recência, frequência e valor
 #' monetário (RFM) de movimentações de crédito, de captação e de compras, a partir da
-#' série mensal da janela histórica, resumidos na janela de agregação e na data de
+#' série mensal da landmark window, resumidos na summary window e na data de
 #' referência.
 #'
 #' @details
 #' O cálculo usa variáveis de ligação (`DbBindVariables()`) e cinco tabelas temporárias,
 #' todas removidas ao final:
 #'
-#' #. `..._RFM_1_`: por cliente e mês da janela histórica, soma de `VALOR_PARCELA` de
+#' #. `..._RFM_1_`: por cliente e mês da landmark window, soma de `VALOR_PARCELA` de
 #'    `MTB_EFETIVO_MENSAL` com `IND_VALOR_PARCELA == 1`, separada em crédito (`IND_CONTA
 #'    == "A"`) e captação (`IND_CONTA == "C"`) por `TAXONOMIA_MISTA3`;
 #' #. `..._RFM_2_`: meses com compra em `TRANSACOES` (`IND_VALOR == 1`);
 #' #. `..._RFM_3_`: grade de meses de `HISTORICO_CLIENTE` do cliente, completada com zero
 #'    nos meses sem movimento, e saldos defasados em um mês;
 #' #. `..._RFM_4_`: recências e contagens de redução por cliente, em ordem de mês;
-#' #. `..._RFM_5_`: frequências acumuladas, restritas à janela de agregação.
+#' #. `..._RFM_5_`: frequências acumuladas, restritas à summary window.
 #'
 #' Sendo \eqn{t} a posição do mês na série do cliente e \eqn{e_s} o indicador do evento no
 #' mês \eqn{s}, a recência é o número de meses desde a última ocorrência:
@@ -47,16 +47,24 @@
 #' ::: {.callout-note}
 #' <i class="fa-solid fa-circle-info"></i> **Limites de Tipo:**
 #' As recências e as contagens de redução são convertidas para `NUMBER(2)`, o que comporta
-#' séries de até 99 meses. A janela histórica deve respeitar esse limite.
+#' séries de até 99 meses. A landmark window deve respeitar esse limite.
 #' :::
 #'
-#' A função segue o contrato comum das lineages: registra
-#' `on.exit(TerminateNodeRun())`, monta o nome da tabela de saída `IM_ML_RFM_{SUFIXO}`,
-#' executa a consulta no Oracle por meio de `dbplyr` e grava o resultado com
-#' `DbCreateTableMemoryFromQuery()`, que remove a tabela anterior de mesmo nome. A função
-#' é descoberta pelos pipelines de dados por meio do prefixo
-#' `GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
-#' predição.
+#' A função segue o contrato comum das lineages: monta o nome da tabela de saída
+#' `IM_ML_RFM_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+#' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
+#' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
+#' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
+#' `lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
+#' em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
+#' pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
+#' para treino e uma vez para predição.
+#'
+#' As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
+#' variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
+#' data é referenciada por `DbBindVariables()`, de modo que o texto SQL renderizado pelo R
+#' (e o seu `query_sha256`) é o mesmo em todos os meses; apenas os valores declarados
+#' mudam.
 #'
 #' Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 #' `Generate_IM_ML_FEATURE_STORE()`.
@@ -86,24 +94,24 @@
 #'   `Publish_ML_FEATURE_LINEAGE()`.
 #'
 #' @section Linhagem de Dados:
-#' +-----------------+-------------------------------------------------------------------+
-#' | Elemento        | Valor                                                             |
-#' +=================+===================================================================+
-#' | Tabelas de      | `MTB_EFETIVO_MENSAL`, `TAXONOMIA_MISTA3`, `TRANSACOES`,           |
-#' | origem          | `HISTORICO_CLIENTE`, `tabelaClientesValidos`                      |
-#' +-----------------+-------------------------------------------------------------------+
-#' | Filtro de       | Série em `dataFeaturesLandmark` a `dataFeaturesSnapshot`; medianas  |
+#' +-----------------+--------------------------------------------------------------------+
+#' | Elemento        | Valor                                                              |
+#' +=================+====================================================================+
+#' | Tabelas de      | `MTB_EFETIVO_MENSAL`, `TAXONOMIA_MISTA3`, `TRANSACOES`,            |
+#' | origem          | `HISTORICO_CLIENTE`, `tabelaClientesValidos`                       |
+#' +-----------------+--------------------------------------------------------------------+
+#' | Filtro de       | Série em `dataFeaturesLandmark` a `dataFeaturesSnapshot`; medianas |
 #' | período         | em `dataFeaturesSummary` a `dataFeaturesSnapshot`; demais          |
 #' |                 | indicadores em `dataFeatures`                                      |
-#' +-----------------+-------------------------------------------------------------------+
-#' | Chave de junção | `SEQUENCIA_CLIENTE` e `DATA_REFERENCIA`; `COD_CONTA_BIB` com      |
-#' |                 | `COD_CONTA`                                                       |
-#' +-----------------+-------------------------------------------------------------------+
-#' | Tabelas         | `IM_TMP_ML_RFM_1_{SUFIXO}` a `IM_TMP_ML_RFM_5_{SUFIXO}`           |
-#' | temporárias     |                                                                   |
-#' +-----------------+-------------------------------------------------------------------+
-#' | Tabela de saída | `IM_ML_RFM_{SUFIXO}`                                              |
-#' +-----------------+-------------------------------------------------------------------+
+#' +-----------------+--------------------------------------------------------------------+
+#' | Chave de junção | `SEQUENCIA_CLIENTE` e `DATA_REFERENCIA`; `COD_CONTA_BIB` com       |
+#' |                 | `COD_CONTA`                                                        |
+#' +-----------------+--------------------------------------------------------------------+
+#' | Tabelas         | `IM_TMP_ML_RFM_1_{SUFIXO}` a `IM_TMP_ML_RFM_5_{SUFIXO}`            |
+#' | temporárias     |                                                                    |
+#' +-----------------+--------------------------------------------------------------------+
+#' | Tabela de saída | `IM_ML_RFM_{SUFIXO}`                                               |
+#' +-----------------+--------------------------------------------------------------------+
 #'
 #' @section Dicionário de Features:
 #' +-------------------------------------------+-----------------------------------------+
@@ -112,10 +120,10 @@
 #' | `SEQUENCIA_CLIENTE`                       | Identificador do cliente                |
 #' +-------------------------------------------+-----------------------------------------+
 #' | `VeqCreditoSaldo`                         | Mediana mensal do saldo de crédito na   |
-#' |                                           | janela de agregação; decimal (14, 2)    |
+#' |                                           | summary window; decimal (14, 2)         |
 #' +-------------------------------------------+-----------------------------------------+
 #' | `VeqCaptacaoSaldo`                        | Mediana mensal do saldo de captação na  |
-#' |                                           | janela de agregação; decimal (14, 2)    |
+#' |                                           | summary window; decimal (14, 2)         |
 #' +-------------------------------------------+-----------------------------------------+
 #' | `VeqVolumeTransacoesMensaisTotal`         | Mediana mensal do volume total; decimal |
 #' |                                           | (14, 2)                                 |
@@ -183,16 +191,16 @@
 #'   `"IM_ML_CLIENTES_VALIDOS_TREINO"`, sobrescrito pelos pipelines.
 #' @param dataFeatures Data de referência dos preditores, no formato `"AAAA-MM-DD"`. Valor
 #'   padrão de referência: `"2026-05-01"`, sobrescrito pelos pipelines.
-#' @param summaryWindow Inteiro com o número de meses da janela de agregação. Valor
+#' @param summaryWindow Inteiro com o número de meses da summary window. Valor
 #'   padrão de referência: `6L`, sobrescrito pelos pipelines.
-#' @param landmarkWindow Inteiro com o número de meses da janela histórica. Valor padrão
+#' @param landmarkWindow Inteiro com o número de meses da landmark window. Valor padrão
 #'   de referência: `36L`, sobrescrito pelos pipelines.
-#' @param dataFeaturesSummary Data inicial da janela de agregação, no formato
+#' @param dataFeaturesSummary Data inicial da summary window, no formato
 #'   `"AAAA-MM-DD"`. Valor padrão de referência: `"2025-12-01"`, sobrescrito pelos
 #'   pipelines.
-#' @param dataFeaturesSnapshot Data final da janela de agregação, no formato `"AAAA-MM-DD"`.
+#' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.
 #'   Valor padrão de referência: `"2026-05-31"`, sobrescrito pelos pipelines.
-#' @param dataFeaturesLandmark Data inicial da janela histórica, no formato
+#' @param dataFeaturesLandmark Data inicial da landmark window, no formato
 #'   `"AAAA-MM-DD"`. Valor padrão de referência: `"2023-06-01"`, sobrescrito pelos
 #'   pipelines.
 #'

@@ -13,12 +13,12 @@
 #' O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
 #'
 #' @section Nodes do Pipeline:
-#' +------------------+------------------------------------------------------------------+
-#' | Node             | Descrição, comando e dependências                                |
-#' +==================+==================================================================+
-#' | `pipelineFinish` | Final do pipeline preditivo. Comando: `list(Final, UsedRAM)`.    |
-#' |                  | Depende de: nenhum.                                              |
-#' +------------------+------------------------------------------------------------------+
+#' +------------------+---------------------------------------------------------------+
+#' | Node             | Descrição, comando e dependências                             |
+#' +==================+===============================================================+
+#' | `pipelineFinish` | Final do pipeline preditivo. Comando: `list(Final, UsedRAM)`. |
+#' |                  | Depende de: nenhum.                                           |
+#' +------------------+---------------------------------------------------------------+
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(BuildPipelineFinish, max_depth = 2,

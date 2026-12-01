@@ -1,112 +1,82 @@
 ---
 title: "TuneModelResampleFoldsXGBoost"
-subtitle: "Preparar os Folds de Cross-Validation para o Tuning do XGBoost"
+subtitle: "Preparar os Folds do Hyperparameter Tuning"
 ---
 
 ## Uso
 
 ```r
-TuneModelResampleFoldsXGBoost(tuneSet, params)
+TuneModelResampleFoldsXGBoost(splitSet, selectFeaturesFilter, params)
 ```
 
 ## Descrição
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Divide a base de tuning em folds estratificados e, para cada fold, grava em disco as
-matrizes `xgb.DMatrix` de treino (balanceada e ponderada), de validação e de teste,
-retornando os caminhos dos arquivos.
+Cria a pasta temporária das matrizes e prepara, para cada fold de `im.SPLIT_SET`, as
+matrizes de ajuste, early stopping e avaliação.
 
 ## Parâmetros
 
 | Parâmetro | Descrição |
 |---|---|
-| `tuneSet` | Tibble de tuning sem as colunas de contexto, com `TARGET` e as features. |
-| `params` | Lista montada em `TuneModel()`, com `innerThreads` e `positiveClass`. |
+| `splitSet` | Nome da tabela em `im` devolvido por `ResampleDataModel()`. |
+| `selectFeaturesFilter` | Lista devolvida por `SelectFeatures()`. |
+| `params` | Lista de parâmetros montada por `TuneModel()`, com `nFolds` e `innerThreads`. |
 
 ## Detalhes
 
-#. `rsample::vfold_cv()` com $K$ igual a `predy_tune_num_folds`, estratificado por
-   `TARGET`, com semente `42`;
-#. para cada fold, em paralelo com `furrr::future_map()`:
-- as observações do fold de análise são divididas em 80% para treino e 20% para
-  validação, estratificadas;
-- o treino é balanceado por `BalanceClass()` com `predy_balance_class` e recebe pesos
-  10 para a classe positiva e 1 para a negativa;
-- a validação não é balanceada;
-- o teste é formado pelas observações fora do fold;
-#. as três matrizes são gravadas com `xgb.DMatrix.save()` em
-   `{tempdir()}/{idModel}/xgb_dmatrix_fold_{k}_{train|valid|test}.data`.
+Os folds já estão definidos em `FOLD_ID` por `ResampleDataModel()`; esta função não
+sorteia nada. Cada fold é preparado por `PrepareTuneModelFoldXGBoost()`, em
+sequência, pois a leitura do DuckDB já é paralela e o custo dominante do tuning está
+no treino do XGBoost.
 
-A base, os índices e `params` são compartilhados com os workers por `mori::share()`, o
-que evita cópias por worker. A margem base `baseMarginFold` é calculada, mas não é
-usada.
-
-::: {.callout-note}
-<i class="fa-solid fa-scale-balanced"></i> **Correção do Desbalanceamento:**
-O treino de cada fold recebe duas correções: a reamostragem de `BalanceClass()` e os
-pesos 10:1 da classe positiva. As métricas de validação e de teste são calculadas sem
-reamostragem.
-:::
+A pasta é `<tempdir()>/<idModel>`, recriada a cada execução.
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds lidos
+de `FOLD_ID`), em estágio experimental.
 
 ## Efeitos Colaterais
 
-- remove e recria a pasta `{tempdir()}/{idModel}`, com permissão `0775`;
-- grava $3K$ arquivos binários de `xgb.DMatrix`;
-- altera, em cada worker, a configuração de threads de `collapse`, `cheapr` e `kit`.
+- recria a pasta das matrizes e grava três arquivos por fold.
 
 ## Retorno
 
-Lista com $K$ elementos; cada um é uma lista com os caminhos `Train`,
-`Valid` e `Test` das matrizes do fold.
+Lista com um elemento por fold, cada um com os caminhos `Train`, `Valid` e
+`Test`.
 
 ## Exemplos
 
 ```r
-# Pré-condição: params montado em TuneModel() e plano future registrado
-params$splits <- TuneModelResampleFoldsXGBoost(tuneSet, params)
+params$splits <- TuneModelResampleFoldsXGBoost("SPLIT_SET", selectFeaturesFilter, params)
 ```
 
 ## Família
 
 **Hyperparameter Tuning**
 
+- [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
 - [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
-- [PrepareTuneModelFoldsLightGBM](PrepareTuneModelFoldsLightGBM.qmd)
-- [PrepareTuneModelFoldsXGBoost](PrepareTuneModelFoldsXGBoost.qmd)
 - [TuneModel](TuneModel.qmd)
-- [TuneModelBoundsLightGBM](TuneModelBoundsLightGBM.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
+- [TuneModelEvaluateFoldsAdapter](TuneModelEvaluateFoldsAdapter.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
+- [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 
 ## Ver também
 
 - [TuneModel](TuneModel.qmd)
-- [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
-- [BalanceClass](BalanceClass.qmd)
-- `rsample::vfold_cv`
-- `xgboost::xgb.DMatrix.save`
+- [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 
 ## Referências
 
 Kohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation
-and model selection. Proceedings of the 14th IJCAI, 1137-1143.
-
-Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and
-subsequent selection bias in performance evaluation. Journal of Machine Learning
-Research, 11, 2079-2107.
-<https://www.jmlr.org/papers/v11/cawley10a.html>
-
-rsample: General Resampling Infrastructure.
-<https://rsample.tidymodels.org/>
+and model selection. Proceedings of IJCAI 1995, 1137-1143.
 
 ---
 
-*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 30/11/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

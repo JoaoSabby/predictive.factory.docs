@@ -1,7 +1,7 @@
 # Teoria e métodos {#sec-teoria-metodos}
 
 <!--
-Sintese de Brito et al. (2024) adaptada ao que foi implementado no predictive.factory.
+Sintese de Brito et al. (2024) adaptada ao que foi implementado na Predictive Factory.
 Os componentes interativos ficam em _interativos/ e sao incluidos com caminho relativo.
 -->
 
@@ -25,15 +25,15 @@ executá-lo todo mês, no prazo, com rastreabilidade e para mais de um target. A
 
 : Do artigo à implementação {#tbl-artigo-implementacao tbl-colwidths="[22,39,39]"}
 
-| Dimensão | @brito2024 | predictive.factory |
+| Dimensão | @brito2024 | Predictive Factory |
 |:---|:---|:---|
 | Problema | Churn de clientes pessoa física | Três targets binários: deserção (`DESERCAO`), entrada de consentimento de Open Finance (`OF_INFLOW`) e saída (`OF_OUTFLOW`) |
 | Feature engineering | RFM agregado e RFM por categoria de produto (RFM/P) | 22 lineages de features geradas no Oracle Database e consolidadas na feature store |
-| Janelas temporais | 36 meses de histórico; mediana dos últimos 6 períodos | `LANDMARK_WINDOW` de 36 meses, `SUMMARY_WINDOW` de 6 meses e horizonte preditivo de 3 meses, parametrizáveis |
+| Janelas temporais | 36 meses de histórico; mediana dos últimos 6 períodos | Landmark window de 36 meses, summary window de 6 meses e prediction horizon de 3 meses, parametrizáveis |
 | Imbalanced data treatment | ADASYN seguido de NearMiss | ADASYN com NearMiss (`sbyadanear`) ou random undersampling, escolhido por opção; aplicado só na base de treino |
 | Feature selection | Não aplicada | Filtros não supervisionados de zero variance, near-zero variance e correlation, calculados só no treino |
-| Algoritmos | XGBoost e elastic net | XGBoost; LightGBM preparado como alternativa |
-| Hyperparameter tuning | Bayesian optimization, 10-fold cross-validation, PR-AUC | Bayesian optimization, 5-fold cross-validation estratificada, PR-AUC |
+| Algoritmos | XGBoost e elastic net | XGBoost |
+| Hyperparameter tuning | Bayesian optimization, 10-fold cross-validation, PR-AUC | Bayesian optimization, 5-fold cross-validation estratificada, PR-AUC, com grade inicial herdada do mês anterior |
 | Validação final | 100-fold cross-validation | Holdout estratificado de 10%, por decisão do cliente em razão do tempo de processamento |
 | Saída | Métricas de desempenho | Probabilidade, classe, faixa de risco (verde, amarela e vermelha) e artefatos registrados |
 
@@ -45,7 +45,7 @@ fase de geração das features e a de publicação dos resultados.
 %%| eval: true
 %%| echo: false
 %%| label: fig-framework
-%%| fig-cap: "Framework de Brito et al. (2024) adaptado ao predictive.factory"
+%%| fig-cap: "Framework de Brito et al. (2024) adaptado à Predictive Factory"
 flowchart TB
   subgraph G["Geração dos dados"]
     direction LR
@@ -103,16 +103,21 @@ adequadas a classes raras (@sec-metricas).
 Para evitar data leakage, as features são calculadas somente com dados anteriores ao
 período do target. Três parâmetros organizam o tempo:
 
-- **Horizonte preditivo** (`horizontePreditivo`): meses em que o evento é observado.
-- **`SUMMARY_WINDOW`** (`janelaAgregacao`): meses usados nas agregações de curto prazo,
-  como a mediana dos últimos seis períodos adotada no artigo.
-- **`LANDMARK_WINDOW`** (`janelaHistorico`): meses de histórico usados nas features de
-  longo prazo, como recência e marcos do relacionamento.
+- **[Prediction horizon]{.gl key="prediction horizon"}** (`predictionHorizon`): meses em
+  que o evento é observado; o evento é previsto até o último desses meses.
+- **[Summary window]{.gl key="summary window"}** (`summaryWindow`, `SUMMARY_WINDOW`):
+  meses usados nas agregações de curto prazo, como a mediana dos últimos seis períodos
+  adotada no artigo.
+- **[Landmark window]{.gl key="landmark window"}** (`landmarkWindow`, `LANDMARK_WINDOW`):
+  meses de histórico usados nas features de longo prazo, como recência e marcos do
+  relacionamento.
 
 A @fig-janelas mostra as janelas para a data de referência 1º/11/2026, com horizonte de 3
 meses, `SUMMARY_WINDOW` de 6 e `LANDMARK_WINDOW` de 36. No treino, o target é observado
 entre setembro e novembro de 2026 e as features terminam em 31 de agosto. Na predição, as
-features vão até 30 de novembro e o evento previsto ocorre nos três meses seguintes.
+features vão até 30 de novembro e o evento previsto ocorre nos três meses seguintes. O
+cálculo de todas as datas, para qualquer data de referência, está na seção Sampling
+strategy (@sec-sampling-strategy), com um componente interativo.
 
 ```{mermaid}
 %%| eval: true
@@ -157,25 +162,27 @@ reproduzida a partir da sua origem.
 
 ## Missing values imputation e encoding {#sec-preprocessing}
 
-Antes do treino, `PreprocessFeatures()` deixa os dados em formato numérico e completo:
+Antes do treino, os dados são deixados em formato numérico e completo:
 
-- **Missing values imputation:** valores ausentes são substituídos por zero. Na maioria
-  das features, a ausência indica que não houve o evento (sem transação, sem saldo), e o
-  zero é o valor de domínio correto.
+- **[Missing values imputation]{.gl key="missing values imputation"}:** valores ausentes
+  são substituídos por zero nas features numéricas e pela categoria `'NA'` nas
+  categóricas (`PreprocessFeatures()`). Na maioria das features, a ausência indica que
+  não houve o evento (sem transação, sem saldo), e o zero é o valor de domínio correto.
 - **One-hot encoding:** cada categoria de uma variável categórica vira uma coluna binária
-  [@kuhn2019].
-- **Features binárias:** colunas com apenas 0 e 1 são convertidas em lógicas.
+  [@kuhn2019]. As categorias são fixadas na feature selection, sobre a porção de treino,
+  e aplicadas por uma projeção SQL guardada no artefato `SELECT_FEATURES_FILTER`.
 
-Na predição, a mesma função recebe a lista de features do modelo e alinha as colunas:
+Na predição, a mesma imputação e a mesma projeção são reaplicadas (`PrepareDataPredict()`):
 uma categoria do treino ausente na predição vira coluna de zeros e uma categoria nova é
 descartada. Assim, o modelo sempre recebe exatamente as colunas com que foi treinado.
 
 ## Divisão treino e teste {#sec-divisao}
 
-A base consolidada é dividida em treino (90%) e holdout (10%), com estratificação pelo
-target para manter a proporção de eventos nas duas partes. O holdout não participa de
-nenhuma decisão do modelo: nem da feature selection, nem do imbalanced data treatment, nem do tuning.
-Ele só é usado na avaliação final.
+A base consolidada é dividida em treino (90%) e [holdout]{.gl} (10%), com estratificação
+pelo target para manter a proporção de eventos nas duas partes. O holdout não participa
+de nenhuma decisão do modelo: nem da feature selection, nem do imbalanced data treatment,
+nem do tuning. Ele só é usado na avaliação final. A implementação determinística da
+divisão, com a porção de [early stopping]{.gl} e os folds, está em @sec-split.
 
 {{< include /_interativos/split-treino-teste.qmd >}}
 

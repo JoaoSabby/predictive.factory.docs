@@ -1,0 +1,96 @@
+---
+title: "Publish_ML_MODEL_ARTIFACT_LOG"
+subtitle: "Publicar os Artefatos de Log da Execução"
+---
+
+## Uso
+
+```r
+Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig, modelRegistry = 0L)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Grava em `im.ML_MODEL_ARTIFACT` os cinco artefatos de auditoria da execução:
+ambiente, manifesto do pipeline, metadados dos nodes, progresso e telemetria de
+hardware. É chamada por `RunPipeline()` após o término do `tar_make()`, quando o
+store do `targets` e os arquivos de telemetria estão completos.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `modelRunConfig` | Lista devolvida por `ConfigurePredictiveModelRun()`, com os caminhos do store, do script e dos logs. |
+| `modelRegistry` | Inteiro com o identificador provisório do modelo (padrão: `0L`). |
+
+## Detalhes
+
+| Tipo de artefato | Fonte |
+|---|---|
+| `LOG_PIPELINE_ENVIRONMENT` | node `pipelineBegin` (`targets::tar_read()`), sem as variáveis de ambiente |
+| `LOG_PIPELINE_MANIFEST` | `targets::tar_manifest()` do script `_targets.R` |
+| `LOG_PIPELINE_METADATA` | `targets::tar_meta()` do store |
+| `LOG_PIPELINE_PROGRESS` | `targets::tar_progress()` do store |
+| `LOG_NODE_RUN_TELEMETRY` | arquivos do `autometric` em `logs/telemetry` |
+
+As variáveis de ambiente do processo (`Environment` em `pipelineBegin`) não são
+publicadas, pois podem conter credenciais. O ambiente publicado inclui usuário,
+processos, memória, limite de threads, `lscpu` e informações de sessão.
+
+A telemetria é registrada por `LogNodeRunTelemetry()` em um arquivo por node; os
+arquivos são lidos por `autometric::log_read()` e empilhados.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Efeitos Colaterais
+
+- substitui até cinco linhas em `im.ML_MODEL_ARTIFACT`.
+
+## Retorno
+
+Vetor de caracteres, invisível, com os tipos de artefato gravados.
+
+## Exemplos
+
+```r
+Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [GenerateUUIDv7](GenerateUUIDv7.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+
+## Ver também
+
+- [RunPipeline](RunPipeline.qmd)
+- [LogNodeRun](LogNodeRun.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
+
+## Referências
+
+Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
+pipeline toolkit for reproducibility and high-performance computing. Journal of
+Open Source Software, 6(57), 2959.
+<https://doi.org/10.21105/joss.02959>
+
+autometric: Background Resource Logging. R package.
+<https://wlandau.github.io/autometric/>
+
+---
+
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

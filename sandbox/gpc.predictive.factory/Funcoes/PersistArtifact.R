@@ -13,16 +13,16 @@
 #' A extensão `.qs` ou `.parquet` informada em `fileArtifacts` é removida e substituída
 #' conforme o tipo do objeto:
 #'
-#' +-------------+------------+----------------------------------------------------------+
-#' | Tipo do     | Formato    | Gravação                                                 |
-#' | objeto      |            |                                                          |
-#' +=============+============+==========================================================+
-#' | tibble      | `.parquet` | `COPY ... TO` do DuckDB, com `ROW_GROUP_SIZE 250000` e   |
-#' |             |            | compressão ZSTD                                          |
-#' +-------------+------------+----------------------------------------------------------+
-#' | demais      | `.qs`      | `qs2::qs_save()`, com `compress_level = 5` e `shuffle =  |
-#' |             |            | TRUE`                                                    |
-#' +-------------+------------+----------------------------------------------------------+
+#' +---------+------------+---------------------------------------------------------+
+#' | Tipo do | Formato    | Gravação                                                |
+#' | objeto  |            |                                                         |
+#' +=========+============+=========================================================+
+#' | tibble  | `.parquet` | `COPY ... TO` do DuckDB, com `ROW_GROUP_SIZE 250000` e  |
+#' |         |            | compressão ZSTD                                         |
+#' +---------+------------+---------------------------------------------------------+
+#' | demais  | `.qs`      | `qs2::qs_save()`, com `compress_level = 5` e `shuffle = |
+#' |         |            | TRUE`                                                   |
+#' +---------+------------+---------------------------------------------------------+
 #'
 #' Data frames que não são tibbles são gravados em `qs2`. O número de threads do `qs2` vem
 #' da opção `threadsQS` ou, na ausência dela, de `QtdCores()`. As variáveis locais

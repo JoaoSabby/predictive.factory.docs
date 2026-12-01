@@ -1,0 +1,84 @@
+---
+title: "PrepareDataPredict"
+subtitle: "Preparar a Base de Predição com o Filtro de Features do Modelo"
+---
+
+## Uso
+
+```r
+PrepareDataPredict(featureStore, featureGeneration, selectFeaturesFilter)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Grava em `im.PREDICTION_DATA` a matriz de predição: a feature store da geração de
+predição, com a mesma missing values imputation do treino e a mesma projeção SQL do
+artefato `SELECT_FEATURES_FILTER`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `featureStore` | Resultado do node `featureStorePredicao`. Não é usado no corpo da função: estabelece a dependência no grafo do `targets`. |
+| `featureGeneration` | Inteiro com `ID_ML_FEATURE_GENERATION` da geração de predição. |
+| `selectFeaturesFilter` | Lista devolvida por `SelectFeatures()`. |
+
+## Detalhes
+
+```sql
+CREATE OR REPLACE TABLE im.PREDICTION_DATA AS
+SELECT SEQUENCIA_CLIENTE, <projection_sql>
+FROM (SELECT <imputação> FROM im.ML_FEATURE_STORE
+      WHERE ID_ML_FEATURE_GENERATION = <featureGeneration>)
+```
+
+Reaplicar a projeção guardada garante que a matriz de predição tenha as mesmas
+colunas, na mesma ordem, que a matriz de treino. Uma categoria ausente no treino
+resulta em zero em todas as indicadoras da feature; uma categoria do treino ausente
+na predição resulta em uma indicadora constante zero. Nenhuma estatística é
+recalculada na base de predição, o que evita data leakage e mantém o modelo
+reprodutível a partir do artefato.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em substituição a
+`ConsolidatePredictionData()`, em estágio experimental.
+
+## Efeitos Colaterais
+
+- recria a tabela `im.PREDICTION_DATA`.
+
+## Retorno
+
+Vetor de caracteres `"PREDICTION_DATA"`, nome da tabela em `im`.
+
+## Exemplos
+
+```r
+PrepareDataPredict(featureStorePredicao, -202610L, selectFeaturesFilter)
+```
+
+## Família
+
+**Predição**
+
+- [PredictModel](PredictModel.qmd)
+
+## Ver também
+
+- [SelectFeatures](SelectFeatures.qmd)
+- [BuildImputationSelect](BuildImputationSelect.qmd)
+- [PredictModel](PredictModel.qmd)
+
+## Referências
+
+Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining:
+Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from
+Data, 6(4), 15.
+<https://doi.org/10.1145/2382577.2382579>
+
+---
+
+*Gerado a partir de `PrepareDataPredict.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

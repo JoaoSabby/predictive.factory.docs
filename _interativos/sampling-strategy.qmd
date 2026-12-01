@@ -1,0 +1,9 @@
+::: {.content-visible when-format="html"}
+```{=html}
+<iframe id="frame-sampling-strategy" class="pf-frame" src="../widgets/sampling_strategy.html" title="Sampling strategy" loading="lazy"></iframe>
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+*Componente interativo disponível na versão HTML: Sampling strategy.*
+:::

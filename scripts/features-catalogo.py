@@ -39,8 +39,8 @@ import os
 import re
 
 # Caminhos das fontes e do resultado
-FUNCOES = "sandbox/gpc.predictive.factory/Funcoes"
-DDL = "sandbox/gpc.predictive.factory/oracle/create_table_predictive_factory_ML_FEATURE_STORE.sql"
+FUNCOES = "ufrgs/gpc.predictive.factory/Funcoes"
+DDL = "ufrgs/gpc.predictive.factory/oracle/create_table_predictive_factory_ML_FEATURE_STORE.sql"
 ESTUDO = "dados/features-estudo.csv"
 SAIDA = "implementacao/_features-catalogo.qmd"
 

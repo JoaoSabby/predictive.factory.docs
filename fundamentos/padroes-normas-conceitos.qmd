@@ -221,7 +221,7 @@ As etapas de modelagem são detalhadas no capítulo Teoria e métodos (@sec-teor
 ## Padrões da documentação {#sec-padroes-documentacao}
 
 Este guia, as páginas de referência das funções e os widgets seguem uma única tipografia,
-uma única regra de nomes de funções e uma única norma de citação, tanto na versão web
+uma única regra de nomes de funções e de tabelas e uma única norma de citação, tanto na versão web
 quanto na versão em PDF.
 
 ### Tipografia {#sec-tipografia}
@@ -286,6 +286,20 @@ ObjetoDireto = "Features" | "Model" | "Pipeline" ;
 Qualificador = "XGBoost" | "HistoricalData" | "ResampleFoldsXGBoost" ;
 ```
 
+Cada percurso de Início a Fim no diagrama sintático da @fig-ebnf-funcoes corresponde a uma
+forma válida; o caminho direto do objeto ao fim representa a omissão do qualificador.
+
+```{mermaid}
+%%| label: fig-ebnf-funcoes
+%%| fig-cap: "Diagrama sintático do nome de uma função"
+flowchart LR
+  inicio((Início)) --> verbo[Verbo]
+  verbo --> objeto[Objeto direto]
+  objeto --> fim((Fim))
+  objeto --> qualificador[Qualificador]
+  qualificador --> fim
+```
+
 : Aplicação da regra no pipeline {#tbl-nomes-funcoes-exemplos tbl-colwidths="[40,60]"}
 
 | Função | Operação representada |
@@ -300,6 +314,73 @@ Quando o objeto direto é uma tabela do banco de dados ou a variável alvo, o no
 identificador em maiúsculas, separado do verbo por sublinhado, como em
 `Publish_ML_MODEL_REGISTRY`, `GenerateFeatureLineage_IM_ML_*` e `Generate_TARGET`. Variáveis
 seguem camelCase, e cada função fica em um arquivo próprio, `Funcoes/<NomeDaFuncao>.R`.
+
+### Nomes de tabelas e conexões {#sec-nomes-tabelas}
+
+As tabelas da Predictive Factory são nomeadas em maiúsculas, com os componentes separados
+por sublinhado, do mais geral ao mais específico: **domínio + escopo + objeto**. O domínio
+`ML` reúne as tabelas de Machine Learning; o escopo indica a área do processo (`MODEL`,
+`FEATURE` ou `LIBRARY`); e o objeto, a entidade guardada. A composição é análoga à dos
+princípios de nomes de elementos de dados da ISO/IEC 11179-5, em que um termo de contexto
+qualifica o termo seguinte [@iso11179p5].
+
+: Domínio, escopo e objeto das tabelas ML_* {#tbl-nomes-tabelas tbl-colwidths="[16,16,68]"}
+
+| Domínio | Escopo | Objetos |
+|:---|:---|:---|
+| `ML` | `MODEL` | `REGISTRY` (registro do modelo), `TARGET` (variável alvo), `ARTIFACT` (artefatos), `PREDICTION` (predições) |
+| `ML` | `FEATURE` | `GENERATION` (geração das features), `LINEAGE` (linhagens), `STORE` (feature store) |
+| `ML` | `LIBRARY` | `METHOD` (métodos), `ARTIFACT` (tipos de artefato) |
+
+O mesmo objeto pode aparecer em escopos diferentes: `ML_MODEL_ARTIFACT` guarda os
+artefatos de cada modelo, e `ML_LIBRARY_ARTIFACT`, o catálogo dos tipos de artefato. O
+escopo desfaz a ambiguidade.
+
+Nas consultas, o nome da tabela é precedido pelo prefixo da conexão do DuckDB, que indica
+onde a tabela está e por qual caminho é acessada.
+
+: Prefixos de conexão do DuckDB {#tbl-prefixos-conexao tbl-colwidths="[16,84]"}
+
+| Prefixo | Conexão |
+|:---|:---|
+| `im` | Banco local em memória (`:memory:`) |
+| `ora` | Oracle Database, pela extensão `oracle` |
+| `ora_bulk` | Oracle Database, pela extensão `oraduck`, para cargas em lote |
+| `dk` | Banco nativo do DuckDB, pela conexão do Quack |
+| `arrow` | Dados em Arrow, pela conexão do Quack |
+
+Duas variações completam o padrão. As tabelas de trabalho no Oracle Database In-Memory
+levam o prefixo `IM_`, seguido do domínio, da entidade e, quando houver, do conjunto
+(`TREINO` ou `PREDICAO`), como em `IM_ML_FEATURE_STORE_TREINO` e `IM_ML_RFM_PREDICAO`. As
+views levam o prefixo `VW_`, seguido da tabela de origem e de um qualificador, como em
+`VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`. O prefixo de tabela `IM_`
+(Oracle In-Memory) não se confunde com o prefixo de conexão `im` (DuckDB em memória).
+
+```text
+NomeQualificado = [Conexao, "."], NomeTabela ;
+Conexao         = "im" | "ora" | "ora_bulk" | "dk" | "arrow" ;
+NomeTabela      = Dominio, "_", Escopo, "_", Objeto ;
+Dominio         = "ML" ;
+Escopo          = "MODEL" | "FEATURE" | "LIBRARY" ;
+Objeto          = "REGISTRY" | "TARGET" | "ARTIFACT" | "PREDICTION"
+                | "GENERATION" | "LINEAGE" | "STORE" | "METHOD" ;
+TabelaTrabalho  = "IM_", Dominio, "_", Entidade, ["_", Conjunto] ;
+Conjunto        = "TREINO" | "PREDICAO" ;
+NomeView        = "VW_", NomeTabela, "_", Qualificador ;
+```
+
+```{mermaid}
+%%| label: fig-ebnf-tabelas
+%%| fig-cap: "Diagrama sintático do nome qualificado de uma tabela ML_*"
+flowchart LR
+  inicio((Início)) --> conexao[Conexão]
+  conexao --> ponto(["."])
+  ponto --> dominio[Domínio]
+  inicio --> dominio
+  dominio --> escopo[Escopo]
+  escopo --> objeto[Objeto]
+  objeto --> fim((Fim))
+```
 
 ### Citações e referências {#sec-citacoes-referencias}
 

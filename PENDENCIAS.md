@@ -47,7 +47,9 @@ ajustes, para execução posterior.
   sintaxe); dois textos truncados com `...` na cópia recebida (caminho de
   `ResolveFunctionNameConfl...` e mensagem de erro `{bo...`); função anônima em
   `purrr::walk()`; chamada solta a `tidyverse::tidyverse_packages()` no laço;
-  `DuckdbConnection()` comentada.
+  `DuckdbConnection()` comentada; chamadas a `DefineOptionsSetup()` e
+  `LoadModelRunConfig()`, cujas implementações em `ufrgs/` são `DefineOptions()` e
+  `LoadPredictiveModelRunConfig()` (apontado pelo Codex no PR #11).
 - `_targets.R` declara o pacote `rBayesianOptimization`, a revisar com a exclusão de
   `BayesianOptimization()`.
 - PDF: tabelas com conteúdo estourando as colunas; reduzir o corpo da fonte nas tabelas e

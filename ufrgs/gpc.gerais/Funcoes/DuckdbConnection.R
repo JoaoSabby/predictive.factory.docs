@@ -8,22 +8,25 @@
 #' devolve a conexão já aberta.
 #'
 #' @details
-#' A conexão principal é aberta em memória (`:memory:`), com os diretórios de extensões,
+#' A conexão principal é aberta em memória (`:memory:`), local ao processo, com os diretórios de extensões,
 #' de secrets e de spill configurados, e carrega as extensões usadas pelo departamento. Em
 #' seguida, anexa os catálogos, cujos nomes são os prefixos oficiais das tabelas nas
 #' consultas:
 #'
 #' | Prefixo | Conexão |
 #' |:---|:---|
-#' | `im` | Banco local em memória (`ATTACH ':memory:' AS im`) |
+#' | `im` | Banco em memória, como cliente do servidor Quack em `QUACK_SERVER_ADDRESS_IM` (porta 9496) |
 #' | `ora` | Oracle Database pela extensão `oracle` (secret `ORACLE_CONNECTION`) |
 #' | `ora_bulk` | Oracle Database pela extensão `oraduck`, para cargas em lote (secret `ORADUCK_CONNECTION`) |
-#' | `dk` | Banco nativo do DuckDB, como cliente do servidor Quack em `quack:localhost:9494` |
+#' | `dk` | Banco nativo do DuckDB, como cliente do servidor Quack em `QUACK_SERVER_ADDRESS_DK` (porta 9494) |
 #' | `arrow` | Banco local em memória para os dados em Arrow, trocados com o pacote `arrow` |
 #'
-#' A conexão com o Quack é exclusiva do banco nativo (`dk`). O servidor já está em execução
-#' e o token de acesso é lido da variável de ambiente `QUACK_SERVER_TOKEN`; nenhum token
-#' fica escrito no código. As credenciais do Oracle vêm de `parSys`, definido pelo
+#' Os catálogos `dk` e `im` são servidos por dois servidores Quack já em execução, um para
+#' o banco nativo e outro para o banco em memória, de modo que todos os processos do
+#' pipeline (o principal e os workers `crew`) compartilham as mesmas tabelas. Os endereços
+#' completos, com a porta, vêm das variáveis de ambiente `QUACK_SERVER_ADDRESS_DK` e
+#' `QUACK_SERVER_ADDRESS_IM`, e o token, de `QUACK_SERVER_TOKEN`; nenhum token fica escrito
+#' no código. As credenciais do Oracle vêm de `parSys`, definido pelo
 #' `.Rprofile` corporativo.
 #'
 #' A conexão é guardada na opção `duckdbConnection` e na variável global de mesmo nome.
@@ -130,36 +133,39 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
   Sys.setenv(QUERY_FARM_TELEMETRY_OPT_OUT = "1")
   
   # Extensoes duckdb
-  extensoes <- c(
-    "quack",
-    "oracle",
-    "oraduck",
-    "finetype",
-    "parquet",
-    "excel",
-    "encodings",
-    "httpfs",
-    "units",
-    "toml",
-    "stats_duck",
-    "nanoarrow",
-    "mlpack",
-    "markdown",
-    "json_schema",
-    "json",
-    "finetype",
-    "decimal_arithmetic",
-    "compression_fs",
-    "fts",
-    "yaml",
-    "infera",
-    "nanoarrow",
-    "pdf",
-    "compression_fs"
-  )
-  for(extension in extensoes){
-    DBI::dbExecute(duckdbConnection, glue::glue("LOAD {extension}"))
-  }
+  map(
+    .x = c(
+      "quack",
+      "oracle",
+      "oraduck",
+      "finetype",
+      "parquet",
+      "excel",
+      "encodings",
+      "httpfs",
+      "units",
+      "toml",
+      "stats_duck",
+      "nanoarrow",
+      "mlpack",
+      "markdown",
+      "json_schema",
+      "json",
+      "finetype",
+      "decimal_arithmetic",
+      "compression_fs",
+      "fts",
+      "yaml",
+      "infera",
+      "nanoarrow",
+      "pdf",
+      "compression_fs"
+    ),
+    .f = function(extension, duckdbConnection){
+      DBI::dbExecute(duckdbConnection, glue::glue("LOAD {extension}"))
+    },
+    duckdbConnection = duckdbConnection
+  ) |> invisible()
   
   # Conexao com Oracle com extension oraduck
   DBI::dbExecute(
@@ -200,26 +206,20 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
   )
   
   
-  # Registra o token do cliente Quack, lido do ambiente de execucao
-  DBI::dbExecute(
-    conn = duckdbConnection,
-    statement = glue::glue("
-      CREATE OR REPLACE TEMPORARY SECRET QUACK_DUCKDB (
-        TYPE quack,
-        TOKEN {DBI::dbQuoteString(duckdbConnection, Sys.getenv('QUACK_SERVER_TOKEN'))},
-        SCOPE 'quack:localhost:9494'
-      )
-    ")
-  )
+  # Token do cliente Quack, lido do ambiente de execucao
+  tokenQuack <- DBI::dbQuoteString(duckdbConnection, Sys.getenv("QUACK_SERVER_TOKEN"))
 
   # Anexa o banco nativo do DuckDB, servido pelo Quack, como dk
   DBI::dbExecute(
     conn = duckdbConnection,
-    statement = "ATTACH 'quack:localhost:9494' AS dk (TYPE quack, SECRET QUACK_DUCKDB)"
+    statement = glue::glue("ATTACH '{Sys.getenv('QUACK_SERVER_ADDRESS_DK')}' AS dk (TYPE quack, TOKEN {tokenQuack})")
   )
 
-  # Anexa o banco local em memoria como im
-  DBI::dbExecute(conn = duckdbConnection, statement = "ATTACH ':memory:' AS im")
+  # Anexa o banco em memoria, servido pelo Quack, como im
+  DBI::dbExecute(
+    conn = duckdbConnection,
+    statement = glue::glue("ATTACH '{Sys.getenv('QUACK_SERVER_ADDRESS_IM')}' AS im (TYPE quack, TOKEN {tokenQuack})")
+  )
 
   # Anexa o banco local em memoria dos dados em Arrow como arrow
   DBI::dbExecute(conn = duckdbConnection, statement = "ATTACH ':memory:' AS arrow")

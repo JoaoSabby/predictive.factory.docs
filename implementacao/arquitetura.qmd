@@ -114,7 +114,7 @@ passa por `DuckdbConnection()`, que anexa cinco catálogos à mesma conexão
 | `ora_bulk` | Oracle, extensão `oraduck` | Leitura e escrita em lote: target, feature store e deploy |
 | `arrow` | DuckDB em memória, pacote `arrow` | Troca de tabelas colunares com o R |
 | `dk` | DuckDB nativo, pelo servidor Quack | Tabelas `ML_*` persistentes, com sequences |
-| `im` | DuckDB local em memória | Publicações da execução e tabelas de modelagem |
+| `im` | DuckDB em memória, pelo servidor Quack | Publicações da execução e tabelas de modelagem |
 
 ```{mermaid}
 %%| eval: true

@@ -5,10 +5,10 @@ ajustes, para execução posterior.
 
 ## Catálogos de `DuckdbConnection()` (gpc.gerais)
 
-Aplicado em 01/12/2026: `ora`, `ora_bulk`, `dk` (cliente Quack) e `arrow`. Em aberto:
-`im` também passa a ser cliente do Quack, com o token `QUACK_SERVER_TOKEN` e o endereço
-`QUACK_SERVER_ADDRESS`; falta definir a porta (ou o servidor) do `im`, distinta da do
-`dk`, pois um `ATTACH` pelo Quack traz o catálogo padrão do servidor.
+Aplicado em 01/12/2026: `ora`, `ora_bulk`, `arrow`, e `dk` e `im` como clientes do
+Quack (endereços em `QUACK_SERVER_ADDRESS_DK`, porta 9494, e `QUACK_SERVER_ADDRESS_IM`,
+porta 9496; token em `QUACK_SERVER_TOKEN`). Em aberto: se o catálogo `arrow` deve ser
+mantido, pois os objetos do pacote `arrow` são registrados na conexão sem `ATTACH`.
 
 - `ora.<tabela>`: conexão local; o DuckDB usa a extensão `oracle`.
 - `ora_bulk.<tabela>`: conexão local; o DuckDB usa a extensão `oraduck`.
@@ -59,3 +59,8 @@ Aplicado em 01/12/2026: `ora`, `ora_bulk`, `dk` (cliente Quack) e `arrow`. Em ab
   `BayesianOptimization()`.
 - PDF: tabelas com conteúdo estourando as colunas; reduzir o corpo da fonte nas tabelas e
   permitir quebra de linha.
+
+## Regras do código R
+
+- Converter os laços `for` para a família `apply` ou `purrr`/`furrr` (`map`): 45 arquivos
+  em `ufrgs/` (`gpc.gerais` e `gpc.predictive.factory`).

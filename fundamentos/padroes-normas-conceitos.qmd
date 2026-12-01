@@ -315,6 +315,19 @@ identificador em maiúsculas, separado do verbo por sublinhado, como em
 `Publish_ML_MODEL_REGISTRY`, `GenerateFeatureLineage_IM_ML_*` e `Generate_TARGET`. Variáveis
 seguem camelCase, e cada função fica em um arquivo próprio, `Funcoes/<NomeDaFuncao>.R`.
 
+### Regras do código R {#sec-regras-codigo-r}
+
+O R é uma linguagem vetorizada, e o código do projeto é escrito dessa forma. As operações
+são aplicadas a vetores inteiros, e as iterações usam a família `apply` ou as funções
+`map` dos pacotes `purrr` e `furrr`; o comando `for`, próprio de linguagens não
+vetorizadas, não é usado.
+
+Funções anônimas podem e devem ser usadas dentro de funções, como argumento das funções de
+iteração. O que não se admite é definir uma função nomeada dentro de outra: cada função
+nomeada fica em um arquivo próprio, `Funcoes/<NomeDaFuncao>.R`, com o seu cabeçalho
+roxygen2, para que entre na referência das funções. A única exceção é o adapter de
+`TuneModel()`, exigido pela interface do pacote `rBayesianOptimization`.
+
 ### Nomes de tabelas e conexões {#sec-nomes-tabelas}
 
 As tabelas da Predictive Factory são nomeadas em maiúsculas, com os componentes separados
@@ -343,10 +356,10 @@ onde a tabela está e por qual caminho é acessada.
 
 | Prefixo | Conexão |
 |:---|:---|
-| `im` | Banco local em memória (`:memory:`) |
+| `im` | Banco em memória do DuckDB, pela conexão do Quack (porta 9496) |
 | `ora` | Oracle Database, pela extensão `oracle` |
 | `ora_bulk` | Oracle Database, pela extensão `oraduck`, para cargas em lote |
-| `dk` | Banco nativo do DuckDB, pela conexão do Quack |
+| `dk` | Banco nativo do DuckDB, pela conexão do Quack (porta 9494) |
 | `arrow` | Dados em Arrow, pela conexão do Quack |
 
 Duas variações completam o padrão. As tabelas de trabalho no Oracle Database In-Memory

@@ -103,7 +103,7 @@ Os dados atravessam quatro tecnologias: o Oracle Database, onde estão as tabela
 origem e onde as features são calculadas; o DuckDB, que mantém o espelho das tabelas
 `ML_*` e executa a preparação da modelagem; o Apache Arrow, formato colunar de troca
 entre o DuckDB e o R [@apachearrow]; e o R, que treina o XGBoost. Todo acesso ao DuckDB
-passa por `DuckdbConnection()`, que anexa cinco catálogos à mesma conexão
+passa por `DuckdbConnection()`, que anexa quatro catálogos à mesma conexão
 (@tbl-catalogos).
 
 : Catálogos anexados à conexão do DuckDB {#tbl-catalogos tbl-colwidths="[10,28,62]"}
@@ -112,7 +112,6 @@ passa por `DuckdbConnection()`, que anexa cinco catálogos à mesma conexão
 |:---:|:---|:---|
 | `ora` | Oracle, extensão `oracle` | Consultas e testes de existência no Oracle |
 | `ora_bulk` | Oracle, extensão `oraduck` | Leitura e escrita em lote: target, feature store e deploy |
-| `arrow` | DuckDB em memória, pacote `arrow` | Troca de tabelas colunares com o R |
 | `dk` | DuckDB nativo, pelo servidor Quack | Tabelas `ML_*` persistentes, com sequences |
 | `im` | DuckDB em memória, pelo servidor Quack | Publicações da execução e tabelas de modelagem |
 

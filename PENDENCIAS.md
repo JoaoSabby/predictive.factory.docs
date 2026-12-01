@@ -7,8 +7,9 @@ Atualizado em 01/12/2026.
 
 - **Catálogos de `DuckdbConnection()`:** `ora` (extensão `oracle`), `ora_bulk`
   (extensão `oraduck`), `dk` e `im` como clientes do Quack (`QUACK_SERVER_ADDRESS_DK`,
-  porta 9494, e `QUACK_SERVER_ADDRESS_IM`, porta 9496; token em `QUACK_SERVER_TOKEN`) e
-  `arrow`. Prefixos aplicados no código e no guia.
+  porta 9494, e `QUACK_SERVER_ADDRESS_IM`, porta 9496; token em `QUACK_SERVER_TOKEN`).
+  Prefixos aplicados no código e no guia; o catálogo `arrow` foi descartado, pois o Arrow
+  troca dados com o R sem `ATTACH`.
 - **Execução exclusiva:** `RunPipeline()` cria `predictive_factory.lock` na pasta
   `gpc.predictive.factory` e o remove ao final; uma segunda learning task é interrompida
   enquanto o arquivo existir.
@@ -25,25 +26,22 @@ Atualizado em 01/12/2026.
   candidatos são reavaliados nos folds do mês corrente.
 - **`_Setup.R`:** vírgula ausente em `assign()` corrigida; chamadas a `DefineOptions()`
   e `LoadPredictiveModelRunConfig()`.
+- **DDL Oracle:** `PREDICTION_CLASS` e `PREDICTION_DETAILS` com `BYTE`.
 - **PDF:** tabelas em corpo menor, com quebra de linha permitida também na primeira
   palavra de cada célula.
 
 ## Em aberto
 
-- **Catálogo `arrow`:** manter ou remover o `ATTACH ':memory:' AS arrow`; os objetos do
-  pacote `arrow` são registrados na conexão sem `ATTACH`.
-- **Origem do deploy:** `Deploy_ORACLE()` lê de `dk`, onde estão os identificadores
-  definitivos; em `im` os identificadores são provisórios. Confirmar se fica assim.
+- **Deploy:** proposta de `BuildPipelineDeploy` com `DeployDuckdb` (`im` → `dk`) e
+  `DeployOracle` (`im` → `ora_bulk`), ambos a partir de `im`; depende da atribuição dos
+  identificadores definitivos em `im` antes das duas cópias.
 - **`_Setup.R`:** dois textos truncados com `...` na cópia recebida (caminho de
   `ResolveFunctionNameConfl...` e mensagem de erro `{bo...`); chamada solta a
   `tidyverse::tidyverse_packages()` no laço de carga; `DuckdbConnection()` comentada.
 - **`BayesianOptimization()`:** não há função própria com esse nome; é a função do pacote
   `rBayesianOptimization`, chamada por `TuneModel()`, e o pacote segue em `_targets.R`.
-- **Funções sem chamadas no código:** `DeleteModelRun()`, `LoadArtifact()`,
-  `PersistArtifact()` e `RenderRoxygenToQuarto()` (as `GenerateFeatureLineage_*` são
-  chamadas pelo `tar_map`). Decidir se permanecem.
-- **DDL Oracle:** tipos revisados sem alteração; `PREDICTION_CLASS VARCHAR2(30)` e
-  `PREDICTION_DETAILS VARCHAR2(4000)` em `ML_MODEL_PREDICTION` não declaram `BYTE`, ao
-  contrário das demais colunas `VARCHAR2`.
+- **Funções sem chamadas no código:** `DeleteModelRun()` (rotina manual de exclusão) e
+  `RenderRoxygenToQuarto()` (a reescrever, sem prioridade). `LoadArtifact()` e
+  `PersistArtifact()` foram removidas.
 - **Documentação das opções:** `@eval options::as_roxygen_docs()` em `DefineOptions()`
   gera também título e descrição, que duplicam os da função.

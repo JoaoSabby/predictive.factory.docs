@@ -93,6 +93,4 @@ Publicação,BuildArtifactMetadata
 Publicação,GenerateUUIDv7
 Publicação,Publish_ML_MODEL_PREDICTION
 Publicação,Publish_ML_MODEL_ARTIFACT_LOG
-Fora do pipeline,LoadArtifact
-Fora do pipeline,PersistArtifact
 Fora do pipeline,RenderRoxygenToQuarto

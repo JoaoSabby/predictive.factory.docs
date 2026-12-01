@@ -360,7 +360,6 @@ onde a tabela está e por qual caminho é acessada.
 | `ora` | Oracle Database, pela extensão `oracle` |
 | `ora_bulk` | Oracle Database, pela extensão `oraduck`, para cargas em lote |
 | `dk` | Banco nativo do DuckDB, pela conexão do Quack (porta 9494) |
-| `arrow` | Dados em Arrow, pela conexão do Quack |
 
 Duas variações completam o padrão. As tabelas de trabalho no Oracle Database In-Memory
 levam o prefixo `IM_`, seguido do domínio, da entidade e, quando houver, do conjunto
@@ -371,7 +370,7 @@ views levam o prefixo `VW_`, seguido da tabela de origem e de um qualificador, c
 
 ```text
 NomeQualificado = [Conexao, "."], NomeTabela ;
-Conexao         = "im" | "ora" | "ora_bulk" | "dk" | "arrow" ;
+Conexao         = "im" | "ora" | "ora_bulk" | "dk" ;
 NomeTabela      = Dominio, "_", Escopo, "_", Objeto ;
 Dominio         = "ML" ;
 Escopo          = "MODEL" | "FEATURE" | "LIBRARY" ;

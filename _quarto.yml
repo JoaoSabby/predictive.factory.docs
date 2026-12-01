@@ -141,8 +141,6 @@ book:
         - referencia/funcoes/GenerateUUIDv7.qmd
         - referencia/funcoes/Publish_ML_MODEL_PREDICTION.qmd
         - referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.qmd
-        - referencia/funcoes/LoadArtifact.qmd
-        - referencia/funcoes/PersistArtifact.qmd
         - referencia/funcoes/RenderRoxygenToQuarto.qmd
         - referencia/learning-tasks/desercao/Generate_TARGET.qmd
         - referencia/learning-tasks/of_inflow/Generate_TARGET.qmd

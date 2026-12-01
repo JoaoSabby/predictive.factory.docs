@@ -4,7 +4,7 @@
 #'
 #' @description
 #' Abre, uma única vez por sessão, a conexão do DuckDB usada pelo projeto e anexa os
-#' catálogos de trabalho: `im`, `ora`, `ora_bulk`, `dk` e `arrow`. Nas chamadas seguintes,
+#' catálogos de trabalho: `im`, `ora`, `ora_bulk` e `dk`. Nas chamadas seguintes,
 #' devolve a conexão já aberta.
 #'
 #' @details
@@ -19,7 +19,6 @@
 #' | `ora` | Oracle Database pela extensão `oracle` (secret `ORACLE_CONNECTION`) |
 #' | `ora_bulk` | Oracle Database pela extensão `oraduck`, para cargas em lote (secret `ORADUCK_CONNECTION`) |
 #' | `dk` | Banco nativo do DuckDB, como cliente do servidor Quack em `QUACK_SERVER_ADDRESS_DK` (porta 9494) |
-#' | `arrow` | Banco local em memória para os dados em Arrow, trocados com o pacote `arrow` |
 #'
 #' Os catálogos `dk` e `im` são servidos por dois servidores Quack já em execução, um para
 #' o banco nativo e outro para o banco em memória, de modo que todos os processos do
@@ -220,9 +219,6 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
     conn = duckdbConnection,
     statement = glue::glue("ATTACH '{Sys.getenv('QUACK_SERVER_ADDRESS_IM')}' AS im (TYPE quack, TOKEN {tokenQuack})")
   )
-
-  # Anexa o banco local em memoria dos dados em Arrow como arrow
-  DBI::dbExecute(conn = duckdbConnection, statement = "ATTACH ':memory:' AS arrow")
 
   # Retorna o ponteiro de conexao ativo para controle de sessao
   return(invisible(duckdbConnection))

@@ -6,7 +6,7 @@ subtitle: "Disponibilizar os Resultados da Execução no Oracle Database"
 ## Uso
 
 ```r
-DeployOracle()
+DeployOracle(origem = "im", modelRegistry = NULL)
 ```
 
 ## Descrição
@@ -16,6 +16,13 @@ DeployOracle()
 Copia para o Oracle Database, pelo catálogo `ora_bulk` (extensão `oraduck`, carga em
 lote), as linhas das tabelas `ML_*` publicadas no banco em memória (`im`) durante a
 execução, já com os identificadores definitivos.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `origem` | Catálogo de origem das linhas: `"im"` (padrão) ou `"dk"`. |
+| `modelRegistry` | Inteiro com o identificador definitivo do modelo, que restringe a cópia a esse modelo e às suas gerações de features. Obrigatório quando `origem = "dk"`; com o padrão `NULL`, copia todos os identificadores da origem. |
 
 ## Detalhes
 
@@ -36,6 +43,13 @@ A verificação por identificador, com o filtro levado ao Oracle, evita varrer a
 tabelas grandes e torna a cópia idempotente: a retomada após uma falha copia apenas
 o que faltou.
 
+Na execução normal, a origem é `im` e os identificadores são todos os presentes em
+`im`. Quando um deploy foi interrompido e `im` já não guarda a execução (banco em
+memória reiniciado ou ocupado por outra execução), `RunPipeline()` completa o deploy
+a partir do banco nativo (`origem = "dk"`), restrito ao modelo informado em
+`modelRegistry` e às suas gerações de features (treino e predição), pois `dk` já
+recebeu todos os resultados em `DeployDuckdb()`.
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
@@ -53,6 +67,7 @@ Vetor de caracteres, invisível, com as tabelas que receberam linhas.
 
 ```r
 DeployOracle()
+DeployOracle(origem = "dk", modelRegistry = 42L)
 ```
 
 ## Família

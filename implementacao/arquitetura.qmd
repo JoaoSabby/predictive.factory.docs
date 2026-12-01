@@ -592,9 +592,11 @@ Duas operações completam a rotina:
   encadeamento do tuning.
 - **Falha no deploy:** as cópias para o Oracle não formam uma única transação. Se
   `DeployOracle()` falhar após registrar o modelo, uma nova chamada de `RunPipeline()`
-  com os mesmos parâmetros encontra o modelo no Oracle e, como `im` ainda guarda a
-  execução com os identificadores definitivos, chama `DeployDuckdb()` e
-  `DeployOracle()`, que copiam apenas o que falta.
+  com os mesmos parâmetros encontra o modelo no Oracle e completa o deploy: a partir de
+  `im`, quando ele ainda guarda a execução com os identificadores definitivos, ou a
+  partir de `dk`, que já recebeu todos os resultados, por
+  `DeployOracle(origem = "dk")`. Em ambos os casos, só o que falta é copiado, e os
+  artefatos de log não são publicados de novo.
 
 Além das tabelas, cada execução grava, na pasta do modelo, o store `_targets`, os
 artefatos em `artifacts/`, os registros em `logs/` (telemetria, traces e auditoria) e o

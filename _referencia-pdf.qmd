@@ -196,8 +196,15 @@ depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos o
 resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
 `RunPipeline()` verifica se `im` ainda guarda a execução com identificadores
 definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
-apenas o que falta, e `DropTables_ML_IM()`; com o deploy completo, nenhuma linha é
-copiada.
+apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
+em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
+recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
+completo, nenhuma linha é copiada.
+
+Quando a falha ocorre depois da atribuição dos identificadores e antes de o modelo
+chegar ao Oracle, a nova chamada refaz o `tar_make()` sem nodes pendentes e não
+publica de novo os artefatos de log, que já estão em `im` com o identificador
+definitivo.
 :::
 
 ::: {.callout-note}
@@ -2665,7 +2672,7 @@ DuckDB Foundation. Transaction Management.
 ### Uso
 
 ```r
-DeployOracle()
+DeployOracle(origem = "im", modelRegistry = NULL)
 ```
 
 ### Descrição
@@ -2674,6 +2681,13 @@ DeployOracle()
 Copia para o Oracle Database, pelo catálogo `ora_bulk` (extensão `oraduck`, carga em
 lote), as linhas das tabelas `ML_*` publicadas no banco em memória (`im`) durante a
 execução, já com os identificadores definitivos.
+
+### Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `origem` | Catálogo de origem das linhas: `"im"` (padrão) ou `"dk"`. |
+| `modelRegistry` | Inteiro com o identificador definitivo do modelo, que restringe a cópia a esse modelo e às suas gerações de features. Obrigatório quando `origem = "dk"`; com o padrão `NULL`, copia todos os identificadores da origem. |
 
 ### Detalhes
 
@@ -2694,6 +2708,13 @@ A verificação por identificador, com o filtro levado ao Oracle, evita varrer a
 tabelas grandes e torna a cópia idempotente: a retomada após uma falha copia apenas
 o que faltou.
 
+Na execução normal, a origem é `im` e os identificadores são todos os presentes em
+`im`. Quando um deploy foi interrompido e `im` já não guarda a execução (banco em
+memória reiniciado ou ocupado por outra execução), `RunPipeline()` completa o deploy
+a partir do banco nativo (`origem = "dk"`), restrito ao modelo informado em
+`modelRegistry` e às suas gerações de features (treino e predição), pois `dk` já
+recebeu todos os resultados em `DeployDuckdb()`.
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
@@ -2711,6 +2732,7 @@ Vetor de caracteres, invisível, com as tabelas que receberam linhas.
 
 ```r
 DeployOracle()
+DeployOracle(origem = "dk", modelRegistry = 42L)
 ```
 
 ### Família

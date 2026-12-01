@@ -78,8 +78,15 @@ depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos o
 resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
 `RunPipeline()` verifica se `im` ainda guarda a execução com identificadores
 definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
-apenas o que falta, e `DropTables_ML_IM()`; com o deploy completo, nenhuma linha é
-copiada.
+apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
+em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
+recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
+completo, nenhuma linha é copiada.
+
+Quando a falha ocorre depois da atribuição dos identificadores e antes de o modelo
+chegar ao Oracle, a nova chamada refaz o `tar_make()` sem nodes pendentes e não
+publica de novo os artefatos de log, que já estão em `im` com o identificador
+definitivo.
 :::
 
 ::: {.callout-note}

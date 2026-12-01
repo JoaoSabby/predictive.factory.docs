@@ -60,8 +60,15 @@
 #' resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
 #' `RunPipeline()` verifica se `im` ainda guarda a execução com identificadores
 #' definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
-#' apenas o que falta, e `DropTables_ML_IM()`; com o deploy completo, nenhuma linha é
-#' copiada.
+#' apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
+#' em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
+#' recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
+#' completo, nenhuma linha é copiada.
+#'
+#' Quando a falha ocorre depois da atribuição dos identificadores e antes de o modelo
+#' chegar ao Oracle, a nova chamada refaz o `tar_make()` sem nodes pendentes e não
+#' publica de novo os artefatos de log, que já estão em `im` com o identificador
+#' definitivo.
 #' :::
 #'
 #' ::: {.callout-note}
@@ -192,7 +199,7 @@ RunPipeline <- function(
   
   # Se o modelo existe no Oracle
   if(existsPredictiveModel){
-    # Completa um deploy interrompido quando im ainda guarda a execucao
+    # Completa um deploy interrompido a partir de im, quando im ainda guarda a execucao
     execucaoEmIm <- try(
       expr = DBI::dbGetQuery(
         conn = DuckdbConnection(),
@@ -204,6 +211,25 @@ RunPipeline <- function(
       DeployDuckdb()
       DeployOracle()
       DropTables_ML_IM()
+      return(invisible(TRUE))
+    }
+    # Sem a execucao em im, completa o deploy a partir de dk, que ja recebeu os resultados
+    idRegistro <- DBI::dbGetQuery(
+      conn = DuckdbConnection(),
+      statement = "
+        SELECT r.ID_ML_MODEL_REGISTRY
+        FROM dk.ML_MODEL_REGISTRY r
+        JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+        WHERE r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
+          AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
+      ",
+      params = list(
+        targetModel, dataReferencia, as.integer(predictionHorizon),
+        as.integer(summaryWindow), as.integer(landmarkWindow)
+      )
+    )$ID_ML_MODEL_REGISTRY
+    if(length(idRegistro) == 1L){
+      DeployOracle(origem = "dk", modelRegistry = idRegistro)
     }
     return(invisible(TRUE))
   }
@@ -235,8 +261,15 @@ RunPipeline <- function(
   )
 
   ## Publicacao apos o pipeline
-  # Artefatos de log da execucao
-  Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
+  # Identificadores ja atribuidos indicam retomada de um deploy interrompido
+  identificadoresAtribuidos <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "SELECT COUNT(*) AS N FROM im.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY > 0"
+  )$N > 0
+  # Artefatos de log da execucao, publicados uma unica vez
+  if(!identificadoresAtribuidos){
+    Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
+  }
   # Identificadores definitivos em im
   idsDefinitivos <- AssignIdentifiers_ML_IM()
   # Disponibilizacao no banco nativo do DuckDB

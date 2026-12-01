@@ -53,14 +53,14 @@ mantido, pois os objetos do pacote `arrow` são registrados na conexão sem `ATT
   `ResolveFunctionNameConfl...` e mensagem de erro `{bo...`); função anônima em
   `purrr::walk()`; chamada solta a `tidyverse::tidyverse_packages()` no laço;
   `DuckdbConnection()` comentada; chamadas a `DefineOptionsSetup()` e
-  `LoadModelRunConfig()`, cujas implementações em `ufrgs/` são `DefineOptions()` e
-  `LoadPredictiveModelRunConfig()` (apontado na revisão do PR #11).
+  `LoadModelRunConfig()` corrigidas para `DefineOptions()` e
+  `LoadPredictiveModelRunConfig()` em 01/12/2026.
 - `_targets.R` declara o pacote `rBayesianOptimization`, a revisar com a exclusão de
   `BayesianOptimization()`.
 - PDF: tabelas com conteúdo estourando as colunas; reduzir o corpo da fonte nas tabelas e
   permitir quebra de linha.
 
-## Regras do código R
+## Execução exclusiva
 
-- Converter os laços `for` para a família `apply` ou `purrr`/`furrr` (`map`): 45 arquivos
-  em `ufrgs/` (`gpc.gerais` e `gpc.predictive.factory`).
+- Nunca duas learning tasks ao mesmo tempo: definir o controle (proposta de arquivo
+  `.lock` na pasta `gpc.predictive.factory`, criado por `RunPipeline()`).

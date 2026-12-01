@@ -25,8 +25,8 @@
 #'     (opção `setup_compile_functions`);
 #' 1. carrega os metadados do banco (`MetadadosDatabase`) quando existem e, no servidor
 #'     de desenvolvimento (`ludu`), executa `BackupSetup()`;
-#' 1. define as opções da execução (`DefineOptionsSetup()`), carrega a configuração do
-#'     modelo (`LoadModelRunConfig()`) e fixa a semente aleatória em `42`.
+#' 1. define as opções da execução (`DefineOptions()`), carrega a configuração do
+#'     modelo (`LoadPredictiveModelRunConfig()`) e fixa a semente aleatória em `42`.
 #'
 #' Dependências externas: variável de ambiente `DirProjetos`, scripts e arquivos de
 #' configuração em `/opt/hpc` e opção `parSys` definida pelo `.Rprofile` corporativo.
@@ -231,10 +231,10 @@ if(parSys$NomeServidor == "ludu"){
 # DuckdbConnection()
 
 # Definicoes
-DefineOptionsSetup()
+DefineOptions()
 
 # Carrega configuracoes de execucao do modelo
-modelRunConfig <- LoadModelRunConfig()
+modelRunConfig <- LoadPredictiveModelRunConfig()
 
 # Fixa o Random Number Generation
 # RNGkind("L'Ecuyer-CMRG")

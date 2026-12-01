@@ -62,6 +62,18 @@
 #' `r flow_embed(flow_view_deps(DefineOptions, max_depth = 2,
 #'   show_imports = "packages", lines = FALSE), "DefineOptions_dependencias")`
 #'
+#' @section Descrição das configurações:
+#' A descrição completa de cada opção (texto, valor padrão, nome da opção e variável de
+#' ambiente) é gerada pelo pacote `options` a partir das opções registradas, pela diretiva
+#' `@eval` abaixo. É necessário executar `DefineOptions()` antes de gerar os arquivos
+#' `.md`, para que as opções estejam registradas no ambiente global.
+#'
+#' @eval options::as_roxygen_docs(
+#'   title = "Opções da Predictive Factory",
+#'   desc = options::default_options_rd_desc(),
+#'   env = .GlobalEnv
+#' )
+#'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
 #' pode mudar entre versões 0.x sem garantia de compatibilidade.

@@ -62,6 +62,13 @@ sessão ou pela variável de ambiente.
 O valor padrão de `predy_tune_threads_inner` é calculado no momento do registro, a
 partir dos valores correntes de `predy_threads_limit` e `predy_tune_num_folds`.
 
+### Descrição das configurações
+
+A descrição completa de cada opção (texto, valor padrão, nome da opção e variável de
+ambiente) é gerada pelo pacote `options` a partir das opções registradas, pela diretiva
+`@eval` abaixo. É necessário executar `DefineOptions()` antes de gerar os arquivos
+`.md`, para que as opções estejam registradas no ambiente global.
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface

@@ -5,6 +5,11 @@ ajustes, para execução posterior.
 
 ## Catálogos de `DuckdbConnection()` (gpc.gerais)
 
+Aplicado em 01/12/2026: `ora`, `ora_bulk`, `dk` (cliente Quack) e `arrow`. Em aberto:
+`im` também passa a ser cliente do Quack, com o token `QUACK_SERVER_TOKEN` e o endereço
+`QUACK_SERVER_ADDRESS`; falta definir a porta (ou o servidor) do `im`, distinta da do
+`dk`, pois um `ATTACH` pelo Quack traz o catálogo padrão do servidor.
+
 - `ora.<tabela>`: conexão local; o DuckDB usa a extensão `oracle`.
 - `ora_bulk.<tabela>`: conexão local; o DuckDB usa a extensão `oraduck`.
 - `im.<tabela>`: conexão local em memória (`':memory:'`).

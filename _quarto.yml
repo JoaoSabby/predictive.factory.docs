@@ -8,6 +8,7 @@ project:
     - estilo/fontes/
   post-render:
     - scripts/busca-offline.R
+    - scripts/icones-offline.R
 
 book:
   title: "Predictive Factory"

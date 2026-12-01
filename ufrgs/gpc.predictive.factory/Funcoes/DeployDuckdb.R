@@ -21,7 +21,14 @@
 #' | `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT`, `ML_MODEL_PREDICTION` | `ID_ML_MODEL_REGISTRY` |
 #'
 #' A verificação torna a cópia idempotente: uma geração de features reaproveitada de
-#' execução anterior não é duplicada, e a retomada após uma falha não repete linhas. Em
+#' execução anterior não é duplicada, e a retomada após uma falha não repete linhas.
+#'
+#' Antes da cópia, a lineage e a feature store de cada geração presente em `im` são
+#' removidas de `dk`. Uma geração só é recalculada quando o Oracle ainda não a tem
+#' (`CheckFeatureGenerationExists()`); se uma execução anterior a gravou em `dk` e falhou
+#' antes do Oracle, as features recalculadas substituem as de `dk`, e os dois destinos
+#' ficam com o mesmo snapshot. Gerações apenas reaproveitadas não têm linhas em `im` e
+#' não são alteradas. Em
 #' caso de erro, a transação é desfeita e as tabelas de `im` são preservadas.
 #'
 #' @section Fluxo Lógico:
@@ -37,7 +44,8 @@
 #' com `AssignIdentifiers_ML_IM()`, a `ConsolidateTables_ML()`.
 #'
 #' @section Efeitos Colaterais:
-#' - insere linhas nas tabelas `ML_*` de `dk`.
+#' - substitui a lineage e a feature store das gerações recalculadas e insere linhas nas
+#'   tabelas `ML_*` de `dk`.
 #'
 #' @returns Vetor inteiro nomeado, invisível, com o número de linhas inseridas por tabela.
 #'
@@ -60,7 +68,7 @@
 #'
 #' @importFrom DBI dbExecute dbBegin dbCommit dbRollback
 #' @importFrom glue glue
-#' @importFrom purrr imap_int
+#' @importFrom purrr imap_int walk
 #'
 #' @export
 DeployDuckdb <- function(){
@@ -81,6 +89,21 @@ DeployDuckdb <- function(){
   DBI::dbBegin(DuckdbConnection())
   transacaoConfirmada <- FALSE
   on.exit(if(!transacaoConfirmada) DBI::dbRollback(DuckdbConnection()), add = TRUE)
+
+  ## Substituicao das features regeneradas
+  # Lineage e feature store de geracoes presentes em im substituem as linhas de dk
+  purrr::walk(
+    .x = c("ML_FEATURE_LINEAGE", "ML_FEATURE_STORE"),
+    .f = function(tabela){
+      DBI::dbExecute(
+        conn = DuckdbConnection(),
+        statement = glue::glue("
+          DELETE FROM dk.{tabela}
+          WHERE ID_ML_FEATURE_GENERATION IN (SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM im.{tabela})
+        ")
+      )
+    }
+  )
 
   ## Copia de im para dk
   # Somente as linhas cujo identificador ainda nao esta em dk

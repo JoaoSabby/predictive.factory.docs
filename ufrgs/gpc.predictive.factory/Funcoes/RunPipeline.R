@@ -46,7 +46,9 @@
 #' 1. troca, em `im`, os identificadores provisórios pelos definitivos das sequences de
 #'     `dk` (`AssignIdentifiers_ML_IM()`);
 #' 1. copia `im` para o banco nativo do DuckDB (`DeployDuckdb()`) e para o Oracle
-#'     Database, por `ora_bulk` (`DeployOracle()`);
+#'     Database, por `ora_bulk` (`DeployOracle()`); em seguida, completa no Oracle, a
+#'     partir de `dk`, as linhas das gerações de features do modelo que não vieram de
+#'     `im` (gerações reaproveitadas);
 #' 1. remove as tabelas de `im` (`DropTables_ML_IM()`).
 #'
 #' As etapas posteriores ao `tar_make()` ficam fora do grafo do `targets` porque
@@ -58,8 +60,8 @@
 #' **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 #' depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
 #' resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
-#' `RunPipeline()` verifica se `im` ainda guarda a execução com identificadores
-#' definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
+#' `RunPipeline()` verifica se `im` ainda guarda esta execução (mesmo target, data de
+#' referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
 #' apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
 #' em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
 #' recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
@@ -199,17 +201,30 @@ RunPipeline <- function(
   
   # Se o modelo existe no Oracle
   if(existsPredictiveModel){
-    # Completa um deploy interrompido a partir de im, quando im ainda guarda a execucao
+    # Completa um deploy interrompido a partir de im, quando im guarda esta execucao
     execucaoEmIm <- try(
       expr = DBI::dbGetQuery(
         conn = DuckdbConnection(),
-        statement = "SELECT COUNT(*) AS N FROM im.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY > 0"
+        statement = "
+          SELECT COUNT(*) AS N
+          FROM im.ML_MODEL_REGISTRY r
+          JOIN im.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+          WHERE r.ID_ML_MODEL_REGISTRY > 0
+            AND r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
+            AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
+        ",
+        params = list(
+          targetModel, dataReferencia, as.integer(predictionHorizon),
+          as.integer(summaryWindow), as.integer(landmarkWindow)
+        )
       )$N > 0,
       silent = TRUE
     )
     if(isTRUE(execucaoEmIm)){
+      ids <- AssignIdentifiers_ML_IM()
       DeployDuckdb()
       DeployOracle()
+      DeployOracle(origem = "dk", modelRegistry = ids$modelRegistry)
       DropTables_ML_IM()
       return(invisible(TRUE))
     }
@@ -274,8 +289,10 @@ RunPipeline <- function(
   idsDefinitivos <- AssignIdentifiers_ML_IM()
   # Disponibilizacao no banco nativo do DuckDB
   DeployDuckdb()
-  # Disponibilizacao no Oracle
+  # Disponibilizacao no Oracle, a partir de im
   DeployOracle()
+  # Complemento a partir de dk: linhas de geracoes reaproveitadas ausentes no Oracle
+  DeployOracle(origem = "dk", modelRegistry = idsDefinitivos$modelRegistry)
   # Remocao das tabelas da execucao em memoria
   DropTables_ML_IM()
 

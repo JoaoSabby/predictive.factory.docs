@@ -212,7 +212,11 @@ grava em um único banco anexado; por isso, `AssignIdentifiers_ML_IM()` chama `n
 fora da transação que atualiza `im`, e cada deploy grava em um só destino. E a sequence
 avança mesmo quando a operação falha; uma falha deixa uma lacuna na numeração, sem
 efeito sobre a integridade referencial [@duckdbquack]. Os dois deploys copiam apenas as
-linhas cujo identificador ainda não está no destino, o que os torna idempotentes.
+linhas cujo identificador ainda não está no destino, o que os torna idempotentes. Duas
+regras completam o desenho: a lineage e a feature store de uma geração recalculada
+substituem as de `dk`, para que os dois destinos tenham o mesmo snapshot; e, depois do
+deploy a partir de `im`, `DeployOracle(origem = "dk")` copia para o Oracle as linhas das
+gerações reaproveitadas que ainda faltam lá.
 
 ### Reaproveitamento das features
 

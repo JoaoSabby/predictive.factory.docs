@@ -182,7 +182,9 @@ A identificação de uma execução é a combinação de `targetModel`, `dataRef
 1. troca, em `im`, os identificadores provisórios pelos definitivos das sequences de
     `dk` (`AssignIdentifiers_ML_IM()`);
 1. copia `im` para o banco nativo do DuckDB (`DeployDuckdb()`) e para o Oracle
-    Database, por `ora_bulk` (`DeployOracle()`);
+    Database, por `ora_bulk` (`DeployOracle()`); em seguida, completa no Oracle, a
+    partir de `dk`, as linhas das gerações de features do modelo que não vieram de
+    `im` (gerações reaproveitadas);
 1. remove as tabelas de `im` (`DropTables_ML_IM()`).
 
 As etapas posteriores ao `tar_make()` ficam fora do grafo do `targets` porque
@@ -194,8 +196,8 @@ após o sucesso de todos os nodes.
 **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
 resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
-`RunPipeline()` verifica se `im` ainda guarda a execução com identificadores
-definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
+`RunPipeline()` verifica se `im` ainda guarda esta execução (mesmo target, data de
+referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
 apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
 em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
 recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
@@ -2612,7 +2614,14 @@ im.<TABELA>`, apenas com as linhas cujo identificador ainda não está em `dk`:
 | `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT`, `ML_MODEL_PREDICTION` | `ID_ML_MODEL_REGISTRY` |
 
 A verificação torna a cópia idempotente: uma geração de features reaproveitada de
-execução anterior não é duplicada, e a retomada após uma falha não repete linhas. Em
+execução anterior não é duplicada, e a retomada após uma falha não repete linhas.
+
+Antes da cópia, a lineage e a feature store de cada geração presente em `im` são
+removidas de `dk`. Uma geração só é recalculada quando o Oracle ainda não a tem
+(`CheckFeatureGenerationExists()`); se uma execução anterior a gravou em `dk` e falhou
+antes do Oracle, as features recalculadas substituem as de `dk`, e os dois destinos
+ficam com o mesmo snapshot. Gerações apenas reaproveitadas não têm linhas em `im` e
+não são alteradas. Em
 caso de erro, a transação é desfeita e as tabelas de `im` são preservadas.
 
 ### Ciclo de Vida
@@ -2622,7 +2631,8 @@ com `AssignIdentifiers_ML_IM()`, a `ConsolidateTables_ML()`.
 
 ### Efeitos Colaterais
 
-- insere linhas nas tabelas `ML_*` de `dk`.
+- substitui a lineage e a feature store das gerações recalculadas e insere linhas nas
+  tabelas `ML_*` de `dk`.
 
 ### Retorno
 

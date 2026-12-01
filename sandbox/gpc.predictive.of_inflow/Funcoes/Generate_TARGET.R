@@ -25,7 +25,9 @@
 #' 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 #' 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
 #'     própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro dia
-#'     do mês, pois o evento ocorre uma única vez por cliente;
+#'     do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
+#'     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
+#'     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
 #' 1. grava `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA_TARGET`, `HORIZONTE_PREDITIVO`, `TARGET`
 #'     e `EVENT_DATE` com `DbCreateTableMemoryFromQuery()`.
 #'
@@ -134,8 +136,7 @@ Generate_TARGET <- function(
       SEQUENCIA_CLIENTE = DbCastTo_SEQUENCIA_CLIENTE(),
       DATA_REFERENCIA_TARGET = DbCastToDate(),
       HORIZONTE_PREDITIVO = DbCastToInteger(2L),
-      TARGET = DbCastToLogical(),
-      EVENT_DATE = DbCastToDate()
+      TARGET = DbCastToLogical()
     ) |>
     DbCreateTableMemoryFromQuery(nomeTabela)
 

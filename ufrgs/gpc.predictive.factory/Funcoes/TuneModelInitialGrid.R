@@ -25,8 +25,10 @@
 #'
 #' Os candidatos são convertidos para as escalas de `TuneModelBoundsXGBoost()`
 #' (\eqn{u_1 = \log_{10}\eta}, \eqn{u_2 = \log_2 w}, \eqn{u_3 = \log(1 + \gamma)},
-#' \eqn{u_4 = \log_2\lambda}) e a coluna `Value` recebe o escore já observado. Os
-#' pontos fora dos limites atuais são descartados.
+#' \eqn{u_4 = \log_2\lambda}). O escore observado no mês anterior não é repassado:
+#' sem a coluna `Value`, `BayesianOptimization()` avalia cada candidato herdado nos folds
+#' do mês corrente, e os escores de meses diferentes não se misturam. Os pontos fora dos
+#' limites atuais são descartados.
 #'
 #' Encadeamento mensal: a execução de cada mês herda a busca do mês anterior. Com grade
 #' inicial, `TuneModel()` dispensa pontos aleatórios e concentra o orçamento em
@@ -51,7 +53,7 @@
 #' @param summaryWindow Inteiro com a summary window, em meses.
 #' @param landmarkWindow Inteiro com a landmark window, em meses.
 #'
-#' @returns Data frame com as colunas de `TuneModelBoundsXGBoost()` e `Value`, ou `NULL`
+#' @returns Data frame com as colunas de `TuneModelBoundsXGBoost()`, ou `NULL`
 #'   quando não há histórico.
 #'
 #' @family Hyperparameter Tuning
@@ -93,8 +95,7 @@ TuneModelInitialGrid <- function(
         log2(MIN_CHILD_WEIGHT) AS min_child_weight_log2,
         ln(1 + GAMMA) AS min_split_loss_log1p,
         SUBSAMPLE AS subsample,
-        log2(LAMBDA) AS reg_lambda_log2,
-        SCORE AS Value
+        log2(LAMBDA) AS reg_lambda_log2
       FROM dk.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC
       WHERE TARGET_MODEL = ? AND PREDICTION_HORIZON = ? AND SUMMARY_WINDOW = ?
         AND LANDMARK_WINDOW = ? AND DATA_REFERENCIA = ?
@@ -112,7 +113,7 @@ TuneModelInitialGrid <- function(
   for(parametro in names(limites)){
     dentro <- dentro & candidatos[[parametro]] >= min(limites[[parametro]]) & candidatos[[parametro]] <= max(limites[[parametro]])
   }
-  candidatos <- candidatos[dentro, c(names(limites), "Value"), drop = FALSE]
+  candidatos <- candidatos[dentro, names(limites), drop = FALSE]
   if(nrow(candidatos) == 0L){
     return(NULL)
   }

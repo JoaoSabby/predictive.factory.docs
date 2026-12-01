@@ -309,7 +309,7 @@
 
 "deploy": >-
   Na Predictive Factory, disponibilização dos resultados de uma execução no Oracle
-  Database, feita por `Deploy_ORACLE()` após a consolidação no DuckDB físico. Ver
+  Database, feita por `Deploy_ORACLE()` após a consolidação no DuckDB nativo. Ver
   @sec-fluxo-dados.
 
 "bind variable": >-

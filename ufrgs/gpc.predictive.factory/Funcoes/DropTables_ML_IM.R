@@ -14,7 +14,7 @@
 #' @details
 #' É a última etapa de `RunPipeline()`, executada somente após `Deploy_ORACLE()`.
 #' Quando a execução falha antes dessa etapa, as tabelas permanecem em `im` para
-#' diagnóstico e são recriadas por `InitializeTables_ML()` na execução seguinte.
+#' diagnóstico e são recriadas por `CreateMemoryTables()` na execução seguinte.
 #'
 #' As tabelas são listadas em `duckdb_tables()` filtrando `database_name = 'im'`.
 #'
@@ -28,7 +28,7 @@
 #'
 #' @family Fluxo de Dados
 #'
-#' @seealso \code{\link{InitializeTables_ML}}, \code{\link{RunPipeline}}
+#' @seealso \code{\link{CreateMemoryTables}}, \code{\link{RunPipeline}}
 #'
 #' @references
 #' DuckDB. DROP Statement.

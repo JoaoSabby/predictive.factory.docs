@@ -1,23 +1,29 @@
 /*
-#' @title DDL do espelho DuckDB da tabela ML_FEATURE_STORE
+#' @title Criação das tabelas ML_* da Predictive Factory no DuckDB
 #'
 #' @description
-#' Cria no DuckDB físico (catálogo `dk`) a tabela `ML_FEATURE_STORE`, espelho da tabela do
-#' Oracle Database com os mesmos nomes de colunas e restrições. É executado por
-#' `InitializeTables_ML()` quando a tabela ainda não existe em `dk`.
+#' Cria, no banco nativo do DuckDB 2.0.1 (catálogo `dk`), as sequences, as nove tabelas
+#' `ML_*` e a view do histórico de tuning, espelho das tabelas do Oracle Database criadas
+#' por `oracle_predictive_factory_create_tables_ML.sql`.
 #'
 #' @details
-#' Gerado a partir do DDL Oracle (`gpc.predictive.factory/oracle`) com as seguintes
-#' conversões: `NUMBER(p)` para `INTEGER` ou `BIGINT`, `NUMBER(p,s)` para
-#' `DECIMAL(p,s)`, `VARCHAR2` e `CLOB` para `VARCHAR`, `DATE` para `DATE` e `BLOB`
-#' para `BLOB`. As restrições declaradas por `ALTER TABLE` no Oracle entram no
-#' próprio `CREATE TABLE`, pois o DuckDB não aceita a inclusão posterior.
-#' `TRUNC(x, 'MM')` vira `date_trunc('month', x)`, `REGEXP_LIKE` vira
-#' `regexp_matches` e `IS JSON` vira `json_valid(decode(x))`. As chaves
-#' estrangeiras para tabelas fora do prefixo `ML_` não são criadas, pois essas
-#' tabelas não existem no DuckDB; no Oracle elas são `RELY DISABLE NOVALIDATE`.
+#' É executado uma única vez, com o catálogo `dk` anexado. As tabelas seguem a ordem das
+#' chaves estrangeiras. Os tipos do Oracle são convertidos assim: `NUMBER(p)` para
+#' `INTEGER` ou `BIGINT`, `NUMBER(p,s)` para `DECIMAL(p,s)`, `VARCHAR2` e `CLOB` para
+#' `VARCHAR`, `DATE` para `DATE` e `BLOB` para `BLOB`. As restrições declaradas por
+#' `ALTER TABLE` no Oracle entram no próprio `CREATE TABLE`, pois o DuckDB não aceita a
+#' inclusão posterior; `TRUNC(x, 'MM')` vira `date_trunc('month', x)`, `REGEXP_LIKE` vira
+#' `regexp_matches` e `IS JSON` vira `json_valid(decode(x))`. As chaves estrangeiras para
+#' tabelas fora do prefixo `ML_` não são criadas, pois essas tabelas não existem no
+#' DuckDB.
 #'
-#' Placeholders: `{{catalog}}` (catálogo de destino).
+#' As tabelas de biblioteca (`ML_LIBRARY_METHOD` e `ML_LIBRARY_ARTIFACT`) recebem, ao
+#' final, os registros carregados no Oracle pelo seu script de criação; por isso, o
+#' script é executado em uma conexão aberta por `DuckdbConnection()`, com o catálogo `ora`
+#' anexado. As demais tabelas nascem vazias.
+#'
+#' As sequences dos identificadores de `ML_FEATURE_GENERATION` e `ML_MODEL_REGISTRY`
+#' começam em 1, pois as tabelas nascem vazias no Oracle e no DuckDB.
 #'
 #' @references
 #' DuckDB. CREATE TABLE Statement.
@@ -31,8 +37,86 @@
 #' @author
 #' {{< include /docs/authors.qmd >}}
 */
+
+-- ======================================================================================
+-- ML_LIBRARY_METHOD
+-- ======================================================================================
 -- Tabela espelho do Oracle
-CREATE TABLE IF NOT EXISTS {{catalog}}.ML_FEATURE_STORE (
+CREATE TABLE IF NOT EXISTS dk.ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD                     INTEGER        NOT NULL,
+  METHOD_NAME                              VARCHAR        NOT NULL,
+  METHOD_LITERATURE                        VARCHAR        NOT NULL,
+  METHOD_STAGE                             VARCHAR        NOT NULL,
+  METHOD_DESCRIPTION                       VARCHAR        NOT NULL,
+  CONSTRAINT PK_ML_LIBRARY_METHOD PRIMARY KEY (ID_ML_LIBRARY_METHOD),
+  CONSTRAINT UK_ML_LIBRARY_METHOD_NAME UNIQUE (METHOD_NAME),
+  CONSTRAINT CK_ML_LIBRARY_METHOD_STAGE CHECK ( METHOD_STAGE IN ( 'EXTENSIBLE', 'BACKLOG', 'RESEARCH', 'DEVELOPMENT', 'BUILT_IN', 'DEPRECATED', 'RETIRED' ) )
+);
+
+-- ======================================================================================
+-- ML_LIBRARY_ARTIFACT
+-- ======================================================================================
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS dk.ML_LIBRARY_ARTIFACT (
+  ID_ML_LIBRARY_ARTIFACT                   INTEGER        NOT NULL,
+  ARTIFACT_OBJECT                          VARCHAR        NOT NULL,
+  ARTIFACT_DOMAIN                          VARCHAR        NOT NULL,
+  ARTIFACT_FORMAT                          VARCHAR        NOT NULL,
+  ARTIFACT_TYPE                            VARCHAR        NOT NULL,
+  ARTIFACT_STORAGE                         VARCHAR        NOT NULL,
+  ARTIFACT_CONTRACT                        BLOB           NOT NULL,
+  CONSTRAINT PK_ML_LIBRARY_ARTIFACT PRIMARY KEY (ID_ML_LIBRARY_ARTIFACT),
+  CONSTRAINT UK_ML_LIBRARY_ARTIFACT_OBJECT UNIQUE (ARTIFACT_OBJECT),
+  CONSTRAINT CK_ML_LIBRARY_ARTIFACT_OBJECT CHECK ( regexp_matches(ARTIFACT_OBJECT, '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$') ),
+  CONSTRAINT CK_ML_LIBRARY_ARTIFACT_DOMAIN CHECK ( ARTIFACT_DOMAIN IN ( 'DATA', 'FEATURE', 'MODEL', 'EXPLAIN', 'AUDIT', 'DECISION' ) ),
+  CONSTRAINT CK_ML_LIBRARY_ARTIFACT_FORMAT CHECK ( ARTIFACT_FORMAT IN ( 'BINARY', 'HTML', 'JPEG', 'JSON', 'LATEX', 'MARKDOWN', 'ONNX', 'PARQUET', 'PDF', 'PNG', 'QS2', 'RDS', 'SQL', 'TEXT', 'TOML', 'YAML', 'ZIP' ) ),
+  CONSTRAINT CK_ML_LIBRARY_ARTIFACT_TYPE CHECK ( ARTIFACT_TYPE IN ( 'ARCHIVE', 'MATRIX', 'MODEL', 'MAPPING', 'TABLE', 'REPORT', 'SCRIPT', 'SCHEMA', 'GRAPH', 'DOCUMENT', 'LOG' ) ),
+  CONSTRAINT CK_ML_LIBRARY_ARTIFACT_STORAGE CHECK ( ARTIFACT_STORAGE IN ('TEXT', 'JSON', 'RAW', 'RAW_COMPRESS') ),
+  CONSTRAINT CK_ML_LIBRARY_ARTIFACT_CONTRACT CHECK ( json_valid(decode(ARTIFACT_CONTRACT)) )
+);
+
+-- ======================================================================================
+-- ML_FEATURE_GENERATION
+-- ======================================================================================
+-- Sequence do identificador, iniciada em 1
+CREATE SEQUENCE IF NOT EXISTS dk.SEQ_ML_FEATURE_GENERATION START 1;
+
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_GENERATION (
+  ID_ML_FEATURE_GENERATION                 INTEGER        DEFAULT nextval('dk.SEQ_ML_FEATURE_GENERATION') NOT NULL,
+  DATA_REFERENCIA                          DATE           NOT NULL,
+  LANDMARK_WINDOW                          INTEGER        NOT NULL,
+  SUMMARY_WINDOW                           INTEGER        NOT NULL,
+  LINEAGE_CONTRACT                         BLOB           ,
+  CONSTRAINT PK_ML_FEATURE_GENERATION PRIMARY KEY (ID_ML_FEATURE_GENERATION),
+  CONSTRAINT CK_ML_FEATURE_GENERATION_DATA_REFERENCIA CHECK ( DATA_REFERENCIA = date_trunc('month', DATA_REFERENCIA)::DATE ),
+  CONSTRAINT CK_ML_FEATURE_GENERATION_LANDMARK_WINDOW CHECK ( LANDMARK_WINDOW BETWEEN 1 AND 120 ),
+  CONSTRAINT CK_ML_FEATURE_GENERATION_WINDOWS CHECK ( SUMMARY_WINDOW <= LANDMARK_WINDOW ),
+  CONSTRAINT CK_ML_FEATURE_GENERATION_LINEAGE_CONTRACT CHECK ( json_valid(decode(LINEAGE_CONTRACT)) )
+);
+
+-- ======================================================================================
+-- ML_FEATURE_LINEAGE
+-- ======================================================================================
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_LINEAGE (
+  ID_ML_FEATURE_GENERATION                 INTEGER        NOT NULL,
+  LINEAGE_NAME                             VARCHAR        NOT NULL,
+  DATA_REFERENCIA                          DATE           NOT NULL,
+  LINEAGE_CONTRACT                         BLOB           NOT NULL,
+  LINEAGE_CONTENT                          BLOB           NOT NULL,
+  CONSTRAINT PK_ML_FEATURE_LINEAGE PRIMARY KEY ( ID_ML_FEATURE_GENERATION, LINEAGE_NAME ),
+  CONSTRAINT FK_ML_FEATURE_LINEAGE_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION) REFERENCES dk.ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION),
+  CONSTRAINT CK_ML_FEATURE_LINEAGE_NAME CHECK ( regexp_matches(LINEAGE_NAME, '^[a-zA-Z][a-zA-Z0-9_\.]*([_][a-zA-Z0-9_\.]+)*$') ),
+  CONSTRAINT CK_ML_FEATURE_LINEAGE_CONTRACT CHECK ( json_valid(decode(LINEAGE_CONTRACT)) ),
+  CONSTRAINT CK_ML_FEATURE_LINEAGE_CONTENT CHECK ( json_valid(decode(LINEAGE_CONTENT)) )
+);
+
+-- ======================================================================================
+-- ML_FEATURE_STORE
+-- ======================================================================================
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_STORE (
   ID_ML_FEATURE_GENERATION                 INTEGER        NOT NULL,
   DATA_REFERENCIA                          DATE           NOT NULL,
   SEQUENCIA_CLIENTE                        INTEGER        NOT NULL,
@@ -252,3 +336,149 @@ CREATE TABLE IF NOT EXISTS {{catalog}}.ML_FEATURE_STORE (
   CONSTRAINT CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACREDITORELATIVA CHECK ( "VeqFreqMensalAcumuladaCreditoRelativa" >= 0 ),
   CONSTRAINT CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADARELATIVA CHECK ( "VeqFreqMensalAcumuladaRelativa" >= 0 )
 );
+
+-- ======================================================================================
+-- ML_MODEL_REGISTRY
+-- ======================================================================================
+-- Sequence do identificador, iniciada em 1
+CREATE SEQUENCE IF NOT EXISTS dk.SEQ_ML_MODEL_REGISTRY START 1;
+
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS dk.ML_MODEL_REGISTRY (
+  ID_ML_MODEL_REGISTRY                     INTEGER        DEFAULT nextval('dk.SEQ_ML_MODEL_REGISTRY') NOT NULL,
+  DATA_REFERENCIA                          DATE           NOT NULL,
+  ID_ML_FEATURE_GENERATION                 INTEGER        NOT NULL,
+  PREDICTION_HORIZON                       INTEGER        NOT NULL,
+  TARGET_MODEL                             VARCHAR        NOT NULL,
+  ORCHESTRATOR                             VARCHAR        NOT NULL,
+  RUNTIME_LANGUAGE                         VARCHAR        NOT NULL,
+  CREATED_AT                               TIMESTAMP      DEFAULT current_timestamp NOT NULL,
+  CONSTRAINT PK_ML_MODEL_REGISTRY PRIMARY KEY (ID_ML_MODEL_REGISTRY),
+  CONSTRAINT FK_ML_MODEL_REGISTRY_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION) REFERENCES dk.ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION),
+  CONSTRAINT CK_ML_MODEL_REGISTRY_PREDICTION_HORIZON CHECK ( PREDICTION_HORIZON BETWEEN 1 AND 60 ),
+  CONSTRAINT CK_ML_MODEL_REGISTRY_DATA_REFERENCIA CHECK ( DATA_REFERENCIA = date_trunc('month', DATA_REFERENCIA)::DATE ),
+  CONSTRAINT CK_ML_MODEL_REGISTRY_TARGET_MODEL CHECK ( regexp_matches(TARGET_MODEL, '^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$') ),
+  CONSTRAINT CK_ML_MODEL_REGISTRY_ORCHESTRATOR CHECK ( ORCHESTRATOR IN ('TARGETS', 'HAMILTON') ),
+  CONSTRAINT CK_ML_MODEL_REGISTRY_RUNTIME_LANGUAGE CHECK ( RUNTIME_LANGUAGE IN ('JULIA', 'MOJO', 'PYTHON', 'R') )
+);
+
+-- ======================================================================================
+-- ML_MODEL_ARTIFACT
+-- ======================================================================================
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS dk.ML_MODEL_ARTIFACT (
+  ID_ML_MODEL_REGISTRY                     INTEGER        NOT NULL,
+  ID_ML_LIBRARY_ARTIFACT                   INTEGER        NOT NULL,
+  CONTENT_HASH256                          VARCHAR        NOT NULL,
+  CONTENT_METADATA                         BLOB           NOT NULL,
+  CONTENT_TEXT                             BLOB           ,
+  CONTENT_JSON                             BLOB           ,
+  CONTENT_RAW                              BLOB           ,
+  CONTENT_RAW_COMPRESS                     BLOB           ,
+  CONSTRAINT PK_ML_MODEL_ARTIFACT PRIMARY KEY (ID_ML_MODEL_REGISTRY, ID_ML_LIBRARY_ARTIFACT),
+  CONSTRAINT FK_ML_MODEL_ARTIFACT_ML_MODEL_REGISTRY FOREIGN KEY (ID_ML_MODEL_REGISTRY) REFERENCES dk.ML_MODEL_REGISTRY (ID_ML_MODEL_REGISTRY),
+  CONSTRAINT FK_ML_MODEL_ARTIFACT_ML_LIBRARY_ARTIFACT FOREIGN KEY (ID_ML_LIBRARY_ARTIFACT) REFERENCES dk.ML_LIBRARY_ARTIFACT (ID_ML_LIBRARY_ARTIFACT),
+  CONSTRAINT CK_ML_MODEL_ARTIFACT_CONTENT_HASH256 CHECK ( regexp_matches(CONTENT_HASH256, '^[0-9a-f]{64}$') ),
+  CONSTRAINT CK_ML_MODEL_ARTIFACT_CONTENT CHECK ( (CASE WHEN CONTENT_TEXT IS NOT NULL THEN 1 ELSE 0 END) + (CASE WHEN CONTENT_JSON IS NOT NULL THEN 1 ELSE 0 END) + (CASE WHEN CONTENT_RAW IS NOT NULL THEN 1 ELSE 0 END) + (CASE WHEN CONTENT_RAW_COMPRESS IS NOT NULL THEN 1 ELSE 0 END) = 1 ),
+  CONSTRAINT CK_ML_MODEL_ARTIFACT_CONTENT_METADATA CHECK ( json_valid(decode(CONTENT_METADATA)) ),
+  CONSTRAINT CK_ML_MODEL_ARTIFACT_CONTENT_JSON CHECK ( json_valid(decode(CONTENT_JSON)) )
+);
+
+-- ======================================================================================
+-- ML_MODEL_TARGET
+-- ======================================================================================
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS dk.ML_MODEL_TARGET (
+  ID_ML_MODEL_REGISTRY                     INTEGER        NOT NULL,
+  ID_ML_FEATURE_GENERATION                 INTEGER        NOT NULL,
+  DATA_REFERENCIA                          DATE           NOT NULL,
+  SEQUENCIA_CLIENTE                        INTEGER        NOT NULL,
+  EVENT_DATE                               DATE           NOT NULL,
+  RESAMPLE_SPLIT                           VARCHAR        NOT NULL,
+  RESAMPLE_WEIGHT                          DECIMAL(8,4)   DEFAULT 1.0 NOT NULL,
+  TARGET_VALUE                             DECIMAL(18,6)  DEFAULT 0 NOT NULL,
+  TARGET_CLASS                             VARCHAR        ,
+  CONSTRAINT PK_ML_MODEL_TARGET PRIMARY KEY (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, SEQUENCIA_CLIENTE),
+  CONSTRAINT FK_ML_MODEL_TARGET_ID_ML_MODEL_REGISTRY FOREIGN KEY (ID_ML_MODEL_REGISTRY) REFERENCES dk.ML_MODEL_REGISTRY (ID_ML_MODEL_REGISTRY),
+  CONSTRAINT FK_ML_MODEL_TARGET_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION) REFERENCES dk.ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION),
+  CONSTRAINT CK_ML_MODEL_TARGET_EVENT_DATE CHECK ( EVENT_DATE = date_trunc('month', EVENT_DATE)::DATE AND EVENT_DATE <= DATA_REFERENCIA ),
+  CONSTRAINT CK_ML_MODEL_TARGET_RESAMPLE_SPLIT CHECK ( RESAMPLE_SPLIT IN ('TRAIN', 'VALID', 'TEST') ),
+  CONSTRAINT CK_ML_MODEL_TARGET_RESAMPLE_WEIGHT CHECK ( RESAMPLE_WEIGHT > 0 ),
+  CONSTRAINT CK_ML_MODEL_TARGET_CLASS CHECK ( regexp_matches(TARGET_CLASS, '^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$') )
+);
+
+-- ======================================================================================
+-- ML_MODEL_PREDICTION
+-- ======================================================================================
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS dk.ML_MODEL_PREDICTION (
+  ID_ML_MODEL_REGISTRY                     INTEGER        NOT NULL,
+  ID_ML_FEATURE_GENERATION                 INTEGER        NOT NULL,
+  DATA_REFERENCIA                          DATE           NOT NULL,
+  SEQUENCIA_CLIENTE                        INTEGER        NOT NULL,
+  PREDICTION_VALUE                         DECIMAL(18,6)  NOT NULL,
+  PREDICTION_CLASS                         VARCHAR        ,
+  PREDICTION_DETAILS                       VARCHAR        ,
+  CONSTRAINT PK_ML_MODEL_PREDICTION PRIMARY KEY (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, SEQUENCIA_CLIENTE),
+  CONSTRAINT FK_ML_MODEL_PREDICTION_ID_ML_MODEL_REGISTRY FOREIGN KEY (ID_ML_MODEL_REGISTRY) REFERENCES dk.ML_MODEL_REGISTRY (ID_ML_MODEL_REGISTRY),
+  CONSTRAINT FK_ML_MODEL_PREDICTION_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION) REFERENCES dk.ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION),
+  CONSTRAINT CK_ML_MODEL_PREDICTION_DATA_REFERENCIA CHECK ( DATA_REFERENCIA = date_trunc('month', DATA_REFERENCIA)::DATE ),
+  CONSTRAINT CK_ML_MODEL_PREDICTION_CLASS CHECK ( regexp_matches(PREDICTION_CLASS, '^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$') ),
+  CONSTRAINT CK_ML_MODEL_PREDICTION_DETAILS CHECK ( json_valid(PREDICTION_DETAILS))
+);
+
+-- ======================================================================================
+-- VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC
+-- ======================================================================================
+-- Candidatos do tuning em colunas, com o contexto do modelo
+CREATE OR REPLACE VIEW dk.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC AS
+WITH artefato AS (
+  -- Artefato de tuning de cada modelo, com o JSON decodificado
+  SELECT a.ID_ML_MODEL_REGISTRY,
+         decode(a.CONTENT_JSON)::JSON AS conteudo
+    FROM dk.ML_MODEL_ARTIFACT a
+    JOIN dk.ML_LIBRARY_ARTIFACT l
+      ON l.ID_ML_LIBRARY_ARTIFACT = a.ID_ML_LIBRARY_ARTIFACT
+   WHERE l.ARTIFACT_OBJECT = 'TUNE_MODEL_XGBOOST_BINARY_LOGISTIC'
+),
+candidato AS (
+  -- Um registro por candidato avaliado
+  SELECT ID_ML_MODEL_REGISTRY,
+         unnest(json_extract(conteudo, '$.candidates[*]')) AS c
+    FROM artefato
+)
+SELECT r.ID_ML_MODEL_REGISTRY,
+       r.DATA_REFERENCIA,
+       r.TARGET_MODEL,
+       r.PREDICTION_HORIZON,
+       g.LANDMARK_WINDOW,
+       g.SUMMARY_WINDOW,
+       CAST(k.c->>'candidate_id'      AS INTEGER) AS CANDIDATE_ID,
+       CAST(k.c->>'eta'               AS DOUBLE)  AS ETA,
+       CAST(k.c->>'max_depth'         AS INTEGER) AS MAX_DEPTH,
+       CAST(k.c->>'min_child_weight'  AS DOUBLE)  AS MIN_CHILD_WEIGHT,
+       CAST(k.c->>'subsample'         AS DOUBLE)  AS SUBSAMPLE,
+       CAST(k.c->>'colsample_bytree'  AS DOUBLE)  AS COLSAMPLE_BYTREE,
+       CAST(k.c->>'gamma'             AS DOUBLE)  AS GAMMA,
+       CAST(k.c->>'lambda'            AS DOUBLE)  AS LAMBDA,
+       CAST(k.c->>'alpha'             AS DOUBLE)  AS ALPHA,
+       CAST(k.c->>'max_delta_step'    AS DOUBLE)  AS MAX_DELTA_STEP,
+       CAST(k.c->>'scale_pos_weight'  AS DOUBLE)  AS SCALE_POS_WEIGHT,
+       CAST(k.c->>'nrounds'           AS INTEGER) AS NROUNDS,
+       CAST(k.c->>'score'             AS DOUBLE)  AS SCORE
+  FROM candidato k
+  JOIN dk.ML_MODEL_REGISTRY r
+    ON r.ID_ML_MODEL_REGISTRY = k.ID_ML_MODEL_REGISTRY
+  JOIN dk.ML_FEATURE_GENERATION g
+    ON g.ID_ML_FEATURE_GENERATION = r.ID_ML_FEATURE_GENERATION;
+
+-- ======================================================================================
+-- Carga das tabelas de biblioteca a partir do Oracle
+-- ======================================================================================
+-- Metodos da biblioteca
+INSERT INTO dk.ML_LIBRARY_METHOD BY NAME SELECT * FROM ora.ML_LIBRARY_METHOD;
+
+-- Tipos de artefato da biblioteca
+INSERT INTO dk.ML_LIBRARY_ARTIFACT BY NAME SELECT * FROM ora.ML_LIBRARY_ARTIFACT;
+
+-- Fim

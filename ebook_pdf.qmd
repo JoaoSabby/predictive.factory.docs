@@ -77,6 +77,10 @@ format:
         \titlehead{\centering\includegraphics[width=4cm]{images/logo-banrisul-ufrgs.png}}
         \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\footnotesize}
         \setlength{\emergencystretch}{3em}
+        % Tabelas: corpo menor e quebra de linha permitida tambem na primeira palavra da celula
+        \usepackage{etoolbox}
+        \AtBeginEnvironment{longtable}{\footnotesize\sloppy\setlength{\parskip}{0pt}}
+        \renewcommand{\arraybackslash}{\let\\\tabularnewline\leavevmode\nobreak\hspace{0pt}}
 ---
 
 <!-- Ordem dos capitulos no PDF. Os componentes interativos ficam apenas no site. -->

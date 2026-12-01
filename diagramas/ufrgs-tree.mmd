@@ -9,13 +9,12 @@ treeView-beta
         gpc.templates/ ## SQL parametrizado (.sql.template)
             ctas_create_table_inmemory_as_select.sql.template
             query_execution_plan.sql.template ## e mais 7 scripts de auditoria
-            ddl_duckdb_ML_MODEL_REGISTRY.sql.template ## e mais 8 DDL DuckDB
-            ddl_duckdb_VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC.sql.template
         gpc.predictive.factory/ ## Predictive Factory
             _Setup.R ## ambiente, pacotes e funções
             _targets.R ## orquestrador do targets
             Funcoes/ ## uma função por arquivo, com roxygen
-            oracle/ ## DDL das tabelas ML_*
+            oracle/ ## DDL das tabelas ML_* no Oracle (script único)
+            duckdb/ ## DDL em dk e criação das tabelas em im
             sources/ ## meta-contrato e contratos de artefatos
         gpc.predictive.of_inflow/ ## learning task
             _Main.R

@@ -132,7 +132,7 @@
 #'   função.
 #' @param featureGenerationProcessed Lógico devolvido por
 #'   `CheckFeatureGenerationExists()`. Quando `TRUE`, a função retorna o nome da tabela
-#'   sem executar, pois a feature store do contexto é lida do DuckDB físico por
+#'   sem executar, pois a feature store do contexto é lida do DuckDB nativo por
 #'   `Publish_ML_FEATURE_STORE()` (padrão: `FALSE`).
 #'
 #' @returns Vetor de caracteres de comprimento 1, invisível, com o nome da tabela

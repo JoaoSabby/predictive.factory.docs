@@ -22,7 +22,7 @@ pelas tabelas de modelagem (`HISTORICAL_DATA`, `DATA_MODEL`, `SPLIT_SET`,
 
 É a última etapa de `RunPipeline()`, executada somente após `Deploy_ORACLE()`.
 Quando a execução falha antes dessa etapa, as tabelas permanecem em `im` para
-diagnóstico e são recriadas por `InitializeTables_ML()` na execução seguinte.
+diagnóstico e são recriadas por `CreateMemoryTables()` na execução seguinte.
 
 As tabelas são listadas em `duckdb_tables()` filtrando `database_name = 'im'`.
 
@@ -50,13 +50,13 @@ DropTables_ML_IM()
 
 - [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
 - [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
 - [DeleteModelRun](DeleteModelRun.qmd)
 - [Deploy_ORACLE](Deploy_ORACLE.qmd)
-- [InitializeTables_ML](InitializeTables_ML.qmd)
 
 ## Ver também
 
-- [InitializeTables_ML](InitializeTables_ML.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
 - [RunPipeline](RunPipeline.qmd)
 
 ## Referências

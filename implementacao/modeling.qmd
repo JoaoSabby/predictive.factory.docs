@@ -196,7 +196,9 @@ Cada execução grava todos os candidatos avaliados no artefato
 modelo (`TARGET_MODEL`, `PREDICTION_HORIZON`, `SUMMARY_WINDOW` e `LANDMARK_WINDOW`),
 `TuneModelInitialGrid()` lê esses candidatos pela view
 `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` e os entrega à otimização como
-grade inicial. A busca de cada mês parte do conhecimento acumulado nos meses anteriores
+grade inicial, sem os escores: cada candidato herdado é avaliado de novo nos folds do mês
+corrente, pois os dados de treino mudam a cada mês e escores de meses diferentes não são
+comparáveis. A busca de cada mês parte das regiões promissoras dos meses anteriores
 [@feurer2015], e o orçamento é concentrado em iterações guiadas (@tbl-orcamento).
 
 : Orçamento da Bayesian optimization {#tbl-orcamento tbl-colwidths="[50,25,25]"}

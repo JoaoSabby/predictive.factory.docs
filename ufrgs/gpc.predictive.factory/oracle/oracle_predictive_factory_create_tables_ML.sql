@@ -1,4 +1,330 @@
 /*
+#' @title Criação das tabelas ML_* da Predictive Factory no Oracle Database
+#'
+#' @description
+#' Cria, no schema do Oracle Database 19c (19.32 EE), as nove tabelas `ML_*` da
+#' Predictive Factory, na ordem das chaves estrangeiras. É o script único das tabelas no
+#' Oracle, onde elas nascem; as mesmas tabelas existem no banco nativo do DuckDB (`dk`),
+#' criadas por `duckdb_predictive_factory_create_tables_ML.sql`.
+#'
+#' @details
+#' Cada tabela mantém o seu bloco de documentação, com particionamento, compressão,
+#' armazenamento de LOBs, restrições, índices e annotations, na ordem:
+#'
+#' 1. `ML_LIBRARY_METHOD` e `ML_LIBRARY_ARTIFACT` (biblioteca);
+#' 1. `ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE` e `ML_FEATURE_STORE` (features);
+#' 1. `ML_MODEL_REGISTRY`, `ML_MODEL_ARTIFACT`, `ML_MODEL_TARGET` e
+#'     `ML_MODEL_PREDICTION` (modelo).
+#'
+#' O script é executado uma única vez no SQL*Plus ou no SQLcl, com `SET DEFINE OFF` e
+#' `SET SQLBLANKLINES ON`, e grava o log em
+#' `/soft/bdq/log/ufrgs/gpc.predictive.factory/oracle/`.
+#'
+#' @references
+#' Oracle. Oracle Database SQL Language Reference 19c: CREATE TABLE.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+-- Para aceitar caracteres especiais na execucao de scripts
+SET DEFINE OFF;
+
+-- Aceita quebra de linha para campo DESCRIPTION
+SET SQLBLANKLINES ON;
+
+-- Inicia a gravacao do log de saida
+SPOOL /soft/bdq/log/ufrgs/gpc.predictive.factory/oracle/oracle_predictive_factory_create_tables_ML.log
+
+-- ======================================================================================
+-- ML_LIBRARY_METHOD
+-- ======================================================================================
+/*
+#' @title Criação da tabela ML_LIBRARY_METHOD e carga inicial dos métodos
+#'
+#' @description
+#' Cria o catálogo de métodos (algoritmos, métricas e técnicas) do predictive.factory e
+#' carrega os métodos usados pelos artefatos essenciais. Os contratos JSON dos artefatos
+#' referenciam cada método pelo identificador `ID_ML_LIBRARY_METHOD`.
+#'
+#' @details
+#' A tabela substitui `ML_EXPLANATION_METHOD`, `ML_LEARNING_TASK` e
+#' `ML_SAMPLING_STRATEGY`. O método não recebe categoria: o papel de cada uso é declarado
+#' no contrato do artefato, no campo `method_role`, pois um mesmo método pode servir a
+#' tarefas diferentes.
+#'
+#' Etapas:
+#'
+#' 1. Cria a tabela, com a descrição em CLOB armazenada na linha.
+#' 1. Cria o índice e as restrições de chave primária, de nome único e de estágio.
+#' 1. Inclui os métodos `XGBOOST`, `PR_AUC`, `ROC_AUC`, `SENSITIVITY`, `SPECIFICITY`,
+#'     `ACCURACY` e `BAYESIAN_OPTIMIZATION`, com estágio `BUILT_IN`.
+#'
+#' Dependências: nenhuma.
+#'
+#' Convenções do projeto:
+#'
+#' - Dados em `BDQ_001_DUUD` e índices em `BDQ_001_IUUB`; `LOGGING` em tabelas e LOBs.
+#' - Chave estrangeira para tabela que não é `ML_*`: `RELY DISABLE NOVALIDATE`.
+#' - Anotações `TABLE_ORIGIN`, `TABLE_ROLE` e `TABLE_LIFECYCLE` (Oracle 19.28 ou
+#'     superior).
+#'
+#' @references
+#' 1. ORACLE. *Oracle Database SQL Language Reference 19c*: CREATE TABLE.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#' 1. ORACLE. *Oracle Database New Features 19c*: Release Update 19.28.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/newft/ru-19-28.html
+#' 1. ORACLE. *Oracle Database SecureFiles and Large Objects Developer's Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/adlob/
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+
+-- Criacao da tabela de metodos
+CREATE TABLE ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD NUMBER(4)          NOT NULL,
+  METHOD_NAME          VARCHAR2(60 BYTE)  NOT NULL,
+  METHOD_LITERATURE    VARCHAR2(100 BYTE) NOT NULL,
+  METHOD_STAGE         VARCHAR2(15 BYTE)  NOT NULL,
+  METHOD_DESCRIPTION   CLOB               NOT NULL
+)
+SEGMENT CREATION DEFERRED
+ORGANIZATION HEAP
+TABLESPACE BDQ_001_DUUD
+PCTFREE 0
+INITRANS 1
+ANNOTATIONS (
+  TABLE_ORIGIN    'PREDICTIVE_FACTORY',
+  TABLE_ROLE      'LIBRARY',
+  TABLE_LIFECYCLE 'ACTIVE'
+)
+STORAGE (
+  BUFFER_POOL DEFAULT
+  FLASH_CACHE DEFAULT
+  CELL_FLASH_CACHE DEFAULT
+)
+LOGGING
+NOCOMPRESS
+NO INMEMORY
+LOB (METHOD_DESCRIPTION) STORE AS SECUREFILE LOB_ML_LIBRARY_METHOD_DESCRIPTION (
+  TABLESPACE BDQ_001_DUUD
+  ENABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  COMPRESS HIGH
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+READ WRITE
+NOCACHE
+RESULT_CACHE (MODE DEFAULT)
+NOPARALLEL
+NOROWDEPENDENCIES
+DISABLE ROW MOVEMENT;
+
+-- Indice da chave primaria
+CREATE UNIQUE INDEX PK_ML_LIBRARY_METHOD
+ON ML_LIBRARY_METHOD (ID_ML_LIBRARY_METHOD)
+TABLESPACE BDQ_001_IUUB
+PCTFREE 0
+INITRANS 2
+STORAGE (BUFFER_POOL DEFAULT)
+LOGGING
+NOCOMPRESS
+NOPARALLEL;
+
+-- Restricoes
+ALTER TABLE ML_LIBRARY_METHOD ADD (
+  -- PK_ML_LIBRARY_METHOD
+  CONSTRAINT PK_ML_LIBRARY_METHOD
+    PRIMARY KEY (ID_ML_LIBRARY_METHOD)
+    USING INDEX PK_ML_LIBRARY_METHOD
+    ENABLE VALIDATE,
+  -- UK_ML_LIBRARY_METHOD_NAME
+  CONSTRAINT UK_ML_LIBRARY_METHOD_NAME
+    UNIQUE (METHOD_NAME)
+    ENABLE VALIDATE,
+  -- CK_ML_LIBRARY_METHOD_STAGE
+  CONSTRAINT CK_ML_LIBRARY_METHOD_STAGE CHECK (
+    METHOD_STAGE IN (
+      'EXTENSIBLE',
+      'BACKLOG',
+      'RESEARCH',
+      'DEVELOPMENT',
+      'BUILT_IN',
+      'DEPRECATED',
+      'RETIRED'
+    )
+  ) ENABLE VALIDATE
+);
+
+-- Carga inicial dos metodos usados pelos artefatos essenciais
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  1, 'XGBOOST', 'EXTREME GRADIENT BOOSTING', 'BUILT_IN',
+  q'~**Definição Matemática**
+Ensemble aditivo de $K$ árvores de regressão ajustadas sequencialmente por boosting de gradiente, com regularização da complexidade de cada árvore:
+$$\hat{y}_i = \sum_{k=1}^{K} f_k(x_i), \qquad \mathcal{L} = \sum_{i} l(y_i, \hat{y}_i) + \sum_{k} \Omega(f_k), \qquad \Omega(f) = \gamma T + \tfrac{1}{2} \lambda \lVert w \rVert^2$$
+em que $T$ é o número de folhas e $w$ o vetor de pesos das folhas.
+
+**Interpretação**
+Cada nova árvore aproxima o gradiente da função de perda em relação à predição corrente; $\gamma$ e $\lambda$ controlam o sobreajuste.
+
+**Referências**
+1. CHEN, T.; GUESTRIN, C. XGBoost: A Scalable Tree Boosting System. *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining*, p. 785-794, 2016. DOI: 10.1145/2939672.2939785.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  2, 'PR_AUC', 'AREA UNDER THE PRECISION-RECALL CURVE', 'BUILT_IN',
+  q'~**Definição Matemática**
+Área sob a curva de precisão ($P$) em função da revocação ($R$), percorrendo todos os limiares de decisão:
+$$\text{PR-AUC} = \int_0^1 P(R)\, dR, \qquad P = \frac{TP}{TP + FP}, \qquad R = \frac{TP}{TP + FN}$$
+
+**Interpretação**
+Concentra a avaliação na classe positiva; é mais informativa que a ROC-AUC quando as classes são desbalanceadas. O valor de referência de um classificador aleatório é a prevalência da classe positiva.
+
+**Referências**
+1. DAVIS, J.; GOADRICH, M. The Relationship Between Precision-Recall and ROC Curves. *Proceedings of the 23rd International Conference on Machine Learning*, p. 233-240, 2006.
+2. SAITO, T.; REHMSMEIER, M. The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. *PLoS ONE*, 10(3), e0118432, 2015.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  3, 'ROC_AUC', 'AREA UNDER THE RECEIVER OPERATING CHARACTERISTIC CURVE', 'BUILT_IN',
+  q'~**Definição Matemática**
+Área sob a curva da taxa de verdadeiros positivos ($TPR$) em função da taxa de falsos positivos ($FPR$), equivalente à probabilidade de um positivo receber escore maior que um negativo:
+$$\text{ROC-AUC} = \int_0^1 TPR\, d(FPR) = P\big(s(x^{+}) > s(x^{-})\big)$$
+
+**Interpretação**
+Mede a capacidade de ordenação do modelo independentemente do limiar; o valor 0,5 corresponde a um classificador aleatório.
+
+**Referências**
+1. FAWCETT, T. An Introduction to ROC Analysis. *Pattern Recognition Letters*, 27(8), p. 861-874, 2006.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  4, 'SENSITIVITY', 'SENSITIVITY (TRUE POSITIVE RATE)', 'BUILT_IN',
+  q'~**Definição Matemática**
+Proporção de positivos corretamente classificados, para um limiar de decisão fixado:
+$$\text{Sensitivity} = \frac{TP}{TP + FN}$$
+
+**Interpretação**
+Indica quantos eventos reais o modelo identifica; também denominada revocação (*recall*).
+
+**Referências**
+1. ALTMAN, D. G.; BLAND, J. M. Diagnostic Tests 1: Sensitivity and Specificity. *BMJ*, 308(6943), p. 1552, 1994.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  5, 'SPECIFICITY', 'SPECIFICITY (TRUE NEGATIVE RATE)', 'BUILT_IN',
+  q'~**Definição Matemática**
+Proporção de negativos corretamente classificados, para um limiar de decisão fixado:
+$$\text{Specificity} = \frac{TN}{TN + FP}$$
+
+**Interpretação**
+Indica quantos não eventos o modelo preserva como negativos; complementa a sensibilidade.
+
+**Referências**
+1. ALTMAN, D. G.; BLAND, J. M. Diagnostic Tests 1: Sensitivity and Specificity. *BMJ*, 308(6943), p. 1552, 1994.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  6, 'ACCURACY', 'ACCURACY', 'BUILT_IN',
+  q'~**Definição Matemática**
+Proporção de classificações corretas, para um limiar de decisão fixado:
+$$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}$$
+
+**Interpretação**
+Em classes desbalanceadas, a acurácia é dominada pela classe majoritária e deve ser lida em conjunto com sensibilidade, especificidade e PR-AUC.
+
+**Referências**
+1. JAPKOWICZ, N.; SHAH, M. *Evaluating Learning Algorithms: A Classification Perspective*. Cambridge University Press, 2011.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  7, 'BAYESIAN_OPTIMIZATION', 'BAYESIAN OPTIMIZATION WITH GAUSSIAN PROCESSES', 'BUILT_IN',
+  q'~**Definição Matemática**
+Otimização sequencial de uma função custosa $f$ por meio de um modelo substituto, em geral um processo gaussiano, e de uma função de aquisição $\alpha$ que escolhe o próximo ponto avaliado:
+$$x_{t+1} = \arg\max_{x} \, \alpha(x \mid \mathcal{D}_t), \qquad \mathcal{D}_t = \{(x_j, f(x_j))\}_{j=1}^{t}$$
+
+**Interpretação**
+Equilibra exploração e aproveitamento do espaço de hiperparâmetros, reduzindo o número de ajustes do modelo necessários.
+
+**Referências**
+1. SNOEK, J.; LAROCHELLE, H.; ADAMS, R. P. Practical Bayesian Optimization of Machine Learning Algorithms. *Advances in Neural Information Processing Systems*, 25, 2012.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  8, 'ZERO_VARIANCE_FILTER', 'ZERO VARIANCE FILTER', 'BUILT_IN',
+  q'~**Definição Matemática**
+Remove a feature $x_j$ quando ela é constante na base de treino:
+$$\operatorname{Var}(x_j) = 0 \iff x_{ij} = x_{1j} \;\; \forall i$$
+
+**Interpretação**
+Feature constante não contém informação para separar as classes. É um filtro não supervisionado: não consulta o target.
+
+**Referências**
+1. KUHN, M.; JOHNSON, K. *Feature Engineering and Selection: A Practical Approach for Predictive Models*. Chapman and Hall/CRC, 2019.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  9, 'NEAR_ZERO_VARIANCE_FILTER', 'NEAR ZERO VARIANCE FILTER (MODAL FREQUENCY)', 'BUILT_IN',
+  q'~**Definição Matemática**
+Remove a feature $x_j$ quando a frequência relativa da sua moda atinge o limiar $\tau$ na base de treino:
+$$\max_{v} \frac{1}{n} \sum_{i=1}^{n} \mathbb{1}(x_{ij} = v) \ge \tau$$
+
+**Interpretação**
+Feature quase constante tem pouca informação e pode causar instabilidade na reamostragem. No projeto, $\tau = 0{,}995$.
+
+**Referências**
+1. KUHN, M.; JOHNSON, K. *Feature Engineering and Selection: A Practical Approach for Predictive Models*. Chapman and Hall/CRC, 2019.~'
+);
+
+INSERT INTO ML_LIBRARY_METHOD (
+  ID_ML_LIBRARY_METHOD, METHOD_NAME, METHOD_LITERATURE, METHOD_STAGE, METHOD_DESCRIPTION
+) VALUES (
+  10, 'CORRELATION_FILTER', 'CORRELATION FILTER', 'BUILT_IN',
+  q'~**Definição Matemática**
+Para cada par de features $(x_j, x_k)$ com correlação absoluta igual ou superior ao limiar $\rho$ na base de treino, mantém apenas uma:
+$$|r(x_j, x_k)| \ge \rho \Rightarrow \text{remover } x_j \text{ ou } x_k$$
+
+**Interpretação**
+Features redundantes não acrescentam informação e dificultam a interpretação das importâncias. No projeto, $\rho = 0{,}995$.
+
+**Referências**
+1. GUYON, I.; ELISSEEFF, A. An Introduction to Variable and Feature Selection. *Journal of Machine Learning Research*, 3, p. 1157-1182, 2003.~'
+);
+
+-- Efetivacao da carga
+COMMIT;
+
+
+-- ======================================================================================
+-- ML_LIBRARY_ARTIFACT
+-- ======================================================================================
+/*
 #' @title Criação da tabela ML_LIBRARY_ARTIFACT e carga dos artefatos essenciais
 #'
 #' @description
@@ -2475,5 +2801,1753 @@ BEGIN
   COMMIT;
 END;
 /
+
+
+-- ======================================================================================
+-- ML_FEATURE_GENERATION
+-- ======================================================================================
+/*
+#' @title Criação da tabela ML_FEATURE_GENERATION
+#'
+#' @description
+#' Cria o registro das gerações de features. Cada geração é identificada pela data de
+#' referência, pela janela histórica (`LANDMARK_WINDOW`) e pela janela de sumarização
+#' (`SUMMARY_WINDOW`) e reúne várias linhagens de features.
+#'
+#' @details
+#' Um modelo que requer as mesmas data e janelas reutiliza a geração existente. As
+#' features de treino de um modelo vêm da geração com data igual a `DATA_REFERENCIA` do
+#' modelo menos `PREDICTION_HORIZON` meses; a predição usa a geração da própria data de
+#' referência.
+#'
+#' Etapas:
+#'
+#' 1. Cria a tabela; o identificador é atribuído pela sequence do DuckDB nativo (`dk`) na
+#'     consolidação da execução e copiado no deploy.
+#' 1. Cria os índices da chave primária e da chave natural.
+#' 1. Cria as restrições de chave, de data no primeiro dia do mês, de faixa da janela
+#'     histórica, de relação entre as janelas e de JSON em `LINEAGE_CONTRACT`.
+#'
+#' Dependências: nenhuma.
+#'
+#' Convenções do projeto:
+#'
+#' - Dados em `BDQ_001_DUUD` e índices em `BDQ_001_IUUB`; `LOGGING` em tabelas e LOBs.
+#' - Chave estrangeira para tabela que não é `ML_*`: `RELY DISABLE NOVALIDATE`.
+#' - Anotações `TABLE_ORIGIN`, `TABLE_ROLE` e `TABLE_LIFECYCLE` (Oracle 19.28 ou
+#'     superior).
+#'
+#' @references
+#' 1. ORACLE. *Oracle Database SQL Language Reference 19c*: CREATE TABLE.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#' 1. ORACLE. *Oracle Database New Features 19c*: Release Update 19.28.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/newft/ru-19-28.html
+#' 1. ORACLE. *Oracle Database JSON Developer's Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/adjsn/
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+
+-- Criacao da tabela de geracoes de features
+CREATE TABLE ML_FEATURE_GENERATION (
+  ID_ML_FEATURE_GENERATION NUMBER(8) NOT NULL,
+  DATA_REFERENCIA          DATE          NOT NULL,
+  LANDMARK_WINDOW          NUMBER(3)     NOT NULL,
+  SUMMARY_WINDOW           NUMBER(3)     NOT NULL,
+  LINEAGE_CONTRACT         BLOB
+)
+SEGMENT CREATION DEFERRED
+ORGANIZATION HEAP
+TABLESPACE BDQ_001_DUUD
+PCTFREE 0
+INITRANS 1
+STORAGE (
+  BUFFER_POOL DEFAULT
+  FLASH_CACHE DEFAULT
+  CELL_FLASH_CACHE DEFAULT
+)
+LOGGING
+ROW STORE COMPRESS ADVANCED
+NO INMEMORY
+ANNOTATIONS (
+  TABLE_ORIGIN    'PREDICTIVE_FACTORY',
+  TABLE_ROLE      'ANALYTICS',
+  TABLE_LIFECYCLE 'ACTIVE'
+)
+LOB (LINEAGE_CONTRACT) STORE AS SECUREFILE LOB_ML_FEATURE_GENERATION_LINEAGE_CONTRACT (
+  TABLESPACE BDQ_001_DUUD
+  DISABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  COMPRESS HIGH
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+READ WRITE
+INDEXING ON
+NOCACHE
+RESULT_CACHE (MODE DEFAULT)
+NOPARALLEL
+NOROWDEPENDENCIES
+DISABLE ROW MOVEMENT;
+
+-- Indice da chave primaria
+CREATE UNIQUE INDEX PK_ML_FEATURE_GENERATION ON ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION)
+TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL NOCOMPRESS;
+
+-- Indice da chave natural
+CREATE UNIQUE INDEX NK_ML_FEATURE_GENERATION
+ON ML_FEATURE_GENERATION (DATA_REFERENCIA, LANDMARK_WINDOW, SUMMARY_WINDOW)
+TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL COMPRESS ADVANCED HIGH;
+
+-- Restricoes
+ALTER TABLE ML_FEATURE_GENERATION ADD (
+  -- PK_ML_FEATURE_GENERATION
+  CONSTRAINT PK_ML_FEATURE_GENERATION PRIMARY KEY (ID_ML_FEATURE_GENERATION)
+  USING INDEX PK_ML_FEATURE_GENERATION ENABLE VALIDATE,
+  -- CK_ML_FEATURE_GENERATION_DATA_REFERENCIA
+  CONSTRAINT CK_ML_FEATURE_GENERATION_DATA_REFERENCIA CHECK (
+    DATA_REFERENCIA = TRUNC(DATA_REFERENCIA, 'MM')
+  ) ENABLE VALIDATE,
+  -- CK_ML_FEATURE_GENERATION_LANDMARK_WINDOW
+  CONSTRAINT CK_ML_FEATURE_GENERATION_LANDMARK_WINDOW CHECK (
+    LANDMARK_WINDOW BETWEEN 1 AND 120
+  ) ENABLE VALIDATE,
+  -- CK_ML_FEATURE_GENERATION_WINDOWS
+  CONSTRAINT CK_ML_FEATURE_GENERATION_WINDOWS CHECK (
+    SUMMARY_WINDOW <= LANDMARK_WINDOW
+  ) ENABLE VALIDATE,
+  -- CK_ML_FEATURE_GENERATION_LINEAGE_CONTRACT
+  CONSTRAINT CK_ML_FEATURE_GENERATION_LINEAGE_CONTRACT CHECK (
+    LINEAGE_CONTRACT IS JSON FORMAT JSON STRICT WITH UNIQUE KEYS
+  ) ENABLE VALIDATE
+);
+
+
+-- ======================================================================================
+-- ML_FEATURE_LINEAGE
+-- ======================================================================================
+/*
+#' @title Criação da tabela ML_FEATURE_LINEAGE
+#'
+#' @description
+#' Cria o registro das linhagens de features de cada geração: o contrato JSON e o script
+#' de geração produzidos por cada função `GenerateFeatureLineage_*`.
+#'
+#' @details
+#' `LINEAGE_NAME` corresponde ao sufixo da função de geração (ex.: `IM_ML_RFM` para
+#' `GenerateFeatureLineage_IM_ML_RFM()`).
+#'
+#' Etapas:
+#'
+#' 1. Cria a tabela, com contrato e script em BLOB.
+#' 1. Cria a chave primária por geração e nome da linhagem.
+#' 1. Cria a FK para `ML_FEATURE_GENERATION`, sem exclusão em cascata.
+#' 1. Cria as restrições de formato do nome e de JSON em `LINEAGE_CONTRACT` e em
+#'     `LINEAGE_CONTENT`, que guarda as etapas (`steps`) de auditoria dos CTAS da lineage.
+#'
+#' Dependências: `ML_FEATURE_GENERATION`.
+#'
+#' Convenções do projeto:
+#'
+#' - Dados em `BDQ_001_DUUD` e índices em `BDQ_001_IUUB`; `LOGGING` em tabelas e LOBs.
+#' - Chave estrangeira para tabela que não é `ML_*`: `RELY DISABLE NOVALIDATE`.
+#' - Anotações `TABLE_ORIGIN`, `TABLE_ROLE` e `TABLE_LIFECYCLE` (Oracle 19.28 ou
+#'     superior).
+#'
+#' @references
+#' 1. ORACLE. *Oracle Database SQL Language Reference 19c*: CREATE TABLE.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#' 1. ORACLE. *Oracle Database New Features 19c*: Release Update 19.28.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/newft/ru-19-28.html
+#' 1. ORACLE. *Oracle Database SecureFiles and Large Objects Developer's Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/adlob/
+#' 1. ORACLE. *Oracle Database JSON Developer's Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/adjsn/
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+
+-- Criacao da tabela de linhagens de features
+CREATE TABLE ML_FEATURE_LINEAGE (
+  ID_ML_FEATURE_GENERATION      NUMBER(8) NOT NULL,
+  LINEAGE_NAME                  VARCHAR2(60 BYTE) NOT NULL,
+  DATA_REFERENCIA               DATE NOT NULL,
+  LINEAGE_CONTRACT              BLOB NOT NULL,
+  LINEAGE_CONTENT               BLOB NOT NULL,
+  CONSTRAINT PK_ML_FEATURE_LINEAGE PRIMARY KEY (
+    ID_ML_FEATURE_GENERATION, LINEAGE_NAME
+  )
+)
+SEGMENT CREATION DEFERRED
+ORGANIZATION HEAP
+TABLESPACE BDQ_001_DUUD
+PCTFREE 0
+INITRANS 1
+ANNOTATIONS (
+  TABLE_ORIGIN    'PREDICTIVE_FACTORY',
+  TABLE_ROLE      'LIBRARY',
+  TABLE_LIFECYCLE 'ACTIVE'
+)
+STORAGE (
+  BUFFER_POOL DEFAULT
+  FLASH_CACHE DEFAULT
+  CELL_FLASH_CACHE DEFAULT
+)
+LOGGING
+NOCOMPRESS
+NO INMEMORY
+LOB (LINEAGE_CONTRACT) STORE AS SECUREFILE LOB_ML_FEATURE_LINEAGE_CONTRACT (
+  TABLESPACE BDQ_001_DUUD
+  DISABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  COMPRESS HIGH
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+LOB (LINEAGE_CONTENT) STORE AS SECUREFILE LOB_ML_FEATURE_LINEAGE_CONTENT (
+  TABLESPACE BDQ_001_DUUD
+  DISABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  COMPRESS HIGH
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+READ WRITE
+NOCACHE
+RESULT_CACHE (MODE DEFAULT)
+NOPARALLEL
+NOROWDEPENDENCIES
+DISABLE ROW MOVEMENT;
+
+-- FK_ML_FEATURE_LINEAGE_ID_ML_FEATURE_GENERATION
+ALTER TABLE ML_FEATURE_LINEAGE ADD CONSTRAINT
+FK_ML_FEATURE_LINEAGE_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION)
+REFERENCES ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION)
+ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_LINEAGE_NAME
+ALTER TABLE ML_FEATURE_LINEAGE ADD CONSTRAINT
+CK_ML_FEATURE_LINEAGE_NAME CHECK (
+  REGEXP_LIKE(LINEAGE_NAME, '^[a-zA-Z][a-zA-Z0-9_\.]*([_][a-zA-Z0-9_\.]+)*$')
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_LINEAGE_CONTRACT
+ALTER TABLE ML_FEATURE_LINEAGE ADD CONSTRAINT
+CK_ML_FEATURE_LINEAGE_CONTRACT CHECK (
+  LINEAGE_CONTRACT IS JSON FORMAT JSON STRICT WITH UNIQUE KEYS
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_LINEAGE_CONTENT
+ALTER TABLE ML_FEATURE_LINEAGE ADD CONSTRAINT
+CK_ML_FEATURE_LINEAGE_CONTENT CHECK (
+  LINEAGE_CONTENT IS JSON FORMAT JSON STRICT WITH UNIQUE KEYS
+) ENABLE VALIDATE;
+
+
+-- ======================================================================================
+-- ML_FEATURE_STORE
+-- ======================================================================================
+/*
+#' @title Criação da tabela ML_FEATURE_STORE
+#'
+#' @description
+#' Cria a feature store do predictive.factory: os valores das features por geração, data
+#' de referência e cliente, reutilizáveis por diferentes modelos preditivos.
+#'
+#' @details
+#' As 109 colunas de features mantêm o nome entre aspas, idêntico ao nome usado no modelo
+#' XGBoost. A tabela é particionada por mês (`DATA_REFERENCIA`) e subparticionada por hash
+#' do cliente (`SEQUENCIA_CLIENTE`), no mesmo esquema de `ML_MODEL_TARGET` e
+#' `ML_MODEL_PREDICTION`, o que permite junções partição a partição.
+#'
+#' Etapas:
+#'
+#' 1. Cria a tabela particionada.
+#' 1. Cria o índice local e a chave primária por geração, data de referência e cliente.
+#' 1. Cria a FK para `ML_FEATURE_GENERATION` e as FKs `RELY` para as tabelas corporativas
+#'     `CLIENTE`, `ESTADO_CIVIL`, `NIVEL_ESCOLARIDADE` e `SUREG`.
+#' 1. Cria as restrições de domínio das features.
+#'
+#' Dependências: `ML_FEATURE_GENERATION`; tabelas corporativas `CLIENTE`, `ESTADO_CIVIL`,
+#' `NIVEL_ESCOLARIDADE` e `SUREG`.
+#'
+#' Convenções do projeto:
+#'
+#' - Dados em `BDQ_001_DUUD` e índices em `BDQ_001_IUUB`; `LOGGING` em tabelas e LOBs.
+#' - Chave estrangeira para tabela que não é `ML_*`: `RELY DISABLE NOVALIDATE`.
+#' - Anotações `TABLE_ORIGIN`, `TABLE_ROLE` e `TABLE_LIFECYCLE` (Oracle 19.28 ou
+#'     superior).
+#'
+#' @references
+#' 1. ORACLE. *Oracle Database SQL Language Reference 19c*: CREATE TABLE.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#' 1. ORACLE. *Oracle Database New Features 19c*: Release Update 19.28.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/newft/ru-19-28.html
+#' 1. ORACLE. *Oracle Database VLDB and Partitioning Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/vldbg/
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+
+-- Criacao da tabela particionada da feature store
+CREATE TABLE ML_FEATURE_STORE (
+  -- Primary key
+  ID_ML_FEATURE_GENERATION                   NUMBER(8) NOT NULL,
+  DATA_REFERENCIA                            DATE NOT NULL,
+  SEQUENCIA_CLIENTE                          NUMBER(9) NOT NULL,
+-- Features
+  "AgenciaDigital"                           NUMBER(1),
+  "CicloVida"                                NUMBER(2),
+  "CreditoTomadoBanrisul"                    NUMBER(16, 2),
+  "CreditoTomadoSFN"                         NUMBER(16, 2),
+  "EstadoCivil"                              NUMBER(1),
+  "Idade"                                    NUMBER(3),
+  "MaturidadeDigital"                        NUMBER(1),
+  "Montante_BAN"                             NUMBER(16, 2),
+  "Montante_BAN_CARTAO"                      NUMBER(16, 2),
+  "Montante_BAN_CHEQUE_ESPECIAL"             NUMBER(16, 2),
+  "Montante_BAN_EMPRESTIMO"                  NUMBER(16, 2),
+  "Montante_BAN_FINANCIAMENTO"               NUMBER(16, 2),
+  "Montante_BAN_IMOBILIARIO"                 NUMBER(16, 2),
+  "Montante_BAN_LIMITE"                      NUMBER(16, 2),
+  "Montante_BAN_OUTROS"                      NUMBER(16, 2),
+  "Montante_SFN"                             NUMBER(16, 2),
+  "Montante_SFN_CARTAO"                      NUMBER(16, 2),
+  "Montante_SFN_CHEQUE_ESPECIAL"             NUMBER(16, 2),
+  "Montante_SFN_EMPRESTIMO"                  NUMBER(16, 2),
+  "Montante_SFN_FINANCIAMENTO"               NUMBER(16, 2),
+  "Montante_SFN_IMOBILIARIO"                 NUMBER(16, 2),
+  "Montante_SFN_LIMITE"                      NUMBER(16, 2),
+  "Montante_SFN_OUTROS"                      NUMBER(16, 2),
+  "NivelEscolaridade"                        NUMBER(2),
+  "QtdInstituicoesOUTRAS"                    NUMBER(2),
+  "QtdInstituicoesSFN"                       NUMBER(2),
+  "QtdOperacoesSFN"                          NUMBER(4),
+  "RazaoCreditoTomado"                       NUMBER(7, 6),
+  "Segmento"                                 VARCHAR2(20 BYTE),
+  "SegmentoComercial"                        NUMBER(2),
+  "Sexo"                                     VARCHAR2(1 BYTE),
+  "ShareOfWallet_CARTAO"                     NUMBER(7, 6),
+  "ShareOfWallet_CHEQUE_ESPECIAL"            NUMBER(7, 6),
+  "ShareOfWallet_EMPRESTIMO"                 NUMBER(7, 6),
+  "ShareOfWallet_FINANCIAMENTO"              NUMBER(7, 6),
+  "ShareOfWallet_GERAL"                      NUMBER(7, 6),
+  "ShareOfWallet_IMOBILIARIO"                NUMBER(7, 6),
+  "ShareOfWallet_LIMITE"                     NUMBER(7, 6),
+  "ShareOfWallet_OUTROS"                     NUMBER(7, 6),
+  "TempoCoorte"                              NUMBER(3),
+  "TipoCliente"                              VARCHAR2(2 BYTE),
+  "Ve2FunciBanrisul"                         NUMBER(1),
+  "Ve6ValorFolhaPgto"                        NUMBER(16, 2),
+  "Ve6ValorRendimento"                       NUMBER(16, 2),
+  "VegClassificacaoRisco"                    NUMBER(2),
+  "VegFuncPublico"                           NUMBER(1),
+  "VegLimiteCalculado"                       NUMBER(16, 2),
+  "VegLimiteCartao"                          NUMBER(16, 2),
+  "VegLimiteFinal"                           NUMBER(16, 2),
+  "VegLimiteMaximo"                          NUMBER(16, 2),
+  "VegPerfilCliente"                         NUMBER(4),
+  "VegTemCredito"                            NUMBER(1),
+  "VegTotScore"                              NUMBER(2, 2),
+  "VeiIndFolhaBcoAtu"                        NUMBER(1),
+  "VekCreditoTomadoBanrisul_Ori"             NUMBER(16, 2),
+  "VekPossuiCreditoLiquidacao"               NUMBER(1),
+  "VelCreditoTomadoSFN_Ori"                  NUMBER(16, 2),
+  "VepLimiteConta"                           NUMBER(16, 2),
+  "VeqCaptacaoIncidencia"                    NUMBER(1),
+  "VeqCaptacaoQtdReducao"                    NUMBER(2),
+  "VeqCaptacaoRecencia"                      NUMBER(2),
+  "VeqCaptacaoSaldo"                         NUMBER(16, 2),
+  "VeqCreditoIncidencia"                     NUMBER(1),
+  "VeqCreditoQtdReducao"                     NUMBER(2),
+  "VeqCreditoRecencia"                       NUMBER(2),
+  "VeqCreditoSaldo"                          NUMBER(16, 2),
+  "VeqDebitoAutomatico"                      NUMBER(1),
+  "VeqFreqMensalAcumulada"                   NUMBER(2),
+  "VeqFreqMensalAcumuladaCaptacao"           NUMBER(2),
+  "VeqFreqMensalAcumuladaCaptacaoRelativa"   NUMBER(7, 6),
+  "VeqFreqMensalAcumuladaCompraUso"          NUMBER(2),
+  "VeqFreqMensalAcumuladaCompraUsoRelativa"  NUMBER(7, 6),
+  "VeqFreqMensalAcumuladaCredito"            NUMBER(2),
+  "VeqFreqMensalAcumuladaCreditoRelativa"    NUMBER(7, 6),
+  "VeqFreqMensalAcumuladaRelativa"           NUMBER(7, 6),
+  "VeqIncidenciaCompra"                      NUMBER(1),
+  "VeqPossuiComposicaoDivida"                NUMBER(1),
+  "VeqQtdTransacoesMensaisUnica"             NUMBER(4),
+  "VeqRecenciaCompra"                        NUMBER(2),
+  "VeqSaldoVeqSaldoContaCorrente"            NUMBER(16, 2),
+  "VeqSaldoVeqSaldoPoupanca"                 NUMBER(16, 2),
+  "VeqTemCartaoCredito"                      NUMBER(1),
+  "VeqUsaCartaoCredito"                      NUMBER(1),
+  "VeqVolumeTransacoesMensaisTotal"          NUMBER(16, 2),
+  "VerQtdProdutos"                           NUMBER(2),
+  "VerSdMensalVlrMc"                         NUMBER(16, 2),
+  "VerTotalMensalVlrEfetivo"                 NUMBER(16, 2),
+  "VerTotalMensalVlrMc"                      NUMBER(16, 2),
+  "VewQtdDebitoAutomatico"                   NUMBER(2),
+  "Vf4Categoria"                             VARCHAR2(1 BYTE),
+  "Vf4Sureg"                                 NUMBER(2),
+  "VfpIncidenciaCompraUso"                   NUMBER(1),
+  "VfpQtdDigitalConsulta"                    NUMBER(4),
+  "VfpQtdDigitalFinanceiro"                  NUMBER(4),
+  "VfpRecenciaCompraUso"                     NUMBER(2),
+  "Vh4PossuiPortabilidadeSalarioSaida"       NUMBER(1),
+  "Vh4TipoPortabilidadeSalario_E"            NUMBER(1),
+  "Vh4TipoPortabilidadeSalario_ES"           NUMBER(1),
+  "Vh4TipoPortabilidadeSalario_S"            NUMBER(1),
+  "Vh4ValorLiquidoPortabilidadeSalarioSaida" NUMBER(16, 2),
+  "Vh4ValorPortabilidadeSalarioEntrada"      NUMBER(16, 2),
+  "Vh4ValorPortabilidadeSalarioSaida"        NUMBER(16, 2),
+  "Vh5PossuiPortabilidadeCreditoSaida"       NUMBER(1),
+  "Vh5TipoPortabilidadeCredito_E"            NUMBER(1),
+  "Vh5TipoPortabilidadeCredito_ES"           NUMBER(1),
+  "Vh5TipoPortabilidadeCredito_S"            NUMBER(1),
+  "Vh5ValorLiquidoPortabilidadeCreditoSaida" NUMBER(16, 2),
+  "Vh5ValorPortabilidadeCreditoEntrada"      NUMBER(16, 2),
+  "Vh5ValorPortabilidadeCreditoSaida"        NUMBER(16, 2)
+)
+SEGMENT CREATION DEFERRED
+ORGANIZATION HEAP
+TABLESPACE BDQ_001_DUUD
+PCTFREE 0
+INITRANS 1
+STORAGE (
+  BUFFER_POOL DEFAULT
+  FLASH_CACHE DEFAULT
+  CELL_FLASH_CACHE DEFAULT
+)
+LOGGING
+ROW STORE COMPRESS ADVANCED
+NO INMEMORY
+ANNOTATIONS (
+  TABLE_ORIGIN    'PREDICTIVE_FACTORY',
+  TABLE_ROLE      'ANALYTICS',
+  TABLE_LIFECYCLE 'ACTIVE'
+)
+READ WRITE
+INDEXING ON
+PARTITION BY RANGE (DATA_REFERENCIA) INTERVAL (NUMTOYMINTERVAL(1, 'MONTH'))
+SUBPARTITION BY HASH (SEQUENCIA_CLIENTE) SUBPARTITIONS 16
+(PARTITION P_ML_FEATURE_STORE_DATA_REFERENCIA_LEGACY VALUES LESS THAN (DATE '2000-01-01'))
+CLUSTERING BY LINEAR ORDER (
+  ID_ML_FEATURE_GENERATION,
+  SEQUENCIA_CLIENTE
+) YES ON LOAD YES ON DATA MOVEMENT WITHOUT MATERIALIZED ZONEMAP
+NOCACHE
+RESULT_CACHE (MODE DEFAULT)
+PARALLEL
+NOROWDEPENDENCIES
+DISABLE ROW MOVEMENT;
+
+-- Primary Key
+CREATE UNIQUE INDEX PK_ML_FEATURE_STORE
+ON ML_FEATURE_STORE (ID_ML_FEATURE_GENERATION, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
+LOCAL TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL COMPRESS ADVANCED HIGH;
+
+ALTER TABLE ML_FEATURE_STORE ADD
+CONSTRAINT PK_ML_FEATURE_STORE PRIMARY KEY
+(ID_ML_FEATURE_GENERATION, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
+USING INDEX PK_ML_FEATURE_STORE ENABLE VALIDATE;
+
+-- Foreign Key ID_ML_FEATURE_GENERATION (indice atendido pela coluna inicial da PK)
+ALTER TABLE ML_FEATURE_STORE ADD
+CONSTRAINT FK_ML_FEATURE_STORE_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION)
+REFERENCES ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION) ENABLE VALIDATE;
+
+-- Foreign Key SEQUENCIA_CLIENTE (tabela corporativa)
+ALTER TABLE ML_FEATURE_STORE ADD
+CONSTRAINT FK_ML_FEATURE_STORE_SEQUENCIA_CLIENTE FOREIGN KEY (SEQUENCIA_CLIENTE)
+REFERENCES CLIENTE (SEQUENCIA_CLIENTE) RELY DISABLE NOVALIDATE;
+
+-- Foreign Key "EstadoCivil" (tabela corporativa)
+ALTER TABLE ML_FEATURE_STORE ADD
+CONSTRAINT FK_ML_FEATURE_STORE_ESTADO_CIVIL FOREIGN KEY ("EstadoCivil")
+REFERENCES ESTADO_CIVIL (COD_ESTADO_CIVIL) RELY DISABLE NOVALIDATE;
+
+-- Foreign Key "NivelEscolaridade" (tabela corporativa)
+ALTER TABLE ML_FEATURE_STORE ADD
+CONSTRAINT FK_ML_FEATURE_STORE_NIVEL_ESCOLARIDADE FOREIGN KEY ("NivelEscolaridade")
+REFERENCES NIVEL_ESCOLARIDADE (COD_NIVEL_ESCOLARIDADE) RELY DISABLE NOVALIDATE;
+
+-- Foreign Key "Vf4Sureg" (tabela corporativa)
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT
+FK_ML_FEATURE_STORE_SUREG FOREIGN KEY ("Vf4Sureg")
+REFERENCES SUREG (COD_SUREG) RELY DISABLE NOVALIDATE;
+
+-- CK_ML_FEATURE_STORE_DATA_REFERENCIA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_DATA_REFERENCIA CHECK (
+  "DATA_REFERENCIA" = TRUNC("DATA_REFERENCIA", 'MM')
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SEQUENCIA_CLIENTE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SEQUENCIA_CLIENTE CHECK (
+   "SEQUENCIA_CLIENTE" > 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_ESTADOCIVIL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_ESTADOCIVIL CHECK (
+   "EstadoCivil" BETWEEN 1 AND 7
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_IDADE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_IDADE CHECK (
+   "Idade" BETWEEN 0 AND 140
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MATURIDADEDIGITAL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MATURIDADEDIGITAL CHECK (
+   "MaturidadeDigital" BETWEEN 1 AND 4
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_NIVELESCOLARIDADE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_NIVELESCOLARIDADE CHECK (
+   "NivelEscolaridade" BETWEEN 1 AND 29
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SEGMENTO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SEGMENTO CHECK (
+   "Segmento" IN (
+      'AFI_Tomador_Superior', 'AFI_Tomador', 'AFI_Ambos', 'AFI_Investidor', 'AFI_Neutro',
+      'PER_Tomador_Superior', 'PER_Tomador', 'PER_Ambos', 'PER_Investidor', 'PER_Neutro',
+      'VAR_Tomador_Superior', 'VAR_Tomador', 'VAR_Ambos', 'VAR_Investidor', 'VAR_Neutro'
+   )
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SEGMENTOCOMERCIAL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SEGMENTOCOMERCIAL CHECK (
+   "SegmentoComercial" IN (51, 53, 54)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SEXO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SEXO CHECK (
+   "Sexo" IN ('F', 'M')
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VF4CATEGORIA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VF4CATEGORIA CHECK (
+   "Vf4Categoria" IN ('A', 'B', 'C', 'D', 'E', 'F')
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_TIPOCLIENTE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_TIPOCLIENTE CHECK (
+   "TipoCliente" IN ('GC', 'ON', 'PL', 'OU')
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGCLASSIFICACAORISCO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGCLASSIFICACAORISCO CHECK (
+   "VegClassificacaoRisco" BETWEEN 1 AND 12 OR "VegClassificacaoRisco" = 99
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGPERFILCLIENTE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGPERFILCLIENTE CHECK (
+   "VegPerfilCliente" BETWEEN 1001 AND 2999
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VF4SUREG
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VF4SUREG CHECK (
+   "Vf4Sureg" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_AGENCIADIGITAL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_AGENCIADIGITAL CHECK (
+   "AgenciaDigital" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VE2FUNCIBANRISUL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VE2FUNCIBANRISUL CHECK (
+   "Ve2FunciBanrisul" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGFUNCPUBLICO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGFUNCPUBLICO CHECK (
+   "VegFuncPublico" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGTEMCREDITO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGTEMCREDITO CHECK (
+   "VegTemCredito" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEIINDFOLHABCOATU
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEIINDFOLHABCOATU CHECK (
+   "VeiIndFolhaBcoAtu" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEKPOSSUICREDITOLIQUIDACAO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEKPOSSUICREDITOLIQUIDACAO CHECK (
+   "VekPossuiCreditoLiquidacao" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQCAPTACAOINCIDENCIA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQCAPTACAOINCIDENCIA CHECK (
+   "VeqCaptacaoIncidencia" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQCREDITOINCIDENCIA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQCREDITOINCIDENCIA CHECK (
+   "VeqCreditoIncidencia" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQDEBITOAUTOMATICO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQDEBITOAUTOMATICO CHECK (
+   "VeqDebitoAutomatico" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQINCIDENCIACOMPRA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQINCIDENCIACOMPRA CHECK (
+   "VeqIncidenciaCompra" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQPOSSUICOMPOSICAODIVIDA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQPOSSUICOMPOSICAODIVIDA CHECK (
+   "VeqPossuiComposicaoDivida" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQTEMCARTAOCREDITO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQTEMCARTAOCREDITO CHECK (
+   "VeqTemCartaoCredito" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQUSACARTAOCREDITO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQUSACARTAOCREDITO CHECK (
+   "VeqUsaCartaoCredito" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VFPINCIDENCIACOMPRAUSO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VFPINCIDENCIACOMPRAUSO CHECK (
+   "VfpIncidenciaCompraUso" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH4POSSUIPORTABILIDADESALARIOSAIDA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH4POSSUIPORTABILIDADESALARIOSAIDA CHECK (
+   "Vh4PossuiPortabilidadeSalarioSaida" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH4TIPOPORTABILIDADESALARIO_E
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH4TIPOPORTABILIDADESALARIO_E CHECK (
+   "Vh4TipoPortabilidadeSalario_E" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH4TIPOPORTABILIDADESALARIO_ES
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH4TIPOPORTABILIDADESALARIO_ES CHECK (
+   "Vh4TipoPortabilidadeSalario_ES" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH4TIPOPORTABILIDADESALARIO_S
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH4TIPOPORTABILIDADESALARIO_S CHECK (
+   "Vh4TipoPortabilidadeSalario_S" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH5POSSUIPORTABILIDADECREDITOSAIDA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH5POSSUIPORTABILIDADECREDITOSAIDA CHECK (
+   "Vh5PossuiPortabilidadeCreditoSaida" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH5TIPOPORTABILIDADECREDITO_E
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH5TIPOPORTABILIDADECREDITO_E CHECK (
+   "Vh5TipoPortabilidadeCredito_E" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH5TIPOPORTABILIDADECREDITO_ES
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH5TIPOPORTABILIDADECREDITO_ES CHECK (
+   "Vh5TipoPortabilidadeCredito_ES" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH5TIPOPORTABILIDADECREDITO_S
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH5TIPOPORTABILIDADECREDITO_S CHECK (
+   "Vh5TipoPortabilidadeCredito_S" IN (0, 1)
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_CICLOVIDA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_CICLOVIDA CHECK (
+   "CicloVida" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_QTDINSTITUICOESOUTRAS
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_QTDINSTITUICOESOUTRAS CHECK (
+   "QtdInstituicoesOUTRAS" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_QTDINSTITUICOESSFN
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_QTDINSTITUICOESSFN CHECK (
+   "QtdInstituicoesSFN" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_QTDOPERACOESSFN
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_QTDOPERACOESSFN CHECK (
+   "QtdOperacoesSFN" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_TEMPOCOORTE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_TEMPOCOORTE CHECK (
+   "TempoCoorte" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQCAPTACAOQTDREDUCAO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQCAPTACAOQTDREDUCAO CHECK (
+   "VeqCaptacaoQtdReducao" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQCAPTACAORECENCIA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQCAPTACAORECENCIA CHECK (
+   "VeqCaptacaoRecencia" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQCREDITOQTDREDUCAO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQCREDITOQTDREDUCAO CHECK (
+   "VeqCreditoQtdReducao" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQCREDITORECENCIA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQCREDITORECENCIA CHECK (
+   "VeqCreditoRecencia" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADA CHECK (
+   "VeqFreqMensalAcumulada" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACAPTACAO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACAPTACAO CHECK (
+   "VeqFreqMensalAcumuladaCaptacao" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACOMPRAUSO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACOMPRAUSO CHECK (
+   "VeqFreqMensalAcumuladaCompraUso" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACREDITO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACREDITO CHECK (
+   "VeqFreqMensalAcumuladaCredito" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQQTDTRANSACOESMENSAISUNICA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQQTDTRANSACOESMENSAISUNICA CHECK (
+   "VeqQtdTransacoesMensaisUnica" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQRECENCIACOMPRA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQRECENCIACOMPRA CHECK (
+   "VeqRecenciaCompra" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VERQTDPRODUTOS
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VERQTDPRODUTOS CHECK (
+   "VerQtdProdutos" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEWQTDDEBITOAUTOMATICO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEWQTDDEBITOAUTOMATICO CHECK (
+   "VewQtdDebitoAutomatico" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VFPQTDDIGITALCONSULTA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VFPQTDDIGITALCONSULTA CHECK (
+   "VfpQtdDigitalConsulta" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VFPQTDDIGITALFINANCEIRO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VFPQTDDIGITALFINANCEIRO CHECK (
+   "VfpQtdDigitalFinanceiro" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VFPRECENCIACOMPRAUSO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VFPRECENCIACOMPRAUSO CHECK (
+   "VfpRecenciaCompraUso" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_CREDITOTOMADOBANRISUL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_CREDITOTOMADOBANRISUL CHECK (
+   "CreditoTomadoBanrisul" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_CREDITOTOMADOSFN
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_CREDITOTOMADOSFN CHECK (
+   "CreditoTomadoSFN" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_BAN
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_BAN CHECK (
+   "Montante_BAN" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_BAN_CARTAO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_BAN_CARTAO CHECK (
+   "Montante_BAN_CARTAO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_BAN_CHEQUE_ESPECIAL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_BAN_CHEQUE_ESPECIAL CHECK (
+   "Montante_BAN_CHEQUE_ESPECIAL" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_BAN_EMPRESTIMO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_BAN_EMPRESTIMO CHECK (
+   "Montante_BAN_EMPRESTIMO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_BAN_FINANCIAMENTO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_BAN_FINANCIAMENTO CHECK (
+   "Montante_BAN_FINANCIAMENTO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_BAN_IMOBILIARIO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_BAN_IMOBILIARIO CHECK (
+   "Montante_BAN_IMOBILIARIO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_BAN_LIMITE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_BAN_LIMITE CHECK (
+   "Montante_BAN_LIMITE" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_BAN_OUTROS
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_BAN_OUTROS CHECK (
+   "Montante_BAN_OUTROS" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_SFN
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_SFN CHECK (
+   "Montante_SFN" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_SFN_CARTAO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_SFN_CARTAO CHECK (
+   "Montante_SFN_CARTAO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_SFN_CHEQUE_ESPECIAL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_SFN_CHEQUE_ESPECIAL CHECK (
+   "Montante_SFN_CHEQUE_ESPECIAL" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_SFN_EMPRESTIMO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_SFN_EMPRESTIMO CHECK (
+   "Montante_SFN_EMPRESTIMO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_SFN_FINANCIAMENTO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_SFN_FINANCIAMENTO CHECK (
+   "Montante_SFN_FINANCIAMENTO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_SFN_IMOBILIARIO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_SFN_IMOBILIARIO CHECK (
+   "Montante_SFN_IMOBILIARIO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_SFN_LIMITE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_SFN_LIMITE CHECK (
+   "Montante_SFN_LIMITE" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_MONTANTE_SFN_OUTROS
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_MONTANTE_SFN_OUTROS CHECK (
+   "Montante_SFN_OUTROS" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VE6VALORFOLHAPGTO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VE6VALORFOLHAPGTO CHECK (
+   "Ve6ValorFolhaPgto" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGLIMITECALCULADO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGLIMITECALCULADO CHECK (
+   "VegLimiteCalculado" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGLIMITECARTAO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGLIMITECARTAO CHECK (
+   "VegLimiteCartao" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGLIMITEFINAL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGLIMITEFINAL CHECK (
+   "VegLimiteFinal" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGLIMITEMAXIMO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGLIMITEMAXIMO CHECK (
+   "VegLimiteMaximo" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEKCREDITOTOMADOBANRISUL_ORI
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEKCREDITOTOMADOBANRISUL_ORI CHECK (
+   "VekCreditoTomadoBanrisul_Ori" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VELCREDITOTOMADOSFN_ORI
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VELCREDITOTOMADOSFN_ORI CHECK (
+   "VelCreditoTomadoSFN_Ori" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEPLIMITECONTA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEPLIMITECONTA CHECK (
+   "VepLimiteConta" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQCAPTACAOSALDO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQCAPTACAOSALDO CHECK (
+   "VeqCaptacaoSaldo" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQCREDITOSALDO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQCREDITOSALDO CHECK (
+   "VeqCreditoSaldo" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQSALDOVEQSALDOCONTACORRENTE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQSALDOVEQSALDOCONTACORRENTE CHECK (
+   "VeqSaldoVeqSaldoContaCorrente" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQSALDOVEQSALDOPOUPANCA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQSALDOVEQSALDOPOUPANCA CHECK (
+   "VeqSaldoVeqSaldoPoupanca" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VERSDMENSALVLRMC
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VERSDMENSALVLRMC CHECK (
+   "VerSdMensalVlrMc" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VERTOTALMENSALVLREFETIVO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VERTOTALMENSALVLREFETIVO CHECK (
+   "VerTotalMensalVlrEfetivo" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH4VALORPORTABILIDADESALARIOENTRADA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH4VALORPORTABILIDADESALARIOENTRADA CHECK (
+   "Vh4ValorPortabilidadeSalarioEntrada" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH4VALORPORTABILIDADESALARIOSAIDA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH4VALORPORTABILIDADESALARIOSAIDA CHECK (
+   "Vh4ValorPortabilidadeSalarioSaida" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH5VALORPORTABILIDADECREDITOENTRADA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH5VALORPORTABILIDADECREDITOENTRADA CHECK (
+   "Vh5ValorPortabilidadeCreditoEntrada" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VH5VALORPORTABILIDADECREDITOSAIDA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VH5VALORPORTABILIDADECREDITOSAIDA CHECK (
+   "Vh5ValorPortabilidadeCreditoSaida" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_RAZAOCREDITOTOMADO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_RAZAOCREDITOTOMADO CHECK (
+   "RazaoCreditoTomado" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SHAREOFWALLET_CARTAO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SHAREOFWALLET_CARTAO CHECK (
+   "ShareOfWallet_CARTAO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SHAREOFWALLET_CHEQUE_ESPECIAL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SHAREOFWALLET_CHEQUE_ESPECIAL CHECK (
+   "ShareOfWallet_CHEQUE_ESPECIAL" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SHAREOFWALLET_EMPRESTIMO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SHAREOFWALLET_EMPRESTIMO CHECK (
+   "ShareOfWallet_EMPRESTIMO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SHAREOFWALLET_FINANCIAMENTO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SHAREOFWALLET_FINANCIAMENTO CHECK (
+   "ShareOfWallet_FINANCIAMENTO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SHAREOFWALLET_GERAL
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SHAREOFWALLET_GERAL CHECK (
+   "ShareOfWallet_GERAL" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SHAREOFWALLET_IMOBILIARIO
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SHAREOFWALLET_IMOBILIARIO CHECK (
+   "ShareOfWallet_IMOBILIARIO" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SHAREOFWALLET_LIMITE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SHAREOFWALLET_LIMITE CHECK (
+   "ShareOfWallet_LIMITE" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_SHAREOFWALLET_OUTROS
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_SHAREOFWALLET_OUTROS CHECK (
+   "ShareOfWallet_OUTROS" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEGTOTSCORE
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEGTOTSCORE CHECK (
+   "VegTotScore" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACAPTACAORELATIVA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACAPTACAORELATIVA CHECK (
+   "VeqFreqMensalAcumuladaCaptacaoRelativa" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACOMPRAUSORELATIVA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACOMPRAUSORELATIVA CHECK (
+   "VeqFreqMensalAcumuladaCompraUsoRelativa" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACREDITORELATIVA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADACREDITORELATIVA CHECK (
+   "VeqFreqMensalAcumuladaCreditoRelativa" >= 0
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADARELATIVA
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VEQFREQMENSALACUMULADARELATIVA CHECK (
+   "VeqFreqMensalAcumuladaRelativa" >= 0
+) ENABLE VALIDATE;
+
+
+-- ======================================================================================
+-- ML_MODEL_REGISTRY
+-- ======================================================================================
+/*
+#' @title Criação da tabela ML_MODEL_REGISTRY
+#'
+#' @description
+#' Cria o registro central de modelos preditivos do predictive.factory: um modelo por
+#' geração de features de treino, horizonte de predição e alvo.
+#'
+#' @details
+#' `DATA_REFERENCIA` é o último mês com dados do alvo e corresponde à data da geração de
+#' treino somada a `PREDICTION_HORIZON` meses; essa regra envolve duas tabelas e é
+#' garantida pelo código R. Exemplo: com `DATA_REFERENCIA` 2026-11-01 e horizonte de 3
+#' meses, os eventos positivos ficam entre 2026-09-01 e 2026-11-30 e as features de treino
+#' vêm da geração de 2026-08-01.
+#'
+#' Etapas:
+#'
+#' 1. Cria a tabela, com identificador gerado pelo banco (`ORDER`).
+#' 1. Cria os índices da chave primária e da chave natural (`ID_ML_FEATURE_GENERATION`,
+#'     `PREDICTION_HORIZON`, `TARGET_MODEL`).
+#' 1. Cria a chave primária, a FK para `ML_FEATURE_GENERATION` e as restrições de domínio,
+#'     inclusive orquestrador (`TARGETS`, `HAMILTON`) e linguagem de execução.
+#'
+#' Dependências: `ML_FEATURE_GENERATION`.
+#'
+#' Convenções do projeto:
+#'
+#' - Dados em `BDQ_001_DUUD` e índices em `BDQ_001_IUUB`; `LOGGING` em tabelas e LOBs.
+#' - Chave estrangeira para tabela que não é `ML_*`: `RELY DISABLE NOVALIDATE`.
+#' - Anotações `TABLE_ORIGIN`, `TABLE_ROLE` e `TABLE_LIFECYCLE` (Oracle 19.28 ou
+#'     superior).
+#'
+#' @references
+#' 1. ORACLE. *Oracle Database SQL Language Reference 19c*: CREATE TABLE.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#' 1. ORACLE. *Oracle Database New Features 19c*: Release Update 19.28.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/newft/ru-19-28.html
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+
+-- Criacao da tabela de registro de modelos
+CREATE TABLE ML_MODEL_REGISTRY (
+  ID_ML_MODEL_REGISTRY             NUMBER(8) NOT NULL,
+  DATA_REFERENCIA                  DATE NOT NULL,
+  ID_ML_FEATURE_GENERATION         NUMBER(8) NOT NULL,
+  PREDICTION_HORIZON               NUMBER(2) NOT NULL,
+  TARGET_MODEL                     VARCHAR2(50 BYTE) NOT NULL,
+  ORCHESTRATOR                     VARCHAR2(10 BYTE) NOT NULL,
+  RUNTIME_LANGUAGE                 VARCHAR2(10 BYTE) NOT NULL,
+  CREATED_AT                       TIMESTAMP(6) WITH TIME ZONE DEFAULT ON NULL SYSTIMESTAMP NOT NULL
+)
+SEGMENT CREATION DEFERRED
+ORGANIZATION HEAP
+TABLESPACE BDQ_001_DUUD
+PCTFREE 0
+INITRANS 1
+STORAGE (
+  BUFFER_POOL DEFAULT
+  FLASH_CACHE DEFAULT
+  CELL_FLASH_CACHE DEFAULT
+)
+LOGGING
+ROW STORE COMPRESS ADVANCED
+NO INMEMORY
+ANNOTATIONS (
+  TABLE_ORIGIN    'PREDICTIVE_FACTORY',
+  TABLE_ROLE      'MODEL_OUTPUT',
+  TABLE_LIFECYCLE 'ACTIVE'
+)
+READ WRITE
+INDEXING ON
+CLUSTERING BY LINEAR ORDER (
+  ID_ML_FEATURE_GENERATION,
+  PREDICTION_HORIZON,
+  DATA_REFERENCIA,
+  TARGET_MODEL
+) YES ON LOAD YES ON DATA MOVEMENT WITHOUT MATERIALIZED ZONEMAP
+NOCACHE
+RESULT_CACHE (MODE DEFAULT)
+NOPARALLEL
+NOROWDEPENDENCIES
+DISABLE ROW MOVEMENT;
+
+-- PK_ML_MODEL_REGISTRY
+CREATE UNIQUE INDEX PK_ML_MODEL_REGISTRY ON ML_MODEL_REGISTRY (ID_ML_MODEL_REGISTRY)
+TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL NOCOMPRESS;
+
+-- NK_ML_MODEL_REGISTRY (atende tambem a FK para ML_FEATURE_GENERATION)
+CREATE UNIQUE INDEX NK_ML_MODEL_REGISTRY
+ON ML_MODEL_REGISTRY (ID_ML_FEATURE_GENERATION, PREDICTION_HORIZON, TARGET_MODEL)
+TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL COMPRESS ADVANCED HIGH;
+
+-- Constraints
+ALTER TABLE ML_MODEL_REGISTRY ADD (
+  -- PK_ML_MODEL_REGISTRY
+  CONSTRAINT PK_ML_MODEL_REGISTRY PRIMARY KEY (ID_ML_MODEL_REGISTRY)
+  USING INDEX PK_ML_MODEL_REGISTRY ENABLE VALIDATE,
+  -- FK_ML_MODEL_REGISTRY_ID_ML_FEATURE_GENERATION
+  CONSTRAINT FK_ML_MODEL_REGISTRY_ID_ML_FEATURE_GENERATION
+  FOREIGN KEY (ID_ML_FEATURE_GENERATION)
+  REFERENCES ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION) ENABLE VALIDATE,
+  -- CK_ML_MODEL_REGISTRY_PREDICTION_HORIZON
+  CONSTRAINT CK_ML_MODEL_REGISTRY_PREDICTION_HORIZON CHECK (
+    PREDICTION_HORIZON BETWEEN 1 AND 60
+  ) ENABLE VALIDATE,
+  -- CK_ML_MODEL_REGISTRY_DATA_REFERENCIA
+  CONSTRAINT CK_ML_MODEL_REGISTRY_DATA_REFERENCIA CHECK (
+    DATA_REFERENCIA = TRUNC(DATA_REFERENCIA, 'MM')
+  ) ENABLE VALIDATE,
+  -- CK_ML_MODEL_REGISTRY_TARGET_MODEL
+  CONSTRAINT CK_ML_MODEL_REGISTRY_TARGET_MODEL CHECK (
+    REGEXP_LIKE(TARGET_MODEL, '^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$')
+  ) ENABLE VALIDATE,
+  -- CK_ML_MODEL_REGISTRY_ORCHESTRATOR
+  CONSTRAINT CK_ML_MODEL_REGISTRY_ORCHESTRATOR CHECK (
+    ORCHESTRATOR IN ('TARGETS', 'HAMILTON')
+  ) ENABLE VALIDATE,
+  -- CK_ML_MODEL_REGISTRY_RUNTIME_LANGUAGE
+  CONSTRAINT CK_ML_MODEL_REGISTRY_RUNTIME_LANGUAGE CHECK (
+    RUNTIME_LANGUAGE IN ('JULIA', 'MOJO', 'PYTHON', 'R')
+  ) ENABLE VALIDATE
+);
+
+
+-- ======================================================================================
+-- ML_MODEL_ARTIFACT
+-- ======================================================================================
+/*
+#' @title Criação da tabela ML_MODEL_ARTIFACT
+#'
+#' @description
+#' Cria a tabela dos artefatos produzidos para cada modelo preditivo, com o conteúdo, o
+#' resumo SHA-256 e os metadados da execução.
+#'
+#' @details
+#' O conteúdo fica em uma única coluna, definida por
+#' `ML_LIBRARY_ARTIFACT.ARTIFACT_STORAGE`: `CONTENT_TEXT`, `CONTENT_JSON`, `CONTENT_RAW`
+#' (conteúdo já comprimido, sem nova compressão) ou `CONTENT_RAW_COMPRESS`.
+#' `CONTENT_METADATA` segue o schema
+#' `urn:predictive-factory:schemas:artifact-instance-metadata:v1` (linhagem OpenLineage,
+#' atestação SLSA, inventário CycloneDX e métricas da execução).
+#'
+#' Etapas:
+#'
+#' 1. Cria a tabela particionada por lista automática do tipo de artefato.
+#' 1. Cria o índice local e a chave primária por modelo e tipo de artefato; o índice
+#'     atende também às FKs.
+#' 1. Cria as FKs para `ML_MODEL_REGISTRY` e `ML_LIBRARY_ARTIFACT`, sem exclusão em
+#'     cascata.
+#' 1. Cria as restrições de resumo SHA-256, de conteúdo em uma única coluna e de JSON.
+#'
+#' Dependências: `ML_MODEL_REGISTRY` e `ML_LIBRARY_ARTIFACT`.
+#'
+#' Convenções do projeto:
+#'
+#' - Dados em `BDQ_001_DUUD` e índices em `BDQ_001_IUUB`; `LOGGING` em tabelas e LOBs.
+#' - Chave estrangeira para tabela que não é `ML_*`: `RELY DISABLE NOVALIDATE`.
+#' - Anotações `TABLE_ORIGIN`, `TABLE_ROLE` e `TABLE_LIFECYCLE` (Oracle 19.28 ou
+#'     superior).
+#'
+#' @references
+#' 1. ORACLE. *Oracle Database SQL Language Reference 19c*: CREATE TABLE.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#' 1. ORACLE. *Oracle Database New Features 19c*: Release Update 19.28.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/newft/ru-19-28.html
+#' 1. ORACLE. *Oracle Database VLDB and Partitioning Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/vldbg/
+#' 1. ORACLE. *Oracle Database SecureFiles and Large Objects Developer's Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/adlob/
+#' 1. ORACLE. *Oracle Database JSON Developer's Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/adjsn/
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+
+-- Criacao da tabela de artefatos dos modelos
+CREATE TABLE ML_MODEL_ARTIFACT (
+  ID_ML_MODEL_REGISTRY             NUMBER(8) NOT NULL,
+  ID_ML_LIBRARY_ARTIFACT           NUMBER(4) NOT NULL,
+  CONTENT_HASH256                  VARCHAR2(64 BYTE) NOT NULL,
+  CONTENT_METADATA                 BLOB NOT NULL,
+  CONTENT_TEXT                     BLOB,
+  CONTENT_JSON                     BLOB,
+  CONTENT_RAW                      BLOB,
+  CONTENT_RAW_COMPRESS             BLOB
+)
+SEGMENT CREATION DEFERRED
+ORGANIZATION HEAP
+TABLESPACE BDQ_001_DUUD
+PCTFREE 0
+INITRANS 1
+STORAGE (
+  BUFFER_POOL DEFAULT
+  FLASH_CACHE DEFAULT
+  CELL_FLASH_CACHE DEFAULT
+)
+LOGGING
+ROW STORE COMPRESS ADVANCED
+NO INMEMORY
+ANNOTATIONS (
+  TABLE_ORIGIN    'PREDICTIVE_FACTORY',
+  TABLE_ROLE      'MODEL_OUTPUT',
+  TABLE_LIFECYCLE 'ACTIVE'
+)
+LOB (CONTENT_METADATA) STORE AS SECUREFILE LOB_ML_MODEL_ARTIFACT_CONTENT_METADATA (
+  TABLESPACE BDQ_001_DUUD
+  DISABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  COMPRESS HIGH
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+LOB (CONTENT_TEXT) STORE AS SECUREFILE LOB_ML_MODEL_ARTIFACT_CONTENT_TEXT (
+  TABLESPACE BDQ_001_DUUD
+  DISABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  COMPRESS HIGH
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+LOB (CONTENT_JSON) STORE AS SECUREFILE LOB_ML_MODEL_ARTIFACT_CONTENT_JSON (
+  TABLESPACE BDQ_001_DUUD
+  DISABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  COMPRESS HIGH
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+LOB (CONTENT_RAW) STORE AS SECUREFILE LOB_ML_MODEL_ARTIFACT_CONTENT_RAW (
+  TABLESPACE BDQ_001_DUUD
+  DISABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  NOCOMPRESS
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+LOB (CONTENT_RAW_COMPRESS) STORE AS SECUREFILE LOB_ML_MODEL_ARTIFACT_CONTENT_RAW_COMPRESS (
+  TABLESPACE BDQ_001_DUUD
+  DISABLE STORAGE IN ROW
+  RETENTION AUTO
+  DEDUPLICATE
+  COMPRESS HIGH
+  DECRYPT
+  NOCACHE
+  LOGGING
+)
+READ WRITE
+INDEXING ON
+PARTITION BY LIST (ID_ML_LIBRARY_ARTIFACT) AUTOMATIC (
+  PARTITION P_ML_MODEL_ARTIFACT_LOG_PIPELINE_ENVIRONMENT VALUES (1)
+)
+NOCACHE
+RESULT_CACHE (MODE DEFAULT)
+NOPARALLEL
+NOROWDEPENDENCIES
+DISABLE ROW MOVEMENT;
+
+-- Index Primary Key (local; atende tambem as FKs)
+CREATE UNIQUE INDEX PK_ML_MODEL_ARTIFACT
+ON ML_MODEL_ARTIFACT (
+  ID_ML_MODEL_REGISTRY, ID_ML_LIBRARY_ARTIFACT
+)
+LOCAL
+TABLESPACE BDQ_001_IUUB
+PCTFREE 0
+INITRANS 2
+STORAGE (BUFFER_POOL DEFAULT)
+LOGGING
+COMPRESS 1
+NOPARALLEL;
+
+-- Constraints
+ALTER TABLE ML_MODEL_ARTIFACT ADD (
+  -- PK_ML_MODEL_ARTIFACT
+  CONSTRAINT PK_ML_MODEL_ARTIFACT
+    PRIMARY KEY (ID_ML_MODEL_REGISTRY, ID_ML_LIBRARY_ARTIFACT)
+    USING INDEX PK_ML_MODEL_ARTIFACT ENABLE VALIDATE,
+  -- FK_ML_MODEL_ARTIFACT_ML_MODEL_REGISTRY
+  CONSTRAINT FK_ML_MODEL_ARTIFACT_ML_MODEL_REGISTRY
+    FOREIGN KEY (ID_ML_MODEL_REGISTRY)
+    REFERENCES ML_MODEL_REGISTRY (ID_ML_MODEL_REGISTRY)
+    ENABLE VALIDATE,
+  -- FK_ML_MODEL_ARTIFACT_ML_LIBRARY_ARTIFACT
+  CONSTRAINT FK_ML_MODEL_ARTIFACT_ML_LIBRARY_ARTIFACT
+    FOREIGN KEY (ID_ML_LIBRARY_ARTIFACT)
+    REFERENCES ML_LIBRARY_ARTIFACT (ID_ML_LIBRARY_ARTIFACT)
+    ENABLE VALIDATE,
+  -- CK_ML_MODEL_ARTIFACT_CONTENT_HASH256
+  CONSTRAINT CK_ML_MODEL_ARTIFACT_CONTENT_HASH256 CHECK (
+    REGEXP_LIKE(CONTENT_HASH256, '^[0-9a-f]{64}$', 'c')
+  ) ENABLE VALIDATE,
+  -- CK_ML_MODEL_ARTIFACT_CONTENT
+  CONSTRAINT CK_ML_MODEL_ARTIFACT_CONTENT CHECK (
+    NVL2(CONTENT_TEXT, 1, 0) +
+    NVL2(CONTENT_JSON, 1, 0) +
+    NVL2(CONTENT_RAW,  1, 0) +
+    NVL2(CONTENT_RAW_COMPRESS, 1, 0) = 1
+  ) ENABLE VALIDATE,
+  -- CK_ML_MODEL_ARTIFACT_CONTENT_METADATA
+  CONSTRAINT CK_ML_MODEL_ARTIFACT_CONTENT_METADATA CHECK (
+    CONTENT_METADATA IS JSON FORMAT JSON STRICT WITH UNIQUE KEYS
+  ) ENABLE VALIDATE,
+  -- CK_ML_MODEL_ARTIFACT_CONTENT_JSON
+  CONSTRAINT CK_ML_MODEL_ARTIFACT_CONTENT_JSON CHECK (
+    CONTENT_JSON IS JSON FORMAT JSON STRICT WITH UNIQUE KEYS
+  ) ENABLE VALIDATE
+);
+
+
+-- ======================================================================================
+-- ML_MODEL_TARGET
+-- ======================================================================================
+/*
+#' @title Criação da tabela ML_MODEL_TARGET
+#'
+#' @description
+#' Cria a amostra rotulada de cada modelo preditivo: um registro por cliente, com a
+#' ocorrência (positivo) ou a não ocorrência (negativo) do evento-alvo.
+#'
+#' @details
+#' `DATA_REFERENCIA` é a mesma de `ML_MODEL_REGISTRY`. `EVENT_DATE` é sempre o primeiro
+#' dia do mês: para positivos, o mês do evento, entre `DATA_REFERENCIA` menos
+#' `PREDICTION_HORIZON` meses mais um e `DATA_REFERENCIA`; para negativos, igual a
+#' `DATA_REFERENCIA`. Um cliente aparece uma única vez por modelo.
+#'
+#' Etapas:
+#'
+#' 1. Cria a tabela particionada por mês e subparticionada por hash do cliente.
+#' 1. Cria o índice local e a chave primária por modelo, data de referência e cliente.
+#' 1. Cria as FKs para `ML_MODEL_REGISTRY` e `ML_FEATURE_GENERATION` e a FK `RELY` para
+#'     `CLIENTE`.
+#' 1. Cria as restrições de data do evento, de divisão da reamostragem, de peso e de
+#'     classe.
+#'
+#' Dependências: `ML_MODEL_REGISTRY` e `ML_FEATURE_GENERATION`; tabela corporativa
+#' `CLIENTE`.
+#'
+#' Convenções do projeto:
+#'
+#' - Dados em `BDQ_001_DUUD` e índices em `BDQ_001_IUUB`; `LOGGING` em tabelas e LOBs.
+#' - Chave estrangeira para tabela que não é `ML_*`: `RELY DISABLE NOVALIDATE`.
+#' - Anotações `TABLE_ORIGIN`, `TABLE_ROLE` e `TABLE_LIFECYCLE` (Oracle 19.28 ou
+#'     superior).
+#'
+#' @references
+#' 1. ORACLE. *Oracle Database SQL Language Reference 19c*: CREATE TABLE.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#' 1. ORACLE. *Oracle Database New Features 19c*: Release Update 19.28.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/newft/ru-19-28.html
+#' 1. ORACLE. *Oracle Database VLDB and Partitioning Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/vldbg/
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+
+-- Criacao da tabela particionada de alvos
+CREATE TABLE ML_MODEL_TARGET (
+  ID_ML_MODEL_REGISTRY     NUMBER(8)          NOT NULL,
+  ID_ML_FEATURE_GENERATION NUMBER(8)          NOT NULL,
+  DATA_REFERENCIA          DATE               NOT NULL,
+  SEQUENCIA_CLIENTE        NUMBER(9)          NOT NULL,
+  EVENT_DATE               DATE               NOT NULL,
+  RESAMPLE_SPLIT           VARCHAR2(16 BYTE)  NOT NULL,
+  RESAMPLE_WEIGHT          NUMBER(8,4)        DEFAULT 1.0 NOT NULL,
+  TARGET_VALUE             NUMBER(18,6)       DEFAULT 0 NOT NULL,
+  TARGET_CLASS             VARCHAR2(30 BYTE)  DEFAULT NULL
+)
+SEGMENT CREATION DEFERRED
+ORGANIZATION HEAP
+TABLESPACE BDQ_001_DUUD
+PCTFREE 0
+INITRANS 1
+STORAGE (
+  BUFFER_POOL DEFAULT
+  FLASH_CACHE DEFAULT
+  CELL_FLASH_CACHE DEFAULT
+)
+LOGGING
+ROW STORE COMPRESS ADVANCED
+NO INMEMORY
+ANNOTATIONS (
+  TABLE_ORIGIN    'PREDICTIVE_FACTORY',
+  TABLE_ROLE      'ANALYTICS',
+  TABLE_LIFECYCLE 'ACTIVE'
+)
+READ WRITE
+INDEXING ON
+PARTITION BY RANGE (DATA_REFERENCIA) INTERVAL (NUMTOYMINTERVAL(1, 'MONTH'))
+SUBPARTITION BY HASH (SEQUENCIA_CLIENTE) SUBPARTITIONS 16
+(PARTITION P_ML_MODEL_TARGET_DATA_REFERENCIA_LEGACY VALUES LESS THAN (DATE '2000-01-01'))
+CLUSTERING BY LINEAR ORDER (
+  ID_ML_MODEL_REGISTRY,
+  SEQUENCIA_CLIENTE
+) YES ON LOAD YES ON DATA MOVEMENT WITHOUT MATERIALIZED ZONEMAP
+NOCACHE
+RESULT_CACHE (MODE DEFAULT)
+PARALLEL
+NOROWDEPENDENCIES
+DISABLE ROW MOVEMENT;
+
+-- PK (local; contem as chaves de particao e de subparticao)
+CREATE UNIQUE INDEX PK_ML_MODEL_TARGET
+ON ML_MODEL_TARGET (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
+LOCAL TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL COMPRESS ADVANCED HIGH;
+
+ALTER TABLE ML_MODEL_TARGET ADD CONSTRAINT PK_ML_MODEL_TARGET
+PRIMARY KEY (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
+USING INDEX PK_ML_MODEL_TARGET
+ENABLE VALIDATE;
+
+-- Foreign Key ID_ML_MODEL_REGISTRY
+CREATE INDEX FK_ML_MODEL_TARGET_ID_ML_MODEL_REGISTRY ON ML_MODEL_TARGET (ID_ML_MODEL_REGISTRY)
+LOCAL TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL NOCOMPRESS;
+
+ALTER TABLE ML_MODEL_TARGET ADD CONSTRAINT
+FK_ML_MODEL_TARGET_ID_ML_MODEL_REGISTRY FOREIGN KEY (ID_ML_MODEL_REGISTRY)
+REFERENCES ML_MODEL_REGISTRY (ID_ML_MODEL_REGISTRY)
+ENABLE VALIDATE;
+
+-- Foreign Key ID_ML_FEATURE_GENERATION
+CREATE INDEX FK_ML_MODEL_TARGET_ID_ML_FEATURE_GENERATION ON ML_MODEL_TARGET (ID_ML_FEATURE_GENERATION)
+LOCAL TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL NOCOMPRESS;
+
+ALTER TABLE ML_MODEL_TARGET ADD CONSTRAINT
+FK_ML_MODEL_TARGET_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION)
+REFERENCES ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION)
+ENABLE VALIDATE;
+
+-- Foreign Key SEQUENCIA_CLIENTE (tabela corporativa)
+ALTER TABLE ML_MODEL_TARGET ADD CONSTRAINT
+FK_ML_MODEL_TARGET_SEQUENCIA_CLIENTE FOREIGN KEY (SEQUENCIA_CLIENTE)
+REFERENCES CLIENTE (SEQUENCIA_CLIENTE)
+RELY DISABLE NOVALIDATE;
+
+ALTER TABLE ML_MODEL_TARGET ADD CONSTRAINT
+CK_ML_MODEL_TARGET_EVENT_DATE CHECK (
+  EVENT_DATE = TRUNC(EVENT_DATE, 'MM') AND EVENT_DATE <= DATA_REFERENCIA
+) ENABLE VALIDATE;
+
+ALTER TABLE ML_MODEL_TARGET ADD CONSTRAINT
+CK_ML_MODEL_TARGET_RESAMPLE_SPLIT CHECK (
+  RESAMPLE_SPLIT IN ('TRAIN', 'VALID', 'TEST')
+) ENABLE VALIDATE;
+
+ALTER TABLE ML_MODEL_TARGET ADD CONSTRAINT
+CK_ML_MODEL_TARGET_RESAMPLE_WEIGHT CHECK (
+  RESAMPLE_WEIGHT > 0
+) ENABLE VALIDATE;
+
+ALTER TABLE ML_MODEL_TARGET ADD CONSTRAINT
+CK_ML_MODEL_TARGET_CLASS CHECK (
+  REGEXP_LIKE(TARGET_CLASS, '^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$')
+) ENABLE VALIDATE;
+
+
+-- ======================================================================================
+-- ML_MODEL_PREDICTION
+-- ======================================================================================
+/*
+#' @title Criação da tabela ML_MODEL_PREDICTION
+#'
+#' @description
+#' Cria a tabela dos escores dos modelos preditivos por cliente e data de referência das
+#' features de predição.
+#'
+#' @details
+#' `ID_ML_FEATURE_GENERATION` é a geração usada na predição, com a própria data de
+#' referência; difere da geração de treino registrada em `ML_MODEL_REGISTRY`.
+#'
+#' Etapas:
+#'
+#' 1. Cria a tabela particionada por mês e subparticionada por hash do cliente.
+#' 1. Cria o índice local e a chave primária por modelo, data de referência e cliente.
+#' 1. Cria as FKs para `ML_MODEL_REGISTRY` e `ML_FEATURE_GENERATION` e a FK `RELY` para
+#'     `CLIENTE`.
+#' 1. Cria as restrições de data de referência, de classe e de JSON em
+#'     `PREDICTION_DETAILS`.
+#'
+#' Dependências: `ML_MODEL_REGISTRY` e `ML_FEATURE_GENERATION`; tabela corporativa
+#' `CLIENTE`.
+#'
+#' Convenções do projeto:
+#'
+#' - Dados em `BDQ_001_DUUD` e índices em `BDQ_001_IUUB`; `LOGGING` em tabelas e LOBs.
+#' - Chave estrangeira para tabela que não é `ML_*`: `RELY DISABLE NOVALIDATE`.
+#' - Anotações `TABLE_ORIGIN`, `TABLE_ROLE` e `TABLE_LIFECYCLE` (Oracle 19.28 ou
+#'     superior).
+#'
+#' @references
+#' 1. ORACLE. *Oracle Database SQL Language Reference 19c*: CREATE TABLE.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#' 1. ORACLE. *Oracle Database New Features 19c*: Release Update 19.28.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/newft/ru-19-28.html
+#' 1. ORACLE. *Oracle Database VLDB and Partitioning Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/vldbg/
+#' 1. ORACLE. *Oracle Database JSON Developer's Guide 19c*.
+#'     https://docs.oracle.com/en/database/oracle/oracle-database/19/adjsn/
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+
+-- Registra as predicoes ou scorings gerados pelo modelo
+CREATE TABLE ML_MODEL_PREDICTION (
+  ID_ML_MODEL_REGISTRY     NUMBER(8)      NOT NULL,
+  ID_ML_FEATURE_GENERATION NUMBER(8)      NOT NULL,
+  DATA_REFERENCIA          DATE           NOT NULL,
+  SEQUENCIA_CLIENTE        NUMBER(9)      NOT NULL,
+  PREDICTION_VALUE         NUMBER(18,6)   NOT NULL,
+  PREDICTION_CLASS         VARCHAR2(30),
+  PREDICTION_DETAILS       VARCHAR2(4000)
+)
+SEGMENT CREATION DEFERRED
+ORGANIZATION HEAP
+TABLESPACE BDQ_001_DUUD
+PCTFREE 0
+INITRANS 1
+STORAGE (
+  BUFFER_POOL DEFAULT
+  FLASH_CACHE DEFAULT
+  CELL_FLASH_CACHE DEFAULT
+)
+LOGGING
+ROW STORE COMPRESS ADVANCED
+NO INMEMORY
+ANNOTATIONS (
+  TABLE_ORIGIN    'PREDICTIVE_FACTORY',
+  TABLE_ROLE      'MODEL_OUTPUT',
+  TABLE_LIFECYCLE 'ACTIVE'
+)
+READ WRITE
+INDEXING ON
+PARTITION BY RANGE (DATA_REFERENCIA) INTERVAL (NUMTOYMINTERVAL(1, 'MONTH'))
+SUBPARTITION BY HASH (SEQUENCIA_CLIENTE) SUBPARTITIONS 16
+(PARTITION P_ML_MODEL_PREDICTION_DATA_REFERENCIA_LEGACY VALUES LESS THAN (DATE '2000-01-01'))
+CLUSTERING BY LINEAR ORDER (
+  ID_ML_MODEL_REGISTRY,
+  SEQUENCIA_CLIENTE
+) YES ON LOAD YES ON DATA MOVEMENT WITHOUT MATERIALIZED ZONEMAP
+NOCACHE
+RESULT_CACHE (MODE DEFAULT)
+PARALLEL
+NOROWDEPENDENCIES
+DISABLE ROW MOVEMENT;
+
+-- PK (local; contem as chaves de particao e de subparticao)
+CREATE UNIQUE INDEX PK_ML_MODEL_PREDICTION
+ON ML_MODEL_PREDICTION (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
+LOCAL TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL COMPRESS ADVANCED HIGH;
+
+ALTER TABLE ML_MODEL_PREDICTION ADD CONSTRAINT PK_ML_MODEL_PREDICTION
+PRIMARY KEY (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
+USING INDEX PK_ML_MODEL_PREDICTION
+ENABLE VALIDATE;
+
+-- Foreign Key ID_ML_MODEL_REGISTRY
+CREATE INDEX FK_ML_MODEL_PREDICTION_ID_ML_MODEL_REGISTRY ON ML_MODEL_PREDICTION (ID_ML_MODEL_REGISTRY)
+LOCAL TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL NOCOMPRESS;
+
+ALTER TABLE ML_MODEL_PREDICTION ADD CONSTRAINT
+FK_ML_MODEL_PREDICTION_ID_ML_MODEL_REGISTRY FOREIGN KEY (ID_ML_MODEL_REGISTRY)
+REFERENCES ML_MODEL_REGISTRY (ID_ML_MODEL_REGISTRY)
+ENABLE VALIDATE;
+
+-- Foreign Key ID_ML_FEATURE_GENERATION
+CREATE INDEX FK_ML_MODEL_PREDICTION_ID_ML_FEATURE_GENERATION ON ML_MODEL_PREDICTION (ID_ML_FEATURE_GENERATION)
+LOCAL TABLESPACE BDQ_001_IUUB PCTFREE 0 INITRANS 2 LOGGING NOPARALLEL NOCOMPRESS;
+
+ALTER TABLE ML_MODEL_PREDICTION ADD CONSTRAINT
+FK_ML_MODEL_PREDICTION_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION)
+REFERENCES ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION)
+ENABLE VALIDATE;
+
+-- Foreign Key SEQUENCIA_CLIENTE (tabela corporativa)
+ALTER TABLE ML_MODEL_PREDICTION ADD CONSTRAINT
+FK_ML_MODEL_PREDICTION_SEQUENCIA_CLIENTE FOREIGN KEY (SEQUENCIA_CLIENTE)
+REFERENCES CLIENTE (SEQUENCIA_CLIENTE)
+RELY DISABLE NOVALIDATE;
+
+ALTER TABLE ML_MODEL_PREDICTION ADD CONSTRAINT
+CK_ML_MODEL_PREDICTION_DATA_REFERENCIA CHECK (
+  DATA_REFERENCIA = TRUNC(DATA_REFERENCIA, 'MM')
+) ENABLE VALIDATE;
+
+ALTER TABLE ML_MODEL_PREDICTION ADD CONSTRAINT
+CK_ML_MODEL_PREDICTION_CLASS CHECK (
+  REGEXP_LIKE(PREDICTION_CLASS, '^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$')
+) ENABLE VALIDATE;
+
+ALTER TABLE ML_MODEL_PREDICTION ADD CONSTRAINT
+CK_ML_MODEL_PREDICTION_DETAILS CHECK (
+  PREDICTION_DETAILS IS JSON
+) ENABLE VALIDATE;
+
+
+-- Encerra a gravacao do log
+SPOOL OFF;
 
 -- Fim

@@ -40,7 +40,7 @@ import re
 
 # Caminhos das fontes e do resultado
 FUNCOES = "ufrgs/gpc.predictive.factory/Funcoes"
-DDL = "ufrgs/gpc.predictive.factory/oracle/create_table_predictive_factory_ML_FEATURE_STORE.sql"
+DDL = "ufrgs/gpc.predictive.factory/oracle/oracle_predictive_factory_create_tables_ML.sql"
 ESTUDO = "dados/features-estudo.csv"
 SAIDA = "implementacao/_features-catalogo.qmd"
 
@@ -56,6 +56,8 @@ JANELAS = {
 def ler_tipos_e_checks(caminho):
     """Le os tipos das colunas e as condicoes CHECK do DDL Oracle."""
     texto = open(caminho, encoding="utf-8").read()
+    # Secao da tabela ML_FEATURE_STORE no script unico das tabelas ML_*
+    texto = texto.split("-- ML_FEATURE_STORE\n", 1)[1].split("-- ML_MODEL_REGISTRY\n", 1)[0]
     tipos = dict(re.findall(r'^\s+"(\w+)"\s+(\w+(?:\(\s*\d+(?:\s*,\s*\d+)?\s*(?:BYTE|CHAR)?\))?)', texto, flags=re.M))
     checks = {}
     for corpo in re.findall(r"CHECK \((.*?)\)\s*ENABLE", texto, flags=re.S):

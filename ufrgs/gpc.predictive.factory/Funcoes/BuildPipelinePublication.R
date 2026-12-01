@@ -11,7 +11,7 @@
 #' provisórios.
 #'
 #' @details
-#' A publicação dentro do grafo grava somente em `im`. A consolidação no DuckDB físico
+#' A publicação dentro do grafo grava somente em `im`. A consolidação no DuckDB nativo
 #' (`dk`), com os identificadores definitivos, e a disponibilização no Oracle Database
 #' ocorrem uma única vez, após o término do `tar_make()`, em `RunPipeline()`
 #' (`ConsolidateTables_ML()` e `Deploy_ORACLE()`). Essa separação garante que o Oracle

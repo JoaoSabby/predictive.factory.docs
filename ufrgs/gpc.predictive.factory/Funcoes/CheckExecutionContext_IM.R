@@ -41,7 +41,7 @@
 #'
 #' @family Fluxo de Dados
 #'
-#' @seealso \code{\link{RunPipeline}}, \code{\link{InitializeTables_ML}},
+#' @seealso \code{\link{RunPipeline}}, \code{\link{CreateMemoryTables}},
 #'   \code{\link{DropTables_ML_IM}}, \code{\link[targets]{tar_invalidate}}
 #'
 #' @references

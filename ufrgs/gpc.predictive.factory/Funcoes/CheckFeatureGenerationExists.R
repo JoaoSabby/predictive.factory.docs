@@ -19,7 +19,7 @@
 #' @details
 #' A geração de features é independente da learning task e do modelo: o mesmo
 #' contexto serve a qualquer target. Quando o contexto já foi publicado no Oracle, as
-#' lineages retornam sem executar e a feature store é lida do DuckDB físico (`dk`),
+#' lineages retornam sem executar e a feature store é lida do DuckDB nativo (`dk`),
 #' que espelha o Oracle (`Publish_ML_FEATURE_STORE()`).
 #'
 #' O teste é feito no Oracle, e não no DuckDB, porque somente o Oracle garante que a

@@ -29,7 +29,7 @@ correspondente em `Funcoes/`.
 Reaproveitamento do contexto: `featureGenerationProcessedTreino` indica se a geração
 de features do contexto já foi publicada no Oracle Database. O valor é passado às
 lineages, à composição da feature store e à publicação, que retornam sem executar e
-leem a feature store do DuckDB físico. Os nodes continuam no grafo e são concluídos
+leem a feature store do DuckDB nativo. Os nodes continuam no grafo e são concluídos
 normalmente, o que mantém as dependências e o registro de execução de cada node.
 
 Os clientes válidos de treino são sempre definidos, pois são a base do target.

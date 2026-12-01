@@ -13,7 +13,7 @@ Deploy_ORACLE(modelRegistry)
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Copia do DuckDB físico (`dk`) para o Oracle Database as linhas do modelo preditivo
+Copia do DuckDB nativo (`dk`) para o Oracle Database as linhas do modelo preditivo
 e das gerações de features que ele usa, tornando os resultados disponíveis aos
 consumidores corporativos. Na Predictive Factory, deploy designa essa
 disponibilização no Oracle.
@@ -75,9 +75,9 @@ Deploy_ORACLE(modelRegistry = 42L)
 
 - [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
 - [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
 - [DeleteModelRun](DeleteModelRun.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
-- [InitializeTables_ML](InitializeTables_ML.qmd)
 
 ## Ver também
 

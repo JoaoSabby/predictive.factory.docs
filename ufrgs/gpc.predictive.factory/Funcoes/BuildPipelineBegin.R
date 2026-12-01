@@ -11,9 +11,9 @@
 #'
 #' @details
 #' Os dois nodes usam `tar_cue(mode = "always")` e, por isso, executam em toda chamada de
-#' `tar_make()`. `tablesInitialized` prepara os catálogos DuckDB (`InitializeTables_ML()`)
+#' `tar_make()`. `tablesInitialized` cria as tabelas da execução em `im` (`CreateMemoryTables()`)
 #' e é dependência de `CheckFeatureGenerationExists()`; assim, a cada execução as tabelas
-#' de `im` são recriadas e a verificação da geração de features é refeita.
+#' de `im` ausentes são criadas e a verificação da geração de features é refeita.
 #'
 #' @section Nodes do Pipeline:
 #' +-----------------+------------------------------------------------------------------+
@@ -22,8 +22,8 @@
 #' | `pipelineBegin` | Inicialização do processo de modelagem. Comando: `list(Username, |
 #' |                 | PID, ...)`. Depende de: nenhum.                                  |
 #' +-----------------+------------------------------------------------------------------+
-#' | `tablesInitial- | Prepara os catálogos `dk` e `im`. Comando:                        |
-#' | ized`           | `InitializeTables_ML()`. Depende de: `pipelineBegin`.            |
+#' | `tablesInitial- | Cria as tabelas `ML_*` da execução em `im`. Comando:             |
+#' | ized`           | `CreateMemoryTables()`. Depende de: `pipelineBegin`.             |
 #' +-----------------+------------------------------------------------------------------+
 #'
 #' A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
@@ -95,9 +95,9 @@ BuildPipelineBegin <- function(){
       )
     ),
     tar_target(
-      description = "Preparacao das tabelas ML_* nos catalogos dk e im do DuckDB",
+      description = "Criacao das tabelas ML_* da execucao no catalogo im",
       name = tablesInitialized,
-      command = InitializeTables_ML(
+      command = CreateMemoryTables(
         pipelineBegin = pipelineBegin
       ),
       cue = tar_cue(

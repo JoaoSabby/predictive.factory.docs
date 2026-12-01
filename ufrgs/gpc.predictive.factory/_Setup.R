@@ -201,7 +201,7 @@ purrr::walk(
       # Compila funcao
       assign(
         x = functionName,
-        value = compiler::cmpfun(get(functionName, envir = targets::tar_option_get("envir")))
+        value = compiler::cmpfun(get(functionName, envir = targets::tar_option_get("envir"))),
         envir = .GlobalEnv
       )
     }

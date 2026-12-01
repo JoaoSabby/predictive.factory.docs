@@ -19,7 +19,7 @@
 #' Reaproveitamento do contexto: quando a geração de features de predição já foi
 #' publicada no Oracle Database (`featureGenerationProcessedPredicao = TRUE`), a
 #' definição dos clientes válidos, as lineages e a composição da feature store retornam
-#' sem executar, e a feature store é lida do DuckDB físico. Esse caso é comum quando
+#' sem executar, e a feature store é lida do DuckDB nativo. Esse caso é comum quando
 #' várias learning tasks rodam sobre a mesma data de referência.
 #'
 #' @section Nodes do Pipeline:

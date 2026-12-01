@@ -6,7 +6,7 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Transfere para o DuckDB físico (`dk`) as linhas publicadas no DuckDB em memória
+#' Transfere para o DuckDB nativo (`dk`) as linhas publicadas no DuckDB em memória
 #' (`im`) durante a execução, troca os identificadores provisórios pelos definitivos
 #' das sequences de `dk` e devolve os identificadores definitivos do modelo e das
 #' gerações de features.
@@ -34,7 +34,7 @@
 #' ```{mermaid}
 #' sequenceDiagram
 #'   participant IM as im (memória)
-#'   participant D as d (DuckDB físico)
+#'   participant D as d (DuckDB nativo)
 #'   IM->>D: INSERT ML_FEATURE_GENERATION ... RETURNING ID
 #'   Note over IM,D: mapa provisório → definitivo
 #'   IM->>D: INSERT ML_MODEL_REGISTRY ... RETURNING ID
@@ -63,7 +63,7 @@
 #'
 #' @family Fluxo de Dados
 #'
-#' @seealso \code{\link{InitializeTables_ML}}, \code{\link{Deploy_ORACLE}},
+#' @seealso \code{\link{CreateMemoryTables}}, \code{\link{Deploy_ORACLE}},
 #'   \code{\link{RunPipeline}}
 #'
 #' @references

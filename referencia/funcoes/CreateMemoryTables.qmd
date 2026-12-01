@@ -1,0 +1,93 @@
+---
+title: "CreateMemoryTables"
+subtitle: "Criar as Tabelas ML_* da Execução no Catálogo im"
+---
+
+## Uso
+
+```r
+CreateMemoryTables(pipelineBegin)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Cria no banco em memória (`im`) uma tabela vazia para cada tabela `ML_*` do banco
+nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da execução.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `pipelineBegin` | Resultado do node `pipelineBegin`, usado apenas como dependência no grafo do `targets`. |
+
+## Detalhes
+
+As tabelas `ML_*` nascem no Oracle Database e já existem em `dk`, criadas uma única vez
+por `duckdb_predictive_factory_create_tables_ML.sql`; não há cópia de histórico do
+Oracle para o DuckDB. Esta função lê o script
+`duckdb_predictive_factory_create_tables_dk_im.sql`, da pasta
+`gpc.predictive.factory/duckdb`, executa a consulta, que devolve um comando por tabela
+`dk.ML_*`, e executa cada comando:
+
+```sql
+CREATE TABLE IF NOT EXISTS im.<TABELA> AS SELECT * FROM dk.<TABELA> WHERE 0 = 1
+```
+
+O SQL do DuckDB não tem laço procedural; o laço é feito em R, sobre o vetor de
+comandos. A cláusula `IF NOT EXISTS` preserva as tabelas na retomada de uma execução
+interrompida, pois os nodes já concluídos não voltam a publicar em `im`. A limpeza de
+`im` entre execuções de modelos diferentes é feita antes do `tar_make()`, por
+`CheckExecutionContext_IM()`.
+
+É chamada pelo node `tablesInitialized` de `BuildPipelineBegin()`, com `cue` `always`.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
+`InitializeTables_ML()`.
+
+## Efeitos Colaterais
+
+- cria as tabelas `ML_*` ausentes no catálogo `im`.
+
+## Retorno
+
+Vetor de caracteres, invisível, com os comandos executados.
+
+## Exemplos
+
+```r
+CreateMemoryTables(pipelineBegin = TRUE)
+```
+
+## Família
+
+**Fluxo de Dados**
+
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
+- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [DeleteModelRun](DeleteModelRun.qmd)
+- [Deploy_ORACLE](Deploy_ORACLE.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+
+## Ver também
+
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- `DuckdbConnection`
+
+## Referências
+
+DuckDB Foundation. CREATE TABLE Statement.
+<https://duckdb.org/docs/sql/statements/create_table>
+
+Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
+pipeline toolkit for reproducibility and high-performance computing. Journal of Open
+Source Software, 6(57), 2959. <https://doi.org/10.21105/joss.02959>
+
+---
+
+*Gerado a partir de `CreateMemoryTables.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

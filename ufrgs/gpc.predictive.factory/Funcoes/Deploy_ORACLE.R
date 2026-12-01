@@ -6,7 +6,7 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Copia do DuckDB físico (`dk`) para o Oracle Database as linhas do modelo preditivo
+#' Copia do DuckDB nativo (`dk`) para o Oracle Database as linhas do modelo preditivo
 #' e das gerações de features que ele usa, tornando os resultados disponíveis aos
 #' consumidores corporativos. Na Predictive Factory, deploy designa essa
 #' disponibilização no Oracle.

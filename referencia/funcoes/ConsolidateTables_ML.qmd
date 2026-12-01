@@ -13,7 +13,7 @@ ConsolidateTables_ML()
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Transfere para o DuckDB físico (`dk`) as linhas publicadas no DuckDB em memória
+Transfere para o DuckDB nativo (`dk`) as linhas publicadas no DuckDB em memória
 (`im`) durante a execução, troca os identificadores provisórios pelos definitivos
 das sequences de `dk` e devolve os identificadores definitivos do modelo e das
 gerações de features.
@@ -42,7 +42,7 @@ um único banco anexado, e toda a escrita da consolidação ocorre em `dk`.
 ```{mermaid}
 sequenceDiagram
   participant IM as im (memória)
-  participant D as d (DuckDB físico)
+  participant D as d (DuckDB nativo)
   IM->>D: INSERT ML_FEATURE_GENERATION ... RETURNING ID
   Note over IM,D: mapa provisório → definitivo
   IM->>D: INSERT ML_MODEL_REGISTRY ... RETURNING ID
@@ -76,14 +76,14 @@ idsDefinitivos <- ConsolidateTables_ML()
 **Fluxo de Dados**
 
 - [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
 - [DeleteModelRun](DeleteModelRun.qmd)
 - [Deploy_ORACLE](Deploy_ORACLE.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
-- [InitializeTables_ML](InitializeTables_ML.qmd)
 
 ## Ver também
 
-- [InitializeTables_ML](InitializeTables_ML.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
 - [Deploy_ORACLE](Deploy_ORACLE.qmd)
 - [RunPipeline](RunPipeline.qmd)
 

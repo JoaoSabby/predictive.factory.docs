@@ -17,31 +17,36 @@ Atualizado em 01/12/2026.
   (`lubridate::floor_date()`) antes de qualquer consulta.
 - **Fluxo das tabelas `ML_*`:** sem cópia de histórico do Oracle para o DuckDB.
   `InitializeTables_ML()` foi substituída por `CreateMemoryTables()`, que executa
-  `duckdb/duckdb_predictive_factory_create_tables_dk_im.sql` e cria cada `im.ML_*` a
+  `Sources/duckdb_predictive_factory_create_tables_dk_im.sql` e cria cada `im.ML_*` a
   partir de `dk.ML_*` (`WHERE 0 = 1`).
-- **DDL:** `oracle/oracle_predictive_factory_create_tables_ML.sql` (Oracle 19.32 EE) e
-  `duckdb/duckdb_predictive_factory_create_tables_ML.sql` (DuckDB 2.0.1), em script
+- **DDL:** `Sources/oracle_predictive_factory_create_tables_ML.sql` (Oracle 19.32 EE) e
+  `Sources/duckdb_predictive_factory_create_tables_ML.sql` (DuckDB 2.0.1), em script
   único cada; os arquivos por tabela e os templates `ddl_duckdb_*` foram removidos.
 - **Tuning:** a grade inicial herdada do mês anterior não leva mais os escores; os
   candidatos são reavaliados nos folds do mês corrente.
 - **`_Setup.R`:** vírgula ausente em `assign()` corrigida; chamadas a `DefineOptions()`
   e `LoadPredictiveModelRunConfig()`.
 - **DDL Oracle:** `PREDICTION_CLASS` e `PREDICTION_DETAILS` com `BYTE`.
+- **Deploy:** `AssignIdentifiers_ML_IM()` grava em `im` os identificadores definitivos;
+  `DeployDuckdb()` (`im` → `dk`) e `DeployOracle()` (`im` → `ora_bulk`) copiam a partir
+  de `im`, após o `tar_make()`; `ConsolidateTables_ML()` e `Deploy_ORACLE()` foram
+  removidas.
+- **Lock:** `CreatePipelineLock()`, usada por `RunPipeline()` e `DeleteModelRun()`.
+- **Scripts DDL:** em `gpc.predictive.factory/Sources/`.
+- **`_Setup.R`:** sem a chamada a `tidyverse::tidyverse_packages()` e sem a linha
+  comentada de `DuckdbConnection()`.
 - **PDF:** tabelas em corpo menor, com quebra de linha permitida também na primeira
   palavra de cada célula.
 
 ## Em aberto
 
-- **Deploy:** proposta de `BuildPipelineDeploy` com `DeployDuckdb` (`im` → `dk`) e
-  `DeployOracle` (`im` → `ora_bulk`), ambos a partir de `im`; depende da atribuição dos
-  identificadores definitivos em `im` antes das duas cópias.
 - **`_Setup.R`:** dois textos truncados com `...` na cópia recebida (caminho de
-  `ResolveFunctionNameConfl...` e mensagem de erro `{bo...`); chamada solta a
-  `tidyverse::tidyverse_packages()` no laço de carga; `DuckdbConnection()` comentada.
+  `ResolveFunctionNameConfl...` e mensagem de erro `{bo...`).
 - **`BayesianOptimization()`:** não há função própria com esse nome; é a função do pacote
   `rBayesianOptimization`, chamada por `TuneModel()`, e o pacote segue em `_targets.R`.
-- **Funções sem chamadas no código:** `DeleteModelRun()` (rotina manual de exclusão) e
-  `RenderRoxygenToQuarto()` (a reescrever, sem prioridade). `LoadArtifact()` e
-  `PersistArtifact()` foram removidas.
+- **`RenderRoxygenToQuarto()`:** a reescrever, sem prioridade.
+- **Estrutura de configuração:** run config em YAML, variável de ambiente e opções do
+  pacote `options` (proposta em discussão).
+- **Epígrafe:** citação da edição consultada (1965) com a data original da obra.
 - **Documentação das opções:** `@eval options::as_roxygen_docs()` em `DefineOptions()`
   gera também título e descrição, que duplicam os da função.

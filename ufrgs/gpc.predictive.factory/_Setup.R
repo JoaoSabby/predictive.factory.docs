@@ -180,7 +180,6 @@ purrr::walk(
     include.dirs = FALSE
   ),
   .f = \(functionFile){
-    tidyverse::tidyverse_packages()
     tryCatch(
       expr = sys.source(
         file = functionFile,
@@ -226,9 +225,6 @@ if(file.exists(arquivoMetadadoDatabase)){
 if(parSys$NomeServidor == "ludu"){
   BackupSetup()
 }
-
-# Abre a conexao com o Duckdb
-# DuckdbConnection()
 
 # Definicoes
 DefineOptions()

@@ -140,7 +140,7 @@ RunPipeline(
 Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se o
 modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
 ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
-final, consolida e disponibiliza os resultados no Oracle Database.
+final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
 
 ### Parâmetros
 
@@ -162,10 +162,11 @@ A identificação de uma execução é a combinação de `targetModel`, `dataRef
     no início, no fim ou repetido;
 1. leva `dataReferencia` ao primeiro dia do mês (`lubridate::floor_date()`), para que
     a verificação, a configuração e a publicação usem a mesma chave;
-1. garante a execução exclusiva: se o arquivo `predictive_factory.lock` existe na pasta
-    `gpc.predictive.factory`, outra learning task está em execução e a função é
-    interrompida; caso contrário, cria o arquivo com o modelo, o PID e o início, e o
-    remove ao final, com sucesso ou com erro;
+1. garante a execução exclusiva (`CreatePipelineLock()`): se o arquivo
+    `predictive_factory.lock` existe na pasta `gpc.predictive.factory`, outra
+    execução está em andamento e a função é interrompida; caso contrário, cria o
+    arquivo com o modelo, o PID e o início, e o remove ao final, com sucesso ou com
+    erro;
 1. consulta `ML_MODEL_REGISTRY` no Oracle por meio de `CheckPredictiveModelExists()`;
     se o modelo existir, encerra sem reprocessar;
 1. cria pastas, datas e o arquivo YAML de configuração por meio de
@@ -178,22 +179,25 @@ A identificação de uma execução é a combinação de `targetModel`, `dataRef
     repositório do modelo como `store`, relatório `"balanced"` e workers `crew`; os
     nodes publicam seus resultados no DuckDB em memória (`im`);
 1. publica os artefatos de log da execução (`Publish_ML_MODEL_ARTIFACT_LOG()`);
-1. consolida `im` no DuckDB nativo (`dk`), com os identificadores definitivos
-    (`ConsolidateTables_ML()`);
-1. disponibiliza o modelo no Oracle Database (`Deploy_ORACLE()`);
+1. troca, em `im`, os identificadores provisórios pelos definitivos das sequences de
+    `dk` (`AssignIdentifiers_ML_IM()`);
+1. copia `im` para o banco nativo do DuckDB (`DeployDuckdb()`) e para o Oracle
+    Database, por `ora_bulk` (`DeployOracle()`);
 1. remove as tabelas de `im` (`DropTables_ML_IM()`).
 
 As etapas posteriores ao `tar_make()` ficam fora do grafo do `targets` porque
 dependem do store completo (metadados, progresso e telemetria de todos os nodes) e
-porque a consolidação e o deploy devem ocorrer uma única vez, após o sucesso de todos
-os nodes.
+porque a atribuição dos identificadores e os deploys devem ocorrer uma única vez,
+após o sucesso de todos os nodes.
 
 ::: {.callout-tip}
 **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
 resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
-`RunPipeline()` localiza o mesmo modelo em `dk` e chama `Deploy_ORACLE()`, que copia
-apenas as tabelas ainda ausentes; com o deploy completo, nenhuma linha é copiada.
+`RunPipeline()` verifica se `im` ainda guarda a execução com identificadores
+definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
+apenas o que falta, e `DropTables_ML_IM()`; com o deploy completo, nenhuma linha é
+copiada.
 :::
 
 ::: {.callout-note}
@@ -205,7 +209,7 @@ registro em `ML_MODEL_REGISTRY` interrompe a execução antes da geração de da
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (etapas de
-consolidação e deploy após o `tar_make()`), em estágio experimental.
+identificadores e deploy após o `tar_make()`), em estágio experimental.
 
 ### Efeitos Colaterais
 
@@ -258,8 +262,10 @@ RunPipeline(
 - [CheckPredictiveModelExists](#fn-CheckPredictiveModelExists)
 - [ConfigurePredictiveModelRun](#fn-ConfigurePredictiveModelRun)
 - [TerminateNodeRun](#fn-TerminateNodeRun)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
+- [CreatePipelineLock](#fn-CreatePipelineLock)
 - `targets::tar_make`
 
 ### Referências
@@ -1497,10 +1503,11 @@ provisórios.
 
 ### Detalhes
 
-A publicação dentro do grafo grava somente em `im`. A consolidação no DuckDB nativo
-(`dk`), com os identificadores definitivos, e a disponibilização no Oracle Database
-ocorrem uma única vez, após o término do `tar_make()`, em `RunPipeline()`
-(`ConsolidateTables_ML()` e `Deploy_ORACLE()`). Essa separação garante que o Oracle
+A publicação dentro do grafo grava somente em `im`. A atribuição dos identificadores
+definitivos e a disponibilização no DuckDB nativo (`dk`) e no Oracle Database ocorrem
+uma única vez, após o término do `tar_make()`, em `RunPipeline()`
+(`AssignIdentifiers_ML_IM()`, `DeployDuckdb()` e `DeployOracle()`). Essa separação
+garante que o Oracle
 receba apenas execuções completas.
 
 A geração de features e a feature store são publicadas pelos builders de dados
@@ -1554,8 +1561,9 @@ listPipelinePublication <- BuildPipelinePublication()
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
 - [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
 
 ### Referências
 
@@ -2205,6 +2213,85 @@ DBI: R Database Interface.
 
 *Gerado a partir de `TerminateNodeRun.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
+## CreatePipelineLock {#fn-CreatePipelineLock .unnumbered}
+
+*Garantir a Execução Exclusiva da Predictive Factory*
+
+### Uso
+
+```r
+CreatePipelineLock(descricao)
+```
+
+### Descrição
+
+
+Cria o arquivo `predictive_factory.lock` na pasta `gpc.predictive.factory`, que marca
+uma execução em andamento, ou interrompe a chamada quando o arquivo já existe.
+
+### Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `descricao` | Vetor de caracteres com as linhas que identificam a execução (por exemplo, o target e a data de referência). |
+
+### Detalhes
+
+Somente uma learning task, ou uma exclusão de modelo, pode usar a Predictive Factory
+por vez, pois o catálogo `im` é compartilhado. O arquivo de lock registra a
+descrição da execução, o PID do processo do R e a hora de início. Quando já existe, a
+função interrompe a chamada com uma mensagem que mostra o conteúdo do lock e o caminho
+do arquivo.
+
+A remoção cabe a quem chamou, com `on.exit(unlink(arquivoLock), add = TRUE)`, para
+que o lock seja liberado com sucesso ou com erro. Se o processo do R for encerrado à
+força, o arquivo permanece e deve ser removido manualmente.
+
+### Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+### Efeitos Colaterais
+
+- cria o arquivo `predictive_factory.lock`.
+
+### Retorno
+
+Caminho do arquivo de lock, invisível.
+
+### Exemplos
+
+```r
+arquivoLock <- CreatePipelineLock(c("targetModel: OF_INFLOW_AUTHORISED"))
+on.exit(unlink(arquivoLock), add = TRUE)
+```
+
+### Família
+
+**Fluxo de Dados**
+
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
+- [CheckExecutionContext_IM](#fn-CheckExecutionContext_IM)
+- [CreateMemoryTables](#fn-CreateMemoryTables)
+- [DeleteModelRun](#fn-DeleteModelRun)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
+- [DropTables_ML_IM](#fn-DropTables_ML_IM)
+
+### Ver também
+
+- [RunPipeline](#fn-RunPipeline)
+- [DeleteModelRun](#fn-DeleteModelRun)
+
+### Referências
+
+R Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R base.
+<https://stat.ethz.ch/R-manual/R-devel/library/base/html/files.html>
+
+---
+
+*Gerado a partir de `CreatePipelineLock.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+
 ## CheckExecutionContext_IM {#fn-CheckExecutionContext_IM .unnumbered}
 
 *Garantir que o DuckDB em Memória Pertence à Execução*
@@ -2270,10 +2357,12 @@ CheckExecutionContext_IM(modelRunConfig$idModel, modelRunConfig$paths$modelPath)
 
 **Fluxo de Dados**
 
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - [CreateMemoryTables](#fn-CreateMemoryTables)
+- [CreatePipelineLock](#fn-CreatePipelineLock)
 - [DeleteModelRun](#fn-DeleteModelRun)
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
 - [DropTables_ML_IM](#fn-DropTables_ML_IM)
 
 ### Ver também
@@ -2308,7 +2397,8 @@ CreateMemoryTables(pipelineBegin)
 
 
 Cria no banco em memória (`im`) uma tabela vazia para cada tabela `ML_*` do banco
-nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da execução.
+nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da
+execução.
 
 ### Parâmetros
 
@@ -2322,7 +2412,7 @@ As tabelas `ML_*` nascem no Oracle Database e já existem em `dk`, criadas uma �
 por `duckdb_predictive_factory_create_tables_ML.sql`; não há cópia de histórico do
 Oracle para o DuckDB. Esta função lê o script
 `duckdb_predictive_factory_create_tables_dk_im.sql`, da pasta
-`gpc.predictive.factory/duckdb`, executa a consulta, que devolve um comando por tabela
+`gpc.predictive.factory/Sources`, executa a consulta, que devolve um comando por tabela
 `dk.ML_*`, e executa cada comando:
 
 ```sql
@@ -2360,17 +2450,19 @@ CreateMemoryTables(pipelineBegin = TRUE)
 
 **Fluxo de Dados**
 
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - [CheckExecutionContext_IM](#fn-CheckExecutionContext_IM)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
+- [CreatePipelineLock](#fn-CreatePipelineLock)
 - [DeleteModelRun](#fn-DeleteModelRun)
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
 - [DropTables_ML_IM](#fn-DropTables_ML_IM)
 
 ### Ver também
 
 - [CheckExecutionContext_IM](#fn-CheckExecutionContext_IM)
 - [DropTables_ML_IM](#fn-DropTables_ML_IM)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - `DuckdbConnection`
 
 ### Referências
@@ -2386,65 +2478,59 @@ Source Software, 6(57), 2959. <https://doi.org/10.21105/joss.02959>
 
 *Gerado a partir de `CreateMemoryTables.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
-## ConsolidateTables_ML {#fn-ConsolidateTables_ML .unnumbered}
+## AssignIdentifiers_ML_IM {#fn-AssignIdentifiers_ML_IM .unnumbered}
 
-*Consolidar as Publicações da Execução no DuckDB Físico*
+*Atribuir os Identificadores Definitivos às Publicações da Execução*
 
 ### Uso
 
 ```r
-ConsolidateTables_ML()
+AssignIdentifiers_ML_IM()
 ```
 
 ### Descrição
 
 
-Transfere para o DuckDB nativo (`dk`) as linhas publicadas no DuckDB em memória
-(`im`) durante a execução, troca os identificadores provisórios pelos definitivos
-das sequences de `dk` e devolve os identificadores definitivos do modelo e das
-gerações de features.
+Troca, nas tabelas `ML_*` do banco em memória (`im`), os identificadores provisórios
+da execução pelos identificadores definitivos, obtidos das sequences do banco nativo
+do DuckDB (`dk`), e devolve esses identificadores.
 
 ### Detalhes
 
-A consolidação ocorre em uma única transação de `dk`, após o `tar_make()` e a
-publicação dos logs (`RunPipeline()`):
+Durante o `tar_make()`, as funções `Publish_ML_*` gravam em `im` com identificadores
+provisórios: `0` para o modelo e `-AAAAMM` para cada geração de features. Antes dos
+deploys, esta função os substitui:
 
-1. **Gerações de features**: para cada linha de `im.ML_FEATURE_GENERATION` com
-    identificador provisório (negativo), procura a chave natural em `dk`. Se existe
-    (execução anterior interrompida antes do deploy), reaproveita o identificador e
-    remove de `dk` a lineage e a feature store dessa geração; se não existe, insere
-    a geração em `dk` e obtém o identificador da sequence com `RETURNING`.
-1. **Modelo**: insere o registro provisório (`0`) em `dk.ML_MODEL_REGISTRY`, com a
-    geração de treino já convertida, e obtém o identificador com `RETURNING`.
-1. **Tabelas dependentes**: copia para `dk` a lineage e a feature store apenas das
-    gerações novas (as reaproveitadas já estão em `dk`) e todas as linhas do target,
-    dos artefatos e das predições. A troca dos identificadores é feita na própria
-    leitura de `im`, por `SELECT * REPLACE (...)` com um mapa
-    provisório → definitivo escrito como `VALUES`.
+1. **Gerações de features**: para cada geração provisória, procura a chave natural
+    (`DATA_REFERENCIA`, `LANDMARK_WINDOW`, `SUMMARY_WINDOW`) em `dk`; se existe,
+    reaproveita o identificador; se não existe, obtém um novo de
+    `dk.SEQ_ML_FEATURE_GENERATION`.
+1. **Modelo**: obtém o identificador de `dk.SEQ_ML_MODEL_REGISTRY`.
+1. **Troca em `im`**: atualiza, em uma única transação de `im`, a geração em
+    `ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE`, `ML_FEATURE_STORE`,
+    `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET` e `ML_MODEL_PREDICTION`, e o modelo em
+    `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e
+    `ML_MODEL_PREDICTION`. A troca usa um mapa provisório → definitivo escrito como
+    `VALUES`.
 
-As tabelas de `im` não são alteradas: o DuckDB permite que uma transação grave em
-um único banco anexado, e toda a escrita da consolidação ocorre em `dk`.
+As chamadas a `nextval()` ficam fora da transação de `im`, pois o DuckDB permite que
+uma transação grave em um único banco anexado e avançar uma sequence é uma escrita em
+`dk`. Uma sequence avançada e não usada deixa um intervalo na numeração, sem outro
+efeito.
 
-```{mermaid}
-sequenceDiagram
-  participant IM as im (memória)
-  participant D as d (DuckDB nativo)
-  IM->>D: INSERT ML_FEATURE_GENERATION ... RETURNING ID
-  Note over IM,D: mapa provisório → definitivo
-  IM->>D: INSERT ML_MODEL_REGISTRY ... RETURNING ID
-  IM->>D: INSERT BY NAME SELECT * REPLACE (mapa) tabelas dependentes
-```
-
-Em caso de erro, a transação é desfeita (`ROLLBACK`) e o erro é propagado; as
-tabelas de `im` permanecem disponíveis para diagnóstico até a próxima execução.
+A função é idempotente: quando `im` já não tem identificadores provisórios (retomada
+após uma falha nos deploys), apenas devolve os identificadores presentes.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental; com
+`DeployDuckdb()` e `DeployOracle()`, substitui `ConsolidateTables_ML()` e
+`Deploy_ORACLE()`.
 
 ### Efeitos Colaterais
 
-- insere linhas nas tabelas `ML_*` de `dk`.
+- avança as sequences de `dk`;
+- atualiza os identificadores das tabelas `ML_*` de `im`.
 
 ### Retorno
 
@@ -2454,7 +2540,7 @@ inteiros com os identificadores definitivos das gerações da execução).
 ### Exemplos
 
 ```r
-idsDefinitivos <- ConsolidateTables_ML()
+idsDefinitivos <- AssignIdentifiers_ML_IM()
 ```
 
 ### Família
@@ -2463,82 +2549,155 @@ idsDefinitivos <- ConsolidateTables_ML()
 
 - [CheckExecutionContext_IM](#fn-CheckExecutionContext_IM)
 - [CreateMemoryTables](#fn-CreateMemoryTables)
+- [CreatePipelineLock](#fn-CreatePipelineLock)
 - [DeleteModelRun](#fn-DeleteModelRun)
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
 - [DropTables_ML_IM](#fn-DropTables_ML_IM)
 
 ### Ver também
 
-- [CreateMemoryTables](#fn-CreateMemoryTables)
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
 - [RunPipeline](#fn-RunPipeline)
 
 ### Referências
 
-DuckDB. INSERT Statement: RETURNING Clause.
-<https://duckdb.org/docs/sql/statements/insert#returning-clause>
+DuckDB Foundation. Sequences: nextval.
+<https://duckdb.org/docs/sql/statements/create_sequence>
 
-DuckDB. Transaction Management.
+DuckDB Foundation. UPDATE Statement: Update From Other Table.
+<https://duckdb.org/docs/sql/statements/update>
+
+DuckDB Foundation. Transaction Management.
 <https://duckdb.org/docs/sql/statements/transactions>
 
 ---
 
-*Gerado a partir de `ConsolidateTables_ML.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `AssignIdentifiers_ML_IM.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
-## Deploy_ORACLE {#fn-Deploy_ORACLE .unnumbered}
+## DeployDuckdb {#fn-DeployDuckdb .unnumbered}
+
+*Disponibilizar os Resultados da Execução no Banco Nativo do DuckDB*
+
+### Uso
+
+```r
+DeployDuckdb()
+```
+
+### Descrição
+
+
+Copia para o banco nativo do DuckDB (`dk`) as linhas das tabelas `ML_*` publicadas no
+banco em memória (`im`) durante a execução, já com os identificadores definitivos.
+
+### Detalhes
+
+É chamada por `RunPipeline()` depois de `AssignIdentifiers_ML_IM()` e antes de
+`DeployOracle()`. As tabelas são copiadas na ordem das chaves estrangeiras, em uma
+única transação de `dk`, por `INSERT INTO dk.<TABELA> BY NAME SELECT ... FROM
+im.<TABELA>`, apenas com as linhas cujo identificador ainda não está em `dk`:
+
+| Tabela | Identificador verificado |
+|:---|:---|
+| `ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE`, `ML_FEATURE_STORE` | `ID_ML_FEATURE_GENERATION` |
+| `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT`, `ML_MODEL_PREDICTION` | `ID_ML_MODEL_REGISTRY` |
+
+A verificação torna a cópia idempotente: uma geração de features reaproveitada de
+execução anterior não é duplicada, e a retomada após uma falha não repete linhas. Em
+caso de erro, a transação é desfeita e as tabelas de `im` são preservadas.
+
+### Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui,
+com `AssignIdentifiers_ML_IM()`, a `ConsolidateTables_ML()`.
+
+### Efeitos Colaterais
+
+- insere linhas nas tabelas `ML_*` de `dk`.
+
+### Retorno
+
+Vetor inteiro nomeado, invisível, com o número de linhas inseridas por tabela.
+
+### Exemplos
+
+```r
+DeployDuckdb()
+```
+
+### Família
+
+**Fluxo de Dados**
+
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
+- [CheckExecutionContext_IM](#fn-CheckExecutionContext_IM)
+- [CreateMemoryTables](#fn-CreateMemoryTables)
+- [CreatePipelineLock](#fn-CreatePipelineLock)
+- [DeleteModelRun](#fn-DeleteModelRun)
+- [DeployOracle](#fn-DeployOracle)
+- [DropTables_ML_IM](#fn-DropTables_ML_IM)
+
+### Ver também
+
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
+- [DeployOracle](#fn-DeployOracle)
+- [DropTables_ML_IM](#fn-DropTables_ML_IM)
+- [RunPipeline](#fn-RunPipeline)
+
+### Referências
+
+DuckDB Foundation. INSERT Statement: INSERT INTO ... BY NAME.
+<https://duckdb.org/docs/sql/statements/insert>
+
+DuckDB Foundation. Transaction Management.
+<https://duckdb.org/docs/sql/statements/transactions>
+
+---
+
+*Gerado a partir de `DeployDuckdb.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+
+## DeployOracle {#fn-DeployOracle .unnumbered}
 
 *Disponibilizar os Resultados da Execução no Oracle Database*
 
 ### Uso
 
 ```r
-Deploy_ORACLE(modelRegistry)
+DeployOracle()
 ```
 
 ### Descrição
 
 
-Copia do DuckDB nativo (`dk`) para o Oracle Database as linhas do modelo preditivo
-e das gerações de features que ele usa, tornando os resultados disponíveis aos
-consumidores corporativos. Na Predictive Factory, deploy designa essa
-disponibilização no Oracle.
-
-### Parâmetros
-
-| Parâmetro | Descrição |
-|---|---|
-| `modelRegistry` | Inteiro com o identificador definitivo do modelo, devolvido por `ConsolidateTables_ML()`. |
+Copia para o Oracle Database, pelo catálogo `ora_bulk` (extensão `oraduck`, carga em
+lote), as linhas das tabelas `ML_*` publicadas no banco em memória (`im`) durante a
+execução, já com os identificadores definitivos.
 
 ### Detalhes
 
-A escrita usa o catálogo `ora_bulk` (extensão `oraduck`), adequado a cargas em lote; as
-verificações de existência usam o catálogo `ora` (extensão `oracle`). Os
-identificadores são os definitivos de `dk`: o Oracle não possui identity nas tabelas
-`ML_FEATURE_GENERATION` e `ML_MODEL_REGISTRY` e recebe os valores atribuídos pelas
-sequences do DuckDB.
+Deploy, no projeto, é tornar os resultados disponíveis aos usuários do Oracle. É
+chamada por `RunPipeline()` depois de `DeployDuckdb()`, com a mesma origem (`im`). As
+tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador
+presente em `im` (geração de features ou modelo), a existência é verificada no Oracle
+pelo catálogo `ora`, com o identificador como bind variable, e a cópia
+(`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT ... FROM im.<TABELA>`) ocorre apenas
+quando o Oracle ainda não tem linhas daquele identificador:
 
-A ordem de carga respeita as chaves estrangeiras:
+| Tabela | Identificador verificado |
+|:---|:---|
+| `ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE`, `ML_FEATURE_STORE` | `ID_ML_FEATURE_GENERATION` |
+| `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT`, `ML_MODEL_PREDICTION` | `ID_ML_MODEL_REGISTRY` |
 
-1. Gerações de features referenciadas pelo modelo (treino, em
-    `ML_MODEL_REGISTRY`, e predição, em `ML_MODEL_PREDICTION`) ausentes no Oracle,
-    com sua lineage e sua feature store.
-1. `ML_MODEL_REGISTRY`.
-1. `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e `ML_MODEL_PREDICTION`.
-
-Cada tabela é copiada somente quando o Oracle ainda não possui linhas do modelo ou
-da geração correspondente. Esse teste por tabela torna a função reexecutável: após
-uma falha parcial, uma nova chamada com o mesmo `modelRegistry` completa as tabelas
-restantes.
-
-::: {.callout-note}
-**Gerações reaproveitadas:** quando a geração de features já existia no Oracle
-(`featureGenerationProcessed = TRUE`), nem a geração nem sua feature store são
-copiadas novamente.
-:::
+A verificação por identificador, com o filtro levado ao Oracle, evita varrer as
+tabelas grandes e torna a cópia idempotente: a retomada após uma falha copia apenas
+o que faltou.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
+`Deploy_ORACLE()`.
 
 ### Efeitos Colaterais
 
@@ -2546,41 +2705,45 @@ Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 
 ### Retorno
 
-Vetor de caracteres, invisível, com as tabelas copiadas para o Oracle.
+Vetor de caracteres, invisível, com as tabelas que receberam linhas.
 
 ### Exemplos
 
 ```r
-Deploy_ORACLE(modelRegistry = 42L)
+DeployOracle()
 ```
 
 ### Família
 
 **Fluxo de Dados**
 
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - [CheckExecutionContext_IM](#fn-CheckExecutionContext_IM)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
 - [CreateMemoryTables](#fn-CreateMemoryTables)
+- [CreatePipelineLock](#fn-CreatePipelineLock)
 - [DeleteModelRun](#fn-DeleteModelRun)
+- [DeployDuckdb](#fn-DeployDuckdb)
 - [DropTables_ML_IM](#fn-DropTables_ML_IM)
 
 ### Ver também
 
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
-- [DeleteModelRun](#fn-DeleteModelRun)
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DropTables_ML_IM](#fn-DropTables_ML_IM)
 - [RunPipeline](#fn-RunPipeline)
 
 ### Referências
 
-DuckDB. ATTACH and DETACH Statements.
-<https://duckdb.org/docs/sql/statements/attach>
+DuckDB Foundation. INSERT Statement: INSERT INTO ... BY NAME.
+<https://duckdb.org/docs/sql/statements/insert>
 
-Oracle. Database SQL Language Reference 19c: INSERT.
-<https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html>
+Oracle. Oracle Database Administrator's Guide 19c: Loading Tables (direct-path
+INSERT).
+<https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-tables.html>
 
 ---
 
-*Gerado a partir de `Deploy_ORACLE.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeployOracle.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DropTables_ML_IM {#fn-DropTables_ML_IM .unnumbered}
 
@@ -2602,7 +2765,7 @@ pelas tabelas de modelagem (`HISTORICAL_DATA`, `DATA_MODEL`, `SPLIT_SET`,
 
 ### Detalhes
 
-É a última etapa de `RunPipeline()`, executada somente após `Deploy_ORACLE()`.
+É a última etapa de `RunPipeline()`, executada somente após `DeployOracle()`.
 Quando a execução falha antes dessa etapa, as tabelas permanecem em `im` para
 diagnóstico e são recriadas por `CreateMemoryTables()` na execução seguinte.
 
@@ -2630,11 +2793,13 @@ DropTables_ML_IM()
 
 **Fluxo de Dados**
 
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - [CheckExecutionContext_IM](#fn-CheckExecutionContext_IM)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
 - [CreateMemoryTables](#fn-CreateMemoryTables)
+- [CreatePipelineLock](#fn-CreatePipelineLock)
 - [DeleteModelRun](#fn-DeleteModelRun)
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
 
 ### Ver também
 
@@ -2711,6 +2876,8 @@ Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 
 ### Efeitos Colaterais
 
+- cria e remove o arquivo `predictive_factory.lock`, como `RunPipeline()`, para não
+  excluir dados durante uma learning task em andamento;
 - exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `dk`.
 
 ### Retorno
@@ -2733,15 +2900,17 @@ DeleteModelRun(
 
 **Fluxo de Dados**
 
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - [CheckExecutionContext_IM](#fn-CheckExecutionContext_IM)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
 - [CreateMemoryTables](#fn-CreateMemoryTables)
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [CreatePipelineLock](#fn-CreatePipelineLock)
+- [DeployDuckdb](#fn-DeployDuckdb)
+- [DeployOracle](#fn-DeployOracle)
 - [DropTables_ML_IM](#fn-DropTables_ML_IM)
 
 ### Ver também
 
-- [Deploy_ORACLE](#fn-Deploy_ORACLE)
+- [DeployOracle](#fn-DeployOracle)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 - [RunPipeline](#fn-RunPipeline)
 
@@ -2794,7 +2963,7 @@ lineages retornam sem executar e a feature store é lida do DuckDB nativo (`dk`)
 que espelha o Oracle (`Publish_ML_FEATURE_STORE()`).
 
 O teste é feito no Oracle, e não no DuckDB, porque somente o Oracle garante que a
-geração foi concluída e disponibilizada (`Deploy_ORACLE()`); uma geração presente
+geração foi concluída e disponibilizada (`DeployOracle()`); uma geração presente
 apenas em `dk` pode pertencer a uma execução interrompida antes do deploy.
 
 A consulta usa `Db("ML_FEATURE_GENERATION")` (dbplyr sobre a conexão Oracle) e
@@ -10151,8 +10320,8 @@ a de treino (`dataModelFeatures`) e a de predição (`dataPredictionFeatures`).
 Identificador provisório: como as duas gerações convivem em `im`, o identificador
 provisório é o negativo do mês de referência no formato `AAAAMM`
 (ex.: `-202607`), o que o torna único na execução e distinguível dos
-identificadores definitivos, sempre positivos. `ConsolidateTables_ML()` troca o
-provisório pelo valor da sequence de `dk`, obtido por `RETURNING`.
+identificadores definitivos, sempre positivos. `AssignIdentifiers_ML_IM()` troca o
+provisório pelo valor da sequence de `dk` antes dos deploys.
 
 O `LINEAGE_CONTRACT` da geração lista as lineages registradas no ambiente
 (`GenerateFeatureLineage_IM_ML_*`), a data de referência e as janelas.
@@ -10206,7 +10375,7 @@ Publish_ML_FEATURE_GENERATION(
 ### Ver também
 
 - [CheckFeatureGenerationExists](#fn-CheckFeatureGenerationExists)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - [Publish_ML_FEATURE_LINEAGE](#fn-Publish_ML_FEATURE_LINEAGE)
 
 ### Referências
@@ -10476,9 +10645,9 @@ Registra o modelo preditivo em `im.ML_MODEL_REGISTRY` com o identificador provis
 
 O modelo é identificado pela geração de features de treino, pelo horizonte preditivo e
 pelo target. Cada execução registra um único modelo, de modo que o identificador
-provisório `0` é único no catálogo `im`. `ConsolidateTables_ML()` insere o registro
-em `dk.ML_MODEL_REGISTRY`, obtém o identificador definitivo da sequence por
-`RETURNING` e o propaga para `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e
+provisório `0` é único no catálogo `im`. Antes dos deploys,
+`AssignIdentifiers_ML_IM()` troca o provisório pelo identificador definitivo da
+sequence de `dk` em `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e
 `ML_MODEL_PREDICTION`. São gravados também o orquestrador (`TARGETS`) e a linguagem
 de execução (`R`).
 
@@ -10531,7 +10700,7 @@ Publish_ML_MODEL_REGISTRY(
 ### Ver também
 
 - [CheckPredictiveModelExists](#fn-CheckPredictiveModelExists)
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
 - [BuildPipelinePublication](#fn-BuildPipelinePublication)
 
@@ -10640,7 +10809,7 @@ Publish_ML_MODEL_TARGET(
 
 - [ResampleDataModel](#fn-ResampleDataModel)
 - `Generate_TARGET`
-- [ConsolidateTables_ML](#fn-ConsolidateTables_ML)
+- [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 
 ### Referências
 

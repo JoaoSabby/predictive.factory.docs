@@ -17,9 +17,9 @@
 #' @details
 #' O modelo é identificado pela geração de features de treino, pelo horizonte preditivo e
 #' pelo target. Cada execução registra um único modelo, de modo que o identificador
-#' provisório `0` é único no catálogo `im`. `ConsolidateTables_ML()` insere o registro
-#' em `dk.ML_MODEL_REGISTRY`, obtém o identificador definitivo da sequence por
-#' `RETURNING` e o propaga para `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e
+#' provisório `0` é único no catálogo `im`. Antes dos deploys,
+#' `AssignIdentifiers_ML_IM()` troca o provisório pelo identificador definitivo da
+#' sequence de `dk` em `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e
 #' `ML_MODEL_PREDICTION`. São gravados também o orquestrador (`TARGETS`) e a linguagem
 #' de execução (`R`).
 #'
@@ -53,7 +53,7 @@
 #'
 #' @family Publicação do Modelo
 #'
-#' @seealso \code{\link{CheckPredictiveModelExists}}, \code{\link{ConsolidateTables_ML}}, \code{\link{Publish_ML_MODEL_ARTIFACT}},
+#' @seealso \code{\link{CheckPredictiveModelExists}}, \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{Publish_ML_MODEL_ARTIFACT}},
 #'   \code{\link{BuildPipelinePublication}}
 #'
 #' @references

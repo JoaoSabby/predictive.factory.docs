@@ -65,10 +65,12 @@ CheckExecutionContext_IM(modelRunConfig$idModel, modelRunConfig$paths$modelPath)
 
 **Fluxo de Dados**
 
-- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
 - [CreateMemoryTables](CreateMemoryTables.qmd)
+- [CreatePipelineLock](CreatePipelineLock.qmd)
 - [DeleteModelRun](DeleteModelRun.qmd)
-- [Deploy_ORACLE](Deploy_ORACLE.qmd)
+- [DeployDuckdb](DeployDuckdb.qmd)
+- [DeployOracle](DeployOracle.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
 
 ## Ver também

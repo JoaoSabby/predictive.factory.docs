@@ -14,7 +14,8 @@ CreateMemoryTables(pipelineBegin)
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Cria no banco em memória (`im`) uma tabela vazia para cada tabela `ML_*` do banco
-nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da execução.
+nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da
+execução.
 
 ## Parâmetros
 
@@ -28,7 +29,7 @@ As tabelas `ML_*` nascem no Oracle Database e já existem em `dk`, criadas uma �
 por `duckdb_predictive_factory_create_tables_ML.sql`; não há cópia de histórico do
 Oracle para o DuckDB. Esta função lê o script
 `duckdb_predictive_factory_create_tables_dk_im.sql`, da pasta
-`gpc.predictive.factory/duckdb`, executa a consulta, que devolve um comando por tabela
+`gpc.predictive.factory/Sources`, executa a consulta, que devolve um comando por tabela
 `dk.ML_*`, e executa cada comando:
 
 ```sql
@@ -66,17 +67,19 @@ CreateMemoryTables(pipelineBegin = TRUE)
 
 **Fluxo de Dados**
 
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
 - [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
-- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [CreatePipelineLock](CreatePipelineLock.qmd)
 - [DeleteModelRun](DeleteModelRun.qmd)
-- [Deploy_ORACLE](Deploy_ORACLE.qmd)
+- [DeployDuckdb](DeployDuckdb.qmd)
+- [DeployOracle](DeployOracle.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
 
 ## Ver também
 
 - [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
-- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
 - `DuckdbConnection`
 
 ## Referências

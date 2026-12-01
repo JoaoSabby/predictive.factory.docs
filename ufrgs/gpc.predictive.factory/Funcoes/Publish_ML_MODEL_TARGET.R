@@ -59,7 +59,7 @@
 #' @family Publicação do Modelo
 #'
 #' @seealso \code{\link{ResampleDataModel}}, \code{\link{Generate_TARGET}},
-#'   \code{\link{ConsolidateTables_ML}}
+#'   \code{\link{AssignIdentifiers_ML_IM}}
 #'
 #' @references
 #' Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.

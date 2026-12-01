@@ -308,8 +308,9 @@
   porção `VALID` de `im.SPLIT_SET`, com 50 rodadas de paciência.
 
 "deploy": >-
-  Na Predictive Factory, disponibilização dos resultados de uma execução no Oracle
-  Database, feita por `Deploy_ORACLE()` após a consolidação no DuckDB nativo. Ver
+  Na Predictive Factory, disponibilização dos resultados de uma execução a partir do
+  banco em memória (`im`): no banco nativo do DuckDB, por `DeployDuckdb()`, e no Oracle
+  Database, por `DeployOracle()`, que os torna disponíveis aos usuários do Oracle. Ver
   @sec-fluxo-dados.
 
 "bind variable": >-

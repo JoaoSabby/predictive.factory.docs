@@ -41,10 +41,12 @@
 
 | Função | Descrição |
 |---|---|
+| [CreatePipelineLock](funcoes/CreatePipelineLock.qmd) | Garantir a Execução Exclusiva da Predictive Factory |
 | [CheckExecutionContext_IM](funcoes/CheckExecutionContext_IM.qmd) | Garantir que o DuckDB em Memória Pertence à Execução |
 | [CreateMemoryTables](funcoes/CreateMemoryTables.qmd) | Criar as Tabelas ML_* da Execução no Catálogo im |
-| [ConsolidateTables_ML](funcoes/ConsolidateTables_ML.qmd) | Consolidar as Publicações da Execução no DuckDB Físico |
-| [Deploy_ORACLE](funcoes/Deploy_ORACLE.qmd) | Disponibilizar os Resultados da Execução no Oracle Database |
+| [AssignIdentifiers_ML_IM](funcoes/AssignIdentifiers_ML_IM.qmd) | Atribuir os Identificadores Definitivos às Publicações da Execução |
+| [DeployDuckdb](funcoes/DeployDuckdb.qmd) | Disponibilizar os Resultados da Execução no Banco Nativo do DuckDB |
+| [DeployOracle](funcoes/DeployOracle.qmd) | Disponibilizar os Resultados da Execução no Oracle Database |
 | [DropTables_ML_IM](funcoes/DropTables_ML_IM.qmd) | Remover as Tabelas do DuckDB em Memória |
 | [DeleteModelRun](funcoes/DeleteModelRun.qmd) | Excluir a Última Execução de um Contexto de Modelo |
 

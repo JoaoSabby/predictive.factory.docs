@@ -1,0 +1,88 @@
+---
+title: "DeployOracle"
+subtitle: "Disponibilizar os Resultados da Execução no Oracle Database"
+---
+
+## Uso
+
+```r
+DeployOracle()
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Copia para o Oracle Database, pelo catálogo `ora_bulk` (extensão `oraduck`, carga em
+lote), as linhas das tabelas `ML_*` publicadas no banco em memória (`im`) durante a
+execução, já com os identificadores definitivos.
+
+## Detalhes
+
+Deploy, no projeto, é tornar os resultados disponíveis aos usuários do Oracle. É
+chamada por `RunPipeline()` depois de `DeployDuckdb()`, com a mesma origem (`im`). As
+tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador
+presente em `im` (geração de features ou modelo), a existência é verificada no Oracle
+pelo catálogo `ora`, com o identificador como bind variable, e a cópia
+(`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT ... FROM im.<TABELA>`) ocorre apenas
+quando o Oracle ainda não tem linhas daquele identificador:
+
+| Tabela | Identificador verificado |
+|:---|:---|
+| `ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE`, `ML_FEATURE_STORE` | `ID_ML_FEATURE_GENERATION` |
+| `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT`, `ML_MODEL_PREDICTION` | `ID_ML_MODEL_REGISTRY` |
+
+A verificação por identificador, com o filtro levado ao Oracle, evita varrer as
+tabelas grandes e torna a cópia idempotente: a retomada após uma falha copia apenas
+o que faltou.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
+`Deploy_ORACLE()`.
+
+## Efeitos Colaterais
+
+- insere linhas nas tabelas `ML_*` do Oracle Database.
+
+## Retorno
+
+Vetor de caracteres, invisível, com as tabelas que receberam linhas.
+
+## Exemplos
+
+```r
+DeployOracle()
+```
+
+## Família
+
+**Fluxo de Dados**
+
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
+- [CreatePipelineLock](CreatePipelineLock.qmd)
+- [DeleteModelRun](DeleteModelRun.qmd)
+- [DeployDuckdb](DeployDuckdb.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+
+## Ver também
+
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
+- [DeployDuckdb](DeployDuckdb.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+- [RunPipeline](RunPipeline.qmd)
+
+## Referências
+
+DuckDB Foundation. INSERT Statement: INSERT INTO ... BY NAME.
+<https://duckdb.org/docs/sql/statements/insert>
+
+Oracle. Oracle Database Administrator's Guide 19c: Loading Tables (direct-path
+INSERT).
+<https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-tables.html>
+
+---
+
+*Gerado a partir de `DeployOracle.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

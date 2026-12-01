@@ -50,6 +50,8 @@
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
+#' - cria e remove o arquivo `predictive_factory.lock`, como `RunPipeline()`, para não
+#'   excluir dados durante uma learning task em andamento;
 #' - exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `dk`.
 #'
 #' @param targetModel Nome do target, em maiúsculas (ex.: `"OF_INFLOW_AUTHORISED"`).
@@ -62,7 +64,7 @@
 #'
 #' @family Fluxo de Dados
 #'
-#' @seealso \code{\link{Deploy_ORACLE}}, \code{\link{TuneModelInitialGrid}},
+#' @seealso \code{\link{DeployOracle}}, \code{\link{TuneModelInitialGrid}},
 #'   \code{\link{RunPipeline}}
 #'
 #' @references
@@ -89,6 +91,14 @@ DeleteModelRun <- function(
     summaryWindow,
     landmarkWindow
 ){
+  ## Execucao exclusiva da Predictive Factory
+  # Impede a exclusao durante uma learning task em andamento
+  arquivoLock <- CreatePipelineLock(
+    descricao = c("exclusao: DeleteModelRun", paste("targetModel:", targetModel))
+  )
+  # Libera o lock ao final, com sucesso ou com erro
+  on.exit(unlink(arquivoLock), add = TRUE)
+
   ## Localizacao da ultima execucao do contexto
   # Registro mais recente para o target, horizonte e janelas
   modelo <- DBI::dbGetQuery(

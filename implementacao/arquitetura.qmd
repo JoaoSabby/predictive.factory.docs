@@ -57,9 +57,10 @@ flowchart TB
   end
   subgraph POS["Depois do grafo"]
     direction LR
-    L["Publish_ML_MODEL_ARTIFACT_LOG()"] --> CO["ConsolidateTables_ML()<br/>im → dk"]
-    CO --> DE["Deploy_ORACLE()<br/>dk → Oracle"]
-    DE --> DR(["DropTables_ML_IM()"])
+    L["Publish_ML_MODEL_ARTIFACT_LOG()"] --> ID["AssignIdentifiers_ML_IM()<br/>IDs definitivos em im"]
+    ID --> DD["DeployDuckdb()<br/>im → dk"]
+    DD --> DO["DeployOracle()<br/>im → ora_bulk"]
+    DO --> DR(["DropTables_ML_IM()"])
   end
   PRE --> TM
   TM --> POS
@@ -181,8 +182,9 @@ sequenceDiagram
   O->>IM: feature store e target (bulk)
   Note over O,IM: Após o tar_make(), em RunPipeline()
   N->>IM: Publish_ML_MODEL_ARTIFACT_LOG()
-  IM->>D: ConsolidateTables_ML(): INSERT ... RETURNING ID
-  D->>O: Deploy_ORACLE(): somente o que ainda não está no Oracle
+  D-->>IM: AssignIdentifiers_ML_IM(): nextval e UPDATE dos IDs em im
+  IM->>D: DeployDuckdb(): somente o que ainda não está em dk
+  IM->>O: DeployOracle(): somente o que ainda não está no Oracle
   IM-->>IM: DropTables_ML_IM()
 ```
 
@@ -193,21 +195,24 @@ identificadores são atribuídos pelas sequences do catálogo `dk`, criadas com 
 por `duckdb_predictive_factory_create_tables_ML.sql` e iniciadas em 1, pois as tabelas
 nascem vazias no Oracle e no DuckDB.
 Durante o grafo, as publicações em `im` usam identificadores provisórios
-(@tbl-identificadores), trocados pelos definitivos na consolidação.
+(@tbl-identificadores), trocados pelos definitivos em `im` antes dos deploys.
 
 : Identificadores provisórios e definitivos {#tbl-identificadores tbl-colwidths="[30,30,40]"}
 
 | Tabela | Provisório em `im` | Definitivo |
 |:---|:---|:---|
-| `ML_MODEL_REGISTRY` | `0` (um modelo por execução) | `nextval` da sequence de `dk`, por `RETURNING` |
+| `ML_MODEL_REGISTRY` | `0` (um modelo por execução) | `nextval` da sequence de `dk` |
 | `ML_FEATURE_GENERATION` | $-\text{AAAAMM}$ do mês da geração (ex.: `-202607`) | `nextval`, ou o identificador existente em `dk` para a mesma chave natural |
-| Demais tabelas | herdam os identificadores acima | trocados na leitura de `im` por `SELECT * REPLACE (...)` |
+| Demais tabelas | herdam os identificadores acima | trocados em `im` por `UPDATE`, com o mapa provisório → definitivo |
 
-Duas propriedades do DuckDB orientam a consolidação. Uma transação grava em um único
-banco anexado; por isso, `ConsolidateTables_ML()` não altera `im` e faz toda a troca de
-identificadores na leitura, gravando apenas em `dk`. E a sequence avança mesmo quando a
-inserção falha; uma falha deixa uma lacuna na numeração, sem efeito sobre a integridade
-referencial [@duckdbquack].
+Com os identificadores definitivos em `im`, o banco em memória é a única origem dos
+dois deploys: `DeployDuckdb()` copia para `dk` e `DeployOracle()` copia para o Oracle,
+pelo catálogo `ora_bulk`. Duas propriedades do DuckDB orientam essa ordem. Uma transação
+grava em um único banco anexado; por isso, `AssignIdentifiers_ML_IM()` chama `nextval()`
+fora da transação que atualiza `im`, e cada deploy grava em um só destino. E a sequence
+avança mesmo quando a operação falha; uma falha deixa uma lacuna na numeração, sem
+efeito sobre a integridade referencial [@duckdbquack]. Os dois deploys copiam apenas as
+linhas cujo identificador ainda não está no destino, o que os torna idempotentes.
 
 ### Reaproveitamento das features
 
@@ -334,7 +339,7 @@ de validação na carga.
 ### Implementação no Oracle Database
 
 As tabelas `ML_*` nascem no Oracle Database. O DDL das nove tabelas está em um único
-script, `gpc.predictive.factory/oracle/oracle_predictive_factory_create_tables_ML.sql`,
+script, `gpc.predictive.factory/Sources/oracle_predictive_factory_create_tables_ML.sql`,
 na ordem das dependências, com o cabeçalho de documentação de cada tabela:
 
 - **Particionamento:** features, target e predição usam particionamento composto, por
@@ -353,7 +358,7 @@ na ordem das dependências, com o cabeçalho de documentação de cada tabela:
 ### Espelho no DuckDB
 
 As mesmas tabelas existem no banco nativo do DuckDB (`dk`), criadas uma única vez por
-`gpc.predictive.factory/duckdb/duckdb_predictive_factory_create_tables_ML.sql`, que
+`gpc.predictive.factory/Sources/duckdb_predictive_factory_create_tables_ML.sql`, que
 também carrega do Oracle as tabelas de biblioteca; não há cópia de histórico do Oracle
 para o DuckDB. A cada execução, `CreateMemoryTables()` executa
 `duckdb_predictive_factory_create_tables_dk_im.sql`, que gera um
@@ -380,7 +385,7 @@ outra linguagem, leia o artefato sem consultar o código que o gerou. São três
 %%| label: fig-contrato-niveis
 %%| fig-cap: "Meta-contrato, contrato e objeto"
 flowchart LR
-  MC["Meta-contrato v2<br/>JSON Schema 2020-12<br/>sources/"] -- "valida" --> CT["Contrato do tipo<br/>ML_LIBRARY_ARTIFACT.ARTIFACT_CONTRACT"]
+  MC["Meta-contrato v2<br/>JSON Schema 2020-12<br/>Sources/"] -- "valida" --> CT["Contrato do tipo<br/>ML_LIBRARY_ARTIFACT.ARTIFACT_CONTRACT"]
   CT -- "payload_schema valida" --> OB["Objeto<br/>ML_MODEL_ARTIFACT.CONTENT_*"]
   IM["Esquema de instância v1"] -- "valida" --> MD["Metadados da instância<br/>ML_MODEL_ARTIFACT.CONTENT_METADATA"]
   CT -- "contract_ref" --> MD
@@ -469,8 +474,8 @@ As normas e os conceitos que fundamentam esses controles estão em
 | Método | Transformações fixadas no treino | projeção de `SELECT_FEATURES_FILTER` em `PrepareDataPredict()` |
 | Código | Uma função por arquivo, sem função aninhada, cabeçalho roxygen | `Funcoes/<Nome>.R`; esta referência é gerada dos cabeçalhos |
 | Código | SQL renderizado estável entre meses | [bind variables]{.gl key="bind variable"} em todas as lineages |
-| Governança | Contratos validados por JSON Schema | meta-contrato v2 e contratos em `sources/` |
-| Governança | Oracle recebe só execuções completas | `Deploy_ORACLE()` após `ConsolidateTables_ML()` |
+| Governança | Contratos validados por JSON Schema | meta-contrato v2 e contratos em `Sources/` |
+| Governança | Oracle recebe só execuções completas | `DeployDuckdb()` e `DeployOracle()` após o `tar_make()` |
 | Medição | Telemetria e trilha de auditoria por node | `LogNodeRun()` e `Publish_ML_MODEL_ARTIFACT_LOG()` |
 
 Os padrões de codificação também são controles: comentários de código impessoais e sem
@@ -586,9 +591,10 @@ Duas operações completam a rotina:
   as usa. Apenas a última data de referência pode ser excluída, para não quebrar o
   encadeamento do tuning.
 - **Falha no deploy:** as cópias para o Oracle não formam uma única transação. Se
-  `Deploy_ORACLE()` falhar após registrar o modelo, uma nova chamada de `RunPipeline()`
-  com os mesmos parâmetros encontra o modelo no Oracle, localiza-o em `dk` e chama
-  `Deploy_ORACLE()`, que copia apenas as tabelas ainda ausentes.
+  `DeployOracle()` falhar após registrar o modelo, uma nova chamada de `RunPipeline()`
+  com os mesmos parâmetros encontra o modelo no Oracle e, como `im` ainda guarda a
+  execução com os identificadores definitivos, chama `DeployDuckdb()` e
+  `DeployOracle()`, que copiam apenas o que falta.
 
 Além das tabelas, cada execução grava, na pasta do modelo, o store `_targets`, os
 artefatos em `artifacts/`, os registros em `logs/` (telemetria, traces e auditoria) e o

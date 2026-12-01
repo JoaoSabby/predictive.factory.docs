@@ -14,11 +14,11 @@
 #' @details
 #' | Tipo de artefato | Fonte |
 #' |---|---|
-#' | `LOG_PIPELINE_ENVIRONMENT` | node `pipelineBegin` (`targets::tar_read()`), sem as variáveis de ambiente |
+#' | `LOG_PIPELINE_ENVIRONMENT` | node `pipelineBegin` (`targets::tar_read()`): `platform` e `packages` de `sessioninfo` no nível superior, demais campos opcionais, sem as variáveis de ambiente |
 #' | `LOG_PIPELINE_MANIFEST` | `targets::tar_manifest()` do script `_targets.R` |
 #' | `LOG_PIPELINE_METADATA` | `targets::tar_meta()` do store |
 #' | `LOG_PIPELINE_PROGRESS` | `targets::tar_progress()` do store |
-#' | `LOG_NODE_RUN_TELEMETRY` | arquivos do `autometric` em `logs/telemetry` |
+#' | `LOG_NODE_RUN_TELEMETRY` | arquivos do `autometric` em `logs/telemetry`, em `metrics$nodes`, com `timestamp` da publicação |
 #'
 #' As variáveis de ambiente do processo (`Environment` em `pipelineBegin`) não são
 #' publicadas, pois podem conter credenciais. O ambiente publicado inclui usuário,
@@ -77,9 +77,20 @@ Publish_ML_MODEL_ARTIFACT_LOG <- function(modelRunConfig, modelRegistry = 0L){
   # Ambiente da execucao sem as variaveis de ambiente
   ambiente <- targets::tar_read(pipelineBegin, store = storePath)
   ambiente$Environment <- NULL
+  # Plataforma e pacotes no nivel superior, conforme o contrato
+  ambiente <- c(
+    list(
+      platform = unclass(ambiente$SessionInfo$platform),
+      packages = as.data.frame(ambiente$SessionInfo$packages)
+    ),
+    ambiente[setdiff(names(ambiente), c("SessionInfo", "PlatformInfo"))]
+  )
   # Telemetria de hardware de todos os nodes
   arquivosTelemetria <- list.files(modelRunConfig$paths$logsTelemetryPath, full.names = TRUE)
-  telemetria <- do.call(rbind, lapply(arquivosTelemetria, autometric::log_read))
+  telemetria <- list(
+    timestamp = sub("(\\d{2})(\\d{2})$", "\\1:\\2", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z")),
+    metrics = list(nodes = do.call(rbind, lapply(arquivosTelemetria, autometric::log_read)))
+  )
 
   ## Definicao dos artefatos
   # Tipo, node e conteudo de cada log

@@ -48,6 +48,7 @@ DropTables_ML_IM()
 
 **Fluxo de Dados**
 
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
 - [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
 - [DeleteModelRun](DeleteModelRun.qmd)
 - [Deploy_ORACLE](Deploy_ORACLE.qmd)

@@ -35,9 +35,13 @@
 #' 1. Para as tabelas de biblioteca, insere em `d` os identificadores presentes no
 #'     Oracle e ausentes no DuckDB, de modo que novos métodos e novos tipos de
 #'     artefato cadastrados no Oracle fiquem disponíveis sem recriar o espelho.
-#' 1. Para cada tabela transacional (todas exceto as de biblioteca), recria a
-#'     tabela em `im` com a estrutura de `d` e sem linhas
-#'     (`CREATE OR REPLACE TABLE im.<TABELA> AS SELECT * FROM d.<TABELA> LIMIT 0`).
+#' 1. Para cada tabela transacional (todas exceto as de biblioteca), cria a tabela em
+#'     `im` com a estrutura de `d` e sem linhas, quando ainda não existe
+#'     (`CREATE TABLE IF NOT EXISTS im.<TABELA> AS SELECT * FROM d.<TABELA> LIMIT 0`).
+#'     As tabelas existentes são preservadas: ao retomar uma execução interrompida, os
+#'     nodes já concluídos não são refeitos pelo `targets`, e as linhas que eles
+#'     publicaram precisam continuar em `im`. A limpeza de `im` entre execuções de modelos
+#'     diferentes é feita antes do `tar_make()`, por `CheckExecutionContext_IM()`.
 #'
 #' 1. Recria em `d` a view `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, lida
 #'     por `TuneModelInitialGrid()`, a partir do template de mesmo nome. A view existe desde
@@ -72,7 +76,7 @@
 #' @section Efeitos Colaterais:
 #' - cria sequences e tabelas no catálogo `d` quando ausentes;
 #' - insere em `d` o histórico do Oracle e os novos registros de biblioteca;
-#' - recria vazias as tabelas transacionais no catálogo `im`;
+#' - cria as tabelas transacionais ausentes no catálogo `im`;
 #' - recria a view do histórico de tuning no catálogo `d`.
 #'
 #' @param pipelineBegin Objeto devolvido pelo node `pipelineBegin`. Não é usado no
@@ -87,7 +91,8 @@
 #' @family Fluxo de Dados
 #'
 #' @seealso \code{\link{ConsolidateTables_ML}}, \code{\link{Deploy_ORACLE}},
-#'   \code{\link{DropTables_ML_IM}}, \code{\link{TemplateRender}}
+#'   \code{\link{DropTables_ML_IM}}, \code{\link{CheckExecutionContext_IM}},
+#'   \code{\link{TemplateRender}}
 #'
 #' @references
 #' DuckDB. ATTACH and DETACH Statements.
@@ -166,12 +171,12 @@ InitializeTables_ML <- function(
   }
 
   ## Criacao das tabelas da execucao no catalogo im
-  # Estrutura de d, sem linhas e sem restricoes
+  # Estrutura de d, sem linhas e sem restricoes; preserva as tabelas existentes
   tabelasIm <- setdiff(tabelasML, tabelasBiblioteca)
   for(tabela in tabelasIm){
     DBI::dbExecute(
       conn = DuckdbConnection(),
-      statement = glue::glue("CREATE OR REPLACE TABLE im.{tabela} AS SELECT * FROM d.{tabela} LIMIT 0")
+      statement = glue::glue("CREATE TABLE IF NOT EXISTS im.{tabela} AS SELECT * FROM d.{tabela} LIMIT 0")
     )
   }
 

@@ -67,6 +67,7 @@ book:
         - referencia/funcoes/LogNodeRunTelemetry.qmd
         - referencia/funcoes/LogNodeRunAudit.qmd
         - referencia/funcoes/TerminateNodeRun.qmd
+        - referencia/funcoes/CheckExecutionContext_IM.qmd
         - referencia/funcoes/InitializeTables_ML.qmd
         - referencia/funcoes/ConsolidateTables_ML.qmd
         - referencia/funcoes/Deploy_ORACLE.qmd

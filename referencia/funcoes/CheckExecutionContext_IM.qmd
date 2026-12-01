@@ -1,0 +1,90 @@
+---
+title: "CheckExecutionContext_IM"
+subtitle: "Garantir que o DuckDB em Memória Pertence à Execução"
+---
+
+## Uso
+
+```r
+CheckExecutionContext_IM(idModel, storePath)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Verifica, antes do `tar_make()`, se o catálogo `im` guarda as publicações do mesmo
+modelo. Se guarda, a execução é uma retomada e `im` é preservado; caso contrário, `im`
+é limpo, recebe a marca do modelo e o store do `targets` é invalidado, para que todos
+os nodes sejam refeitos.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `idModel` | Identificador do modelo na execução (`modelRunConfig$idModel`). |
+| `storePath` | Caminho do store do `targets` (`modelRunConfig$paths$modelPath`). |
+
+## Detalhes
+
+O `targets` não refaz um node concluído cujas dependências não mudaram. As publicações
+em `im` são efeitos colaterais desses nodes: se `im` fosse esvaziado ao retomar uma
+execução interrompida, os nodes já concluídos seriam pulados e as suas linhas não
+voltariam a `im`. A marca `im.RUN_CONTEXT` (`ID_MODEL`, `CREATED_AT`) resolve os três
+casos:
+
+| Situação | Ação |
+|---|---|
+| `im.RUN_CONTEXT` com o mesmo `idModel` | retomada: preserva `im` e o store |
+| `im.RUN_CONTEXT` de outro modelo | remove as tabelas de `im`, grava a nova marca e invalida o store |
+| `im` sem marca (primeira execução ou banco em memória reiniciado) | idem |
+
+A invalidação usa `targets::tar_invalidate()` sobre todos os nodes, apenas quando o
+store já tem metadados. `DropTables_ML_IM()`, ao fim de uma execução concluída, remove
+também a marca.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Efeitos Colaterais
+
+- pode remover as tabelas de `im`, criar `im.RUN_CONTEXT` e invalidar o store.
+
+## Retorno
+
+Lógico, invisível: `TRUE` quando a execução é uma retomada.
+
+## Exemplos
+
+```r
+CheckExecutionContext_IM(modelRunConfig$idModel, modelRunConfig$paths$modelPath)
+```
+
+## Família
+
+**Fluxo de Dados**
+
+- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [DeleteModelRun](DeleteModelRun.qmd)
+- [Deploy_ORACLE](Deploy_ORACLE.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+- [InitializeTables_ML](InitializeTables_ML.qmd)
+
+## Ver também
+
+- [RunPipeline](RunPipeline.qmd)
+- [InitializeTables_ML](InitializeTables_ML.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+- `targets::tar_invalidate`
+
+## Referências
+
+Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented
+pipeline toolkit for reproducibility and high-performance computing. Journal of Open
+Source Software, 6(57), 2959.
+<https://doi.org/10.21105/joss.02959>
+
+---
+
+*Gerado a partir de `CheckExecutionContext_IM.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

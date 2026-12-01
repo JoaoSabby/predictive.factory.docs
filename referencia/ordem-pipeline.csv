@@ -21,6 +21,7 @@ Execução e registro dos nodes,LogNodeRunTraces
 Execução e registro dos nodes,LogNodeRunTelemetry
 Execução e registro dos nodes,LogNodeRunAudit
 Execução e registro dos nodes,TerminateNodeRun
+Fluxo de dados,CheckExecutionContext_IM
 Fluxo de dados,InitializeTables_ML
 Fluxo de dados,ConsolidateTables_ML
 Fluxo de dados,Deploy_ORACLE

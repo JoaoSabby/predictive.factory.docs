@@ -44,6 +44,7 @@ flowchart TB
     M(["_Main.R da learning task"]) --> S["_Setup.R e<br/>SourceFuncoesProjeto()"]
     S --> R["RunPipeline()<br/>CheckPredictiveModelExists()"]
     R --> C["ConfigurePredictiveModelRun()<br/>datas, pastas e lock"]
+    C --> X["CheckExecutionContext_IM()<br/>im deste modelo?"]
   end
   subgraph TM["tar_make()"]
     direction LR
@@ -66,7 +67,7 @@ flowchart TB
   classDef task fill:#f7fafc,stroke:#4a5568,color:#1a202c
   classDef grafo fill:#e8f1fb,stroke:#2b6cb0,color:#1a365d
   classDef pos fill:#edf7ed,stroke:#2f855a,color:#1c4532
-  class M,S,R,C task
+  class M,S,R,C,X task
   class B,H,PD,MO,P,PU grafo
   class L,CO,DE,DR pos
   style PRE fill:#ffffff,stroke:#a0aec0,color:#1a202c
@@ -172,10 +173,12 @@ sequenceDiagram
   participant D as DuckDB físico (d)
   participant IM as DuckDB em memória (im)
   participant N as Nodes do targets
+  Note over D,IM: Antes do tar_make(): CheckExecutionContext_IM()
+  IM-->>IM: outro modelo ou sem marca: limpa im e invalida o store
   Note over O,IM: BuildPipelineBegin: InitializeTables_ML()
   O->>D: DDL + histórico, se d.<TABELA> não existe
   O->>D: novos registros de biblioteca
-  D->>IM: CREATE TABLE im.<TABELA> (estrutura, sem linhas)
+  D->>IM: CREATE TABLE IF NOT EXISTS im.<TABELA> (estrutura, sem linhas)
   Note over N,IM: Durante o tar_make()
   N->>IM: Publish_ML_* com identificadores provisórios
   O->>IM: feature store e target (bulk)
@@ -544,6 +547,13 @@ parâmetros não reprocessa o modelo: a existência do registro no Oracle interr
 execução antes da geração dos dados. Se a execução for interrompida dentro do grafo, uma
 nova chamada retoma o pipeline: o `targets` executa apenas os nodes que não terminaram ou
 cujas dependências mudaram [@landau2021].
+
+A retomada depende do catálogo `im`, porque as publicações dos nodes já concluídos estão
+nele e não são refeitas. Antes do `tar_make()`, `CheckExecutionContext_IM()` lê a marca
+`im.RUN_CONTEXT`: se ela pertence ao mesmo modelo, `im` é preservado; se pertence a outro
+modelo ou não existe (por exemplo, quando o banco em memória foi reiniciado), as tabelas de `im` são
+removidas, a nova marca é gravada e o store do `targets` é invalidado, de modo que todos os
+nodes são refeitos e voltam a publicar em `im`.
 
 : Principais opções da execução {#tbl-opcoes tbl-colwidths="[40,16,44]"}
 

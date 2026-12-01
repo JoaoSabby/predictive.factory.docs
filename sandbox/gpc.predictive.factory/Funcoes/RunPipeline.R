@@ -28,6 +28,10 @@
 #'     se o modelo existir, encerra sem reprocessar;
 #' 1. cria pastas, datas e o arquivo YAML de configuração por meio de
 #'     `ConfigurePredictiveModelRun()`;
+#' 1. garante, por `CheckExecutionContext_IM()`, que o catálogo `im` pertence a este
+#'     modelo: se pertence (retomada), preserva as publicações dos nodes já concluídos;
+#'     caso contrário, limpa `im` e invalida o store, para que todos os nodes sejam
+#'     refeitos;
 #' 1. executa `targets::tar_make()` com o script `_targets.R` do orquestrador, o
 #'     repositório do modelo como `store`, relatório `"balanced"` e workers `crew`; os
 #'     nodes publicam seus resultados no DuckDB em memória (`im`);
@@ -195,6 +199,13 @@ RunPipeline <- function(
     landmarkWindow = landmarkWindow
   )
   
+  ## Contexto da execucao no DuckDB em memoria
+  # Limpa im e invalida o store quando im nao pertence a este modelo
+  CheckExecutionContext_IM(
+    idModel = modelRunConfig$idModel,
+    storePath = modelRunConfig$paths$modelPath
+  )
+
   ## Execucao do pipeline targets
   # Executa pipeline
   tar_make(

@@ -73,6 +73,7 @@ Deploy_ORACLE(modelRegistry = 42L)
 
 **Fluxo de Dados**
 
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
 - [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
 - [DeleteModelRun](DeleteModelRun.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)

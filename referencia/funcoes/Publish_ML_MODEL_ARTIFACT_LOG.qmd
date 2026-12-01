@@ -29,11 +29,11 @@ store do `targets` e os arquivos de telemetria estão completos.
 
 | Tipo de artefato | Fonte |
 |---|---|
-| `LOG_PIPELINE_ENVIRONMENT` | node `pipelineBegin` (`targets::tar_read()`), sem as variáveis de ambiente |
+| `LOG_PIPELINE_ENVIRONMENT` | node `pipelineBegin` (`targets::tar_read()`): `platform` e `packages` de `sessioninfo` no nível superior, demais campos opcionais, sem as variáveis de ambiente |
 | `LOG_PIPELINE_MANIFEST` | `targets::tar_manifest()` do script `_targets.R` |
 | `LOG_PIPELINE_METADATA` | `targets::tar_meta()` do store |
 | `LOG_PIPELINE_PROGRESS` | `targets::tar_progress()` do store |
-| `LOG_NODE_RUN_TELEMETRY` | arquivos do `autometric` em `logs/telemetry` |
+| `LOG_NODE_RUN_TELEMETRY` | arquivos do `autometric` em `logs/telemetry`, em `metrics$nodes`, com `timestamp` da publicação |
 
 As variáveis de ambiente do processo (`Environment` em `pipelineBegin`) não são
 publicadas, pois podem conter credenciais. O ambiente publicado inclui usuário,

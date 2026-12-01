@@ -1,0 +1,52 @@
+/*
+#' @title DDL do espelho DuckDB da tabela ML_MODEL_TARGET
+#'
+#' @description
+#' Cria no DuckDB físico (catálogo `d`) a tabela `ML_MODEL_TARGET`, espelho da tabela do
+#' Oracle Database com os mesmos nomes de colunas e restrições. É executado por
+#' `InitializeTables_ML()` quando a tabela ainda não existe em `d`.
+#'
+#' @details
+#' Gerado a partir do DDL Oracle (`gpc.predictive.factory/oracle`) com as seguintes
+#' conversões: `NUMBER(p)` para `INTEGER` ou `BIGINT`, `NUMBER(p,s)` para
+#' `DECIMAL(p,s)`, `VARCHAR2` e `CLOB` para `VARCHAR`, `DATE` para `DATE` e `BLOB`
+#' para `BLOB`. As restrições declaradas por `ALTER TABLE` no Oracle entram no
+#' próprio `CREATE TABLE`, pois o DuckDB não aceita a inclusão posterior.
+#' `TRUNC(x, 'MM')` vira `date_trunc('month', x)`, `REGEXP_LIKE` vira
+#' `regexp_matches` e `IS JSON` vira `json_valid(decode(x))`. As chaves
+#' estrangeiras para tabelas fora do prefixo `ML_` não são criadas, pois essas
+#' tabelas não existem no DuckDB; no Oracle elas são `RELY DISABLE NOVALIDATE`.
+#'
+#' Placeholders: `{{catalog}}` (catálogo de destino).
+#'
+#' @references
+#' DuckDB. CREATE TABLE Statement.
+#' https://duckdb.org/docs/sql/statements/create_table
+#'
+#' DuckDB. Constraints.
+#' https://duckdb.org/docs/sql/constraints
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+-- Tabela espelho do Oracle
+CREATE TABLE IF NOT EXISTS {{catalog}}.ML_MODEL_TARGET (
+  ID_ML_MODEL_REGISTRY                     INTEGER        NOT NULL,
+  ID_ML_FEATURE_GENERATION                 INTEGER        NOT NULL,
+  DATA_REFERENCIA                          DATE           NOT NULL,
+  SEQUENCIA_CLIENTE                        INTEGER        NOT NULL,
+  EVENT_DATE                               DATE           NOT NULL,
+  RESAMPLE_SPLIT                           VARCHAR        NOT NULL,
+  RESAMPLE_WEIGHT                          DECIMAL(8,4)   DEFAULT 1.0 NOT NULL,
+  TARGET_VALUE                             DECIMAL(18,6)  DEFAULT 0 NOT NULL,
+  TARGET_CLASS                             VARCHAR        ,
+  CONSTRAINT PK_ML_MODEL_TARGET PRIMARY KEY (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, SEQUENCIA_CLIENTE),
+  CONSTRAINT FK_ML_MODEL_TARGET_ID_ML_MODEL_REGISTRY FOREIGN KEY (ID_ML_MODEL_REGISTRY) REFERENCES {{catalog}}.ML_MODEL_REGISTRY (ID_ML_MODEL_REGISTRY),
+  CONSTRAINT FK_ML_MODEL_TARGET_ID_ML_FEATURE_GENERATION FOREIGN KEY (ID_ML_FEATURE_GENERATION) REFERENCES {{catalog}}.ML_FEATURE_GENERATION (ID_ML_FEATURE_GENERATION),
+  CONSTRAINT CK_ML_MODEL_TARGET_EVENT_DATE CHECK ( EVENT_DATE = date_trunc('month', EVENT_DATE)::DATE AND EVENT_DATE <= DATA_REFERENCIA ),
+  CONSTRAINT CK_ML_MODEL_TARGET_RESAMPLE_SPLIT CHECK ( RESAMPLE_SPLIT IN ('TRAIN', 'VALID', 'TEST') ),
+  CONSTRAINT CK_ML_MODEL_TARGET_RESAMPLE_WEIGHT CHECK ( RESAMPLE_WEIGHT > 0 ),
+  CONSTRAINT CK_ML_MODEL_TARGET_CLASS CHECK ( regexp_matches(TARGET_CLASS, '^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$') )
+);

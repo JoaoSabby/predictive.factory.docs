@@ -1,0 +1,47 @@
+/*
+#' @title Colunas da tabela criada pelo CTAS para a auditoria de linhagem
+#'
+#' @description
+#' Retorna as colunas da tabela criada, de `USER_TAB_COLUMNS`, como um array JSON
+#' ordenado por `COLUMN_ID`. Produz o nó `table_columns` do contrato
+#' `GENERATE_FEATURE_LINEAGE`.
+#'
+#' @details
+#' Entrada: o placeholder `{{table_name}}`, substituído antes da execução pelo
+#' nome da tabela em maiúsculas.
+#'
+#' Saída: uma linha com a coluna `NODE_CONTENT` (CLOB com JSON); conteúdo nulo
+#' quando a tabela não existe. Cada objeto contém `COLUMN_ID`, `COLUMN_NAME`,
+#' `DATA_TYPE`, `DATA_LENGTH`, `CHAR_LENGTH`, `DATA_PRECISION`, `DATA_SCALE` e
+#' `NULLABLE`, que formam o esquema físico das features geradas pela lineage.
+#'
+#' @references
+#' Oracle. Database Reference 19c: ALL_TAB_COLUMNS (USER_TAB_COLUMNS).
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TAB_COLUMNS.html
+#'
+#' Oracle. Database SQL Language Reference 19c: JSON_ARRAYAGG.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/JSON_ARRAYAGG.html
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+-- Esquema fisico da tabela: uma entrada por coluna, na ordem de criacao
+SELECT JSON_ARRAYAGG(
+         JSON_OBJECT(
+           'COLUMN_ID'      VALUE c.column_id,
+           'COLUMN_NAME'    VALUE c.column_name,
+           'DATA_TYPE'      VALUE c.data_type,
+           'DATA_LENGTH'    VALUE c.data_length,
+           'CHAR_LENGTH'    VALUE c.char_length,
+           'DATA_PRECISION' VALUE c.data_precision,
+           'DATA_SCALE'     VALUE c.data_scale,
+           'NULLABLE'       VALUE c.nullable
+           NULL ON NULL
+         )
+         ORDER BY c.column_id
+         RETURNING CLOB
+       ) AS node_content
+  FROM user_tab_columns c
+ WHERE c.table_name = '{{table_name}}'

@@ -1,0 +1,38 @@
+/*
+#' @title Segmentos da tabela criada pelo CTAS para a auditoria de linhagem
+#'
+#' @description
+#' Retorna os segmentos da tabela criada, de `USER_SEGMENTS`, como um array JSON
+#' com um objeto por segmento (um por partição ou subpartição). Produz o nó
+#' `table_segments` do contrato `GENERATE_FEATURE_LINEAGE`.
+#'
+#' @details
+#' Entrada: o placeholder `{{table_name}}`, substituído antes da execução pelo
+#' nome da tabela em maiúsculas.
+#'
+#' Saída: uma linha com a coluna `NODE_CONTENT` (CLOB com JSON); conteúdo nulo
+#' quando a tabela não tem segmentos. As chaves de cada objeto são os nomes das
+#' colunas de `USER_SEGMENTS`, em maiúsculas, entre eles `SEGMENT_NAME`,
+#' `PARTITION_NAME`, `SEGMENT_TYPE`, `TABLESPACE_NAME`, `BYTES`, `BLOCKS` e
+#' `EXTENTS`. A soma de `BYTES` dá o espaço ocupado em disco pela tabela.
+#'
+#' @references
+#' Oracle. Database Reference 19c: DBA_SEGMENTS (USER_SEGMENTS).
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/DBA_SEGMENTS.html
+#'
+#' Oracle. Database SQL Language Reference 19c: JSON_OBJECT.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/JSON_OBJECT.html
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+-- Ocupacao em disco por segmento (particao ou subparticao)
+SELECT JSON_ARRAYAGG(
+         JSON_OBJECT(s.* RETURNING CLOB)
+         ORDER BY s.partition_name
+         RETURNING CLOB
+       ) AS node_content
+  FROM user_segments s
+ WHERE s.segment_name = '{{table_name}}'

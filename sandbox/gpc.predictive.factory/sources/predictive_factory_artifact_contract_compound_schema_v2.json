@@ -1,0 +1,1339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:predictive-factory:schemas:artifact-contract:compound:v2",
+  "title": "predictive_factory_artifact_contract_compound_schema",
+  "description": "Schema composto de referência em JSON Schema Draft 2020-12 e JSON-LD 1.1 para contratos de tipos de artefato de dados e aprendizado de máquina, gravados em ML_LIBRARY_ARTIFACT.ARTIFACT_CONTRACT. O contrato descreve o tipo de artefato e é estável; os metadados de cada execução (linhagem OpenLineage, atestação SLSA, inventário CycloneDX, resumo SHA-256 e métricas) seguem o schema urn:predictive-factory:schemas:artifact-instance-metadata:v1 e são gravados em ML_MODEL_ARTIFACT.CONTENT_METADATA.",
+  "@context": {
+    "iso704": "https://www.iso.org/standard/79077.html#",
+    "iso1087": "https://www.iso.org/standard/62330.html#",
+    "iso25964": "https://www.iso.org/standard/53657.html#",
+    "iso21838": "https://www.iso.org/standard/74572.html#",
+    "iso11179": "https://www.iso.org/standard/78915.html#",
+    "iso22989": "https://www.iso.org/standard/74296.html#",
+    "iso23053": "https://www.iso.org/standard/74438.html#",
+    "iso5338": "https://www.iso.org/standard/81118.html#",
+    "iso5259": "https://www.iso.org/standard/81088.html#",
+    "iso5962": "https://www.iso.org/standard/81870.html#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dama": "https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/#",
+    "odcs": "https://bitol-io.github.io/open-data-contract-standard/v3.0.0/#",
+    "openlineage": "https://openlineage.io/spec/2-0-2/#",
+    "cyclonedx": "http://cyclonedx.org/schema/bom-1.6.schema.json#",
+    "slsa": "https://slsa.dev/provenance/v1#"
+  },
+  "type": "object",
+  "required": [
+    "charset_and_language",
+    "naming_convention",
+    "editorial_style",
+    "normative_and_scientific_alignment",
+    "contract_identity",
+    "governance_dama",
+    "generating_tool",
+    "artifact_payload_contract"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "charset_and_language": {
+      "$ref": "#/$defs/charset_and_language"
+    },
+    "naming_convention": {
+      "$ref": "#/$defs/naming_convention"
+    },
+    "editorial_style": {
+      "$ref": "#/$defs/editorial_style"
+    },
+    "normative_and_scientific_alignment": {
+      "$ref": "#/$defs/normative_and_scientific_alignment"
+    },
+    "contract_identity": {
+      "$ref": "#/$defs/contract_identity"
+    },
+    "governance_dama": {
+      "$ref": "#/$defs/dama_governance_metadata"
+    },
+    "generating_tool": {
+      "$ref": "#/$defs/generating_tool"
+    },
+    "ml_library_method_references": {
+      "$ref": "#/$defs/ml_library_method_references"
+    },
+    "odcs_contract": {
+      "$ref": "#/$defs/odcs_data_contract_specification"
+    },
+    "artifact_payload_contract": {
+      "$ref": "#/$defs/artifact_payload_specification"
+    }
+  },
+  "$defs": {
+    "uuid_v7_string": {
+      "description": "Identificador único universal ordenável no tempo conforme IETF RFC 9562 (UUIDv7).",
+      "type": "string",
+      "pattern": "^(urn:uuid:)?[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "semver_string": {
+      "description": "Versão semântica conforme SemVer 2.0.0 (MAJOR.MINOR.PATCH).",
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+    },
+    "sha256_hex_string": {
+      "description": "Resumo criptográfico SHA-256 em representação hexadecimal de 64 caracteres.",
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rfc3339_datetime_string": {
+      "description": "Carimbo de data e hora conforme IETF RFC 3339 e RFC 9557.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "charset_and_language": {
+      "description": "Especificação de codificação de caracteres, idioma do documento e idioma terminológico do vocabulário.",
+      "type": "object",
+      "required": [
+        "encoding",
+        "document_language",
+        "terminology_language",
+        "rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "type": "string",
+          "const": "UTF-8"
+        },
+        "document_language": {
+          "type": "string",
+          "const": "pt_BR"
+        },
+        "terminology_language": {
+          "type": "string",
+          "const": "en_US"
+        },
+        "rule": {
+          "type": "string"
+        }
+      }
+    },
+    "naming_convention": {
+      "description": "Convenção de nomenclatura aplicada às chaves próprias do contrato e do schema composto.",
+      "type": "object",
+      "required": [
+        "own_keys_case",
+        "rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "own_keys_case": {
+          "type": "string",
+          "const": "snake_case"
+        },
+        "rule": {
+          "type": "string"
+        }
+      }
+    },
+    "editorial_style": {
+      "description": "Diretrizes de registro textual para descrições e especificações associadas ao contrato.",
+      "type": "object",
+      "required": [
+        "tone",
+        "rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tone": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 4
+        },
+        "rule": {
+          "type": "string"
+        }
+      }
+    },
+    "normative_and_scientific_alignment": {
+      "description": "Declaração de alinhamento às normas técnicas internacionais, especificações de interoperabilidade e literatura científica, abrangendo vocabulário, organização do conhecimento e processos.",
+      "type": "object",
+      "required": [
+        "alignment_purpose",
+        "standards_and_specifications",
+        "knowledge_organization_layers",
+        "scientific_references"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alignment_purpose": {
+          "type": "string",
+          "const": "international_standards_and_scientific_literature_alignment"
+        },
+        "standards_and_specifications": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "title",
+              "issuer",
+              "domain_role",
+              "uri"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "issuer": {
+                "type": "string"
+              },
+              "domain_role": {
+                "type": "string",
+                "enum": [
+                  "terminology_and_concepts",
+                  "thesaurus_and_vocabulary",
+                  "top_level_ontology",
+                  "metadata_registry_and_naming",
+                  "ai_and_ml_lifecycle",
+                  "data_quality_for_ml",
+                  "data_governance_taxonomy",
+                  "data_catalog",
+                  "data_contract_and_sla",
+                  "structural_validation",
+                  "semantic_context",
+                  "runtime_and_column_lineage",
+                  "provenance_and_attestation",
+                  "software_and_ml_bom",
+                  "identifiers_and_versioning"
+                ]
+              },
+              "uri": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "knowledge_organization_layers": {
+          "description": "Camadas de organização do conhecimento: conceitual, terminológica e de implementação.",
+          "type": "object",
+          "required": [
+            "conceptual_layer",
+            "terminological_layer",
+            "implementation_layer"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "conceptual_layer": {
+              "type": "object",
+              "required": [
+                "bfo_entity_category",
+                "skos_concept_scheme",
+                "taxonomy_path"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "bfo_entity_category": {
+                  "type": "string",
+                  "enum": [
+                    "continuant_information_artifact",
+                    "occurrent_process"
+                  ]
+                },
+                "skos_concept_scheme": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "taxonomy_path": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "terminological_layer": {
+              "type": "object",
+              "required": [
+                "preferred_term",
+                "controlled_vocabulary_ref",
+                "glossary_entry_id"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "preferred_term": {
+                  "type": "string"
+                },
+                "controlled_vocabulary_ref": {
+                  "type": "string"
+                },
+                "glossary_entry_id": {
+                  "type": "string"
+                }
+              }
+            },
+            "implementation_layer": {
+              "type": "object",
+              "required": [
+                "nomenclature_convention",
+                "data_dictionary_ref",
+                "data_catalog_ref"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "nomenclature_convention": {
+                  "type": "string"
+                },
+                "data_dictionary_ref": {
+                  "type": "string"
+                },
+                "data_catalog_ref": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "scientific_references": {
+          "description": "Referências bibliográficas da literatura científica que fundamentam o arcabouço metodológico, a organização do conhecimento e os processos.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "citation_key",
+              "authors",
+              "year",
+              "title",
+              "venue_or_doi"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "citation_key": {
+                "type": "string"
+              },
+              "authors": {
+                "type": "string"
+              },
+              "year": {
+                "type": "integer",
+                "minimum": 1900
+              },
+              "title": {
+                "type": "string"
+              },
+              "venue_or_doi": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "contract_identity": {
+      "description": "Identificação unívoca e versionamento semântico do contrato e do artefato.",
+      "type": "object",
+      "required": [
+        "contract_id",
+        "contract_version",
+        "artifact_id",
+        "artifact_version",
+        "artifact_kind",
+        "created_at",
+        "dcat_distribution"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contract_id": {
+          "$ref": "#/$defs/uuid_v7_string"
+        },
+        "contract_version": {
+          "$ref": "#/$defs/semver_string"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/uuid_v7_string"
+        },
+        "artifact_version": {
+          "$ref": "#/$defs/semver_string"
+        },
+        "artifact_kind": {
+          "type": "string",
+          "enum": [
+            "feature_lineage",
+            "feature_store",
+            "training_dataset",
+            "predictive_model",
+            "hyperparameter_history",
+            "performance_evaluation",
+            "execution_environment",
+            "pipeline_registry",
+            "feature_selection"
+          ]
+        },
+        "created_at": {
+          "$ref": "#/$defs/rfc3339_datetime_string"
+        },
+        "dcat_distribution": {
+          "type": "object",
+          "required": [
+            "media_type",
+            "storage_format",
+            "uri_or_table"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "media_type": {
+              "type": "string"
+            },
+            "storage_format": {
+              "type": "string"
+            },
+            "uri_or_table": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "dama_governance_metadata": {
+      "description": "Separação explícita entre metadados de negócio e semânticos, metadados técnicos e metadados operacionais conforme DAMA-DMBOK v2.",
+      "type": "object",
+      "required": [
+        "business_and_semantic_metadata",
+        "technical_metadata",
+        "operational_metadata"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "business_and_semantic_metadata": {
+          "type": "object",
+          "required": [
+            "domain_name",
+            "function_family",
+            "iso11179_data_element_concept",
+            "semantic_description"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "domain_name": {
+              "type": "string"
+            },
+            "function_family": {
+              "type": "string"
+            },
+            "iso11179_data_element_concept": {
+              "type": "string"
+            },
+            "semantic_description": {
+              "type": "string"
+            },
+            "model_card_summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "intended_use": {
+                  "type": "string"
+                },
+                "evaluation_context": {
+                  "type": "string"
+                },
+                "known_limitations": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "technical_metadata": {
+          "type": "object",
+          "required": [
+            "serialization_standard",
+            "encoding",
+            "physical_schema_ref",
+            "storage_engine"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "serialization_standard": {
+              "type": "string"
+            },
+            "encoding": {
+              "type": "string",
+              "const": "UTF-8"
+            },
+            "physical_schema_ref": {
+              "type": "string"
+            },
+            "storage_engine": {
+              "type": "string"
+            }
+          }
+        },
+        "operational_metadata": {
+          "type": "object",
+          "required": [
+            "pipeline_orchestrator",
+            "node_name",
+            "lifecycle_stage_iso5338"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pipeline_orchestrator": {
+              "type": "string",
+              "enum": [
+                "targets",
+                "hamilton"
+              ]
+            },
+            "node_name": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+            },
+            "lifecycle_stage_iso5338": {
+              "type": "string",
+              "enum": [
+                "data_acquisition_and_preparation",
+                "feature_engineering",
+                "model_training_and_tuning",
+                "model_verification_and_validation",
+                "model_deployment_and_inference",
+                "continuous_monitoring"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "generating_tool": {
+      "description": "Especificação da ferramenta ou pacote produtor do artefato e representação JSON da citação BibTeX (ex.: citation(\"autometric\") em R). A versão é registrada na execução, nos metadados de instância.",
+      "type": "object",
+      "required": [
+        "tool_name",
+        "tool_ecosystem",
+        "tool_version",
+        "generation_role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tool_name": {
+          "type": "string",
+          "examples": [
+            "autometric"
+          ]
+        },
+        "tool_ecosystem": {
+          "type": "string",
+          "enum": [
+            "R",
+            "PYTHON",
+            "JULIA",
+            "MOJO",
+            "SQL",
+            "C++",
+            "SYCL",
+            "SHELL",
+            "OTHER"
+          ]
+        },
+        "tool_version": {
+          "type": "string",
+          "const": "runtime",
+          "description": "A versão não é fixada no contrato de tipo: é lida na execução com packageVersion() e registrada no inventário CycloneDX dos metadados de instância (ML_MODEL_ARTIFACT.CONTENT_METADATA)."
+        },
+        "generation_role": {
+          "type": "string",
+          "enum": [
+            "telemetry_generation",
+            "meta_record_generation",
+            "feature_generation",
+            "model_training",
+            "model_evaluation",
+            "pipeline_orchestration",
+            "other"
+          ]
+        },
+        "citation_extraction_command": {
+          "type": "string",
+          "examples": [
+            "citation(\"autometric\")"
+          ]
+        },
+        "bibtex_json": {
+          "description": "Representação em JSON da entrada ou coleção BibTeX associada à ferramenta geradora.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "entry_type",
+              "citation_key",
+              "fields"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "entry_type": {
+                "type": "string",
+                "examples": [
+                  "Manual",
+                  "Article",
+                  "Book",
+                  "TechReport",
+                  "Misc"
+                ]
+              },
+              "citation_key": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                }
+              },
+              "raw_bibtex": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "openlineage_specification": {
+      "description": "Especificação de linhagem de execução, conjuntos de dados e linhagem por coluna conforme OpenLineage 2.0.2.",
+      "type": "object",
+      "required": [
+        "eventType",
+        "eventTime",
+        "producer",
+        "schemaURL",
+        "run",
+        "job",
+        "inputs",
+        "outputs"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "START",
+            "RUNNING",
+            "COMPLETE",
+            "ABORT",
+            "FAIL",
+            "OTHER"
+          ]
+        },
+        "eventTime": {
+          "$ref": "#/$defs/rfc3339_datetime_string"
+        },
+        "producer": {
+          "type": "string",
+          "format": "uri"
+        },
+        "schemaURL": {
+          "type": "string",
+          "const": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+        },
+        "run": {
+          "type": "object",
+          "required": [
+            "runId"
+          ],
+          "properties": {
+            "runId": {
+              "$ref": "#/$defs/uuid_v7_string"
+            },
+            "facets": {
+              "type": "object"
+            }
+          }
+        },
+        "job": {
+          "type": "object",
+          "required": [
+            "namespace",
+            "name"
+          ],
+          "properties": {
+            "namespace": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "facets": {
+              "type": "object"
+            }
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/openlineage_dataset"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/openlineage_dataset"
+          }
+        }
+      }
+    },
+    "openlineage_dataset": {
+      "description": "Estrutura de conjunto de dados de entrada ou saída com facetas de esquema e linhagem de colunas no OpenLineage.",
+      "type": "object",
+      "required": [
+        "namespace",
+        "name"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "namespace": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "facets": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "_producer",
+                "_schemaURL",
+                "fields"
+              ],
+              "properties": {
+                "_producer": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "_schemaURL": {
+                  "type": "string",
+                  "const": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "type"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "columnLineage": {
+              "type": "object",
+              "required": [
+                "_producer",
+                "_schemaURL",
+                "fields"
+              ],
+              "properties": {
+                "_producer": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "_schemaURL": {
+                  "type": "string",
+                  "const": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json"
+                },
+                "fields": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "required": [
+                      "inputFields"
+                    ],
+                    "properties": {
+                      "inputFields": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "namespace",
+                            "name",
+                            "field"
+                          ],
+                          "properties": {
+                            "namespace": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "field": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "transformationDescription": {
+                        "type": "string"
+                      },
+                      "transformationType": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance_and_bom_specification": {
+      "description": "Atestação de proveniência SLSA e inventário SBOM, ML-BOM e Data-BOM via CycloneDX (ECMA-424) e SPDX (ISO/IEC 5962).",
+      "type": "object",
+      "required": [
+        "slsa_provenance",
+        "cyclonedx_bom"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slsa_provenance": {
+          "type": "object",
+          "required": [
+            "_type",
+            "predicateType",
+            "subject",
+            "predicate"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "_type": {
+              "type": "string",
+              "const": "https://in-toto.io/Statement/v1"
+            },
+            "predicateType": {
+              "type": "string",
+              "const": "https://slsa.dev/provenance/v1"
+            },
+            "subject": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "digest"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "digest": {
+                    "type": "object",
+                    "required": [
+                      "sha256"
+                    ],
+                    "properties": {
+                      "sha256": {
+                        "$ref": "#/$defs/sha256_hex_string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "predicate": {
+              "type": "object",
+              "required": [
+                "buildDefinition",
+                "runDetails"
+              ],
+              "properties": {
+                "buildDefinition": {
+                  "type": "object",
+                  "required": [
+                    "buildType",
+                    "externalParameters"
+                  ],
+                  "properties": {
+                    "buildType": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "externalParameters": {
+                      "type": "object"
+                    },
+                    "resolvedDependencies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "uri": {
+                            "type": "string"
+                          },
+                          "digest": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "runDetails": {
+                  "type": "object",
+                  "required": [
+                    "builder",
+                    "metadata"
+                  ],
+                  "properties": {
+                    "builder": {
+                      "type": "object",
+                      "required": [
+                        "id"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "metadata": {
+                      "type": "object",
+                      "required": [
+                        "invocationId",
+                        "startedOn"
+                      ],
+                      "properties": {
+                        "invocationId": {
+                          "$ref": "#/$defs/uuid_v7_string"
+                        },
+                        "startedOn": {
+                          "$ref": "#/$defs/rfc3339_datetime_string"
+                        },
+                        "finishedOn": {
+                          "$ref": "#/$defs/rfc3339_datetime_string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cyclonedx_bom": {
+          "type": "object",
+          "required": [
+            "bomFormat",
+            "specVersion",
+            "serialNumber",
+            "version",
+            "metadata",
+            "components"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "bomFormat": {
+              "type": "string",
+              "const": "CycloneDX"
+            },
+            "specVersion": {
+              "type": "string",
+              "enum": [
+                "1.6",
+                "1.7"
+              ]
+            },
+            "serialNumber": {
+              "$ref": "#/$defs/urn_uuid_v7_string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "metadata": {
+              "type": "object",
+              "required": [
+                "timestamp",
+                "component"
+              ],
+              "properties": {
+                "timestamp": {
+                  "$ref": "#/$defs/rfc3339_datetime_string"
+                },
+                "component": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "name",
+                    "version"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "application",
+                        "library",
+                        "machine-learning-model",
+                        "data"
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "modelCard": {
+                      "type": "object"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "name",
+                  "version"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "library",
+                      "framework",
+                      "machine-learning-model",
+                      "data",
+                      "operating-system"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "purl": {
+                    "type": "string"
+                  },
+                  "spdx_license_id": {
+                    "type": "string"
+                  },
+                  "hashes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "alg",
+                        "content"
+                      ],
+                      "properties": {
+                        "alg": {
+                          "type": "string",
+                          "const": "SHA-256"
+                        },
+                        "content": {
+                          "$ref": "#/$defs/sha256_hex_string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "odcs_data_contract_specification": {
+      "description": "Especificação de contrato de dados conforme Open Data Contract Standard (ODCS v3.0+), integrando dimensões de qualidade DAMA-DMBOK v2.",
+      "type": "object",
+      "required": [
+        "apiVersion",
+        "kind",
+        "id",
+        "version",
+        "status",
+        "schema"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "apiVersion": {
+          "type": "string",
+          "pattern": "^v3\\.[0-9]+\\.[0-9]+$"
+        },
+        "kind": {
+          "type": "string",
+          "const": "DataContract"
+        },
+        "id": {
+          "$ref": "#/$defs/uuid_v7_string"
+        },
+        "version": {
+          "$ref": "#/$defs/semver_string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "draft",
+            "active",
+            "deprecated",
+            "retired"
+          ]
+        },
+        "slaProperties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "property",
+              "value"
+            ],
+            "properties": {
+              "property": {
+                "type": "string"
+              },
+              "value": {},
+              "unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "schema": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "physicalType",
+              "properties"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "logicalType": {
+                "type": "string",
+                "const": "object"
+              },
+              "physicalType": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "quality": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "dimension",
+                    "rule",
+                    "mustBe"
+                  ],
+                  "properties": {
+                    "dimension": {
+                      "type": "string",
+                      "enum": [
+                        "Completeness",
+                        "Uniqueness",
+                        "Validity",
+                        "Consistency",
+                        "Timeliness",
+                        "Accuracy"
+                      ]
+                    },
+                    "rule": {
+                      "type": "string"
+                    },
+                    "mustBe": {}
+                  }
+                }
+              },
+              "properties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "logicalType",
+                    "physicalType",
+                    "required"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "logicalType": {
+                      "type": "string",
+                      "enum": [
+                        "string",
+                        "integer",
+                        "number",
+                        "boolean",
+                        "date",
+                        "timestamp",
+                        "array",
+                        "object"
+                      ]
+                    },
+                    "physicalType": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "primaryKey": {
+                      "type": "boolean"
+                    },
+                    "classification": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "quality": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "artifact_payload_specification": {
+      "description": "Definição e validação estrutural do payload do artefato por meio de sub-schema JSON Schema Draft 2020-12.",
+      "type": "object",
+      "required": [
+        "payload_schema",
+        "payload_location"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "payload_schema": {
+          "$ref": "https://json-schema.org/draft/2020-12/schema"
+        },
+        "payload_location": {
+          "type": "object",
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "embedded",
+                "external_reference",
+                "database_blob"
+              ]
+            },
+            "uri_or_column": {
+              "type": "string"
+            }
+          }
+        },
+        "embedded_payload": {}
+      }
+    },
+    "ml_library_method_references": {
+      "description": "Métodos de ML_LIBRARY_METHOD usados pelo artefato. O papel (method_role) descreve o uso do método neste artefato, não classifica o método na biblioteca.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id_ml_library_method",
+          "method_name",
+          "method_role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id_ml_library_method": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "method_name": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
+          },
+          "method_role": {
+            "type": "string",
+            "enum": [
+              "modeling_algorithm",
+              "performance_metric",
+              "optimization_method",
+              "explanation_method",
+              "preprocessing_method",
+              "resampling_method",
+              "feature_selection"
+            ]
+          }
+        }
+      }
+    },
+    "urn_uuid_v7_string": {
+      "description": "UUIDv7 (RFC 9562) com prefixo urn:uuid, exigido pelo CycloneDX.",
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    }
+  }
+}

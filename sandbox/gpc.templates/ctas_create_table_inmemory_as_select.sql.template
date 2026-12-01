@@ -1,0 +1,101 @@
+/*
+#' @title Template PL/SQL do CTAS de tabelas Oracle In-Memory
+#'
+#' @description
+#' Bloco PL/SQL anônimo que remove a tabela, se existir, e a recria por
+#' `CREATE TABLE AS SELECT` (CTAS) com população In-Memory. É executado por
+#' `DbCreateTableMemoryFromQuery()` por meio de `DbExecuteTemplate()`.
+#'
+#' @details
+#' Placeholders substituídos por `TemplateRender()`:
+#'
+#' | Placeholder | Conteúdo |
+#' |---|---|
+#' | `{{tag_id}}` | tag única da execução, usada no hint `QB_NAME` |
+#' | `{{tag_table_name}}` | nome da tabela, com prefixo `IM_` |
+#' | `{{tag_query_content}}` | SQL renderizado da query |
+#' | `{{tag_bind_variables}}` | declarações das variáveis do bloco PL/SQL |
+#' | `{{tag_parallel_degree}}` | grau de paralelismo do `SELECT` |
+#' | `{{tag_partition_clause}}` | cláusula de particionamento |
+#'
+#' Etapas: remoção da tabela, ignorando o erro ORA-00942 (tabela inexistente);
+#' montagem do comando em `query_statement`, com as variáveis concatenadas por
+#' `DbBindVariables()`; execução por `EXECUTE IMMEDIATE`. A tabela é criada sem
+#' log (`NOLOGGING`), somente leitura (`READ ONLY`) e com `INMEMORY MEMCOMPRESS FOR
+#' QUERY LOW PRIORITY NONE`, populada no primeiro acesso.
+#'
+#' @references
+#' Oracle. Database SQL Language Reference 19c: CREATE TABLE.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-TABLE.html
+#'
+#' Oracle. Database In-Memory Guide 19c.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/index.html
+#'
+#' Oracle. Database PL/SQL Language Reference 19c: EXECUTE IMMEDIATE Statement.
+#' https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/EXECUTE-IMMEDIATE-statement.html
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+/*
+  {{tag_id}}
+  {{tag_table_name}}
+  {{tag_query_content}}
+  {{tag_bind_variables}}
+  {{tag_parallel_degree}}
+  {{tag_partition_clause}}
+*/
+DECLARE
+  query_statement                 CLOB;
+  {{tag_bind_variables}}
+BEGIN
+
+  -- Remove a tabela (ignora se nao existir)
+  BEGIN
+    EXECUTE IMMEDIATE 'DROP TABLE {{tag_table_name}} PURGE';
+  EXCEPTION
+    WHEN OTHERS THEN
+      IF SQLCODE != -942 THEN
+        RAISE;
+      END IF;
+  END;
+
+  -- Cria a tabela com dados
+  query_statement := q'[
+    CREATE TABLE {{tag_table_name}}
+      SEGMENT CREATION IMMEDIATE
+      ORGANIZATION HEAP
+      PCTFREE 0
+      INITRANS 1
+      TABLESPACE BDQ_001_DUUD
+      NOLOGGING
+      STORAGE (
+        BUFFER_POOL DEFAULT
+        FLASH_CACHE DEFAULT
+        CELL_FLASH_CACHE DEFAULT
+      )
+      NOCOMPRESS
+      INMEMORY
+        MEMCOMPRESS FOR QUERY LOW
+        PRIORITY NONE
+        DISTRIBUTE AUTO FOR SERVICE DEFAULT
+        NO DUPLICATE
+      READ ONLY
+      {{tag_partition_clause}}
+      NOCACHE
+      RESULT_CACHE (MODE DEFAULT)
+      PARALLEL
+      NOROWDEPENDENCIES
+      DISABLE ROW MOVEMENT
+      NO FLASHBACK ARCHIVE
+    AS
+    SELECT
+      /*+ QB_NAME({{tag_id}}) PARALLEL({{tag_parallel_degree}}) */ *
+    FROM (
+      {{tag_query_content}}
+    )
+  ]';
+  EXECUTE IMMEDIATE query_statement;
+END;

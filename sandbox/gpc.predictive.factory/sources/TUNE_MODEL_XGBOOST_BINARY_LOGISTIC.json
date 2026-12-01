@@ -1,0 +1,247 @@
+{
+  "$schema": "urn:predictive-factory:schemas:artifact-contract:compound:v2",
+  "$id": "urn:predictive-factory:schemas:artifact-contract:tune-model-xgboost-binary-logistic:v1",
+  "title": "tune_model_xgboost_binary_logistic_contract",
+  "description": "Contrato de artefato para os candidatos da otimização bayesiana de hiperparâmetros (rBayesianOptimization 1.2.2) do XGBoost com objetivo binary:logistic, produzidos por TuneModel(), incluindo o nó best com a configuração selecionada.",
+  "charset_and_language": {
+    "encoding": "UTF-8",
+    "document_language": "pt_BR",
+    "terminology_language": "en_US",
+    "rule": "O documento é codificado em UTF-8 e redigido em pt_BR, mantendo os termos técnicos preferenciais e verbetes do vocabulário em en_US conforme a organização do conhecimento do projeto."
+  },
+  "naming_convention": {
+    "own_keys_case": "snake_case",
+    "rule": "Todas as chaves próprias do contrato utilizam snake_case; chaves exigidas por padrões externos mantêm sua grafia literal."
+  },
+  "editorial_style": {
+    "tone": [
+      "formal",
+      "impersonal",
+      "technical",
+      "didactic"
+    ],
+    "rule": "A redação textual e descritiva do contrato e de sua documentação associada mantém registro formal, impessoal, técnico e didático."
+  },
+  "normative_and_scientific_alignment": {
+    "alignment_purpose": "international_standards_and_scientific_literature_alignment",
+    "standards_and_specifications": [
+      {
+        "code": "ISO/IEC 5338:2023",
+        "title": "Information technology — Artificial intelligence — AI system life cycle processes",
+        "issuer": "ISO/IEC JTC 1/SC 42",
+        "domain_role": "ai_and_ml_lifecycle",
+        "uri": "https://www.iso.org/standard/81118.html"
+      }
+    ],
+    "knowledge_organization_layers": {
+      "conceptual_layer": {
+        "bfo_entity_category": "continuant_information_artifact",
+        "skos_concept_scheme": "urn:predictive-factory:skos:hyperparameter-tuning",
+        "taxonomy_path": [
+          "predictive_model",
+          "binary_classification",
+          "hyperparameter_history"
+        ]
+      },
+      "terminological_layer": {
+        "preferred_term": "hyperparameter_tuning_candidate",
+        "controlled_vocabulary_ref": "urn:predictive-factory:vocab:xgboost",
+        "glossary_entry_id": "tune_model_xgboost_binary_logistic"
+      },
+      "implementation_layer": {
+        "nomenclature_convention": "snake_case_contract_and_uppercase_sql_identifiers",
+        "data_dictionary_ref": "urn:predictive-factory:dd:tune-model-xgboost-binary-logistic",
+        "data_catalog_ref": "urn:predictive-factory:dc:ml-library-method"
+      }
+    },
+    "scientific_references": [
+      {
+        "citation_key": "chen2016",
+        "authors": "Chen, T.; Guestrin, C.",
+        "year": 2016,
+        "title": "XGBoost: A Scalable Tree Boosting System",
+        "venue_or_doi": "https://doi.org/10.1145/2939672.2939785"
+      }
+    ]
+  },
+  "contract_identity": {
+    "contract_id": "019ad420-0000-7000-8000-000000000004",
+    "contract_version": "1.0.0",
+    "artifact_id": "019ad420-0000-7000-8000-000000000104",
+    "artifact_version": "1.0.0",
+    "artifact_kind": "hyperparameter_history",
+    "created_at": "2026-11-30T01:29:00-03:00",
+    "dcat_distribution": {
+      "media_type": "application/json",
+      "storage_format": "JSON",
+      "uri_or_table": "urn:predictive-factory:artifacts:tune_model_xgboost_binary_logistic"
+    }
+  },
+  "governance_dama": {
+    "business_and_semantic_metadata": {
+      "domain_name": "predictive_analytics",
+      "function_family": "Hyperparameter Optimization",
+      "iso11179_data_element_concept": "xgboost_binary_logistic_hyperparameter_candidates",
+      "semantic_description": "Tabela de candidatos avaliados na otimização bayesiana para objective binary:logistic em XGBoost, acompanhada de nó BEST repetindo integralmente a configuração vencedora."
+    },
+    "technical_metadata": {
+      "serialization_standard": "JSON Schema Draft 2020-12",
+      "encoding": "UTF-8",
+      "physical_schema_ref": "urn:predictive-factory:schemas:artifact-contract:tune-model-xgboost-binary-logistic:v1",
+      "storage_engine": "R / Oracle / DuckDB"
+    },
+    "operational_metadata": {
+      "pipeline_orchestrator": "targets",
+      "node_name": "tune_model_xgboost_binary_logistic",
+      "lifecycle_stage_iso5338": "model_training_and_tuning"
+    }
+  },
+  "generating_tool": {
+    "tool_name": "rBayesianOptimization",
+    "tool_ecosystem": "R",
+    "tool_version": "runtime",
+    "generation_role": "model_training",
+    "citation_extraction_command": "citation(\"rBayesianOptimization\")",
+    "bibtex_json": [
+      {
+        "entry_type": "Manual",
+        "citation_key": "rBayesianOptimization",
+        "fields": {
+          "title": "rBayesianOptimization: Bayesian Optimization of Hyperparameters",
+          "author": "Yachen Yan",
+          "year": "2025",
+          "url": "https://CRAN.R-project.org/package=rBayesianOptimization"
+        }
+      }
+    ]
+  },
+  "ml_library_method_references": [
+    {
+      "id_ml_library_method": 1,
+      "method_name": "XGBOOST",
+      "method_role": "modeling_algorithm"
+    },
+    {
+      "id_ml_library_method": 7,
+      "method_name": "BAYESIAN_OPTIMIZATION",
+      "method_role": "optimization_method"
+    }
+  ],
+  "artifact_payload_contract": {
+    "payload_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "required": [
+        "candidates",
+        "best"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/xgboost_binary_logistic_hyperparameters"
+          }
+        },
+        "best": {
+          "$ref": "#/$defs/xgboost_binary_logistic_hyperparameters"
+        }
+      },
+      "$defs": {
+        "xgboost_binary_logistic_hyperparameters": {
+          "type": "object",
+          "required": [
+            "objective",
+            "eta",
+            "max_depth",
+            "min_child_weight",
+            "subsample",
+            "colsample_bytree",
+            "gamma",
+            "lambda",
+            "alpha",
+            "max_delta_step",
+            "scale_pos_weight",
+            "nrounds",
+            "score"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "candidate_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "objective": {
+              "type": "string",
+              "const": "binary:logistic"
+            },
+            "eta": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "max_depth": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "min_child_weight": {
+              "type": "number",
+              "minimum": 0
+            },
+            "subsample": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "colsample_bytree": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "colsample_bylevel": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "colsample_bynode": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "gamma": {
+              "type": "number",
+              "minimum": 0
+            },
+            "lambda": {
+              "type": "number",
+              "minimum": 0
+            },
+            "alpha": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max_delta_step": {
+              "type": "number",
+              "minimum": 0
+            },
+            "scale_pos_weight": {
+              "type": "number",
+              "minimum": 0
+            },
+            "nrounds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "score": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "payload_location": {
+      "mode": "embedded"
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "urn:predictive-factory:schemas:artifact-contract:compound:v2",
+  "$id": "urn:predictive-factory:schemas:artifact-contract:evaluate-model-feature-importance-xgboost:v1",
+  "title": "evaluate_model_feature_importance_xgboost_contract",
+  "description": "Contrato de artefato para a importância das features do modelo XGBoost (gain, cover e frequency), produzida por EvaluateModel() via xgb.importance().",
+  "charset_and_language": {
+    "encoding": "UTF-8",
+    "document_language": "pt_BR",
+    "terminology_language": "en_US",
+    "rule": "O documento é codificado em UTF-8 e redigido em pt_BR, mantendo os termos técnicos preferenciais e verbetes do vocabulário em en_US conforme a organização do conhecimento do projeto."
+  },
+  "naming_convention": {
+    "own_keys_case": "snake_case",
+    "rule": "Todas as chaves próprias do contrato utilizam snake_case; chaves exigidas por padrões externos mantêm sua grafia literal."
+  },
+  "editorial_style": {
+    "tone": [
+      "formal",
+      "impersonal",
+      "technical",
+      "didactic"
+    ],
+    "rule": "A redação textual e descritiva do contrato e de sua documentação associada mantém registro formal, impessoal, técnico e didático."
+  },
+  "normative_and_scientific_alignment": {
+    "alignment_purpose": "international_standards_and_scientific_literature_alignment",
+    "standards_and_specifications": [
+      {
+        "code": "ISO/IEC 22989:2022",
+        "title": "Information technology — Artificial intelligence — Concepts and terminology",
+        "issuer": "ISO/IEC JTC 1/SC 42",
+        "domain_role": "terminology_and_concepts",
+        "uri": "https://www.iso.org/standard/74296.html"
+      }
+    ],
+    "knowledge_organization_layers": {
+      "conceptual_layer": {
+        "bfo_entity_category": "continuant_information_artifact",
+        "skos_concept_scheme": "urn:predictive-factory:skos:model-interpretability",
+        "taxonomy_path": [
+          "predictive_model",
+          "model_interpretation",
+          "feature_importance"
+        ]
+      },
+      "terminological_layer": {
+        "preferred_term": "feature_importance",
+        "controlled_vocabulary_ref": "urn:predictive-factory:vocab:xgboost",
+        "glossary_entry_id": "evaluate_model_feature_importance_xgboost"
+      },
+      "implementation_layer": {
+        "nomenclature_convention": "snake_case_contract_and_uppercase_sql_identifiers",
+        "data_dictionary_ref": "urn:predictive-factory:dd:evaluate-model-feature-importance-xgboost",
+        "data_catalog_ref": "urn:predictive-factory:dc:ml-library-method"
+      }
+    },
+    "scientific_references": [
+      {
+        "citation_key": "chen2016",
+        "authors": "Chen, T.; Guestrin, C.",
+        "year": 2016,
+        "title": "XGBoost: A Scalable Tree Boosting System",
+        "venue_or_doi": "https://doi.org/10.1145/2939672.2939785"
+      }
+    ]
+  },
+  "contract_identity": {
+    "contract_id": "019ad420-0000-7000-8000-000000000002",
+    "contract_version": "1.0.0",
+    "artifact_id": "019ad420-0000-7000-8000-000000000102",
+    "artifact_version": "1.0.0",
+    "artifact_kind": "performance_evaluation",
+    "created_at": "2026-11-30T01:29:00-03:00",
+    "dcat_distribution": {
+      "media_type": "application/json",
+      "storage_format": "JSON",
+      "uri_or_table": "urn:predictive-factory:artifacts:evaluate_model_feature_importance_xgboost"
+    }
+  },
+  "governance_dama": {
+    "business_and_semantic_metadata": {
+      "domain_name": "predictive_analytics",
+      "function_family": "Model Evaluation",
+      "iso11179_data_element_concept": "xgboost_feature_importance_metrics",
+      "semantic_description": "Importância relativa das features em árvores ajustadas no XGBoost, expressa por gain, frequency e cover."
+    },
+    "technical_metadata": {
+      "serialization_standard": "JSON Schema Draft 2020-12",
+      "encoding": "UTF-8",
+      "physical_schema_ref": "urn:predictive-factory:schemas:artifact-contract:evaluate-model-feature-importance-xgboost:v1",
+      "storage_engine": "R / Oracle / DuckDB"
+    },
+    "operational_metadata": {
+      "pipeline_orchestrator": "targets",
+      "node_name": "evaluate_model_feature_importance_xgboost",
+      "lifecycle_stage_iso5338": "model_verification_and_validation"
+    }
+  },
+  "generating_tool": {
+    "tool_name": "xgboost",
+    "tool_ecosystem": "R",
+    "tool_version": "runtime",
+    "generation_role": "model_evaluation",
+    "citation_extraction_command": "citation(\"xgboost\")",
+    "bibtex_json": [
+      {
+        "entry_type": "Manual",
+        "citation_key": "xgboost",
+        "fields": {
+          "title": "xgboost: Extreme Gradient Boosting",
+          "author": "Tianqi Chen and Tong He and Michael Benesty and Vadim Khotilovich and Yuan Tang and Hyunsu Cho and Kailong Chen and Rory Mitchell and Ignacio Cano and Tianyi Zhou and Mu Li and Junyuan Xie and Min Lin and Yifeng Geng and Yutian Li and Jiaming Yuan and David Cortes",
+          "year": "2026",
+          "url": "https://CRAN.R-project.org/package=xgboost"
+        }
+      }
+    ]
+  },
+  "ml_library_method_references": [
+    {
+      "id_ml_library_method": 1,
+      "method_name": "XGBOOST",
+      "method_role": "modeling_algorithm"
+    }
+  ],
+  "artifact_payload_contract": {
+    "payload_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "feature",
+          "gain",
+          "frequency",
+          "cover"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "feature": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gain": {
+            "type": "number"
+          },
+          "frequency": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cover": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "payload_location": {
+      "mode": "embedded"
+    }
+  }
+}

@@ -1,0 +1,608 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:predictive-factory:schemas:artifact-instance-metadata:v1",
+  "title": "predictive_factory_artifact_instance_metadata_schema",
+  "description": "Metadados de uma execução que produziu um artefato, gravados em ML_MODEL_ARTIFACT.CONTENT_METADATA: contrato aplicado, resumo SHA-256 do conteúdo, métricas de execução, solicitação da aplicação, evento OpenLineage, atestação SLSA e inventário CycloneDX.",
+  "type": "object",
+  "required": [
+    "contract_ref",
+    "content_sha256",
+    "byte_length",
+    "created_at",
+    "node_name",
+    "execution_metrics",
+    "lineage_openlineage",
+    "provenance_and_bom"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "contract_ref": {
+      "type": "object",
+      "required": [
+        "artifact_object",
+        "contract_id",
+        "contract_version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "artifact_object": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
+        },
+        "contract_id": {
+          "$ref": "#/$defs/uuid_v7_string"
+        },
+        "contract_version": {
+          "$ref": "#/$defs/semver_string"
+        }
+      }
+    },
+    "content_sha256": {
+      "$ref": "#/$defs/sha256_hex_string"
+    },
+    "byte_length": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "$ref": "#/$defs/rfc3339_datetime_string"
+    },
+    "node_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$"
+    },
+    "execution_metrics": {
+      "type": "object",
+      "required": [
+        "duration_seconds",
+        "memory_mb",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "memory_mb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "COMPLETED",
+            "ERRORED",
+            "CANCELED",
+            "SKIPPED"
+          ]
+        }
+      }
+    },
+    "application_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "$ref": "#/$defs/uuid_v7_string"
+        },
+        "application_name": {
+          "type": "string"
+        },
+        "application_version": {
+          "type": "string"
+        },
+        "requested_at": {
+          "$ref": "#/$defs/rfc3339_datetime_string"
+        },
+        "entrypoint": {
+          "type": "string"
+        },
+        "parameters_summary": {
+          "type": "object"
+        }
+      }
+    },
+    "lineage_openlineage": {
+      "$ref": "#/$defs/openlineage_specification"
+    },
+    "provenance_and_bom": {
+      "$ref": "#/$defs/provenance_and_bom_specification"
+    }
+  },
+  "$defs": {
+    "uuid_v7_string": {
+      "description": "Identificador único universal ordenável no tempo conforme IETF RFC 9562 (UUIDv7).",
+      "type": "string",
+      "pattern": "^(urn:uuid:)?[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "urn_uuid_v7_string": {
+      "description": "UUIDv7 (RFC 9562) com prefixo urn:uuid, exigido pelo CycloneDX.",
+      "type": "string",
+      "pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "semver_string": {
+      "description": "Versão semântica conforme SemVer 2.0.0 (MAJOR.MINOR.PATCH).",
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+    },
+    "sha256_hex_string": {
+      "description": "Resumo criptográfico SHA-256 em representação hexadecimal de 64 caracteres.",
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rfc3339_datetime_string": {
+      "description": "Carimbo de data e hora conforme IETF RFC 3339 e RFC 9557.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "openlineage_specification": {
+      "description": "Especificação de linhagem de execução, conjuntos de dados e linhagem por coluna conforme OpenLineage 2.0.2.",
+      "type": "object",
+      "required": [
+        "eventType",
+        "eventTime",
+        "producer",
+        "schemaURL",
+        "run",
+        "job",
+        "inputs",
+        "outputs"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "START",
+            "RUNNING",
+            "COMPLETE",
+            "ABORT",
+            "FAIL",
+            "OTHER"
+          ]
+        },
+        "eventTime": {
+          "$ref": "#/$defs/rfc3339_datetime_string"
+        },
+        "producer": {
+          "type": "string",
+          "format": "uri"
+        },
+        "schemaURL": {
+          "type": "string",
+          "const": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent"
+        },
+        "run": {
+          "type": "object",
+          "required": [
+            "runId"
+          ],
+          "properties": {
+            "runId": {
+              "$ref": "#/$defs/uuid_v7_string"
+            },
+            "facets": {
+              "type": "object"
+            }
+          }
+        },
+        "job": {
+          "type": "object",
+          "required": [
+            "namespace",
+            "name"
+          ],
+          "properties": {
+            "namespace": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "facets": {
+              "type": "object"
+            }
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/openlineage_dataset"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/openlineage_dataset"
+          }
+        }
+      }
+    },
+    "openlineage_dataset": {
+      "description": "Estrutura de conjunto de dados de entrada ou saída com facetas de esquema e linhagem de colunas no OpenLineage.",
+      "type": "object",
+      "required": [
+        "namespace",
+        "name"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "namespace": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "facets": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "_producer",
+                "_schemaURL",
+                "fields"
+              ],
+              "properties": {
+                "_producer": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "_schemaURL": {
+                  "type": "string",
+                  "const": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "type"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "columnLineage": {
+              "type": "object",
+              "required": [
+                "_producer",
+                "_schemaURL",
+                "fields"
+              ],
+              "properties": {
+                "_producer": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "_schemaURL": {
+                  "type": "string",
+                  "const": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json"
+                },
+                "fields": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "required": [
+                      "inputFields"
+                    ],
+                    "properties": {
+                      "inputFields": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "namespace",
+                            "name",
+                            "field"
+                          ],
+                          "properties": {
+                            "namespace": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "field": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "transformationDescription": {
+                        "type": "string"
+                      },
+                      "transformationType": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance_and_bom_specification": {
+      "description": "Atestação de proveniência SLSA e inventário SBOM, ML-BOM e Data-BOM via CycloneDX (ECMA-424) e SPDX (ISO/IEC 5962).",
+      "type": "object",
+      "required": [
+        "slsa_provenance",
+        "cyclonedx_bom"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slsa_provenance": {
+          "type": "object",
+          "required": [
+            "_type",
+            "predicateType",
+            "subject",
+            "predicate"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "_type": {
+              "type": "string",
+              "const": "https://in-toto.io/Statement/v1"
+            },
+            "predicateType": {
+              "type": "string",
+              "const": "https://slsa.dev/provenance/v1"
+            },
+            "subject": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "digest"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "digest": {
+                    "type": "object",
+                    "required": [
+                      "sha256"
+                    ],
+                    "properties": {
+                      "sha256": {
+                        "$ref": "#/$defs/sha256_hex_string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "predicate": {
+              "type": "object",
+              "required": [
+                "buildDefinition",
+                "runDetails"
+              ],
+              "properties": {
+                "buildDefinition": {
+                  "type": "object",
+                  "required": [
+                    "buildType",
+                    "externalParameters"
+                  ],
+                  "properties": {
+                    "buildType": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "externalParameters": {
+                      "type": "object"
+                    },
+                    "resolvedDependencies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "uri": {
+                            "type": "string"
+                          },
+                          "digest": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "runDetails": {
+                  "type": "object",
+                  "required": [
+                    "builder",
+                    "metadata"
+                  ],
+                  "properties": {
+                    "builder": {
+                      "type": "object",
+                      "required": [
+                        "id"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "metadata": {
+                      "type": "object",
+                      "required": [
+                        "invocationId",
+                        "startedOn"
+                      ],
+                      "properties": {
+                        "invocationId": {
+                          "$ref": "#/$defs/uuid_v7_string"
+                        },
+                        "startedOn": {
+                          "$ref": "#/$defs/rfc3339_datetime_string"
+                        },
+                        "finishedOn": {
+                          "$ref": "#/$defs/rfc3339_datetime_string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cyclonedx_bom": {
+          "type": "object",
+          "required": [
+            "bomFormat",
+            "specVersion",
+            "serialNumber",
+            "version",
+            "metadata",
+            "components"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "bomFormat": {
+              "type": "string",
+              "const": "CycloneDX"
+            },
+            "specVersion": {
+              "type": "string",
+              "enum": [
+                "1.6",
+                "1.7"
+              ]
+            },
+            "serialNumber": {
+              "$ref": "#/$defs/urn_uuid_v7_string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "metadata": {
+              "type": "object",
+              "required": [
+                "timestamp",
+                "component"
+              ],
+              "properties": {
+                "timestamp": {
+                  "$ref": "#/$defs/rfc3339_datetime_string"
+                },
+                "component": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "name",
+                    "version"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "application",
+                        "library",
+                        "machine-learning-model",
+                        "data"
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "modelCard": {
+                      "type": "object"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "name",
+                  "version"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "library",
+                      "framework",
+                      "machine-learning-model",
+                      "data",
+                      "operating-system"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "purl": {
+                    "type": "string"
+                  },
+                  "spdx_license_id": {
+                    "type": "string"
+                  },
+                  "hashes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "alg",
+                        "content"
+                      ],
+                      "properties": {
+                        "alg": {
+                          "type": "string",
+                          "const": "SHA-256"
+                        },
+                        "content": {
+                          "$ref": "#/$defs/sha256_hex_string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "urn:predictive-factory:schemas:artifact-contract:compound:v2",
+  "$id": "urn:predictive-factory:schemas:artifact-contract:evaluate-model-performance-binary:v1",
+  "title": "evaluate_model_performance_binary_contract",
+  "description": "Contrato de artefato para as métricas de desempenho em classificação binária (PR_AUC, ROC_AUC, SENSITIVITY, SPECIFICITY e ACCURACY) com limiar 0.5, produzidas por EvaluateModel() com yardstick 1.1.3.",
+  "charset_and_language": {
+    "encoding": "UTF-8",
+    "document_language": "pt_BR",
+    "terminology_language": "en_US",
+    "rule": "O documento é codificado em UTF-8 e redigido em pt_BR, mantendo os termos técnicos preferenciais e verbetes do vocabulário em en_US conforme a organização do conhecimento do projeto."
+  },
+  "naming_convention": {
+    "own_keys_case": "snake_case",
+    "rule": "Todas as chaves próprias do contrato utilizam snake_case; chaves exigidas por padrões externos mantêm sua grafia literal."
+  },
+  "editorial_style": {
+    "tone": [
+      "formal",
+      "impersonal",
+      "technical",
+      "didactic"
+    ],
+    "rule": "A redação textual e descritiva do contrato e de sua documentação associada mantém registro formal, impessoal, técnico e didático."
+  },
+  "normative_and_scientific_alignment": {
+    "alignment_purpose": "international_standards_and_scientific_literature_alignment",
+    "standards_and_specifications": [
+      {
+        "code": "ISO/IEC 11179-3:2023",
+        "title": "Information technology — Metadata registries (MDR) — Part 3: Metamodel for registry common facilities",
+        "issuer": "ISO/IEC JTC 1/SC 32",
+        "domain_role": "metadata_registry_and_naming",
+        "uri": "https://www.iso.org/standard/78915.html"
+      },
+      {
+        "code": "ISO/IEC 23053:2022",
+        "title": "Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML)",
+        "issuer": "ISO/IEC JTC 1/SC 42",
+        "domain_role": "ai_and_ml_lifecycle",
+        "uri": "https://www.iso.org/standard/74438.html"
+      }
+    ],
+    "knowledge_organization_layers": {
+      "conceptual_layer": {
+        "bfo_entity_category": "continuant_information_artifact",
+        "skos_concept_scheme": "urn:predictive-factory:skos:model-evaluation",
+        "taxonomy_path": [
+          "predictive_model",
+          "binary_classification",
+          "performance_evaluation"
+        ]
+      },
+      "terminological_layer": {
+        "preferred_term": "binary_classification_performance_metric",
+        "controlled_vocabulary_ref": "urn:predictive-factory:vocab:ml-metrics",
+        "glossary_entry_id": "evaluate_model_performance_binary"
+      },
+      "implementation_layer": {
+        "nomenclature_convention": "snake_case_contract_and_uppercase_sql_identifiers",
+        "data_dictionary_ref": "urn:predictive-factory:dd:evaluate-model-performance-binary",
+        "data_catalog_ref": "urn:predictive-factory:dc:ml-library-method"
+      }
+    },
+    "scientific_references": [
+      {
+        "citation_key": "brito2024",
+        "authors": "Brito, J. B. G. et al.",
+        "year": 2024,
+        "title": "A Framework to Improve Churn Prediction Performance in Retail Banking",
+        "venue_or_doi": "https://doi.org/10.1186/s40854-023-00558-3"
+      }
+    ]
+  },
+  "contract_identity": {
+    "contract_id": "019ad420-0000-7000-8000-000000000001",
+    "contract_version": "1.0.0",
+    "artifact_id": "019ad420-0000-7000-8000-000000000101",
+    "artifact_version": "1.0.0",
+    "artifact_kind": "performance_evaluation",
+    "created_at": "2026-11-30T01:29:00-03:00",
+    "dcat_distribution": {
+      "media_type": "application/json",
+      "storage_format": "JSON",
+      "uri_or_table": "urn:predictive-factory:artifacts:evaluate_model_performance_binary"
+    }
+  },
+  "governance_dama": {
+    "business_and_semantic_metadata": {
+      "domain_name": "predictive_analytics",
+      "function_family": "Model Evaluation",
+      "iso11179_data_element_concept": "binary_classification_evaluation_metric",
+      "semantic_description": "Avaliação de desempenho preditivo em classificação binária, produzida por EvaluateModel(), com as métricas PR_AUC, ROC_AUC, SENSITIVITY, SPECIFICITY e ACCURACY registradas em ML_LIBRARY_METHOD (IDs 2 a 6) e limiar de classificação igual a 0.5."
+    },
+    "technical_metadata": {
+      "serialization_standard": "JSON Schema Draft 2020-12",
+      "encoding": "UTF-8",
+      "physical_schema_ref": "urn:predictive-factory:schemas:artifact-contract:evaluate-model-performance-binary:v1",
+      "storage_engine": "R / Oracle / DuckDB"
+    },
+    "operational_metadata": {
+      "pipeline_orchestrator": "targets",
+      "node_name": "evaluate_model_performance_binary",
+      "lifecycle_stage_iso5338": "model_verification_and_validation"
+    }
+  },
+  "generating_tool": {
+    "tool_name": "yardstick",
+    "tool_ecosystem": "R",
+    "tool_version": "runtime",
+    "generation_role": "model_evaluation",
+    "citation_extraction_command": "citation(\"yardstick\")",
+    "bibtex_json": [
+      {
+        "entry_type": "Manual",
+        "citation_key": "yardstick",
+        "fields": {
+          "title": "yardstick: Tidy Characterizations of Model Performance",
+          "author": "Max Kuhn and Davis Vaughan and Emil Hvitfeldt",
+          "url": "https://CRAN.R-project.org/package=yardstick"
+        }
+      }
+    ]
+  },
+  "ml_library_method_references": [
+    {
+      "id_ml_library_method": 2,
+      "method_name": "PR_AUC",
+      "method_role": "performance_metric"
+    },
+    {
+      "id_ml_library_method": 3,
+      "method_name": "ROC_AUC",
+      "method_role": "performance_metric"
+    },
+    {
+      "id_ml_library_method": 4,
+      "method_name": "SENSITIVITY",
+      "method_role": "performance_metric"
+    },
+    {
+      "id_ml_library_method": 5,
+      "method_name": "SPECIFICITY",
+      "method_role": "performance_metric"
+    },
+    {
+      "id_ml_library_method": 6,
+      "method_name": "ACCURACY",
+      "method_role": "performance_metric"
+    }
+  ],
+  "artifact_payload_contract": {
+    "payload_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "required": [
+        "threshold",
+        "metrics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "threshold": {
+          "type": "number",
+          "const": 0.5
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "id_ml_library_method",
+              "metric_description",
+              "metric_value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id_ml_library_method": {
+                "type": "integer",
+                "enum": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              },
+              "metric_description": {
+                "type": "string",
+                "enum": [
+                  "PR_AUC",
+                  "ROC_AUC",
+                  "SENSITIVITY",
+                  "SPECIFICITY",
+                  "ACCURACY"
+                ]
+              },
+              "metric_value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "payload_location": {
+      "mode": "embedded"
+    }
+  }
+}

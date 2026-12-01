@@ -1,0 +1,195 @@
+#' @title Auditar a Execução de um CTAS no Oracle Database
+#'
+#' @usage
+#' DbAudit(tagId, nomeTabela, query = NULL)
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#'
+#' Coleta o diagnóstico de execução de um comando `CREATE TABLE AS SELECT` (CTAS)
+#' executado no Oracle Database e o devolve como um único documento JSON, com um
+#' nó por script de auditoria e o texto SQL executado em cada nó. O documento é
+#' um item de `steps` do contrato `GENERATE_FEATURE_LINEAGE`.
+#'
+#' @details
+#' A função executa, em sequência, oito scripts de auditoria da pasta
+#' `gpc.templates`. Os quatro primeiros localizam o cursor do CTAS em `V$SQL`
+#' pela tag `tagId`, inserida no hint `QB_NAME`; os quatro últimos descrevem a
+#' tabela criada, pelo nome `nomeTabela`:
+#'
+#' | Nó | Script | Fonte no Oracle |
+#' |---|---|---|
+#' | `execution_plan` | `query_execution_plan.sql` | `DBMS_XPLAN.DISPLAY_CURSOR` |
+#' | `cursor_statistics` | `query_cursor_statistics.sql` | `V$SQL` |
+#' | `plan_operations` | `query_plan_operations.sql` | `V$SQL_PLAN_STATISTICS_ALL` |
+#' | `optimizer_environment` | `query_optimizer_environment.sql` | `V$SQL_OPTIMIZER_ENV` |
+#' | `table_attributes` | `query_table_attributes.sql` | `USER_TABLES`, `USER_OBJECTS` |
+#' | `table_columns` | `query_table_columns.sql` | `USER_TAB_COLUMNS` |
+#' | `table_segments` | `query_table_segments.sql` | `USER_SEGMENTS` |
+#' | `inmemory_segments` | `query_inmemory_segments.sql` | `V$IM_SEGMENTS` |
+#'
+#' Para cada nó, as etapas são:
+#'
+#' 1. `TemplateRender()` lê o script e substitui os placeholders `{{tag_id}}` e
+#'     `{{table_name}}`.
+#' 1. `DBI::dbGetQuery()` executa o script no Oracle pela conexão devolvida por
+#'     `ConexaoDB()`.
+#' 1. O resultado é lido pela posição da primeira coluna (`[[1]][1]`), pois o
+#'     Oracle devolve o alias em maiúsculas (`NODE_CONTENT`).
+#' 1. O texto executado é guardado com seu resumo SHA-256, calculado sobre os
+#'     bytes UTF-8, e o conteúdo é convertido por `jsonlite::fromJSON()` com
+#'     `simplifyVector = FALSE`, de modo que a estrutura JSON do Oracle atravesse
+#'     o R sem conversão em data frames.
+#'
+#' Estrutura do documento devolvido:
+#'
+#' | Chave | Conteúdo |
+#' |---|---|
+#' | `tag_id` | valor de `tagId` |
+#' | `collected_at` | instante do fim da coleta, em RFC 3339 (fuso `-03:00`) |
+#' | `sql_id`, `child_number` | copiados do nó `cursor_statistics` |
+#' | `query` | texto renderizado, SHA-256 e parâmetros do template, quando informado |
+#' | `node_scripts` | `sql_script` e `sql_sha256` de cada nó |
+#' | um nó por script | conteúdo JSON devolvido pelo Oracle |
+#'
+#' ::: {.callout-warning}
+#' **Cursor não localizado:** se um script do cursor retornar zero linhas ou
+#' conteúdo nulo, a execução é interrompida com erro que identifica o script e a
+#' tag. Isso ocorre quando a tag não corresponde a nenhum CTAS ou quando o cursor
+#' já saiu do shared pool. O nó `inmemory_segments` é a exceção: fica nulo quando
+#' a população In-Memory ainda não começou, o que é esperado com `PRIORITY NONE`.
+#' :::
+#'
+#' ::: {.callout-note}
+#' **Licenciamento e pré-requisitos:** as views consultadas dispensam
+#' Diagnostics Pack e Tuning Pack e exigem privilégio de leitura nas views `V$`
+#' (ex.: `SELECT_CATALOG_ROLE`). As views `USER_*` não exigem privilégio
+#' adicional, pois a tabela é do próprio schema. As linhas e os tempos reais do
+#' plano exigem o hint `GATHER_PLAN_STATISTICS` no CTAS.
+#' :::
+#'
+#' @section Flow Chart:
+#' `r flow_embed(flow_view(DbAudit, code = FALSE), "DbAudit")`
+#'
+#' @section Funções Chamadas:
+#' ```{mermaid}
+#' flowchart LR
+#'   DbAudit --> TemplateRender
+#'   DbAudit --> ConexaoDB
+#'   DbAudit --> dbGetQuery
+#'   DbAudit --> digest
+#'   DbAudit --> fromJSON
+#'   DbAudit --> toJSON
+#' ```
+#'
+#' @param tagId Vetor de caracteres de comprimento 1 com o identificador da
+#'   execução inserido no hint `QB_NAME` do CTAS (ex.: `"CTAS_1A2B3C4D"`). Deve ser
+#'   um nome válido de query block: iniciar por letra, conter apenas letras,
+#'   dígitos e `_`, com até 20 caracteres.
+#' @param nomeTabela Vetor de caracteres de comprimento 1 com o nome da tabela
+#'   criada pelo CTAS, em maiúsculas.
+#' @param query Lista opcional com `query_text`, `query_sha256` e
+#'   `template_parameters`, gravada no nó `query` (padrão: `NULL`, sem o nó).
+#'
+#' @returns Objeto da classe `json` (`jsonlite`), com o documento de auditoria
+#'   formatado com indentação. Valores ausentes e nulos são gravados como `null`,
+#'   e os números mantêm a precisão original (`digits = NA`).
+#'
+#' @examples
+#' \dontrun{
+#' auditoria <- DbAudit(
+#'   tagId = "CTAS_1A2B3C4D",
+#'   nomeTabela = "IM_ML_CLIENTE_TREINO"
+#' )
+#' }
+#'
+#' @seealso \code{\link[DBI]{dbGetQuery}}, \code{\link[jsonlite]{fromJSON}},
+#'   \code{\link[jsonlite]{toJSON}}, \code{\link[digest]{digest}}
+#'
+#' @references
+#' Oracle. Database PL/SQL Packages and Types Reference 19c: DBMS_XPLAN.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_XPLAN.html}
+#'
+#' Oracle. Database Reference 19c: V$SQL.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SQL.html}
+#'
+#' Oracle. Database Reference 19c: V$SQL_PLAN_STATISTICS_ALL.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SQL_PLAN_STATISTICS_ALL.html}
+#'
+#' Oracle. Database Reference 19c: V$SQL_OPTIMIZER_ENV.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SQL_OPTIMIZER_ENV.html}
+#'
+#' Oracle. Database Reference 19c: V$IM_SEGMENTS.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-IM_SEGMENTS.html}
+#'
+#' OpenLineage. OpenLineage Specification 2-0-2.
+#' \url{https://openlineage.io/spec/2-0-2/OpenLineage.json}
+#'
+#' @importFrom DBI dbGetQuery
+#' @importFrom digest digest
+#' @importFrom jsonlite fromJSON toJSON
+#'
+#' @export
+DbAudit <- function(tagId, nomeTabela, query = NULL){
+
+  # Nos auditados; o nome de cada elemento e o nome do no no JSON
+  sqlScripts <- c(
+    execution_plan = "query_execution_plan.sql",
+    cursor_statistics = "query_cursor_statistics.sql",
+    plan_operations = "query_plan_operations.sql",
+    optimizer_environment = "query_optimizer_environment.sql",
+    table_attributes = "query_table_attributes.sql",
+    table_columns = "query_table_columns.sql",
+    table_segments = "query_table_segments.sql",
+    inmemory_segments = "query_inmemory_segments.sql"
+  )
+
+  # Nos que podem ficar nulos sem interromper a auditoria
+  # A populacao In-Memory com PRIORITY NONE ocorre somente no primeiro acesso
+  nosOpcionais <- "inmemory_segments"
+
+  # Executa cada script e guarda o texto executado, o hash e o conteudo
+  auditNodes <- mapply(
+    FUN = DbAuditNode,
+    nodeName = names(sqlScripts),
+    nodeScript = sqlScripts,
+    MoreArgs = list(
+      tagId = tagId,
+      nomeTabela = nomeTabela,
+      nosOpcionais = nosOpcionais
+    ),
+    SIMPLIFY = FALSE
+  )
+
+  # Registra o instante da coleta em RFC 3339 (fuso com dois pontos)
+  collectedAt <- sub("([0-9]{2})([0-9]{2})$", "\\1:\\2", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"))
+
+  # Monta o documento: identificacao, query, scripts e um no por script
+  auditDocument <- c(
+    list(
+      tag_id = tagId,
+      collected_at = collectedAt,
+      sql_id = auditNodes$cursor_statistics$content$SQL_ID,
+      child_number = auditNodes$cursor_statistics$content$CHILD_NUMBER
+    ),
+    if(!is.null(query)) list(query = query),
+    list(node_scripts = lapply(auditNodes, `[[`, "script")),
+    lapply(auditNodes, `[[`, "content")
+  )
+
+  # Serializa em JSON, preservando nulos e a precisao numerica
+  result <- jsonlite::toJSON(
+    x = auditDocument,
+    auto_unbox = TRUE,
+    null = "null",
+    na = "null",
+    digits = NA,
+    pretty = TRUE
+  )
+
+  # Retorna o documento de auditoria
+  return(result)
+}
+####
+## Fim
+#

@@ -1,0 +1,79 @@
+/*
+#' @title View do histórico de tuning XGBoost no DuckDB físico
+#'
+#' @description
+#' Cria no DuckDB físico (catálogo `d`) a view
+#' `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, que apresenta em
+#' colunas os candidatos de hiperparâmetros avaliados no tuning de cada modelo,
+#' a partir do JSON gravado em `ML_MODEL_ARTIFACT.CONTENT_JSON`. É usada por
+#' `TuneModelInitialGrid()` para montar a grade inicial da otimização bayesiana.
+#'
+#' @details
+#' O nome segue o padrão `VW_` + tabela de origem + objeto de `ML_LIBRARY_ARTIFACT`.
+#' Cada linha é um candidato do array `candidates` do artefato
+#' `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, acompanhado do contexto do modelo:
+#'
+#' | Grupo | Colunas |
+#' |---|---|
+#' | contexto | `ID_ML_MODEL_REGISTRY`, `DATA_REFERENCIA`, `TARGET_MODEL`, `PREDICTION_HORIZON`, `LANDMARK_WINDOW`, `SUMMARY_WINDOW` |
+#' | candidato | `CANDIDATE_ID`, `ETA`, `MAX_DEPTH`, `MIN_CHILD_WEIGHT`, `SUBSAMPLE`, `COLSAMPLE_BYTREE`, `GAMMA`, `LAMBDA`, `ALPHA`, `MAX_DELTA_STEP`, `SCALE_POS_WEIGHT`, `NROUNDS`, `SCORE` |
+#'
+#' O contexto de um modelo é a combinação de `TARGET_MODEL`, `PREDICTION_HORIZON`,
+#' `LANDMARK_WINDOW` e `SUMMARY_WINDOW`; modelos do mesmo contexto em meses
+#' consecutivos compartilham o histórico de tuning.
+#'
+#' Placeholder: `{{catalog}}` (catálogo de destino).
+#'
+#' @references
+#' DuckDB. JSON Extension.
+#' https://duckdb.org/docs/data/json/overview
+#'
+#' DuckDB. CREATE VIEW Statement.
+#' https://duckdb.org/docs/sql/statements/create_view
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+*/
+-- Candidatos do tuning em colunas, com o contexto do modelo
+CREATE OR REPLACE VIEW {{catalog}}.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC AS
+WITH artefato AS (
+  -- Artefato de tuning de cada modelo, com o JSON decodificado
+  SELECT a.ID_ML_MODEL_REGISTRY,
+         decode(a.CONTENT_JSON)::JSON AS conteudo
+    FROM {{catalog}}.ML_MODEL_ARTIFACT a
+    JOIN {{catalog}}.ML_LIBRARY_ARTIFACT l
+      ON l.ID_ML_LIBRARY_ARTIFACT = a.ID_ML_LIBRARY_ARTIFACT
+   WHERE l.ARTIFACT_OBJECT = 'TUNE_MODEL_XGBOOST_BINARY_LOGISTIC'
+),
+candidato AS (
+  -- Um registro por candidato avaliado
+  SELECT ID_ML_MODEL_REGISTRY,
+         unnest(json_extract(conteudo, '$.candidates[*]')) AS c
+    FROM artefato
+)
+SELECT r.ID_ML_MODEL_REGISTRY,
+       r.DATA_REFERENCIA,
+       r.TARGET_MODEL,
+       r.PREDICTION_HORIZON,
+       g.LANDMARK_WINDOW,
+       g.SUMMARY_WINDOW,
+       CAST(k.c->>'candidate_id'      AS INTEGER) AS CANDIDATE_ID,
+       CAST(k.c->>'eta'               AS DOUBLE)  AS ETA,
+       CAST(k.c->>'max_depth'         AS INTEGER) AS MAX_DEPTH,
+       CAST(k.c->>'min_child_weight'  AS DOUBLE)  AS MIN_CHILD_WEIGHT,
+       CAST(k.c->>'subsample'         AS DOUBLE)  AS SUBSAMPLE,
+       CAST(k.c->>'colsample_bytree'  AS DOUBLE)  AS COLSAMPLE_BYTREE,
+       CAST(k.c->>'gamma'             AS DOUBLE)  AS GAMMA,
+       CAST(k.c->>'lambda'            AS DOUBLE)  AS LAMBDA,
+       CAST(k.c->>'alpha'             AS DOUBLE)  AS ALPHA,
+       CAST(k.c->>'max_delta_step'    AS DOUBLE)  AS MAX_DELTA_STEP,
+       CAST(k.c->>'scale_pos_weight'  AS DOUBLE)  AS SCALE_POS_WEIGHT,
+       CAST(k.c->>'nrounds'           AS INTEGER) AS NROUNDS,
+       CAST(k.c->>'score'             AS DOUBLE)  AS SCORE
+  FROM candidato k
+  JOIN {{catalog}}.ML_MODEL_REGISTRY r
+    ON r.ID_ML_MODEL_REGISTRY = k.ID_ML_MODEL_REGISTRY
+  JOIN {{catalog}}.ML_FEATURE_GENERATION g
+    ON g.ID_ML_FEATURE_GENERATION = r.ID_ML_FEATURE_GENERATION;

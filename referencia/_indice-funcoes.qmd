@@ -148,8 +148,6 @@
 
 | Função | Descrição |
 |---|---|
-| [LoadArtifact](funcoes/LoadArtifact.qmd) | Carregar um Artefato Persistido em Parquet ou qs2 |
-| [PersistArtifact](funcoes/PersistArtifact.qmd) | Persistir um Artefato em Parquet ou qs2 |
 | [RenderRoxygenToQuarto](funcoes/RenderRoxygenToQuarto.qmd) | Renderizar Cabeçalhos roxygen2 em Páginas Quarto |
 
 ## Learning tasks

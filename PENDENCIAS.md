@@ -33,7 +33,8 @@ ajustes, para execução posterior.
   `ML_*`) e já existem no DuckDB nativo (`dk`).
 - No `BuildPipelineBegin`, um `tar_target` chama `CreateMemoryTables()`, que executa
   `duckdb_predictive_factory_create_tables_dk_im.sql`: um laço sobre as tabelas
-  `dk.ML_*` cria cada `im.ML_*` com `CREATE TABLE im.<T> AS SELECT * FROM dk.<T> WHERE 0 = 1`.
+  `dk.ML_*` cria cada `im.ML_*` com `CREATE TABLE im.<T> AS SELECT * FROM dk.<T> WHERE 0 = 1`
+  (exemplo confirmado: `im.ML_FEATURE_STORE`).
 - O Oracle só recebe os dados depois do DuckDB nativo: `im.ML_*` → `ora_bulk.ML_*`.
 - Gerar `oracle_predictive_factory_create_tables_ML.sql` (Oracle 19.32 EE, a partir das
   definições atuais das `ML_*`, com otimização de tipos) e a versão
@@ -41,6 +42,13 @@ ajustes, para execução posterior.
 
 ## Outros
 
-- Adicionar cabeçalho roxy a `_Setup.R` e `_targets.R` (arquivos a anexar).
+- `_Setup.R` e `_targets.R` recebidos e documentados (roxy2). Pontos a decidir no
+  `_Setup.R`: vírgula ausente antes de `envir = .GlobalEnv` em `assign()` (erro de
+  sintaxe); dois textos truncados com `...` na cópia recebida (caminho de
+  `ResolveFunctionNameConfl...` e mensagem de erro `{bo...`); função anônima em
+  `purrr::walk()`; chamada solta a `tidyverse::tidyverse_packages()` no laço;
+  `DuckdbConnection()` comentada.
+- `_targets.R` declara o pacote `rBayesianOptimization`, a revisar com a exclusão de
+  `BayesianOptimization()`.
 - PDF: tabelas com conteúdo estourando as colunas; reduzir o corpo da fonte nas tabelas e
   permitir quebra de linha.

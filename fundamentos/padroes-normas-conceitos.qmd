@@ -220,8 +220,9 @@ As etapas de modelagem são detalhadas no capítulo Teoria e métodos (@sec-teor
 
 ## Padrões da documentação {#sec-padroes-documentacao}
 
-Este guia, as páginas de referência das funções e os widgets seguem uma única tipografia e
-uma única norma de citação, tanto na versão web quanto na versão em PDF.
+Este guia, as páginas de referência das funções e os widgets seguem uma única tipografia,
+uma única regra de nomes de funções e uma única norma de citação, tanto na versão web
+quanto na versão em PDF.
 
 ### Tipografia {#sec-tipografia}
 
@@ -255,6 +256,50 @@ segue os fundamentos de @bringhurst2012.
 por `@font-face` com caminho local e não carrega recursos de servidores externos; o PDF é
 gerado pelo XeLaTeX a partir dos mesmos arquivos, sem instalar as fontes no sistema.
 :::
+
+### Nomes de funções {#sec-nomes-funcoes}
+
+Os nomes das funções chamadas pelas etapas do pipeline seguem o padrão
+**verbo + objeto direto + qualificador opcional**. Os componentes são escritos em inglês e
+concatenados em PascalCase, sem espaços; nomes técnicos preservam a capitalização
+convencional, como em `XGBoost`.
+
+: Componentes do nome de uma função {#tbl-nomes-funcoes tbl-colwidths="[18,52,30]"}
+
+| Componente | Regra | Exemplo |
+|:---|:---|:---|
+| Verbo | Forma base do verbo que expressa a operação | `Preprocess`, `Select`, `Fit`, `Build` |
+| Objeto direto | Entidade sobre a qual a função atua ou artefato que produz | `Features`, `Model`, `Pipeline` |
+| Qualificador | Quando necessário, algoritmo, estratégia, critério ou finalidade | `XGBoost`, `HistoricalData`, `Folds` |
+
+A regra é descrita a seguir na Extended Backus–Naur Form (EBNF), metanotação para regras
+de formação [@iso14977]. Cada produção define, à esquerda de `=`, um símbolo não terminal
+pela expressão à direita: a vírgula concatena os componentes na ordem indicada, a barra
+vertical separa alternativas, os colchetes admitem zero ou uma ocorrência e o ponto e
+vírgula encerra a produção. A primeira produção define a estrutura; as demais trazem um
+vocabulário ilustrativo, tirado das funções do projeto.
+
+```text
+NomeDeFuncao = Verbo, ObjetoDireto, [Qualificador] ;
+Verbo        = "Preprocess" | "Select" | "Fit" | "Build" | "Tune" ;
+ObjetoDireto = "Features" | "Model" | "Pipeline" ;
+Qualificador = "XGBoost" | "HistoricalData" | "ResampleFoldsXGBoost" ;
+```
+
+: Aplicação da regra no pipeline {#tbl-nomes-funcoes-exemplos tbl-colwidths="[40,60]"}
+
+| Função | Operação representada |
+|:---|:---|
+| `PreprocessFeatures` | Pré-processar as features (imputação e arredondamento) |
+| `SelectFeatures` | Selecionar as features pelos filtros de variância e de correlação |
+| `FitModelXGBoost` | Ajustar o modelo com XGBoost |
+| `BuildPipelineHistoricalData` | Construir a etapa do pipeline que gera os dados históricos |
+| `TuneModelResampleFoldsXGBoost` | Preparar os folds do hyperparameter tuning do XGBoost |
+
+Quando o objeto direto é uma tabela do banco de dados ou a variável alvo, o nome conserva o
+identificador em maiúsculas, separado do verbo por sublinhado, como em
+`Publish_ML_MODEL_REGISTRY`, `GenerateFeatureLineage_IM_ML_*` e `Generate_TARGET`. Variáveis
+seguem camelCase, e cada função fica em um arquivo próprio, `Funcoes/<NomeDaFuncao>.R`.
 
 ### Citações e referências {#sec-citacoes-referencias}
 

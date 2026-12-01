@@ -95,7 +95,7 @@ BuildPipelineBegin <- function(){
       )
     ),
     tar_target(
-      description = "Preparacao das tabelas ML_* nos catalogos d e im do DuckDB",
+      description = "Preparacao das tabelas ML_* nos catalogos dk e im do DuckDB",
       name = tablesInitialized,
       command = InitializeTables_ML(
         pipelineBegin = pipelineBegin

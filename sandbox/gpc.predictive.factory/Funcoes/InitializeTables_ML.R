@@ -39,6 +39,10 @@
 #'     tabela em `im` com a estrutura de `d` e sem linhas
 #'     (`CREATE OR REPLACE TABLE im.<TABELA> AS SELECT * FROM d.<TABELA> LIMIT 0`).
 #'
+#' 1. Recria em `d` a view `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, lida
+#'     por `TuneModelInitialGrid()`, a partir do template de mesmo nome. A view existe desde
+#'     a primeira execução; sem histórico de tuning, ela apenas não devolve linhas.
+#'
 #' As tabelas de `im` não possuem chaves nem valores padrão: recebem identificadores
 #' provisórios, não positivos, que `ConsolidateTables_ML()` troca pelos
 #' identificadores definitivos de `d`.
@@ -68,7 +72,8 @@
 #' @section Efeitos Colaterais:
 #' - cria sequences e tabelas no catálogo `d` quando ausentes;
 #' - insere em `d` o histórico do Oracle e os novos registros de biblioteca;
-#' - recria vazias as tabelas transacionais no catálogo `im`.
+#' - recria vazias as tabelas transacionais no catálogo `im`;
+#' - recria a view do histórico de tuning no catálogo `d`.
 #'
 #' @param pipelineBegin Objeto devolvido pelo node `pipelineBegin`. Não é usado no
 #'   corpo da função: estabelece a dependência no grafo do `targets`.
@@ -169,6 +174,16 @@ InitializeTables_ML <- function(
       statement = glue::glue("CREATE OR REPLACE TABLE im.{tabela} AS SELECT * FROM d.{tabela} LIMIT 0")
     )
   }
+
+  ## View do historico de tuning
+  # Lida por TuneModelInitialGrid; recriada a cada execucao
+  DBI::dbExecute(
+    conn = DuckdbConnection(),
+    statement = TemplateRender(
+      fileTemplate = "ddl_duckdb_VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC.sql",
+      tagsTemplate = list(catalog = "d")
+    )
+  )
 
   ## Retorno
   # Retorna os nomes das tabelas criadas em im

@@ -86,6 +86,7 @@ Publicação,Publish_ML_FEATURE_STORE
 Publicação,Publish_ML_MODEL_REGISTRY
 Publicação,Publish_ML_MODEL_TARGET
 Publicação,Publish_ML_MODEL_ARTIFACT
+Publicação,ReadZipEntryRaw
 Publicação,InsertModelArtifact
 Publicação,BuildArtifactMetadata
 Publicação,GenerateUUIDv7

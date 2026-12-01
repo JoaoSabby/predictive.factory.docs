@@ -23,7 +23,7 @@
 #' | Tipo de artefato | Node de origem | Conteúdo | Coluna |
 #' |---|---|---|---|
 #' | `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` | `hyperParams` | candidatos avaliados e melhor candidato, na escala do XGBoost | `CONTENT_JSON` |
-#' | `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | modelo XGBoost em JSON compactado | `CONTENT_RAW_COMPRESS` |
+#' | `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | bytes UTF-8 do modelo XGBoost em JSON, extraídos do `.zip`; a compressão fica com o SecureFile do Oracle | `CONTENT_RAW_COMPRESS` |
 #' | `EVALUATE_MODEL_PERFORMANCE_BINARY` | `performanceMetrics` | limiar e métricas com o método de `ML_LIBRARY_METHOD` | `CONTENT_JSON` |
 #' | `SELECT_FEATURES_FILTER` | `selectFeaturesFilter` | listas de features, filtros e SQL de projeção | `CONTENT_JSON` |
 #'
@@ -124,7 +124,7 @@ Publish_ML_MODEL_ARTIFACT <- function(
     ),
     list(
       objeto = "FIT_MODEL_XGBOOST_BINARY_LOGISTIC", node = "fileModel",
-      conteudo = readBin(fileModel, what = "raw", n = file.info(fileModel)$size),
+      conteudo = ReadZipEntryRaw(fileModel),
       pacotes = c("targets", "xgboost")
     ),
     list(

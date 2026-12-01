@@ -71,7 +71,8 @@ PredictModel <- function(fileModel, predictionData, selectFeaturesFilter){
     data = BuildXGBoostDMatrix(modelMatrix = matriz, balancear = FALSE),
     model = fittedModel,
     positive = "Sim",
-    negative = "Nao"
+    negative = "Nao",
+    probClassThreshold = opt("predy_positive_class_threshold")
   ) |>
     transmute(
       SEQUENCIA_CLIENTE = matriz$SEQUENCIA_CLIENTE,

@@ -106,9 +106,9 @@
 #' | `DATA_REFERENCIA_FEATURE` | Data de referência dos preditores (`dataFeatures`), tipo |
 #' |                           | data                                                     |
 #' +---------------------------+----------------------------------------------------------+
-#' | `JANELA_AGREGACAO`        | Janela de agregação em meses, inteiro de dois dígitos    |
+#' | `JANELA_AGREGACAO`        | Summary window em meses, inteiro de três dígitos         |
 #' +---------------------------+----------------------------------------------------------+
-#' | `JANELA_HISTORICO`        | Janela histórica em meses, inteiro de dois dígitos       |
+#' | `JANELA_HISTORICO`        | Landmark window em meses, inteiro de três dígitos        |
 #' +---------------------------+----------------------------------------------------------+
 #' | demais colunas            | Preditores de cada lineage, conforme a função            |
 #' |                           | `GenerateFeatureLineage_IM_ML_*` correspondente          |
@@ -265,8 +265,8 @@ Generate_IM_ML_FEATURE_STORE <- function(
     DbCast(
       SEQUENCIA_CLIENTE = DbCastTo_SEQUENCIA_CLIENTE(),
       DATA_REFERENCIA_FEATURE = DbCastToDate(),
-      JANELA_AGREGACAO = DbCastToInteger(2L),
-      JANELA_HISTORICO =  DbCastToInteger(2L)
+      JANELA_AGREGACAO = DbCastToInteger(3L),
+      JANELA_HISTORICO = DbCastToInteger(3L)
     ) |> 
     DbCreateTableMemoryFromQuery(tabelaFeature, nThreadsInsert = 4L)
   

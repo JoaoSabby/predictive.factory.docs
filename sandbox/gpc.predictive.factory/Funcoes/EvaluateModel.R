@@ -70,7 +70,8 @@ EvaluateModel <- function(fileModel, splitSet, selectFeaturesFilter){
     data = BuildXGBoostDMatrix(modelMatrix = holdout, balancear = FALSE),
     model = fittedModel,
     positive = "Sim",
-    negative = "Nao"
+    negative = "Nao",
+    probClassThreshold = opt("predy_positive_class_threshold")
   ) |>
     transmute(
       TARGET_REAL = factor(ifelse(holdout$TARGET == 1L, "Sim", "Nao"), levels = c("Sim", "Nao")),

@@ -172,10 +172,11 @@ porque a consolidação e o deploy devem ocorrer uma única vez, após o sucesso
 os nodes.
 
 ::: {.callout-tip}
-**Falha no deploy:** se `Deploy_ORACLE()` falhar após a consolidação, o modelo já
-está em `d` com identificador definitivo. A chamada
-`Deploy_ORACLE(modelRegistry = <id>)` completa a disponibilização sem reprocessar o
-pipeline.
+**Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
+depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
+resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
+`RunPipeline()` localiza o mesmo modelo em `d` e chama `Deploy_ORACLE()`, que copia
+apenas as tabelas ainda ausentes; com o deploy completo, nenhuma linha é copiada.
 :::
 
 ::: {.callout-note}
@@ -2240,6 +2241,10 @@ A função é o comando do node `tablesInitialized`, executado logo após
     tabela em `im` com a estrutura de `d` e sem linhas
     (`CREATE OR REPLACE TABLE im.<TABELA> AS SELECT * FROM d.<TABELA> LIMIT 0`).
 
+1. Recria em `d` a view `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, lida
+    por `TuneModelInitialGrid()`, a partir do template de mesmo nome. A view existe desde
+    a primeira execução; sem histórico de tuning, ela apenas não devolve linhas.
+
 As tabelas de `im` não possuem chaves nem valores padrão: recebem identificadores
 provisórios, não positivos, que `ConsolidateTables_ML()` troca pelos
 identificadores definitivos de `d`.
@@ -2263,7 +2268,8 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 
 - cria sequences e tabelas no catálogo `d` quando ausentes;
 - insere em `d` o histórico do Oracle e os novos registros de biblioteca;
-- recria vazias as tabelas transacionais no catálogo `im`.
+- recria vazias as tabelas transacionais no catálogo `im`;
+- recria a view do histórico de tuning no catálogo `d`.
 
 ### Retorno
 
@@ -7252,9 +7258,9 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 | `DATA_REFERENCIA_FEATURE` | Data de referência dos preditores (`dataFeatures`), tipo |
 |                           | data                                                     |
 +---------------------------+----------------------------------------------------------+
-| `JANELA_AGREGACAO`        | Janela de agregação em meses, inteiro de dois dígitos    |
+| `JANELA_AGREGACAO`        | Summary window em meses, inteiro de três dígitos         |
 +---------------------------+----------------------------------------------------------+
-| `JANELA_HISTORICO`        | Janela histórica em meses, inteiro de dois dígitos       |
+| `JANELA_HISTORICO`        | Landmark window em meses, inteiro de três dígitos        |
 +---------------------------+----------------------------------------------------------+
 | demais colunas            | Preditores de cada lineage, conforme a função            |
 |                           | `GenerateFeatureLineage_IM_ML_*` correspondente          |
@@ -10115,6 +10121,7 @@ Publish_ML_FEATURE_GENERATION(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -10230,6 +10237,7 @@ Publish_ML_FEATURE_LINEAGE(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -10334,6 +10342,7 @@ Publish_ML_FEATURE_STORE(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -10437,6 +10446,7 @@ Publish_ML_MODEL_REGISTRY(
 - [Publish_ML_MODEL_ARTIFACT_LOG](#fn-Publish_ML_MODEL_ARTIFACT_LOG)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -10544,6 +10554,7 @@ Publish_ML_MODEL_TARGET(
 - [Publish_ML_MODEL_ARTIFACT_LOG](#fn-Publish_ML_MODEL_ARTIFACT_LOG)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -10601,7 +10612,7 @@ contrato no meta-contrato da Predictive Factory:
 | Tipo de artefato | Node de origem | Conteúdo | Coluna |
 |---|---|---|---|
 | `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC` | `hyperParams` | candidatos avaliados e melhor candidato, na escala do XGBoost | `CONTENT_JSON` |
-| `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | modelo XGBoost em JSON compactado | `CONTENT_RAW_COMPRESS` |
+| `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | bytes UTF-8 do modelo XGBoost em JSON, extraídos do `.zip`; a compressão fica com o SecureFile do Oracle | `CONTENT_RAW_COMPRESS` |
 | `EVALUATE_MODEL_PERFORMANCE_BINARY` | `performanceMetrics` | limiar e métricas com o método de `ML_LIBRARY_METHOD` | `CONTENT_JSON` |
 | `SELECT_FEATURES_FILTER` | `selectFeaturesFilter` | listas de features, filtros e SQL de projeção | `CONTENT_JSON` |
 
@@ -10652,6 +10663,7 @@ Publish_ML_MODEL_ARTIFACT(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -10672,6 +10684,79 @@ Machine Learning (ML).
 ---
 
 *Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+
+## ReadZipEntryRaw {#fn-ReadZipEntryRaw .unnumbered}
+
+*Ler os Bytes do Primeiro Arquivo de um Arquivo Compactado*
+
+### Uso
+
+```r
+ReadZipEntryRaw(fileZip)
+```
+
+### Descrição
+
+
+Extrai o primeiro arquivo de um `.zip` para a pasta temporária e devolve o seu conteúdo
+como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e não
+como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
+
+### Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `fileZip` | Caminho do arquivo `.zip`. |
+
+### Detalhes
+
+O contrato registra `raw_format = "json"` e o resumo SHA-256 dos bytes do JSON; a
+compressão da coluna `CONTENT_RAW_COMPRESS` é feita pelo SecureFile do Oracle Database.
+Gravar o `.zip` tornaria o conteúdo incompatível com o formato registrado.
+
+### Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+### Retorno
+
+Vetor `raw` com o conteúdo do primeiro arquivo do `.zip`.
+
+### Exemplos
+
+```r
+bytesModelo <- ReadZipEntryRaw(fileModel)
+```
+
+### Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](#fn-BuildArtifactMetadata)
+- [GenerateUUIDv7](#fn-GenerateUUIDv7)
+- [InsertModelArtifact](#fn-InsertModelArtifact)
+- [Publish_ML_FEATURE_GENERATION](#fn-Publish_ML_FEATURE_GENERATION)
+- [Publish_ML_FEATURE_LINEAGE](#fn-Publish_ML_FEATURE_LINEAGE)
+- [Publish_ML_FEATURE_STORE](#fn-Publish_ML_FEATURE_STORE)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+- [Publish_ML_MODEL_ARTIFACT_LOG](#fn-Publish_ML_MODEL_ARTIFACT_LOG)
+- [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
+- [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
+- [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+
+### Ver também
+
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+- [LoadModelXGBoost](#fn-LoadModelXGBoost)
+
+### Referências
+
+XGBoost. Introduction to Model IO.
+<https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html>
+
+---
+
+*Gerado a partir de `ReadZipEntryRaw.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## InsertModelArtifact {#fn-InsertModelArtifact .unnumbered}
 
@@ -10761,6 +10846,7 @@ InsertModelArtifact(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -10867,6 +10953,7 @@ BuildArtifactMetadata(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -10951,6 +11038,7 @@ GenerateUUIDv7()
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -11049,6 +11137,7 @@ Publish_ML_MODEL_PREDICTION(
 - [Publish_ML_MODEL_ARTIFACT_LOG](#fn-Publish_ML_MODEL_ARTIFACT_LOG)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
@@ -11139,6 +11228,7 @@ Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 

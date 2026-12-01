@@ -61,10 +61,11 @@ porque a consolidação e o deploy devem ocorrer uma única vez, após o sucesso
 os nodes.
 
 ::: {.callout-tip}
-**Falha no deploy:** se `Deploy_ORACLE()` falhar após a consolidação, o modelo já
-está em `d` com identificador definitivo. A chamada
-`Deploy_ORACLE(modelRegistry = <id>)` completa a disponibilização sem reprocessar o
-pipeline.
+**Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
+depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
+resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
+`RunPipeline()` localiza o mesmo modelo em `d` e chama `Deploy_ORACLE()`, que copia
+apenas as tabelas ainda ausentes; com o deploy completo, nenhuma linha é copiada.
 :::
 
 ::: {.callout-note}

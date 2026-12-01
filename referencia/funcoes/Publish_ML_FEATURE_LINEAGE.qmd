@@ -99,6 +99,7 @@ Publish_ML_FEATURE_LINEAGE(
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
 
 ## Ver também
 

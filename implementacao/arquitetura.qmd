@@ -565,9 +565,10 @@ Duas operações completam a rotina:
   chaves estrangeiras; gerações de features só são excluídas quando nenhum outro modelo
   as usa. Apenas a última data de referência pode ser excluída, para não quebrar o
   encadeamento do tuning.
-- **Falha no deploy:** se `Deploy_ORACLE()` falhar após a consolidação, o modelo já está
-  em `d` com identificador definitivo; `Deploy_ORACLE(modelRegistry = <id>)` completa a
-  disponibilização, pois copia apenas as tabelas que o Oracle ainda não tem.
+- **Falha no deploy:** as cópias para o Oracle não formam uma única transação. Se
+  `Deploy_ORACLE()` falhar após registrar o modelo, uma nova chamada de `RunPipeline()`
+  com os mesmos parâmetros encontra o modelo no Oracle, localiza-o em `d` e chama
+  `Deploy_ORACLE()`, que copia apenas as tabelas ainda ausentes.
 
 Além das tabelas, cada execução grava, na pasta do modelo, o store `_targets`, os
 artefatos em `artifacts/`, os registros em `logs/` (telemetria, traces e auditoria) e o

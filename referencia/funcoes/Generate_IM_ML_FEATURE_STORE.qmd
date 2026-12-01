@@ -124,9 +124,9 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 | `DATA_REFERENCIA_FEATURE` | Data de referência dos preditores (`dataFeatures`), tipo |
 |                           | data                                                     |
 +---------------------------+----------------------------------------------------------+
-| `JANELA_AGREGACAO`        | Janela de agregação em meses, inteiro de dois dígitos    |
+| `JANELA_AGREGACAO`        | Summary window em meses, inteiro de três dígitos         |
 +---------------------------+----------------------------------------------------------+
-| `JANELA_HISTORICO`        | Janela histórica em meses, inteiro de dois dígitos       |
+| `JANELA_HISTORICO`        | Landmark window em meses, inteiro de três dígitos        |
 +---------------------------+----------------------------------------------------------+
 | demais colunas            | Preditores de cada lineage, conforme a função            |
 |                           | `GenerateFeatureLineage_IM_ML_*` correspondente          |

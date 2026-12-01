@@ -43,10 +43,11 @@
 #' os nodes.
 #'
 #' ::: {.callout-tip}
-#' **Falha no deploy:** se `Deploy_ORACLE()` falhar após a consolidação, o modelo já
-#' está em `d` com identificador definitivo. A chamada
-#' `Deploy_ORACLE(modelRegistry = <id>)` completa a disponibilização sem reprocessar o
-#' pipeline.
+#' **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
+#' depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
+#' resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
+#' `RunPipeline()` localiza o mesmo modelo em `d` e chama `Deploy_ORACLE()`, que copia
+#' apenas as tabelas ainda ausentes; com o deploy completo, nenhuma linha é copiada.
 #' :::
 #'
 #' ::: {.callout-note}
@@ -158,8 +159,29 @@ RunPipeline <- function(
     landmarkWindow = landmarkWindow
   )
   
-  # Se o modelo existe
+  # Se o modelo existe no Oracle
   if(existsPredictiveModel){
+    # Completa um deploy interrompido: copia apenas as tabelas ausentes no Oracle
+    idRegistro <- try(
+      expr = DBI::dbGetQuery(
+        conn = DuckdbConnection(),
+        statement = "
+          SELECT r.ID_ML_MODEL_REGISTRY
+          FROM d.ML_MODEL_REGISTRY r
+          JOIN d.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+          WHERE r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
+            AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
+        ",
+        params = list(
+          targetModel, DataNoPrimeiroDia(dataReferencia), as.integer(predictionHorizon),
+          as.integer(summaryWindow), as.integer(landmarkWindow)
+        )
+      )$ID_ML_MODEL_REGISTRY,
+      silent = TRUE
+    )
+    if(!inherits(idRegistro, "try-error") && length(idRegistro) == 1L){
+      Deploy_ORACLE(modelRegistry = idRegistro)
+    }
     return(invisible(TRUE))
   }
   

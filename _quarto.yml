@@ -132,6 +132,7 @@ book:
         - referencia/funcoes/Publish_ML_MODEL_REGISTRY.qmd
         - referencia/funcoes/Publish_ML_MODEL_TARGET.qmd
         - referencia/funcoes/Publish_ML_MODEL_ARTIFACT.qmd
+        - referencia/funcoes/ReadZipEntryRaw.qmd
         - referencia/funcoes/InsertModelArtifact.qmd
         - referencia/funcoes/BuildArtifactMetadata.qmd
         - referencia/funcoes/GenerateUUIDv7.qmd

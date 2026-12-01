@@ -136,6 +136,7 @@
 | [Publish_ML_MODEL_REGISTRY](funcoes/Publish_ML_MODEL_REGISTRY.qmd) | Registrar o Modelo Preditivo |
 | [Publish_ML_MODEL_TARGET](funcoes/Publish_ML_MODEL_TARGET.qmd) | Publicar o Target e a Divisão da Amostra |
 | [Publish_ML_MODEL_ARTIFACT](funcoes/Publish_ML_MODEL_ARTIFACT.qmd) | Publicar os Artefatos do Modelo Preditivo |
+| [ReadZipEntryRaw](funcoes/ReadZipEntryRaw.qmd) | Ler os Bytes do Primeiro Arquivo de um Arquivo Compactado |
 | [InsertModelArtifact](funcoes/InsertModelArtifact.qmd) | Gravar uma Instância de Artefato do Modelo |
 | [BuildArtifactMetadata](funcoes/BuildArtifactMetadata.qmd) | Montar os Metadados de Instância de um Artefato |
 | [GenerateUUIDv7](funcoes/GenerateUUIDv7.qmd) | Gerar um Identificador UUID Versão 7 |

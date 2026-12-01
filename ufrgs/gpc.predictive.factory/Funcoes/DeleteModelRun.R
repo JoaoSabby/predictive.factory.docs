@@ -124,10 +124,10 @@ DeleteModelRun <- function(
   )$ID_ML_FEATURE_GENERATION
 
   ## Destinos da exclusao
-  # Oracle sem prefixo e DuckDB nativo com o catalogo d
+  # Oracle sem prefixo e DuckDB nativo com o catalogo dk
   destinos <- list(
     list(conexao = ConexaoDB(), prefixo = ""),
-    list(conexao = DuckdbConnection(), prefixo = "d.")
+    list(conexao = DuckdbConnection(), prefixo = "dk.")
   )
   # Tabelas do modelo na ordem inversa das chaves estrangeiras
   tabelasModelo <- c("ML_MODEL_PREDICTION", "ML_MODEL_ARTIFACT", "ML_MODEL_TARGET", "ML_MODEL_REGISTRY")

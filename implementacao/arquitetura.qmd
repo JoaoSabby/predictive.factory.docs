@@ -57,8 +57,8 @@ flowchart TB
   end
   subgraph POS["Depois do grafo"]
     direction LR
-    L["Publish_ML_MODEL_ARTIFACT_LOG()"] --> CO["ConsolidateTables_ML()<br/>im → d"]
-    CO --> DE["Deploy_ORACLE()<br/>d → Oracle"]
+    L["Publish_ML_MODEL_ARTIFACT_LOG()"] --> CO["ConsolidateTables_ML()<br/>im → dk"]
+    CO --> DE["Deploy_ORACLE()<br/>dk → Oracle"]
     DE --> DR(["DropTables_ML_IM()"])
   end
   PRE --> TM
@@ -110,11 +110,11 @@ passa por `DuckdbConnection()`, que anexa cinco catálogos à mesma conexão
 
 | Catálogo | Destino | Uso |
 |:---:|:---|:---|
-| `o` | Oracle, extensão `oracle` | Consultas e testes de existência no Oracle |
-| `bulk` | Oracle, extensão `oraduck` | Leitura e escrita em lote: target, feature store e deploy |
-| `a` | Arrow | Troca de tabelas colunares com o R |
-| `d` | DuckDB físico | Espelho persistente das tabelas `ML_*`, com sequences |
-| `im` | DuckDB em memória | Publicações da execução e tabelas de modelagem |
+| `ora` | Oracle, extensão `oracle` | Consultas e testes de existência no Oracle |
+| `ora_bulk` | Oracle, extensão `oraduck` | Leitura e escrita em lote: target, feature store e deploy |
+| `arrow` | DuckDB em memória, pacote `arrow` | Troca de tabelas colunares com o R |
+| `dk` | DuckDB nativo, pelo servidor Quack | Tabelas `ML_*` persistentes, com sequences |
+| `im` | DuckDB local em memória | Publicações da execução e tabelas de modelagem |
 
 ```{mermaid}
 %%| eval: true
@@ -130,7 +130,7 @@ architecture-beta
   group duck(cloud)[DuckDB]
   service ext(internet)[Extensoes oracle e oraduck] in duck
   service mem(server)[Catalogo im em memoria] in duck
-  service fis(disk)[Catalogo d fisico] in duck
+  service fis(disk)[Catalogo dk nativo] in duck
 
   group rr(cloud)[Processo R]
   service arw(disk)[Apache Arrow] in rr
@@ -147,9 +147,9 @@ architecture-beta
 
 O sentido dos dados na @fig-oracle-duckdb-arrow-r é: as lineages calculam as features no
 Oracle, em tabelas In-Memory (`IM_ML_*`); a feature store e o target chegam ao catálogo
-`im` pelo `bulk`; a preparação da modelagem é feita em SQL no `im`, e apenas as matrizes
+`im` pelo `ora_bulk`; a preparação da modelagem é feita em SQL no `im`, e apenas as matrizes
 de cada etapa do XGBoost chegam ao R, pelo Arrow; ao final, os resultados vão de `im`
-para `d` e de `d` para as tabelas `ML_*` do Oracle.
+para `dk` e de `dk` para as tabelas `ML_*` do Oracle.
 
 ::: {.callout-note}
 **`IM_` no Oracle e `im` no DuckDB:** as tabelas `IM_ML_*` são tabelas do schema no
@@ -169,14 +169,14 @@ A @fig-ciclo-tabelas mostra quando cada catálogo é escrito em uma execução.
 %%| fig-cap: "Ciclo de vida das tabelas ML_* em uma execução"
 sequenceDiagram
   autonumber
-  participant O as Oracle (o / bulk)
-  participant D as DuckDB físico (d)
+  participant O as Oracle (ora / ora_bulk)
+  participant D as DuckDB nativo (dk)
   participant IM as DuckDB em memória (im)
   participant N as Nodes do targets
   Note over D,IM: Antes do tar_make(): CheckExecutionContext_IM()
   IM-->>IM: outro modelo ou sem marca: limpa im e invalida o store
   Note over O,IM: BuildPipelineBegin: InitializeTables_ML()
-  O->>D: DDL + histórico, se d.<TABELA> não existe
+  O->>D: DDL + histórico, se dk.<TABELA> não existe
   O->>D: novos registros de biblioteca
   D->>IM: CREATE TABLE IF NOT EXISTS im.<TABELA> (estrutura, sem linhas)
   Note over N,IM: Durante o tar_make()
@@ -192,7 +192,7 @@ sequenceDiagram
 ### Identificadores
 
 O Oracle não tem identity nas tabelas `ML_FEATURE_GENERATION` e `ML_MODEL_REGISTRY`: os
-identificadores são atribuídos pelas sequences do catálogo `d`, criadas por
+identificadores são atribuídos pelas sequences do catálogo `dk`, criadas por
 `InitializeTables_ML()` a partir do maior identificador já publicado no Oracle, mais um.
 Durante o grafo, as publicações em `im` usam identificadores provisórios
 (@tbl-identificadores), trocados pelos definitivos na consolidação.
@@ -201,13 +201,13 @@ Durante o grafo, as publicações em `im` usam identificadores provisórios
 
 | Tabela | Provisório em `im` | Definitivo |
 |:---|:---|:---|
-| `ML_MODEL_REGISTRY` | `0` (um modelo por execução) | `nextval` da sequence de `d`, por `RETURNING` |
-| `ML_FEATURE_GENERATION` | $-\text{AAAAMM}$ do mês da geração (ex.: `-202607`) | `nextval`, ou o identificador existente em `d` para a mesma chave natural |
+| `ML_MODEL_REGISTRY` | `0` (um modelo por execução) | `nextval` da sequence de `dk`, por `RETURNING` |
+| `ML_FEATURE_GENERATION` | $-\text{AAAAMM}$ do mês da geração (ex.: `-202607`) | `nextval`, ou o identificador existente em `dk` para a mesma chave natural |
 | Demais tabelas | herdam os identificadores acima | trocados na leitura de `im` por `SELECT * REPLACE (...)` |
 
 Duas propriedades do DuckDB orientam a consolidação. Uma transação grava em um único
 banco anexado; por isso, `ConsolidateTables_ML()` não altera `im` e faz toda a troca de
-identificadores na leitura, gravando apenas em `d`. E a sequence avança mesmo quando a
+identificadores na leitura, gravando apenas em `dk`. E a sequence avança mesmo quando a
 inserção falha; uma falha deixa uma lacuna na numeração, sem efeito sobre a integridade
 referencial [@duckdbquack].
 
@@ -215,9 +215,9 @@ referencial [@duckdbquack].
 
 A geração de features depende só do contexto (data de referência das features, summary
 window e landmark window), e não da learning task. `CheckFeatureGenerationExists()`
-consulta `o.ML_FEATURE_GENERATION`; quando o contexto já foi publicado, as lineages e a
+consulta `ora.ML_FEATURE_GENERATION`; quando o contexto já foi publicado, as lineages e a
 composição da feature store retornam sem executar, e `Publish_ML_FEATURE_STORE()` lê a
-feature store de `d`. É o caso comum quando várias learning tasks rodam sobre a mesma
+feature store de `dk`. É o caso comum quando várias learning tasks rodam sobre a mesma
 data de referência: a primeira gera as features e as seguintes as reaproveitam.
 
 ## Modelo entidade-relacionamento {#sec-modelo-er}
@@ -571,13 +571,13 @@ nodes são refeitos e voltam a publicar em `im`.
 Duas operações completam a rotina:
 
 - **Reprocessamento:** `DeleteModelRun(targetModel, predictionHorizon, summaryWindow,
-  landmarkWindow)` exclui do Oracle e de `d` a última execução do contexto, na ordem das
+  landmarkWindow)` exclui do Oracle e de `dk` a última execução do contexto, na ordem das
   chaves estrangeiras; gerações de features só são excluídas quando nenhum outro modelo
   as usa. Apenas a última data de referência pode ser excluída, para não quebrar o
   encadeamento do tuning.
 - **Falha no deploy:** as cópias para o Oracle não formam uma única transação. Se
   `Deploy_ORACLE()` falhar após registrar o modelo, uma nova chamada de `RunPipeline()`
-  com os mesmos parâmetros encontra o modelo no Oracle, localiza-o em `d` e chama
+  com os mesmos parâmetros encontra o modelo no Oracle, localiza-o em `dk` e chama
   `Deploy_ORACLE()`, que copia apenas as tabelas ainda ausentes.
 
 Além das tabelas, cada execução grava, na pasta do modelo, o store `_targets`, os

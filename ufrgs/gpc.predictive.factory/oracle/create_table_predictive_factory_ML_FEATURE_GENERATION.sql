@@ -14,7 +14,7 @@
 #'
 #' Etapas:
 #'
-#' 1. Cria a tabela; o identificador é atribuído pela sequence do DuckDB físico (`d`) na
+#' 1. Cria a tabela; o identificador é atribuído pela sequence do DuckDB físico (`dk`) na
 #'     consolidação da execução e copiado no deploy.
 #' 1. Cria os índices da chave primária e da chave natural.
 #' 1. Cria as restrições de chave, de data no primeiro dia do mês, de faixa da janela

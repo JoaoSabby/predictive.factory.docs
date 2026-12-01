@@ -223,7 +223,7 @@ stateDiagram-v2
 
 | Estado | Onde | Conteúdo |
 |:---|:---|:---|
-| Feature store | `ML_FEATURE_STORE` (Oracle, `d` e `im`) | Features de cada cliente válido no contexto; reutilizável por qualquer learning task |
+| Feature store | `ML_FEATURE_STORE` (Oracle, `dk` e `im`) | Features de cada cliente válido no contexto; reutilizável por qualquer learning task |
 | `historicalData` | `im.HISTORICAL_DATA` | Feature store de treino unida ao target da learning task |
 | `dataModel`, `splitSet` | `im.DATA_MODEL`, `im.SPLIT_SET` | Features após imputação; papel na divisão e fold de cada cliente |
 
@@ -233,10 +233,10 @@ stateDiagram-v2
 
 | Tabela | Colunas principais |
 |:---|:---|
-| `ML_FEATURE_GENERATION` | `ID_ML_FEATURE_GENERATION` (sequence de `d`), `DATA_REFERENCIA`, `LANDMARK_WINDOW`, `SUMMARY_WINDOW` (chave natural) e `LINEAGE_CONTRACT`, com as lineages registradas |
+| `ML_FEATURE_GENERATION` | `ID_ML_FEATURE_GENERATION` (sequence de `dk`), `DATA_REFERENCIA`, `LANDMARK_WINDOW`, `SUMMARY_WINDOW` (chave natural) e `LINEAGE_CONTRACT`, com as lineages registradas |
 | `ML_FEATURE_LINEAGE` | `ID_ML_FEATURE_GENERATION`, `LINEAGE_NAME`, `DATA_REFERENCIA`, `LINEAGE_CONTRACT` (evento OpenLineage) e `LINEAGE_CONTENT` (`{"steps": [...]}`, `BLOB IS JSON`) |
 | `ML_FEATURE_STORE` | `ID_ML_FEATURE_GENERATION`, `DATA_REFERENCIA`, `SEQUENCIA_CLIENTE` e 109 colunas de features, com domínios declarados por `CHECK` |
 
 As restrições de chave, de domínio e de formato JSON são as mesmas no Oracle e no
-espelho `d`. A tabela `ML_FEATURE_STORE` é particionada por mês de referência, o que
+espelho `dk`. A tabela `ML_FEATURE_STORE` é particionada por mês de referência, o que
 permite ler uma geração sem varrer as demais.

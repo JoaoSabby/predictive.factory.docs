@@ -12,7 +12,7 @@
 #'
 #' Carrega em `im.ML_FEATURE_STORE` a feature store da geração: a partir da tabela
 #' In-Memory do Oracle Database gerada na execução, quando o contexto é novo, ou a
-#' partir do DuckDB físico (`d`), quando o contexto já foi publicado.
+#' partir do DuckDB nativo (`dk`), quando o contexto já foi publicado.
 #'
 #' @details
 #' A feature store é o primeiro dos três estados das features: está no nível do
@@ -22,8 +22,8 @@
 #'
 #' | `featureGenerationProcessed` | Origem | Identificador gravado |
 #' |---|---|---|
-#' | `FALSE` | `bulk.IM_ML_FEATURE_STORE_<SUFIXO>` (Oracle, via `oraduck`) | provisório |
-#' | `TRUE` | `d.ML_FEATURE_STORE` | definitivo |
+#' | `FALSE` | `ora_bulk.IM_ML_FEATURE_STORE_<SUFIXO>` (Oracle, via `oraduck`) | provisório |
+#' | `TRUE` | `dk.ML_FEATURE_STORE` | definitivo |
 #'
 #' No caso de contexto novo, as colunas de `ML_FEATURE_STORE` são associadas por nome
 #' às colunas da tabela do Oracle: `ID_ML_FEATURE_GENERATION` recebe o identificador
@@ -32,7 +32,7 @@
 #' Oracle é uma tabela In-Memory (`INMEMORY`) do schema, distinta do catálogo `im` do
 #' DuckDB.
 #'
-#' A leitura usa o catálogo `bulk` (extensão `oraduck`), que transfere o resultado em
+#' A leitura usa o catálogo `ora_bulk` (extensão `oraduck`), que transfere o resultado em
 #' lotes de Arrow, adequado ao volume da feature store.
 #'
 #' @section Fluxo Lógico:
@@ -98,13 +98,13 @@ Publish_ML_FEATURE_STORE <- function(
   )
 
   ## Contexto ja publicado
-  # Copia a feature store do DuckDB fisico
+  # Copia a feature store do DuckDB nativo
   if(isTRUE(featureGenerationProcessed)){
     qtdRegistros <- DBI::dbExecute(
       conn = DuckdbConnection(),
       statement = "
         INSERT INTO im.ML_FEATURE_STORE BY NAME
-        SELECT * FROM d.ML_FEATURE_STORE WHERE ID_ML_FEATURE_GENERATION = ?
+        SELECT * FROM dk.ML_FEATURE_STORE WHERE ID_ML_FEATURE_GENERATION = ?
       ",
       params = list(as.integer(featureGeneration))
     )
@@ -124,7 +124,7 @@ Publish_ML_FEATURE_STORE <- function(
   # Colunas da feature store In-Memory do Oracle
   colunasOrigem <- colnames(DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = glue::glue("SELECT * FROM bulk.{table_FEATURE_STORE} LIMIT 0")
+    statement = glue::glue("SELECT * FROM ora_bulk.{table_FEATURE_STORE} LIMIT 0")
   ))
 
   ## Lista de selecao
@@ -154,7 +154,7 @@ Publish_ML_FEATURE_STORE <- function(
     statement = glue::glue("
       INSERT INTO im.ML_FEATURE_STORE ({paste(colunasSql, collapse = ', ')})
       SELECT {paste(selecao, collapse = ', ')}
-      FROM bulk.{table_FEATURE_STORE}
+      FROM ora_bulk.{table_FEATURE_STORE}
     ")
   )
 

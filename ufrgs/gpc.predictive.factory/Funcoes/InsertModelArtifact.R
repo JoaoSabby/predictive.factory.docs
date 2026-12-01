@@ -18,7 +18,7 @@
 #' metadados de instância.
 #'
 #' @details
-#' O tipo de artefato é localizado em `d.ML_LIBRARY_ARTIFACT` por `ARTIFACT_OBJECT`. A
+#' O tipo de artefato é localizado em `dk.ML_LIBRARY_ARTIFACT` por `ARTIFACT_OBJECT`. A
 #' coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`: `CONTENT_JSON` para documentos e
 #' tabelas em JSON e `CONTENT_RAW_COMPRESS` para o modelo serializado. A restrição
 #' `CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo preenchida.
@@ -86,7 +86,7 @@ InsertModelArtifact <- function(
     conn = DuckdbConnection(),
     statement = "
       SELECT ID_ML_LIBRARY_ARTIFACT, ARTIFACT_STORAGE, decode(ARTIFACT_CONTRACT) AS ARTIFACT_CONTRACT
-      FROM d.ML_LIBRARY_ARTIFACT WHERE ARTIFACT_OBJECT = ?
+      FROM dk.ML_LIBRARY_ARTIFACT WHERE ARTIFACT_OBJECT = ?
     ",
     params = list(artifactObject)
   )

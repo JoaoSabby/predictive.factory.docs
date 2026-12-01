@@ -2,9 +2,9 @@
 #' @title DDL do espelho DuckDB da tabela ML_MODEL_ARTIFACT
 #'
 #' @description
-#' Cria no DuckDB físico (catálogo `d`) a tabela `ML_MODEL_ARTIFACT`, espelho da tabela do
+#' Cria no DuckDB físico (catálogo `dk`) a tabela `ML_MODEL_ARTIFACT`, espelho da tabela do
 #' Oracle Database com os mesmos nomes de colunas e restrições. É executado por
-#' `InitializeTables_ML()` quando a tabela ainda não existe em `d`.
+#' `InitializeTables_ML()` quando a tabela ainda não existe em `dk`.
 #'
 #' @details
 #' Gerado a partir do DDL Oracle (`gpc.predictive.factory/oracle`) com as seguintes

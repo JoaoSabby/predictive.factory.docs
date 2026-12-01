@@ -19,7 +19,7 @@ Publish_ML_FEATURE_STORE(
 
 Carrega em `im.ML_FEATURE_STORE` a feature store da geração: a partir da tabela
 In-Memory do Oracle Database gerada na execução, quando o contexto é novo, ou a
-partir do DuckDB físico (`d`), quando o contexto já foi publicado.
+partir do DuckDB nativo (`dk`), quando o contexto já foi publicado.
 
 ## Parâmetros
 
@@ -38,8 +38,8 @@ TARGET. As etapas seguintes (`ConsolidateHistoricalData()` e
 
 | `featureGenerationProcessed` | Origem | Identificador gravado |
 |---|---|---|
-| `FALSE` | `bulk.IM_ML_FEATURE_STORE_<SUFIXO>` (Oracle, via `oraduck`) | provisório |
-| `TRUE` | `d.ML_FEATURE_STORE` | definitivo |
+| `FALSE` | `ora_bulk.IM_ML_FEATURE_STORE_<SUFIXO>` (Oracle, via `oraduck`) | provisório |
+| `TRUE` | `dk.ML_FEATURE_STORE` | definitivo |
 
 No caso de contexto novo, as colunas de `ML_FEATURE_STORE` são associadas por nome
 às colunas da tabela do Oracle: `ID_ML_FEATURE_GENERATION` recebe o identificador
@@ -48,7 +48,7 @@ sem origem recebem `NULL`, com aviso. A tabela `IM_ML_FEATURE_STORE_<SUFIXO>` do
 Oracle é uma tabela In-Memory (`INMEMORY`) do schema, distinta do catálogo `im` do
 DuckDB.
 
-A leitura usa o catálogo `bulk` (extensão `oraduck`), que transfere o resultado em
+A leitura usa o catálogo `ora_bulk` (extensão `oraduck`), que transfere o resultado em
 lotes de Arrow, adequado ao volume da feature store.
 
 ## Ciclo de Vida

@@ -1,6 +1,6 @@
 # Pendências registradas em 01/12/2026
 
-Decisões do responsável pelo projeto sobre os apontamentos do Codex no PR #10 e outros
+Decisões do responsável pelo projeto sobre os apontamentos da revisão do PR #10 e outros
 ajustes, para execução posterior.
 
 ## Catálogos de `DuckdbConnection()` (gpc.gerais)
@@ -49,7 +49,7 @@ ajustes, para execução posterior.
   `purrr::walk()`; chamada solta a `tidyverse::tidyverse_packages()` no laço;
   `DuckdbConnection()` comentada; chamadas a `DefineOptionsSetup()` e
   `LoadModelRunConfig()`, cujas implementações em `ufrgs/` são `DefineOptions()` e
-  `LoadPredictiveModelRunConfig()` (apontado pelo Codex no PR #11).
+  `LoadPredictiveModelRunConfig()` (apontado na revisão do PR #11).
 - `_targets.R` declara o pacote `rBayesianOptimization`, a revisar com a exclusão de
   `BayesianOptimization()`.
 - PDF: tabelas com conteúdo estourando as colunas; reduzir o corpo da fonte nas tabelas e

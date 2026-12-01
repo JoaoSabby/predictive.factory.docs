@@ -2,7 +2,7 @@
 #' @title View do histórico de tuning XGBoost no DuckDB físico
 #'
 #' @description
-#' Cria no DuckDB físico (catálogo `d`) a view
+#' Cria no DuckDB físico (catálogo `dk`) a view
 #' `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, que apresenta em
 #' colunas os candidatos de hiperparâmetros avaliados no tuning de cada modelo,
 #' a partir do JSON gravado em `ML_MODEL_ARTIFACT.CONTENT_JSON`. É usada por

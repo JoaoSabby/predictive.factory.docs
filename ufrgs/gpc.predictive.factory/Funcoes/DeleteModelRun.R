@@ -11,7 +11,7 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Exclui do Oracle Database e do DuckDB físico (`d`) a execução mais recente de um
+#' Exclui do Oracle Database e do DuckDB nativo (`dk`) a execução mais recente de um
 #' contexto de modelo (target, horizonte preditivo, summary window e landmark window),
 #' permitindo reprocessá-la. Gerações de features são excluídas apenas quando nenhuma
 #' outra execução as utiliza.
@@ -30,7 +30,7 @@
 #'     `ML_FEATURE_STORE` e `ML_FEATURE_GENERATION`.
 #'
 #' As exclusões são feitas primeiro no Oracle, pela conexão de `ConexaoDB()`, e depois
-#' em `d`, pela conexão de `DuckdbConnection()`. Os identificadores são lidos de `d`,
+#' em `dk`, pela conexão de `DuckdbConnection()`. Os identificadores são lidos de `dk`,
 #' que espelha o Oracle e contém também execuções ainda não disponibilizadas.
 #'
 #' ::: {.callout-warning}
@@ -50,7 +50,7 @@
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `d`.
+#' - exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `dk`.
 #'
 #' @param targetModel Nome do target, em maiúsculas (ex.: `"OF_INFLOW_AUTHORISED"`).
 #' @param predictionHorizon Inteiro com o horizonte preditivo, em meses.
@@ -95,8 +95,8 @@ DeleteModelRun <- function(
     conn = DuckdbConnection(),
     statement = "
       SELECT r.ID_ML_MODEL_REGISTRY, r.DATA_REFERENCIA
-      FROM d.ML_MODEL_REGISTRY r
-      JOIN d.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+      FROM dk.ML_MODEL_REGISTRY r
+      JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
       WHERE r.TARGET_MODEL = ? AND r.PREDICTION_HORIZON = ?
         AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
       ORDER BY r.DATA_REFERENCIA DESC
@@ -116,15 +116,15 @@ DeleteModelRun <- function(
   idsGeracao <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
     statement = "
-      SELECT ID_ML_FEATURE_GENERATION FROM d.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?
+      SELECT ID_ML_FEATURE_GENERATION FROM dk.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?
       UNION
-      SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM d.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?
+      SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM dk.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?
     ",
     params = list(idModelo, idModelo)
   )$ID_ML_FEATURE_GENERATION
 
   ## Destinos da exclusao
-  # Oracle sem prefixo e DuckDB fisico com o catalogo d
+  # Oracle sem prefixo e DuckDB nativo com o catalogo d
   destinos <- list(
     list(conexao = ConexaoDB(), prefixo = ""),
     list(conexao = DuckdbConnection(), prefixo = "d.")

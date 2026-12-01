@@ -189,7 +189,7 @@ GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO <- function(
 
   ## Reaproveitamento da geracao de features do contexto
   # Quando o contexto ja foi publicado no Oracle, o SQL nao e executado; a
-  # composicao da feature store carrega os dados do DuckDB fisico
+  # composicao da feature store carrega os dados do DuckDB nativo
   if(isTRUE(featureGenerationProcessed)){
     return(invisible(tabelaFeature))
   }

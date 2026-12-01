@@ -6,30 +6,30 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Transfere para o DuckDB físico (`d`) as linhas publicadas no DuckDB em memória
+#' Transfere para o DuckDB físico (`dk`) as linhas publicadas no DuckDB em memória
 #' (`im`) durante a execução, troca os identificadores provisórios pelos definitivos
-#' das sequences de `d` e devolve os identificadores definitivos do modelo e das
+#' das sequences de `dk` e devolve os identificadores definitivos do modelo e das
 #' gerações de features.
 #'
 #' @details
-#' A consolidação ocorre em uma única transação de `d`, após o `tar_make()` e a
+#' A consolidação ocorre em uma única transação de `dk`, após o `tar_make()` e a
 #' publicação dos logs (`RunPipeline()`):
 #'
 #' 1. **Gerações de features**: para cada linha de `im.ML_FEATURE_GENERATION` com
-#'     identificador provisório (negativo), procura a chave natural em `d`. Se existe
+#'     identificador provisório (negativo), procura a chave natural em `dk`. Se existe
 #'     (execução anterior interrompida antes do deploy), reaproveita o identificador e
-#'     remove de `d` a lineage e a feature store dessa geração; se não existe, insere
-#'     a geração em `d` e obtém o identificador da sequence com `RETURNING`.
-#' 1. **Modelo**: insere o registro provisório (`0`) em `d.ML_MODEL_REGISTRY`, com a
+#'     remove de `dk` a lineage e a feature store dessa geração; se não existe, insere
+#'     a geração em `dk` e obtém o identificador da sequence com `RETURNING`.
+#' 1. **Modelo**: insere o registro provisório (`0`) em `dk.ML_MODEL_REGISTRY`, com a
 #'     geração de treino já convertida, e obtém o identificador com `RETURNING`.
-#' 1. **Tabelas dependentes**: copia para `d` a lineage e a feature store apenas das
-#'     gerações novas (as reaproveitadas já estão em `d`) e todas as linhas do target,
+#' 1. **Tabelas dependentes**: copia para `dk` a lineage e a feature store apenas das
+#'     gerações novas (as reaproveitadas já estão em `dk`) e todas as linhas do target,
 #'     dos artefatos e das predições. A troca dos identificadores é feita na própria
 #'     leitura de `im`, por `SELECT * REPLACE (...)` com um mapa
 #'     provisório → definitivo escrito como `VALUES`.
 #'
 #' As tabelas de `im` não são alteradas: o DuckDB permite que uma transação grave em
-#' um único banco anexado, e toda a escrita da consolidação ocorre em `d`.
+#' um único banco anexado, e toda a escrita da consolidação ocorre em `dk`.
 #'
 #' ```{mermaid}
 #' sequenceDiagram
@@ -56,7 +56,7 @@
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - insere linhas nas tabelas `ML_*` de `d`.
+#' - insere linhas nas tabelas `ML_*` de `dk`.
 #'
 #' @returns Lista com `modelRegistry` (inteiro) e `featureGeneration` (vetor de
 #'   inteiros com os identificadores definitivos das gerações da execução).
@@ -106,7 +106,7 @@ ConsolidateTables_ML <- function(){
     idDefinitivo <- DBI::dbGetQuery(
       conn = DuckdbConnection(),
       statement = "
-        SELECT ID_ML_FEATURE_GENERATION FROM d.ML_FEATURE_GENERATION
+        SELECT ID_ML_FEATURE_GENERATION FROM dk.ML_FEATURE_GENERATION
         WHERE DATA_REFERENCIA = ? AND LANDMARK_WINDOW = ? AND SUMMARY_WINDOW = ?
       ",
       params = list(geracoes$DATA_REFERENCIA[i], geracoes$LANDMARK_WINDOW[i], geracoes$SUMMARY_WINDOW[i])
@@ -116,7 +116,7 @@ ConsolidateTables_ML <- function(){
       for(tabela in c("ML_FEATURE_LINEAGE", "ML_FEATURE_STORE")){
         DBI::dbExecute(
           conn = DuckdbConnection(),
-          statement = glue::glue("DELETE FROM d.{tabela} WHERE ID_ML_FEATURE_GENERATION = ?"),
+          statement = glue::glue("DELETE FROM dk.{tabela} WHERE ID_ML_FEATURE_GENERATION = ?"),
           params = list(as.integer(idDefinitivo[1L]))
         )
       }
@@ -125,7 +125,7 @@ ConsolidateTables_ML <- function(){
       idDefinitivo <- DBI::dbGetQuery(
         conn = DuckdbConnection(),
         statement = "
-          INSERT INTO d.ML_FEATURE_GENERATION BY NAME
+          INSERT INTO dk.ML_FEATURE_GENERATION BY NAME
           SELECT * EXCLUDE (ID_ML_FEATURE_GENERATION) FROM im.ML_FEATURE_GENERATION
           WHERE ID_ML_FEATURE_GENERATION = ?
           RETURNING ID_ML_FEATURE_GENERATION
@@ -145,7 +145,7 @@ ConsolidateTables_ML <- function(){
   idModelo <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
     statement = glue::glue("
-      INSERT INTO d.ML_MODEL_REGISTRY BY NAME
+      INSERT INTO dk.ML_MODEL_REGISTRY BY NAME
       SELECT x.* EXCLUDE (ID_ML_MODEL_REGISTRY) REPLACE ({trocaGeracao})
       FROM im.ML_MODEL_REGISTRY x
       LEFT JOIN {mapaGeracao} ON MAPA.PROVISORIO = x.ID_ML_FEATURE_GENERATION
@@ -161,7 +161,7 @@ ConsolidateTables_ML <- function(){
     DBI::dbExecute(
       conn = DuckdbConnection(),
       statement = glue::glue("
-        INSERT INTO d.{tabela} BY NAME
+        INSERT INTO dk.{tabela} BY NAME
         SELECT x.* REPLACE ({trocaGeracao})
         FROM im.{tabela} x
         JOIN {mapaGeracao} ON MAPA.PROVISORIO = x.ID_ML_FEATURE_GENERATION
@@ -173,7 +173,7 @@ ConsolidateTables_ML <- function(){
     DBI::dbExecute(
       conn = DuckdbConnection(),
       statement = glue::glue("
-        INSERT INTO d.{tabela} BY NAME
+        INSERT INTO dk.{tabela} BY NAME
         SELECT x.* REPLACE ({trocaGeracao}, {trocaModelo})
         FROM im.{tabela} x
         LEFT JOIN {mapaGeracao} ON MAPA.PROVISORIO = x.ID_ML_FEATURE_GENERATION
@@ -183,7 +183,7 @@ ConsolidateTables_ML <- function(){
   # Artefatos, com a troca do modelo
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = glue::glue("INSERT INTO d.ML_MODEL_ARTIFACT BY NAME SELECT * REPLACE ({trocaModelo}) FROM im.ML_MODEL_ARTIFACT")
+    statement = glue::glue("INSERT INTO dk.ML_MODEL_ARTIFACT BY NAME SELECT * REPLACE ({trocaModelo}) FROM im.ML_MODEL_ARTIFACT")
   )
 
   ## Confirmacao da transacao

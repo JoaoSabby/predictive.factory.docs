@@ -239,6 +239,15 @@
   execução foi produzido. No projeto, cada função `GenerateFeatureLineage_IM_ML_*` gera um
   conjunto de features por uma sequência de CTAS no Oracle Database, e a auditoria de
   cada CTAS é gravada em `ML_FEATURE_LINEAGE.LINEAGE_CONTENT` [@openlineage; @bcbs239].
+  O termo é exclusivo do escopo das features; para os demais artefatos, usa-se
+  provenance. Ver @sec-lineage-provenance.
+
+"provenance": >-
+  Origem rastreável de um artefato que não é feature: como, por qual execução e a partir
+  de quais insumos foi produzido. No projeto, designa a origem dos artefatos de modelo
+  (`ML_MODEL_ARTIFACT`) e da biblioteca (`ML_LIBRARY_ARTIFACT`), ainda que o contrato
+  registre a execução no formato do OpenLineage e a atestação no SLSA [@openlineage].
+  Ver @sec-lineage-provenance.
 
 "feature engineering": >-
   Criação de representações dos dados que tornam os padrões mais fáceis de aprender pelo

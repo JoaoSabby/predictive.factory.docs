@@ -12,7 +12,7 @@
 #' `r lifecycle::badge("experimental")`
 #'
 #' Devolve o identificador da geração de features do contexto. Quando o contexto já
-#' foi publicado, devolve o identificador definitivo do DuckDB físico (`d`); caso
+#' foi publicado, devolve o identificador definitivo do DuckDB nativo (`dk`); caso
 #' contrário, registra a geração no DuckDB em memória (`im`) com um identificador
 #' provisório e o devolve.
 #'
@@ -25,14 +25,14 @@
 #' provisório é o negativo do mês de referência no formato `AAAAMM`
 #' (ex.: `-202607`), o que o torna único na execução e distinguível dos
 #' identificadores definitivos, sempre positivos. `ConsolidateTables_ML()` troca o
-#' provisório pelo valor da sequence de `d`, obtido por `RETURNING`.
+#' provisório pelo valor da sequence de `dk`, obtido por `RETURNING`.
 #'
 #' O `LINEAGE_CONTRACT` da geração lista as lineages registradas no ambiente
 #' (`GenerateFeatureLineage_IM_ML_*`), a data de referência e as janelas.
 #'
 #' | `featureGenerationProcessed` | Origem do identificador | Gravação |
 #' |---|---|---|
-#' | `TRUE` | `d.ML_FEATURE_GENERATION` (definitivo) | nenhuma |
+#' | `TRUE` | `dk.ML_FEATURE_GENERATION` (definitivo) | nenhuma |
 #' | `FALSE` | provisório (`-AAAAMM`) | `im.ML_FEATURE_GENERATION` |
 #'
 #' @section Fluxo Lógico:
@@ -94,12 +94,12 @@ Publish_ML_FEATURE_GENERATION <- function(
   dataGeracao <- lubridate::floor_date(as.Date(dataFeatures), unit = "month")
 
   ## Contexto ja publicado
-  # Retorna o identificador definitivo do DuckDB fisico
+  # Retorna o identificador definitivo do DuckDB nativo
   if(isTRUE(featureGenerationProcessed)){
     idGeracao <- DBI::dbGetQuery(
       conn = DuckdbConnection(),
       statement = "
-        SELECT ID_ML_FEATURE_GENERATION FROM d.ML_FEATURE_GENERATION
+        SELECT ID_ML_FEATURE_GENERATION FROM dk.ML_FEATURE_GENERATION
         WHERE DATA_REFERENCIA = ? AND LANDMARK_WINDOW = ? AND SUMMARY_WINDOW = ?
       ",
       params = list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow))

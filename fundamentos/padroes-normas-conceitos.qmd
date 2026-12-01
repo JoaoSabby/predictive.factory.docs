@@ -382,6 +382,20 @@ flowchart LR
   objeto --> fim((Fim))
 ```
 
+### Lineage e provenance {#sec-lineage-provenance}
+
+Os dois termos descrevem a origem de um resultado, mas o projeto reserva cada um a um
+escopo. *[Lineage]{.gl key="lineage"}* pertence exclusivamente ao escopo das features: a
+geração de cada conjunto de features por uma função `GenerateFeatureLineage_IM_ML_*` e o
+seu registro em `ML_FEATURE_LINEAGE`. Fora desse escopo, o termo é
+*[provenance]{.gl key="provenance"}*: a origem dos artefatos de modelo
+(`ML_MODEL_ARTIFACT`) e da biblioteca (`ML_LIBRARY_ARTIFACT`) é a sua provenance.
+
+A distinção vale mesmo quando o padrão empregado é o mesmo. Os contratos dos artefatos de
+modelo e de biblioteca também registram a execução no formato do OpenLineage
+[@openlineage] e a atestação no predicado `provenance/v1` do SLSA; o nome do padrão não
+altera o termo do projeto, que continua sendo provenance.
+
 ### Citações e referências {#sec-citacoes-referencias}
 
 As citações e as referências seguem as normas da Associação Brasileira de Normas Técnicas:
@@ -523,8 +537,8 @@ pipeline completo está na seção Fluxo completo (@sec-fluxo-completo).
 [Publicação]{.gl key="publish"}, do latim *publicare* ("tornar público"), designa no
 projeto o registro persistente do que o pipeline produziu. As funções `Publish_ML_*`,
 reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo,
-os artefatos e as predições nas tabelas `ML_*` do DuckDB, que são consolidadas no espelho
-físico e disponibilizadas no Oracle Database (@sec-fluxo-dados). O [registro]{.gl key="registry"} é o inventário
+os artefatos e as predições nas tabelas `ML_*` do DuckDB, que são consolidadas no banco
+nativo do DuckDB (`dk`) e disponibilizadas no Oracle Database (@sec-fluxo-dados). O [registro]{.gl key="registry"} é o inventário
 consultável dos modelos, como exige a gestão de risco de modelo [@sr262]. Os
 [Model Cards]{.gl key="model card"} propõem um relato padronizado do modelo publicado,
 com uso pretendido, dados de avaliação e limitações [@mitchell2019]; análise de 32.111

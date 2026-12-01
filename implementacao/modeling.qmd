@@ -17,7 +17,7 @@ A preparação tem quatro passos, cada um com uma função e uma tabela no catá
 
 | Função | Resultado | O que faz |
 |:---|:---|:---|
-| `ConsolidateHistoricalData()` | `im.HISTORICAL_DATA` | Une a feature store de treino ao target da learning task (`bulk`) |
+| `ConsolidateHistoricalData()` | `im.HISTORICAL_DATA` | Une a feature store de treino ao target da learning task (`ora_bulk`) |
 | `PreprocessFeatures()` | `im.DATA_MODEL` | Missing values imputation, por tipo de coluna |
 | `ResampleDataModel()` | `im.SPLIT_SET` | Papel na divisão (`SPLIT_ROLE`) e fold (`FOLD_ID`) de cada cliente |
 | `SelectFeatures()` | artefato `SELECT_FEATURES_FILTER` | Filtros de variância em SQL, correlação no R e projeção SQL com one-hot |
@@ -247,7 +247,7 @@ probabilidades acima dele, e vermelha acima da mediana (@sec-faixas-risco).
 
 | Tabela | Colunas principais |
 |:---|:---|
-| `ML_MODEL_REGISTRY` | `ID_ML_MODEL_REGISTRY` (sequence de `d`), `DATA_REFERENCIA`, `ID_ML_FEATURE_GENERATION` (treino), `PREDICTION_HORIZON`, `TARGET_MODEL`, `ORCHESTRATOR`, `RUNTIME_LANGUAGE` |
+| `ML_MODEL_REGISTRY` | `ID_ML_MODEL_REGISTRY` (sequence de `dk`), `DATA_REFERENCIA`, `ID_ML_FEATURE_GENERATION` (treino), `PREDICTION_HORIZON`, `TARGET_MODEL`, `ORCHESTRATOR`, `RUNTIME_LANGUAGE` |
 | `ML_MODEL_TARGET` | `SEQUENCIA_CLIENTE`, `EVENT_DATE`, `RESAMPLE_SPLIT` (`TRAIN`, `VALID`, `TEST`), `RESAMPLE_WEIGHT`, `TARGET_VALUE`, `TARGET_CLASS` |
 | `ML_MODEL_ARTIFACT` | `ID_ML_LIBRARY_ARTIFACT`, `CONTENT_HASH256`, `CONTENT_METADATA` e uma coluna de conteúdo (`CONTENT_JSON` ou `CONTENT_RAW_COMPRESS`) |
 | `ML_MODEL_PREDICTION` | `ID_ML_FEATURE_GENERATION` (predição), `SEQUENCIA_CLIENTE`, `PREDICTION_VALUE`, `PREDICTION_CLASS`, `PREDICTION_DETAILS` (JSON) |

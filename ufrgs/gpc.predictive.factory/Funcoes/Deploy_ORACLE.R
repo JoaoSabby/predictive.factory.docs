@@ -6,15 +6,15 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Copia do DuckDB físico (`d`) para o Oracle Database as linhas do modelo preditivo
+#' Copia do DuckDB físico (`dk`) para o Oracle Database as linhas do modelo preditivo
 #' e das gerações de features que ele usa, tornando os resultados disponíveis aos
 #' consumidores corporativos. Na Predictive Factory, deploy designa essa
 #' disponibilização no Oracle.
 #'
 #' @details
-#' A escrita usa o catálogo `bulk` (extensão `oraduck`), adequado a cargas em lote; as
-#' verificações de existência usam o catálogo `o` (extensão `oracle`). Os
-#' identificadores são os definitivos de `d`: o Oracle não possui identity nas tabelas
+#' A escrita usa o catálogo `ora_bulk` (extensão `oraduck`), adequado a cargas em lote; as
+#' verificações de existência usam o catálogo `ora` (extensão `oracle`). Os
+#' identificadores são os definitivos de `dk`: o Oracle não possui identity nas tabelas
 #' `ML_FEATURE_GENERATION` e `ML_MODEL_REGISTRY` e recebe os valores atribuídos pelas
 #' sequences do DuckDB.
 #'
@@ -83,9 +83,9 @@ Deploy_ORACLE <- function(modelRegistry){
   idsGeracao <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
     statement = "
-      SELECT ID_ML_FEATURE_GENERATION FROM d.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?
+      SELECT ID_ML_FEATURE_GENERATION FROM dk.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?
       UNION
-      SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM d.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?
+      SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM dk.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?
     ",
     params = list(as.integer(modelRegistry), as.integer(modelRegistry))
   )$ID_ML_FEATURE_GENERATION
@@ -98,13 +98,13 @@ Deploy_ORACLE <- function(modelRegistry){
       # Copia somente quando o Oracle nao possui linhas da geracao
       existeOracle <- DBI::dbGetQuery(
         conn = DuckdbConnection(),
-        statement = glue::glue("SELECT COUNT(*) > 0 AS EXISTE FROM (SELECT 1 FROM o.{tabela} WHERE ID_ML_FEATURE_GENERATION = ? LIMIT 1)"),
+        statement = glue::glue("SELECT COUNT(*) > 0 AS EXISTE FROM (SELECT 1 FROM ora.{tabela} WHERE ID_ML_FEATURE_GENERATION = ? LIMIT 1)"),
         params = list(as.integer(idGeracao))
       )$EXISTE
       if(!isTRUE(existeOracle)){
         DBI::dbExecute(
           conn = DuckdbConnection(),
-          statement = glue::glue("INSERT INTO bulk.{tabela} BY NAME SELECT * FROM d.{tabela} WHERE ID_ML_FEATURE_GENERATION = ?"),
+          statement = glue::glue("INSERT INTO ora_bulk.{tabela} BY NAME SELECT * FROM dk.{tabela} WHERE ID_ML_FEATURE_GENERATION = ?"),
           params = list(as.integer(idGeracao))
         )
         tabelasCopiadas <- c(tabelasCopiadas, tabela)
@@ -118,13 +118,13 @@ Deploy_ORACLE <- function(modelRegistry){
     # Copia somente quando o Oracle nao possui linhas do modelo
     existeOracle <- DBI::dbGetQuery(
       conn = DuckdbConnection(),
-      statement = glue::glue("SELECT COUNT(*) > 0 AS EXISTE FROM (SELECT 1 FROM o.{tabela} WHERE ID_ML_MODEL_REGISTRY = ? LIMIT 1)"),
+      statement = glue::glue("SELECT COUNT(*) > 0 AS EXISTE FROM (SELECT 1 FROM ora.{tabela} WHERE ID_ML_MODEL_REGISTRY = ? LIMIT 1)"),
       params = list(as.integer(modelRegistry))
     )$EXISTE
     if(!isTRUE(existeOracle)){
       DBI::dbExecute(
         conn = DuckdbConnection(),
-        statement = glue::glue("INSERT INTO bulk.{tabela} BY NAME SELECT * FROM d.{tabela} WHERE ID_ML_MODEL_REGISTRY = ?"),
+        statement = glue::glue("INSERT INTO ora_bulk.{tabela} BY NAME SELECT * FROM dk.{tabela} WHERE ID_ML_MODEL_REGISTRY = ?"),
         params = list(as.integer(modelRegistry))
       )
       tabelasCopiadas <- c(tabelasCopiadas, tabela)

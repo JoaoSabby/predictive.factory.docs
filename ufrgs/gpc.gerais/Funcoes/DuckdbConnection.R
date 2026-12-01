@@ -1,28 +1,55 @@
-#' @title Conexao Persistente Duckplyr para Arquivo DuckDB
-#' 
-#' @usage DuckdbConnection(storagePath)
-#' 
-#' @description Configura o backend do duckplyr para persistencia direta em arquivo
-#' 
-#'   binario DuckDB localizado no diretorio especificado do sistema de arquivos
-#' @details Redireciona a conexao global do duckplyr para um arquivo fisico em disco,
-#'   garantindo que todas as operacoes de escrita sejam gravadas no formato
-#'   transacional nativo do DuckDB
-#'   
-#' @param storagePath String contendo o caminho absoluto ou relativo para o arquivo
-#'   de banco de dados com extensao .duckdb
-#'   
-#' @return Objeto de conexao DBIConnection vinculado ao arquivo persistente
-#' 
-#' @seealso \url{https://duckplyr.tidyverse.org/}
-#' 
+#' @title Conexão Persistente do DuckDB com os Catálogos do Projeto
+#'
+#' @usage DuckdbConnection(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH"))
+#'
+#' @description
+#' Abre, uma única vez por sessão, a conexão do DuckDB usada pelo projeto e anexa os
+#' catálogos de trabalho: `im`, `ora`, `ora_bulk`, `dk` e `arrow`. Nas chamadas seguintes,
+#' devolve a conexão já aberta.
+#'
+#' @details
+#' A conexão principal é aberta em memória (`:memory:`), com os diretórios de extensões,
+#' de secrets e de spill configurados, e carrega as extensões usadas pelo departamento. Em
+#' seguida, anexa os catálogos, cujos nomes são os prefixos oficiais das tabelas nas
+#' consultas:
+#'
+#' | Prefixo | Conexão |
+#' |:---|:---|
+#' | `im` | Banco local em memória (`ATTACH ':memory:' AS im`) |
+#' | `ora` | Oracle Database pela extensão `oracle` (secret `ORACLE_CONNECTION`) |
+#' | `ora_bulk` | Oracle Database pela extensão `oraduck`, para cargas em lote (secret `ORADUCK_CONNECTION`) |
+#' | `dk` | Banco nativo do DuckDB, como cliente do servidor Quack em `quack:localhost:9494` |
+#' | `arrow` | Banco local em memória para os dados em Arrow, trocados com o pacote `arrow` |
+#'
+#' A conexão com o Quack é exclusiva do banco nativo (`dk`). O servidor já está em execução
+#' e o token de acesso é lido da variável de ambiente `QUACK_SERVER_TOKEN`; nenhum token
+#' fica escrito no código. As credenciais do Oracle vêm de `parSys`, definido pelo
+#' `.Rprofile` corporativo.
+#'
+#' A conexão é guardada na opção `duckdbConnection` e na variável global de mesmo nome.
+#'
+#' @param storagePath Caminho da pasta de trabalho do DuckDB, onde ficam os secrets
+#'   (padrão: variável de ambiente `DUCKDB_STORAGE_PATH`).
+#'
+#' @returns Objeto `DBIConnection` do DuckDB, invisível.
+#'
+#' @seealso \code{\link[duckdb]{duckdb}}, \code{\link[DBI]{dbConnect}}
+#'
 #' @references
-#' Wickham, H., & Muller, K. (2024). duckplyr: A DuckDB Powered dplyr Backend
-#' \url{https://duckplyr.tidyverse.org/}
+#' DuckDB Foundation. ATTACH and DETACH Statements.
+#' \url{https://duckdb.org/docs/sql/statements/attach}
+#'
+#' DuckDB Foundation. Quack Remote Protocol.
+#' \url{https://duckdb.org/docs/current/quack/overview}
+#'
 #' @examples
 #' \dontrun{
-#' con <- DuckdbConnection("/soft/bdq/data/ufrgs/gpc.duckdb")
+#' con <- DuckdbConnection()
+#' DBI::dbGetQuery(con, "SELECT database_name FROM duckdb_databases()")
 #' }
+#'
+#' @importFrom DBI dbConnect dbExecute dbGetQuery dbIsValid dbQuoteString
+#'
 #' @export
 DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
   
@@ -37,7 +64,7 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
   # Permissoes das pastas
   Sys.umask("0002")
   
-  # Pasta de storage
+  # Pasta de trabalho, com os secrets
   fs::dir_create(path = storagePath, recurse = TRUE)
   
   # Pasta temporaria
@@ -48,10 +75,10 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
   secretDirectory <- file.path(storagePath, "secrets")
   fs::dir_create(path = secretDirectory, recurse = TRUE)
   
-  # Cria conexao c
+  # Cria a conexao principal em memoria
   duckdbConnection <- DBI::dbConnect(
     drv = duckdb::duckdb(
-      dbdir = file.path(storagePath, "duckdb"),
+      dbdir = ":memory:",
       read_only = FALSE,
       bigint = "integer64",
       config = list(
@@ -103,39 +130,36 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
   Sys.setenv(QUERY_FARM_TELEMETRY_OPT_OUT = "1")
   
   # Extensoes duckdb
-  map(
-    .x = c(
-      "quack",
-      "oracle",
-      "oraduck",
-      "finetype",
-      "parquet",
-      "excel",
-      "encodings",
-      "httpfs",
-      "units",
-      "toml",
-      "stats_duck",
-      "nanoarrow",
-      "mlpack",
-      "markdown",
-      "json_schema",
-      "json",
-      "finetype",
-      "decimal_arithmetic",
-      "compression_fs",
-      "fts",
-      "yaml",
-      "infera",
-      "nanoarrow",
-      "pdf",
-      "compression_fs"
-    ),
-    .f = function(extension, duckdbConnection){
-      DBI::dbExecute(duckdbConnection, glue::glue("LOAD {extension}"))
-    },
-    duckdbConnection = duckdbConnection
-  ) |> invisible()
+  extensoes <- c(
+    "quack",
+    "oracle",
+    "oraduck",
+    "finetype",
+    "parquet",
+    "excel",
+    "encodings",
+    "httpfs",
+    "units",
+    "toml",
+    "stats_duck",
+    "nanoarrow",
+    "mlpack",
+    "markdown",
+    "json_schema",
+    "json",
+    "finetype",
+    "decimal_arithmetic",
+    "compression_fs",
+    "fts",
+    "yaml",
+    "infera",
+    "nanoarrow",
+    "pdf",
+    "compression_fs"
+  )
+  for(extension in extensoes){
+    DBI::dbExecute(duckdbConnection, glue::glue("LOAD {extension}"))
+  }
   
   # Conexao com Oracle com extension oraduck
   DBI::dbExecute(
@@ -150,8 +174,8 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
     ")
   )
   
-  # Conecta ao Oracle como ora e testa a leitura.
-  dbExecute(duckdbConnection, "ATTACH '' AS B (TYPE oraduck, SECRET ORADUCK_CONNECTION)")
+  # Anexa o Oracle pela extensao oraduck como ora_bulk
+  DBI::dbExecute(duckdbConnection, "ATTACH '' AS ora_bulk (TYPE oraduck, SECRET ORADUCK_CONNECTION)")
   
   # Conexao com Oracle com extension oracle
   DBI::dbExecute(
@@ -167,8 +191,8 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
     ")
   )
   
-  # Conecta ao Oracle como ora e testa a leitura.
-  dbExecute(duckdbConnection, "ATTACH '' AS O (TYPE oracle, SECRET ORACLE_CONNECTION)")
+  # Anexa o Oracle pela extensao oracle como ora
+  DBI::dbExecute(duckdbConnection, "ATTACH '' AS ora (TYPE oracle, SECRET ORACLE_CONNECTION)")
   
   DBI::dbGetQuery(
     conn = duckdbConnection,
@@ -176,37 +200,30 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
   )
   
   
-  # Iniciar o servidor Quack na porta 9494
-  quackServer <- DBI::dbGetQuery(
-    conn = duckdbConnection,
-    statement = glue::glue("
-      CALL quack_serve(
-        'quack:localhost:9494',
-        token = {dbQuoteString(duckdbConnection, 'DD8719DB566653EF27B9C279C186711F')}
-      )
-    ")
-  )
-  
-  # Registrar o token de autenticação no DuckDB
-  dbExecute(
+  # Registra o token do cliente Quack, lido do ambiente de execucao
+  DBI::dbExecute(
     conn = duckdbConnection,
     statement = glue::glue("
       CREATE OR REPLACE TEMPORARY SECRET QUACK_DUCKDB (
         TYPE quack,
-        TOKEN {dbQuoteString(duckdbConnection, 'DD8719DB566653EF27B9C279C186711F')},
+        TOKEN {DBI::dbQuoteString(duckdbConnection, Sys.getenv('QUACK_SERVER_TOKEN'))},
         SCOPE 'quack:localhost:9494'
       )
-   ")
-  )
-  
-  # Anexar o banco remoto
-  DBI::dbExecute(
-    conn = duckdbConnection, 
-    statement = glue::glue("
-      ATTACH 'quack:localhost:9494' AS Q (TYPE quack, SECRET QUACK_DUCKDB)
     ")
   )
-  
+
+  # Anexa o banco nativo do DuckDB, servido pelo Quack, como dk
+  DBI::dbExecute(
+    conn = duckdbConnection,
+    statement = "ATTACH 'quack:localhost:9494' AS dk (TYPE quack, SECRET QUACK_DUCKDB)"
+  )
+
+  # Anexa o banco local em memoria como im
+  DBI::dbExecute(conn = duckdbConnection, statement = "ATTACH ':memory:' AS im")
+
+  # Anexa o banco local em memoria dos dados em Arrow como arrow
+  DBI::dbExecute(conn = duckdbConnection, statement = "ATTACH ':memory:' AS arrow")
+
   # Retorna o ponteiro de conexao ativo para controle de sessao
   return(invisible(duckdbConnection))
 }

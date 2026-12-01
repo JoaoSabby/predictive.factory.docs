@@ -36,7 +36,7 @@
 #'     repositório do modelo como `store`, relatório `"balanced"` e workers `crew`; os
 #'     nodes publicam seus resultados no DuckDB em memória (`im`);
 #' 1. publica os artefatos de log da execução (`Publish_ML_MODEL_ARTIFACT_LOG()`);
-#' 1. consolida `im` no DuckDB físico (`d`), com os identificadores definitivos
+#' 1. consolida `im` no DuckDB físico (`dk`), com os identificadores definitivos
 #'     (`ConsolidateTables_ML()`);
 #' 1. disponibiliza o modelo no Oracle Database (`Deploy_ORACLE()`);
 #' 1. remove as tabelas de `im` (`DropTables_ML_IM()`).
@@ -50,7 +50,7 @@
 #' **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 #' depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
 #' resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
-#' `RunPipeline()` localiza o mesmo modelo em `d` e chama `Deploy_ORACLE()`, que copia
+#' `RunPipeline()` localiza o mesmo modelo em `dk` e chama `Deploy_ORACLE()`, que copia
 #' apenas as tabelas ainda ausentes; com o deploy completo, nenhuma linha é copiada.
 #' :::
 #'
@@ -81,7 +81,7 @@
 #'   execução do modelo;
 #' - executa o pipeline `targets`, que grava o repositório `_targets` e as tabelas `ML_*`
 #'   de `im`;
-#' - insere as tabelas `ML_*` em `d` e no Oracle Database e remove as tabelas de `im`.
+#' - insere as tabelas `ML_*` em `dk` e no Oracle Database e remove as tabelas de `im`.
 #'
 #' @param targetModel Vetor de caracteres de comprimento 1 com o nome do alvo de predição
 #'   (por exemplo, `"OF_INFLOW_AUTHORISED"`). É convertido para maiúsculas; a execução é
@@ -171,8 +171,8 @@ RunPipeline <- function(
         conn = DuckdbConnection(),
         statement = "
           SELECT r.ID_ML_MODEL_REGISTRY
-          FROM d.ML_MODEL_REGISTRY r
-          JOIN d.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+          FROM dk.ML_MODEL_REGISTRY r
+          JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
           WHERE r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
             AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
         ",

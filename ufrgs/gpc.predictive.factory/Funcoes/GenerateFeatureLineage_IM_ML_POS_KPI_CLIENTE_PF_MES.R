@@ -173,7 +173,7 @@ GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES <- function(
 
   ## Reaproveitamento da geracao de features do contexto
   # Quando o contexto ja foi publicado no Oracle, o SQL nao e executado; a
-  # composicao da feature store carrega os dados do DuckDB fisico
+  # composicao da feature store carrega os dados do DuckDB nativo
   if(isTRUE(featureGenerationProcessed)){
     return(invisible(tabelaFeature))
   }

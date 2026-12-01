@@ -13,7 +13,7 @@ Deploy_ORACLE(modelRegistry)
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Copia do DuckDB físico (`d`) para o Oracle Database as linhas do modelo preditivo
+Copia do DuckDB físico (`dk`) para o Oracle Database as linhas do modelo preditivo
 e das gerações de features que ele usa, tornando os resultados disponíveis aos
 consumidores corporativos. Na Predictive Factory, deploy designa essa
 disponibilização no Oracle.
@@ -26,9 +26,9 @@ disponibilização no Oracle.
 
 ## Detalhes
 
-A escrita usa o catálogo `bulk` (extensão `oraduck`), adequado a cargas em lote; as
-verificações de existência usam o catálogo `o` (extensão `oracle`). Os
-identificadores são os definitivos de `d`: o Oracle não possui identity nas tabelas
+A escrita usa o catálogo `ora_bulk` (extensão `oraduck`), adequado a cargas em lote; as
+verificações de existência usam o catálogo `ora` (extensão `oracle`). Os
+identificadores são os definitivos de `dk`: o Oracle não possui identity nas tabelas
 `ML_FEATURE_GENERATION` e `ML_MODEL_REGISTRY` e recebe os valores atribuídos pelas
 sequences do DuckDB.
 

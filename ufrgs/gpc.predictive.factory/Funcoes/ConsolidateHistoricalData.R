@@ -19,11 +19,11 @@
 #' SELECT f.SEQUENCIA_CLIENTE, CAST(t.TARGET AS INTEGER) AS TARGET, t.EVENT_DATE,
 #'        f.* EXCLUDE (ID_ML_FEATURE_GENERATION, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
 #' FROM im.ML_FEATURE_STORE f
-#' JOIN bulk.<table_TARGET> t ON t.SEQUENCIA_CLIENTE = f.SEQUENCIA_CLIENTE
+#' JOIN ora_bulk.<table_TARGET> t ON t.SEQUENCIA_CLIENTE = f.SEQUENCIA_CLIENTE
 #' WHERE f.ID_ML_FEATURE_GENERATION = <featureGeneration>
 #' ```
 #'
-#' O target é lido pelo catálogo `bulk` (extensão `oraduck`). `TARGET` é inteiro (1 para
+#' O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1 para
 #' o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre apenas
 #' na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 #'
@@ -82,7 +82,7 @@ ConsolidateHistoricalData <- function(table_TARGET, featureStore, featureGenerat
         CAST(t.EVENT_DATE AS DATE) AS EVENT_DATE,
         f.* EXCLUDE (ID_ML_FEATURE_GENERATION, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
       FROM im.ML_FEATURE_STORE f
-      JOIN bulk.{table_TARGET} t ON t.SEQUENCIA_CLIENTE = f.SEQUENCIA_CLIENTE
+      JOIN ora_bulk.{table_TARGET} t ON t.SEQUENCIA_CLIENTE = f.SEQUENCIA_CLIENTE
       WHERE f.ID_ML_FEATURE_GENERATION = {as.integer(featureGeneration)}
     ")
   )

@@ -18,7 +18,7 @@
 #' O modelo é identificado pela geração de features de treino, pelo horizonte preditivo e
 #' pelo target. Cada execução registra um único modelo, de modo que o identificador
 #' provisório `0` é único no catálogo `im`. `ConsolidateTables_ML()` insere o registro
-#' em `d.ML_MODEL_REGISTRY`, obtém o identificador definitivo da sequence por
+#' em `dk.ML_MODEL_REGISTRY`, obtém o identificador definitivo da sequence por
 #' `RETURNING` e o propaga para `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e
 #' `ML_MODEL_PREDICTION`. São gravados também o orquestrador (`TARGETS`) e a linguagem
 #' de execução (`R`).

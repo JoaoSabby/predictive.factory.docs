@@ -19,7 +19,7 @@
 #' @details
 #' O contexto é o mesmo `TARGET_MODEL`, `PREDICTION_HORIZON`, `SUMMARY_WINDOW` e
 #' `LANDMARK_WINDOW`, com `DATA_REFERENCIA` igual ao mês anterior ao da execução. A
-#' consulta usa a view `d.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, que
+#' consulta usa a view `dk.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, que
 #' expõe em colunas os candidatos gravados no artefato
 #' `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`.
 #'
@@ -95,7 +95,7 @@ TuneModelInitialGrid <- function(
         SUBSAMPLE AS subsample,
         log2(LAMBDA) AS reg_lambda_log2,
         SCORE AS Value
-      FROM d.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC
+      FROM dk.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC
       WHERE TARGET_MODEL = ? AND PREDICTION_HORIZON = ? AND SUMMARY_WINDOW = ?
         AND LANDMARK_WINDOW = ? AND DATA_REFERENCIA = ?
     ",

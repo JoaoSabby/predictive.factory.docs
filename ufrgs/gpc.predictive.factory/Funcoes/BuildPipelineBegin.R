@@ -22,7 +22,7 @@
 #' | `pipelineBegin` | Inicialização do processo de modelagem. Comando: `list(Username, |
 #' |                 | PID, ...)`. Depende de: nenhum.                                  |
 #' +-----------------+------------------------------------------------------------------+
-#' | `tablesInitial- | Prepara os catálogos `d` e `im`. Comando:                        |
+#' | `tablesInitial- | Prepara os catálogos `dk` e `im`. Comando:                        |
 #' | ized`           | `InitializeTables_ML()`. Depende de: `pipelineBegin`.            |
 #' +-----------------+------------------------------------------------------------------+
 #'

@@ -8,8 +8,9 @@
 #' @details
 #' O Quarto copia para `site_libs/bootstrap/bootstrap-icons.css` a folha de estilos
 #' completa da biblioteca, com uma classe por ícone. O script lê esse arquivo na pasta de
-#' saída (variável `QUARTO_PROJECT_OUTPUT_DIR`, padrão `_book`), remove as regras das
-#' classes listadas em `classesRemovidas` e grava o arquivo. Os arquivos do Quarto e das
+#' saída (variável `QUARTO_PROJECT_OUTPUT_DIR`, padrão `_book`), remove as regras cujo
+#' glifo está listado em `glifosRemovidos` (pontos de código da fonte de ícones) e grava o
+#' arquivo. Os arquivos do Quarto e das
 #' fontes do guia não são alterados; quando o arquivo não existe (renderização parcial),
 #' o script não faz nada.
 #'
@@ -31,13 +32,13 @@ pastaSaida <- Sys.getenv("QUARTO_PROJECT_OUTPUT_DIR", "_book")
 arquivoIcones <- file.path(pastaSaida, "site_libs", "bootstrap", "bootstrap-icons.css")
 
 ## Remover as classes nao usadas
-# Classes de icones de marcas de terceiros
-classesRemovidas <- c("anthropic", "claude", "openai")
+# Pontos de codigo dos glifos de marcas de terceiros nao usadas
+glifosRemovidos <- c("f912", "f914", "f915")
 if (file.exists(arquivoIcones)) {
   # Le a folha de estilos como texto unico
   conteudo <- paste(readLines(arquivoIcones, warn = FALSE), collapse = "\n")
-  # Remove a regra ::before de cada classe listada
-  padrao <- paste0("\\.bi-(", paste(classesRemovidas, collapse = "|"), ")::before *\\{[^}]*\\}\\n?")
+  # Remove a regra ::before de cada glifo listado
+  padrao <- paste0("\\.bi-[a-z0-9-]+::before *\\{ *content: *\"\\\\(", paste(glifosRemovidos, collapse = "|"), ")\"; *\\}\\n?")
   conteudo <- gsub(padrao, "", conteudo, perl = TRUE)
   # Grava o arquivo alterado na pasta de saida
   writeLines(conteudo, arquivoIcones)

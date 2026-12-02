@@ -40,6 +40,12 @@ Atualizado em 01/12/2026.
   (`OPTION_KEY`, `OPTION_VALUE` JSON, `OPTION_DESCRIPTION`) e lido por `GetOption()`;
   `SetOption()` altera uma opção durante a execução. O capítulo de opções do guia é
   gerado do YAML por `scripts/opcoes.R`.
+- **Revisão do guia (02/12):** botão para expandir o conteúdo e para baixar o PDF;
+  página Autores e autores na capa; capítulo Como executar; datas nas 86 referências que
+  saíam como [S.d.]; playground de gradient boosting refeito (adaptado de Rogozhnikov,
+  2016); guia de uso sob cada componente interativo; diagramas Mermaid das páginas de
+  funções corrigidos; divisão da amostra em diagrama hierárquico; referência das funções
+  em parte própria, sem numeração de capítulo.
 - **Independência de linguagem:** requisito e linha do tempo das linguagens no capítulo
   de arquitetura.
 - **PDF:** tabelas em corpo menor, com quebra de linha permitida também na primeira

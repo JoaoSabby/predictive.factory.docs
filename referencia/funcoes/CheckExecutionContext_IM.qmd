@@ -1,7 +1,8 @@
 ---
-title: "CheckExecutionContext_IM"
 subtitle: "Garantir que o DuckDB em Memória Pertence à Execução"
 ---
+
+# CheckExecutionContext_IM {.unnumbered}
 
 ## Uso
 
@@ -89,4 +90,4 @@ Source Software, 6(57), 2959.
 
 ---
 
-*Gerado a partir de `CheckExecutionContext_IM.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckExecutionContext_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

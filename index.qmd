@@ -5,6 +5,10 @@ number-sections: false
 
 # Predictive Factory {.unnumbered}
 
+::: {.pf-autores-capa}
+[Ver autores e participantes](autores.qmd)
+:::
+
 ::: {.pf-epigrafe}
 “Comme quelqu’un pourroit dire de moy que j’ay seulement faict icy un amas de fleurs
 estrangeres, n’y ayant fourny du mien que le filet à les lier”
@@ -97,4 +101,10 @@ Termos técnicos na denominação original, com definição em português.
 O livro não depende de internet nem de servidor. Depois de `quarto render`, abra
 `_book/index.html` com dois cliques. A busca, as fórmulas, os ícones e os componentes
 interativos funcionam direto do disco.
+:::
+
+::: {.pf-instituicoes}
+[![](images/logo-ea-ufrgs.jpg){fig-alt="Escola de Administração da UFRGS" width="64px"}](https://www.ufrgs.br/escoladeadministracao/)
+[Escola de Administração](https://www.ufrgs.br/escoladeadministracao/) ·
+[UFRGS](https://www.ufrgs.br/) · [Banrisul](https://www.banrisul.com.br/)
 :::

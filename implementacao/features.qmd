@@ -134,9 +134,9 @@ In-Memory. A @fig-lineage mostra o caminho de uma lineage até a feature store.
 %%| echo: false
 %%| label: fig-lineage
 %%| fig-cap: "Execução de uma lineage: CTAS auditados, tabela final e composição da feature store"
-flowchart LR
+flowchart TB
   subgraph O["Oracle Database"]
-    direction LR
+    direction TB
     S[("Tabelas de origem<br/>CLIENTE, TRANSACOES, ...")] --> C1["CTAS 1<br/>tabela temporária"]
     C1 --> C2["CTAS 2"]
     C2 --> CN["CTAS final<br/>IM_ML_&lt;LINEAGE&gt;_&lt;SUFIXO&gt;"]

@@ -1,7 +1,8 @@
 ---
-title: "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES"
 subtitle: "Gerar a Linhagem de Features de Limite de Conta"
 ---
+
+# GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES {.unnumbered}
 
 ## Uso
 
@@ -176,4 +177,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -1,7 +1,8 @@
 ---
-title: "LogNodeRunTelemetry"
 subtitle: "Iniciar a Telemetria de Hardware de um Node"
 ---
+
+# LogNodeRunTelemetry {.unnumbered}
 
 ## Uso
 
@@ -77,4 +78,4 @@ autometric: Background Resource Logging.
 
 ---
 
-*Gerado a partir de `LogNodeRunTelemetry.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTelemetry.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

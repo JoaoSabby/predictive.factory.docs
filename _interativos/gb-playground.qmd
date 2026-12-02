@@ -1,7 +1,13 @@
 ::: {.content-visible when-format="html"}
 ```{=html}
-<iframe id="frame-gb-playground" class="pf-frame" src="../widgets/gb_playground.html" title="Gradient Boosting Playground" loading="lazy" style="min-height:610px"></iframe>
+<iframe id="frame-gb-playground" class="pf-frame" src="../widgets/gb_playground.html" title="Gradient Boosting Playground" loading="lazy" style="min-height:660px"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Escolha um conjunto de dados e ajuste a profundidade das árvores, a learning rate, a fração de amostra (subsample) e o número de árvores. Passe o mouse sobre uma árvore para ver, na predição, a função dela e o tamanho do gradiente de cada ponto.
+
+**Como interpretar.** Cada árvore corrige os erros das anteriores: os pontos grandes, mal classificados, recebem mais atenção. Learning rate menor exige mais árvores; árvores profundas ajustam mais rápido, mas o test loss passa a subir quando há overfitting. Girar o conjunto (*rotate dataset*) mostra a limitação dos cortes paralelos aos eixos. Adaptado de @rogozhnikov2016.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

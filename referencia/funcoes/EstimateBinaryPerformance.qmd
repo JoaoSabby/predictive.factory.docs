@@ -1,7 +1,8 @@
 ---
-title: "EstimateBinaryPerformance"
 subtitle: "Estimar o Desempenho de um Modelo Preditivo Binário"
 ---
+
+# EstimateBinaryPerformance {.unnumbered}
 
 ## Uso
 
@@ -121,4 +122,4 @@ yardstick: Tidy Characterizations of Model Performance.
 
 ---
 
-*Gerado a partir de `EstimateBinaryPerformance.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EstimateBinaryPerformance.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

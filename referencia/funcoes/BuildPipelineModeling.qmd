@@ -1,7 +1,8 @@
 ---
-title: "BuildPipelineModeling"
 subtitle: "Construir o Pipeline de Modelagem Preditiva"
 ---
+
+# BuildPipelineModeling {.unnumbered}
 
 ## Uso
 
@@ -23,6 +24,8 @@ R; o R recebe, por Arrow, apenas as matrizes de cada etapa do XGBoost. Os nomes 
 o padrão `data*` para tabelas sem divisão e `*Set` para tabelas com divisão.
 
 ```{mermaid}
+%%| eval: true
+%%| echo: false
 flowchart LR
   H[(im.HISTORICAL_DATA)] -->|PreprocessFeatures| M[(im.DATA_MODEL)]
   M -->|ResampleDataModel| S[(im.SPLIT_SET)]
@@ -97,4 +100,4 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 ---
 
-*Gerado a partir de `BuildPipelineModeling.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineModeling.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

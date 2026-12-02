@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-plot-escores" class="pf-frame" src="../widgets/plot_distribuicao_scores.html" title="Distribuição dos escores por classe" loading="lazy" style="min-height:520px"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Ajuste a separação (d), a prevalência e o limiar de decisão.
+
+**Como interpretar.** Quanto menos os histogramas das duas classes se sobrepõem, melhor o modelo discrimina. O limiar divide os escores e define falsos positivos e falsos negativos na matriz de confusão.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

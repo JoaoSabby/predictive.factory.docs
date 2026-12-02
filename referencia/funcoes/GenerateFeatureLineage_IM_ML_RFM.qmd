@@ -1,7 +1,8 @@
 ---
-title: "GenerateFeatureLineage_IM_ML_RFM"
 subtitle: "Gerar a Linhagem de Features de Recência, Frequência e Valor Monetário"
 ---
+
+# GenerateFeatureLineage_IM_ML_RFM {.unnumbered}
 
 ## Uso
 
@@ -275,4 +276,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

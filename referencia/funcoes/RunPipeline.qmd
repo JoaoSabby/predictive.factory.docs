@@ -1,7 +1,8 @@
 ---
-title: "RunPipeline"
 subtitle: "Executar o Pipeline Preditivo de um Modelo Preditivo"
 ---
+
+# RunPipeline {.unnumbered}
 
 ## Uso
 
@@ -176,4 +177,4 @@ crew: A Distributed Worker Launcher Framework.
 
 ---
 
-*Gerado a partir de `RunPipeline.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RunPipeline.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

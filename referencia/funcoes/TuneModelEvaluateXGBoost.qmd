@@ -1,7 +1,8 @@
 ---
-title: "TuneModelEvaluateXGBoost"
 subtitle: "Avaliar um Candidato de Hiperparâmetros em um Fold"
 ---
+
+# TuneModelEvaluateXGBoost {.unnumbered}
 
 ## Uso
 
@@ -90,4 +91,4 @@ Lecture Notes in Computer Science, 1524, 55-69.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

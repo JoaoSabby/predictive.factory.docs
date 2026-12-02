@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-pr-auc" class="pf-frame" src="../widgets/pr_auc.html" title="Curva precisão-revocação e PR-AUC" loading="lazy"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Use os mesmos controles do componente anterior: separação (d), prevalência e limiar.
+
+**Como interpretar.** Com d fixo, reduza a prevalência e veja a PR-AUC cair, enquanto a ROC-AUC fica estável. A PR-AUC mede o que interessa com eventos raros: a precisão entre os clientes apontados como evento.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

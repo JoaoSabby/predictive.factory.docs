@@ -1,7 +1,8 @@
 ---
-title: "Publish_ML_FEATURE_STORE"
 subtitle: "Publicar a Feature Store da Geração no DuckDB em Memória"
 ---
+
+# Publish_ML_FEATURE_STORE {.unnumbered}
 
 ## Uso
 
@@ -83,8 +84,8 @@ Publish_ML_FEATURE_STORE(
 - [InsertModelArtifact](InsertModelArtifact.qmd)
 - [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
 - [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
-- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
@@ -106,4 +107,4 @@ Apache Arrow. Columnar Format Specification.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

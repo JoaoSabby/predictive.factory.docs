@@ -1,7 +1,8 @@
 ---
-title: "DeployOracle"
 subtitle: "Disponibilizar os Resultados da Execução no Oracle Database"
 ---
+
+# DeployOracle {.unnumbered}
 
 ## Uso
 
@@ -100,4 +101,4 @@ INSERT).
 
 ---
 
-*Gerado a partir de `DeployOracle.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeployOracle.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

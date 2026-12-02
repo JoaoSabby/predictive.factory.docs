@@ -1,7 +1,8 @@
 ---
-title: "TuneModelInitialGrid"
 subtitle: "Recuperar a Grade Inicial do Hyperparameter Tuning"
 ---
+
+# TuneModelInitialGrid {.unnumbered}
 
 ## Uso
 
@@ -53,6 +54,8 @@ inicial, `TuneModel()` dispensa pontos aleatórios e concentra o orçamento em
 iterações guiadas; sem histórico (primeira execução do contexto), devolve `NULL`.
 
 ```{mermaid}
+%%| eval: true
+%%| echo: false
 flowchart LR
   A["M-1: TUNE_MODEL (candidates)"] --> V[(VW_..._TUNE_MODEL_...)]
   V --> G["init_grid_dt de M"]
@@ -105,4 +108,4 @@ Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
 
 ---
 
-*Gerado a partir de `TuneModelInitialGrid.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelInitialGrid.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -1,7 +1,8 @@
 ---
-title: "DefineValidCustomers"
 subtitle: "Definir a Tabela de Clientes Válidos"
 ---
+
+# DefineValidCustomers {.unnumbered}
 
 ## Uso
 
@@ -153,4 +154,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `DefineValidCustomers.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DefineValidCustomers.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

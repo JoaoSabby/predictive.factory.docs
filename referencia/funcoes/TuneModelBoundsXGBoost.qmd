@@ -1,7 +1,8 @@
 ---
-title: "TuneModelBoundsXGBoost"
 subtitle: "Definir os Limites da Busca de Hiperparâmetros do XGBoost"
 ---
+
+# TuneModelBoundsXGBoost {.unnumbered}
 
 ## Uso
 
@@ -88,4 +89,4 @@ XGBoost Documentation: Parameters.
 
 ---
 
-*Gerado a partir de `TuneModelBoundsXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelBoundsXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

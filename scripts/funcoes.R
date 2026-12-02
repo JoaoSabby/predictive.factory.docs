@@ -60,9 +60,24 @@ if(nzchar(projetoPath)){
   unlink(file.path(funcoesDir, "index.qmd"))
 }
 
+# Blocos mermaid das paginas: o livro usa execute eval false, entao cada bloco
+# precisa de eval true para ser desenhado (sem isso, o codigo aparece como texto)
+CorrigirMermaid <- function(arquivo){
+  linhas <- readLines(arquivo, encoding = "UTF-8")
+  posicoes <- which(linhas == "```{mermaid}")
+  posicoes <- posicoes[!vapply(posicoes, function(p) isTRUE(grepl("eval: true", linhas[p + 1L])), logical(1L))]
+  if(length(posicoes) == 0L) return(invisible(FALSE))
+  novas <- unlist(lapply(seq_along(linhas), function(i){
+    if(i %in% posicoes) c(linhas[i], "%%| eval: true", "%%| echo: false") else linhas[i]
+  }))
+  writeLines(enc2utf8(novas), arquivo, useBytes = TRUE)
+  invisible(TRUE)
+}
+
 # Paginas disponiveis e ordem definida no CSV
 paginas <- tools::file_path_sans_ext(list.files(funcoesDir, pattern = "\\.qmd$"))
 paginas <- setdiff(paginas, "index")
+invisible(lapply(file.path(funcoesDir, paste0(paginas, ".qmd")), CorrigirMermaid))
 ordem <- read.csv(ordemPath, encoding = "UTF-8", stringsAsFactors = FALSE)
 
 # Funcoes do CSV sem pagina sao ignoradas; paginas fora do CSV entram em "Fora do pipeline"
@@ -111,6 +126,7 @@ if(nzchar(projetoPath)){
 }
 for(pastaTask in list.dirs(tasksDir, recursive = FALSE)){
   for(arquivo in sort(list.files(pastaTask, pattern = "\\.qmd$"))){
+    CorrigirMermaid(file.path(pastaTask, arquivo))
     tasks <- rbind(tasks, data.frame(
       task = basename(pastaTask),
       funcao = tools::file_path_sans_ext(arquivo),
@@ -157,6 +173,7 @@ for(funcao in ordem$funcao){
   linhas <- readLines(file.path(funcoesDir, paste0(funcao, ".qmd")), encoding = "UTF-8")
   fimYaml <- which(linhas == "---")[2L]
   corpo <- linhas[(fimYaml + 1L):length(linhas)]
+  corpo <- corpo[!grepl("^# .*\\{\\.unnumbered\\}$", corpo)]
   corpo <- sub("^## ", "### ", corpo)
   corpo <- corpo[!grepl("^\\[!\\[", corpo)]
   # Links entre paginas de funcoes viram links para as secoes do proprio PDF
@@ -169,12 +186,32 @@ for(funcao in ordem$funcao){
 for(i in seq_len(nrow(tasks))){
   linhas <- readLines(file.path(tasksDir, tasks$task[i], paste0(tasks$funcao[i], ".qmd")), encoding = "UTF-8")
   fimYaml <- which(linhas == "---")[2L]
-  corpo <- sub("^## ", "### ", linhas[(fimYaml + 1L):length(linhas)])
+  corpo <- linhas[(fimYaml + 1L):length(linhas)]
+  corpo <- corpo[!grepl("^# .*\\{\\.unnumbered\\}$", corpo)]
+  corpo <- sub("^## ", "### ", corpo)
   corpo <- corpo[!grepl("^\\[!\\[", corpo)]
   corpo <- gsub("\\]\\(([A-Za-z0-9_.]+)\\.qmd\\)", "](#fn-\\1)", corpo)
   pdf <- c(pdf, "", paste0("## ", tasks$funcao[i], " (", tasks$task[i], ") {#fn-", tasks$task[i], "-", tasks$funcao[i], " .unnumbered}"), "",
            paste0("*", tasks$titulo[i], "*"), corpo)
 }
 writeLines(enc2utf8(pdf), "_referencia-pdf.qmd", useBytes = TRUE)
+
+# Paginas HTML sem numero de capitulo: o titulo YAML vira cabecalho {.unnumbered}
+# (o Quarto numera todo capitulo com titulo no YAML; a referencia nao deve ser numerada)
+DesnumerarPagina <- function(arquivo){
+  linhas <- readLines(arquivo, encoding = "UTF-8")
+  fimYaml <- which(linhas == "---")[2L]
+  posTitulo <- grep('^title: "', linhas[seq_len(fimYaml)])
+  if(length(posTitulo) == 0L) return(invisible(FALSE))
+  titulo <- sub('^title: "(.*)"$', "\\1", linhas[posTitulo])
+  linhas <- append(linhas[-posTitulo], c("", paste0("# ", titulo, " {.unnumbered}")), after = fimYaml - 1L)
+  writeLines(enc2utf8(linhas), arquivo, useBytes = TRUE)
+  invisible(TRUE)
+}
+invisible(lapply(
+  c(file.path(funcoesDir, paste0(ordem$funcao, ".qmd")),
+    list.files(tasksDir, pattern = "\\.qmd$", recursive = TRUE, full.names = TRUE)),
+  DesnumerarPagina
+))
 
 message("Referência de funções atualizada: ", nrow(ordem), " funções em ", length(etapas), " etapas.")

@@ -1,7 +1,8 @@
 ---
-title: "CheckFeatureGenerationExists"
 subtitle: "Verificar se a Geração de Features já foi Publicada no Oracle"
 ---
+
+# CheckFeatureGenerationExists {.unnumbered}
 
 ## Uso
 
@@ -85,4 +86,4 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `CheckFeatureGenerationExists.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckFeatureGenerationExists.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

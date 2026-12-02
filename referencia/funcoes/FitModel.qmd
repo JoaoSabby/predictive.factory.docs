@@ -1,7 +1,8 @@
 ---
-title: "FitModel"
 subtitle: "Ajustar o Modelo Preditivo Final"
 ---
+
+# FitModel {.unnumbered}
 
 ## Uso
 
@@ -74,4 +75,4 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `FitModel.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

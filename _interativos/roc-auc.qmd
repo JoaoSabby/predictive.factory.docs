@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-roc-auc" class="pf-frame" src="../widgets/roc_auc.html" title="Curva ROC e ROC-AUC" loading="lazy"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Mova a separação entre as classes (d), a prevalência e o limiar de decisão; *Nova amostra* sorteia outros dados.
+
+**Como interpretar.** A curva ROC quase não muda com a prevalência: por isso a ROC-AUC pode parecer boa mesmo quando a classe positiva é rara. O limiar escolhe um ponto da curva e define a matriz de confusão.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

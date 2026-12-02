@@ -1,7 +1,8 @@
 ---
-title: "DropTables_ML_IM"
 subtitle: "Remover as Tabelas do DuckDB em Memória"
 ---
+
+# DropTables_ML_IM {.unnumbered}
 
 ## Uso
 
@@ -68,4 +69,4 @@ DuckDB. DROP Statement.
 
 ---
 
-*Gerado a partir de `DropTables_ML_IM.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DropTables_ML_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

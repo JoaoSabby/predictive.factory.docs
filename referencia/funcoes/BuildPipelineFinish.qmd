@@ -1,7 +1,8 @@
 ---
-title: "BuildPipelineFinish"
 subtitle: "Construir o Pipeline de Finalização"
 ---
+
+# BuildPipelineFinish {.unnumbered}
 
 ## Uso
 
@@ -74,4 +75,4 @@ The targets R Package User Manual.
 
 ---
 
-*Gerado a partir de `BuildPipelineFinish.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineFinish.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -1,7 +1,8 @@
 ---
-title: "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO"
 subtitle: "Gerar a Linhagem de Features de Margem de Contribuição"
 ---
+
+# GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO {.unnumbered}
 
 ## Uso
 
@@ -196,4 +197,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

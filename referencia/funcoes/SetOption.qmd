@@ -1,7 +1,8 @@
 ---
-title: "SetOption"
 subtitle: "Alterar uma Opção da Predictive Factory durante a Execução"
 ---
+
+# SetOption {.unnumbered}
 
 ## Uso
 
@@ -68,4 +69,4 @@ DuckDB. INSERT Statement: INSERT OR REPLACE.
 
 ---
 
-*Gerado a partir de `SetOption.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SetOption.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

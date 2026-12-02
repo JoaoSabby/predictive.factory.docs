@@ -1,7 +1,8 @@
 ---
-title: "ConfigurePredictiveModelRun"
 subtitle: "Configurar a Execução do Modelo Preditivo"
 ---
+
+# ConfigurePredictiveModelRun {.unnumbered}
 
 ## Uso
 
@@ -154,4 +155,4 @@ lubridate: Make Dealing with Dates a Little Easier.
 
 ---
 
-*Gerado a partir de `ConfigurePredictiveModelRun.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConfigurePredictiveModelRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

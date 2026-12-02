@@ -1,7 +1,8 @@
 ---
-title: "Generate_IM_ML_FEATURE_STORE"
 subtitle: "Consolidar as Lineages na Feature Store In-Memory"
 ---
+
+# Generate_IM_ML_FEATURE_STORE {.unnumbered}
 
 ## Uso
 
@@ -181,4 +182,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

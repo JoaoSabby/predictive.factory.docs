@@ -1,7 +1,17 @@
 ---
 title: "Predictive Factory"
 subtitle: "Technical Guide"
-author: "João Batista Gonçalves de Brito"
+author:
+  - "BRITO, João B. G. (UFRGS)"
+  - "PERES, Renan (Banrisul)"
+  - "SILVEIRA, Cleo S. (UFRGS)"
+  - "BUCCO, Guilherme B. (UFRGS)"
+  - "MULLER, Gláucio (Banrisul)"
+  - "HELDT, Rodrigo (UFRGS)"
+  - "BECKER, João L. (FGV EAESP)"
+  - "LUCE, Fernando B. (UFRGS)"
+  - "ANZANELLO, Michel J. (UFRGS)"
+  - "ZABALA, Filipe J. (UFRGS)"
 date: today
 lang: pt-BR
 bibliography: referencias.bib
@@ -88,6 +98,8 @@ format:
 
 {{< include prefacio.qmd >}}
 
+{{< include autores.qmd >}}
+
 {{< include introducao/introducao.qmd >}}
 
 ```{=latex}
@@ -101,6 +113,8 @@ format:
 ```{=latex}
 \part{Implementação}
 ```
+
+{{< include implementacao/executar.qmd >}}
 
 {{< include implementacao/arquitetura.qmd >}}
 

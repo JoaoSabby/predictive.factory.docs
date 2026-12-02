@@ -290,6 +290,8 @@ Cada percurso de Início a Fim no diagrama sintático da @fig-ebnf-funcoes corre
 forma válida; o caminho direto do objeto ao fim representa a omissão do qualificador.
 
 ```{mermaid}
+%%| eval: true
+%%| echo: false
 %%| label: fig-ebnf-funcoes
 %%| fig-cap: "Diagrama sintático do nome de uma função"
 flowchart LR
@@ -382,6 +384,8 @@ NomeView        = "VW_", NomeTabela, "_", Qualificador ;
 ```
 
 ```{mermaid}
+%%| eval: true
+%%| echo: false
 %%| label: fig-ebnf-tabelas
 %%| fig-cap: "Diagrama sintático do nome qualificado de uma tabela ML_*"
 flowchart LR

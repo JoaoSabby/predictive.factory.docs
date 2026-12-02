@@ -1,7 +1,8 @@
 ---
-title: "RenderRoxygenToQuarto"
 subtitle: "Renderizar Cabeçalhos roxygen2 em Páginas Quarto"
 ---
+
+# RenderRoxygenToQuarto {.unnumbered}
 
 ## Uso
 
@@ -210,4 +211,4 @@ Henry, L., & Wickham, H. lifecycle: Lifecycle stages.
 
 ---
 
-*Gerado a partir de `RenderRoxygenToQuarto.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RenderRoxygenToQuarto.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

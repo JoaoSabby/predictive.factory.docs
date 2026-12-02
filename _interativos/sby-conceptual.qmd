@@ -6,7 +6,7 @@
 ::: {.pf-guia-interativo}
 **Como usar.** Use *Prev*, *Play* e *Next* para avançar pelas etapas; o idioma muda em *EN* e *PT*. O plano, a tabela e o código em R andam juntos a cada etapa.
 
-**Como interpretar.** O ADASYN cria eventos sintéticos onde a classe minoritária é mais difícil de aprender; o NearMiss remove não eventos próximos da fronteira. Observe como a fronteira entre as classes fica mais nítida sem alterar a distribuição das features.
+**Como interpretar.** O ADASYN cria eventos sintéticos onde a classe minoritária é mais difícil de aprender; o NearMiss mantém os não eventos mais próximos da classe minoritária e remove os mais distantes, redundantes para a fronteira. Observe como a fronteira entre as classes fica mais nítida sem alterar a distribuição das features.
 :::
 :::
 

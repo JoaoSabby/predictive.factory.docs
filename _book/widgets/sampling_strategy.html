@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampling strategy (offline)</title>
+<link rel="stylesheet" href="pf-metrics.css">
+<style>
+  .pf-controls input[type="month"], .pf-controls input[type="number"] {
+    background: #14161c; color: #e2e8f0; border: 1px solid #3b4252; border-radius: 6px;
+    padding: 5px 8px; font-family: Consolas, monospace; font-size: 13px;
+  }
+  #gantt svg { width: 100%; height: auto; display: block; }
+  .tbl-wrap { overflow-x: auto; }
+  table.pf-table td.d { color: #feca57; white-space: nowrap; }
+  table.pf-table td.k { color: #9cdcfe; }
+  table.pf-table th, table.pf-table td { text-align: left; }
+</style>
+</head>
+<body>
+<div class="pf-wrap">
+  <div class="pf-title">Sampling strategy: datas de treino e de predição</div>
+  <div class="pf-sub">Informe a data de referência e as janelas e clique em <b>Calcular</b>. As datas seguem
+    exatamente <code>ConfigurePredictiveModelRun()</code>: no treino, as features terminam no mês anterior ao
+    início do target, o que impede data leakage; na predição, as features terminam no mês de referência e o
+    evento é previsto até o último mês do horizonte.</div>
+
+  <div class="pf-controls">
+    <label><span class="row">DATA_REFERENCIA</span><input type="month" id="ref"></label>
+    <label><span class="row">PREDICTION_HORIZON (meses)</span><input type="number" id="h" min="1" max="60" value="3"></label>
+    <label><span class="row">LANDMARK_WINDOW (meses)</span><input type="number" id="l" min="1" max="120" value="36"></label>
+    <label><span class="row">SUMMARY_WINDOW (meses)</span><input type="number" id="s" min="1" max="120" value="6"></label>
+    <div><button class="pf-btn" id="calc">Calcular</button></div>
+  </div>
+
+  <div class="pf-panel"><h3>Linha do tempo</h3><div id="gantt"></div>
+    <div class="pf-legend">
+      <span><i style="background:#3b5b7a"></i>Landmark window</span>
+      <span><i style="background:#4ec9b0"></i>Summary window</span>
+      <span><i style="background:#feca57"></i>Snapshot</span>
+      <span><i style="background:#ce9178"></i>Target / prediction horizon</span>
+    </div>
+  </div>
+
+  <div class="pf-panel" style="margin-top:12px"><h3>Datas calculadas</h3>
+    <div class="tbl-wrap"><table class="pf-table"><thead><tr><th>Fase</th><th>Configuração</th><th>Variável R</th><th>Data</th></tr></thead><tbody id="tbl"></tbody></table></div>
+  </div>
+  <div class="pf-note" id="note"></div>
+</div>
+
+<script src="pf-metrics.js"></script>
+<script>
+(function(){
+  const notify = PF.autoResize('sampling-strategy');
+
+  /* Aritmetica de datas em UTC, no nivel do mes */
+  function d(y, m, day){ return new Date(Date.UTC(y, m, day)); }
+  function addMonths(dt, k){ return d(dt.getUTCFullYear(), dt.getUTCMonth() + k, 1); }
+  function lastDay(dt){ return d(dt.getUTCFullYear(), dt.getUTCMonth() + 1, 0); }
+  function iso(dt){ return dt.toISOString().slice(0, 10); }
+  function br(dt){ return iso(dt).split('-').reverse().join('/'); }
+
+  /* Valor inicial: mes corrente, dia 1 */
+  const hoje = new Date();
+  document.getElementById('ref').value = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0');
+
+  function calcular(){
+    const partes = document.getElementById('ref').value.split('-');
+    const ref = d(Number(partes[0]), Number(partes[1]) - 1, 1);
+    const H = Math.max(1, Number(document.getElementById('h').value));
+    const L = Math.max(1, Number(document.getElementById('l').value));
+    const S = Math.max(1, Number(document.getElementById('s').value));
+
+    /* Datas de treino */
+    const targetStart = addMonths(ref, -(H - 1));
+    const targetLimit = lastDay(ref);
+    const mf = addMonths(targetStart, -1);
+    const mfSnap = lastDay(mf), mfSum = addMonths(mf, -(S - 1)), mfLand = addMonths(mf, -(L - 1));
+    /* Datas de predicao */
+    const pf = ref;
+    const pfSnap = lastDay(pf), pfSum = addMonths(pf, -(S - 1)), pfLand = addMonths(pf, -(L - 1));
+    const hStart = addMonths(ref, 1), hLimit = lastDay(addMonths(hStart, H - 1));
+
+    const linhas = [
+      ['Treino', 'DATA_TARGET_START', 'dataTargetStart', targetStart],
+      ['Treino', 'DATA_TARGET_LIMIT', 'dataTargetLimit', targetLimit],
+      ['Treino', 'DATA_MODEL_FEATURES', 'dataModelFeatures', mf],
+      ['Treino', 'DATA_MODEL_FEATURES_SNAPSHOT', 'dataModelFeaturesSnapshot', mfSnap],
+      ['Treino', 'DATA_MODEL_FEATURES_SUMMARY', 'dataModelFeaturesSummary', mfSum],
+      ['Treino', 'DATA_MODEL_FEATURES_LANDMARK', 'dataModelFeaturesLandmark', mfLand],
+      ['Predição', 'DATA_PREDICTION_FEATURES', 'dataPredictionFeatures', pf],
+      ['Predição', 'DATA_PREDICTION_FEATURES_SNAPSHOT', 'dataPredictionFeaturesSnapshot', pfSnap],
+      ['Predição', 'DATA_PREDICTION_FEATURES_SUMMARY', 'dataPredictionFeaturesSummary', pfSum],
+      ['Predição', 'DATA_PREDICTION_FEATURES_LANDMARK', 'dataPredictionFeaturesLandmark', pfLand],
+      ['Predição', 'DATA_PREDICTION_HORIZON_START', 'dataPredictionHorizonStart', hStart],
+      ['Predição', 'DATA_PREDICTION_HORIZON_LIMIT', 'dataPredictionHorizonLimit', hLimit]
+    ];
+    document.getElementById('tbl').innerHTML = linhas.map(function(r){
+      return '<tr><td>' + r[0] + '</td><td class="k">' + r[1] + '</td><td>' + r[2] + '</td><td class="d">' + br(r[3]) + '</td></tr>';
+    }).join('');
+
+    /* Gantt em SVG: eixo de mfLand ate hLimit */
+    const t0 = mfLand.getTime(), t1 = lastDay(hLimit).getTime() + 86400000;
+    const W = 1060, left = 170, right = 16, rowH = 26, top = 30;
+    const x = function(t){ return left + (t - t0) / (t1 - t0) * (W - left - right); };
+    const barras = [
+      ['Treino', 'Landmark window', mfLand, mfSnap, '#3b5b7a'],
+      ['Treino', 'Summary window', mfSum, mfSnap, '#4ec9b0'],
+      ['Treino', 'Snapshot', mfSnap, mfSnap, '#feca57'],
+      ['Treino', 'Target (' + H + ' meses)', targetStart, targetLimit, '#ce9178'],
+      ['Predição', 'Landmark window', pfLand, pfSnap, '#3b5b7a'],
+      ['Predição', 'Summary window', pfSum, pfSnap, '#4ec9b0'],
+      ['Predição', 'Snapshot', pfSnap, pfSnap, '#feca57'],
+      ['Predição', 'Horizonte previsto', hStart, hLimit, '#ce9178']
+    ];
+    const H2 = top + barras.length * rowH + 34;
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H2 + '" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif" font-size="12">';
+    /* Grade anual */
+    for(let y = mfLand.getUTCFullYear(); y <= hLimit.getUTCFullYear() + 1; y++){
+      const t = d(y, 0, 1).getTime();
+      if(t < t0 || t > t1) continue;
+      svg += '<line x1="' + x(t) + '" y1="' + (top - 8) + '" x2="' + x(t) + '" y2="' + (H2 - 26) + '" stroke="#2e3340"/>';
+      svg += '<text x="' + x(t) + '" y="' + (H2 - 10) + '" fill="#94a3b8" text-anchor="middle">' + y + '</text>';
+    }
+    /* Linha da data de referencia */
+    svg += '<line x1="' + x(ref.getTime()) + '" y1="' + (top - 14) + '" x2="' + x(ref.getTime()) + '" y2="' + (H2 - 26) + '" stroke="#ff6b6b" stroke-dasharray="4 3"/>';
+    const xr = x(ref.getTime()), fim = xr > W * 0.7;
+    svg += '<text x="' + (fim ? xr - 4 : xr + 4) + '" y="' + (top - 16) + '" fill="#ff9999" text-anchor="' + (fim ? 'end' : 'start') + '">DATA_REFERENCIA ' + br(ref) + '</text>';
+    barras.forEach(function(b, i){
+      const y = top + i * rowH;
+      if(i === 4) svg += '<line x1="0" y1="' + (y - 4) + '" x2="' + W + '" y2="' + (y - 4) + '" stroke="#3b4252"/>';
+      svg += '<text x="6" y="' + (y + 15) + '" fill="#cbd5e1"><tspan fill="#64748b">' + b[0] + ' · </tspan>' + b[1] + '</text>';
+      const xa = x(b[2].getTime()), xb = x(b[3].getTime() + 86400000);
+      const w = Math.max(4, xb - xa);
+      svg += '<rect x="' + (b[1] === 'Snapshot' ? xb - 4 : xa) + '" y="' + (y + 3) + '" width="' + (b[1] === 'Snapshot' ? 4 : w) + '" height="' + (rowH - 8) + '" rx="3" fill="' + b[4] + '"><title>' + b[1] + ': ' + br(b[2]) + ' a ' + br(b[3]) + '</title></rect>';
+    });
+    svg += '</svg>';
+    document.getElementById('gantt').innerHTML = svg;
+
+    document.getElementById('note').innerHTML = '<b>Leitura.</b> O modelo é treinado com o target observado de ' +
+      br(targetStart) + ' a ' + br(targetLimit) + ' e features até ' + br(mfSnap) + '. Aplicado às features até ' +
+      br(pfSnap) + ', prevê se o evento ocorre até ' + br(hLimit) + ' (não exatamente no mês ' + H + ').';
+    notify();
+  }
+
+  document.getElementById('calc').addEventListener('click', calcular);
+  calcular();
+})();
+</script>
+</body>
+</html>

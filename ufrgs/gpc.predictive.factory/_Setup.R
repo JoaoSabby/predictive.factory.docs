@@ -25,8 +25,9 @@
 #'     (opção `setup_compile_functions`);
 #' 1. carrega os metadados do banco (`MetadadosDatabase`) quando existem e, no servidor
 #'     de desenvolvimento (`ludu`), executa `BackupSetup()`;
-#' 1. define as opções da execução (`DefineOptions()`), carrega a configuração do
-#'     modelo (`LoadPredictiveModelRunConfig()`) e fixa a semente aleatória em `42`.
+#' 1. carrega a configuração do modelo (`LoadPredictiveModelRunConfig()`) e fixa a
+#'     semente aleatória em `42`. As opções `predy_*` são lidas por `GetOption()` da
+#'     tabela `im.ML_LIBRARY_OPTION`, carregada por `SetOptions()` em `RunPipeline()`.
 #'
 #' Dependências externas: variável de ambiente `DirProjetos`, scripts e arquivos de
 #' configuração em `/opt/hpc` e opção `parSys` definida pelo `.Rprofile` corporativo.
@@ -188,7 +189,7 @@ purrr::walk(
         keep.source = FALSE,
         keep.parse.data = FALSE
       ),
-      error = function(e) stop(glue::glue_col("{red Erro na carga da função do arquivo:\n{bo..."))
+      error = function(e) stop(glue::glue_col("{red Erro na carga da função do arquivo:\n{bold {functionFile}}}"))
     )
 
     # Se deve compilar as funcoes
@@ -225,9 +226,6 @@ if(file.exists(arquivoMetadadoDatabase)){
 if(parSys$NomeServidor == "ludu"){
   BackupSetup()
 }
-
-# Definicoes
-DefineOptions()
 
 # Carrega configuracoes de execucao do modelo
 modelRunConfig <- LoadPredictiveModelRunConfig()

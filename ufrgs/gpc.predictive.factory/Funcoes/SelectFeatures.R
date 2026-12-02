@@ -3,8 +3,8 @@
 #' @usage
 #' SelectFeatures(
 #'   splitSet,
-#'   thresholdFrequency = opt("predy_features_modal_frequency_threshold"),
-#'   thresholdCorrelation = opt("predy_features_correlation_threshold"),
+#'   thresholdFrequency = GetOption("predy_features_modal_frequency_threshold"),
+#'   thresholdCorrelation = GetOption("predy_features_correlation_threshold"),
 #'   colunasChave = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE", "SPLIT_ROLE", "FOLD_ID")
 #' )
 #'
@@ -89,8 +89,8 @@
 #' @export
 SelectFeatures <- function(
     splitSet,
-    thresholdFrequency = opt("predy_features_modal_frequency_threshold"),
-    thresholdCorrelation = opt("predy_features_correlation_threshold"),
+    thresholdFrequency = GetOption("predy_features_modal_frequency_threshold"),
+    thresholdCorrelation = GetOption("predy_features_correlation_threshold"),
     colunasChave = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE", "SPLIT_ROLE", "FOLD_ID")
 ){
   ## Colunas candidatas
@@ -189,7 +189,7 @@ SelectFeatures <- function(
     condicao = "SPLIT_ROLE <> 'TEST'"
   )
   # Correlacao absoluta entre as colunas da matriz
-  sbyops::sby_config(sby_config_max_threads = min(12L, opt("predy_threads_limit")))
+  sbyops::sby_config(sby_config_max_threads = min(12L, GetOption("predy_threads_limit")))
   mantidas <- colnames(sbyops::sby_select_correlation(
     .data = dadosTreino$features,
     tidyselect::everything(),

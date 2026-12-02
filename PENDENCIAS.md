@@ -24,8 +24,8 @@ Atualizado em 01/12/2026.
   único cada; os arquivos por tabela e os templates `ddl_duckdb_*` foram removidos.
 - **Tuning:** a grade inicial herdada do mês anterior não leva mais os escores; os
   candidatos são reavaliados nos folds do mês corrente.
-- **`_Setup.R`:** vírgula ausente em `assign()` corrigida; chamadas a `DefineOptions()`
-  e `LoadPredictiveModelRunConfig()`.
+- **`_Setup.R`:** vírgula ausente em `assign()` corrigida; chamada a
+  `LoadPredictiveModelRunConfig()`; mensagem de erro da carga de funções restaurada.
 - **DDL Oracle:** `PREDICTION_CLASS` e `PREDICTION_DETAILS` com `BYTE`.
 - **Deploy:** `AssignIdentifiers_ML_IM()` grava em `im` os identificadores definitivos;
   `DeployDuckdb()` (`im` → `dk`) e `DeployOracle()` (`im` → `ora_bulk`) copiam a partir
@@ -35,18 +35,24 @@ Atualizado em 01/12/2026.
 - **Scripts DDL:** em `gpc.predictive.factory/Sources/`.
 - **`_Setup.R`:** sem a chamada a `tidyverse::tidyverse_packages()` e sem a linha
   comentada de `DuckdbConnection()`.
+- **Opções:** o pacote `options` e `DefineOptions()` foram substituídos por
+  `Sources/options.yaml`, carregado por `SetOptions()` na tabela `im.ML_LIBRARY_OPTION`
+  (`OPTION_KEY`, `OPTION_VALUE` JSON, `OPTION_DESCRIPTION`) e lido por `GetOption()`;
+  `SetOption()` altera uma opção durante a execução. O capítulo de opções do guia é
+  gerado do YAML por `scripts/opcoes.R`.
+- **Independência de linguagem:** requisito e linha do tempo das linguagens no capítulo
+  de arquitetura.
 - **PDF:** tabelas em corpo menor, com quebra de linha permitida também na primeira
   palavra de cada célula.
 
 ## Em aberto
 
-- **`_Setup.R`:** dois textos truncados com `...` na cópia recebida (caminho de
-  `ResolveFunctionNameConfl...` e mensagem de erro `{bo...`).
+- **`_Setup.R`:** caminho truncado na cópia recebida
+  (`gpc.gerais/Sources/ResolveFunctionNameConfl...`); o nome completo do arquivo não
+  está no repositório.
 - **`BayesianOptimization()`:** não há função própria com esse nome; é a função do pacote
   `rBayesianOptimization`, chamada por `TuneModel()`, e o pacote segue em `_targets.R`.
 - **`RenderRoxygenToQuarto()`:** a reescrever, sem prioridade.
-- **Estrutura de configuração:** run config em YAML, variável de ambiente e opções do
-  pacote `options` (proposta em discussão).
 - **Epígrafe:** citação da edição consultada (1965) com a data original da obra.
-- **Documentação das opções:** `@eval options::as_roxygen_docs()` em `DefineOptions()`
-  gera também título e descrição, que duplicam os da função.
+- **Pacote `options`:** ainda usado em `gpc.gerais` (`GetConfig()`, `DuckdbConnection()`)
+  e carregado em `_Setup.R` e `_targets.R`; a Predictive Factory não depende mais dele.

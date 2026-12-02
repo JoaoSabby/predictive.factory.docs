@@ -8,8 +8,8 @@ subtitle: "Selecionar Features por Filtros e Fixar a Projeção do Modelo"
 ```r
 SelectFeatures(
   splitSet,
-  thresholdFrequency = opt("predy_features_modal_frequency_threshold"),
-  thresholdCorrelation = opt("predy_features_correlation_threshold"),
+  thresholdFrequency = GetOption("predy_features_modal_frequency_threshold"),
+  thresholdCorrelation = GetOption("predy_features_correlation_threshold"),
   colunasChave = c("SEQUENCIA_CLIENTE", "TARGET", "EVENT_DATE", "SPLIT_ROLE", "FOLD_ID")
 )
 ```

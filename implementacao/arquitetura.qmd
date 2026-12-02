@@ -489,6 +489,124 @@ internacional de Machine Learning. Para consulta às normas citadas, a plataform
 definições dos termos; para um panorama das ferramentas de MLOps, a lista
 [awesome-mlops](https://github.com/visenger/awesome-mlops) é um bom ponto de partida.
 
+## Independência de linguagem {#sec-independencia-linguagem}
+
+Linguagens de programação nascem como solução e envelhecem como legado. O C nasceu em
+1972, nos Bell Labs, para reescrever o Unix [@ritchie1993], e mais de cinquenta anos
+depois continua a ser a base dos sistemas operacionais, dos bancos de dados e das
+bibliotecas numéricas. Linus Torvalds, criador do Linux e do Git, defendeu o C de forma
+categórica em 2007, ao responder a quem propunha reescrever o Git em C++: "C++ is a
+horrible language." Na mesma mensagem, afirmou que manter o C seria justificado ainda
+que servisse apenas para afastar os programadores de C++ do projeto [@torvalds2007].
+
+A @fig-linguagens dá a dimensão da variedade, e a linha do tempo abaixo mostra que cada geração teve as suas
+linguagens tratadas como solução definitiva, e que muitas delas viraram custo: sistemas
+bancários em COBOL que poucos sabem manter, aplicações corporativas presas ao Delphi,
+modelos escritos em linguagens estatísticas proprietárias. Para um ambiente corporativo,
+o risco não é escolher uma linguagem ruim, e sim depender demais de qualquer uma.
+
+![Cem linguagens de programação, de ABAP a Zig.](/images/linguagens_programacao.jpg){#fig-linguagens fig-alt="Grade de cem logotipos de linguagens de programação, de ABAP a Zig, entre elas C, C++, COBOL, Delphi, Fortran, Java, Julia, Python, R, Rust, SAS e SQL." width="55%"}
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<div class="pf-tl-filtros" role="group" aria-label="Filtrar a linha do tempo">
+  <button type="button" class="ativo" data-filtro="todas">Todas</button>
+  <button type="button" data-filtro="sistemas">Sistemas</button>
+  <button type="button" data-filtro="dados">Ciência e dados</button>
+  <button type="button" data-filtro="aplicacoes">Negócio e web</button>
+  <button type="button" data-filtro="novas">Nova geração</button>
+</div>
+<ol class="pf-tl" id="pf-tl-linguagens">
+  <li data-cat="dados"><span class="ano">1957</span><div class="cartao"><strong>Fortran</strong><span class="tag">ciência</span><p>IBM, equipe de John Backus. Primeira linguagem de alto nível de uso amplo; códigos de décadas seguem em produção na engenharia e na meteorologia.</p></div></li>
+  <li data-cat="aplicacoes"><span class="ano">1959</span><div class="cartao"><strong>COBOL</strong><span class="tag">negócio</span><p>Comitê CODASYL, com influência de Grace Hopper. Ainda roda o núcleo de bancos e governos, com cada vez menos profissionais que o dominam.</p></div></li>
+  <li data-cat="sistemas"><span class="ano">1969</span><div class="cartao"><strong>Apollo 11</strong><span class="tag">marco</span><p>O software do Apollo Guidance Computer, liderado por Margaret Hamilton no MIT, foi escrito em assembly. O código está publicado no GitHub.</p></div></li>
+  <li data-cat="aplicacoes"><span class="ano">1970</span><div class="cartao"><strong>Pascal</strong><span class="tag">ensino</span><p>Niklaus Wirth. Programação estruturada; base do Object Pascal e do Delphi.</p></div></li>
+  <li data-cat="sistemas"><span class="ano">1972</span><div class="cartao"><strong>C</strong><span class="tag">sistemas</span><p>Dennis Ritchie, Bell Labs, para o Unix. Meio século depois, ainda é a base de sistemas operacionais e bancos de dados.</p></div></li>
+  <li data-cat="dados"><span class="ano">1974</span><div class="cartao"><strong>SQL</strong><span class="tag">dados</span><p>SEQUEL, na IBM, sobre o modelo relacional de Codd; padrão ANSI em 1986 e ISO em 1987. A linguagem comum do Oracle e do DuckDB.</p></div></li>
+  <li data-cat="dados"><span class="ano">1976</span><div class="cartao"><strong>SAS</strong><span class="tag">especialista</span><p>Estatística corporativa por décadas; o legado em linguagem proprietária prende modelos e licenças.</p></div></li>
+  <li data-cat="sistemas"><span class="ano">1985</span><div class="cartao"><strong>C++</strong><span class="tag">sistemas</span><p>Bjarne Stroustrup. Orientação a objetos sobre o C; núcleo de bibliotecas como o XGBoost e o DuckDB.</p></div></li>
+  <li data-cat="dados"><span class="ano">1991</span><div class="cartao"><strong>Python</strong><span class="tag">generalista</span><p>Guido van Rossum. Tornou-se a linguagem dominante de Machine Learning.</p></div></li>
+  <li data-cat="dados"><span class="ano">1993</span><div class="cartao"><strong>R</strong><span class="tag">estatística</span><p>Ross Ihaka e Robert Gentleman, Universidade de Auckland. Linguagem desta implementação.</p></div></li>
+  <li data-cat="aplicacoes"><span class="ano">1995</span><div class="cartao"><strong>Java</strong><span class="tag">corporativa</span><p>Sun Microsystems, com a promessa “write once, run anywhere”. Panaceia corporativa dos anos 2000.</p></div></li>
+  <li data-cat="aplicacoes"><span class="ano">1995</span><div class="cartao"><strong>JavaScript e PHP</strong><span class="tag">web</span><p>Brendan Eich, na Netscape, e Rasmus Lerdorf. As linguagens da web; frameworks surgem e somem a cada poucos anos.</p></div></li>
+  <li data-cat="aplicacoes"><span class="ano">1995</span><div class="cartao"><strong>Delphi</strong><span class="tag">negócio</span><p>Borland, sobre Object Pascal. Desenvolvimento rápido de aplicações; muitos sistemas desktop ficaram presos ao ambiente.</p></div></li>
+  <li data-cat="dados"><span class="ano">2012</span><div class="cartao"><strong>Julia</strong><span class="tag">ciência</span><p>MIT. Sintaxe de alto nível com desempenho próximo ao do C para computação numérica.</p></div></li>
+  <li data-cat="sistemas"><span class="ano">2015</span><div class="cartao"><strong>Rust 1.0</strong><span class="tag">sistemas</span><p>Mozilla. Segurança de memória sem coletor de lixo; aceita no kernel Linux a partir da versão 6.1 (2022).</p></div></li>
+  <li data-cat="sistemas"><span class="ano">2022</span><div class="cartao"><strong>Carbon</strong><span class="tag">experimental</span><p>Google, anunciada na CppNorth. Proposta de sucessora do C++, ainda experimental.</p></div></li>
+  <li data-cat="novas"><span class="ano">2023</span><div class="cartao"><strong>Mojo</strong><span class="tag">IA</span><p>Modular, de Chris Lattner. Sintaxe do Python com desempenho de linguagem de sistemas, voltada a IA.</p></div></li>
+  <li data-cat="novas"><span class="ano">2023</span><div class="cartao"><strong>MoonBit</strong><span class="tag">nova geração</span><p>Zhang Hongbo. Compilação para WebAssembly e ferramentas pensadas para geração de código.</p></div></li>
+  <li data-cat="novas"><span class="ano">2023</span><div class="cartao"><strong>Jac</strong><span class="tag">IA nativa</span><p>Jaseci, de Jason Mars (Universidade de Michigan). Modelos de IA como construções da própria linguagem.</p></div></li>
+</ol>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var botoes = document.querySelectorAll(".pf-tl-filtros button");
+  var itens = document.querySelectorAll("#pf-tl-linguagens li");
+  botoes.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      var filtro = botao.getAttribute("data-filtro");
+      botoes.forEach(function (b) { b.classList.toggle("ativo", b === botao); });
+      itens.forEach(function (item) {
+        item.hidden = filtro !== "todas" && item.getAttribute("data-cat") !== filtro;
+      });
+    });
+  });
+});
+</script>
+```
+
+:::
+
+::: {.content-visible when-format="pdf"}
+
+: Linha do tempo das linguagens de programação {#tbl-linguagens tbl-colwidths="[10,20,70]"}
+
+| Ano | Linguagem | Marco |
+|:--|:--|:--------|
+| 1957 | Fortran | IBM (John Backus); primeira linguagem de alto nível de uso amplo |
+| 1959 | COBOL | CODASYL, influência de Grace Hopper; núcleo de bancos e governos até hoje |
+| 1969 | Apollo 11 | software do AGC em assembly, liderado por Margaret Hamilton; publicado no GitHub |
+| 1970 | Pascal | Niklaus Wirth; programação estruturada; base do Delphi |
+| 1972 | C | Dennis Ritchie, Bell Labs, para o Unix |
+| 1974 | SQL | SEQUEL (IBM) sobre o modelo relacional; ANSI 1986 e ISO 1987 |
+| 1976 | SAS | estatística corporativa em linguagem proprietária |
+| 1985 | C++ | Bjarne Stroustrup; núcleo do XGBoost e do DuckDB |
+| 1991 | Python | Guido van Rossum; linguagem dominante de Machine Learning |
+| 1993 | R | Ross Ihaka e Robert Gentleman; linguagem desta implementação |
+| 1995 | Java, JavaScript, PHP e Delphi | panaceias corporativas e da web dos anos 1990 e 2000 |
+| 2012 | Julia | MIT; computação numérica de alto desempenho |
+| 2015 | Rust 1.0 | segurança de memória; no kernel Linux desde a versão 6.1 |
+| 2022 | Carbon | Google; sucessora experimental do C++ |
+| 2023 | Mojo, MoonBit e Jac | nova geração: desempenho para IA, WebAssembly e IA nativa na linguagem |
+
+:::
+
+O código do Apollo Guidance Computer pode ser lido no GitHub [@apollo11agc], e a
+proposta do Jac está descrita por @mars2023jaseci.
+
+### Requisito {#sec-requisito-independencia}
+
+A arquitetura da Predictive Factory minimiza a dependência da linguagem de alto nível.
+O R orquestra, mas o trabalho pesado e o conhecimento ficam em frameworks, formatos e
+bibliotecas que não dependem dele (@tbl-independencia). Uma migração para Python ou
+Julia reescreve a orquestração e mantém dados, SQL, contratos, opções e modelos: a
+estrutura do pipeline, com os mesmos nodes, nomes e ordem
+(`referencia/ordem-pipeline.csv`), pode ser espelhada em qualquer linguagem.
+
+: Camadas da Predictive Factory e dependência da linguagem {#tbl-independencia tbl-colwidths="[22,38,40]"}
+
+| Camada | Tecnologia | Uso fora do R |
+|:---|:---|:---|
+| Dados e resultados | Oracle Database e DuckDB, por SQL | drivers para Python, Julia e outras |
+| Features | consultas SQL executadas no DuckDB | o mesmo SQL, sem alteração |
+| Contratos e metadados | JSON Schema 2020-12 e scripts DDL em `Sources/` | validadores em qualquer linguagem |
+| Opções | `Sources/options.yaml` e `im.ML_LIBRARY_OPTION` (JSON) | leitura por SQL ou por qualquer parser JSON |
+| Modelo | XGBoost (núcleo em C++), serializado em JSON | o mesmo arquivo nos pacotes de Python e Julia |
+| Troca colunar | Apache Arrow e Parquet | pyarrow, Arrow.jl |
+| Desempenho numérico | OpenMP, oneMKL, oneTBB | bibliotecas nativas, sem dependência do R |
+| Orquestração | `targets` e `crew` (R) | grafo espelhável em orquestrador de outra linguagem |
+
+
 ## Infraestrutura {#sec-infraestrutura}
 
 O pipeline executa no servidor de processamento da instituição, um Dell PowerEdge
@@ -573,6 +691,11 @@ nele e não são refeitas. Antes do `tar_make()`, `CheckExecutionContext_IM()` l
 modelo ou não existe (por exemplo, quando o banco em memória foi reiniciado), as tabelas de `im` são
 removidas, a nova marca é gravada e o store do `targets` é invalidado, de modo que todos os
 nodes são refeitos e voltam a publicar em `im`.
+
+Em seguida, `SetOptions()` carrega as opções `predy_*` de `Sources/options.yaml` na
+tabela `im.ML_LIBRARY_OPTION`, de onde o processo principal e os workers as leem por
+`GetOption()`. As principais estão na @tbl-opcoes; a lista completa, com as descrições,
+está no capítulo de opções (@sec-opcoes). Para mudar um padrão, edita-se o arquivo YAML.
 
 : Principais opções da execução {#tbl-opcoes tbl-colwidths="[40,16,44]"}
 

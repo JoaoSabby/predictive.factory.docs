@@ -1,0 +1,78 @@
+---
+title: "GetOption"
+subtitle: "Ler uma Opção da Predictive Factory"
+---
+
+## Uso
+
+```r
+GetOption(key)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Retorna o valor de uma opção `predy_*` gravada por `SetOptions()` na tabela
+`im.ML_LIBRARY_OPTION`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `key` | Nome da opção (vetor de caracteres de comprimento 1), por exemplo `"predy_engine_model"`. |
+
+## Detalhes
+
+O valor é lido da coluna `OPTION_VALUE` (JSON) e convertido para R por
+`jsonlite::fromJSON(simplifyVector = TRUE)`:
+
+| JSON | R |
+|---|---|
+| número inteiro | `integer` |
+| número com decimais | `numeric` |
+| texto | `character` |
+| `true` / `false` | `logical` |
+| vetor (`[...]`) | vetor atômico |
+| objeto (`{...}`) | lista nomeada |
+
+A leitura ocorre pelo servidor Quack, de modo que o processo principal e os workers
+do `crew` veem o mesmo valor. A chave inexistente interrompe a chamada.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Retorno
+
+Valor da opção convertido para R.
+
+## Exemplos
+
+```r
+GetOption("predy_tune_num_folds")
+GetOption("predy_balance_class")$method
+```
+
+## Família
+
+**Configuração**
+
+- [SetOption](SetOption.qmd)
+- [SetOptions](SetOptions.qmd)
+
+## Ver também
+
+- [SetOptions](SetOptions.qmd)
+- [SetOption](SetOption.qmd)
+
+## Referências
+
+Ooms, J. (2014). The jsonlite Package: A Practical and Consistent Mapping Between
+JSON Data and R Objects. arXiv:1403.2805. <https://arxiv.org/abs/1403.2805>
+
+DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
+
+---
+
+*Gerado a partir de `GetOption.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

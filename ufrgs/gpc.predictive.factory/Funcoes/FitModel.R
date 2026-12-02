@@ -42,7 +42,7 @@
 FitModel <- function(splitSet, selectFeaturesFilter, hyperParams){
   ## Despacho pelo algoritmo
   # Somente XGBoost
-  engineModel <- opt("predy_engine_model")
+  engineModel <- GetOption("predy_engine_model")
   if(engineModel != "xgboost"){
     stop(glue::glue("FitModel: algoritmo nao implementado {engineModel}"), call. = FALSE)
   }

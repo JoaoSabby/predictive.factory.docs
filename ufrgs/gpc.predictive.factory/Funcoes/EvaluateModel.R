@@ -71,7 +71,7 @@ EvaluateModel <- function(fileModel, splitSet, selectFeaturesFilter){
     model = fittedModel,
     positive = "Sim",
     negative = "Nao",
-    probClassThreshold = opt("predy_positive_class_threshold")
+    probClassThreshold = GetOption("predy_positive_class_threshold")
   ) |>
     transmute(
       TARGET_REAL = factor(ifelse(holdout$TARGET == 1L, "Sim", "Nao"), levels = c("Sim", "Nao")),

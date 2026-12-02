@@ -1,0 +1,71 @@
+---
+title: "SetOption"
+subtitle: "Alterar uma Opção da Predictive Factory durante a Execução"
+---
+
+## Uso
+
+```r
+SetOption(key, value, description = NULL)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Grava ou substitui o valor de uma opção na tabela `im.ML_LIBRARY_OPTION`. A alteração
+vale para todos os processos da execução corrente e é descartada na próxima chamada de
+`SetOptions()`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `key` | Nome da opção (vetor de caracteres de comprimento 1). |
+| `value` | Valor da opção: escalar, vetor atômico ou lista nomeada. |
+| `description` | Descrição em Markdown; `NULL` (padrão) mantém a descrição atual. |
+
+## Detalhes
+
+O valor é serializado em JSON por `jsonlite::toJSON(auto_unbox = TRUE)` e gravado por
+`INSERT OR REPLACE`. Quando `description` é `NULL`, a descrição já existente é
+mantida. Para alterar o padrão de forma permanente, edite `Sources/options.yaml`.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Efeitos Colaterais
+
+- grava ou substitui uma linha de `im.ML_LIBRARY_OPTION`.
+
+## Retorno
+
+O valor gravado, invisível.
+
+## Exemplos
+
+```r
+SetOption("predy_tune_debug", TRUE)
+```
+
+## Família
+
+**Configuração**
+
+- [GetOption](GetOption.qmd)
+- [SetOptions](SetOptions.qmd)
+
+## Ver também
+
+- [SetOptions](SetOptions.qmd)
+- [GetOption](GetOption.qmd)
+
+## Referências
+
+DuckDB. INSERT Statement: INSERT OR REPLACE.
+<https://duckdb.org/docs/sql/statements/insert>
+
+---
+
+*Gerado a partir de `SetOption.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

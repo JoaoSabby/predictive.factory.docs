@@ -103,7 +103,7 @@ Publish_ML_MODEL_ARTIFACT <- function(
   )
   metricasContrato <- merge(mapaMetricas, performanceMetrics, by = "METRIC")
   conteudoDesempenho <- list(
-    threshold = opt("predy_positive_class_threshold"),
+    threshold = GetOption("predy_positive_class_threshold"),
     metrics = data.frame(
       id_ml_library_method = metricasContrato$id_ml_library_method,
       metric_description = metricasContrato$metric_description,

@@ -8,9 +8,9 @@ subtitle: "Dividir os Dados de Modelagem em Treino, Validação, Holdout e Folds
 ```r
 ResampleDataModel(
   dataModel,
-  propHoldout = 1 - opt("predy_training_set_prop"),
+  propHoldout = 1 - GetOption("predy_training_set_prop"),
   propValid = 0.2,
-  nFolds = opt("predy_tune_num_folds"),
+  nFolds = GetOption("predy_tune_num_folds"),
   seed = 42L
 )
 ```

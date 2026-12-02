@@ -1,5 +1,7 @@
 etapa,funcao
-Configuração e execução,DefineOptions
+Configuração e execução,SetOptions
+Configuração e execução,GetOption
+Configuração e execução,SetOption
 Configuração e execução,RunPipeline
 Configuração e execução,CheckPredictiveModelExists
 Configuração e execução,ConfigurePredictiveModelRun

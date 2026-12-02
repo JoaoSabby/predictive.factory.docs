@@ -4,7 +4,9 @@
 
 | Função | Descrição |
 |---|---|
-| [DefineOptions](funcoes/DefineOptions.qmd) | Definir as Opções de Configuração do Predictive Factory |
+| [SetOptions](funcoes/SetOptions.qmd) | Carregar as Opções da Predictive Factory no Catálogo em Memória |
+| [GetOption](funcoes/GetOption.qmd) | Ler uma Opção da Predictive Factory |
+| [SetOption](funcoes/SetOption.qmd) | Alterar uma Opção da Predictive Factory durante a Execução |
 | [RunPipeline](funcoes/RunPipeline.qmd) | Executar o Pipeline Preditivo de um Modelo Preditivo |
 | [CheckPredictiveModelExists](funcoes/CheckPredictiveModelExists.qmd) | Verificar a Existência do Modelo Preditivo no Registro |
 | [ConfigurePredictiveModelRun](funcoes/ConfigurePredictiveModelRun.qmd) | Configurar a Execução do Modelo Preditivo |

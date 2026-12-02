@@ -39,6 +39,8 @@
 #'     modelo: se pertence (retomada), preserva as publicações dos nodes já concluídos;
 #'     caso contrário, limpa `im` e invalida o store, para que todos os nodes sejam
 #'     refeitos;
+#' 1. carrega as opções `predy_*` de `Sources/options.yaml` em `im.ML_LIBRARY_OPTION`
+#'     (`SetOptions()`), lidas pelos workers por `GetOption()`;
 #' 1. executa `targets::tar_make()` com o script `_targets.R` do orquestrador, o
 #'     repositório do modelo como `store`, relatório `"balanced"` e workers `crew`; os
 #'     nodes publicam seus resultados no DuckDB em memória (`im`);
@@ -126,7 +128,7 @@
 #' @seealso \code{\link{CheckPredictiveModelExists}},
 #'   \code{\link{ConfigurePredictiveModelRun}}, \code{\link{TerminateNodeRun}},
 #'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{DeployDuckdb}},
-#'   \code{\link{DeployOracle}}, \code{\link{CreatePipelineLock}},
+#'   \code{\link{DeployOracle}}, \code{\link{CreatePipelineLock}}, \code{\link{SetOptions}},
 #'   \code{\link[targets]{tar_make}}
 #'
 #' @references
@@ -265,6 +267,10 @@ RunPipeline <- function(
     idModel = modelRunConfig$idModel,
     storePath = modelRunConfig$paths$modelPath
   )
+
+  ## Opcoes da execucao
+  # Carrega Sources/options.yaml em im.ML_LIBRARY_OPTION, lida pelos workers
+  SetOptions()
 
   ## Execucao do pipeline targets
   # Executa pipeline

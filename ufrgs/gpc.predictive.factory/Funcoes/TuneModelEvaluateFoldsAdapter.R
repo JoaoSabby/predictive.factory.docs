@@ -99,7 +99,7 @@ TuneModelEvaluateFoldsAdapter <- function(
 
   ## Registro de depuracao
   # Hiperparametros, resultado e tempo
-  if(isTRUE(opt("predy_tune_debug"))){
+  if(isTRUE(GetOption("predy_tune_debug"))){
     logger::log_debug(
       namespace = "debugger",
       "iteracao {iteracao} | eta {params$learning_rate} | max_depth {params$max_depth} | ",

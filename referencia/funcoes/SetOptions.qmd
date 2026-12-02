@@ -1,0 +1,96 @@
+---
+title: "SetOptions"
+subtitle: "Carregar as Opções da Predictive Factory no Catálogo em Memória"
+---
+
+## Uso
+
+```r
+SetOptions(
+  arquivoOpcoes = file.path(Sys.getenv("DirProjetos"), "gpc.predictive.factory",
+    "Sources", "options.yaml")
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Lê o arquivo `Sources/options.yaml` e grava as opções `predy_*` na tabela
+`im.ML_LIBRARY_OPTION`, no banco em memória servido pelo Quack, de onde todos os
+processos da execução as leem por `GetOption()`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `arquivoOpcoes` | Caminho do arquivo YAML de opções (padrão: `Sources/options.yaml` da pasta `gpc.predictive.factory`). |
+
+## Detalhes
+
+A tabela é recriada a cada chamada, com uma linha por opção:
+
+| Coluna | Tipo | Conteúdo |
+|---|---|---|
+| `OPTION_KEY` | `VARCHAR` (chave primária) | nome da opção (`predy_*`) |
+| `OPTION_VALUE` | `JSON` | valor da opção: escalar, vetor ou lista |
+| `OPTION_DESCRIPTION` | `VARCHAR` | descrição em Markdown |
+
+O tipo `JSON` representa, em uma única coluna, escalares, vetores e listas nomeadas, e
+é lido do mesmo modo por R, Python ou Julia. Dois valores `null` do arquivo são
+resolvidos antes da gravação:
+
+- `predy_threads_limit`: recebe a opção corporativa `getOption("threads_limit")`;
+- `predy_tune_threads_inner`: recebe
+    $\lfloor (\text{threads\_limit} - 2) / \text{tune\_num\_folds} \rfloor$.
+
+A função deve ser chamada depois de `CheckExecutionContext_IM()`, que pode remover as
+tabelas de `im`, e antes de `targets::tar_make()`.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental. Substitui
+`DefineOptions()` e o pacote `options`.
+
+## Efeitos Colaterais
+
+- recria a tabela `im.ML_LIBRARY_OPTION`.
+
+## Retorno
+
+Vetor de caracteres com as chaves gravadas, invisível.
+
+## Exemplos
+
+```r
+SetOptions()
+GetOption("predy_engine_model")
+```
+
+## Família
+
+**Configuração**
+
+- [GetOption](GetOption.qmd)
+- [SetOption](SetOption.qmd)
+
+## Ver também
+
+- [GetOption](GetOption.qmd)
+- [SetOption](SetOption.qmd)
+- [RunPipeline](RunPipeline.qmd)
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
+
+## Referências
+
+YAML Language Development Team. YAML Ain't Markup Language, versão 1.2.2.
+<https://yaml.org/spec/1.2.2/>
+
+IETF. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format.
+<https://www.rfc-editor.org/rfc/rfc8259>
+
+DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
+
+---
+
+*Gerado a partir de `SetOptions.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -86,7 +86,7 @@ Publish_ML_MODEL_PREDICTION <- function(
 
   ## Faixas de risco
   # Limiar e mediana das probabilidades acima dele
-  limiar <- opt("predy_positive_class_threshold")
+  limiar <- GetOption("predy_positive_class_threshold")
   probabilidade <- predictionResults$TARGET_PROB
   mediana <- stats::median(probabilidade[probabilidade >= limiar], na.rm = TRUE)
   if(is.na(mediana)) mediana <- 1

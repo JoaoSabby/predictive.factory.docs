@@ -102,7 +102,7 @@ FitModelXGBoost <- function(splitSet, selectFeaturesFilter, hyperParams){
       reg_alpha           = hyperParams$results$reg_alpha,
       reg_lambda          = hyperParams$results$reg_lambda,
       subsample           = hyperParams$results$subsample,
-      nthread             = opt("predy_threads_limit")
+      nthread             = GetOption("predy_threads_limit")
     )
   )
 

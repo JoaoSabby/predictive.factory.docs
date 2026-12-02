@@ -5,7 +5,7 @@
 #'   modelMatrix,
 #'   balancear = FALSE,
 #'   pesoPositivo = 10L,
-#'   nThreads = opt("predy_threads_limit")
+#'   nThreads = GetOption("predy_threads_limit")
 #' )
 #'
 #' @description
@@ -67,7 +67,7 @@ BuildXGBoostDMatrix <- function(
     modelMatrix,
     balancear = FALSE,
     pesoPositivo = 10L,
-    nThreads = opt("predy_threads_limit")
+    nThreads = GetOption("predy_threads_limit")
 ){
   ## Predicao sem rotulo
   # Matriz apenas com as features
@@ -91,7 +91,7 @@ BuildXGBoostDMatrix <- function(
   if(isTRUE(balancear)){
     conjunto <- BalanceClass(
       database = conjunto,
-      balanceClassConfig = opt("predy_balance_class"),
+      balanceClassConfig = GetOption("predy_balance_class"),
       nThreads = nThreads
     )
     pesos <- ifelse(conjunto$TARGET == "Sim", pesoPositivo, 1L)

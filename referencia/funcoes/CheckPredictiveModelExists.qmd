@@ -92,7 +92,6 @@ existeModelo <- CheckPredictiveModelExists(
 
 - [ConfigurePredictiveModelRun](ConfigurePredictiveModelRun.qmd)
 - [CreateCrewControllerGroup](CreateCrewControllerGroup.qmd)
-- [DefineOptions](DefineOptions.qmd)
 - [InitializeNodeRun](InitializeNodeRun.qmd)
 - [LoadPredictiveModelRunConfig](LoadPredictiveModelRunConfig.qmd)
 - [RunPipeline](RunPipeline.qmd)

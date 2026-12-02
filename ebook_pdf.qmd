@@ -108,6 +108,8 @@ format:
 
 {{< include implementacao/modeling.qmd >}}
 
+{{< include implementacao/opcoes.qmd >}}
+
 # Referências {#referencia-de-funcoes-pdf}
 
 {{< include _referencia-pdf.qmd >}}

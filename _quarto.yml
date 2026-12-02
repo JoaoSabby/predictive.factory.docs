@@ -45,9 +45,12 @@ book:
         - implementacao/arquitetura.qmd
         - implementacao/features.qmd
         - implementacao/modeling.qmd
+        - implementacao/opcoes.qmd
         - referencia/index.qmd
         # >>> funcoes: lista gerada por scripts/funcoes.R
-        - referencia/funcoes/DefineOptions.qmd
+        - referencia/funcoes/SetOptions.qmd
+        - referencia/funcoes/GetOption.qmd
+        - referencia/funcoes/SetOption.qmd
         - referencia/funcoes/RunPipeline.qmd
         - referencia/funcoes/CheckPredictiveModelExists.qmd
         - referencia/funcoes/ConfigurePredictiveModelRun.qmd
@@ -69,10 +72,12 @@ book:
         - referencia/funcoes/LogNodeRunTelemetry.qmd
         - referencia/funcoes/LogNodeRunAudit.qmd
         - referencia/funcoes/TerminateNodeRun.qmd
+        - referencia/funcoes/CreatePipelineLock.qmd
         - referencia/funcoes/CheckExecutionContext_IM.qmd
         - referencia/funcoes/CreateMemoryTables.qmd
-        - referencia/funcoes/ConsolidateTables_ML.qmd
-        - referencia/funcoes/Deploy_ORACLE.qmd
+        - referencia/funcoes/AssignIdentifiers_ML_IM.qmd
+        - referencia/funcoes/DeployDuckdb.qmd
+        - referencia/funcoes/DeployOracle.qmd
         - referencia/funcoes/DropTables_ML_IM.qmd
         - referencia/funcoes/DeleteModelRun.qmd
         - referencia/funcoes/CheckFeatureGenerationExists.qmd

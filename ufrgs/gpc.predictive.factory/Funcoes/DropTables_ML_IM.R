@@ -12,7 +12,7 @@
 #' `PREDICTION_DATA`).
 #'
 #' @details
-#' É a última etapa de `RunPipeline()`, executada somente após `Deploy_ORACLE()`.
+#' É a última etapa de `RunPipeline()`, executada somente após `DeployOracle()`.
 #' Quando a execução falha antes dessa etapa, as tabelas permanecem em `im` para
 #' diagnóstico e são recriadas por `CreateMemoryTables()` na execução seguinte.
 #'

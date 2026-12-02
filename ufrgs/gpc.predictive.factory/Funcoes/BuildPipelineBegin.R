@@ -79,7 +79,7 @@ BuildPipelineBegin <- function(){
         PID = ps::ps_pid(), 
         Inicio = Sys.time(),
         UsedRAM = lobstr::mem_used(),
-        Theads_limit = opt("predy_threads_limit"),
+        Theads_limit = GetOption("predy_threads_limit"),
         Environment = ps::ps_environ(),
         Server = tibble(
           Campo = names(class(system("lscpu", intern = TRUE))),

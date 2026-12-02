@@ -9,7 +9,7 @@ subtitle: "Preparar as Matrizes XGBoost do Modelo Final"
 PrepareFitModelXGBoost(
   splitSet,
   selectFeaturesFilter,
-  nThreads = opt("predy_threads_limit")
+  nThreads = GetOption("predy_threads_limit")
 )
 ```
 

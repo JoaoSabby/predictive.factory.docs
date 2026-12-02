@@ -1,0 +1,80 @@
+---
+title: "CreatePipelineLock"
+subtitle: "Garantir a Execução Exclusiva da Predictive Factory"
+---
+
+## Uso
+
+```r
+CreatePipelineLock(descricao)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Cria o arquivo `predictive_factory.lock` na pasta `gpc.predictive.factory`, que marca
+uma execução em andamento, ou interrompe a chamada quando o arquivo já existe.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `descricao` | Vetor de caracteres com as linhas que identificam a execução (por exemplo, o target e a data de referência). |
+
+## Detalhes
+
+Somente uma learning task, ou uma exclusão de modelo, pode usar a Predictive Factory
+por vez, pois o catálogo `im` é compartilhado. O arquivo de lock registra a
+descrição da execução, o PID do processo do R e a hora de início. Quando já existe, a
+função interrompe a chamada com uma mensagem que mostra o conteúdo do lock e o caminho
+do arquivo.
+
+A remoção cabe a quem chamou, com `on.exit(unlink(arquivoLock), add = TRUE)`, para
+que o lock seja liberado com sucesso ou com erro. Se o processo do R for encerrado à
+força, o arquivo permanece e deve ser removido manualmente.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Efeitos Colaterais
+
+- cria o arquivo `predictive_factory.lock`.
+
+## Retorno
+
+Caminho do arquivo de lock, invisível.
+
+## Exemplos
+
+```r
+arquivoLock <- CreatePipelineLock(c("targetModel: OF_INFLOW_AUTHORISED"))
+on.exit(unlink(arquivoLock), add = TRUE)
+```
+
+## Família
+
+**Fluxo de Dados**
+
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
+- [DeleteModelRun](DeleteModelRun.qmd)
+- [DeployDuckdb](DeployDuckdb.qmd)
+- [DeployOracle](DeployOracle.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+
+## Ver também
+
+- [RunPipeline](RunPipeline.qmd)
+- [DeleteModelRun](DeleteModelRun.qmd)
+
+## Referências
+
+R Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R base.
+<https://stat.ethz.ch/R-manual/R-devel/library/base/html/files.html>
+
+---
+
+*Gerado a partir de `CreatePipelineLock.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -62,7 +62,7 @@ format:
         \begin{minipage}{0.72\linewidth}\raggedleft\itshape
         ``Comme quelqu'un pourroit dire de moy que j'ay seulement faict icy un amas de fleurs
         estrangeres, n'y ayant fourny du mien que le filet \`a les lier''\\[0.6em]
-        \upshape (MONTAIGNE, 1965, p. 1055)
+        \upshape (Montaigne, 1965, p. 1055)
         \end{minipage}
         \end{flushright}
         \vspace*{\fill}
@@ -107,6 +107,8 @@ format:
 {{< include implementacao/features.qmd >}}
 
 {{< include implementacao/modeling.qmd >}}
+
+{{< include implementacao/opcoes.qmd >}}
 
 # Referências {#referencia-de-funcoes-pdf}
 

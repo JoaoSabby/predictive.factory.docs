@@ -1,0 +1,99 @@
+---
+title: "AssignIdentifiers_ML_IM"
+subtitle: "Atribuir os Identificadores Definitivos às Publicações da Execução"
+---
+
+## Uso
+
+```r
+AssignIdentifiers_ML_IM()
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Troca, nas tabelas `ML_*` do banco em memória (`im`), os identificadores provisórios
+da execução pelos identificadores definitivos, obtidos das sequences do banco nativo
+do DuckDB (`dk`), e devolve esses identificadores.
+
+## Detalhes
+
+Durante o `tar_make()`, as funções `Publish_ML_*` gravam em `im` com identificadores
+provisórios: `0` para o modelo e `-AAAAMM` para cada geração de features. Antes dos
+deploys, esta função os substitui:
+
+1. **Gerações de features**: para cada geração provisória, procura a chave natural
+    (`DATA_REFERENCIA`, `LANDMARK_WINDOW`, `SUMMARY_WINDOW`) em `dk`; se existe,
+    reaproveita o identificador; se não existe, obtém um novo de
+    `dk.SEQ_ML_FEATURE_GENERATION`.
+1. **Modelo**: obtém o identificador de `dk.SEQ_ML_MODEL_REGISTRY`.
+1. **Troca em `im`**: atualiza, em uma única transação de `im`, a geração em
+    `ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE`, `ML_FEATURE_STORE`,
+    `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET` e `ML_MODEL_PREDICTION`, e o modelo em
+    `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT` e
+    `ML_MODEL_PREDICTION`. A troca usa um mapa provisório → definitivo escrito como
+    `VALUES`.
+
+As chamadas a `nextval()` ficam fora da transação de `im`, pois o DuckDB permite que
+uma transação grave em um único banco anexado e avançar uma sequence é uma escrita em
+`dk`. Uma sequence avançada e não usada deixa um intervalo na numeração, sem outro
+efeito.
+
+A função é idempotente: quando `im` já não tem identificadores provisórios (retomada
+após uma falha nos deploys), apenas devolve os identificadores presentes.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental; com
+`DeployDuckdb()` e `DeployOracle()`, substitui `ConsolidateTables_ML()` e
+`Deploy_ORACLE()`.
+
+## Efeitos Colaterais
+
+- avança as sequences de `dk`;
+- atualiza os identificadores das tabelas `ML_*` de `im`.
+
+## Retorno
+
+Lista com `modelRegistry` (inteiro) e `featureGeneration` (vetor de
+inteiros com os identificadores definitivos das gerações da execução).
+
+## Exemplos
+
+```r
+idsDefinitivos <- AssignIdentifiers_ML_IM()
+```
+
+## Família
+
+**Fluxo de Dados**
+
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
+- [CreatePipelineLock](CreatePipelineLock.qmd)
+- [DeleteModelRun](DeleteModelRun.qmd)
+- [DeployDuckdb](DeployDuckdb.qmd)
+- [DeployOracle](DeployOracle.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+
+## Ver também
+
+- [DeployDuckdb](DeployDuckdb.qmd)
+- [DeployOracle](DeployOracle.qmd)
+- [RunPipeline](RunPipeline.qmd)
+
+## Referências
+
+DuckDB Foundation. Sequences: nextval.
+<https://duckdb.org/docs/sql/statements/create_sequence>
+
+DuckDB Foundation. UPDATE Statement: Update From Other Table.
+<https://duckdb.org/docs/sql/statements/update>
+
+DuckDB Foundation. Transaction Management.
+<https://duckdb.org/docs/sql/statements/transactions>
+
+---
+
+*Gerado a partir de `AssignIdentifiers_ML_IM.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

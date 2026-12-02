@@ -179,3 +179,35 @@ td, th { vertical-align: top; }
 }
 .pf-epigrafe p { margin-bottom: 0.35rem; }
 .pf-epigrafe-fonte { display: block; text-align: right; font-style: normal; font-size: 0.85rem; }
+
+/* Linha do tempo das linguagens (implementacao/arquitetura.qmd) */
+.pf-tl-filtros { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.25rem; }
+.pf-tl-filtros button {
+  font: inherit; font-size: .82rem; padding: .2rem .75rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--bs-border-color); background: transparent; color: var(--bs-body-color);
+}
+.pf-tl-filtros button.ativo { background: var(--bs-body-color); color: var(--bs-body-bg); }
+.pf-tl { position: relative; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.pf-tl::before {
+  content: ""; position: absolute; left: 4.6rem; top: .3rem; bottom: .3rem; width: 2px;
+  background: var(--bs-border-color);
+}
+.pf-tl li { position: relative; display: grid; grid-template-columns: 4rem 1fr; gap: 1.4rem; padding: .45rem 0; }
+.pf-tl li[hidden] { display: none; }
+.pf-tl .ano { font-family: "IBM Plex Mono", monospace; font-weight: 600; text-align: right; padding-top: .55rem; }
+.pf-tl li::before {
+  content: ""; position: absolute; left: 4.33rem; top: 1rem; width: .7rem; height: .7rem;
+  border-radius: 50%; background: var(--pf-cor); box-shadow: 0 0 0 3px var(--bs-body-bg);
+}
+.pf-tl .cartao {
+  border: 1px solid var(--bs-border-color); border-left: 4px solid var(--pf-cor);
+  border-radius: .4rem; padding: .5rem .85rem; transition: transform .15s ease, box-shadow .15s ease;
+}
+.pf-tl .cartao:hover { transform: translateX(3px); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.pf-tl .cartao strong { font-size: 1.02rem; }
+.pf-tl .cartao .tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--pf-cor); margin-left: .5rem; }
+.pf-tl .cartao p { margin: .25rem 0 0; font-size: .9rem; }
+.pf-tl [data-cat="sistemas"] { --pf-cor: #4c6ef5; }
+.pf-tl [data-cat="dados"] { --pf-cor: #12a37f; }
+.pf-tl [data-cat="aplicacoes"] { --pf-cor: #e8590c; }
+.pf-tl [data-cat="novas"] { --pf-cor: #ae3ec9; }

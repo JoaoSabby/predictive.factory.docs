@@ -61,6 +61,8 @@ Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 
 ## Efeitos Colaterais
 
+- cria e remove o arquivo `predictive_factory.lock`, como `RunPipeline()`, para não
+  excluir dados durante uma learning task em andamento;
 - exclui linhas das tabelas `ML_*` do Oracle Database e do catálogo `dk`.
 
 ## Retorno
@@ -83,15 +85,17 @@ DeleteModelRun(
 
 **Fluxo de Dados**
 
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
 - [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
-- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
 - [CreateMemoryTables](CreateMemoryTables.qmd)
-- [Deploy_ORACLE](Deploy_ORACLE.qmd)
+- [CreatePipelineLock](CreatePipelineLock.qmd)
+- [DeployDuckdb](DeployDuckdb.qmd)
+- [DeployOracle](DeployOracle.qmd)
 - [DropTables_ML_IM](DropTables_ML_IM.qmd)
 
 ## Ver também
 
-- [Deploy_ORACLE](Deploy_ORACLE.qmd)
+- [DeployOracle](DeployOracle.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [RunPipeline](RunPipeline.qmd)
 

@@ -1,0 +1,91 @@
+---
+title: "DeployDuckdb"
+subtitle: "Disponibilizar os Resultados da Execução no Banco Nativo do DuckDB"
+---
+
+## Uso
+
+```r
+DeployDuckdb()
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Copia para o banco nativo do DuckDB (`dk`) as linhas das tabelas `ML_*` publicadas no
+banco em memória (`im`) durante a execução, já com os identificadores definitivos.
+
+## Detalhes
+
+É chamada por `RunPipeline()` depois de `AssignIdentifiers_ML_IM()` e antes de
+`DeployOracle()`. As tabelas são copiadas na ordem das chaves estrangeiras, em uma
+única transação de `dk`, por `INSERT INTO dk.<TABELA> BY NAME SELECT ... FROM
+im.<TABELA>`, apenas com as linhas cujo identificador ainda não está em `dk`:
+
+| Tabela | Identificador verificado |
+|:---|:---|
+| `ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE`, `ML_FEATURE_STORE` | `ID_ML_FEATURE_GENERATION` |
+| `ML_MODEL_REGISTRY`, `ML_MODEL_TARGET`, `ML_MODEL_ARTIFACT`, `ML_MODEL_PREDICTION` | `ID_ML_MODEL_REGISTRY` |
+
+A verificação torna a cópia idempotente: uma geração de features reaproveitada de
+execução anterior não é duplicada, e a retomada após uma falha não repete linhas.
+
+Antes da cópia, a lineage e a feature store de cada geração presente em `im` são
+removidas de `dk`. Uma geração só é recalculada quando o Oracle ainda não a tem
+(`CheckFeatureGenerationExists()`); se uma execução anterior a gravou em `dk` e falhou
+antes do Oracle, as features recalculadas substituem as de `dk`, e os dois destinos
+ficam com o mesmo snapshot. Gerações apenas reaproveitadas não têm linhas em `im` e
+não são alteradas. Em
+caso de erro, a transação é desfeita e as tabelas de `im` são preservadas.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui,
+com `AssignIdentifiers_ML_IM()`, a `ConsolidateTables_ML()`.
+
+## Efeitos Colaterais
+
+- substitui a lineage e a feature store das gerações recalculadas e insere linhas nas
+  tabelas `ML_*` de `dk`.
+
+## Retorno
+
+Vetor inteiro nomeado, invisível, com o número de linhas inseridas por tabela.
+
+## Exemplos
+
+```r
+DeployDuckdb()
+```
+
+## Família
+
+**Fluxo de Dados**
+
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
+- [CheckExecutionContext_IM](CheckExecutionContext_IM.qmd)
+- [CreateMemoryTables](CreateMemoryTables.qmd)
+- [CreatePipelineLock](CreatePipelineLock.qmd)
+- [DeleteModelRun](DeleteModelRun.qmd)
+- [DeployOracle](DeployOracle.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+
+## Ver também
+
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
+- [DeployOracle](DeployOracle.qmd)
+- [DropTables_ML_IM](DropTables_ML_IM.qmd)
+- [RunPipeline](RunPipeline.qmd)
+
+## Referências
+
+DuckDB Foundation. INSERT Statement: INSERT INTO ... BY NAME.
+<https://duckdb.org/docs/sql/statements/insert>
+
+DuckDB Foundation. Transaction Management.
+<https://duckdb.org/docs/sql/statements/transactions>
+
+---
+
+*Gerado a partir de `DeployDuckdb.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

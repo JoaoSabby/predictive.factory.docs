@@ -10,7 +10,7 @@ BuildXGBoostDMatrix(
   modelMatrix,
   balancear = FALSE,
   pesoPositivo = 10L,
-  nThreads = opt("predy_threads_limit")
+  nThreads = GetOption("predy_threads_limit")
 )
 ```
 

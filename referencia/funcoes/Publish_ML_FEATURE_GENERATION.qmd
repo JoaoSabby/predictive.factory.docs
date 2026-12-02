@@ -41,8 +41,8 @@ a de treino (`dataModelFeatures`) e a de predição (`dataPredictionFeatures`).
 Identificador provisório: como as duas gerações convivem em `im`, o identificador
 provisório é o negativo do mês de referência no formato `AAAAMM`
 (ex.: `-202607`), o que o torna único na execução e distinguível dos
-identificadores definitivos, sempre positivos. `ConsolidateTables_ML()` troca o
-provisório pelo valor da sequence de `dk`, obtido por `RETURNING`.
+identificadores definitivos, sempre positivos. `AssignIdentifiers_ML_IM()` troca o
+provisório pelo valor da sequence de `dk` antes dos deploys.
 
 O `LINEAGE_CONTRACT` da geração lista as lineages registradas no ambiente
 (`GenerateFeatureLineage_IM_ML_*`), a data de referência e as janelas.
@@ -96,7 +96,7 @@ Publish_ML_FEATURE_GENERATION(
 ## Ver também
 
 - [CheckFeatureGenerationExists](CheckFeatureGenerationExists.qmd)
-- [ConsolidateTables_ML](ConsolidateTables_ML.qmd)
+- [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
 - [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
 
 ## Referências

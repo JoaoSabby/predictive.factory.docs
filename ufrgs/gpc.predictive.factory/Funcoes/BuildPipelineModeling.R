@@ -102,7 +102,7 @@ BuildPipelineModeling <- function(){
       deployment = "worker"
     ),
     tar_target(
-      description = glue("Hyperparameter tuning para {opt('predy_engine_model')}"),
+      description = glue("Hyperparameter tuning para {GetOption('predy_engine_model')}"),
       name = hyperParams,
       command = TuneModel(
         splitSet = splitSet,

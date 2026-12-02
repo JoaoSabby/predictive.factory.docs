@@ -72,7 +72,7 @@ PredictModel <- function(fileModel, predictionData, selectFeaturesFilter){
     model = fittedModel,
     positive = "Sim",
     negative = "Nao",
-    probClassThreshold = opt("predy_positive_class_threshold")
+    probClassThreshold = GetOption("predy_positive_class_threshold")
   ) |>
     transmute(
       SEQUENCIA_CLIENTE = matriz$SEQUENCIA_CLIENTE,

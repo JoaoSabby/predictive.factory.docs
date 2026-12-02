@@ -126,7 +126,6 @@ modelRunConfig$datas$dataModelFeatures
 
 - [CheckPredictiveModelExists](CheckPredictiveModelExists.qmd)
 - [CreateCrewControllerGroup](CreateCrewControllerGroup.qmd)
-- [DefineOptions](DefineOptions.qmd)
 - [InitializeNodeRun](InitializeNodeRun.qmd)
 - [LoadPredictiveModelRunConfig](LoadPredictiveModelRunConfig.qmd)
 - [RunPipeline](RunPipeline.qmd)

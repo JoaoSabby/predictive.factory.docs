@@ -58,7 +58,6 @@ targets::tar_option_set(controller = crewControllerGroup)
 
 - [CheckPredictiveModelExists](CheckPredictiveModelExists.qmd)
 - [ConfigurePredictiveModelRun](ConfigurePredictiveModelRun.qmd)
-- [DefineOptions](DefineOptions.qmd)
 - [InitializeNodeRun](InitializeNodeRun.qmd)
 - [LoadPredictiveModelRunConfig](LoadPredictiveModelRunConfig.qmd)
 - [RunPipeline](RunPipeline.qmd)

@@ -4,7 +4,7 @@
 #' PrepareFitModelXGBoost(
 #'   splitSet,
 #'   selectFeaturesFilter,
-#'   nThreads = opt("predy_threads_limit")
+#'   nThreads = GetOption("predy_threads_limit")
 #' )
 #'
 #' @description
@@ -52,7 +52,7 @@
 PrepareFitModelXGBoost <- function(
     splitSet,
     selectFeaturesFilter,
-    nThreads = opt("predy_threads_limit")
+    nThreads = GetOption("predy_threads_limit")
 ){
   ## Porcao de ajuste
   # Balanceada e com pesos

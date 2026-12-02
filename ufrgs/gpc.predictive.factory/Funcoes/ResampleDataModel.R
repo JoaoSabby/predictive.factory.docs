@@ -3,9 +3,9 @@
 #' @usage
 #' ResampleDataModel(
 #'   dataModel,
-#'   propHoldout = 1 - opt("predy_training_set_prop"),
+#'   propHoldout = 1 - GetOption("predy_training_set_prop"),
 #'   propValid = 0.2,
-#'   nFolds = opt("predy_tune_num_folds"),
+#'   nFolds = GetOption("predy_tune_num_folds"),
 #'   seed = 42L
 #' )
 #'
@@ -91,9 +91,9 @@
 #' @export
 ResampleDataModel <- function(
     dataModel,
-    propHoldout = 1 - opt("predy_training_set_prop"),
+    propHoldout = 1 - GetOption("predy_training_set_prop"),
     propValid = 0.2,
-    nFolds = opt("predy_tune_num_folds"),
+    nFolds = GetOption("predy_tune_num_folds"),
     seed = 42L
 ){
   ## Divisao estratificada e deterministica

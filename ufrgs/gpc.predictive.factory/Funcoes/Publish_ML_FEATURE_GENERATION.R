@@ -24,8 +24,8 @@
 #' Identificador provisório: como as duas gerações convivem em `im`, o identificador
 #' provisório é o negativo do mês de referência no formato `AAAAMM`
 #' (ex.: `-202607`), o que o torna único na execução e distinguível dos
-#' identificadores definitivos, sempre positivos. `ConsolidateTables_ML()` troca o
-#' provisório pelo valor da sequence de `dk`, obtido por `RETURNING`.
+#' identificadores definitivos, sempre positivos. `AssignIdentifiers_ML_IM()` troca o
+#' provisório pelo valor da sequence de `dk` antes dos deploys.
 #'
 #' O `LINEAGE_CONTRACT` da geração lista as lineages registradas no ambiente
 #' (`GenerateFeatureLineage_IM_ML_*`), a data de referência e as janelas.
@@ -62,7 +62,7 @@
 #' @family Publicação do Modelo
 #'
 #' @seealso \code{\link{CheckFeatureGenerationExists}},
-#'   \code{\link{ConsolidateTables_ML}}, \code{\link{Publish_ML_FEATURE_LINEAGE}}
+#'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{Publish_ML_FEATURE_LINEAGE}}
 #'
 #' @references
 #' ISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3.

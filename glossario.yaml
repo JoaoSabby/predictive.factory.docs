@@ -24,7 +24,7 @@
 "artifact": >-
   Objeto produzido e persistido por uma etapa do pipeline, como um modelo ajustado, uma
   base de dados ou um relatório, identificado e reutilizável pelas etapas seguintes. No
-  projeto, é gravado por `PersistArtifact()` e lido por `LoadArtifact()` [@landau2021].
+  projeto, é gravado no store do `targets` e publicado em `ML_MODEL_ARTIFACT` [@landau2021].
 
 "AUC-PR": >-
   Área sob a curva de precisão e revocação. Resume o desempenho de um classificador
@@ -308,8 +308,9 @@
   porção `VALID` de `im.SPLIT_SET`, com 50 rodadas de paciência.
 
 "deploy": >-
-  Na Predictive Factory, disponibilização dos resultados de uma execução no Oracle
-  Database, feita por `Deploy_ORACLE()` após a consolidação no DuckDB nativo. Ver
+  Na Predictive Factory, disponibilização dos resultados de uma execução a partir do
+  banco em memória (`im`): no banco nativo do DuckDB, por `DeployDuckdb()`, e no Oracle
+  Database, por `DeployOracle()`, que os torna disponíveis aos usuários do Oracle. Ver
   @sec-fluxo-dados.
 
 "bind variable": >-

@@ -40,7 +40,7 @@ import re
 
 # Caminhos das fontes e do resultado
 FUNCOES = "ufrgs/gpc.predictive.factory/Funcoes"
-DDL = "ufrgs/gpc.predictive.factory/oracle/oracle_predictive_factory_create_tables_ML.sql"
+DDL = "ufrgs/gpc.predictive.factory/Sources/oracle_predictive_factory_create_tables_ML.sql"
 ESTUDO = "dados/features-estudo.csv"
 SAIDA = "implementacao/_features-catalogo.qmd"
 

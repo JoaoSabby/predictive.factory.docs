@@ -23,7 +23,7 @@
 #' que espelha o Oracle (`Publish_ML_FEATURE_STORE()`).
 #'
 #' O teste é feito no Oracle, e não no DuckDB, porque somente o Oracle garante que a
-#' geração foi concluída e disponibilizada (`Deploy_ORACLE()`); uma geração presente
+#' geração foi concluída e disponibilizada (`DeployOracle()`); uma geração presente
 #' apenas em `dk` pode pertencer a uma execução interrompida antes do deploy.
 #'
 #' A consulta usa `Db("ML_FEATURE_GENERATION")` (dbplyr sobre a conexão Oracle) e

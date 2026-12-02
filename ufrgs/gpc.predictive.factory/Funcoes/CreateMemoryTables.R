@@ -7,14 +7,15 @@
 #' `r lifecycle::badge("experimental")`
 #'
 #' Cria no banco em memória (`im`) uma tabela vazia para cada tabela `ML_*` do banco
-#' nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da execução.
+#' nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da
+#' execução.
 #'
 #' @details
 #' As tabelas `ML_*` nascem no Oracle Database e já existem em `dk`, criadas uma única vez
 #' por `duckdb_predictive_factory_create_tables_ML.sql`; não há cópia de histórico do
 #' Oracle para o DuckDB. Esta função lê o script
 #' `duckdb_predictive_factory_create_tables_dk_im.sql`, da pasta
-#' `gpc.predictive.factory/duckdb`, executa a consulta, que devolve um comando por tabela
+#' `gpc.predictive.factory/Sources`, executa a consulta, que devolve um comando por tabela
 #' `dk.ML_*`, e executa cada comando:
 #'
 #' ```sql
@@ -52,7 +53,7 @@
 #' @family Fluxo de Dados
 #'
 #' @seealso \code{\link{CheckExecutionContext_IM}}, \code{\link{DropTables_ML_IM}},
-#'   \code{\link{ConsolidateTables_ML}}, \code{\link{DuckdbConnection}}
+#'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{DuckdbConnection}}
 #'
 #' @references
 #' DuckDB Foundation. CREATE TABLE Statement.
@@ -75,7 +76,7 @@ CreateMemoryTables <- function(pipelineBegin){
   ## Comandos de criacao
   # Script com a consulta que gera um comando por tabela dk.ML_*
   arquivoScript <- file.path(
-    Sys.getenv("DirProjetos"), "gpc.predictive.factory", "duckdb",
+    Sys.getenv("DirProjetos"), "gpc.predictive.factory", "Sources",
     "duckdb_predictive_factory_create_tables_dk_im.sql"
   )
   # Executa a consulta e obtem os comandos

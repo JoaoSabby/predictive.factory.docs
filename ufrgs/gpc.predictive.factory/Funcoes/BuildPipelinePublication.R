@@ -11,10 +11,11 @@
 #' provisórios.
 #'
 #' @details
-#' A publicação dentro do grafo grava somente em `im`. A consolidação no DuckDB nativo
-#' (`dk`), com os identificadores definitivos, e a disponibilização no Oracle Database
-#' ocorrem uma única vez, após o término do `tar_make()`, em `RunPipeline()`
-#' (`ConsolidateTables_ML()` e `Deploy_ORACLE()`). Essa separação garante que o Oracle
+#' A publicação dentro do grafo grava somente em `im`. A atribuição dos identificadores
+#' definitivos e a disponibilização no DuckDB nativo (`dk`) e no Oracle Database ocorrem
+#' uma única vez, após o término do `tar_make()`, em `RunPipeline()`
+#' (`AssignIdentifiers_ML_IM()`, `DeployDuckdb()` e `DeployOracle()`). Essa separação
+#' garante que o Oracle
 #' receba apenas execuções completas.
 #'
 #' A geração de features e a feature store são publicadas pelos builders de dados
@@ -47,7 +48,8 @@
 #'
 #' @seealso \code{\link{Publish_ML_MODEL_REGISTRY}}, \code{\link{Publish_ML_MODEL_TARGET}},
 #'   \code{\link{Publish_ML_MODEL_ARTIFACT}}, \code{\link{Publish_ML_MODEL_PREDICTION}},
-#'   \code{\link{ConsolidateTables_ML}}, \code{\link{Deploy_ORACLE}}
+#'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{DeployDuckdb}},
+#'   \code{\link{DeployOracle}}
 #'
 #' @references
 #' ISO/IEC 5338:2023. Information technology: Artificial intelligence: AI system life

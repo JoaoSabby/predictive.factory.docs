@@ -15,7 +15,7 @@
 #' Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se o
 #' modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
 #' ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
-#' final, consolida e disponibiliza os resultados no Oracle Database.
+#' final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
 #'
 #' @details
 #' A identificação de uma execução é a combinação de `targetModel`, `dataReferencia`,
@@ -26,10 +26,11 @@
 #'     no início, no fim ou repetido;
 #' 1. leva `dataReferencia` ao primeiro dia do mês (`lubridate::floor_date()`), para que
 #'     a verificação, a configuração e a publicação usem a mesma chave;
-#' 1. garante a execução exclusiva: se o arquivo `predictive_factory.lock` existe na pasta
-#'     `gpc.predictive.factory`, outra learning task está em execução e a função é
-#'     interrompida; caso contrário, cria o arquivo com o modelo, o PID e o início, e o
-#'     remove ao final, com sucesso ou com erro;
+#' 1. garante a execução exclusiva (`CreatePipelineLock()`): se o arquivo
+#'     `predictive_factory.lock` existe na pasta `gpc.predictive.factory`, outra
+#'     execução está em andamento e a função é interrompida; caso contrário, cria o
+#'     arquivo com o modelo, o PID e o início, e o remove ao final, com sucesso ou com
+#'     erro;
 #' 1. consulta `ML_MODEL_REGISTRY` no Oracle por meio de `CheckPredictiveModelExists()`;
 #'     se o modelo existir, encerra sem reprocessar;
 #' 1. cria pastas, datas e o arquivo YAML de configuração por meio de
@@ -38,26 +39,40 @@
 #'     modelo: se pertence (retomada), preserva as publicações dos nodes já concluídos;
 #'     caso contrário, limpa `im` e invalida o store, para que todos os nodes sejam
 #'     refeitos;
+#' 1. carrega as opções `predy_*` de `Sources/options.yaml` em `im.ML_LIBRARY_OPTION`
+#'     (`SetOptions()`), lidas pelos workers por `GetOption()`;
 #' 1. executa `targets::tar_make()` com o script `_targets.R` do orquestrador, o
 #'     repositório do modelo como `store`, relatório `"balanced"` e workers `crew`; os
 #'     nodes publicam seus resultados no DuckDB em memória (`im`);
 #' 1. publica os artefatos de log da execução (`Publish_ML_MODEL_ARTIFACT_LOG()`);
-#' 1. consolida `im` no DuckDB nativo (`dk`), com os identificadores definitivos
-#'     (`ConsolidateTables_ML()`);
-#' 1. disponibiliza o modelo no Oracle Database (`Deploy_ORACLE()`);
+#' 1. troca, em `im`, os identificadores provisórios pelos definitivos das sequences de
+#'     `dk` (`AssignIdentifiers_ML_IM()`);
+#' 1. copia `im` para o banco nativo do DuckDB (`DeployDuckdb()`) e para o Oracle
+#'     Database, por `ora_bulk` (`DeployOracle()`); em seguida, completa no Oracle, a
+#'     partir de `dk`, as linhas das gerações de features do modelo que não vieram de
+#'     `im` (gerações reaproveitadas);
 #' 1. remove as tabelas de `im` (`DropTables_ML_IM()`).
 #'
 #' As etapas posteriores ao `tar_make()` ficam fora do grafo do `targets` porque
 #' dependem do store completo (metadados, progresso e telemetria de todos os nodes) e
-#' porque a consolidação e o deploy devem ocorrer uma única vez, após o sucesso de todos
-#' os nodes.
+#' porque a atribuição dos identificadores e os deploys devem ocorrer uma única vez,
+#' após o sucesso de todos os nodes.
 #'
 #' ::: {.callout-tip}
 #' **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 #' depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
 #' resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
-#' `RunPipeline()` localiza o mesmo modelo em `dk` e chama `Deploy_ORACLE()`, que copia
-#' apenas as tabelas ainda ausentes; com o deploy completo, nenhuma linha é copiada.
+#' `RunPipeline()` verifica se `im` ainda guarda esta execução (mesmo target, data de
+#' referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
+#' apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
+#' em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
+#' recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
+#' completo, nenhuma linha é copiada.
+#'
+#' Quando a falha ocorre depois da atribuição dos identificadores e antes de o modelo
+#' chegar ao Oracle, a nova chamada refaz o `tar_make()` sem nodes pendentes e não
+#' publica de novo os artefatos de log, que já estão em `im` com o identificador
+#' definitivo.
 #' :::
 #'
 #' ::: {.callout-note}
@@ -76,7 +91,7 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (etapas de
-#' consolidação e deploy após o `tar_make()`), em estágio experimental.
+#' identificadores e deploy após o `tar_make()`), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
 #' - registra `on.exit(TerminateNodeRun())`, que fecha todas as conexões de banco de dados
@@ -112,7 +127,8 @@
 #'
 #' @seealso \code{\link{CheckPredictiveModelExists}},
 #'   \code{\link{ConfigurePredictiveModelRun}}, \code{\link{TerminateNodeRun}},
-#'   \code{\link{ConsolidateTables_ML}}, \code{\link{Deploy_ORACLE}},
+#'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{DeployDuckdb}},
+#'   \code{\link{DeployOracle}}, \code{\link{CreatePipelineLock}}, \code{\link{SetOptions}},
 #'   \code{\link[targets]{tar_make}}
 #'
 #' @references
@@ -168,26 +184,9 @@ RunPipeline <- function(
   dataReferencia <- lubridate::floor_date(as.Date(dataReferencia), unit = "month")
 
   ## Execucao exclusiva da Predictive Factory
-  # Arquivo de lock comum a todas as learning tasks
-  arquivoLock <- file.path(Sys.getenv("DirProjetos"), "gpc.predictive.factory", "predictive_factory.lock")
-  # Interrompe se outra learning task estiver em execucao
-  if(file.exists(arquivoLock)){
-    stop(
-      "Outra learning task esta em execucao:\n",
-      paste(readLines(arquivoLock, warn = FALSE), collapse = "\n"),
-      "\nSe nenhuma execucao estiver ativa, remova o arquivo ", arquivoLock,
-      call. = FALSE
-    )
-  }
-  # Registra o modelo, o processo e o inicio da execucao
-  writeLines(
-    text = c(
-      paste("targetModel:", targetModel),
-      paste("dataReferencia:", format(dataReferencia)),
-      paste("pid:", Sys.getpid()),
-      paste("inicio:", format(Sys.time(), "%Y-%m-%d %H:%M:%S"))
-    ),
-    con = arquivoLock
+  # Cria o lock ou interrompe se outra execucao estiver ativa
+  arquivoLock <- CreatePipelineLock(
+    descricao = c(paste("targetModel:", targetModel), paste("dataReferencia:", format(dataReferencia)))
   )
   # Libera o lock ao final, com sucesso ou com erro
   on.exit(unlink(arquivoLock), add = TRUE)
@@ -204,26 +203,50 @@ RunPipeline <- function(
   
   # Se o modelo existe no Oracle
   if(existsPredictiveModel){
-    # Completa um deploy interrompido: copia apenas as tabelas ausentes no Oracle
-    idRegistro <- try(
+    # Completa um deploy interrompido a partir de im, quando im guarda esta execucao
+    execucaoEmIm <- try(
       expr = DBI::dbGetQuery(
         conn = DuckdbConnection(),
         statement = "
-          SELECT r.ID_ML_MODEL_REGISTRY
-          FROM dk.ML_MODEL_REGISTRY r
-          JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
-          WHERE r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
+          SELECT COUNT(*) AS N
+          FROM im.ML_MODEL_REGISTRY r
+          JOIN im.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+          WHERE r.ID_ML_MODEL_REGISTRY > 0
+            AND r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
             AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
         ",
         params = list(
-          targetModel, DataNoPrimeiroDia(dataReferencia), as.integer(predictionHorizon),
+          targetModel, dataReferencia, as.integer(predictionHorizon),
           as.integer(summaryWindow), as.integer(landmarkWindow)
         )
-      )$ID_ML_MODEL_REGISTRY,
+      )$N > 0,
       silent = TRUE
     )
-    if(!inherits(idRegistro, "try-error") && length(idRegistro) == 1L){
-      Deploy_ORACLE(modelRegistry = idRegistro)
+    if(isTRUE(execucaoEmIm)){
+      ids <- AssignIdentifiers_ML_IM()
+      DeployDuckdb()
+      DeployOracle()
+      DeployOracle(origem = "dk", modelRegistry = ids$modelRegistry)
+      DropTables_ML_IM()
+      return(invisible(TRUE))
+    }
+    # Sem a execucao em im, completa o deploy a partir de dk, que ja recebeu os resultados
+    idRegistro <- DBI::dbGetQuery(
+      conn = DuckdbConnection(),
+      statement = "
+        SELECT r.ID_ML_MODEL_REGISTRY
+        FROM dk.ML_MODEL_REGISTRY r
+        JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+        WHERE r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
+          AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
+      ",
+      params = list(
+        targetModel, dataReferencia, as.integer(predictionHorizon),
+        as.integer(summaryWindow), as.integer(landmarkWindow)
+      )
+    )$ID_ML_MODEL_REGISTRY
+    if(length(idRegistro) == 1L){
+      DeployOracle(origem = "dk", modelRegistry = idRegistro)
     }
     return(invisible(TRUE))
   }
@@ -245,6 +268,10 @@ RunPipeline <- function(
     storePath = modelRunConfig$paths$modelPath
   )
 
+  ## Opcoes da execucao
+  # Carrega Sources/options.yaml em im.ML_LIBRARY_OPTION, lida pelos workers
+  SetOptions()
+
   ## Execucao do pipeline targets
   # Executa pipeline
   tar_make(
@@ -255,12 +282,23 @@ RunPipeline <- function(
   )
 
   ## Publicacao apos o pipeline
-  # Artefatos de log da execucao
-  Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
-  # Consolidacao de im em d com identificadores definitivos
-  idsDefinitivos <- ConsolidateTables_ML()
-  # Disponibilizacao no Oracle
-  Deploy_ORACLE(modelRegistry = idsDefinitivos$modelRegistry)
+  # Identificadores ja atribuidos indicam retomada de um deploy interrompido
+  identificadoresAtribuidos <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "SELECT COUNT(*) AS N FROM im.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY > 0"
+  )$N > 0
+  # Artefatos de log da execucao, publicados uma unica vez
+  if(!identificadoresAtribuidos){
+    Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
+  }
+  # Identificadores definitivos em im
+  idsDefinitivos <- AssignIdentifiers_ML_IM()
+  # Disponibilizacao no banco nativo do DuckDB
+  DeployDuckdb()
+  # Disponibilizacao no Oracle, a partir de im
+  DeployOracle()
+  # Complemento a partir de dk: linhas de geracoes reaproveitadas ausentes no Oracle
+  DeployOracle(origem = "dk", modelRegistry = idsDefinitivos$modelRegistry)
   # Remocao das tabelas da execucao em memoria
   DropTables_ML_IM()
 

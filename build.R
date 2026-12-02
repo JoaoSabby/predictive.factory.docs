@@ -5,6 +5,7 @@
 # 1. Gera as paginas de funcoes em referencia/funcoes/ (scripts/funcoes.R).
 #    Informe a pasta do projeto predictive.factory em PF_PROJETO; sem ela, apenas
 #    reorganiza os indices a partir dos .qmd ja existentes em referencia/funcoes/.
+# 1. Gera a pagina de opcoes a partir de Sources/options.yaml (scripts/opcoes.R).
 # 2. Renderiza o livro em _book/ com o Quarto CLI.
 # 3. Opcionalmente gera o PDF (PF_PDF=true).
 # Nao instala pacotes e nao acessa a internet.
@@ -18,6 +19,7 @@ if(!nzchar(quartoPath)){
 }
 
 source("scripts/funcoes.R", encoding = "UTF-8")
+system2("Rscript", c("scripts/opcoes.R", Sys.getenv("PF_PROJETO", "ufrgs/gpc.predictive.factory")))
 
 renderStatus <- system2(quartoPath, "render")
 if(renderStatus != 0L){

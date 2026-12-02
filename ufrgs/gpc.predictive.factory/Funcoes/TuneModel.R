@@ -105,9 +105,9 @@ TuneModel <- function(splitSet, selectFeaturesFilter){
   ## Parametros da execucao
   # Motor, threads e folds
   params <- list()
-  params$engine_model  <- opt("predy_engine_model")
-  params$threads_limit <- opt("predy_threads_limit")
-  params$nFolds        <- opt("predy_tune_num_folds")
+  params$engine_model  <- GetOption("predy_engine_model")
+  params$threads_limit <- GetOption("predy_threads_limit")
+  params$nFolds        <- GetOption("predy_tune_num_folds")
   params$positiveClass <- "Sim"
   params$negativeClass <- "Nao"
   # Contagens de classe na porcao de treino
@@ -125,7 +125,7 @@ TuneModel <- function(splitSet, selectFeaturesFilter){
   if(params$engine_model != "xgboost"){
     stop("Algoritmo preditivo (engine model) invalido: somente xgboost", call. = FALSE)
   }
-  params <- c(params, opt("predy_engine_model_xgboost"))
+  params <- c(params, GetOption("predy_engine_model_xgboost"))
   # Grade inicial a partir do tuning do mes anterior
   params$initialGrid <- TuneModelInitialGrid(
     targetModel = targetModel,
@@ -138,7 +138,7 @@ TuneModel <- function(splitSet, selectFeaturesFilter){
   ## Cluster aninhado para os folds
   # Workers externos e threads internas
   foldCluster <- CreateNestedCluster(
-    outerWorkers = opt("predy_tune_threads_outer")
+    outerWorkers = GetOption("predy_tune_threads_outer")
   )
   plan(cluster, workers = foldCluster)
   on.exit({
@@ -158,7 +158,7 @@ TuneModel <- function(splitSet, selectFeaturesFilter){
 
   ## Registro de depuracao
   # Log por avaliacao no namespace debugger
-  if(isTRUE(opt("predy_tune_debug"))){
+  if(isTRUE(GetOption("predy_tune_debug"))){
     fileLog <- "/soft/bdq/log/ufrgs/gpc.predictive.factory/debugger.log"
     try(file.remove(fileLog), silent = TRUE)
     logger::log_appender(logger::appender_file(fileLog), namespace = "debugger")

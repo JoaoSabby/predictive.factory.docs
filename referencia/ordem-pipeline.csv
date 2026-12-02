@@ -1,5 +1,7 @@
 etapa,funcao
-Configuração e execução,DefineOptions
+Configuração e execução,SetOptions
+Configuração e execução,GetOption
+Configuração e execução,SetOption
 Configuração e execução,RunPipeline
 Configuração e execução,CheckPredictiveModelExists
 Configuração e execução,ConfigurePredictiveModelRun
@@ -21,10 +23,12 @@ Execução e registro dos nodes,LogNodeRunTraces
 Execução e registro dos nodes,LogNodeRunTelemetry
 Execução e registro dos nodes,LogNodeRunAudit
 Execução e registro dos nodes,TerminateNodeRun
+Fluxo de dados,CreatePipelineLock
 Fluxo de dados,CheckExecutionContext_IM
 Fluxo de dados,CreateMemoryTables
-Fluxo de dados,ConsolidateTables_ML
-Fluxo de dados,Deploy_ORACLE
+Fluxo de dados,AssignIdentifiers_ML_IM
+Fluxo de dados,DeployDuckdb
+Fluxo de dados,DeployOracle
 Fluxo de dados,DropTables_ML_IM
 Fluxo de dados,DeleteModelRun
 Features,CheckFeatureGenerationExists

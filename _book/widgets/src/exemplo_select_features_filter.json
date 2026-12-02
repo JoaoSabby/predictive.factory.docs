@@ -1,0 +1,14 @@
+{
+  "numeric_features": ["MobileTransactionsQtd", "TotalCreditValue", "RecencyMonths"],
+  "categorical_features": {
+    "EstadoCivil": ["CASADO", "SOLTEIRO"],
+    "SegmentoGpc": ["ALTA_RENDA", "VAREJO"]
+  },
+  "filters": [
+    {"id_ml_library_method": 8, "method_name": "ZERO_VARIANCE_FILTER", "threshold": null, "removed": ["IndContaSalarioInativa"]},
+    {"id_ml_library_method": 9, "method_name": "NEAR_ZERO_VARIANCE_FILTER", "threshold": 0.995, "removed": ["EstadoCivil_VIUVO"]},
+    {"id_ml_library_method": 10, "method_name": "CORRELATION_FILTER", "threshold": 0.995, "removed": ["TotalCreditBalance"]}
+  ],
+  "projection_sql": "\"MobileTransactionsQtd\" AS \"MobileTransactionsQtd\",\n  \"TotalCreditValue\" AS \"TotalCreditValue\",\n  \"RecencyMonths\" AS \"RecencyMonths\",\n  CASE WHEN \"EstadoCivil\" = 'CASADO' THEN 1 ELSE 0 END AS \"EstadoCivil_CASADO\",\n  CASE WHEN \"EstadoCivil\" = 'SOLTEIRO' THEN 1 ELSE 0 END AS \"EstadoCivil_SOLTEIRO\",\n  CASE WHEN \"SegmentoGpc\" = 'ALTA_RENDA' THEN 1 ELSE 0 END AS \"SegmentoGpc_ALTA_RENDA\",\n  CASE WHEN \"SegmentoGpc\" = 'VAREJO' THEN 1 ELSE 0 END AS \"SegmentoGpc_VAREJO\"",
+  "feature_count": 7
+}

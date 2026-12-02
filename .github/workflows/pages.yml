@@ -7,7 +7,7 @@ name: Publica o Guide no GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["_book/**"]
+    paths: ["_book/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:

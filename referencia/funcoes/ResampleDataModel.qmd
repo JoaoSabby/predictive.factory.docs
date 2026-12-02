@@ -1,7 +1,8 @@
 ---
-title: "ResampleDataModel"
 subtitle: "Dividir os Dados de Modelagem em Treino, Validação, Holdout e Folds"
 ---
+
+# ResampleDataModel {.unnumbered}
 
 ## Uso
 
@@ -119,4 +120,4 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `ResampleDataModel.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ResampleDataModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

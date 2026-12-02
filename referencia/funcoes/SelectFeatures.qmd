@@ -1,7 +1,8 @@
 ---
-title: "SelectFeatures"
 subtitle: "Selecionar Features por Filtros e Fixar a Projeção do Modelo"
 ---
+
+# SelectFeatures {.unnumbered}
 
 ## Uso
 
@@ -113,4 +114,4 @@ Selection. Journal of Machine Learning Research, 3, 1157-1182.
 
 ---
 
-*Gerado a partir de `SelectFeatures.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SelectFeatures.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

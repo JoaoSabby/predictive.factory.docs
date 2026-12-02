@@ -1,7 +1,8 @@
 ---
-title: "Publish_ML_MODEL_TARGET"
 subtitle: "Publicar o Target e a Divisão da Amostra"
 ---
+
+# Publish_ML_MODEL_TARGET {.unnumbered}
 
 ## Uso
 
@@ -85,8 +86,8 @@ Publish_ML_MODEL_TARGET(
 - [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
 - [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
 - [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
-- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
@@ -104,4 +105,4 @@ Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_TARGET.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

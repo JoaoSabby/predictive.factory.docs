@@ -1,7 +1,8 @@
 ---
-title: "FetchModelMatrix"
 subtitle: "Ler a Matriz do Modelo do DuckDB por Arrow"
 ---
+
+# FetchModelMatrix {.unnumbered}
 
 ## Uso
 
@@ -45,6 +46,8 @@ frame. A matriz resultante alimenta `xgboost::xgb.DMatrix()` no tuning, no ajust
 na avaliação e na predição.
 
 ```{mermaid}
+%%| eval: true
+%%| echo: false
 flowchart LR
   A[(im.SPLIT_SET)] -- "SELECT projection_sql WHERE condicao" --> B[DuckDB]
   B -- "Arrow RecordBatch" --> C[R data.frame]
@@ -103,4 +106,4 @@ DuckDB. R Client: Arrow integration.
 
 ---
 
-*Gerado a partir de `FetchModelMatrix.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FetchModelMatrix.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

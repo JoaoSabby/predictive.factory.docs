@@ -1,7 +1,8 @@
 ---
-title: "TuneModelResampleFoldsXGBoost"
 subtitle: "Preparar os Folds do Hyperparameter Tuning"
 ---
+
+# TuneModelResampleFoldsXGBoost {.unnumbered}
 
 ## Uso
 
@@ -79,4 +80,4 @@ and model selection. Proceedings of IJCAI 1995, 1137-1143.
 
 ---
 
-*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

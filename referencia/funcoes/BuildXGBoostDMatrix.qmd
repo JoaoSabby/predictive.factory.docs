@@ -1,7 +1,8 @@
 ---
-title: "BuildXGBoostDMatrix"
 subtitle: "Construir a Matriz XGBoost a partir da Matriz do Modelo"
 ---
+
+# BuildXGBoostDMatrix {.unnumbered}
 
 ## Uso
 
@@ -95,4 +96,4 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BuildXGBoostDMatrix.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildXGBoostDMatrix.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

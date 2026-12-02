@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-validacao-cruzada" class="pf-frame" src="../widgets/validacao_cruzada.html" title="Validação cruzada K-fold" loading="lazy"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Ajuste o número de dobras (K), de observações, a prevalência e a separação entre as classes; marque a estratificação e clique em *Novo sorteio*.
+
+**Como interpretar.** Cada dobra serve uma vez para validar; a média das AUC é a estimativa usada no tuning. Com estratificação e mais observações, a estimativa varia menos entre as 120 repetições.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

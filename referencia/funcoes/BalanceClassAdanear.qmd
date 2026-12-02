@@ -1,7 +1,8 @@
 ---
-title: "BalanceClassAdanear"
 subtitle: "Balancear Classes com ADASYN e NearMiss"
 ---
+
+# BalanceClassAdanear {.unnumbered}
 
 ## Uso
 
@@ -94,4 +95,4 @@ from Imbalanced Datasets.
 
 ---
 
-*Gerado a partir de `BalanceClassAdanear.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClassAdanear.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

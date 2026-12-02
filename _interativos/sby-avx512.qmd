@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-sby-avx512" class="pf-frame" src="../widgets/sbyadanear_avx512.html" title="Motor numérico AVX-512 e oneMKL" loading="lazy" style="min-height:780px"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Escolha a visão (*Pipeline & ZMM*, *Memory & Cache* ou *Formulas & KNN*) e avance com *Prev*, *Next* ou *Auto Play*; *Reset* reinicia.
+
+**Como interpretar.** As distâncias entre vizinhos são calculadas em blocos: a multiplicação de matrizes (DGEMM da oneMKL) e os registradores de 512 bits processam oito números de precisão dupla por instrução. É isso que torna o ADASYN e o NearMiss viáveis com milhões de clientes.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

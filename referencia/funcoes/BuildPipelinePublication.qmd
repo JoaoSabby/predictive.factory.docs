@@ -1,7 +1,8 @@
 ---
-title: "BuildPipelinePublication"
 subtitle: "Construir o Pipeline de Publicação dos Resultados"
 ---
+
+# BuildPipelinePublication {.unnumbered}
 
 ## Uso
 
@@ -89,4 +90,4 @@ cycle processes.
 
 ---
 
-*Gerado a partir de `BuildPipelinePublication.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePublication.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

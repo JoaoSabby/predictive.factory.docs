@@ -1,7 +1,8 @@
 ---
-title: "LogNodeRunTraces"
 subtitle: "Redirecionar a Saída do Console de um Node para Arquivo"
 ---
+
+# LogNodeRunTraces {.unnumbered}
 
 ## Uso
 
@@ -79,4 +80,4 @@ R Core Team. sink: Send R Output to a File.
 
 ---
 
-*Gerado a partir de `LogNodeRunTraces.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTraces.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

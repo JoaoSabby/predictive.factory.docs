@@ -1,7 +1,8 @@
 ---
-title: "Publish_ML_FEATURE_LINEAGE"
 subtitle: "Registrar a Lineage de uma Feature Lineage"
 ---
+
+# Publish_ML_FEATURE_LINEAGE {.unnumbered}
 
 ## Uso
 
@@ -94,8 +95,8 @@ Publish_ML_FEATURE_LINEAGE(
 - [InsertModelArtifact](InsertModelArtifact.qmd)
 - [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
 - [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
-- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
@@ -114,4 +115,4 @@ OpenLineage. Object Model and RunEvent specification 2.0.2.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

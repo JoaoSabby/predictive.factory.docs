@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-contract-dag" class="pf-frame" src="../widgets/contract_pipeline.html" title="Validador de contrato e DAG" loading="lazy"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Escolha um cenário (válido, erro de tipo, campo obrigatório ausente ou campo extra) e observe o validador e o grafo.
+
+**Como interpretar.** O validador rejeita o contrato que viola o JSON Schema antes da execução; o grafo mostra que cada node só lê artefatos anteriores, o que impede o vazamento de dados (data leakage).
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

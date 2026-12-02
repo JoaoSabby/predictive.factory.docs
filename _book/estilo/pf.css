@@ -211,3 +211,55 @@ td, th { vertical-align: top; }
 .pf-tl [data-cat="dados"] { --pf-cor: #12a37f; }
 .pf-tl [data-cat="aplicacoes"] { --pf-cor: #e8590c; }
 .pf-tl [data-cat="novas"] { --pf-cor: #ae3ec9; }
+
+/* Grupos (subgraph) dos diagramas Mermaid: fundo claro e texto legivel.
+   O tema do Quarto pinta o grupo com a cor de texto mais clara, que fica escura. */
+svg g.cluster > rect {
+  fill: rgba(127, 140, 160, .07) !important;
+  stroke: var(--bs-border-color) !important;
+}
+svg g.cluster .cluster-label, svg g.cluster .cluster-label span, svg g.cluster text {
+  color: var(--bs-body-color) !important;
+  fill: var(--bs-body-color) !important;
+  font-weight: 600;
+}
+
+/* Tabelas: codigo longo quebra dentro da celula em vez de estourar a pagina */
+main table td code, main table th code { white-space: normal; overflow-wrap: break-word; }
+main .table-responsive, main table { max-width: 100%; }
+
+/* Conteudo expandido: indice da direita oculto e texto ocupando a largura livre */
+body.pf-expandido #quarto-margin-sidebar { display: none !important; }
+@media (min-width: 992px) {
+  body.pf-expandido main.content {
+    grid-column: body-content-start / screen-end-inset !important;
+    max-width: none;
+  }
+}
+
+/* Autores: linha da capa, cartoes da pagina Autores e rodape institucional */
+.pf-autores-capa { text-align: center; font-size: .95rem; line-height: 1.9; margin: .4rem auto 1.6rem; max-width: 760px; }
+.pf-autores-capa .pf-autor-nome { font-weight: 600; letter-spacing: .01em; }
+.pf-autores-capa .pf-autor-inst { font-size: .75rem; color: var(--bs-secondary-color, #6c757d); vertical-align: super; }
+.pf-autores-capa p:last-child a { font-size: .85rem; }
+.pf-autores { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.pf-autor {
+  border: 1px solid var(--bs-border-color); border-top: 3px solid var(--bs-primary);
+  border-radius: .5rem; padding: .9rem 1.1rem;
+}
+.pf-autor h4 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.pf-autor .pf-autor-papel { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--bs-primary); font-weight: 600; }
+.pf-autor .pf-autor-filiacao { display: block; font-size: .85rem; color: var(--bs-secondary-color, #6c757d); margin-bottom: .45rem; }
+.pf-autor p { font-size: .9rem; margin-bottom: .4rem; }
+.pf-autores-apoio .pf-autor { border-top-color: var(--bs-border-color); }
+.pf-instituicoes { text-align: center; font-size: .85rem; color: var(--bs-secondary-color, #6c757d); margin: 2.5rem 0 1rem; }
+.pf-instituicoes img { display: block; margin: 0 auto .5rem; opacity: .9; }
+
+/* Guia sob cada componente interativo: como usar e como interpretar */
+.pf-guia-interativo {
+  font-size: .86rem; line-height: 1.5; color: var(--bs-secondary-color, #4b5563);
+  border-left: 3px solid var(--bs-primary); background: rgba(127, 140, 160, .06);
+  padding: .55rem .9rem; margin: -.4rem 0 1.4rem; border-radius: 0 .35rem .35rem 0;
+}
+.pf-guia-interativo p { margin: .2rem 0; }
+.pf-guia-interativo strong { color: var(--bs-body-color); }

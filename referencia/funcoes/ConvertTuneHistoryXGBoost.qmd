@@ -1,7 +1,8 @@
 ---
-title: "ConvertTuneHistoryXGBoost"
 subtitle: "Converter o Histórico da Busca Bayesiana para o Contrato de Tuning"
 ---
+
+# ConvertTuneHistoryXGBoost {.unnumbered}
 
 ## Uso
 
@@ -87,4 +88,4 @@ XGBoost Parameters.
 
 ---
 
-*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

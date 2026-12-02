@@ -1,7 +1,8 @@
 ---
-title: "PredictModel"
 subtitle: "Calcular as Predições do Modelo"
 ---
+
+# PredictModel {.unnumbered}
 
 ## Uso
 
@@ -71,4 +72,4 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `PredictModel.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

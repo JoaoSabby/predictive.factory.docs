@@ -1,7 +1,8 @@
 ---
-title: "PrepareFitModelXGBoost"
 subtitle: "Preparar as Matrizes XGBoost do Modelo Final"
 ---
+
+# PrepareFitModelXGBoost {.unnumbered}
 
 ## Uso
 
@@ -83,4 +84,4 @@ Trade (2nd ed., pp. 53-67). Springer.
 
 ---
 
-*Gerado a partir de `PrepareFitModelXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareFitModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

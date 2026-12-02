@@ -1,0 +1,83 @@
+# Como executar {#sec-executar}
+
+Cada learning task é um projeto R com um script de entrada, `_Main.R`, que prepara o
+ambiente, carrega as funções da Predictive Factory e chama `RunPipeline()`. Uma execução
+treina, avalia e publica o modelo de uma learning task para uma data de referência.
+
+| Learning task | Projeto | Evento previsto |
+|:---|:---|:---|
+| Deserção | `gpc.predictive.desercao` | deserção (churn) do cliente |
+| Open Finance de entrada | `gpc.predictive.of_inflow` | consentimento de dados de outras instituições para o Banrisul |
+| Open Finance de saída | `gpc.predictive.of_outflow` | consentimento de dados do Banrisul para outras instituições |
+
+## Pré-requisitos {#sec-executar-requisitos}
+
+- **Dados de origem:** as tabelas de origem das features e do target devem estar
+  carregadas no Oracle Database até a data de referência. A Predictive Factory não
+  verifica a completude das fontes: uma carga incompleta gera features e target
+  incompletos.
+- **Servidores DuckDB:** os servidores Quack de `dk` e de `im` ativos, com as variáveis
+  `QUACK_SERVER_ADDRESS_DK`, `QUACK_SERVER_ADDRESS_IM` e `QUACK_SERVER_TOKEN` definidas no
+  ambiente corporativo.
+- **Execução exclusiva:** apenas uma learning task por vez. Se outra estiver em
+  andamento, o arquivo `predictive_factory.lock` existe e a nova execução é interrompida.
+
+## Passo a passo {#sec-executar-passos}
+
+1. Abra no RStudio o projeto da learning task, por exemplo `gpc.predictive.of_inflow`.
+1. Abra o arquivo `_Main.R`.
+1. Ajuste os parâmetros da chamada a `RunPipeline()` (@tbl-executar-parametros).
+1. Execute o script inteiro, do começo ao fim (*Source*).
+
+``` r
+RunPipeline(
+  targetModel = "OF_INFLOW_AUTHORISED", # Nome do target do modelo
+  dataReferencia = "2026-09-01", # Data de referencia no formato AAAA-MM-01
+  predictionHorizon = 3L, # Horizonte preditivo: evento ate o terceiro mes seguinte
+  summaryWindow = 6L, # Meses da summary window (agregacoes)
+  landmarkWindow = 36L # Meses da landmark window (historico)
+)
+```
+
+: Parâmetros de `RunPipeline()` ajustados no `_Main.R` {#tbl-executar-parametros tbl-colwidths="[24,76]"}
+
+| Parâmetro | Significado |
+|:---|:---|
+| `dataReferencia` | Mês de referência, no formato `AAAA-MM-01`; qualquer outro dia é levado ao dia 01 |
+| `landmarkWindow` | Meses de histórico considerados (landmark window) |
+| `summaryWindow` | Meses usados nas agregações das features (summary window) |
+| `predictionHorizon` | Meses à frente em que o evento é previsto (predictive horizon) |
+
+As janelas estão descritas em @sec-janelas.
+
+## O que acontece {#sec-executar-fluxo}
+
+A partir daí, o processo segue sozinho até o fim (@fig-executar).
+
+```{mermaid}
+%%| eval: true
+%%| echo: false
+%%| label: fig-executar
+%%| fig-cap: "Etapas de uma execução iniciada pelo _Main.R"
+flowchart TD
+  A["_Main.R<br/>RunPipeline()"] --> B{"Outra execução<br/>em andamento?"}
+  B -- "sim" --> X["Interrompe<br/>(predictive_factory.lock)"]
+  B -- "não" --> C{"Modelo já existe<br/>no Oracle?"}
+  C -- "sim" --> Y["Encerra sem reprocessar"]
+  C -- "não" --> D["Configuração, contexto de im<br/>e opções (SetOptions)"]
+  D --> E["tar_make()<br/>features, modelagem, predição e publicação em im"]
+  E --> F["Identificadores definitivos<br/>(AssignIdentifiers_ML_IM)"]
+  F --> G["Deploy em dk e no Oracle<br/>(DeployDuckdb, DeployOracle)"]
+  G --> H["Limpeza de im<br/>(DropTables_ML_IM)"]
+```
+
+O detalhe de cada etapa está em `RunPipeline()`, na referência das funções.
+
+## Falhas e nova execução {#sec-executar-falhas}
+
+- **Falha durante o `tar_make()`:** corrija a causa e execute o `_Main.R` de novo, com os
+  mesmos parâmetros. O catálogo `im` é preservado e o `targets` refaz apenas os nodes que
+  não terminaram.
+- **Falha depois do `tar_make()`:** a nova execução retoma a partir do deploy.
+- **Refazer um modelo já publicado:** remova a execução com `DeleteModelRun()` e execute de
+  novo.

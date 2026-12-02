@@ -1,7 +1,8 @@
 ---
-title: "LogNodeRunAudit"
 subtitle: "Gravar a Linha de Auditoria da Execução de um Node"
 ---
+
+# LogNodeRunAudit {.unnumbered}
 
 ## Uso
 
@@ -134,4 +135,4 @@ como referência para arquivos delimitados.
 
 ---
 
-*Gerado a partir de `LogNodeRunAudit.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunAudit.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

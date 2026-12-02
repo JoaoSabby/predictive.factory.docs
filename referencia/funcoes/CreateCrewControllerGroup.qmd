@@ -1,7 +1,8 @@
 ---
-title: "CreateCrewControllerGroup"
 subtitle: "Criar o Grupo de Controladores de Paralelismo crew"
 ---
+
+# CreateCrewControllerGroup {.unnumbered}
 
 ## Uso
 
@@ -79,4 +80,4 @@ The targets R Package User Manual: Distributed computing.
 
 ---
 
-*Gerado a partir de `CreateCrewControllerGroup.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateCrewControllerGroup.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

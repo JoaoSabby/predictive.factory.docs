@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-supertree" class="pf-frame" src="../widgets/supertree_inspector.html" title="SuperTree: inspeção de árvores" loading="lazy" style="min-height:580px"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Navegue pelas árvores com *<* e *>*, mostre ou oculte as decisões e a espessura das linhas e salve a árvore em SVG.
+
+**Como interpretar.** Cada caminho da raiz até uma folha é uma regra: as features e os limiares que levam um cliente à sua contribuição para o escore. A espessura das linhas indica quantos clientes passam por cada ramo.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

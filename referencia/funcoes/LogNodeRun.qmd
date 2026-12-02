@@ -1,7 +1,8 @@
 ---
-title: "LogNodeRun"
 subtitle: "Executar um Node com Registro de Traces, Telemetria e Auditoria"
 ---
+
+# LogNodeRun {.unnumbered}
 
 ## Uso
 
@@ -117,4 +118,4 @@ autometric: Background Resource Logging.
 
 ---
 
-*Gerado a partir de `LogNodeRun.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

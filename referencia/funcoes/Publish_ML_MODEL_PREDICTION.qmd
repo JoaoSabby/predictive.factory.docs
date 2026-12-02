@@ -1,7 +1,8 @@
 ---
-title: "Publish_ML_MODEL_PREDICTION"
 subtitle: "Publicar as Predições e as Faixas de Risco"
 ---
+
+# Publish_ML_MODEL_PREDICTION {.unnumbered}
 
 ## Uso
 
@@ -79,8 +80,8 @@ Publish_ML_MODEL_PREDICTION(
 - [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
 - [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
 - [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
-- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
 - [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
@@ -98,4 +99,4 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_PREDICTION.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_PREDICTION.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

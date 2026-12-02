@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-split-treino-teste" class="pf-frame" src="../widgets/split_treino_teste.html" title="Divisão treino e teste" loading="lazy"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Ajuste o número de observações, a prevalência da classe positiva e a fração de teste; marque ou desmarque a estratificação e clique em *Novo sorteio*.
+
+**Como interpretar.** Com a estratificação, a prevalência no teste fica sempre próxima da prevalência da base; sem ela, a dispersão entre os 300 sorteios cresce, sobretudo com classes raras. É a razão de a Predictive Factory estratificar o holdout pelo target (@sec-split).
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

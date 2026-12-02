@@ -1,7 +1,8 @@
 ---
-title: "PrepareDataPredict"
 subtitle: "Preparar a Base de Predição com o Filtro de Features do Modelo"
 ---
+
+# PrepareDataPredict {.unnumbered}
 
 ## Uso
 
@@ -81,4 +82,4 @@ Data, 6(4), 15.
 
 ---
 
-*Gerado a partir de `PrepareDataPredict.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareDataPredict.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

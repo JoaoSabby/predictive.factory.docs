@@ -51,7 +51,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../implementacao/arquitetura.html" rel="next">
+<link href="../implementacao/executar.html" rel="next">
 <link href="../fundamentos/padroes-normas-conceitos.html" rel="prev">
 <link href="../images/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -478,7 +478,8 @@ div.csl-indent {
       </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Predictive Factory</a> 
-        <div class="sidebar-tools-main">
+        <div class="sidebar-tools-main tools-wide">
+    <a href="../ebook_pdf.pdf" title="Baixar o PDF" class="quarto-navigation-tool px-1" aria-label="Baixar o PDF"><i class="bi bi-file-earmark-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alternar modo de leitor">
   <div class="quarto-reader-toggle-btn">
@@ -505,6 +506,12 @@ div.csl-indent {
   <div class="sidebar-item-container"> 
   <a href="../prefacio.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Prefácio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../autores.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Autores</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -547,669 +554,680 @@ div.csl-indent {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../implementacao/executar.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Como executar</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../implementacao/arquitetura.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitetura</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Arquitetura</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../implementacao/features.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Features</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Features</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../implementacao/modeling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Modeling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Modeling</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../implementacao/opcoes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Opções</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Referências</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/SetOptions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">SetOptions</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GetOption.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">GetOption</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/SetOption.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">SetOption</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/RunPipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">RunPipeline</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/CheckPredictiveModelExists.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">CheckPredictiveModelExists</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/ConfigurePredictiveModelRun.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">ConfigurePredictiveModelRun</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/LoadPredictiveModelRunConfig.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">LoadPredictiveModelRunConfig</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/ShowStartupBanner.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">ShowStartupBanner</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/CreateCrewControllerGroup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">CreateCrewControllerGroup</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildPipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">BuildPipeline</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/ShowPipelineBuildMessage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">ShowPipelineBuildMessage</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildPipelineBegin.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">BuildPipelineBegin</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildPipelineHistoricalData.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">BuildPipelineHistoricalData</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildPipelineModeling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">BuildPipelineModeling</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildPipelinePredictionData.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">BuildPipelinePredictionData</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildPipelinePrediction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">BuildPipelinePrediction</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildPipelinePublication.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">BuildPipelinePublication</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildPipelineFinish.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">BuildPipelineFinish</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/InitializeNodeRun.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">InitializeNodeRun</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/LogNodeRun.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">LogNodeRun</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/LogNodeRunTraces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">LogNodeRunTraces</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/LogNodeRunTelemetry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">LogNodeRunTelemetry</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/LogNodeRunAudit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">LogNodeRunAudit</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TerminateNodeRun.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">TerminateNodeRun</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/CreatePipelineLock.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">CreatePipelineLock</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/CheckExecutionContext_IM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">CheckExecutionContext_IM</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/CreateMemoryTables.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">CreateMemoryTables</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/AssignIdentifiers_ML_IM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">AssignIdentifiers_ML_IM</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/DeployDuckdb.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">DeployDuckdb</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/DeployOracle.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">DeployOracle</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/DropTables_ML_IM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">DropTables_ML_IM</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/DeleteModelRun.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">DeleteModelRun</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/CheckFeatureGenerationExists.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">CheckFeatureGenerationExists</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/DefineValidCustomers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">DefineValidCustomers</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_CARTAO_CREDITO</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_CLIENTE</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_FONTE_RENDA</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">54</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_PERFIL_RISCO</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">55</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">56</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">57</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">58</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_RFM</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">59</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_RISCO_CLIENTE</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">60</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">61</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_SHARE_WALLET</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">62</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">63</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">GenerateFeatureLineage_IM_ML_USO_DIGITAL</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">Generate_IM_ML_FEATURE_STORE</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/ConsolidateHistoricalData.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">66</span>&nbsp; <span class="chapter-title">ConsolidateHistoricalData</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildImputationSelect.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">67</span>&nbsp; <span class="chapter-title">BuildImputationSelect</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PreprocessFeatures.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">68</span>&nbsp; <span class="chapter-title">PreprocessFeatures</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/ResampleDataModel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">69</span>&nbsp; <span class="chapter-title">ResampleDataModel</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/SelectFeatures.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">70</span>&nbsp; <span class="chapter-title">SelectFeatures</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/FetchModelMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">71</span>&nbsp; <span class="chapter-title">FetchModelMatrix</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">72</span>&nbsp; <span class="chapter-title">BuildXGBoostDMatrix</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TuneModel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">73</span>&nbsp; <span class="chapter-title">TuneModel</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TuneModelInitialGrid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">74</span>&nbsp; <span class="chapter-title">TuneModelInitialGrid</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TuneModelBoundsXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">75</span>&nbsp; <span class="chapter-title">TuneModelBoundsXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TuneModelResampleFoldsXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">76</span>&nbsp; <span class="chapter-title">TuneModelResampleFoldsXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">77</span>&nbsp; <span class="chapter-title">PrepareTuneModelFoldXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BalanceClass.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">78</span>&nbsp; <span class="chapter-title">BalanceClass</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BalanceClassRandomUnder.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">79</span>&nbsp; <span class="chapter-title">BalanceClassRandomUnder</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BalanceClassAdanear.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">80</span>&nbsp; <span class="chapter-title">BalanceClassAdanear</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TuneModelEvaluateFoldsAdapter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">81</span>&nbsp; <span class="chapter-title">TuneModelEvaluateFoldsAdapter</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TuneModelEvaluateXGBoostFolds.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">82</span>&nbsp; <span class="chapter-title">TuneModelEvaluateXGBoostFolds</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TuneModelEvaluateXGBoostFold.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">83</span>&nbsp; <span class="chapter-title">TuneModelEvaluateXGBoostFold</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/TuneModelEvaluateXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">84</span>&nbsp; <span class="chapter-title">TuneModelEvaluateXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/ConvertTuneHistoryXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">85</span>&nbsp; <span class="chapter-title">ConvertTuneHistoryXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/FitModel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">86</span>&nbsp; <span class="chapter-title">FitModel</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/FitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">87</span>&nbsp; <span class="chapter-title">FitModelXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">88</span>&nbsp; <span class="chapter-title">PrepareFitModelXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/LoadModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">89</span>&nbsp; <span class="chapter-title">LoadModelXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/EvaluateModel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">90</span>&nbsp; <span class="chapter-title">EvaluateModel</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PredictModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">91</span>&nbsp; <span class="chapter-title">PredictModelXGBoost</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">92</span>&nbsp; <span class="chapter-title">EstimateBinaryPerformance</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">93</span>&nbsp; <span class="chapter-title">PrepareDataPredict</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PredictModel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">94</span>&nbsp; <span class="chapter-title">PredictModel</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Publish_ML_FEATURE_GENERATION.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">95</span>&nbsp; <span class="chapter-title">Publish_ML_FEATURE_GENERATION</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">96</span>&nbsp; <span class="chapter-title">Publish_ML_FEATURE_LINEAGE</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Publish_ML_FEATURE_STORE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">97</span>&nbsp; <span class="chapter-title">Publish_ML_FEATURE_STORE</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Publish_ML_MODEL_REGISTRY.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">98</span>&nbsp; <span class="chapter-title">Publish_ML_MODEL_REGISTRY</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">99</span>&nbsp; <span class="chapter-title">Publish_ML_MODEL_TARGET</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">100</span>&nbsp; <span class="chapter-title">Publish_ML_MODEL_ARTIFACT</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/ReadZipEntryRaw.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">101</span>&nbsp; <span class="chapter-title">ReadZipEntryRaw</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/InsertModelArtifact.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">102</span>&nbsp; <span class="chapter-title">InsertModelArtifact</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildArtifactMetadata.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">103</span>&nbsp; <span class="chapter-title">BuildArtifactMetadata</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/GenerateUUIDv7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">104</span>&nbsp; <span class="chapter-title">GenerateUUIDv7</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Publish_ML_MODEL_PREDICTION.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">105</span>&nbsp; <span class="chapter-title">Publish_ML_MODEL_PREDICTION</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">106</span>&nbsp; <span class="chapter-title">Publish_ML_MODEL_ARTIFACT_LOG</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">107</span>&nbsp; <span class="chapter-title">RenderRoxygenToQuarto</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">108</span>&nbsp; <span class="chapter-title">Generate_TARGET · desercao</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/learning-tasks/of_inflow/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">109</span>&nbsp; <span class="chapter-title">Generate_TARGET · of_inflow</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">110</span>&nbsp; <span class="chapter-title">Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/learning-tasks/of_outflow/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">111</span>&nbsp; <span class="chapter-title">Generate_TARGET · of_outflow</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">112</span>&nbsp; <span class="chapter-title">Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Opções</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Apêndices</span></a>
+            <a href="../referencia/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referência das funções</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/SetOptions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SetOptions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GetOption.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GetOption</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/SetOption.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SetOption</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/RunPipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RunPipeline</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/CheckPredictiveModelExists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CheckPredictiveModelExists</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/ConfigurePredictiveModelRun.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ConfigurePredictiveModelRun</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/LoadPredictiveModelRunConfig.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoadPredictiveModelRunConfig</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/ShowStartupBanner.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ShowStartupBanner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/CreateCrewControllerGroup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CreateCrewControllerGroup</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildPipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildPipeline</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/ShowPipelineBuildMessage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ShowPipelineBuildMessage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildPipelineBegin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildPipelineBegin</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildPipelineHistoricalData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildPipelineHistoricalData</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildPipelineModeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildPipelineModeling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildPipelinePredictionData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildPipelinePredictionData</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildPipelinePrediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildPipelinePrediction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildPipelinePublication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildPipelinePublication</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildPipelineFinish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildPipelineFinish</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/InitializeNodeRun.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">InitializeNodeRun</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/LogNodeRun.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LogNodeRun</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/LogNodeRunTraces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LogNodeRunTraces</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/LogNodeRunTelemetry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LogNodeRunTelemetry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/LogNodeRunAudit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LogNodeRunAudit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TerminateNodeRun.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TerminateNodeRun</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/CreatePipelineLock.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CreatePipelineLock</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/CheckExecutionContext_IM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CheckExecutionContext_IM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/CreateMemoryTables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CreateMemoryTables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/AssignIdentifiers_ML_IM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">AssignIdentifiers_ML_IM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/DeployDuckdb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DeployDuckdb</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/DeployOracle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DeployOracle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/DropTables_ML_IM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DropTables_ML_IM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/DeleteModelRun.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DeleteModelRun</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/CheckFeatureGenerationExists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CheckFeatureGenerationExists</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/DefineValidCustomers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DefineValidCustomers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_CARTAO_CREDITO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_CLIENTE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_FONTE_RENDA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_PERFIL_RISCO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_RFM</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_RISCO_CLIENTE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_SHARE_WALLET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateFeatureLineage_IM_ML_USO_DIGITAL</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Generate_IM_ML_FEATURE_STORE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/ConsolidateHistoricalData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ConsolidateHistoricalData</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildImputationSelect.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildImputationSelect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PreprocessFeatures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PreprocessFeatures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/ResampleDataModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ResampleDataModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/SelectFeatures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SelectFeatures</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/FetchModelMatrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FetchModelMatrix</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TuneModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TuneModelInitialGrid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelInitialGrid</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TuneModelBoundsXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelBoundsXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TuneModelResampleFoldsXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelResampleFoldsXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BalanceClass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BalanceClass</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BalanceClassRandomUnder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BalanceClassRandomUnder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BalanceClassAdanear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BalanceClassAdanear</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TuneModelEvaluateFoldsAdapter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelEvaluateFoldsAdapter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TuneModelEvaluateXGBoostFolds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelEvaluateXGBoostFolds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TuneModelEvaluateXGBoostFold.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelEvaluateXGBoostFold</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/TuneModelEvaluateXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelEvaluateXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/ConvertTuneHistoryXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ConvertTuneHistoryXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/FitModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/FitModelXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/LoadModelXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LoadModelXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/EvaluateModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PredictModelXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EstimateBinaryPerformance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PrepareDataPredict</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PredictModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Publish_ML_FEATURE_GENERATION.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publish_ML_FEATURE_GENERATION</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publish_ML_FEATURE_LINEAGE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Publish_ML_FEATURE_STORE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publish_ML_FEATURE_STORE</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Publish_ML_MODEL_REGISTRY.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publish_ML_MODEL_REGISTRY</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publish_ML_MODEL_ARTIFACT</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/ReadZipEntryRaw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ReadZipEntryRaw</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/InsertModelArtifact.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">InsertModelArtifact</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/BuildArtifactMetadata.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildArtifactMetadata</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/GenerateUUIDv7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GenerateUUIDv7</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Publish_ML_MODEL_PREDICTION.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publish_ML_MODEL_PREDICTION</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publish_ML_MODEL_ARTIFACT_LOG</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RenderRoxygenToQuarto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Generate_TARGET · desercao</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/learning-tasks/of_inflow/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Generate_TARGET · of_inflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/learning-tasks/of_outflow/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Generate_TARGET · of_outflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../apendices/referencias.html" class="sidebar-item-text sidebar-link">
@@ -1425,7 +1443,7 @@ Figura&nbsp;3.1: Framework de Brito et al.&nbsp;(2024) adaptado à Predictive Fa
 <li><strong><a href="../apendices/glossario.html#gl-summary-window" class="termo-glossario" data-gl-def="Aggregation window que resume, em estatísticas como média, mínimo, máximo e mediana, os últimos meses até o mês de referência das features. Parâmetro summaryWindow, gravado em ML_FEATURE_GENERATION.SUMMARY_WINDOW. Ver @sec-aggregation-windows.">Summary window</a></strong> (<code>summaryWindow</code>, <code>SUMMARY_WINDOW</code>): meses usados nas agregações de curto prazo, como a mediana dos últimos seis períodos adotada no artigo.</li>
 <li><strong><a href="../apendices/glossario.html#gl-landmark-window" class="termo-glossario" data-gl-def="Aggregation window longa, ancorada em um marco (landmark) no passado, usada para recência, frequência e eventos raros, como portabilidades e liquidações. Parâmetro landmarkWindow, gravado em ML_FEATURE_GENERATION.LANDMARK_WINDOW. Ver @sec-aggregation-windows.">Landmark window</a></strong> (<code>landmarkWindow</code>, <code>LANDMARK_WINDOW</code>): meses de histórico usados nas features de longo prazo, como recência e marcos do relacionamento.</li>
 </ul>
-<p>A <a href="#fig-janelas" class="quarto-xref">Figura&nbsp;<span>3.2</span></a> mostra as janelas para a data de referência 1º/11/2026, com horizonte de 3 meses, <code>SUMMARY_WINDOW</code> de 6 e <code>LANDMARK_WINDOW</code> de 36. No treino, o target é observado entre setembro e novembro de 2026 e as features terminam em 31 de agosto. Na predição, as features vão até 30 de novembro e o evento previsto ocorre nos três meses seguintes. O cálculo de todas as datas, para qualquer data de referência, está na seção Sampling strategy (<a href="../implementacao/features.html#sec-sampling-strategy" class="quarto-xref"><span>Seção 5.1</span></a>), com um componente interativo.</p>
+<p>A <a href="#fig-janelas" class="quarto-xref">Figura&nbsp;<span>3.2</span></a> mostra as janelas para a data de referência 1º/11/2026, com horizonte de 3 meses, <code>SUMMARY_WINDOW</code> de 6 e <code>LANDMARK_WINDOW</code> de 36. No treino, o target é observado entre setembro e novembro de 2026 e as features terminam em 31 de agosto. Na predição, as features vão até 30 de novembro e o evento previsto ocorre nos três meses seguintes. O cálculo de todas as datas, para qualquer data de referência, está na seção Sampling strategy (<a href="../implementacao/features.html#sec-sampling-strategy" class="quarto-xref"><span>Seção 6.1</span></a>), com um componente interativo.</p>
 <div class="cell" data-eval="true" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-janelas" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1476,8 +1494,12 @@ Figura&nbsp;3.2: Janelas de treino e de predição para a data de referência 1�
 </section>
 <section id="sec-divisao" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="sec-divisao"><span class="header-section-number">3.6</span> Divisão treino e teste</h2>
-<p>A base consolidada é dividida em treino (90%) e <a href="../apendices/glossario.html#gl-holdout" class="termo-glossario" data-gl-def="Porção da amostra separada no início da modelagem e usada apenas na avaliação final; não participa da feature selection, do tuning nem do ajuste. No projeto, são os registros com SPLIT_ROLE = 'TEST' em im.SPLIT_SET. Ver @sec-split.">holdout</a> (10%), com estratificação pelo target para manter a proporção de eventos nas duas partes. O holdout não participa de nenhuma decisão do modelo: nem da feature selection, nem do imbalanced data treatment, nem do tuning. Ele só é usado na avaliação final. A implementação determinística da divisão, com a porção de <a href="../apendices/glossario.html#gl-early-stopping" class="termo-glossario" data-gl-def="Interrupção do treino de um modelo iterativo quando a métrica em uma porção de validação deixa de melhorar por um número fixo de rodadas [@prechelt1998]. No projeto, usa a porção VALID de im.SPLIT_SET, com 50 rodadas de paciência.">early stopping</a> e os folds, está em <a href="../implementacao/modeling.html#sec-split" class="quarto-xref"><span>Seção 6.1.2</span></a>.</p>
+<p>A base consolidada é dividida em treino (90%) e <a href="../apendices/glossario.html#gl-holdout" class="termo-glossario" data-gl-def="Porção da amostra separada no início da modelagem e usada apenas na avaliação final; não participa da feature selection, do tuning nem do ajuste. No projeto, são os registros com SPLIT_ROLE = 'TEST' em im.SPLIT_SET. Ver @sec-split.">holdout</a> (10%), com estratificação pelo target para manter a proporção de eventos nas duas partes. O holdout não participa de nenhuma decisão do modelo: nem da feature selection, nem do imbalanced data treatment, nem do tuning. Ele só é usado na avaliação final. A implementação determinística da divisão, com a porção de <a href="../apendices/glossario.html#gl-early-stopping" class="termo-glossario" data-gl-def="Interrupção do treino de um modelo iterativo quando a métrica em uma porção de validação deixa de melhorar por um número fixo de rodadas [@prechelt1998]. No projeto, usa a porção VALID de im.SPLIT_SET, com 50 rodadas de paciência.">early stopping</a> e os folds, está em <a href="../implementacao/modeling.html#sec-split" class="quarto-xref"><span>Seção 7.1.2</span></a>.</p>
 <iframe id="frame-split-treino-teste" class="pf-frame" src="../widgets/split_treino_teste.html" title="Divisão treino e teste" loading="lazy"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Ajuste o número de observações, a prevalência da classe positiva e a fração de teste; marque ou desmarque a estratificação e clique em <em>Novo sorteio</em>.</p>
+<p><strong>Como interpretar.</strong> Com a estratificação, a prevalência no teste fica sempre próxima da prevalência da base; sem ela, a dispersão entre os 300 sorteios cresce, sobretudo com classes raras. É a razão de a Predictive Factory estratificar o holdout pelo target (<a href="../implementacao/modeling.html#sec-split" class="quarto-xref"><span>Seção 7.1.2</span></a>).</p>
+</div>
 </section>
 <section id="sec-feature-selection" class="level2" data-number="3.7">
 <h2 data-number="3.7" class="anchored" data-anchor-id="sec-feature-selection"><span class="header-section-number">3.7</span> Feature selection</h2>
@@ -1498,9 +1520,17 @@ Figura&nbsp;3.2: Janelas de treino e de predição para a data de referência 1�
 </ul>
 <p>No estudo, a combinação levou a base de 2,25% para 50% de eventos sem alterar a distribuição das features, o que foi verificado pelo teste de Kolmogorov-Smirnov (p-valores entre 0,9 e 1). Essa configuração, com XGBoost, teve o melhor desempenho entre 18 alternativas, com PR-AUC média de 0,95 em 100 folds <span class="citation" data-cites="brito2024">(<a href="../apendices/referencias.html#ref-brito2024" role="doc-biblioref">Brito et al., 2024</a>)</span>.</p>
 <iframe id="frame-sby-conceptual" class="pf-frame" src="../widgets/sbyadanear_conceptual.html" title="Fluxo conceitual ADASYN e NearMiss" loading="lazy" style="min-height:760px"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Use <em>Prev</em>, <em>Play</em> e <em>Next</em> para avançar pelas etapas; o idioma muda em <em>EN</em> e <em>PT</em>. O plano, a tabela e o código em R andam juntos a cada etapa.</p>
+<p><strong>Como interpretar.</strong> O ADASYN cria eventos sintéticos onde a classe minoritária é mais difícil de aprender; o NearMiss remove não eventos próximos da fronteira. Observe como a fronteira entre as classes fica mais nítida sem alterar a distribuição das features.</p>
+</div>
 <p>Na implementação, <code>BalanceClass()</code> aplica o método definido na opção <code>predy_balance_class</code>: ADASYN com NearMiss, pela biblioteca <code>sbyadanear</code>, ou random undersampling, que é mais rápido e é o padrão atual. O imbalanced data treatment é aplicado somente na parte de treino de cada fold, nunca nos dados de validação ou de teste, que mantêm a proporção real de eventos. No ajuste final, os eventos recebem peso 10 e o modelo parte da proporção de eventos observada (base margin).</p>
 <p>O ADASYN e o NearMiss procuram vizinhos mais próximos, operação cara com milhões de clientes. A biblioteca <code>sbyadanear</code> foi escrita para o servidor do projeto, com instruções vetoriais AVX-512 e a biblioteca oneMKL.</p>
 <iframe id="frame-sby-avx512" class="pf-frame" src="../widgets/sbyadanear_avx512.html" title="Motor numérico AVX-512 e oneMKL" loading="lazy" style="min-height:780px"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Escolha a visão (<em>Pipeline &amp; ZMM</em>, <em>Memory &amp; Cache</em> ou <em>Formulas &amp; KNN</em>) e avance com <em>Prev</em>, <em>Next</em> ou <em>Auto Play</em>; <em>Reset</em> reinicia.</p>
+<p><strong>Como interpretar.</strong> As distâncias entre vizinhos são calculadas em blocos: a multiplicação de matrizes (DGEMM da oneMKL) e os registradores de 512 bits processam oito números de precisão dupla por instrução. É isso que torna o ADASYN e o NearMiss viáveis com milhões de clientes.</p>
+</div>
 </section>
 <section id="sec-xgboost" class="level2" data-number="3.9">
 <h2 data-number="3.9" class="anchored" data-anchor-id="sec-xgboost"><span class="header-section-number">3.9</span> XGBoost</h2>
@@ -1510,25 +1540,53 @@ Figura&nbsp;3.2: Janelas de treino e de predição para a data de referência 1�
 \mathcal{L} = \sum_{i} l(y_i, \hat{y}_i) + \sum_{k} \left( \gamma T_k + \tfrac{1}{2}\lambda \lVert w_k \rVert^2 \right)
 </annotation></semantics></math></p>
 <p>em que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math> é a log loss, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>k</mi></msub><annotation encoding="application/x-tex">T_k</annotation></semantics></math> é o número de folhas da árvore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>k</mi></msub><annotation encoding="application/x-tex">w_k</annotation></semantics></math> são os pesos das folhas. Os termos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> penalizam árvores complexas e reduzem o overfitting. O componente abaixo mostra o efeito do número de árvores, da taxa de aprendizado e da profundidade.</p>
-<iframe id="frame-gb-playground" class="pf-frame" src="../widgets/gb_playground.html" title="Gradient Boosting Playground" loading="lazy" style="min-height:610px"></iframe>
+<iframe id="frame-gb-playground" class="pf-frame" src="../widgets/gb_playground.html" title="Gradient Boosting Playground" loading="lazy" style="min-height:660px"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Escolha um conjunto de dados e ajuste a profundidade das árvores, a learning rate, a fração de amostra (subsample) e o número de árvores. Passe o mouse sobre uma árvore para ver, na predição, a função dela e o tamanho do gradiente de cada ponto.</p>
+<p><strong>Como interpretar.</strong> Cada árvore corrige os erros das anteriores: os pontos grandes, mal classificados, recebem mais atenção. Learning rate menor exige mais árvores; árvores profundas ajustam mais rápido, mas o test loss passa a subir quando há overfitting. Girar o conjunto (<em>rotate dataset</em>) mostra a limitação dos cortes paralelos aos eixos. Adaptado de <span class="citation" data-cites="rogozhnikov2016">Rogozhnikov (<a href="../apendices/referencias.html#ref-rogozhnikov2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div>
 <p>Cada árvore pode ser inspecionada: o caminho de um cliente até a folha mostra quais features e limiares levaram à sua probabilidade.</p>
 <iframe id="frame-supertree" class="pf-frame" src="../widgets/supertree_inspector.html" title="SuperTree: inspeção de árvores" loading="lazy" style="min-height:580px"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Navegue pelas árvores com <em>&lt;</em> e <em>&gt;</em>, mostre ou oculte as decisões e a espessura das linhas e salve a árvore em SVG.</p>
+<p><strong>Como interpretar.</strong> Cada caminho da raiz até uma folha é uma regra: as features e os limiares que levam um cliente à sua contribuição para o escore. A espessura das linhas indica quantos clientes passam por cada ramo.</p>
+</div>
 </section>
 <section id="sec-tuning" class="level2" data-number="3.10">
 <h2 data-number="3.10" class="anchored" data-anchor-id="sec-tuning"><span class="header-section-number">3.10</span> Hyperparameter tuning</h2>
 <p>Os hiperparâmetros do XGBoost (número de árvores, profundidade, taxa de aprendizado, amostragem de linhas e colunas, regularização) não são aprendidos no treino e precisam ser escolhidos. A Bayesian optimization trata o desempenho do modelo como uma função desconhecida dos hiperparâmetros: ajusta um modelo probabilístico (um processo gaussiano) aos resultados já obtidos e escolhe o próximo ponto pelo expected improvement, equilibrando exploração e aproveitamento <span class="citation" data-cites="snoek2012 shahriari2016">(<a href="../apendices/referencias.html#ref-shahriari2016" role="doc-biblioref">Shahriari et al., 2016</a>; <a href="../apendices/referencias.html#ref-snoek2012" role="doc-biblioref">Snoek; Larochelle; Adams, 2012</a>)</span>.</p>
 <p>Cada ponto avaliado é medido por 5-fold cross-validation estratificada na base de treino. Em cada fold, 80% da parte de análise é balanceada e usada no treino e 20% servem para o early stopping; o fold de avaliação mede a PR-AUC. O tuning maximiza a PR-AUC média dos cinco folds, a mesma métrica do artigo <span class="citation" data-cites="kohavi1995">(<a href="../apendices/referencias.html#ref-kohavi1995" role="doc-biblioref">Kohavi, 1995</a>)</span>.</p>
 <iframe id="frame-validacao-cruzada" class="pf-frame" src="../widgets/validacao_cruzada.html" title="Validação cruzada K-fold" loading="lazy"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Ajuste o número de dobras (K), de observações, a prevalência e a separação entre as classes; marque a estratificação e clique em <em>Novo sorteio</em>.</p>
+<p><strong>Como interpretar.</strong> Cada dobra serve uma vez para validar; a média das AUC é a estimativa usada no tuning. Com estratificação e mais observações, a estimativa varia menos entre as 120 repetições.</p>
+</div>
 </section>
 <section id="sec-metricas" class="level2" data-number="3.11">
 <h2 data-number="3.11" class="anchored" data-anchor-id="sec-metricas"><span class="header-section-number">3.11</span> Métricas de desempenho</h2>
 <p>O modelo ajustado é avaliado no holdout, com a proporção real de eventos. A métrica principal é a área sob a curva de precisão e revocação (PR-AUC). Com classes raras, ela é mais informativa que a área sob a curva ROC (ROC-AUC), porque a ROC-AUC pode ser alta mesmo quando a maioria dos clientes apontados como evento não é evento <span class="citation" data-cites="saito2015 davis2006">(<a href="../apendices/referencias.html#ref-davis2006" role="doc-biblioref">Davis; Goadrich, 2006</a>; <a href="../apendices/referencias.html#ref-saito2015" role="doc-biblioref">Saito; Rehmsmeier, 2015</a>)</span>. As duas curvas estão abaixo; compare o comportamento delas quando a proporção de eventos diminui.</p>
 <iframe id="frame-roc-auc" class="pf-frame" src="../widgets/roc_auc.html" title="Curva ROC e ROC-AUC" loading="lazy"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Mova a separação entre as classes (d), a prevalência e o limiar de decisão; <em>Nova amostra</em> sorteia outros dados.</p>
+<p><strong>Como interpretar.</strong> A curva ROC quase não muda com a prevalência: por isso a ROC-AUC pode parecer boa mesmo quando a classe positiva é rara. O limiar escolhe um ponto da curva e define a matriz de confusão.</p>
+</div>
 <iframe id="frame-pr-auc" class="pf-frame" src="../widgets/pr_auc.html" title="Curva precisão-revocação e PR-AUC" loading="lazy"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Use os mesmos controles do componente anterior: separação (d), prevalência e limiar.</p>
+<p><strong>Como interpretar.</strong> Com d fixo, reduza a prevalência e veja a PR-AUC cair, enquanto a ROC-AUC fica estável. A PR-AUC mede o que interessa com eventos raros: a precisão entre os clientes apontados como evento.</p>
+</div>
 <p>Com o limiar de 0,5 (opção <code>predy_positive_class_threshold</code>), <code>EstimateBinaryPerformance()</code> calcula também accuracy, sensitivity (recall), specificity e as demais métricas da matriz de confusão. A separação entre as distribuições de probabilidade das duas classes mostra, de forma visual, a capacidade de discriminação do modelo.</p>
 <iframe id="frame-plot-escores" class="pf-frame" src="../widgets/plot_distribuicao_scores.html" title="Distribuição dos escores por classe" loading="lazy" style="min-height:520px"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Ajuste a separação (d), a prevalência e o limiar de decisão.</p>
+<p><strong>Como interpretar.</strong> Quanto menos os histogramas das duas classes se sobrepõem, melhor o modelo discrimina. O limiar divide os escores e define falsos positivos e falsos negativos na matriz de confusão.</p>
+</div>
 <p>Os modelos de diferentes execuções e targets são comparados lado a lado pelas mesmas métricas.</p>
 <iframe id="frame-formattable" class="pf-frame" src="../widgets/formattable_leaderboard.html" title="Leaderboard de modelos" loading="lazy"></iframe>
+<div class="pf-guia-interativo">
+<p><strong>Como usar.</strong> Filtre os modelos por tier (<em>Tier A</em>, <em>B</em> ou <em>C</em>).</p>
+<p><strong>Como interpretar.</strong> Cada linha é um modelo, com as métricas lado a lado e a formatação condicional destacando os melhores valores; o tier resume a qualidade para comparar execuções e targets.</p>
+</div>
 </section>
 <section id="sec-faixas-risco" class="level2" data-number="3.12">
 <h2 data-number="3.12" class="anchored" data-anchor-id="sec-faixas-risco"><span class="header-section-number">3.12</span> Faixas de risco</h2>
@@ -1571,6 +1629,9 @@ KUHN, Max; JOHNSON, Kjell. <strong><a href="https://www.feat.engineering/">Featu
 </div>
 <div id="ref-mani2003" class="csl-entry" role="listitem">
 MANI, Inderjeet; ZHANG, Jianping. <span>kNN</span> Approach to Unbalanced Data Distributions: A Case Study Involving Information Extraction. <em>In</em>: 2003.
+</div>
+<div id="ref-rogozhnikov2016" class="csl-entry" role="listitem">
+ROGOZHNIKOV, Alex. <strong>Gradient Boosting Interactive Playground</strong>., 2016. Disponível em: &lt;<a href="https://arogozhnikov.github.io/2016/07/05/gradient_boosting_playground.html">https://arogozhnikov.github.io/2016/07/05/gradient_boosting_playground.html</a>&gt;. Acesso em: 2 dez. 2026
 </div>
 <div id="ref-saito2015" class="csl-entry" role="listitem">
 SAITO, Takaya; REHMSMEIER, Marc. <a href="https://doi.org/10.1371/journal.pone.0118432">The Precision-Recall Plot Is More Informative than the <span>ROC</span> Plot When Evaluating Binary Classifiers on Imbalanced Datasets</a>. <strong>PLOS ONE</strong>, v. 10, n. 3, p. e0118432, 2015.
@@ -2010,8 +2071,8 @@ SNOEK, Jasper; LAROCHELLE, Hugo; ADAMS, Ryan P. Practical <span>Bayesian</span> 
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../implementacao/arquitetura.html" class="pagination-link" aria-label="Arquitetura">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Arquitetura</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../implementacao/executar.html" class="pagination-link" aria-label="Como executar">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Como executar</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -2050,6 +2111,39 @@ window.addEventListener('message', function(event){
     el.style.height = target + 'px';
   }
 });
+</script>
+<script>
+/* Botao "Expandir conteudo": recolhe o indice da direita ("Nesta pagina") e libera a
+   largura do texto. A escolha do leitor e lembrada entre as paginas (localStorage). */
+(function(){
+  var chave = 'pf-conteudo-expandido';
+  function ler(){ try { return window.localStorage.getItem(chave) === '1'; } catch(e){ return false; } }
+  function gravar(v){ try { window.localStorage.setItem(chave, v ? '1' : '0'); } catch(e){} }
+  function aplicar(v, botao){
+    document.body.classList.toggle('pf-expandido', v);
+    if(botao){
+      botao.setAttribute('aria-pressed', v ? 'true' : 'false');
+      botao.title = v ? 'Mostrar o índice da página' : 'Expandir o conteúdo (ocultar o índice da página)';
+      botao.querySelector('i').className = v ? 'bi bi-layout-sidebar-inset-reverse' : 'bi bi-arrows-angle-expand';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var ferramentas = document.querySelector('.sidebar-tools-main') || document.querySelector('.quarto-navigation-tool') && document.querySelector('.quarto-navigation-tool').parentNode;
+    var botao = document.createElement('a');
+    botao.href = '#';
+    botao.className = 'quarto-navigation-tool px-1 pf-botao-expandir';
+    botao.setAttribute('role', 'button');
+    botao.setAttribute('aria-label', 'Expandir o conteúdo');
+    botao.innerHTML = '<i class="bi bi-arrows-angle-expand"></i>';
+    botao.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var v = !document.body.classList.contains('pf-expandido');
+      gravar(v); aplicar(v, botao);
+    });
+    if(ferramentas) ferramentas.appendChild(botao);
+    aplicar(ler(), botao);
+  });
+})();
 </script>
 
 

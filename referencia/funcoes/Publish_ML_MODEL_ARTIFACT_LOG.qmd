@@ -1,7 +1,8 @@
 ---
-title: "Publish_ML_MODEL_ARTIFACT_LOG"
 subtitle: "Publicar os Artefatos de Log da Execução"
 ---
+
+# Publish_ML_MODEL_ARTIFACT_LOG {.unnumbered}
 
 ## Uso
 
@@ -94,4 +95,4 @@ autometric: Background Resource Logging. R package.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

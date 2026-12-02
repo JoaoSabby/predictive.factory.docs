@@ -1,7 +1,8 @@
 ---
-title: "TuneModelEvaluateFoldsAdapter"
 subtitle: "Adaptar um Ponto da Busca Bayesiana à Avaliação nos Folds"
 ---
+
+# TuneModelEvaluateFoldsAdapter {.unnumbered}
 
 ## Uso
 
@@ -104,4 +105,4 @@ Machine Learning Algorithms. Advances in Neural Information Processing Systems 2
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -1,7 +1,8 @@
 ---
-title: "TerminateNodeRun"
 subtitle: "Finalizar a Execução de um Node"
 ---
+
+# TerminateNodeRun {.unnumbered}
 
 ## Uso
 
@@ -70,4 +71,4 @@ DBI: R Database Interface.
 
 ---
 
-*Gerado a partir de `TerminateNodeRun.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TerminateNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

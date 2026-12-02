@@ -1,7 +1,8 @@
 ---
-title: "TuneModelEvaluateXGBoostFold"
 subtitle: "Avaliar um Candidato de Hiperparâmetros em um Fold"
 ---
+
+# TuneModelEvaluateXGBoostFold {.unnumbered}
 
 ## Uso
 
@@ -71,4 +72,4 @@ curves. Proceedings of ICML 2006, 233-240.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFold.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFold.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

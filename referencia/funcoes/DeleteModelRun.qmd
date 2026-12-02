@@ -1,7 +1,8 @@
 ---
-title: "DeleteModelRun"
 subtitle: "Excluir a Última Execução de um Contexto de Modelo"
 ---
+
+# DeleteModelRun {.unnumbered}
 
 ## Uso
 
@@ -106,4 +107,4 @@ Oracle. Database SQL Language Reference 19c: DELETE.
 
 ---
 
-*Gerado a partir de `DeleteModelRun.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeleteModelRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

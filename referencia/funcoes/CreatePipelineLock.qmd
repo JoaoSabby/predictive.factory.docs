@@ -1,7 +1,8 @@
 ---
-title: "CreatePipelineLock"
 subtitle: "Garantir a Execução Exclusiva da Predictive Factory"
 ---
+
+# CreatePipelineLock {.unnumbered}
 
 ## Uso
 
@@ -77,4 +78,4 @@ R Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R ba
 
 ---
 
-*Gerado a partir de `CreatePipelineLock.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreatePipelineLock.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

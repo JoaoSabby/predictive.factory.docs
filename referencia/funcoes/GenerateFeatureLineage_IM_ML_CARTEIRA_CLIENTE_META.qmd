@@ -1,7 +1,8 @@
 ---
-title: "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META"
 subtitle: "Gerar a Linhagem de Features de Carteira de Clientes"
 ---
+
+# GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META {.unnumbered}
 
 ## Uso
 
@@ -170,4 +171,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

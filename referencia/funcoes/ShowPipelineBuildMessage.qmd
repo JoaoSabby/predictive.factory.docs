@@ -1,7 +1,8 @@
 ---
-title: "ShowPipelineBuildMessage"
 subtitle: "Exibir Mensagem de Construção de Pipeline"
 ---
+
+# ShowPipelineBuildMessage {.unnumbered}
 
 ## Uso
 
@@ -76,4 +77,4 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowPipelineBuildMessage.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowPipelineBuildMessage.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

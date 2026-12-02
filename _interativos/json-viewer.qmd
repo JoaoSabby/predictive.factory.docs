@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-json-viewer" class="pf-frame" src="../widgets/json_viewer.html" title="Do meta-contrato ao objeto" loading="lazy"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Expanda ou recolha os nós com *Expandir tudo* e *Recolher tudo*, ou clique em cada chave.
+
+**Como interpretar.** Leia de cima para baixo: o meta-contrato define a forma de todo contrato; o contrato do tipo define o `payload_schema`; o objeto de exemplo é validado por esse esquema.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

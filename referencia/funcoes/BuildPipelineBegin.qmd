@@ -1,7 +1,8 @@
 ---
-title: "BuildPipelineBegin"
 subtitle: "Construir o Pipeline de Inicialização"
 ---
+
+# BuildPipelineBegin {.unnumbered}
 
 ## Uso
 
@@ -90,4 +91,4 @@ sessioninfo: R Session Information.
 
 ---
 
-*Gerado a partir de `BuildPipelineBegin.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineBegin.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -6,6 +6,7 @@ project:
     - images/
     - recursos/
     - estilo/fontes/
+    - ebook_pdf.pdf
   post-render:
     - scripts/busca-offline.R
     - scripts/icones-offline.R
@@ -14,7 +15,26 @@ book:
   title: "Predictive Factory"
   subtitle: "Technical Guide"
   author:
-    - name: "João Batista Gonçalves de Brito"
+    - name: "BRITO, João B. G."
+      affiliation: "UFRGS"
+    - name: "PERES, Renan"
+      affiliation: "Banrisul"
+    - name: "SILVEIRA, Cleo S."
+      affiliation: "UFRGS"
+    - name: "BUCCO, Guilherme B."
+      affiliation: "UFRGS"
+    - name: "MULLER, Gláucio"
+      affiliation: "Banrisul"
+    - name: "HELDT, Rodrigo"
+      affiliation: "UFRGS"
+    - name: "BECKER, João L."
+      affiliation: "FGV EAESP"
+    - name: "LUCE, Fernando B."
+      affiliation: "UFRGS"
+    - name: "ANZANELLO, Michel J."
+      affiliation: "UFRGS"
+    - name: "ZABALA, Filipe J."
+      affiliation: "UFRGS"
   description: "Technical Guide da Predictive Factory: fundamentos, arquitetura, features, modeling e referência das funções."
   favicon: images/favicon.png
   search:
@@ -28,6 +48,10 @@ book:
     style: floating
     logo: images/logo-banrisul-ufrgs.png
     logo-alt: "Banrisul e UFRGS: página inicial da Predictive Factory"
+    tools:
+      - icon: file-earmark-pdf
+        href: ebook_pdf.pdf
+        text: "Baixar o PDF"
     collapse-level: 1
   page-footer:
     left: "Predictive Factory · Technical Guide"
@@ -35,6 +59,7 @@ book:
   chapters:
     - index.qmd
     - prefacio.qmd
+    - autores.qmd
     - introducao/introducao.qmd
     - part: "Fundamentos"
       chapters:
@@ -42,11 +67,13 @@ book:
         - fundamentos/teoria-metodos.qmd
     - part: "Implementação"
       chapters:
+        - implementacao/executar.qmd
         - implementacao/arquitetura.qmd
         - implementacao/features.qmd
         - implementacao/modeling.qmd
         - implementacao/opcoes.qmd
-        - referencia/index.qmd
+    - part: referencia/index.qmd
+      chapters:
         # >>> funcoes: lista gerada por scripts/funcoes.R
         - referencia/funcoes/SetOptions.qmd
         - referencia/funcoes/GetOption.qmd
@@ -187,6 +214,7 @@ format:
       - file: recursos/acessibilidade.html
     include-after-body:
       - file: recursos/ajuste-iframes.html
+      - file: recursos/expandir-conteudo.html
 
 # Glossario: termos cadastrados em glossario.yaml e marcados no texto com [termo]{.gl}
 filters:

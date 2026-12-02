@@ -1,7 +1,8 @@
 ---
-title: "PrepareTuneModelFoldXGBoost"
 subtitle: "Preparar as Matrizes XGBoost de um Fold do Tuning"
 ---
+
+# PrepareTuneModelFoldXGBoost {.unnumbered}
 
 ## Uso
 
@@ -93,4 +94,4 @@ XGBoost. DMatrix binary format.
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PrepareTuneModelFoldXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

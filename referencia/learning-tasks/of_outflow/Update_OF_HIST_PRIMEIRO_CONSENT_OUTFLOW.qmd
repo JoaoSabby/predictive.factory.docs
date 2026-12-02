@@ -1,7 +1,8 @@
 ---
-title: "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow"
 subtitle: "Atualizar o Histórico do Primeiro Consentimento de Open Finance Outflow"
 ---
+
+# Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow {.unnumbered}
 
 ## Uso
 
@@ -69,4 +70,4 @@ Banco Central do Brasil. Open Finance Brasil.
 
 ---
 
-*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

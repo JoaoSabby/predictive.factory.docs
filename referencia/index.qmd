@@ -1,4 +1,4 @@
-# Referências {#referencia-de-funcoes}
+# Referência das funções {#referencia-de-funcoes}
 
 Uma página por função da Predictive Factory e das learning tasks, gerada pela
 `RenderRoxygenToQuarto()` a partir do cabeçalho roxygen2 de cada arquivo em `Funcoes/`. As

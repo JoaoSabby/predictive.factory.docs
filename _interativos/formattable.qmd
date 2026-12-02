@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-formattable" class="pf-frame" src="../widgets/formattable_leaderboard.html" title="Leaderboard de modelos" loading="lazy"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Filtre os modelos por tier (*Tier A*, *B* ou *C*).
+
+**Como interpretar.** Cada linha é um modelo, com as métricas lado a lado e a formatação condicional destacando os melhores valores; o tier resume a qualidade para comparar execuções e targets.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

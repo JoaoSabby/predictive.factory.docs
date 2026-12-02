@@ -1,7 +1,8 @@
 ---
-title: "BuildPipelinePrediction"
 subtitle: "Construir o Pipeline de Predição"
 ---
+
+# BuildPipelinePrediction {.unnumbered}
 
 ## Uso
 
@@ -78,4 +79,4 @@ Data, 6(4), 15.
 
 ---
 
-*Gerado a partir de `BuildPipelinePrediction.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePrediction.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

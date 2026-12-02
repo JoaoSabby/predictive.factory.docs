@@ -1,7 +1,8 @@
 ---
-title: "SetOptions"
 subtitle: "Carregar as Opções da Predictive Factory no Catálogo em Memória"
 ---
+
+# SetOptions {.unnumbered}
 
 ## Uso
 
@@ -93,4 +94,4 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 ---
 
-*Gerado a partir de `SetOptions.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SetOptions.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

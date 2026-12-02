@@ -1,7 +1,8 @@
 ---
-title: "PredictModelXGBoost"
 subtitle: "Executar a Predição Binária com XGBoost"
 ---
+
+# PredictModelXGBoost {.unnumbered}
 
 ## Uso
 
@@ -94,4 +95,4 @@ Annals of Statistics, 29(5), 1189-1232.
 
 ---
 
-*Gerado a partir de `PredictModelXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

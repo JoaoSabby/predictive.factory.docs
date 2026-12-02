@@ -1,7 +1,8 @@
 ---
-title: "Publish_ML_MODEL_ARTIFACT"
 subtitle: "Publicar os Artefatos do Modelo Preditivo"
 ---
+
+# Publish_ML_MODEL_ARTIFACT {.unnumbered}
 
 ## Uso
 
@@ -112,4 +113,4 @@ Machine Learning (ML).
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

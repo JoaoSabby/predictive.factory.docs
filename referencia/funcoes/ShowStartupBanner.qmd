@@ -1,7 +1,8 @@
 ---
-title: "ShowStartupBanner"
 subtitle: "Exibir o Banner de Inicialização do Motor Preditivo"
 ---
+
+# ShowStartupBanner {.unnumbered}
 
 ## Uso
 
@@ -82,4 +83,4 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowStartupBanner.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowStartupBanner.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

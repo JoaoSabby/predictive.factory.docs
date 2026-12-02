@@ -3,637 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gradient Boosting Playground (Offline)</title>
+<title>Gradient Boosting Playground</title>
+<!--
+  Playground de gradient boosting para classificacao binaria em duas dimensoes.
+  Implementacao propria, sem bibliotecas externas e sem acesso a rede, adaptada da
+  ideia e do layout do "Gradient Boosting Interactive Playground" de Alex Rogozhnikov
+  (2016): https://arogozhnikov.github.io/2016/07/05/gradient_boosting_playground.html
+-->
 <style>
+  @font-face { font-family: "IBM Plex Sans"; src: url("../estilo/fontes/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "IBM Plex Sans"; src: url("../estilo/fontes/IBMPlexSans-SemiBold.woff2") format("woff2"); font-weight: 600; }
+  :root { --azul: #2b83ba; --laranja: #f39c34; --texto: #1f2937; --suave: #6b7280; --borda: #d1d5db; --fundo-controles: #eef0f3; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 14px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #181a20;
-    color: #e2e8f0;
-  }
-  .gb-wrap {
-    max-width: 1120px;
-    margin: 0 auto;
-    background: #20232b;
-    border: 1px solid #323744;
-    border-radius: 10px;
-    padding: 14px 16px;
-  }
-  .gb-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .gb-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: #4ec9b0;
-  }
-  .ds-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .ds-label {
-    font-size: 12px;
-    color: #94a3b8;
-    font-weight: 600;
-  }
-  .ds-btn {
-    width: 46px;
-    height: 46px;
-    padding: 2px;
-    border: 2px solid #3b4252;
-    border-radius: 6px;
-    background: #14161c;
-    cursor: pointer;
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .ds-btn:hover { transform: translateY(-1px); border-color: #64748b; }
-  .ds-btn.active { border-color: #4ec9b0; box-shadow: 0 0 8px rgba(78, 201, 176, 0.35); }
-  .ds-btn canvas { width: 100%; height: 100%; display: block; }
-  .gb-main {
-    display: grid;
-    grid-template-columns: minmax(270px, 330px) 1fr;
-    gap: 16px;
-    align-items: start;
-  }
-  .pred-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: #171920;
-    border: 1px solid #2e3340;
-    border-radius: 8px;
-    padding: 10px;
-  }
-  .col-heading {
-    font-size: 13px;
-    font-weight: 700;
-    color: #9cdcfe;
-    margin-bottom: 8px;
-    text-align: center;
-  }
-  canvas#main-canvas {
-    width: 100%;
-    max-width: 290px;
-    height: auto;
-    border-radius: 4px;
-    border: 1px solid #3b4252;
-    cursor: crosshair;
-  }
-  .pred-caption {
-    font-size: 11.5px;
-    color: #cbd5e1;
-    margin-top: 6px;
-    text-align: center;
-  }
-  .loss-row {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    margin-top: 10px;
-    font-size: 12px;
-    font-family: Consolas, monospace;
-  }
-  .loss-train { color: #94a3b8; }
-  .loss-test { color: #f8fafc; font-weight: 700; }
-  canvas#loss-canvas {
-    width: 100%;
-    max-width: 280px;
-    height: 44px;
-    margin-top: 4px;
-  }
-  .trees-col {
-    background: #171920;
-    border: 1px solid #2e3340;
-    border-radius: 8px;
-    padding: 10px 12px;
-  }
-  .trees-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .tree-cell {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .tree-box {
-    flex: 1;
-    aspect-ratio: 1 / 1;
-    border: 1px solid #3b4252;
-    border-radius: 4px;
-    overflow: hidden;
-    cursor: pointer;
-    position: relative;
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .tree-box:hover {
-    border-color: #feca57;
-    transform: scale(1.04);
-  }
-  .tree-box.selected {
-    border: 2px solid #4ec9b0;
-  }
-  .tree-box canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .plus-sign {
-    font-size: 14px;
-    font-weight: 700;
-    color: #64748b;
-    user-select: none;
-  }
-  .controls-panel {
-    margin-top: 14px;
-    background: #171920;
-    border: 1px solid #2e3340;
-    border-radius: 8px;
-    padding: 12px 14px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
-    align-items: center;
-  }
-  .slider-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 12px;
-  }
-  .slider-group label {
-    display: flex;
-    justify-content: space-between;
-    color: #cbd5e1;
-    font-family: Consolas, monospace;
-  }
-  .slider-group input[type="range"] {
-    width: 100%;
-    accent-color: #2196f3;
-    cursor: pointer;
-  }
-  .checks-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 12px;
-    color: #cbd5e1;
-  }
-  .checks-group label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-  }
-  .checks-group input[type="checkbox"] {
-    accent-color: #2196f3;
-  }
-  @media (max-width: 780px) {
-    .gb-main { grid-template-columns: 1fr; }
-    .trees-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body { margin: 0; padding: 8px 4px 12px; font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; color: var(--texto); background: #fff; font-size: 14px; }
+  .gb { max-width: 900px; margin: 0 auto; }
+  .rotulo { font-size: 14px; margin: 0 0 6px; }
+  .datasets { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .datasets button { padding: 3px; border: 3px solid transparent; background: #fff; cursor: pointer; border-radius: 2px; line-height: 0; }
+  .datasets button canvas { width: 38px; height: 38px; border: 1px solid var(--borda); }
+  .datasets button.ativo { border-color: #9ca3af; }
+  .principal { display: grid; grid-template-columns: 250px 1fr; gap: 28px; align-items: start; }
+  .titulo-painel { text-align: center; font-size: 14px; margin: 0 0 8px; }
+  #predicao { width: 230px; height: 230px; display: block; margin: 0 auto; }
+  .seta { text-align: center; color: var(--laranja); line-height: 1; margin-top: 4px; font-size: 16px; }
+  .legenda-pred { text-align: center; font-size: 13px; margin: 2px 0 10px; }
+  .perdas { display: flex; justify-content: space-between; font-size: 13px; padding: 0 10px; }
+  .perdas .treino { color: var(--suave); }
+  #curva { width: 230px; height: 40px; display: block; margin: 2px auto 0; }
+  .arvores { display: grid; grid-template-columns: repeat(5, auto); gap: 10px 0; justify-content: start; }
+  .arvore { display: flex; align-items: center; }
+  .arvore canvas { width: 46px; height: 46px; display: block; cursor: crosshair; }
+  .mais { width: 18px; height: 18px; border-radius: 50%; background: #8a8f98; color: #fff; font-weight: 600; font-size: 15px; line-height: 18px; text-align: center; margin: 0 9px; flex: none; }
+  .controles { margin-top: 16px; background: var(--fundo-controles); padding: 12px 16px; display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)) minmax(190px, 1.2fr); gap: 8px 22px; align-items: center; }
+  .controle { text-align: center; font-size: 13px; }
+  .controle input[type=range] { width: 100%; accent-color: #1a73e8; }
+  .opcoes label { display: block; font-size: 13px; margin: 3px 0; cursor: pointer; }
+  .fonte { font-size: 11.5px; color: var(--suave); margin-top: 8px; text-align: right; }
+  .fonte a { color: inherit; }
+  @media (max-width: 720px) {
+    .principal { grid-template-columns: 1fr; }
+    .controles { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="gb-wrap">
-  <div class="gb-header">
-    <div class="gb-title">Gradient Boosting Playground (Aditivo em Árvores CART)</div>
-    <div class="ds-bar">
-      <span class="ds-label">Dataset:</span>
-      <button class="ds-btn" data-ds="circle" title="Círculo Concêntrico"><canvas width="40" height="40"></canvas></button>
-      <button class="ds-btn" data-ds="xor" title="Quadrantes XOR"><canvas width="40" height="40"></canvas></button>
-      <button class="ds-btn active" data-ds="spiral" title="Espiral Dupla"><canvas width="40" height="40"></canvas></button>
-      <button class="ds-btn" data-ds="moons" title="Duas Luas"><canvas width="40" height="40"></canvas></button>
-      <button class="ds-btn" data-ds="stripes" title="Faixas Horizontais"><canvas width="40" height="40"></canvas></button>
-      <button class="ds-btn" data-ds="rings" title="Anéis Múltiplos"><canvas width="40" height="40"></canvas></button>
+<div class="gb">
+  <p class="rotulo">Conjunto de dados para classificar:</p>
+  <div class="datasets" id="datasets" role="group" aria-label="Conjunto de dados"></div>
+
+  <div class="principal">
+    <div>
+      <p class="titulo-painel">Predição:</p>
+      <canvas id="predicao" width="230" height="230" aria-label="Predição do ensemble sobre o plano"></canvas>
+      <div class="seta">↑</div>
+      <p class="legenda-pred" id="legenda-pred">predições do GB (todas as árvores)</p>
+      <div class="perdas"><span class="treino" id="perda-treino">train loss: -</span><span id="perda-teste">test loss: -</span></div>
+      <canvas id="curva" width="230" height="40" aria-label="Perda por número de árvores"></canvas>
+    </div>
+    <div>
+      <p class="titulo-painel" id="titulo-arvores">Funções de decisão das primeiras árvores</p>
+      <div class="arvores" id="arvores"></div>
     </div>
   </div>
 
-  <div class="gb-main">
-    <div class="pred-col">
-      <div class="col-heading">Predição do Ensemble</div>
-      <canvas id="main-canvas" width="280" height="280"></canvas>
-      <div class="pred-caption" id="pred-caption">&uarr; predições de GB (todas as 30 árvores)</div>
-      <div class="loss-row">
-        <span class="loss-train" id="lbl-train-loss">train loss: 0.000</span>
-        <span class="loss-test" id="lbl-test-loss">test loss: 0.000</span>
-      </div>
-      <canvas id="loss-canvas" width="280" height="44"></canvas>
+  <div class="controles">
+    <div class="controle"><div id="r-prof">tree depth: 3</div><input id="prof" type="range" min="1" max="8" step="1" value="3"></div>
+    <div class="controle"><div id="r-lr">learning rate: 0.10</div><input id="lr" type="range" min="0" max="100" step="1" value="50"></div>
+    <div class="controle"><div id="r-rot">rotate dataset: 0°</div><input id="rot" type="range" min="0" max="90" step="1" value="0"></div>
+    <div class="opcoes">
+      <label><input type="checkbox" id="rot-arvores"> rotate trees</label>
+      <label><input type="checkbox" id="gradientes" checked> show gradients on hover</label>
+      <label><input type="checkbox" id="newton"> use Newton-Raphson update</label>
     </div>
-
-    <div class="trees-col">
-      <div class="col-heading">Funções de decisão das primeiras 30 árvores (clique ou passe o cursor)</div>
-      <div class="trees-grid" id="trees-grid"></div>
-    </div>
+    <div class="controle"><div id="r-sub">subsample: 100%</div><input id="sub" type="range" min="10" max="100" step="5" value="100"></div>
+    <div class="controle"><div id="r-n">trees: 50</div><input id="n" type="range" min="1" max="200" step="1" value="50"></div>
   </div>
-
-  <div class="controls-panel">
-    <div class="slider-group">
-      <label><span>tree depth:</span><strong id="val-depth">3</strong></label>
-      <input type="range" id="in-depth" min="1" max="5" value="3">
-    </div>
-    <div class="slider-group">
-      <label><span>learning rate:</span><strong id="val-lr">0.15</strong></label>
-      <input type="range" id="in-lr" min="0.05" max="0.60" step="0.05" value="0.15">
-    </div>
-    <div class="slider-group">
-      <label><span>rotate dataset:</span><strong id="val-rot">0&deg;</strong></label>
-      <input type="range" id="in-rot" min="0" max="180" step="15" value="0">
-    </div>
-    <div class="slider-group">
-      <label><span>subsample:</span><strong id="val-sub">100%</strong></label>
-      <input type="range" id="in-sub" min="40" max="100" step="10" value="100">
-    </div>
-    <div class="slider-group">
-      <label><span># trees:</span><strong id="val-ntrees">30</strong></label>
-      <input type="range" id="in-ntrees" min="5" max="30" step="1" value="30">
-    </div>
-    <div class="checks-group">
-      <label><input type="checkbox" id="chk-rot-trees"> rotate trees (oblique splits)</label>
-      <label><input type="checkbox" id="chk-grad" checked> show gradients on hover</label>
-      <label><input type="checkbox" id="chk-newton"> use Newton-Raphson update</label>
-    </div>
-  </div>
+  <p class="fonte">Adaptado de Rogozhnikov (2016), <a href="https://arogozhnikov.github.io/2016/07/05/gradient_boosting_playground.html" target="_blank" rel="noopener">Gradient Boosting Interactive Playground</a>.</p>
 </div>
 
 <script>
 (function(){
-  const GRID = 28;
-  let state = {
-    ds: 'spiral',
-    depth: 3,
-    lr: 0.15,
-    rotDeg: 0,
-    subsample: 1.0,
-    nTrees: 30,
-    rotateTrees: false,
-    showGrad: true,
-    useNewton: false,
-    hoverTree: -1
-  };
-
-  let trainData = [];
-  let testData = [];
-  let ensemble = [];
-  let trainLossHist = [];
-  let testLossHist = [];
-
-  /* Gerador pseudo-aleatorio deterministico (Mulberry32) */
-  function makeRng(seed){
-    let a = seed >>> 0;
+  "use strict";
+  // Gerador pseudoaleatorio deterministico (mulberry32), para resultados reproduziveis
+  function rng(semente){
+    let a = semente >>> 0;
     return function(){
-      a |= 0; a = a + 0x6D2B79F5 | 0;
-      let t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
+  function normal(r){ return Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r()); }
 
-  function rotatePt(x, y, rad){
-    const c = Math.cos(rad), s = Math.sin(rad);
-    return [x * c - y * s, x * s + y * c];
-  }
-
-  function generateDataset(type, rotDeg){
-    const rng = makeRng(42);
-    const rad = rotDeg * Math.PI / 180;
+  // Conjuntos de dados no quadrado [-1, 1]^2, com rotulos 0 (azul) e 1 (laranja)
+  const GERADORES = [
+    function(r){ const y = r() < .5 ? 1 : 0; const c = y ? [.3, .25] : [-.3, -.2]; return [c[0] + .38 * normal(r), c[1] + .38 * normal(r), y]; },
+    function(r){ const x = 2 * r() - 1, z = 2 * r() - 1; return [x, z, (x * z > 0) ? 1 : 0]; },
+    function(r){ const y = r() < .5 ? 1 : 0; const t = 2.4 * Math.PI * r() + .4; const rr = t / (2.9 * Math.PI); const a = t + (y ? Math.PI : 0); return [rr * Math.cos(a) + .05 * normal(r), rr * Math.sin(a) + .05 * normal(r), y]; },
+    function(r){ const x = 2 * r() - 1, z = 2 * r() - 1; return [x, z, (x * x + z * z < .42) ? 1 : 0]; },
+    function(r){ const x = 2 * r() - 1, z = 2 * r() - 1; return [x, z, (Math.floor((x + z + 2) * 2.2) % 2 === 0) ? 1 : 0]; },
+    function(r){ const x = 2 * r() - 1, z = 2 * r() - 1; const d = Math.sqrt(x * x + z * z); return [x, z, (Math.floor(d * 4.5) % 2 === 0) ? 1 : 0]; }
+  ];
+  const N = 300;
+  function gerar(i, semente){
+    const r = rng(semente);
     const pts = [];
-    const total = 260;
-    for(let i = 0; i < total; i++){
-      let x = 0, y = 0, label = 0;
-      if(type === 'circle'){
-        const r = rng() * 0.95;
-        const th = rng() * Math.PI * 2;
-        x = r * Math.cos(th);
-        y = r * Math.sin(th);
-        label = (r < 0.52) ? 1 : -1;
-      }else if(type === 'xor'){
-        x = (rng() * 1.8) - 0.9;
-        y = (rng() * 1.8) - 0.9;
-        label = ((x > 0 && y > 0) || (x < 0 && y < 0)) ? 1 : -1;
-      }else if(type === 'spiral'){
-        const cls = (i % 2 === 0) ? 1 : -1;
-        const idx = Math.floor(i / 2) / (total / 2);
-        const r = idx * 0.88 + 0.05;
-        const th = idx * 3.1 * Math.PI + (cls === 1 ? 0 : Math.PI) + (rng() - 0.5) * 0.28;
-        x = r * Math.cos(th);
-        y = r * Math.sin(th);
-        label = cls;
-      }else if(type === 'moons'){
-        const cls = (i % 2 === 0) ? 1 : -1;
-        const th = rng() * Math.PI;
-        if(cls === 1){
-          x = Math.cos(th) * 0.65 - 0.25 + (rng() - 0.5) * 0.16;
-          y = Math.sin(th) * 0.65 - 0.1 + (rng() - 0.5) * 0.16;
-        }else{
-          x = 1 - Math.cos(th) * 0.65 - 0.4 + (rng() - 0.5) * 0.16;
-          y = 0.25 - Math.sin(th) * 0.65 + (rng() - 0.5) * 0.16;
-        }
-        label = cls;
-      }else if(type === 'stripes'){
-        x = (rng() * 1.8) - 0.9;
-        y = (rng() * 1.8) - 0.9;
-        label = (Math.sin(y * 7.5) > 0) ? 1 : -1;
-      }else{
-        const r = rng() * 0.95;
-        const th = rng() * Math.PI * 2;
-        x = r * Math.cos(th);
-        y = r * Math.sin(th);
-        label = (r < 0.32 || (r > 0.58 && r < 0.82)) ? 1 : -1;
-      }
-      const [rx, ry] = rotatePt(x, y, rad);
-      pts.push({ x: rx, y: ry, yTrue: label, f: 0, grad: 0 });
+    while(pts.length < N){
+      const p = GERADORES[i](r);
+      if(Math.abs(p[0]) <= 1 && Math.abs(p[1]) <= 1) pts.push(p);
     }
-    trainData = pts.slice(0, 180);
-    testData = pts.slice(180);
+    // Ruido de rotulo leve, para que o overfitting fique visivel na perda de teste
+    pts.forEach(function(p){ if(r() < .04) p[2] = 1 - p[2]; });
+    return pts;
   }
 
-  /* Ajuste recursivo de arvore CART sobre pseudo-residuos */
-  function fitTree(indices, pts, depth, maxDepth, angleRad, useNewton){
-    let sumG = 0, sumH = 0;
-    for(let idx of indices){
-      const p = pts[idx];
-      sumG += p.grad;
-      sumH += useNewton ? Math.max(0.05, p.hess) : 1.0;
+  // Estado
+  const estado = { ds: 2, prof: 3, lr: .1, rot: 0, rotArvores: false, gradientes: true, newton: false, sub: 1, n: 50 };
+  let dados = null, modelo = null;
+
+  // Arvore de regressao por reducao do erro quadratico; folhas pelo passo de gradiente
+  // (media dos pseudo-residuos) ou pelo passo de Newton-Raphson (soma g / soma h)
+  function ajustarArvore(X, alvo, hess, idx, prof, newton){
+    const minFolha = 3;
+    function folha(ids){
+      let sg = 0, sh = 0;
+      ids.forEach(function(k){ sg += alvo[k]; sh += hess[k]; });
+      return { folha: true, valor: newton ? sg / (sh + 1e-6) : sg / Math.max(ids.length, 1) };
     }
-    const leafVal = indices.length > 0 ? (sumG / sumH) : 0;
-    if(depth >= maxDepth || indices.length < 4){
-      return { leaf: true, val: leafVal };
-    }
-    let bestGain = 1e-6;
-    let bestSplit = null;
-    const angles = angleRad !== 0 ? [0, Math.PI / 2, angleRad, angleRad + Math.PI / 2] : [0, Math.PI / 2];
-    for(let ang of angles){
-      const ca = Math.cos(ang), sa = Math.sin(ang);
-      const proj = indices.map(i => ({ i, v: pts[i].x * ca + pts[i].y * sa }));
-      proj.sort((a, b) => a.v - b.v);
-      let gL = 0, hL = 0;
-      for(let s = 1; s < proj.length - 1; s++){
-        const p = pts[proj[s - 1].i];
-        gL += p.grad;
-        hL += useNewton ? Math.max(0.05, p.hess) : 1.0;
-        if(proj[s].v - proj[s - 1].v < 1e-5) continue;
-        const gR = sumG - gL;
-        const hR = sumH - hL;
-        const gain = (gL * gL) / hL + (gR * gR) / hR - (sumG * sumG) / sumH;
-        if(gain > bestGain){
-          bestGain = gain;
-          bestSplit = {
-            ca, sa,
-            thr: 0.5 * (proj[s - 1].v + proj[s].v),
-            leftIdx: proj.slice(0, s).map(o => o.i),
-            rightIdx: proj.slice(s).map(o => o.i)
-          };
+    function construir(ids, d){
+      if(d >= prof || ids.length < 2 * minFolha) return folha(ids);
+      let melhor = null;
+      for(let f = 0; f < 2; f++){
+        const ord = ids.slice().sort(function(a, b){ return X[a][f] - X[b][f]; });
+        let total = 0; ord.forEach(function(k){ total += alvo[k]; });
+        let esq = 0;
+        for(let j = 0; j < ord.length - 1; j++){
+          esq += alvo[ord[j]];
+          const ne = j + 1, nd = ord.length - ne;
+          if(ne < minFolha || nd < minFolha) continue;
+          if(X[ord[j]][f] === X[ord[j + 1]][f]) continue;
+          const ganho = esq * esq / ne + (total - esq) * (total - esq) / nd;
+          if(!melhor || ganho > melhor.ganho){
+            melhor = { ganho: ganho, f: f, limiar: (X[ord[j]][f] + X[ord[j + 1]][f]) / 2 };
+          }
         }
       }
+      if(!melhor) return folha(ids);
+      const e = ids.filter(function(k){ return X[k][melhor.f] <= melhor.limiar; });
+      const dd = ids.filter(function(k){ return X[k][melhor.f] > melhor.limiar; });
+      return { folha: false, f: melhor.f, limiar: melhor.limiar, esq: construir(e, d + 1), dir: construir(dd, d + 1) };
     }
-    if(!bestSplit){
-      return { leaf: true, val: leafVal };
-    }
-    return {
-      leaf: false,
-      ca: bestSplit.ca,
-      sa: bestSplit.sa,
-      thr: bestSplit.thr,
-      left: fitTree(bestSplit.leftIdx, pts, depth + 1, maxDepth, angleRad, useNewton),
-      right: fitTree(bestSplit.rightIdx, pts, depth + 1, maxDepth, angleRad, useNewton)
-    };
+    return construir(idx, 0);
+  }
+  function avaliar(no, x, z){
+    while(!no.folha){ no = ((no.f === 0 ? x : z) <= no.limiar) ? no.esq : no.dir; }
+    return no.valor;
+  }
+  function girar(p, ang){
+    const c = Math.cos(ang), s = Math.sin(ang);
+    return [c * p[0] - s * p[1], s * p[0] + c * p[1]];
   }
 
-  function evalTree(node, x, y){
-    if(node.leaf) return node.val;
-    const v = x * node.ca + y * node.sa;
-    return (v <= node.thr) ? evalTree(node.left, x, y) : evalTree(node.right, x, y);
-  }
+  // Grade de avaliacao para os mapas
+  const G = 46;
+  const grade = [];
+  for(let i = 0; i < G; i++) for(let j = 0; j < G; j++) grade.push([-1 + 2 * (j + .5) / G, 1 - 2 * (i + .5) / G]);
 
-  function logLoss(pts){
+  function sigmoide(v){ return 1 / (1 + Math.exp(-v)); }
+  function logloss(F, pts){
     let s = 0;
-    for(let p of pts){
-      const z = Math.max(-18, Math.min(18, p.f));
-      s += Math.log(1 + Math.exp(-p.yTrue * z));
-    }
+    pts.forEach(function(p, k){ const q = Math.min(Math.max(sigmoide(F[k]), 1e-9), 1 - 1e-9); s -= p[2] ? Math.log(q) : Math.log(1 - q); });
     return s / pts.length;
   }
 
-  function trainBoosting(){
-    generateDataset(state.ds, state.rotDeg);
-    const rng = makeRng(1337);
-    ensemble = [];
-    trainLossHist = [];
-    testLossHist = [];
-    for(let p of trainData) p.f = 0;
-    for(let p of testData) p.f = 0;
-
-    for(let m = 0; m < 30; m++){
-      for(let p of trainData){
-        const prob = 1 / (1 + Math.exp(-p.f));
-        const y01 = (p.yTrue + 1) * 0.5;
-        p.grad = y01 - prob;
-        p.hess = prob * (1 - prob);
-      }
-      const subIdx = [];
-      for(let i = 0; i < trainData.length; i++){
-        if(rng() <= state.subsample) subIdx.push(i);
-      }
-      const ang = state.rotateTrees ? (m * 0.41) : 0;
-      const tree = fitTree(subIdx, trainData, 0, state.depth, ang, state.useNewton);
-      ensemble.push(tree);
-      if(m < state.nTrees){
-        for(let p of trainData) p.f += state.lr * evalTree(tree, p.x, p.y);
-        for(let p of testData) p.f += state.lr * evalTree(tree, p.x, p.y);
-        trainLossHist.push(logLoss(trainData));
-        testLossHist.push(logLoss(testData));
-      }
+  function treinar(){
+    const ang = estado.rot * Math.PI / 180;
+    const treino = dados.treino.map(function(p){ const q = girar(p, ang); return [q[0], q[1], p[2]]; });
+    const teste = dados.teste.map(function(p){ const q = girar(p, ang); return [q[0], q[1], p[2]]; });
+    const r = rng(7 + estado.ds);
+    const media = treino.reduce(function(s, p){ return s + p[2]; }, 0) / treino.length;
+    const F0 = Math.log(media / (1 - media));
+    const Ftr = new Float64Array(treino.length).fill(F0);
+    const Fte = new Float64Array(teste.length).fill(F0);
+    const Fgr = new Float64Array(grade.length).fill(F0);
+    const arvores = [], perdas = [];
+    for(let t = 0; t < estado.n; t++){
+      // Pseudo-residuos y - p (gradiente negativo da log loss) e hessianas p(1 - p)
+      const alvo = new Float64Array(treino.length), hess = new Float64Array(treino.length);
+      treino.forEach(function(p, k){ const q = sigmoide(Ftr[k]); alvo[k] = p[2] - q; hess[k] = q * (1 - q); });
+      const angArv = estado.rotArvores ? r() * Math.PI : 0;
+      const Xr = treino.map(function(p){ return girar(p, angArv); });
+      const idx = [];
+      for(let k = 0; k < treino.length; k++) if(estado.sub >= 1 || r() < estado.sub) idx.push(k);
+      const arvore = ajustarArvore(Xr, alvo, hess, idx, estado.prof, estado.newton);
+      const valorGrade = new Float32Array(grade.length);
+      grade.forEach(function(g, k){ const q = girar(g, angArv); valorGrade[k] = avaliar(arvore, q[0], q[1]); Fgr[k] += estado.lr * valorGrade[k]; });
+      Xr.forEach(function(q, k){ Ftr[k] += estado.lr * avaliar(arvore, q[0], q[1]); });
+      teste.forEach(function(p, k){ const q = girar(p, angArv); Fte[k] += estado.lr * avaliar(arvore, q[0], q[1]); });
+      if(t < 30) arvores.push({ valorGrade: valorGrade, residuos: alvo.slice() });
+      perdas.push([logloss(Ftr, treino), logloss(Fte, teste)]);
     }
+    modelo = { treino: treino, Fgr: Fgr, arvores: arvores, perdas: perdas };
   }
 
-  /* Mapeamento de cor divergente laranja (-1) <-> neutro <-> azul (+1) */
-  function scoreToColor(val){
-    const t = Math.max(-1, Math.min(1, Math.tanh(val)));
-    if(t >= 0){
-      const r = Math.round(32 + (78 - 32) * t);
-      const g = Math.round(36 + (175 - 36) * t);
-      const b = Math.round(44 + (225 - 44) * t);
-      return `rgb(${r},${g},${b})`;
-    }else{
-      const u = -t;
-      const r = Math.round(32 + (235 - 32) * u);
-      const g = Math.round(36 + (152 - 36) * u);
-      const b = Math.round(44 + (78 - 44) * u);
-      return `rgb(${r},${g},${b})`;
-    }
+  // Cores: azul para a classe 0, laranja para a classe 1, branco no meio
+  const AZUL = [43, 131, 186], LARANJA = [243, 156, 52];
+  function mistura(v){
+    // v em [-1, 1]: -1 azul, 1 laranja
+    const a = Math.min(Math.abs(v), 1) * .75, c = v < 0 ? AZUL : LARANJA;
+    return [255 + (c[0] - 255) * a, 255 + (c[1] - 255) * a, 255 + (c[2] - 255) * a];
   }
-
-  function renderHeatmap(canvas, evalFn){
-    const ctx = canvas.getContext('2d');
-    const w = canvas.width, h = canvas.height;
-    const cw = w / GRID, ch = h / GRID;
-    for(let gy = 0; gy < GRID; gy++){
-      for(let gx = 0; gx < GRID; gx++){
-        const x = ((gx + 0.5) / GRID) * 2 - 1;
-        const y = 1 - ((gy + 0.5) / GRID) * 2;
-        ctx.fillStyle = scoreToColor(evalFn(x, y));
-        ctx.fillRect(gx * cw, gy * ch, Math.ceil(cw), Math.ceil(ch));
-      }
+  function pintarMapa(canvas, valores, escala){
+    const ctx = canvas.getContext("2d");
+    const img = ctx.createImageData(G, G);
+    for(let k = 0; k < valores.length; k++){
+      const c = mistura(valores[k] / escala);
+      img.data[4 * k] = c[0]; img.data[4 * k + 1] = c[1]; img.data[4 * k + 2] = c[2]; img.data[4 * k + 3] = 255;
     }
+    const tmp = document.createElement("canvas"); tmp.width = G; tmp.height = G;
+    tmp.getContext("2d").putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(tmp, 0, 0, canvas.width, canvas.height);
   }
-
-  function drawPoints(ctx, w, h, pts, showGrads){
-    for(let p of pts){
-      const px = ((p.x + 1) * 0.5) * w;
-      const py = ((1 - p.y) * 0.5) * h;
-      if(showGrads){
-        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(px, py - p.grad * 18);
-        ctx.stroke();
-      }
-      ctx.beginPath();
-      ctx.arc(px, py, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = p.yTrue > 0 ? '#0284c7' : '#f59e0b';
+  function pintarPontos(canvas, pts, raios){
+    const ctx = canvas.getContext("2d"), w = canvas.width;
+    pts.forEach(function(p, k){
+      const x = (p[0] + 1) / 2 * w, y = (1 - p[1]) / 2 * w;
+      ctx.beginPath(); ctx.arc(x, y, raios ? raios[k] : 2.6, 0, 2 * Math.PI);
+      ctx.fillStyle = p[2] ? "rgb(243,156,52)" : "rgb(43,131,186)";
       ctx.fill();
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-    }
-  }
-
-  function renderAll(){
-    const mainC = document.getElementById('main-canvas');
-    const limit = state.hoverTree >= 0 ? (state.hoverTree + 1) : state.nTrees;
-    renderHeatmap(mainC, (x, y) => {
-      let s = 0;
-      for(let m = 0; m < limit; m++) s += state.lr * evalTree(ensemble[m], x, y);
-      return s;
     });
-    const mCtx = mainC.getContext('2d');
-    drawPoints(mCtx, mainC.width, mainC.height, trainData, state.hoverTree >= 0 && state.showGrad);
-
-    document.getElementById('pred-caption').innerHTML =
-      state.hoverTree >= 0
-        ? `&uarr; soma acumulada até a árvore #${state.hoverTree + 1}`
-        : `&uarr; predições de GB (todas as ${state.nTrees} árvores)`;
-
-    const trL = trainLossHist[trainLossHist.length - 1] || 0;
-    const teL = testLossHist[testLossHist.length - 1] || 0;
-    document.getElementById('lbl-train-loss').textContent = `train loss: ${trL.toFixed(3)}`;
-    document.getElementById('lbl-test-loss').textContent = `test loss: ${teL.toFixed(3)}`;
-
-    /* Curva de perda */
-    const lC = document.getElementById('loss-canvas');
-    const lCtx = lC.getContext('2d');
-    lCtx.clearRect(0, 0, lC.width, lC.height);
-    if(trainLossHist.length > 1){
-      const drawCurve = (arr, col) => {
-        lCtx.strokeStyle = col;
-        lCtx.lineWidth = 1.8;
-        lCtx.beginPath();
-        arr.forEach((v, idx) => {
-          const x = (idx / (arr.length - 1)) * (lC.width - 10) + 5;
-          const y = lC.height - 6 - Math.min(1, v / 0.85) * (lC.height - 12);
-          if(idx === 0) lCtx.moveTo(x, y); else lCtx.lineTo(x, y);
-        });
-        lCtx.stroke();
-      };
-      drawCurve(trainLossHist, '#64748b');
-      drawCurve(testLossHist, '#4ec9b0');
-    }
-
-    /* Grade das 30 arvores individuais */
-    const gridEl = document.getElementById('trees-grid');
-    gridEl.innerHTML = '';
-    for(let m = 0; m < 30; m++){
-      const cell = document.createElement('div');
-      cell.className = 'tree-cell';
-      const box = document.createElement('div');
-      box.className = 'tree-box' + (state.hoverTree === m ? ' selected' : '');
-      box.style.opacity = m < state.nTrees ? '1' : '0.32';
-      const c = document.createElement('canvas');
-      c.width = 56; c.height = 56;
-      renderHeatmap(c, (x, y) => evalTree(ensemble[m], x, y) * 2.2);
-      box.appendChild(c);
-      box.onmouseenter = () => { state.hoverTree = m; renderAll(); };
-      box.onmouseleave = () => { state.hoverTree = -1; renderAll(); };
-      cell.appendChild(box);
-      if(m < 29){
-        const plus = document.createElement('span');
-        plus.className = 'plus-sign';
-        plus.textContent = '+';
-        cell.appendChild(plus);
-      }
-      gridEl.appendChild(cell);
-    }
-    notifyResize();
   }
 
-  /* Miniaturas dos datasets */
-  document.querySelectorAll('.ds-btn').forEach(btn => {
-    const type = btn.dataset.ds;
-    const c = btn.querySelector('canvas');
-    generateDataset(type, 0);
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#14161c';
-    ctx.fillRect(0, 0, 40, 40);
-    for(let p of trainData.slice(0, 90)){
-      ctx.fillStyle = p.yTrue > 0 ? '#38bdf8' : '#fbbf24';
-      ctx.fillRect(((p.x + 1) * 0.5) * 36 + 2, ((1 - p.y) * 0.5) * 36 + 2, 2, 2);
-    }
-    btn.onclick = () => {
-      document.querySelectorAll('.ds-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.ds = type;
-      trainBoosting();
-      renderAll();
-    };
+  const cvPred = document.getElementById("predicao");
+  const cvCurva = document.getElementById("curva");
+  const caixaArvores = document.getElementById("arvores");
+
+  function desenharPredicao(){
+    const probs = Array.from(modelo.Fgr, function(v){ return 2 * sigmoide(v) - 1; });
+    pintarMapa(cvPred, probs, 1);
+    pintarPontos(cvPred, modelo.treino);
+    document.getElementById("legenda-pred").textContent = "predições do GB (todas as " + estado.n + " árvores)";
+  }
+  function desenharGradientes(k){
+    const a = modelo.arvores[k];
+    let escala = 1e-9; a.valorGrade.forEach(function(v){ escala = Math.max(escala, Math.abs(v)); });
+    pintarMapa(cvPred, a.valorGrade, escala);
+    const raios = Array.from(a.residuos, function(g){ return 1 + 5 * Math.abs(g); });
+    pintarPontos(cvPred, modelo.treino, raios);
+    document.getElementById("legenda-pred").textContent = "árvore " + (k + 1) + ": tamanho do ponto = |gradiente|";
+  }
+  function desenharArvores(){
+    caixaArvores.innerHTML = "";
+    let escala = 1e-9;
+    modelo.arvores.forEach(function(a){ a.valorGrade.forEach(function(v){ escala = Math.max(escala, Math.abs(v)); }); });
+    document.getElementById("titulo-arvores").textContent = "Funções de decisão das primeiras " + modelo.arvores.length + " árvores";
+    modelo.arvores.forEach(function(a, k){
+      const item = document.createElement("div"); item.className = "arvore";
+      const cv = document.createElement("canvas"); cv.width = 46; cv.height = 46;
+      cv.title = "Árvore " + (k + 1);
+      pintarMapa(cv, a.valorGrade, escala);
+      cv.addEventListener("mouseenter", function(){ if(estado.gradientes) desenharGradientes(k); });
+      cv.addEventListener("mouseleave", desenharPredicao);
+      item.appendChild(cv);
+      const mais = document.createElement("span"); mais.className = "mais"; mais.textContent = "+";
+      item.appendChild(mais);
+      caixaArvores.appendChild(item);
+    });
+  }
+  function desenharCurva(){
+    const ctx = cvCurva.getContext("2d"), w = cvCurva.width, h = cvCurva.height;
+    ctx.clearRect(0, 0, w, h);
+    const p = modelo.perdas; if(!p.length) return;
+    let mx = 0, mn = Infinity;
+    p.forEach(function(v){ mx = Math.max(mx, v[0], v[1]); mn = Math.min(mn, v[0], v[1]); });
+    if(mx - mn < 1e-6) mx = mn + 1e-6;
+    [[0, "#9ca3af"], [1, "#111827"]].forEach(function(s){
+      ctx.beginPath(); ctx.strokeStyle = s[1]; ctx.lineWidth = 1.4;
+      p.forEach(function(v, i){
+        const x = p.length === 1 ? w / 2 : i / (p.length - 1) * (w - 2) + 1;
+        const y = 3 + (1 - (v[s[0]] - mn) / (mx - mn)) * (h - 6);
+        if(i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      });
+      ctx.stroke();
+    });
+    const ult = p[p.length - 1];
+    document.getElementById("perda-treino").textContent = "train loss: " + ult[0].toFixed(3);
+    document.getElementById("perda-teste").textContent = "test loss: " + ult[1].toFixed(3);
+  }
+
+  // Miniaturas dos conjuntos de dados
+  const caixaDs = document.getElementById("datasets");
+  GERADORES.forEach(function(_, i){
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Conjunto " + (i + 1));
+    const cv = document.createElement("canvas"); cv.width = 76; cv.height = 76;
+    pintarPontos(cv, gerar(i, 101 + i).slice(0, 220), Array(220).fill(2.2));
+    b.appendChild(cv);
+    b.addEventListener("click", function(){ estado.ds = i; marcarDs(); recalcular(); });
+    caixaDs.appendChild(b);
   });
+  function marcarDs(){ Array.from(caixaDs.children).forEach(function(b, i){ b.classList.toggle("ativo", i === estado.ds); }); }
 
-  function bindSlider(id, valId, key, fmt, retrain){
+  // Controles
+  function lrDe(v){ return Math.pow(10, -2 + 2 * v / 100); }
+  function ligar(id, campo, conv, rotulo){
     const el = document.getElementById(id);
-    el.oninput = () => {
-      state[key] = parseFloat(el.value);
-      document.getElementById(valId).textContent = fmt(state[key]);
-      if(retrain) trainBoosting();
-      renderAll();
-    };
+    el.addEventListener("input", function(){ estado[campo] = conv(el.value); atualizarRotulos(); agendar(); });
   }
-  bindSlider('in-depth', 'val-depth', 'depth', v => v, true);
-  bindSlider('in-lr', 'val-lr', 'lr', v => v.toFixed(2), true);
-  bindSlider('in-rot', 'val-rot', 'rotDeg', v => v + '°', true);
-  bindSlider('in-sub', 'val-sub', 'subsample', v => v + '%', true);
-  bindSlider('in-ntrees', 'val-ntrees', 'nTrees', v => v, true);
-  document.getElementById('in-sub').oninput = function(){
-    state.subsample = parseFloat(this.value) / 100;
-    document.getElementById('val-sub').textContent = this.value + '%';
-    trainBoosting(); renderAll();
-  };
-  document.getElementById('chk-rot-trees').onchange = function(){ state.rotateTrees = this.checked; trainBoosting(); renderAll(); };
-  document.getElementById('chk-grad').onchange = function(){ state.showGrad = this.checked; renderAll(); };
-  document.getElementById('chk-newton').onchange = function(){ state.useNewton = this.checked; trainBoosting(); renderAll(); };
-
-  function notifyResize(){
-    try{
-      if(window.parent && window.parent !== window){
-        window.parent.postMessage({ type: 'pf-widget-resize', id: 'gb-playground', height: document.documentElement.scrollHeight }, '*');
-      }
-    }catch(e){}
+  function atualizarRotulos(){
+    document.getElementById("r-prof").textContent = "tree depth: " + estado.prof;
+    document.getElementById("r-lr").textContent = "learning rate: " + estado.lr.toFixed(estado.lr < .1 ? 3 : 2);
+    document.getElementById("r-rot").textContent = "rotate dataset: " + estado.rot + "°";
+    document.getElementById("r-sub").textContent = "subsample: " + Math.round(estado.sub * 100) + "%";
+    document.getElementById("r-n").textContent = "trees: " + estado.n;
   }
-  window.addEventListener('load', notifyResize);
-  window.addEventListener('resize', notifyResize);
+  ligar("prof", "prof", Number);
+  ligar("lr", "lr", function(v){ return lrDe(Number(v)); });
+  ligar("rot", "rot", Number);
+  ligar("sub", "sub", function(v){ return Number(v) / 100; });
+  ligar("n", "n", Number);
+  ["rot-arvores", "newton"].forEach(function(id){
+    document.getElementById(id).addEventListener("change", function(ev){ estado[id === "newton" ? "newton" : "rotArvores"] = ev.target.checked; agendar(); });
+  });
+  document.getElementById("gradientes").addEventListener("change", function(ev){ estado.gradientes = ev.target.checked; });
 
-  trainBoosting();
-  renderAll();
+  let timer = null;
+  function agendar(){ clearTimeout(timer); timer = setTimeout(recalcular, 60); }
+  function recalcular(){
+    const todos = gerar(estado.ds, 11 + estado.ds * 13).concat(gerar(estado.ds, 911 + estado.ds * 7));
+    dados = { treino: todos.slice(0, N), teste: todos.slice(N) };
+    treinar(); desenharPredicao(); desenharArvores(); desenharCurva();
+    avisarAltura();
+  }
+  function avisarAltura(){
+    if(window.parent !== window){
+      window.parent.postMessage({ type: "pf-widget-resize", id: "gb-playground", height: document.documentElement.scrollHeight }, "*");
+    }
+  }
+  window.addEventListener("resize", avisarAltura);
+  marcarDs(); atualizarRotulos(); recalcular();
 })();
 </script>
 </body>

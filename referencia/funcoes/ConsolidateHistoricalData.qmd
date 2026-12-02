@@ -1,7 +1,8 @@
 ---
-title: "ConsolidateHistoricalData"
 subtitle: "Consolidar Target e Features em Dados Históricos"
 ---
+
+# ConsolidateHistoricalData {.unnumbered}
 
 ## Uso
 
@@ -96,4 +97,4 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `ConsolidateHistoricalData.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConsolidateHistoricalData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

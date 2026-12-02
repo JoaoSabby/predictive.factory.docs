@@ -2,6 +2,12 @@
 ```{=html}
 <iframe id="frame-sampling-strategy" class="pf-frame" src="../widgets/sampling_strategy.html" title="Sampling strategy" loading="lazy"></iframe>
 ```
+
+::: {.pf-guia-interativo}
+**Como usar.** Informe a data de referência, o prediction horizon, a landmark window e a summary window e clique em *Calcular*.
+
+**Como interpretar.** A linha do tempo mostra o período de histórico, o período das agregações e o período em que o evento é observado; as datas calculadas são as mesmas usadas como bind variables nas lineages.
+:::
 :::
 
 ::: {.content-visible when-format="pdf"}

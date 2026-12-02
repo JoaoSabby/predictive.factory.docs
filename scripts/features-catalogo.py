@@ -76,6 +76,11 @@ def dominio(coluna, tipos, checks):
     lista = re.search(r"IN \((.*)\)", condicao)
     if lista:
         itens = [i.strip() for i in lista.group(1).split(",")]
+        # Listas longas viram codigos separados por virgula e espaco, que quebram a linha
+        # naturalmente; um conjunto em notacao matematica nao quebra e estoura a tabela
+        if len(itens) > 4:
+            codigos = ", ".join("`" + i.strip("'") + "`" for i in itens)
+            return f"{len(itens)} categorias: {codigos}"
         itens = [r"\texttt{" + i.strip("'").replace("_", r"\_") + "}" if i.startswith("'") else i for i in itens]
         return "$\\{" + ", ".join(itens) + "\\}$"
     faixa = re.search(r"BETWEEN (-?[\d.]+) AND (-?[\d.]+)", condicao)

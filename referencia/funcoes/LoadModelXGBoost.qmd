@@ -1,7 +1,8 @@
 ---
-title: "LoadModelXGBoost"
 subtitle: "Carregar o Modelo XGBoost do Arquivo Compactado"
 ---
+
+# LoadModelXGBoost {.unnumbered}
 
 ## Uso
 
@@ -72,4 +73,4 @@ XGBoost. Introduction to Model IO.
 
 ---
 
-*Gerado a partir de `LoadModelXGBoost.R` em 01/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

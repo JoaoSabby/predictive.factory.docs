@@ -46,20 +46,22 @@ papel, em qualquer execução, servidor ou versão de pacote. Em cada classe, os
 10% por $h$ formam o [holdout]{.gl} (`TEST`); entre os demais, 20% formam a porção de
 [early stopping]{.gl} (`VALID`) e o restante a porção de ajuste (`TRAIN`); `FOLD_ID`
 recebe $((r - 1) \bmod 5) + 1$, em que $r$ é a posição entre os não holdout. A
-@fig-split mostra as proporções.
+@fig-split mostra a hierarquia da divisão. Os nomes `holdoutSet`, `modelSet`, `trainSet` e
+`validSet` designam os subconjuntos; na tabela, o papel de cada cliente é a coluna
+`SPLIT_ROLE`.
 
 ```{mermaid}
 %%| eval: true
 %%| echo: false
 %%| label: fig-split
-%%| fig-cap: "Divisão da amostra em im.SPLIT_SET (proporções sobre o total)"
-sankey-beta
-DATA_MODEL,TEST holdout,10
-DATA_MODEL,Nao holdout,90
-Nao holdout,TRAIN ajuste,72
-Nao holdout,VALID early stopping,18
-TRAIN ajuste,Folds 1 a 5,72
-VALID early stopping,Folds 1 a 5,18
+%%| fig-cap: "Divisão da amostra em im.SPLIT_SET, da historicalData aos folds (proporções sobre o total)"
+flowchart TD
+  H["historicalData<br/>clientes da learning task · 100%"] --> HO["holdoutSet<br/>SPLIT_ROLE = TEST · 10%"]
+  H --> M["modelSet<br/>não holdout · 90%"]
+  M --> T["trainSet<br/>SPLIT_ROLE = TRAIN · 72%"]
+  M --> V["validSet<br/>SPLIT_ROLE = VALID · 18%"]
+  T --> F["FOLD_ID 1 a 5<br/>cíclico pela posição"]
+  V --> F
 ```
 
 : Uso de cada porção {#tbl-split tbl-colwidths="[16,84]"}

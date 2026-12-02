@@ -1,0 +1,40 @@
+# Publica no GitHub Pages o livro ja gerado na pasta _book.
+# Nao renderiza o Quarto: a pasta _book e gerada localmente (build.R e buildPdf.R)
+# e enviada ao repositorio. A publicacao ocorre a cada push no main que altere _book,
+# ou manualmente pela aba Actions.
+name: Publica o Guide no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["_book/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicacao por vez; a mais recente prevalece
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Obtem o conteudo do repositorio
+      - uses: actions/checkout@v4
+      # Prepara a configuracao do Pages
+      - uses: actions/configure-pages@v5
+      # Empacota a pasta _book como artefato do site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _book
+      # Publica o artefato no GitHub Pages
+      - id: deployment
+        uses: actions/deploy-pages@v4

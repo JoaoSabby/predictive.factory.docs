@@ -665,15 +665,15 @@
   description: 'Lógico: `TRUE` para clientes com débito automático'
 - column: VeqFreqMensalAcumulada
   lineage: RFM
-  data_type: UTINYINT
+  data_type: USMALLINT
   not_null: false
-  description: Meses acumulados com movimento
+  description: Meses acumulados com movimento; inteiro
   rule:
     type: gte
     value: 0.0
 - column: VeqFreqMensalAcumuladaCaptacao
   lineage: RFM
-  data_type: UTINYINT
+  data_type: USMALLINT
   not_null: false
   description: Meses acumulados com incidência de captação
   rule:
@@ -690,7 +690,7 @@
     value: 0.0
 - column: VeqFreqMensalAcumuladaCompraUso
   lineage: RFM
-  data_type: UTINYINT
+  data_type: USMALLINT
   not_null: false
   description: Meses acumulados com compra
   rule:
@@ -707,7 +707,7 @@
     value: 0.0
 - column: VeqFreqMensalAcumuladaCredito
   lineage: RFM
-  data_type: UTINYINT
+  data_type: USMALLINT
   not_null: false
   description: Meses acumulados com incidência de crédito
   rule:
@@ -849,13 +849,10 @@
     - F
 - column: Vf4Sureg
   lineage: HISTORICO_AGENCIA
-  data_type: USMALLINT
+  data_type: VARCHAR
   not_null: false
-  description: Código da superintendência regional (`COD_SUREG`); texto de até quatro
-    caracteres
-  rule:
-    type: gte
-    value: 0.0
+  description: Nome da superintendência regional (`NOME_SUREG`), com `_` no lugar
+    dos espaços; texto de até 60 caracteres
 - column: VfpIncidenciaCompraUso
   lineage: RFM
   data_type: BOOLEAN

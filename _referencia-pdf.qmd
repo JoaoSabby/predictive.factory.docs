@@ -4,6 +4,7 @@
 
 *Carregar as Opções da Predictive Factory no Catálogo em Memória*
 
+
 ### Uso
 
 ```r
@@ -99,6 +100,7 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 *Ler uma Opção da Predictive Factory*
 
+
 ### Uso
 
 ```r
@@ -176,6 +178,7 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 *Alterar uma Opção da Predictive Factory durante a Execução*
 
+
 ### Uso
 
 ```r
@@ -245,6 +248,7 @@ DuckDB. INSERT Statement: INSERT OR REPLACE.
 ## RunPipeline {#fn-RunPipeline .unnumbered}
 
 *Executar o Pipeline Preditivo de um Modelo Preditivo*
+
 
 ### Uso
 
@@ -427,6 +431,7 @@ crew: A Distributed Worker Launcher Framework.
 
 *Verificar a Existência do Modelo Preditivo no Registro*
 
+
 ### Uso
 
 ```r
@@ -541,6 +546,7 @@ cli: Helpers for Developing Command Line Interfaces.
 ## ConfigurePredictiveModelRun {#fn-ConfigurePredictiveModelRun .unnumbered}
 
 *Configurar a Execução do Modelo Preditivo*
+
 
 ### Uso
 
@@ -697,6 +703,7 @@ lubridate: Make Dealing with Dates a Little Easier.
 
 *Carregar a Configuração de Execução do Modelo Preditivo*
 
+
 ### Uso
 
 ```r
@@ -789,6 +796,7 @@ yaml: Methods to Convert R Data to YAML and Back.
 
 *Exibir o Banner de Inicialização do Motor Preditivo*
 
+
 ### Uso
 
 ```r
@@ -873,6 +881,7 @@ cli: Helpers for Developing Command Line Interfaces.
 
 *Criar o Grupo de Controladores de Paralelismo crew*
 
+
 ### Uso
 
 ```r
@@ -953,6 +962,7 @@ The targets R Package User Manual: Distributed computing.
 ## BuildPipeline {#fn-BuildPipeline .unnumbered}
 
 *Construir o Pipeline Completo de Modelagem Preditiva*
+
 
 ### Uso
 
@@ -1061,6 +1071,7 @@ tarchetypes: Target hooks.
 
 *Exibir Mensagem de Construção de Pipeline*
 
+
 ### Uso
 
 ```r
@@ -1139,6 +1150,7 @@ cli: Helpers for Developing Command Line Interfaces.
 ## BuildPipelineBegin {#fn-BuildPipelineBegin .unnumbered}
 
 *Construir o Pipeline de Inicialização*
+
 
 ### Uso
 
@@ -1233,6 +1245,7 @@ sessioninfo: R Session Information.
 ## BuildPipelineHistoricalData {#fn-BuildPipelineHistoricalData .unnumbered}
 
 *Construir o Pipeline de Dados Históricos para Modelagem*
+
 
 ### Uso
 
@@ -1352,6 +1365,7 @@ tarchetypes: Static branching with tar_map.
 
 *Construir o Pipeline de Modelagem Preditiva*
 
+
 ### Uso
 
 ```r
@@ -1455,6 +1469,7 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 *Construir o Pipeline de Dados para Predição*
 
+
 ### Uso
 
 ```r
@@ -1548,6 +1563,7 @@ Source Software, 6(57), 2959.
 
 *Construir o Pipeline de Predição*
 
+
 ### Uso
 
 ```r
@@ -1627,6 +1643,7 @@ Data, 6(4), 15.
 ## BuildPipelinePublication {#fn-BuildPipelinePublication .unnumbered}
 
 *Construir o Pipeline de Publicação dos Resultados*
+
 
 ### Uso
 
@@ -1733,6 +1750,7 @@ cycle processes.
 
 *Construir o Pipeline de Finalização*
 
+
 ### Uso
 
 ```r
@@ -1813,6 +1831,7 @@ The targets R Package User Manual.
 
 *Inicializar a Execução de um Node*
 
+
 ### Uso
 
 ```r
@@ -1885,6 +1904,7 @@ DBI: R Database Interface.
 ## LogNodeRun {#fn-LogNodeRun .unnumbered}
 
 *Executar um Node com Registro de Traces, Telemetria e Auditoria*
+
 
 ### Uso
 
@@ -2005,6 +2025,7 @@ autometric: Background Resource Logging.
 
 *Redirecionar a Saída do Console de um Node para Arquivo*
 
+
 ### Uso
 
 ```r
@@ -2086,6 +2107,7 @@ R Core Team. sink: Send R Output to a File.
 
 *Iniciar a Telemetria de Hardware de um Node*
 
+
 ### Uso
 
 ```r
@@ -2164,6 +2186,7 @@ autometric: Background Resource Logging.
 ## LogNodeRunAudit {#fn-LogNodeRunAudit .unnumbered}
 
 *Gravar a Linha de Auditoria da Execução de um Node*
+
 
 ### Uso
 
@@ -2301,6 +2324,7 @@ como referência para arquivos delimitados.
 
 *Finalizar a Execução de um Node*
 
+
 ### Uso
 
 ```r
@@ -2372,6 +2396,7 @@ DBI: R Database Interface.
 ## CreatePipelineLock {#fn-CreatePipelineLock .unnumbered}
 
 *Garantir a Execução Exclusiva da Predictive Factory*
+
 
 ### Uso
 
@@ -2451,6 +2476,7 @@ R Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R ba
 ## CheckExecutionContext_IM {#fn-CheckExecutionContext_IM .unnumbered}
 
 *Garantir que o DuckDB em Memória Pertence à Execução*
+
 
 ### Uso
 
@@ -2542,6 +2568,7 @@ Source Software, 6(57), 2959.
 ## CreateMemoryTables {#fn-CreateMemoryTables .unnumbered}
 
 *Criar as Tabelas ML_* da Execução no Catálogo im*
+
 
 ### Uso
 
@@ -2637,6 +2664,7 @@ Source Software, 6(57), 2959. <https://doi.org/10.21105/joss.02959>
 ## AssignIdentifiers_ML_IM {#fn-AssignIdentifiers_ML_IM .unnumbered}
 
 *Atribuir os Identificadores Definitivos às Publicações da Execução*
+
 
 ### Uso
 
@@ -2736,6 +2764,7 @@ DuckDB Foundation. Transaction Management.
 
 *Disponibilizar os Resultados da Execução no Banco Nativo do DuckDB*
 
+
 ### Uso
 
 ```r
@@ -2825,6 +2854,7 @@ DuckDB Foundation. Transaction Management.
 ## DeployOracle {#fn-DeployOracle .unnumbered}
 
 *Disponibilizar os Resultados da Execução no Oracle Database*
+
 
 ### Uso
 
@@ -2933,6 +2963,7 @@ INSERT).
 
 *Remover as Tabelas do DuckDB em Memória*
 
+
 ### Uso
 
 ```r
@@ -3002,6 +3033,7 @@ DuckDB. DROP Statement.
 ## DeleteModelRun {#fn-DeleteModelRun .unnumbered}
 
 *Excluir a Última Execução de um Contexto de Modelo*
+
 
 ### Uso
 
@@ -3111,6 +3143,7 @@ Oracle. Database SQL Language Reference 19c: DELETE.
 
 *Verificar se a Geração de Features já foi Publicada no Oracle*
 
+
 ### Uso
 
 ```r
@@ -3198,6 +3231,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 *Definir a Tabela de Clientes Válidos*
 
+
 ### Uso
 
 ```r
@@ -3241,7 +3275,8 @@ válido quando atende a todos os critérios:
 #. em `POS_KPI_CLIENTE_PF_MES`, possui `IND_ATIVO == "S"` e `IDADE` entre 0 e 120 em
    meses entre `dataFeaturesSummary` e `dataFeaturesSnapshot`;
 #. em `CLIENTE`, possui `SEXO` igual a `"F"` ou `"M"`, `DATA_NASC_FUND` posterior a
-   1905-12-31 e `DATA_OBITO` posterior a `dataFeaturesSnapshot`;
+   1905-12-31 e `DATA_OBITO` nula (cliente vivo) ou posterior a
+   `dataFeaturesSnapshot`;
 #. em `HISTORICO_CLIENTE`, possui registro no mesmo mês de referência;
 #. em `CONTA_BANRISUL` na `dataReferencia`, não aparece somente como segundo titular
    (`SEQUENCIA_CLIENTE_TIT2`) sem nenhuma conta como titular;
@@ -3255,16 +3290,16 @@ $$|M_c| = a$$
 
 em que $a$ é `summaryWindow`.
 
-::: {.callout-warning}
-<i class="fa-solid fa-triangle-exclamation"></i> **Comparações com Nulos:**
-Em SQL, a comparação `DATA_OBITO > dataFeaturesSnapshot` não é verdadeira quando
-`DATA_OBITO` é nulo. Clientes sem data de óbito preenchida só permanecem na população
-se a coluna usar uma data sentinela no lugar de nulo.
+::: {.callout-note}
+<i class="fa-solid fa-circle-info"></i> **Comparações com Nulos:**
+No Oracle, uma comparação com nulo resulta em `UNKNOWN`, e uma condição `UNKNOWN` no
+`WHERE` não retorna a linha. Por isso, o teste de óbito é
+`is.na(DATA_OBITO) | DATA_OBITO > dataFeaturesSnapshot` (traduzido para
+`DATA_OBITO IS NULL OR DATA_OBITO > ...`), que mantém os clientes sem data de óbito.
 :::
 
 Quando `featureGenerationProcessed` é `TRUE`, a função retorna o nome da tabela sem
-executar a
-consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
+executar a consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
 `dataFeaturesSnapshot` não são usados no corpo da função; os valores padrão são de
 referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
 `tabelaClientesValidosPredicao`.
@@ -3343,6 +3378,9 @@ tabelaClientesValidos <- DefineValidCustomers(
 Oracle Database In-Memory Guide.
 <https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/>
 
+Oracle Database SQL Language Reference 19c: Nulls.
+<https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html>
+
 dbplyr: A dplyr back end for databases.
 <https://dbplyr.tidyverse.org/>
 
@@ -3353,6 +3391,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO {#fn-GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO .unnumbered}
 
 *Gerar a Linhagem de Features de Margem de Contribuição*
+
 
 ### Uso
 
@@ -3553,6 +3592,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Cartão de Crédito*
 
+
 ### Uso
 
 ```r
@@ -3735,6 +3775,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Carteira de Clientes*
 
+
 ### Uso
 
 ```r
@@ -3907,6 +3948,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_CLIENTE .unnumbered}
 
 *Gerar a Linhagem de Features de Dados Cadastrais do Cliente*
+
 
 ### Uso
 
@@ -4093,6 +4135,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Composição de Dívida*
 
+
 ### Uso
 
 ```r
@@ -4271,6 +4314,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Crédito em Liquidação*
 
+
 ### Uso
 
 ```r
@@ -4442,6 +4486,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO {#fn-GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO .unnumbered}
 
 *Gerar a Linhagem de Features de Débito Automático*
+
 
 ### Uso
 
@@ -4621,6 +4666,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_FONTE_RENDA {#fn-GenerateFeatureLineage_IM_ML_FONTE_RENDA .unnumbered}
 
 *Gerar a Linhagem de Features de Fonte de Renda*
+
 
 ### Uso
 
@@ -4808,6 +4854,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Agência do Cliente*
 
+
 ### Uso
 
 ```r
@@ -4820,15 +4867,15 @@ GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
 ### Descrição
 
 
-Associa a cada cliente válido a superintendência regional, a categoria da agência e o
-indicador de agência digital, na data de referência.
+Associa a cada cliente válido o nome da superintendência regional, a categoria da
+agência e o indicador de agência digital, na data de referência.
 
 ### Parâmetros
 
@@ -4851,6 +4898,11 @@ categoria vem de `HISTORICO_AGENCIA` no mesmo mês, por `left_join()` entre
 `COD_AGENCIA` e `COD_VISAO`, considerando apenas categorias não nulas. A agência `1800`
 é tratada como agência digital; quando `COD_AGENCIA` é nulo, o indicador é nulo, pela
 tradução de `ifelse()` em `CASE WHEN` sem ramo `ELSE`.
+
+O nome da superintendência regional vem da tabela `SUREG`, por `left_join()` em
+`COD_SUREG`. Os espaços do nome são substituídos por `_` (`REPLACE(TRIM(...))`), para
+que o valor seja um rótulo válido do domínio enumerado (`ENUM`) no DuckDB e das
+indicadoras geradas pelo one-hot encoding na seleção de features.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_HISTORICO_AGENCIA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
@@ -4894,11 +4946,12 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 | Elemento            | Valor                                              |
 +=====================+====================================================+
 | Tabelas de origem   | `POS_KPI_CLIENTE_PF_MES`, `HISTORICO_AGENCIA`,     |
-|                     | `tabelaClientesValidos`                            |
+|                     | `SUREG`, `tabelaClientesValidos`                   |
 +---------------------+----------------------------------------------------+
 | Filtro de período   | `DATA_REFERENCIA == dataFeatures` nas duas tabelas |
 +---------------------+----------------------------------------------------+
-| Chave de junção     | `SEQUENCIA_CLIENTE`; `COD_AGENCIA` com `COD_VISAO` |
+| Chave de junção     | `SEQUENCIA_CLIENTE`; `COD_AGENCIA` com             |
+|                     | `COD_VISAO`; `COD_SUREG`                           |
 +---------------------+----------------------------------------------------+
 | Tabelas temporárias | nenhuma                                            |
 +---------------------+----------------------------------------------------+
@@ -4912,8 +4965,8 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 +=====================+=============================================================+
 | `SEQUENCIA_CLIENTE` | Identificador do cliente                                    |
 +---------------------+-------------------------------------------------------------+
-| `Vf4Sureg`          | Código da superintendência regional (`COD_SUREG`); texto de |
-|                     | até quatro caracteres                                       |
+| `Vf4Sureg`          | Nome da superintendência regional (`NOME_SUREG`), com `_`   |
+|                     | no lugar dos espaços; texto de até 60 caracteres            |
 +---------------------+-------------------------------------------------------------+
 | `Vf4Categoria`      | Categoria da agência (`CATEGORIA`); texto de um caractere   |
 +---------------------+-------------------------------------------------------------+
@@ -4988,6 +5041,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE .unnumbered}
 
 *Gerar a Linhagem de Features de Histórico Cadastral do Cliente*
+
 
 ### Uso
 
@@ -5163,6 +5217,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES {#fn-GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES .unnumbered}
 
 *Gerar a Linhagem de Features de Limite de Conta*
+
 
 ### Uso
 
@@ -5343,6 +5398,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Perfil de Risco*
 
+
 ### Uso
 
 ```r
@@ -5515,6 +5571,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO {#fn-GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO .unnumbered}
 
 *Gerar a Linhagem de Features de Portabilidade de Crédito*
+
 
 ### Uso
 
@@ -5738,6 +5795,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Portabilidade de Salário*
 
+
 ### Uso
 
 ```r
@@ -5940,6 +5998,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Indicadores do Cliente Pessoa Física*
 
+
 ### Uso
 
 ```r
@@ -6120,6 +6179,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Recência, Frequência e Valor Monetário*
 
+
 ### Uso
 
 ```r
@@ -6297,7 +6357,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 | `VeqCaptacaoQtdReducao`                   | Meses consecutivos de redução do saldo  |
 |                                           | de captação; inteiro                    |
 +-------------------------------------------+-----------------------------------------+
-| `VeqFreqMensalAcumulada`                  | Meses acumulados com movimento          |
+| `VeqFreqMensalAcumulada`                  | Meses acumulados com movimento; inteiro |
 +-------------------------------------------+-----------------------------------------+
 | `VeqFreqMensalAcumuladaRelativa`          | Fração dos meses da série com           |
 |                                           | movimento; decimal (7, 6)               |
@@ -6396,6 +6456,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_RISCO_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_RISCO_CLIENTE .unnumbered}
 
 *Gerar a Linhagem de Features de Risco e Limites do Cliente*
+
 
 ### Uso
 
@@ -6608,6 +6669,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Segmento PGC*
 
+
 ### Uso
 
 ```r
@@ -6785,6 +6847,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_SHARE_WALLET {#fn-GenerateFeatureLineage_IM_ML_SHARE_WALLET .unnumbered}
 
 *Gerar a Linhagem de Features de Participação na Carteira de Crédito*
+
 
 ### Uso
 
@@ -7013,6 +7076,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Saldos em Conta Corrente e Poupança*
 
+
 ### Uso
 
 ```r
@@ -7203,6 +7267,7 @@ dbplyr: A dplyr back end for databases.
 ## GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO {#fn-GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO .unnumbered}
 
 *Gerar a Linhagem de Features de Crédito Tomado*
+
 
 ### Uso
 
@@ -7412,6 +7477,7 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Uso de Canais Digitais*
 
+
 ### Uso
 
 ```r
@@ -7590,6 +7656,7 @@ dbplyr: A dplyr back end for databases.
 ## Generate_IM_ML_FEATURE_STORE {#fn-Generate_IM_ML_FEATURE_STORE .unnumbered}
 
 *Consolidar as Lineages na Feature Store In-Memory*
+
 
 ### Uso
 
@@ -7774,6 +7841,7 @@ dbplyr: A dplyr back end for databases.
 
 *Consolidar Target e Features em Dados Históricos*
 
+
 ### Uso
 
 ```r
@@ -7874,6 +7942,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 *Montar a Lista de Seleção com Missing Values Imputation*
 
+
 ### Uso
 
 ```r
@@ -7971,6 +8040,7 @@ Little, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data
 
 *Aplicar o Data Preprocessing aos Dados Históricos*
 
+
 ### Uso
 
 ```r
@@ -8057,6 +8127,7 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 ## ResampleDataModel {#fn-ResampleDataModel .unnumbered}
 
 *Dividir os Dados de Modelagem em Treino, Validação, Holdout e Folds*
+
 
 ### Uso
 
@@ -8180,6 +8251,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 *Selecionar Features por Filtros e Fixar a Projeção do Modelo*
 
+
 ### Uso
 
 ```r
@@ -8296,6 +8368,7 @@ Selection. Journal of Machine Learning Research, 3, 1157-1182.
 
 *Ler a Matriz do Modelo do DuckDB por Arrow*
 
+
 ### Uso
 
 ```r
@@ -8404,6 +8477,7 @@ DuckDB. R Client: Arrow integration.
 
 *Construir a Matriz XGBoost a partir da Matriz do Modelo*
 
+
 ### Uso
 
 ```r
@@ -8501,6 +8575,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 ## TuneModel {#fn-TuneModel .unnumbered}
 
 *Otimizar os Hiperparâmetros do Modelo Binário por Busca Bayesiana*
+
 
 ### Uso
 
@@ -8631,6 +8706,7 @@ rBayesianOptimization: Bayesian Optimization of Hyperparameters.
 
 *Recuperar a Grade Inicial do Hyperparameter Tuning*
 
+
 ### Uso
 
 ```r
@@ -8740,6 +8816,7 @@ Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
 
 *Definir os Limites da Busca de Hiperparâmetros do XGBoost*
 
+
 ### Uso
 
 ```r
@@ -8830,6 +8907,7 @@ XGBoost Documentation: Parameters.
 
 *Preparar os Folds do Hyperparameter Tuning*
 
+
 ### Uso
 
 ```r
@@ -8910,6 +8988,7 @@ and model selection. Proceedings of IJCAI 1995, 1137-1143.
 ## TuneModelFoldDataXGBoost {#fn-TuneModelFoldDataXGBoost .unnumbered}
 
 *Preparar as Matrizes XGBoost de um Fold do Tuning*
+
 
 ### Uso
 
@@ -9006,6 +9085,7 @@ XGBoost. DMatrix binary format.
 
 *Balancear as Classes da Base de Treino*
 
+
 ### Uso
 
 ```r
@@ -9090,6 +9170,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 *Balancear Classes por Undersampling Aleatória*
 
+
 ### Uso
 
 ```r
@@ -9167,6 +9248,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 ## BalanceClassAdanear {#fn-BalanceClassAdanear .unnumbered}
 
 *Balancear Classes com ADASYN e NearMiss*
+
 
 ### Uso
 
@@ -9263,6 +9345,7 @@ from Imbalanced Datasets.
 ## TuneModelEvaluateFoldsAdapter {#fn-TuneModelEvaluateFoldsAdapter .unnumbered}
 
 *Adaptar um Ponto da Busca Bayesiana à Avaliação nos Folds*
+
 
 ### Uso
 
@@ -9370,6 +9453,7 @@ Machine Learning Algorithms. Advances in Neural Information Processing Systems 2
 
 *Avaliar um Candidato de Hiperparâmetros na Cross-Validation*
 
+
 ### Uso
 
 ```r
@@ -9456,6 +9540,7 @@ furrr: Apply Mapping Functions in Parallel using Futures.
 
 *Avaliar um Candidato de Hiperparâmetros em um Fold*
 
+
 ### Uso
 
 ```r
@@ -9528,6 +9613,7 @@ curves. Proceedings of ICML 2006, 233-240.
 ## TuneModelEvaluateXGBoost {#fn-TuneModelEvaluateXGBoost .unnumbered}
 
 *Avaliar um Candidato de Hiperparâmetros em um Fold*
+
 
 ### Uso
 
@@ -9621,6 +9707,7 @@ Lecture Notes in Computer Science, 1524, 55-69.
 
 *Converter o Histórico da Busca Bayesiana para o Contrato de Tuning*
 
+
 ### Uso
 
 ```r
@@ -9710,6 +9797,7 @@ XGBoost Parameters.
 
 *Ajustar o Modelo Preditivo Final*
 
+
 ### Uso
 
 ```r
@@ -9786,6 +9874,7 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 ## FitModelXGBoost {#fn-FitModelXGBoost .unnumbered}
 
 *Ajustar o Modelo Final com XGBoost*
+
 
 ### Uso
 
@@ -9886,6 +9975,7 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 *Preparar as Matrizes XGBoost do Modelo Final*
 
+
 ### Uso
 
 ```r
@@ -9972,6 +10062,7 @@ Trade (2nd ed., pp. 53-67). Springer.
 
 *Carregar o Modelo XGBoost do Arquivo Compactado*
 
+
 ### Uso
 
 ```r
@@ -10046,6 +10137,7 @@ XGBoost. Introduction to Model IO.
 ## EvaluateModel {#fn-EvaluateModel .unnumbered}
 
 *Avaliar o Desempenho do Modelo no Holdout*
+
 
 ### Uso
 
@@ -10132,6 +10224,7 @@ than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLO
 ## PredictModelXGBoost {#fn-PredictModelXGBoost .unnumbered}
 
 *Executar a Predição Binária com XGBoost*
+
 
 ### Uso
 
@@ -10228,6 +10321,7 @@ Annals of Statistics, 29(5), 1189-1232.
 ## EvaluateModelBinary {#fn-EvaluateModelBinary .unnumbered}
 
 *Avaliar o Desempenho de um Modelo Preditivo Binário*
+
 
 ### Uso
 
@@ -10352,6 +10446,7 @@ yardstick: Tidy Characterizations of Model Performance.
 
 *Calcular a Importância das Features do Modelo XGBoost*
 
+
 ### Uso
 
 ```r
@@ -10441,6 +10536,7 @@ XGBoost. Feature Importance (`xgb.importance`).
 
 *Preparar a Base de Predição com o Filtro de Features do Modelo*
 
+
 ### Uso
 
 ```r
@@ -10524,6 +10620,7 @@ Data, 6(4), 15.
 
 *Calcular as Predições do Modelo*
 
+
 ### Uso
 
 ```r
@@ -10596,6 +10693,7 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 ## Publish_ML_FEATURE_GENERATION {#fn-Publish_ML_FEATURE_GENERATION .unnumbered}
 
 *Registrar a Geração de Features*
+
 
 ### Uso
 
@@ -10708,6 +10806,7 @@ ISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3.
 ## Publish_ML_FEATURE_LINEAGE {#fn-Publish_ML_FEATURE_LINEAGE .unnumbered}
 
 *Registrar a Lineage de uma Feature Lineage*
+
 
 ### Uso
 
@@ -10828,6 +10927,7 @@ OpenLineage. Object Model and RunEvent specification 2.0.2.
 ## Publish_ML_FEATURE_STORE {#fn-Publish_ML_FEATURE_STORE .unnumbered}
 
 *Publicar a Feature Store da Geração no DuckDB em Memória*
+
 
 ### Uso
 
@@ -10950,6 +11050,7 @@ Apache Arrow. Columnar Format Specification.
 
 *Registrar o Modelo Preditivo*
 
+
 ### Uso
 
 ```r
@@ -11057,6 +11158,7 @@ Model Risk Management.
 ## Publish_ML_MODEL_TARGET {#fn-Publish_ML_MODEL_TARGET .unnumbered}
 
 *Publicar o Target e a Divisão da Amostra*
+
 
 ### Uso
 
@@ -11168,6 +11270,7 @@ Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.
 
 *Publicar o Modelo como Objeto Vetiver*
 
+
 ### Uso
 
 ```r
@@ -11261,6 +11364,7 @@ Posit. pins: Pin, Discover, and Share Resources. <https://pins.rstudio.com/>
 ## PublishVetiverModelCard {#fn-PublishVetiverModelCard .unnumbered}
 
 *Publicar o Model Card do Modelo em PDF*
+
 
 ### Uso
 
@@ -11396,6 +11500,7 @@ the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE
 
 *Publicar o Relatório de Conformidade da Feature Store com o Pointblank*
 
+
 ### Uso
 
 ```r
@@ -11516,6 +11621,7 @@ Pointblank. Introduction to the Data Quality Reporting Workflow (VALID-I).
 
 *Publicar o Dicionário da Feature Store com o Pointblank*
 
+
 ### Uso
 
 ```r
@@ -11618,6 +11724,7 @@ Pointblank. Intro to Information Management.
 ## Publish_ML_MODEL_ARTIFACT {#fn-Publish_ML_MODEL_ARTIFACT .unnumbered}
 
 *Publicar os Artefatos do Modelo Preditivo*
+
 
 ### Uso
 
@@ -11755,6 +11862,7 @@ Machine Learning (ML).
 
 *Ler os Bytes do Primeiro Arquivo de um Arquivo Compactado*
 
+
 ### Uso
 
 ```r
@@ -11832,6 +11940,7 @@ XGBoost. Introduction to Model IO.
 ## InsertModelArtifact {#fn-InsertModelArtifact .unnumbered}
 
 *Gravar uma Instância de Artefato do Modelo*
+
 
 ### Uso
 
@@ -11951,6 +12060,7 @@ NIST (2015). FIPS 180-4: Secure Hash Standard (SHS).
 
 *Montar os Metadados de Instância de um Artefato*
 
+
 ### Uso
 
 ```r
@@ -12067,6 +12177,7 @@ Ecma International (2024). ECMA-424: CycloneDX Bill of Materials Specification.
 
 *Gerar um Identificador UUID Versão 7*
 
+
 ### Uso
 
 ```r
@@ -12149,6 +12260,7 @@ IDentifiers (UUIDs). IETF.
 ## Publish_ML_MODEL_PREDICTION {#fn-Publish_ML_MODEL_PREDICTION .unnumbered}
 
 *Publicar as Predições e as Faixas de Risco*
+
 
 ### Uso
 
@@ -12255,6 +12367,7 @@ retail banking. Financial Innovation, 10, 17.
 
 *Publicar os Artefatos de Log da Execução*
 
+
 ### Uso
 
 ```r
@@ -12355,6 +12468,7 @@ autometric: Background Resource Logging. R package.
 
 *Gerar o Target DESERCAO*
 
+
 ### Uso
 
 ```r
@@ -12454,6 +12568,7 @@ retail banking. Financial Innovation, 10, 17.
 ## Generate_TARGET (of_inflow) {#fn-of_inflow-Generate_TARGET .unnumbered}
 
 *Gerar o Target OF_INFLOW*
+
 
 ### Uso
 
@@ -12557,6 +12672,7 @@ retail banking. Financial Innovation, 10, 17.
 
 *Atualizar o Histórico do Primeiro Consentimento de Open Finance Inflow*
 
+
 ### Uso
 
 ```r
@@ -12629,6 +12745,7 @@ Banco Central do Brasil. Open Finance Brasil.
 ## Generate_TARGET (of_outflow) {#fn-of_outflow-Generate_TARGET .unnumbered}
 
 *Gerar o Target OF_OUTFLOW*
+
 
 ### Uso
 
@@ -12731,6 +12848,7 @@ retail banking. Financial Innovation, 10, 17.
 ## Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW (of_outflow) {#fn-of_outflow-Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW .unnumbered}
 
 *Atualizar o Histórico do Primeiro Consentimento de Open Finance Outflow*
+
 
 ### Uso
 

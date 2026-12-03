@@ -81,7 +81,7 @@ pagina <- c(
   "| `SetOption(key, value)` | altera uma opção durante a execução, para todos os processos |",
   "",
   "Uma única coluna `JSON` substitui colunas por tipo (inteiro, número, binário, texto),",
-  "porque várias opções são vetores ou listas (por exemplo, `predy_columns_key_context` e",
+  "porque várias opções são vetores ou listas (por exemplo, `predy_engine_model_xgboost` e",
   "`predy_balance_class`). O JSON é lido do mesmo modo por R, Python ou Julia, e a",
   "tabela pode ser consultada por SQL: `SELECT OPTION_VALUE->>'method' FROM",
   "im.ML_LIBRARY_OPTION WHERE OPTION_KEY = 'predy_balance_class'`.",

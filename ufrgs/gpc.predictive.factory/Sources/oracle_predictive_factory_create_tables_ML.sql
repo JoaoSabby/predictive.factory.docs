@@ -3534,11 +3534,13 @@ CK_ML_FEATURE_LINEAGE_CONTENT CHECK (
 #' 1. Cria a tabela particionada.
 #' 1. Cria o índice local e a chave primária por geração, data de referência e cliente.
 #' 1. Cria a FK para `ML_FEATURE_GENERATION` e as FKs `RELY` para as tabelas corporativas
-#'     `CLIENTE`, `ESTADO_CIVIL`, `NIVEL_ESCOLARIDADE` e `SUREG`.
+#'     `CLIENTE`, `ESTADO_CIVIL` e `NIVEL_ESCOLARIDADE`. A feature `Vf4Sureg` guarda o
+#'     nome da superintendência regional (`SUREG.NOME_SUREG`), e não o código, por isso
+#'     não possui FK.
 #' 1. Cria as restrições de domínio das features.
 #'
-#' Dependências: `ML_FEATURE_GENERATION`; tabelas corporativas `CLIENTE`, `ESTADO_CIVIL`,
-#' `NIVEL_ESCOLARIDADE` e `SUREG`.
+#' Dependências: `ML_FEATURE_GENERATION`; tabelas corporativas `CLIENTE`, `ESTADO_CIVIL`
+#' e `NIVEL_ESCOLARIDADE`.
 #'
 #' Convenções do projeto:
 #'
@@ -3592,8 +3594,8 @@ CREATE TABLE ML_FEATURE_STORE (
   "Montante_SFN_LIMITE"                      NUMBER(16, 2),
   "Montante_SFN_OUTROS"                      NUMBER(16, 2),
   "NivelEscolaridade"                        NUMBER(2),
-  "QtdInstituicoesOUTRAS"                    NUMBER(2),
-  "QtdInstituicoesSFN"                       NUMBER(2),
+  "QtdInstituicoesOUTRAS"                    NUMBER(4),
+  "QtdInstituicoesSFN"                       NUMBER(4),
   "QtdOperacoesSFN"                          NUMBER(4),
   "RazaoCreditoTomado"                       NUMBER(7, 6),
   "Segmento"                                 VARCHAR2(20 BYTE),
@@ -3635,17 +3637,17 @@ CREATE TABLE ML_FEATURE_STORE (
   "VeqCreditoRecencia"                       NUMBER(2),
   "VeqCreditoSaldo"                          NUMBER(16, 2),
   "VeqDebitoAutomatico"                      NUMBER(1),
-  "VeqFreqMensalAcumulada"                   NUMBER(2),
-  "VeqFreqMensalAcumuladaCaptacao"           NUMBER(2),
+  "VeqFreqMensalAcumulada"                   NUMBER(3),
+  "VeqFreqMensalAcumuladaCaptacao"           NUMBER(3),
   "VeqFreqMensalAcumuladaCaptacaoRelativa"   NUMBER(7, 6),
-  "VeqFreqMensalAcumuladaCompraUso"          NUMBER(2),
+  "VeqFreqMensalAcumuladaCompraUso"          NUMBER(3),
   "VeqFreqMensalAcumuladaCompraUsoRelativa"  NUMBER(7, 6),
-  "VeqFreqMensalAcumuladaCredito"            NUMBER(2),
+  "VeqFreqMensalAcumuladaCredito"            NUMBER(3),
   "VeqFreqMensalAcumuladaCreditoRelativa"    NUMBER(7, 6),
   "VeqFreqMensalAcumuladaRelativa"           NUMBER(7, 6),
   "VeqIncidenciaCompra"                      NUMBER(1),
   "VeqPossuiComposicaoDivida"                NUMBER(1),
-  "VeqQtdTransacoesMensaisUnica"             NUMBER(4),
+  "VeqQtdTransacoesMensaisUnica"             NUMBER(6),
   "VeqRecenciaCompra"                        NUMBER(2),
   "VeqSaldoVeqSaldoContaCorrente"            NUMBER(16, 2),
   "VeqSaldoVeqSaldoPoupanca"                 NUMBER(16, 2),
@@ -3658,7 +3660,7 @@ CREATE TABLE ML_FEATURE_STORE (
   "VerTotalMensalVlrMc"                      NUMBER(16, 2),
   "VewQtdDebitoAutomatico"                   NUMBER(2),
   "Vf4Categoria"                             VARCHAR2(1 BYTE),
-  "Vf4Sureg"                                 NUMBER(2),
+  "Vf4Sureg"                                 VARCHAR2(60),
   "VfpIncidenciaCompraUso"                   NUMBER(1),
   "VfpQtdDigitalConsulta"                    NUMBER(4),
   "VfpQtdDigitalFinanceiro"                  NUMBER(4),
@@ -3741,11 +3743,6 @@ ALTER TABLE ML_FEATURE_STORE ADD
 CONSTRAINT FK_ML_FEATURE_STORE_NIVEL_ESCOLARIDADE FOREIGN KEY ("NivelEscolaridade")
 REFERENCES NIVEL_ESCOLARIDADE (COD_NIVEL_ESCOLARIDADE) RELY DISABLE NOVALIDATE;
 
--- Foreign Key "Vf4Sureg" (tabela corporativa)
-ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT
-FK_ML_FEATURE_STORE_SUREG FOREIGN KEY ("Vf4Sureg")
-REFERENCES SUREG (COD_SUREG) RELY DISABLE NOVALIDATE;
-
 -- CK_ML_FEATURE_STORE_DATA_REFERENCIA
 ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
 CK_ML_FEATURE_STORE_DATA_REFERENCIA CHECK (
@@ -3826,12 +3823,6 @@ CK_ML_FEATURE_STORE_VEGCLASSIFICACAORISCO CHECK (
 ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
 CK_ML_FEATURE_STORE_VEGPERFILCLIENTE CHECK (
    "VegPerfilCliente" BETWEEN 1001 AND 2999
-) ENABLE VALIDATE;
-
--- CK_ML_FEATURE_STORE_VF4SUREG
-ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
-CK_ML_FEATURE_STORE_VF4SUREG CHECK (
-   "Vf4Sureg" >= 0
 ) ENABLE VALIDATE;
 
 -- CK_ML_FEATURE_STORE_AGENCIADIGITAL

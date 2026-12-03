@@ -31,6 +31,11 @@
 #' com o Oracle. As funções que trocam dados com o Oracle fazem a conversão:
 #' `Publish_ML_FEATURE_STORE()` na carga e `DeployOracle()` na cópia de volta.
 #'
+#' O `ENUM` marca as features categóricas: na seleção de features, cada categoria de uma
+#' coluna `ENUM` ou `VARCHAR` gera uma indicadora (one-hot encoding). `Vf4Sureg` (nome da
+#' superintendência regional, da tabela `SUREG`) permanece `VARCHAR` até que a lista de
+#' nomes seja declarada como `ENUM`.
+#'
 #' As restrições declaradas por `ALTER TABLE` no Oracle entram no próprio `CREATE TABLE`,
 #' pois o DuckDB não aceita a inclusão posterior; `TRUNC(x, 'MM')` vira
 #' `date_trunc('month', x)`, `REGEXP_LIKE` vira `regexp_matches` e `IS JSON` vira
@@ -202,12 +207,12 @@ CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_STORE (
   "VeqCreditoRecencia"                     UTINYINT       ,
   "VeqCreditoSaldo"                        DECIMAL(16,2)  ,
   "VeqDebitoAutomatico"                    BOOLEAN        ,
-  "VeqFreqMensalAcumulada"                 UTINYINT       ,
-  "VeqFreqMensalAcumuladaCaptacao"         UTINYINT       ,
+  "VeqFreqMensalAcumulada"                 USMALLINT      ,
+  "VeqFreqMensalAcumuladaCaptacao"         USMALLINT      ,
   "VeqFreqMensalAcumuladaCaptacaoRelativa" DECIMAL(7,6)   ,
-  "VeqFreqMensalAcumuladaCompraUso"        UTINYINT       ,
+  "VeqFreqMensalAcumuladaCompraUso"        USMALLINT      ,
   "VeqFreqMensalAcumuladaCompraUsoRelativa" DECIMAL(7,6)   ,
-  "VeqFreqMensalAcumuladaCredito"          UTINYINT       ,
+  "VeqFreqMensalAcumuladaCredito"          USMALLINT      ,
   "VeqFreqMensalAcumuladaCreditoRelativa"  DECIMAL(7,6)   ,
   "VeqFreqMensalAcumuladaRelativa"         DECIMAL(7,6)   ,
   "VeqIncidenciaCompra"                    BOOLEAN        ,
@@ -225,7 +230,7 @@ CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_STORE (
   "VerTotalMensalVlrMc"                    DECIMAL(16,2)  ,
   "VewQtdDebitoAutomatico"                 UTINYINT       ,
   "Vf4Categoria"                           ENUM('A', 'B', 'C', 'D', 'E', 'F') ,
-  "Vf4Sureg"                               USMALLINT      ,
+  "Vf4Sureg"                               VARCHAR        ,
   "VfpIncidenciaCompraUso"                 BOOLEAN        ,
   "VfpQtdDigitalConsulta"                  USMALLINT      ,
   "VfpQtdDigitalFinanceiro"                USMALLINT      ,

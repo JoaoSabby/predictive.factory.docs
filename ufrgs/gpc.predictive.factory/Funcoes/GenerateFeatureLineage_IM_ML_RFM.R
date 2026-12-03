@@ -160,7 +160,7 @@
 #' | `VeqCaptacaoQtdReducao`                   | Meses consecutivos de redução do saldo  |
 #' |                                           | de captação; inteiro                    |
 #' +-------------------------------------------+-----------------------------------------+
-#' | `VeqFreqMensalAcumulada`                  | Meses acumulados com movimento          |
+#' | `VeqFreqMensalAcumulada`                  | Meses acumulados com movimento; inteiro |
 #' +-------------------------------------------+-----------------------------------------+
 #' | `VeqFreqMensalAcumuladaRelativa`          | Fração dos meses da série com           |
 #' |                                           | movimento; decimal (7, 6)               |
@@ -637,14 +637,14 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       VeqCaptacaoRecencia = DbCastToInteger(2L),
       VfpRecenciaCompraUso = DbCastToInteger(2L),
       
-      VeqFreqMensalAcumulada = DbCastToDouble(14L, 2L),
+      VeqFreqMensalAcumulada = DbCastToInteger(3L),
       VeqFreqMensalAcumuladaRelativa = DbCastToDouble(7L, 6L),
       
-      VeqFreqMensalAcumuladaCredito = DbCastToDouble(14L, 2L),
+      VeqFreqMensalAcumuladaCredito = DbCastToInteger(3L),
       VeqFreqMensalAcumuladaCreditoRelativa = DbCastToDouble(7L, 6L),
-      VeqFreqMensalAcumuladaCaptacao = DbCastToDouble(14L, 2L),
+      VeqFreqMensalAcumuladaCaptacao = DbCastToInteger(3L),
       VeqFreqMensalAcumuladaCaptacaoRelativa = DbCastToDouble(7L ,6L),
-      VeqFreqMensalAcumuladaCompraUso = DbCastToDouble(14L, 2L),
+      VeqFreqMensalAcumuladaCompraUso = DbCastToInteger(3L),
       VeqFreqMensalAcumuladaCompraUsoRelativa = DbCastToDouble(7L, 6L)
     ) |> 
     DbCreateTableMemoryFromQuery(

@@ -4,7 +4,7 @@
 #' BuildPipelineBegin()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria o node `pipelineBegin`, que registra o início da execução e captura metadados do
 #' usuário, do processo, do servidor e da sessão R.
@@ -38,14 +38,14 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (node
-#' `tablesInitialized`), em estágio experimental.
+#' `tablesInitialized`), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso do pipeline
 #'   (`ShowPipelineBuildMessage()`);
 #' - na execução do target: executa o comando de sistema `lscpu`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildPipelineBegin, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildPipelineBegin_fluxo")`
 #'

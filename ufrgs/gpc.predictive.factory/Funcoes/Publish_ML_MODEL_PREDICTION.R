@@ -9,7 +9,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com
 #' a faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
@@ -28,7 +28,7 @@
 #' `TARGET_INDICATOR_RYG` e `TARGET_MEDIAN_SIM` (a mediana \eqn{m}). Os registros
 #' anteriores do mesmo modelo são substituídos.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Publish_ML_MODEL_PREDICTION, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Publish_ML_MODEL_PREDICTION_fluxo")`
 #'
@@ -39,7 +39,7 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-#' `im` com identificadores provisórios), em estágio experimental.
+#' `im` com identificadores provisórios), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - remove e insere os registros do modelo em `im.ML_MODEL_PREDICTION`.

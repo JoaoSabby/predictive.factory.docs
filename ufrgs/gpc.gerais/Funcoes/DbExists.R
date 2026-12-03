@@ -12,7 +12,7 @@
 #' `query_exists_record.sql`, executado por \code{\link{DbExecuteTemplate}}, que
 #' retorna a coluna `EXISTS_RECORD`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbExists, code = FALSE),
 #'   "DbExists_fluxo")`
 #'

@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Gera o identificador do modelo, cria a estrutura de pastas da execução, calcula todas
 #' as datas de treino e de predição a partir da data de referência e das janelas, grava a
@@ -61,7 +61,7 @@
 #' Os parâmetros operacionais (número de folds e threads) não fazem parte da
 #' configuração: vêm das opções `predy_*` (`SetOptions()` e `GetOption()`).
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ConfigurePredictiveModelRun, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "ConfigurePredictiveModelRun_fluxo")`
 #'
@@ -71,8 +71,7 @@
 #'   "ConfigurePredictiveModelRun_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - cria, quando não existem, a pasta

@@ -4,7 +4,7 @@
 #' PredictModel(fileModel, predictionData, selectFeaturesFilter)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Aplica o modelo XGBoost à matriz de predição de `im.PREDICTION_DATA` e devolve, por
 #' cliente, a probabilidade do evento e a classe predita.
@@ -19,13 +19,13 @@
 #' `predy_positive_class_threshold`. As faixas de risco (verde, amarelo e vermelho) são
 #' calculadas na publicação (`Publish_ML_MODEL_PREDICTION()`).
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(PredictModel, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PredictModel_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
-#' `im.PREDICTION_DATA` por Arrow), em estágio experimental.
+#' `im.PREDICTION_DATA` por Arrow), em estágio homologado.
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(PredictModel, max_depth = 2,

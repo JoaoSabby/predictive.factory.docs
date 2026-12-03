@@ -4,7 +4,7 @@
 #' BuildPipelineModeling()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria os nodes de modelagem: data preprocessing, divisão da amostra, feature
 #' selection, hyperparameter tuning, ajuste do modelo e avaliação no holdout.
@@ -44,12 +44,12 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (preparação
 #' em SQL no DuckDB, divisão determinística e filtro de features como artefato), em
-#' estágio experimental.
+#' estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildPipelineModeling, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildPipelineModeling_fluxo")`
 #'

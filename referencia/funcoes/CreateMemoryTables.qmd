@@ -12,7 +12,7 @@ CreateMemoryTables(pipelineBegin)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria no banco em memória (`im`) uma tabela vazia para cada tabela `ML_*` do banco
 nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da
@@ -45,9 +45,17 @@ interrompida, pois os nodes já concluídos não voltam a publicar em `im`. A li
 
 É chamada pelo node `tablesInitialized` de `BuildPipelineBegin()`, com `cue` `always`.
 
+## Estrutura da Função
+
+![](figures/CreateMemoryTables_fluxo.png){fig-alt="Diagrama CreateMemoryTables_fluxo"}
+
+## Funções Chamadas
+
+![](figures/CreateMemoryTables_dependencias.png){fig-alt="Diagrama CreateMemoryTables_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui
 `InitializeTables_ML()`.
 
 ## Efeitos Colaterais
@@ -94,4 +102,4 @@ Source Software, 6(57), 2959. <https://doi.org/10.21105/joss.02959>
 
 ---
 
-*Gerado a partir de `CreateMemoryTables.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateMemoryTables.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

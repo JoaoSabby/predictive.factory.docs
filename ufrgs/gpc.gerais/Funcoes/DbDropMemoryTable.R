@@ -14,7 +14,7 @@
 #' tabela sem passar pela lixeira. Falhas do banco (ex.: tabela bloqueada) geram aviso
 #' no console, sem interromper a execução.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbDropMemoryTable, code = FALSE),
 #'   "DbDropMemoryTable_fluxo")`
 #'

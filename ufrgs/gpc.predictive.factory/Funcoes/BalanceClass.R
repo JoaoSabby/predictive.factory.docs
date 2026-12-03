@@ -4,7 +4,7 @@
 #' BalanceClass(database, balanceClassConfig, nThreads)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Aplica à base de treino o método de imbalanced data treatment definido em
 #' `balanceClassConfig$method`.
@@ -25,7 +25,7 @@
 #' O balanceamento deve ser aplicado apenas às bases de ajuste, nunca às bases de
 #' validação ou de teste, para que as métricas reflitam a distribuição real das classes.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BalanceClass, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "BalanceClass_fluxo")`
 #'
@@ -34,8 +34,7 @@
 #'   show_imports = "packages", lines = FALSE), "BalanceClass_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @param database Data frame com a coluna `TARGET` (fator com níveis `"Sim"` e `"Nao"`) e
 #'   as features.

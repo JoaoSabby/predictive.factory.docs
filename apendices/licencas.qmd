@@ -1,0 +1,65 @@
+# Licenças {#sec-licencas}
+
+Este apêndice relaciona as licenças dos pacotes R e das aplicações usados pela Predictive
+Factory e por este livro. As licenças foram levantadas do campo `License` do arquivo
+`DESCRIPTION` de cada pacote e da documentação oficial de cada aplicação. A relação tem
+caráter informativo e não substitui o texto integral de cada licença, que prevalece em
+caso de divergência.
+
+## Pacotes R {#sec-licencas-pacotes}
+
+A @tbl-licencas-pacotes agrupa os pacotes carregados pelo projeto e as dependências
+obrigatórias (`Depends`, `Imports` e `LinkingTo`) pela licença declarada, com a versão
+de cada pacote. A grafia do campo `License` varia entre pacotes para a mesma licença:
+`MIT` e `MIT + file LICENSE`, por exemplo, ou `GPL (>= 2)` e `GPL-2 | GPL-3`. Por isso,
+as grafias foram normalizadas para os identificadores da lista SPDX [@spdx], e a
+referência ao arquivo `LICENSE`, que registra o titular dos direitos, foi omitida. Os
+pacotes da distribuição base do R (`stats`, `utils`, `parallel` e outros) seguem a
+licença do próprio R e não constam da tabela.
+
+{{< include /apendices/_licencas-pacotes.qmd >}}
+
+::: {.callout-note}
+**Atualização da tabela:** a tabela é gerada a partir de `apendices/licencas-pacotes.csv`
+pelo script `scripts/licencas.R`, executado antes de cada renderização do livro. O CSV é
+produzido pela função `ExportPackageLicenses()` de `gpc.gerais`, executada no servidor
+com os pacotes carregados pelo projeto:
+
+```r
+ExportPackageLicenses(
+  packages = pacman::p_loaded(),
+  path = "apendices/licencas-pacotes.csv"
+)
+```
+
+Executada no servidor, a função registra as versões instaladas e inclui os pacotes que
+não são publicados no CRAN (`intercept`, `mltools`, `ROracle`, `sbyadanear`, `sbyops`,
+`tibbleprint` e `tidyonnx`), ausentes da versão atual da tabela, cujas licenças foram
+levantadas do repositório CRAN.
+:::
+
+## Aplicações e recursos {#sec-licencas-aplicacoes}
+
+: Licenças das aplicações e dos recursos do projeto e do livro {#tbl-licencas-aplicacoes tbl-colwidths="[30,35,35]"}
+
+| Aplicação ou recurso | Uso no projeto | Licença |
+|:---|:---|:---|
+| R | Linguagem e ambiente de execução | [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html) \| [GPL-3.0-only](https://spdx.org/licenses/GPL-3.0-only.html) |
+| RStudio Server (edição aberta) | Ambiente de desenvolvimento | [AGPL-3.0](https://spdx.org/licenses/AGPL-3.0-only.html) |
+| Oracle Linux | Sistema operacional do servidor | [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html) (núcleo) e licenças dos componentes |
+| Oracle Database 19c Enterprise Edition | Banco de dados corporativo | Licença comercial da Oracle |
+| DuckDB | Banco de dados analítico em processo | [MIT](https://spdx.org/licenses/MIT.html) |
+| XGBoost | Algoritmo de gradient boosting | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) |
+| Intel oneAPI Base e HPC Toolkits | Compiladores da compilação do ambiente | Intel End User License Agreement for Developer Tools [@inteleula] |
+| Intel oneAPI Math Kernel Library (oneMKL) | Álgebra linear otimizada | Intel Simplified Software License [@intelonemkl] |
+| 7-Zip | Compactação dos backups | [LGPL-2.1-only](https://spdx.org/licenses/LGPL-2.1-only.html), com a restrição de unRAR |
+| Quarto | Publicação do livro | [MIT](https://spdx.org/licenses/MIT.html) |
+| Pandoc | Conversão de documentos | [GPL-2.0-or-later](https://spdx.org/licenses/GPL-2.0-or-later.html) |
+| TeX Live (XeLaTeX) | Geração do PDF | Licenças livres dos componentes, como a [LPPL-1.3c](https://spdx.org/licenses/LPPL-1.3c.html) |
+| Chromium | Geração de imagens e PDF | [BSD-3-Clause](https://spdx.org/licenses/BSD-3-Clause.html) |
+| Mermaid | Diagramas do livro | [MIT](https://spdx.org/licenses/MIT.html) |
+| Bootstrap e GLightbox | Tema e ampliação de imagens do livro | [MIT](https://spdx.org/licenses/MIT.html) |
+| IBM Plex | Tipografia | [OFL-1.1](https://spdx.org/licenses/OFL-1.1.html) |
+| Font Awesome Free | Ícones | [CC-BY-4.0](https://spdx.org/licenses/CC-BY-4.0.html) (ícones), [OFL-1.1](https://spdx.org/licenses/OFL-1.1.html) (fontes) e [MIT](https://spdx.org/licenses/MIT.html) (código) |
+| Bootstrap Icons | Ícones dos shields | [MIT](https://spdx.org/licenses/MIT.html) |
+| Simple Icons | Ícones dos shields | [CC0-1.0](https://spdx.org/licenses/CC0-1.0.html) |

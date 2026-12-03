@@ -9,7 +9,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava em `im.ML_MODEL_TARGET` o TARGET de cada cliente da modelagem, a data do
 #' evento (`EVENT_DATE`) e o papel do registro na divisão da amostra
@@ -34,7 +34,7 @@
 #' `DATA_TARGET_LIMIT`, para os positivos, e a própria `DATA_REFERENCIA` para os
 #' negativos.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Publish_ML_MODEL_TARGET, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Publish_ML_MODEL_TARGET_fluxo")`
 #'
@@ -44,7 +44,7 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-#' SQL a partir de `im.SPLIT_SET`, com `EVENT_DATE`), em estágio experimental.
+#' SQL a partir de `im.SPLIT_SET`, com `EVENT_DATE`), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - substitui em `im.ML_MODEL_TARGET` as linhas do modelo.

@@ -4,7 +4,7 @@
 #' LoadModelXGBoost(fileModel)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Descompacta o arquivo `predictive_model.zip` produzido por `FitModelXGBoost()` e
 #' carrega o modelo JSON como objeto `xgb.Booster`.
@@ -16,9 +16,9 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, extraída de `EvaluateModel()` e
-#' `PredictModel()`, em estágio experimental.
+#' `PredictModel()`, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(LoadModelXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "LoadModelXGBoost_fluxo")`
 #'

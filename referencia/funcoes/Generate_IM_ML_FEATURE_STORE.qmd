@@ -35,7 +35,7 @@ Generate_IM_ML_FEATURE_STORE(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Une, por `SEQUENCIA_CLIENTE`, a tabela de clientes válidos e todas as tabelas de
 lineages em uma única tabela in-memory `IM_ML_FEATURE_STORE_{SUFIXO}`, acrescida
@@ -88,10 +88,17 @@ Nos pipelines, o argumento é sempre informado com os nomes retornados pelos nod
 Os argumentos `dataFeaturesSummary`, `dataFeaturesSnapshot`, `dataFeaturesLandmark` e
 `dataFeaturesSnapshot` não são usados no corpo da função.
 
+## Estrutura da Função
+
+![](figures/Generate_IM_ML_FEATURE_STORE_fluxo.png){fig-alt="Diagrama Generate_IM_ML_FEATURE_STORE_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Generate_IM_ML_FEATURE_STORE_dependencias.png){fig-alt="Diagrama Generate_IM_ML_FEATURE_STORE_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -182,4 +189,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

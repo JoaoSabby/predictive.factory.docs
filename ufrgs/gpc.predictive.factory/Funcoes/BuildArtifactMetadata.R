@@ -12,7 +12,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Monta o documento `CONTENT_METADATA` de um artefato de `ML_MODEL_ARTIFACT`, que
 #' liga a instância ao contrato do seu tipo e registra integridade, linhagem,
@@ -36,9 +36,9 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, extraída de
-#' `Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+#' `Publish_ML_MODEL_ARTIFACT()`, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildArtifactMetadata, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildArtifactMetadata_fluxo")`
 #'

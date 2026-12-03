@@ -4,7 +4,6 @@
 
 *Carregar as Opções da Predictive Factory no Catálogo em Memória*
 
-
 ### Uso
 
 ```r
@@ -48,9 +47,17 @@ resolvidos antes da gravação:
 A função deve ser chamada depois de `CheckExecutionContext_IM()`, que pode remover as
 tabelas de `im`, e antes de `targets::tar_make()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/SetOptions_fluxo.png){fig-alt="Diagrama SetOptions_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/SetOptions_dependencias.png){fig-alt="Diagrama SetOptions_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental. Substitui
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado. Substitui
 `DefineOptions()` e o pacote `options`.
 
 ### Efeitos Colaterais
@@ -100,7 +107,6 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 *Ler uma Opção da Predictive Factory*
 
-
 ### Uso
 
 ```r
@@ -136,9 +142,17 @@ O valor é lido da coluna `OPTION_VALUE` (JSON) e convertido para R por
 A leitura ocorre pelo servidor Quack, de modo que o processo principal e os workers
 do `crew` veem o mesmo valor. A chave inexistente interrompe a chamada.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GetOption_fluxo.png){fig-alt="Diagrama GetOption_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GetOption_dependencias.png){fig-alt="Diagrama GetOption_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -178,7 +192,6 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 *Alterar uma Opção da Predictive Factory durante a Execução*
 
-
 ### Uso
 
 ```r
@@ -206,9 +219,17 @@ O valor é serializado em JSON por `jsonlite::toJSON(auto_unbox = TRUE)` e grava
 `INSERT OR REPLACE`. Quando `description` é `NULL`, a descrição já existente é
 mantida. Para alterar o padrão de forma permanente, edite `Sources/options.yaml`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/SetOption_fluxo.png){fig-alt="Diagrama SetOption_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/SetOption_dependencias.png){fig-alt="Diagrama SetOption_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -248,7 +269,6 @@ DuckDB. INSERT Statement: INSERT OR REPLACE.
 ## RunPipeline {#fn-RunPipeline .unnumbered}
 
 *Executar o Pipeline Preditivo de um Modelo Preditivo*
-
 
 ### Uso
 
@@ -346,10 +366,18 @@ Uma segunda chamada com os mesmos parâmetros não reprocessa o modelo: a exist�
 registro em `ML_MODEL_REGISTRY` interrompe a execução antes da geração de dados.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/RunPipeline_fluxo.png){fig-alt="Diagrama RunPipeline_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/RunPipeline_dependencias.png){fig-alt="Diagrama RunPipeline_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (etapas de
-identificadores e deploy após o `tar_make()`), em estágio experimental.
+identificadores e deploy após o `tar_make()`), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -429,7 +457,6 @@ crew: A Distributed Worker Launcher Framework.
 
 *Verificar a Existência do Modelo Preditivo no Registro*
 
-
 ### Uso
 
 ```r
@@ -482,10 +509,17 @@ busca mapeia os argumentos para as colunas do registro:
 A existência é avaliada por `DbExists()`, sem trazer as linhas para a memória do R.
 Quando o modelo não existe, a função retorna imediatamente, sem mensagens.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/CheckPredictiveModelExists_fluxo.png){fig-alt="Diagrama CheckPredictiveModelExists_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/CheckPredictiveModelExists_dependencias.png){fig-alt="Diagrama CheckPredictiveModelExists_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -544,7 +578,6 @@ cli: Helpers for Developing Command Line Interfaces.
 ## ConfigurePredictiveModelRun {#fn-ConfigurePredictiveModelRun .unnumbered}
 
 *Configurar a Execução do Modelo Preditivo*
-
 
 ### Uso
 
@@ -621,10 +654,17 @@ de treino, o que evita vazamento temporal entre preditores e alvo.
 Os parâmetros operacionais (número de folds e threads) não fazem parte da
 configuração: vêm das opções `predy_*` (`SetOptions()` e `GetOption()`).
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/ConfigurePredictiveModelRun_fluxo.png){fig-alt="Diagrama ConfigurePredictiveModelRun_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/ConfigurePredictiveModelRun_dependencias.png){fig-alt="Diagrama ConfigurePredictiveModelRun_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -701,7 +741,6 @@ lubridate: Make Dealing with Dates a Little Easier.
 
 *Carregar a Configuração de Execução do Modelo Preditivo*
 
-
 ### Uso
 
 ```r
@@ -734,10 +773,17 @@ Objetos do ambiente global com os mesmos nomes dos elementos da configuração s
 sobrescritos sem aviso.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/LoadPredictiveModelRunConfig_fluxo.png){fig-alt="Diagrama LoadPredictiveModelRunConfig_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/LoadPredictiveModelRunConfig_dependencias.png){fig-alt="Diagrama LoadPredictiveModelRunConfig_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -794,7 +840,6 @@ yaml: Methods to Convert R Data to YAML and Back.
 
 *Exibir o Banner de Inicialização do Motor Preditivo*
 
-
 ### Uso
 
 ```r
@@ -826,10 +871,17 @@ A chamada `system2("tput", "cols")` requer terminal compatível. Em sessões sem
 terminal, a largura pode não ser obtida e a construção da linha do banner pode falhar.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/ShowStartupBanner_fluxo.png){fig-alt="Diagrama ShowStartupBanner_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/ShowStartupBanner_dependencias.png){fig-alt="Diagrama ShowStartupBanner_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -879,7 +931,6 @@ cli: Helpers for Developing Command Line Interfaces.
 
 *Criar o Grupo de Controladores de Paralelismo crew*
 
-
 ### Uso
 
 ```r
@@ -910,10 +961,17 @@ O controlador `GenerateFeatureLineage` usa `Fallback` como `backup`. A opção
 `tar_option_set(controller = ...)` em `_targets.R`, e os nodes são associados ao
 controlador por `tar_resources_crew(controller = "GenerateFeatureLineage")`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/CreateCrewControllerGroup_fluxo.png){fig-alt="Diagrama CreateCrewControllerGroup_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/CreateCrewControllerGroup_dependencias.png){fig-alt="Diagrama CreateCrewControllerGroup_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -961,7 +1019,6 @@ The targets R Package User Manual: Distributed computing.
 
 *Construir o Pipeline Completo de Modelagem Preditiva*
 
-
 ### Uso
 
 ```r
@@ -1005,10 +1062,17 @@ Os caminhos de log são lidos do ambiente global, onde foram publicados por
 `LoadPredictiveModelRunConfig()` em `_Setup.R`.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildPipeline_fluxo.png){fig-alt="Diagrama BuildPipeline_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildPipeline_dependencias.png){fig-alt="Diagrama BuildPipeline_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -1069,7 +1133,6 @@ tarchetypes: Target hooks.
 
 *Exibir Mensagem de Construção de Pipeline*
 
-
 ### Uso
 
 ```r
@@ -1094,10 +1157,17 @@ O nome da função construtora é obtido de `sys.call(-1)`, isto é, da chamada 
 `ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da
 função construtora do pipeline, como em `BuildPipelineHistoricalData()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/ShowPipelineBuildMessage_fluxo.png){fig-alt="Diagrama ShowPipelineBuildMessage_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/ShowPipelineBuildMessage_dependencias.png){fig-alt="Diagrama ShowPipelineBuildMessage_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -1148,7 +1218,6 @@ cli: Helpers for Developing Command Line Interfaces.
 
 *Construir o Pipeline de Inicialização*
 
-
 ### Uso
 
 ```r
@@ -1186,16 +1255,24 @@ A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
 campos
 e valores da saída de `lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
 
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildPipelineBegin_dependencias.png){fig-alt="Diagrama BuildPipelineBegin_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (node
-`tablesInitialized`), em estágio experimental.
+`tablesInitialized`), em estágio homologado.
 
 ### Efeitos Colaterais
 
 - escreve no console a etapa de progresso do pipeline
   (`ShowPipelineBuildMessage()`);
 - na execução do target: executa o comando de sistema `lscpu`.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildPipelineBegin_fluxo.png){fig-alt="Diagrama BuildPipelineBegin_fluxo"}
 
 ### Retorno
 
@@ -1242,7 +1319,6 @@ sessioninfo: R Session Information.
 ## BuildPipelineHistoricalData {#fn-BuildPipelineHistoricalData .unnumbered}
 
 *Construir o Pipeline de Dados Históricos para Modelagem*
-
 
 ### Uso
 
@@ -1296,11 +1372,15 @@ task (por exemplo, `gpc.predictive.of_inflow/Funcoes`).
 Todos os nodes usam `deployment = "worker"`; as lineages usam o controlador `crew`
 `GenerateFeatureLineage`.
 
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildPipelineHistoricalData_dependencias.png){fig-alt="Diagrama BuildPipelineHistoricalData_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 (reaproveitamento por `featureGenerationProcessed` em substituição a `tar_skip()`,
-carga da feature store no DuckDB), em estágio experimental.
+carga da feature store no DuckDB), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -1308,6 +1388,10 @@ carga da feature store no DuckDB), em estágio experimental.
 - depende dos objetos globais de datas e janelas publicados por
   `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e
   `summaryWindow`).
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildPipelineHistoricalData_fluxo.png){fig-alt="Diagrama BuildPipelineHistoricalData_fluxo"}
 
 ### Retorno
 
@@ -1362,7 +1446,6 @@ tarchetypes: Static branching with tar_map.
 
 *Construir o Pipeline de Modelagem Preditiva*
 
-
 ### Uso
 
 ```r
@@ -1406,15 +1489,23 @@ flowchart LR
 | `performanceMetrics` | `EvaluateModel()` | métricas no holdout (`TEST`) |
 | `featureImportance` | `EvaluateModelFeatureImportanceXGBoost()` | importância das features (gain, cover e frequency) |
 
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildPipelineModeling_dependencias.png){fig-alt="Diagrama BuildPipelineModeling_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (preparação
 em SQL no DuckDB, divisão determinística e filtro de features como artefato), em
-estágio experimental.
+estágio homologado.
 
 ### Efeitos Colaterais
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildPipelineModeling_fluxo.png){fig-alt="Diagrama BuildPipelineModeling_fluxo"}
 
 ### Retorno
 
@@ -1466,7 +1557,6 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 *Construir o Pipeline de Dados para Predição*
 
-
 ### Uso
 
 ```r
@@ -1504,15 +1594,23 @@ várias learning tasks rodam sobre a mesma data de referência.
 | `predictionTable_FEATURE_STORE` | `Generate_IM_ML_FEATURE_STORE()` | lineages de predição |
 | `featureStorePredicao` | `Publish_ML_FEATURE_STORE()` | `predictionTable_FEATURE_STORE`, `featureGenerationPredicao` |
 
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildPipelinePredictionData_dependencias.png){fig-alt="Diagrama BuildPipelinePredictionData_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 (reaproveitamento por `featureGenerationProcessed`, carga da feature store no
-DuckDB), em estágio experimental.
+DuckDB), em estágio homologado.
 
 ### Efeitos Colaterais
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildPipelinePredictionData_fluxo.png){fig-alt="Diagrama BuildPipelinePredictionData_fluxo"}
 
 ### Retorno
 
@@ -1560,7 +1658,6 @@ Source Software, 6(57), 2959.
 
 *Construir o Pipeline de Predição*
 
-
 ### Uso
 
 ```r
@@ -1588,14 +1685,22 @@ zero em todas as colunas one-hot da feature.
 | `predictionData` | `PredictModelData()` | `featureStorePredicao`, `featureGenerationPredicao`, `selectFeaturesFilter` |
 | `predictionResults` | `PredictModel()` | `fileModel`, `predictionData`, `selectFeaturesFilter` |
 
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildPipelinePrediction_dependencias.png){fig-alt="Diagrama BuildPipelinePrediction_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
-(`PredictModelData()` com o filtro de features), em estágio experimental.
+(`PredictModelData()` com o filtro de features), em estágio homologado.
 
 ### Efeitos Colaterais
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildPipelinePrediction_fluxo.png){fig-alt="Diagrama BuildPipelinePrediction_fluxo"}
 
 ### Retorno
 
@@ -1641,7 +1746,6 @@ Data, 6(4), 15.
 
 *Construir o Pipeline de Publicação dos Resultados*
 
-
 ### Uso
 
 ```r
@@ -1686,14 +1790,22 @@ dependem do registro da geração.
 | `publishArtifacts` | `Publish_ML_MODEL_ARTIFACT()` | `im.ML_MODEL_ARTIFACT` |
 | `publishPrediction` | `Publish_ML_MODEL_PREDICTION()` | `im.ML_MODEL_PREDICTION` |
 
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildPipelinePublication_dependencias.png){fig-alt="Diagrama BuildPipelinePublication_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (publicação em
-`im`; remoção de `publishTables` e `publishLibrary`), em estágio experimental.
+`im`; remoção de `publishTables` e `publishLibrary`), em estágio homologado.
 
 ### Efeitos Colaterais
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildPipelinePublication_fluxo.png){fig-alt="Diagrama BuildPipelinePublication_fluxo"}
 
 ### Retorno
 
@@ -1746,7 +1858,6 @@ cycle processes.
 
 *Construir o Pipeline de Finalização*
 
-
 ### Uso
 
 ```r
@@ -1776,14 +1887,21 @@ todos os resultados da execução foram gravados em `im`.
 |                  | `publishPrediction`.                                          |
 +------------------+---------------------------------------------------------------+
 
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildPipelineFinish_dependencias.png){fig-alt="Diagrama BuildPipelineFinish_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
 - escreve no console a etapa de progresso do pipeline.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildPipelineFinish_fluxo.png){fig-alt="Diagrama BuildPipelineFinish_fluxo"}
 
 ### Retorno
 
@@ -1827,7 +1945,6 @@ The targets R Package User Manual.
 
 *Inicializar a Execução de um Node*
 
-
 ### Uso
 
 ```r
@@ -1847,10 +1964,17 @@ targets. Como os nodes podem executar em workers `crew` que reaproveitam process
 desconexão prévia evita o uso de conexões herdadas de nodes anteriores, inválidas ou
 ligadas a outro contexto.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/InitializeNodeRun_fluxo.png){fig-alt="Diagrama InitializeNodeRun_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/InitializeNodeRun_dependencias.png){fig-alt="Diagrama InitializeNodeRun_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -1900,7 +2024,6 @@ DBI: R Database Interface.
 ## LogNodeRun {#fn-LogNodeRun .unnumbered}
 
 *Executar um Node com Registro de Traces, Telemetria e Auditoria*
-
 
 ### Uso
 
@@ -1954,10 +2077,17 @@ A sequência é:
 O processo é considerado worker quando `MASTER_PID` está definido e difere do PID
 atual.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/LogNodeRun_fluxo.png){fig-alt="Diagrama LogNodeRun_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/LogNodeRun_dependencias.png){fig-alt="Diagrama LogNodeRun_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -2021,7 +2151,6 @@ autometric: Background Resource Logging.
 
 *Redirecionar a Saída do Console de um Node para Arquivo*
 
-
 ### Uso
 
 ```r
@@ -2050,10 +2179,17 @@ saída também continua no console; nos workers, vai apenas para o arquivo. As m
 (`type = "message"`) vão apenas para o arquivo. O encerramento dos dois `sink()` e da
 conexão é feito no `on.exit()` de `LogNodeRun()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/LogNodeRunTraces_fluxo.png){fig-alt="Diagrama LogNodeRunTraces_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/LogNodeRunTraces_dependencias.png){fig-alt="Diagrama LogNodeRunTraces_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -2103,7 +2239,6 @@ R Core Team. sink: Send R Output to a File.
 
 *Iniciar a Telemetria de Hardware de um Node*
 
-
 ### Uso
 
 ```r
@@ -2132,10 +2267,17 @@ processo identificado por `workerPid`. O encerramento é feito por
 `autometric::log_stop()` no `on.exit()` de `LogNodeRun()`. Quando o pacote
 autometric não está instalado, a função não executa nenhuma ação.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/LogNodeRunTelemetry_fluxo.png){fig-alt="Diagrama LogNodeRunTelemetry_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/LogNodeRunTelemetry_dependencias.png){fig-alt="Diagrama LogNodeRunTelemetry_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -2182,7 +2324,6 @@ autometric: Background Resource Logging.
 ## LogNodeRunAudit {#fn-LogNodeRunAudit .unnumbered}
 
 *Gravar a Linha de Auditoria da Execução de um Node*
-
 
 ### Uso
 
@@ -2264,10 +2405,17 @@ Workers paralelos escrevem no mesmo arquivo em modo de acréscimo. Cada chamada 
 uma linha curta, mas não há bloqueio explícito de arquivo.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/LogNodeRunAudit_fluxo.png){fig-alt="Diagrama LogNodeRunAudit_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/LogNodeRunAudit_dependencias.png){fig-alt="Diagrama LogNodeRunAudit_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -2320,7 +2468,6 @@ como referência para arquivos delimitados.
 
 *Finalizar a Execução de um Node*
 
-
 ### Uso
 
 ```r
@@ -2339,10 +2486,17 @@ encerrando todas as conexões de banco de dados abertas.
 `GenerateFeatureLineage_IM_ML_*`. Dessa forma, as conexões são fechadas também quando a
 função chamadora termina com erro.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TerminateNodeRun_fluxo.png){fig-alt="Diagrama TerminateNodeRun_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TerminateNodeRun_dependencias.png){fig-alt="Diagrama TerminateNodeRun_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -2393,7 +2547,6 @@ DBI: R Database Interface.
 
 *Garantir a Execução Exclusiva da Predictive Factory*
 
-
 ### Uso
 
 ```r
@@ -2424,9 +2577,17 @@ A remoção cabe a quem chamou, com `on.exit(unlink(arquivoLock), add = TRUE)`, 
 que o lock seja liberado com sucesso ou com erro. Se o processo do R for encerrado à
 força, o arquivo permanece e deve ser removido manualmente.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/CreatePipelineLock_fluxo.png){fig-alt="Diagrama CreatePipelineLock_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/CreatePipelineLock_dependencias.png){fig-alt="Diagrama CreatePipelineLock_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -2473,7 +2634,6 @@ R Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R ba
 
 *Garantir que o DuckDB em Memória Pertence à Execução*
 
-
 ### Uso
 
 ```r
@@ -2515,11 +2675,19 @@ também a marca.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
 - pode remover as tabelas de `im`, criar `im.RUN_CONTEXT` e invalidar o store.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/CheckExecutionContext_IM_fluxo.png){fig-alt="Diagrama CheckExecutionContext_IM_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/CheckExecutionContext_IM_dependencias.png){fig-alt="Diagrama CheckExecutionContext_IM_dependencias"}
 
 ### Retorno
 
@@ -2565,7 +2733,6 @@ Source Software, 6(57), 2959.
 
 *Criar as Tabelas ML_* da Execução no Catálogo im*
 
-
 ### Uso
 
 ```r
@@ -2606,9 +2773,17 @@ interrompida, pois os nodes já concluídos não voltam a publicar em `im`. A li
 
 É chamada pelo node `tablesInitialized` de `BuildPipelineBegin()`, com `cue` `always`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/CreateMemoryTables_fluxo.png){fig-alt="Diagrama CreateMemoryTables_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/CreateMemoryTables_dependencias.png){fig-alt="Diagrama CreateMemoryTables_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui
 `InitializeTables_ML()`.
 
 ### Efeitos Colaterais
@@ -2661,7 +2836,6 @@ Source Software, 6(57), 2959. <https://doi.org/10.21105/joss.02959>
 
 *Atribuir os Identificadores Definitivos às Publicações da Execução*
 
-
 ### Uso
 
 ```r
@@ -2701,9 +2875,17 @@ efeito.
 A função é idempotente: quando `im` já não tem identificadores provisórios (retomada
 após uma falha nos deploys), apenas devolve os identificadores presentes.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/AssignIdentifiers_ML_IM_fluxo.png){fig-alt="Diagrama AssignIdentifiers_ML_IM_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/AssignIdentifiers_ML_IM_dependencias.png){fig-alt="Diagrama AssignIdentifiers_ML_IM_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental; com
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado; com
 `DeployDuckdb()` e `DeployOracle()`, substitui `ConsolidateTables_ML()` e
 `Deploy_ORACLE()`.
 
@@ -2760,7 +2942,6 @@ DuckDB Foundation. Transaction Management.
 
 *Disponibilizar os Resultados da Execução no Banco Nativo do DuckDB*
 
-
 ### Uso
 
 ```r
@@ -2796,9 +2977,17 @@ ficam com o mesmo snapshot. Gerações apenas reaproveitadas não têm linhas em
 não são alteradas. Em caso de erro, a transação é desfeita e as tabelas de `im` são
 preservadas.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/DeployDuckdb_fluxo.png){fig-alt="Diagrama DeployDuckdb_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/DeployDuckdb_dependencias.png){fig-alt="Diagrama DeployDuckdb_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui,
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui,
 com `AssignIdentifiers_ML_IM()`, a `ConsolidateTables_ML()`.
 
 ### Efeitos Colaterais
@@ -2851,7 +3040,6 @@ DuckDB Foundation. Transaction Management.
 
 *Disponibilizar os Resultados da Execução no Oracle Database*
 
-
 ### Uso
 
 ```r
@@ -2902,9 +3090,17 @@ a partir do banco nativo (`origem = "dk"`), restrito ao modelo informado em
 `modelRegistry` e às suas gerações de features (treino e predição), pois `dk` já
 recebeu todos os resultados em `DeployDuckdb()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/DeployOracle_fluxo.png){fig-alt="Diagrama DeployOracle_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/DeployOracle_dependencias.png){fig-alt="Diagrama DeployOracle_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui
 `Deploy_ORACLE()`.
 
 ### Efeitos Colaterais
@@ -2958,7 +3154,6 @@ INSERT).
 
 *Remover as Tabelas do DuckDB em Memória*
 
-
 ### Uso
 
 ```r
@@ -2983,11 +3178,19 @@ As tabelas são listadas em `duckdb_tables()` filtrando `database_name = 'im'`.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
 - remove as tabelas do catálogo `im`.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/DropTables_ML_IM_fluxo.png){fig-alt="Diagrama DropTables_ML_IM_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/DropTables_ML_IM_dependencias.png){fig-alt="Diagrama DropTables_ML_IM_dependencias"}
 
 ### Retorno
 
@@ -3028,7 +3231,6 @@ DuckDB. DROP Statement.
 ## DeleteModelRun {#fn-DeleteModelRun .unnumbered}
 
 *Excluir a Última Execução de um Contexto de Modelo*
-
 
 ### Uso
 
@@ -3081,9 +3283,17 @@ que espelha o Oracle e contém também execuções ainda não disponibilizadas.
 Predictive Factory. A função informa o modelo localizado antes de excluir.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/DeleteModelRun_fluxo.png){fig-alt="Diagrama DeleteModelRun_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/DeleteModelRun_dependencias.png){fig-alt="Diagrama DeleteModelRun_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -3138,7 +3348,6 @@ Oracle. Database SQL Language Reference 19c: DELETE.
 
 *Verificar se a Geração de Features já foi Publicada no Oracle*
 
-
 ### Uso
 
 ```r
@@ -3181,10 +3390,18 @@ apenas em `dk` pode pertencer a uma execução interrompida antes do deploy.
 A consulta usa `Db("ML_FEATURE_GENERATION")` (dbplyr sobre a conexão Oracle) e
 `DbExists()`, que traduz o teste em `EXISTS` sem trazer linhas para o R.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/CheckFeatureGenerationExists_fluxo.png){fig-alt="Diagrama CheckFeatureGenerationExists_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/CheckFeatureGenerationExists_dependencias.png){fig-alt="Diagrama CheckFeatureGenerationExists_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, em substituição a
-`CheckFeatureStoreExists()`, em estágio experimental.
+`CheckFeatureStoreExists()`, em estágio homologado.
 
 ### Retorno
 
@@ -3225,7 +3442,6 @@ in retail banking. Financial Innovation, 10, 17.
 ## DefineValidCustomers {#fn-DefineValidCustomers .unnumbered}
 
 *Definir a Tabela de Clientes Válidos*
-
 
 ### Uso
 
@@ -3299,10 +3515,17 @@ executar a consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
 referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
 `tabelaClientesValidosPredicao`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/DefineValidCustomers_fluxo.png){fig-alt="Diagrama DefineValidCustomers_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/DefineValidCustomers_dependencias.png){fig-alt="Diagrama DefineValidCustomers_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -3387,7 +3610,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Margem de Contribuição*
 
-
 ### Uso
 
 ```r
@@ -3462,10 +3684,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -3587,7 +3816,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Cartão de Crédito*
 
-
 ### Uso
 
 ```r
@@ -3659,10 +3887,17 @@ A tabela contém apenas clientes com pelo menos uma das condições. Clientes au
 tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_CARTAO_CREDITO_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_CARTAO_CREDITO_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -3770,7 +4005,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Carteira de Clientes*
 
-
 ### Uso
 
 ```r
@@ -3834,10 +4068,17 @@ Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a j
 `Generate_IM_ML_FEATURE_STORE()`. Se houver mais de um registro por cliente no mês, a
 junção na feature store replica as linhas desse cliente.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -3944,7 +4185,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Dados Cadastrais do Cliente*
 
-
 ### Uso
 
 ```r
@@ -4014,10 +4254,17 @@ mudam.
 A data de referência entra na expressão da idade por `DbBindVariables("dataFeatures")`,
 concatenada ao texto SQL do CTAS como variável declarada no bloco PL/SQL.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_CLIENTE_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_CLIENTE_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_CLIENTE_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_CLIENTE_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -4130,7 +4377,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Composição de Dívida*
 
-
 ### Uso
 
 ```r
@@ -4196,10 +4442,17 @@ A tabela contém apenas os clientes em que a condição foi observada, com o ind
 igual a `TRUE`. Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo
 após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -4309,7 +4562,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Crédito em Liquidação*
 
-
 ### Uso
 
 ```r
@@ -4373,10 +4625,17 @@ A tabela contém apenas os clientes em que a condição foi observada, com o ind
 igual a `TRUE`. Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo
 após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -4482,7 +4741,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Débito Automático*
 
-
 ### Uso
 
 ```r
@@ -4551,10 +4809,17 @@ A tabela contém apenas os clientes em que a condição foi observada, com o ind
 igual a `TRUE`. Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo
 após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -4662,7 +4927,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Fonte de Renda*
 
-
 ### Uso
 
 ```r
@@ -4735,10 +4999,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_FONTE_RENDA_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_FONTE_RENDA_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_FONTE_RENDA_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_FONTE_RENDA_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -4849,7 +5120,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Agência do Cliente*
 
-
 ### Uso
 
 ```r
@@ -4922,10 +5192,17 @@ nulo nas colunas deste grupo após a junção em `Generate_IM_ML_FEATURE_STORE()
 `HISTORICO_AGENCIA` tiver mais de uma categoria não nula para a mesma agência no mês, a
 junção replica as linhas do cliente.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -5037,7 +5314,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Histórico Cadastral do Cliente*
 
-
 ### Uso
 
 ```r
@@ -5100,10 +5376,17 @@ A tabela de origem é filtrada no mês de `dataFeatures` sem agregação por cli
 espera-se um registro por cliente no mês. Clientes ausentes da tabela recebem valor
 nulo nas colunas deste grupo após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -5213,7 +5496,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Limite de Conta*
 
-
 ### Uso
 
 ```r
@@ -5280,10 +5562,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -5393,7 +5682,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Perfil de Risco*
 
-
 ### Uso
 
 ```r
@@ -5458,10 +5746,17 @@ A tabela de origem é filtrada no mês de `dataFeatures` sem agregação por cli
 espera-se um registro por cliente no mês. Clientes ausentes da tabela recebem valor
 nulo nas colunas deste grupo após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_PERFIL_RISCO_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_PERFIL_RISCO_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_PERFIL_RISCO_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_PERFIL_RISCO_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -5567,7 +5862,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Portabilidade de Crédito*
 
-
 ### Uso
 
 ```r
@@ -5654,10 +5948,17 @@ que o indicador resulta sempre `FALSE`. Em
 os dois valores positivos.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -5790,7 +6091,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Portabilidade de Salário*
 
-
 ### Uso
 
 ```r
@@ -5865,10 +6165,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -5993,7 +6300,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Indicadores do Cliente Pessoa Física*
 
-
 ### Uso
 
 ```r
@@ -6056,10 +6362,17 @@ A tabela de origem é filtrada no mês de `dataFeatures` sem agregação por cli
 espera-se um registro por cliente no mês. Clientes ausentes da tabela recebem valor
 nulo nas colunas deste grupo após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -6174,7 +6487,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Recência, Frequência e Valor Monetário*
 
-
 ### Uso
 
 ```r
@@ -6267,10 +6579,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_RFM_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_RFM_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_RFM_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_RFM_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -6453,7 +6772,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Risco e Limites do Cliente*
 
-
 ### Uso
 
 ```r
@@ -6534,10 +6852,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_RISCO_CLIENTE_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_RISCO_CLIENTE_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -6665,7 +6990,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Segmento PGC*
 
-
 ### Uso
 
 ```r
@@ -6736,10 +7060,17 @@ a segunda chama `filter()` sem dados de entrada, o que termina com erro. Por iss
 tabela de saída não é criada.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -6845,7 +7176,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Participação na Carteira de Crédito*
 
-
 ### Uso
 
 ```r
@@ -6933,10 +7263,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_SHARE_WALLET_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_SHARE_WALLET_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_SHARE_WALLET_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_SHARE_WALLET_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -7074,7 +7411,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Saldos em Conta Corrente e Poupança*
 
-
 ### Uso
 
 ```r
@@ -7147,10 +7483,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -7266,7 +7609,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Crédito Tomado*
 
-
 ### Uso
 
 ```r
@@ -7345,10 +7687,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -7475,7 +7824,6 @@ dbplyr: A dplyr back end for databases.
 
 *Gerar a Linhagem de Features de Uso de Canais Digitais*
 
-
 ### Uso
 
 ```r
@@ -7542,10 +7890,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_USO_DIGITAL_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_USO_DIGITAL_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateFeatureLineage_IM_ML_USO_DIGITAL_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_USO_DIGITAL_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -7655,7 +8010,6 @@ dbplyr: A dplyr back end for databases.
 
 *Consolidar as Lineages na Feature Store In-Memory*
 
-
 ### Uso
 
 ```r
@@ -7739,10 +8093,17 @@ Nos pipelines, o argumento é sempre informado com os nomes retornados pelos nod
 Os argumentos `dataFeaturesSummary`, `dataFeaturesSnapshot`, `dataFeaturesLandmark` e
 `dataFeaturesSnapshot` não são usados no corpo da função.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Generate_IM_ML_FEATURE_STORE_fluxo.png){fig-alt="Diagrama Generate_IM_ML_FEATURE_STORE_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Generate_IM_ML_FEATURE_STORE_dependencias.png){fig-alt="Diagrama Generate_IM_ML_FEATURE_STORE_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -7839,7 +8200,6 @@ dbplyr: A dplyr back end for databases.
 
 *Consolidar Target e Features em Dados Históricos*
 
-
 ### Uso
 
 ```r
@@ -7879,14 +8239,22 @@ O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é in
 para o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre
 apenas na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/ConsolidateHistoricalData_fluxo.png){fig-alt="Diagrama ConsolidateHistoricalData_fluxo"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (consolidação
-em SQL no DuckDB, com `EVENT_DATE`), em estágio experimental.
+em SQL no DuckDB, com `EVENT_DATE`), em estágio homologado.
 
 ### Efeitos Colaterais
 
 - recria a tabela `im.HISTORICAL_DATA`.
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/ConsolidateHistoricalData_dependencias.png){fig-alt="Diagrama ConsolidateHistoricalData_dependencias"}
 
 ### Retorno
 
@@ -7939,7 +8307,6 @@ in retail banking. Financial Innovation, 10, 17.
 
 *Montar a Lista de Seleção com Missing Values Imputation*
 
-
 ### Uso
 
 ```r
@@ -7989,7 +8356,15 @@ As colunas de `colunasPreservadas` são mantidas sem alteração.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildImputationSelect_fluxo.png){fig-alt="Diagrama BuildImputationSelect_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildImputationSelect_dependencias.png){fig-alt="Diagrama BuildImputationSelect_dependencias"}
 
 ### Retorno
 
@@ -8037,7 +8412,6 @@ Little, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data
 
 *Aplicar o Data Preprocessing aos Dados Históricos*
 
-
 ### Uso
 
 ```r
@@ -8068,15 +8442,23 @@ sobre a porção de treino, e aplicadas pela projeção SQL do artefato
 `SELECT_FEATURES_FILTER`. Isso evita que categorias observadas apenas no holdout
 influenciem a definição da matriz do modelo (data leakage).
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/PreprocessFeatures_fluxo.png){fig-alt="Diagrama PreprocessFeatures_fluxo"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (execução em
 SQL no DuckDB; one-hot transferido para a projeção da feature selection), em estágio
-experimental.
+homologado.
 
 ### Efeitos Colaterais
 
 - recria a tabela `im.DATA_MODEL`.
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/PreprocessFeatures_dependencias.png){fig-alt="Diagrama PreprocessFeatures_dependencias"}
 
 ### Retorno
 
@@ -8124,7 +8506,6 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 ## ResampleDataModel {#fn-ResampleDataModel .unnumbered}
 
 *Dividir os Dados de Modelagem em Treino, Validação, Holdout e Folds*
-
 
 ### Uso
 
@@ -8188,14 +8569,22 @@ ajuste usa `TRAIN` com `FOLD_ID` $\neq j$, o early stopping usa `VALID` com
 A validação é feita apenas por holdout e validação cruzada de `nFolds` folds, por
 decisão do ambiente corporativo; Brito et al. (2024) usaram 100 folds.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/ResampleDataModel_fluxo.png){fig-alt="Diagrama ResampleDataModel_fluxo"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, em substituição a
-`rsample::initial_split()` e `rsample::vfold_cv()`, em estágio experimental.
+`rsample::initial_split()` e `rsample::vfold_cv()`, em estágio homologado.
 
 ### Efeitos Colaterais
 
 - recria a tabela `im.SPLIT_SET`.
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/ResampleDataModel_dependencias.png){fig-alt="Diagrama ResampleDataModel_dependencias"}
 
 ### Retorno
 
@@ -8247,7 +8636,6 @@ in retail banking. Financial Innovation, 10, 17.
 ## SelectFeatures {#fn-SelectFeatures .unnumbered}
 
 *Selecionar Features por Filtros e Fixar a Projeção do Modelo*
-
 
 ### Uso
 
@@ -8307,11 +8695,19 @@ podem, por isso, ser ligeiramente otimistas; o holdout (`TEST`) não participa d
 seleção e mantém a avaliação final isenta.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/SelectFeatures_fluxo.png){fig-alt="Diagrama SelectFeatures_fluxo"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (filtros de
 variância em SQL, categorias fixadas no treino e projeção SQL como artefato), em
-estágio experimental.
+estágio homologado.
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/SelectFeatures_dependencias.png){fig-alt="Diagrama SelectFeatures_dependencias"}
 
 ### Retorno
 
@@ -8365,7 +8761,6 @@ Selection. Journal of Machine Learning Research, 3, 1157-1182.
 
 *Ler a Matriz do Modelo do DuckDB por Arrow*
 
-
 ### Uso
 
 ```r
@@ -8417,7 +8812,15 @@ flowchart LR
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/FetchModelMatrix_fluxo.png){fig-alt="Diagrama FetchModelMatrix_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/FetchModelMatrix_dependencias.png){fig-alt="Diagrama FetchModelMatrix_dependencias"}
 
 ### Retorno
 
@@ -8474,7 +8877,6 @@ DuckDB. R Client: Arrow integration.
 
 *Construir a Matriz XGBoost a partir da Matriz do Modelo*
 
-
 ### Uso
 
 ```r
@@ -8520,7 +8922,15 @@ Sem `TARGET` (predição), a matriz é criada sem rótulo.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildDMatrixXGBoost_fluxo.png){fig-alt="Diagrama BuildDMatrixXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildDMatrixXGBoost_dependencias.png){fig-alt="Diagrama BuildDMatrixXGBoost_dependencias"}
 
 ### Retorno
 
@@ -8573,7 +8983,6 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 *Otimizar os Hiperparâmetros do Modelo Binário por Busca Bayesiana*
 
-
 ### Uso
 
 ```r
@@ -8623,11 +9032,19 @@ A busca ocorre em escalas transformadas (`TuneModelBoundsXGBoost()`), revertidas
 
 $$\eta = 10^{u_1}, \quad w = 2^{u_2}, \quad \gamma = e^{u_3} - 1, \quad \lambda = 2^{u_4}.$$
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModel_fluxo.png){fig-alt="Diagrama TuneModel_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModel_dependencias.png){fig-alt="Diagrama TuneModel_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds de
 `im.SPLIT_SET`, função objetivo em arquivo próprio, grade inicial encadeada e remoção
-do motor LightGBM), em estágio experimental.
+do motor LightGBM), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -8703,7 +9120,6 @@ rBayesianOptimization: Bayesian Optimization of Hyperparameters.
 
 *Recuperar a Grade Inicial do Hyperparameter Tuning*
 
-
 ### Uso
 
 ```r
@@ -8766,7 +9182,15 @@ flowchart LR
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto como ponto de extensão e implementada
-na versão 0.2.0, em estágio experimental.
+na versão 0.2.0, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModelInitialGrid_fluxo.png){fig-alt="Diagrama TuneModelInitialGrid_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModelInitialGrid_dependencias.png){fig-alt="Diagrama TuneModelInitialGrid_dependencias"}
 
 ### Retorno
 
@@ -8813,7 +9237,6 @@ Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
 
 *Definir os Limites da Busca de Hiperparâmetros do XGBoost*
 
-
 ### Uso
 
 ```r
@@ -8851,10 +9274,17 @@ A transformação `log1p` permite incluir o zero no intervalo de `min_split_loss
 reversão das escalas é feita na função objetivo de `TuneModel()` e na montagem de
 `results`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModelBoundsXGBoost_fluxo.png){fig-alt="Diagrama TuneModelBoundsXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModelBoundsXGBoost_dependencias.png){fig-alt="Diagrama TuneModelBoundsXGBoost_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -8904,7 +9334,6 @@ XGBoost Documentation: Parameters.
 
 *Preparar os Folds do Hyperparameter Tuning*
 
-
 ### Uso
 
 ```r
@@ -8937,11 +9366,19 @@ A pasta é `<tempdir()>/<idModel>`, recriada a cada execução.
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds lidos
-de `FOLD_ID`), em estágio experimental.
+de `FOLD_ID`), em estágio homologado.
 
 ### Efeitos Colaterais
 
 - recria a pasta das matrizes e grava três arquivos por fold.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModelResampleFoldsXGBoost_fluxo.png){fig-alt="Diagrama TuneModelResampleFoldsXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModelResampleFoldsXGBoost_dependencias.png){fig-alt="Diagrama TuneModelResampleFoldsXGBoost_dependencias"}
 
 ### Retorno
 
@@ -8985,7 +9422,6 @@ and model selection. Proceedings of IJCAI 1995, 1137-1143.
 ## TuneModelFoldDataXGBoost {#fn-TuneModelFoldDataXGBoost .unnumbered}
 
 *Preparar as Matrizes XGBoost de um Fold do Tuning*
-
 
 ### Uso
 
@@ -9033,11 +9469,19 @@ leitura e o balanceamento.
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do
-fold em SQL a partir de `FOLD_ID`), em estágio experimental.
+fold em SQL a partir de `FOLD_ID`), em estágio homologado.
 
 ### Efeitos Colaterais
 
 - grava três arquivos binários em `dirDMatrix`.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModelFoldDataXGBoost_fluxo.png){fig-alt="Diagrama TuneModelFoldDataXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModelFoldDataXGBoost_dependencias.png){fig-alt="Diagrama TuneModelFoldDataXGBoost_dependencias"}
 
 ### Retorno
 
@@ -9082,7 +9526,6 @@ XGBoost. DMatrix binary format.
 
 *Balancear as Classes da Base de Treino*
 
-
 ### Uso
 
 ```r
@@ -9120,10 +9563,17 @@ Aplica à base de treino o método de imbalanced data treatment definido em
 O balanceamento deve ser aplicado apenas às bases de ajuste, nunca às bases de
 validação ou de teste, para que as métricas reflitam a distribuição real das classes.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BalanceClass_fluxo.png){fig-alt="Diagrama BalanceClass_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BalanceClass_dependencias.png){fig-alt="Diagrama BalanceClass_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -9167,7 +9617,6 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 *Balancear Classes por Undersampling Aleatória*
 
-
 ### Uso
 
 ```r
@@ -9200,10 +9649,17 @@ limitado ao total disponível. A semente é fixada em `42` por `set.seed(42)`. O
 resultado contém primeiro os registros majoritários amostrados e depois os
 minoritários.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BalanceClassRandomUnder_fluxo.png){fig-alt="Diagrama BalanceClassRandomUnder_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BalanceClassRandomUnder_dependencias.png){fig-alt="Diagrama BalanceClassRandomUnder_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -9245,7 +9701,6 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 ## BalanceClassAdanear {#fn-BalanceClassAdanear .unnumbered}
 
 *Balancear Classes com ADASYN e NearMiss*
-
 
 ### Uso
 
@@ -9290,10 +9745,17 @@ com valores em $\{0, 1, NA\}$. As colunas que já eram lógicas em `database` fo
 convertidas para inteiro antes do balanceamento e permanecem inteiras no resultado.
 :::
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BalanceClassAdanear_fluxo.png){fig-alt="Diagrama BalanceClassAdanear_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BalanceClassAdanear_dependencias.png){fig-alt="Diagrama BalanceClassAdanear_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -9342,7 +9804,6 @@ from Imbalanced Datasets.
 ## TuneModelEvaluateFoldsAdapter {#fn-TuneModelEvaluateFoldsAdapter .unnumbered}
 
 *Adaptar um Ponto da Busca Bayesiana à Avaliação nos Folds*
-
 
 ### Uso
 
@@ -9398,11 +9859,19 @@ namespace `debugger`, com os hiperparâmetros, o resultado e o tempo.
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de `TuneModel()`, em estágio
-experimental.
+homologado.
 
 ### Efeitos Colaterais
 
 - incrementa a opção `tmpCount`, contador de avaliações.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModelEvaluateFoldsAdapter_fluxo.png){fig-alt="Diagrama TuneModelEvaluateFoldsAdapter_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModelEvaluateFoldsAdapter_dependencias.png){fig-alt="Diagrama TuneModelEvaluateFoldsAdapter_dependencias"}
 
 ### Retorno
 
@@ -9450,7 +9919,6 @@ Machine Learning Algorithms. Advances in Neural Information Processing Systems 2
 
 *Avaliar um Candidato de Hiperparâmetros na Cross-Validation*
 
-
 ### Uso
 
 ```r
@@ -9482,10 +9950,17 @@ A execução usa `furrr::future_map()` com `chunk_size = 1`, de modo que cada fo
 tarefa independente do plano `future` registrado em `TuneModel()`, e `seed = 42L` para
 fluxos de números aleatórios reprodutíveis.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModelEvaluateXGBoostFolds_fluxo.png){fig-alt="Diagrama TuneModelEvaluateXGBoostFolds_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModelEvaluateXGBoostFolds_dependencias.png){fig-alt="Diagrama TuneModelEvaluateXGBoostFolds_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -9537,7 +10012,6 @@ furrr: Apply Mapping Functions in Parallel using Futures.
 
 *Avaliar um Candidato de Hiperparâmetros em um Fold*
 
-
 ### Uso
 
 ```r
@@ -9566,7 +10040,15 @@ por `TuneModelFoldDataXGBoost()`, com `params$innerThreads` threads.
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de
-`TuneModelEvaluateXGBoostFolds()`, em estágio experimental.
+`TuneModelEvaluateXGBoostFolds()`, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModelEvaluateXGBoostFold_fluxo.png){fig-alt="Diagrama TuneModelEvaluateXGBoostFold_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModelEvaluateXGBoostFold_dependencias.png){fig-alt="Diagrama TuneModelEvaluateXGBoostFold_dependencias"}
 
 ### Retorno
 
@@ -9611,7 +10093,6 @@ curves. Proceedings of ICML 2006, 233-240.
 
 *Avaliar um Candidato de Hiperparâmetros em um Fold*
 
-
 ### Uso
 
 ```r
@@ -9646,10 +10127,17 @@ $$\mathrm{AUC\text{-}PR} = \int_0^1 P(R) \, dR$$
 A predição mantém `TARGET` e `.pred_positive`, probabilidade da classe positiva usada
 por `yardstick::pr_auc_vec()`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/TuneModelEvaluateXGBoost_fluxo.png){fig-alt="Diagrama TuneModelEvaluateXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/TuneModelEvaluateXGBoost_dependencias.png){fig-alt="Diagrama TuneModelEvaluateXGBoost_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -9704,7 +10192,6 @@ Lecture Notes in Computer Science, 1524, 55-69.
 
 *Converter o Histórico da Busca Bayesiana para o Contrato de Tuning*
 
-
 ### Uso
 
 ```r
@@ -9750,7 +10237,15 @@ O histórico convertido alimenta a view
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/ConvertTuneHistoryXGBoost_fluxo.png){fig-alt="Diagrama ConvertTuneHistoryXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/ConvertTuneHistoryXGBoost_dependencias.png){fig-alt="Diagrama ConvertTuneHistoryXGBoost_dependencias"}
 
 ### Retorno
 
@@ -9794,7 +10289,6 @@ XGBoost Parameters.
 
 *Ajustar o Modelo Preditivo Final*
 
-
 ### Uso
 
 ```r
@@ -9824,7 +10318,15 @@ arquivo `FitModel<Algoritmo>.R`.
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (remoção do
-LightGBM), em estágio experimental.
+LightGBM), em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/FitModel_fluxo.png){fig-alt="Diagrama FitModel_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/FitModel_dependencias.png){fig-alt="Diagrama FitModel_dependencias"}
 
 ### Retorno
 
@@ -9872,7 +10374,6 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 *Ajustar o Modelo Final com XGBoost*
 
-
 ### Uso
 
 ```r
@@ -9915,15 +10416,23 @@ com $w_i = 10$ quando $y_i = 1$ e $w_i = 1$ quando $y_i = 0$.
 Os hiperparâmetros são lidos de `hyperParams$results`, na escala do XGBoost. A
 semente do XGBoost é `42`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/FitModelXGBoost_fluxo.png){fig-alt="Diagrama FitModelXGBoost_fluxo"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (matrizes de
 `im.SPLIT_SET`, early stopping e leitura correta de `results`), em estágio
-experimental.
+homologado.
 
 ### Efeitos Colaterais
 
 - grava `predictive_model.zip` na pasta de artefatos do modelo.
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/FitModelXGBoost_dependencias.png){fig-alt="Diagrama FitModelXGBoost_dependencias"}
 
 ### Retorno
 
@@ -9972,7 +10481,6 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 *Preparar as Matrizes XGBoost do Modelo Final*
 
-
 ### Uso
 
 ```r
@@ -10011,7 +10519,15 @@ A divisão é a mesma usada no tuning, agora sem excluir fold algum: o modelo fi
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
-`im.SPLIT_SET`), em estágio experimental.
+`im.SPLIT_SET`), em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/FitModelDataXGBoost_fluxo.png){fig-alt="Diagrama FitModelDataXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/FitModelDataXGBoost_dependencias.png){fig-alt="Diagrama FitModelDataXGBoost_dependencias"}
 
 ### Retorno
 
@@ -10059,7 +10575,6 @@ Trade (2nd ed., pp. 53-67). Springer.
 
 *Carregar o Modelo XGBoost do Arquivo Compactado*
 
-
 ### Uso
 
 ```r
@@ -10087,7 +10602,15 @@ permite carregá-lo também em Python, Java ou C++. A leitura usa
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de `EvaluateModel()` e
-`PredictModel()`, em estágio experimental.
+`PredictModel()`, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/LoadModelXGBoost_fluxo.png){fig-alt="Diagrama LoadModelXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/LoadModelXGBoost_dependencias.png){fig-alt="Diagrama LoadModelXGBoost_dependencias"}
 
 ### Retorno
 
@@ -10135,7 +10658,6 @@ XGBoost. Introduction to Model IO.
 
 *Avaliar o Desempenho do Modelo no Holdout*
 
-
 ### Uso
 
 ```r
@@ -10169,10 +10691,18 @@ Carrega o modelo XGBoost ajustado, aplica-o à porção de holdout (`TEST`) de
 O holdout não participa da feature selection, do tuning nem do ajuste; as métricas
 refletem a distribuição observada das classes.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/EvaluateModel_fluxo.png){fig-alt="Diagrama EvaluateModel_fluxo"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (holdout lido
-de `im.SPLIT_SET`), em estágio experimental.
+de `im.SPLIT_SET`), em estágio homologado.
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/EvaluateModel_dependencias.png){fig-alt="Diagrama EvaluateModel_dependencias"}
 
 ### Retorno
 
@@ -10222,7 +10752,6 @@ than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLO
 
 *Executar a Predição Binária com XGBoost*
 
-
 ### Uso
 
 ```r
@@ -10266,10 +10795,17 @@ A função mantém a predição separada do ajuste, o que permite aplicar o mesm
 pontos de corte operacionais diferentes. O fator `.pred_class` tem `positive` como
 primeiro nível, compatível com `event_level = "first"` do `yardstick`.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/PredictModelXGBoost_fluxo.png){fig-alt="Diagrama PredictModelXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/PredictModelXGBoost_dependencias.png){fig-alt="Diagrama PredictModelXGBoost_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -10318,7 +10854,6 @@ Annals of Statistics, 29(5), 1189-1232.
 ## EvaluateModelBinary {#fn-EvaluateModelBinary .unnumbered}
 
 *Avaliar o Desempenho de um Modelo Preditivo Binário*
-
 
 ### Uso
 
@@ -10382,10 +10917,17 @@ por `yardstick::metric_set()`, avaliado na carga do arquivo. As métricas são:
 `pr_auc` é mais informativa que a `roc_auc`, pois depende diretamente da precisão na
 classe positiva.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/EvaluateModelBinary_fluxo.png){fig-alt="Diagrama EvaluateModelBinary_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/EvaluateModelBinary_dependencias.png){fig-alt="Diagrama EvaluateModelBinary_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -10443,7 +10985,6 @@ yardstick: Tidy Characterizations of Model Performance.
 
 *Calcular a Importância das Features do Modelo XGBoost*
 
-
 ### Uso
 
 ```r
@@ -10477,9 +11018,17 @@ As três medidas somam 1 sobre as features usadas pelo modelo; features que não
 em nenhuma divisão não constam do resultado. O resultado é ordenado pelo `gain`, em
 ordem decrescente, e alimenta o model card (`PublishVetiverModelCard()`).
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/EvaluateModelFeatureImportanceXGBoost_fluxo.png){fig-alt="Diagrama EvaluateModelFeatureImportanceXGBoost_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/EvaluateModelFeatureImportanceXGBoost_dependencias.png){fig-alt="Diagrama EvaluateModelFeatureImportanceXGBoost_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Retorno
 
@@ -10533,7 +11082,6 @@ XGBoost. Feature Importance (`xgb.importance`).
 
 *Preparar a Base de Predição com o Filtro de Features do Modelo*
 
-
 ### Uso
 
 ```r
@@ -10571,14 +11119,22 @@ na predição resulta em uma indicadora constante zero. Nenhuma estatística é
 recalculada na base de predição, o que evita data leakage e mantém o modelo
 reprodutível a partir do artefato.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/PredictModelData_fluxo.png){fig-alt="Diagrama PredictModelData_fluxo"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, em substituição a
-`ConsolidatePredictionData()`, em estágio experimental.
+`ConsolidatePredictionData()`, em estágio homologado.
 
 ### Efeitos Colaterais
 
 - recria a tabela `im.PREDICTION_DATA`.
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/PredictModelData_dependencias.png){fig-alt="Diagrama PredictModelData_dependencias"}
 
 ### Retorno
 
@@ -10617,7 +11173,6 @@ Data, 6(4), 15.
 
 *Calcular as Predições do Modelo*
 
-
 ### Uso
 
 ```r
@@ -10649,10 +11204,18 @@ A classe é atribuída por `PredictModelXGBoost()` com o ponto de corte da opç�
 `predy_positive_class_threshold`. As faixas de risco (verde, amarelo e vermelho) são
 calculadas na publicação (`Publish_ML_MODEL_PREDICTION()`).
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/PredictModel_fluxo.png){fig-alt="Diagrama PredictModel_fluxo"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
-`im.PREDICTION_DATA` por Arrow), em estágio experimental.
+`im.PREDICTION_DATA` por Arrow), em estágio homologado.
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/PredictModel_dependencias.png){fig-alt="Diagrama PredictModel_dependencias"}
 
 ### Retorno
 
@@ -10690,7 +11253,6 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 ## Publish_ML_FEATURE_GENERATION {#fn-Publish_ML_FEATURE_GENERATION .unnumbered}
 
 *Registrar a Geração de Features*
-
 
 ### Uso
 
@@ -10740,10 +11302,18 @@ O `LINEAGE_CONTRACT` da geração lista as lineages registradas no ambiente
 | `TRUE` | `dk.ML_FEATURE_GENERATION` (definitivo) | nenhuma |
 | `FALSE` | provisório (`-AAAAMM`) | `im.ML_FEATURE_GENERATION` |
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Publish_ML_FEATURE_GENERATION_fluxo.png){fig-alt="Diagrama Publish_ML_FEATURE_GENERATION_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Publish_ML_FEATURE_GENERATION_dependencias.png){fig-alt="Diagrama Publish_ML_FEATURE_GENERATION_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação
-em `im` com identificador provisório), em estágio experimental.
+em `im` com identificador provisório), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -10804,7 +11374,6 @@ ISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3.
 
 *Registrar a Lineage de uma Feature Lineage*
 
-
 ### Uso
 
 ```r
@@ -10859,11 +11428,19 @@ identificador é o provisório atribuído por `Publish_ML_FEATURE_GENERATION()`.
 Um registro anterior da mesma lineage e geração é substituído, o que permite
 reexecutar o node.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Publish_ML_FEATURE_LINEAGE_fluxo.png){fig-alt="Diagrama Publish_ML_FEATURE_LINEAGE_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Publish_ML_FEATURE_LINEAGE_dependencias.png){fig-alt="Diagrama Publish_ML_FEATURE_LINEAGE_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 (`LINEAGE_CONTENT` com a auditoria dos CTAS, gravação em `im`), em estágio
-experimental.
+homologado.
 
 ### Efeitos Colaterais
 
@@ -10925,7 +11502,6 @@ OpenLineage. Object Model and RunEvent specification 2.0.2.
 
 *Publicar a Feature Store da Geração no DuckDB em Memória*
 
-
 ### Uso
 
 ```r
@@ -10982,10 +11558,18 @@ Os tipos do DuckDB são mais restritos que os do Oracle, e a conversão é expl�
 A leitura usa o catálogo `ora_bulk` (extensão `oraduck`), que transfere o resultado em
 lotes de Arrow, adequado ao volume da feature store.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Publish_ML_FEATURE_STORE_fluxo.png){fig-alt="Diagrama Publish_ML_FEATURE_STORE_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Publish_ML_FEATURE_STORE_dependencias.png){fig-alt="Diagrama Publish_ML_FEATURE_STORE_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (carga em
-`im` e reaproveitamento do contexto), em estágio experimental.
+`im` e reaproveitamento do contexto), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -11047,7 +11631,6 @@ Apache Arrow. Columnar Format Specification.
 
 *Registrar o Modelo Preditivo*
 
-
 ### Uso
 
 ```r
@@ -11091,10 +11674,18 @@ As versões dos pacotes usados não são gravadas no registro: elas ficam nos me
 cada artefato, lidas na execução com `packageVersion()`
 (`Publish_ML_MODEL_ARTIFACT()`).
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_REGISTRY_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_REGISTRY_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_REGISTRY_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_REGISTRY_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-`im` com identificador provisório), em estágio experimental.
+`im` com identificador provisório), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -11156,7 +11747,6 @@ Model Risk Management.
 
 *Publicar o Target e a Divisão da Amostra*
 
-
 ### Uso
 
 ```r
@@ -11204,10 +11794,18 @@ A gravação é feita inteiramente em SQL, sem trazer linhas ao R:
 `DATA_TARGET_LIMIT`, para os positivos, e a própria `DATA_REFERENCIA` para os
 negativos.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_TARGET_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_TARGET_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_TARGET_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_TARGET_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-SQL a partir de `im.SPLIT_SET`, com `EVENT_DATE`), em estágio experimental.
+SQL a partir de `im.SPLIT_SET`, com `EVENT_DATE`), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -11267,7 +11865,6 @@ Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.
 
 *Publicar o Modelo como Objeto Vetiver*
 
-
 ### Uso
 
 ```r
@@ -11302,9 +11899,17 @@ referência continua sendo o JSON do XGBoost em `ML_MODEL_ARTIFACT`
 camada de implantação e a base do model card (`PublishVetiverModelCard()`), e prepara
 a integração futura com o MLflow.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/PublishVetiverModel_fluxo.png){fig-alt="Diagrama PublishVetiverModel_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/PublishVetiverModel_dependencias.png){fig-alt="Diagrama PublishVetiverModel_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -11361,7 +11966,6 @@ Posit. pins: Pin, Discover, and Share Resources. <https://pins.rstudio.com/>
 ## PublishVetiverModelCard {#fn-PublishVetiverModelCard .unnumbered}
 
 *Publicar o Model Card do Modelo em PDF*
-
 
 ### Uso
 
@@ -11430,9 +12034,17 @@ A PR-AUC de um classificador aleatório é igual à prevalência do evento; a ra
 renderizado do template `Sources/model_card_template.Rmd` com o `rmarkdown` e o
 XeLaTeX.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/PublishVetiverModelCard_fluxo.png){fig-alt="Diagrama PublishVetiverModelCard_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/PublishVetiverModelCard_dependencias.png){fig-alt="Diagrama PublishVetiverModelCard_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -11497,7 +12109,6 @@ the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE
 
 *Publicar o Relatório de Conformidade da Feature Store com o Pointblank*
 
-
 ### Uso
 
 ```r
@@ -11554,9 +12165,17 @@ O agent não interrompe nem alerta o pipeline: o relatório é evidência de con
 pois o próprio banco já impõe as restrições. A verificação roda no DuckDB, sem trazer
 os dados ao R.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/PublishPointblankAgent_fluxo.png){fig-alt="Diagrama PublishPointblankAgent_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/PublishPointblankAgent_dependencias.png){fig-alt="Diagrama PublishPointblankAgent_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -11617,7 +12236,6 @@ Pointblank. Introduction to the Data Quality Reporting Workflow (VALID-I).
 
 *Publicar o Dicionário da Feature Store com o Pointblank*
 
-
 ### Uso
 
 ```r
@@ -11658,9 +12276,17 @@ de referência, a origem das regras e as observações, vêm de
 O informant lê da tabela apenas as dimensões (número de linhas e de colunas), em
 `incorporate()`; nenhum valor de cliente é incluído no relatório.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/PublishPointblankInformant_fluxo.png){fig-alt="Diagrama PublishPointblankInformant_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/PublishPointblankInformant_dependencias.png){fig-alt="Diagrama PublishPointblankInformant_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -11719,7 +12345,6 @@ Pointblank. Intro to Information Management.
 ## Publish_ML_MODEL_ARTIFACT {#fn-Publish_ML_MODEL_ARTIFACT .unnumbered}
 
 *Publicar os Artefatos do Modelo Preditivo*
-
 
 ### Uso
 
@@ -11783,11 +12408,19 @@ feature selection é reaplicado na predição por `PredictModelData()`.
 A gravação de cada instância é feita por `InsertModelArtifact()`, que monta os
 metadados de integridade, linhagem e proveniência.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_ARTIFACT_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_ARTIFACT_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_ARTIFACT_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_ARTIFACT_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
 `im`, filtro da feature selection com SQL de projeção, importância das features, model
-card e relatórios do pointblank), em estágio experimental.
+card e relatórios do pointblank), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -11857,7 +12490,6 @@ Machine Learning (ML).
 
 *Ler os Bytes do Primeiro Arquivo de um Arquivo Compactado*
 
-
 ### Uso
 
 ```r
@@ -11885,7 +12517,15 @@ Gravar o `.zip` tornaria o conteúdo incompatível com o formato registrado.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/ReadZipEntryRaw_fluxo.png){fig-alt="Diagrama ReadZipEntryRaw_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/ReadZipEntryRaw_dependencias.png){fig-alt="Diagrama ReadZipEntryRaw_dependencias"}
 
 ### Retorno
 
@@ -11934,7 +12574,6 @@ XGBoost. Introduction to Model IO.
 ## InsertModelArtifact {#fn-InsertModelArtifact .unnumbered}
 
 *Gravar uma Instância de Artefato do Modelo*
-
 
 ### Uso
 
@@ -11993,11 +12632,19 @@ Fluxo:
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de
-`Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+`Publish_ML_MODEL_ARTIFACT()`, em estágio homologado.
 
 ### Efeitos Colaterais
 
 - substitui uma linha em `im.ML_MODEL_ARTIFACT`.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/InsertModelArtifact_fluxo.png){fig-alt="Diagrama InsertModelArtifact_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/InsertModelArtifact_dependencias.png){fig-alt="Diagrama InsertModelArtifact_dependencias"}
 
 ### Retorno
 
@@ -12054,7 +12701,6 @@ NIST (2015). FIPS 180-4: Secure Hash Standard (SHS).
 
 *Montar os Metadados de Instância de um Artefato*
 
-
 ### Uso
 
 ```r
@@ -12108,7 +12754,15 @@ execução, o que torna o BOM fiel ao ambiente que produziu o artefato.
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de
-`Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+`Publish_ML_MODEL_ARTIFACT()`, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/BuildArtifactMetadata_fluxo.png){fig-alt="Diagrama BuildArtifactMetadata_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/BuildArtifactMetadata_dependencias.png){fig-alt="Diagrama BuildArtifactMetadata_dependencias"}
 
 ### Retorno
 
@@ -12171,7 +12825,6 @@ Ecma International (2024). ECMA-424: CycloneDX Bill of Materials Specification.
 
 *Gerar um Identificador UUID Versão 7*
 
-
 ### Uso
 
 ```r
@@ -12204,7 +12857,15 @@ favorece índices e a leitura cronológica dos metadados.
 ### Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de
-`Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+`Publish_ML_MODEL_ARTIFACT()`, em estágio homologado.
+
+### Estrutura da Função
+
+![](referencia/funcoes/figures/GenerateUUIDv7_fluxo.png){fig-alt="Diagrama GenerateUUIDv7_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/GenerateUUIDv7_dependencias.png){fig-alt="Diagrama GenerateUUIDv7_dependencias"}
 
 ### Retorno
 
@@ -12255,7 +12916,6 @@ IDentifiers (UUIDs). IETF.
 
 *Publicar as Predições e as Faixas de Risco*
 
-
 ### Uso
 
 ```r
@@ -12297,10 +12957,18 @@ A faixa de risco usa o limiar $t$ da opção `predy_positive_class_threshold` (p
 `TARGET_INDICATOR_RYG` e `TARGET_MEDIAN_SIM` (a mediana $m$). Os registros
 anteriores do mesmo modelo são substituídos.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_PREDICTION_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_PREDICTION_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_PREDICTION_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_PREDICTION_dependencias"}
+
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-`im` com identificadores provisórios), em estágio experimental.
+`im` com identificadores provisórios), em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -12360,7 +13028,6 @@ retail banking. Financial Innovation, 10, 17.
 
 *Publicar os Artefatos de Log da Execução*
 
-
 ### Uso
 
 ```r
@@ -12399,9 +13066,17 @@ processos, memória, limite de threads, `lscpu` e informações de sessão.
 A telemetria é registrada por `LogNodeRunTelemetry()` em um arquivo por node; os
 arquivos são lidos por `autometric::log_read()` e empilhados.
 
+### Estrutura da Função
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_ARTIFACT_LOG_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_ARTIFACT_LOG_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/funcoes/figures/Publish_ML_MODEL_ARTIFACT_LOG_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_ARTIFACT_LOG_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -12461,7 +13136,6 @@ autometric: Background Resource Logging. R package.
 
 *Gerar o Target DESERCAO*
 
-
 ### Uso
 
 ```r
@@ -12511,10 +13185,17 @@ do target.
 na Predictive Factory. Cada learning task define a sua `Generate_TARGET()`; é a única
 função do pipeline que pertence à learning task, e não à Predictive Factory.
 
+### Estrutura da Função
+
+![](referencia/learning-tasks/desercao/figures/Generate_TARGET_fluxo.png){fig-alt="Diagrama Generate_TARGET_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/learning-tasks/desercao/figures/Generate_TARGET_dependencias.png){fig-alt="Diagrama Generate_TARGET_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -12559,7 +13240,6 @@ retail banking. Financial Innovation, 10, 17.
 ## Generate_TARGET (of_inflow) {#fn-of_inflow-Generate_TARGET .unnumbered}
 
 *Gerar o Target OF_INFLOW*
-
 
 ### Uso
 
@@ -12611,10 +13291,17 @@ válido cujo primeiro consentimento de entrada ocorreu no período do target.
 na Predictive Factory. Cada learning task define a sua `Generate_TARGET()`; é a única
 função do pipeline que pertence à learning task, e não à Predictive Factory.
 
+### Estrutura da Função
+
+![](referencia/learning-tasks/of_inflow/figures/Generate_TARGET_fluxo.png){fig-alt="Diagrama Generate_TARGET_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/learning-tasks/of_inflow/figures/Generate_TARGET_dependencias.png){fig-alt="Diagrama Generate_TARGET_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -12661,7 +13348,6 @@ retail banking. Financial Innovation, 10, 17.
 
 *Atualizar o Histórico do Primeiro Consentimento de Open Finance Inflow*
 
-
 ### Uso
 
 ```r
@@ -12698,11 +13384,19 @@ posteriores.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 da learning task, em estágio experimental.
+Função introduzida na versão 0.1.0 da learning task, em estágio homologado.
 
 ### Efeitos Colaterais
 
 - recria a tabela `OF_HIST_PRIMEIRO_CONSENT_INFLOW` no Oracle quando desatualizada.
+
+### Estrutura da Função
+
+![](referencia/learning-tasks/of_inflow/figures/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW_fluxo.png){fig-alt="Diagrama Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/learning-tasks/of_inflow/figures/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW_dependencias.png){fig-alt="Diagrama Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW_dependencias"}
 
 ### Retorno
 
@@ -12734,7 +13428,6 @@ Banco Central do Brasil. Open Finance Brasil.
 ## Generate_TARGET (of_outflow) {#fn-of_outflow-Generate_TARGET .unnumbered}
 
 *Gerar o Target OF_OUTFLOW*
-
 
 ### Uso
 
@@ -12786,10 +13479,17 @@ válido cujo primeiro consentimento de saída ocorreu no período do target.
 na Predictive Factory. Cada learning task define a sua `Generate_TARGET()`; é a única
 função do pipeline que pertence à learning task, e não à Predictive Factory.
 
+### Estrutura da Função
+
+![](referencia/learning-tasks/of_outflow/figures/Generate_TARGET_fluxo.png){fig-alt="Diagrama Generate_TARGET_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/learning-tasks/of_outflow/figures/Generate_TARGET_dependencias.png){fig-alt="Diagrama Generate_TARGET_dependencias"}
+
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ### Efeitos Colaterais
 
@@ -12836,7 +13536,6 @@ retail banking. Financial Innovation, 10, 17.
 
 *Atualizar o Histórico do Primeiro Consentimento de Open Finance Outflow*
 
-
 ### Uso
 
 ```r
@@ -12872,11 +13571,19 @@ posteriores.
 
 ### Ciclo de Vida
 
-Função introduzida na versão 0.1.0 da learning task, em estágio experimental.
+Função introduzida na versão 0.1.0 da learning task, em estágio homologado.
 
 ### Efeitos Colaterais
 
 - recria a tabela `OF_HIST_PRIMEIRO_CONSENT_OUTFLOW` no Oracle quando desatualizada.
+
+### Estrutura da Função
+
+![](referencia/learning-tasks/of_outflow/figures/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW_fluxo.png){fig-alt="Diagrama Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW_fluxo"}
+
+### Funções Chamadas
+
+![](referencia/learning-tasks/of_outflow/figures/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW_dependencias.png){fig-alt="Diagrama Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW_dependencias"}
 
 ### Retorno
 

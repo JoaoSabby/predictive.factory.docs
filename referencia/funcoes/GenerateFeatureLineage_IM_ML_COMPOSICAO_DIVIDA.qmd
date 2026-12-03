@@ -22,7 +22,7 @@ GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Identifica os clientes válidos com conta de composição de dívida, consignada ou não
 consignada, em algum mês da summary window.
@@ -70,10 +70,17 @@ A tabela contém apenas os clientes em que a condição foi observada, com o ind
 igual a `TRUE`. Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo
 após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 
+## Estrutura da Função
+
+![](figures/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA_fluxo"}
+
+## Funções Chamadas
+
+![](figures/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 

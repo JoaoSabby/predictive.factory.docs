@@ -81,10 +81,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-6e5c6edfba9864283ec8a15cfc66d8ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-ffefe092925f0bfb23b97cd24a026fc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-5bceeaad9fa993c5886b02ab72a5364b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-ffefe092925f0bfb23b97cd24a026fc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-62eec835f3509a7632d32dc7b8fc8d08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0281eeb03b679b6adc6a573478ec9eee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-62eec835f3509a7632d32dc7b8fc8d08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/glossario-1.0.0/glossario.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1276,6 +1279,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossário</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../apendices/licencas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Licenças</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -1292,6 +1301,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#descrição" id="toc-descrição" class="nav-link" data-scroll-target="#descrição">Descrição</a></li>
   <li><a href="#parâmetros" id="toc-parâmetros" class="nav-link" data-scroll-target="#parâmetros">Parâmetros</a></li>
   <li><a href="#detalhes" id="toc-detalhes" class="nav-link" data-scroll-target="#detalhes">Detalhes</a></li>
+  <li><a href="#estrutura-da-função" id="toc-estrutura-da-função" class="nav-link" data-scroll-target="#estrutura-da-função">Estrutura da Função</a></li>
+  <li><a href="#funções-chamadas" id="toc-funções-chamadas" class="nav-link" data-scroll-target="#funções-chamadas">Funções Chamadas</a></li>
   <li><a href="#ciclo-de-vida" id="toc-ciclo-de-vida" class="nav-link" data-scroll-target="#ciclo-de-vida">Ciclo de Vida</a></li>
   <li><a href="#efeitos-colaterais" id="toc-efeitos-colaterais" class="nav-link" data-scroll-target="#efeitos-colaterais">Efeitos Colaterais</a></li>
   <li><a href="#retorno" id="toc-retorno" class="nav-link" data-scroll-target="#retorno">Retorno</a></li>
@@ -1338,7 +1349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="descrição" class="level2">
 <h2 class="anchored" data-anchor-id="descrição">Descrição</h2>
-<p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="figures/lifecycle-experimental.svg" class="img-fluid" alt="Ciclo de vida: Experimental"></a></p>
+<p><a href="../../fundamentos/padroes-normas-conceitos.html#sec-versionamento"><img src="figures/lifecycle-homologado.svg" class="img-fluid" alt="Ciclo de vida: Homologado"></a></p>
 <p>Grava ou substitui o valor de uma opção na tabela <code>im.ML_LIBRARY_OPTION</code>. A alteração vale para todos os processos da execução corrente e é descartada na próxima chamada de <code>SetOptions()</code>.</p>
 </section>
 <section id="parâmetros" class="level2">
@@ -1374,9 +1385,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
 <p>O valor é serializado em JSON por <code>jsonlite::toJSON(auto_unbox = TRUE)</code> e gravado por <code>INSERT OR REPLACE</code>. Quando <code>description</code> é <code>NULL</code>, a descrição já existente é mantida. Para alterar o padrão de forma permanente, edite <code>Sources/options.yaml</code>.</p>
 </section>
+<section id="estrutura-da-função" class="level2">
+<h2 class="anchored" data-anchor-id="estrutura-da-função">Estrutura da Função</h2>
+<p><a href="figures/SetOption_fluxo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="figures/SetOption_fluxo.png" class="img-fluid" alt="Diagrama SetOption_fluxo"></a></p>
+</section>
+<section id="funções-chamadas" class="level2">
+<h2 class="anchored" data-anchor-id="funções-chamadas">Funções Chamadas</h2>
+<p><a href="figures/SetOption_dependencias.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="figures/SetOption_dependencias.png" class="img-fluid" alt="Diagrama SetOption_dependencias"></a></p>
+</section>
 <section id="ciclo-de-vida" class="level2">
 <h2 class="anchored" data-anchor-id="ciclo-de-vida">Ciclo de Vida</h2>
-<p>Função introduzida na versão 0.2.0 do projeto, em estágio experimental.</p>
+<p>Função introduzida na versão 0.2.0 do projeto, em estágio homologado.</p>
 </section>
 <section id="efeitos-colaterais" class="level2">
 <h2 class="anchored" data-anchor-id="efeitos-colaterais">Efeitos Colaterais</h2>
@@ -1411,7 +1430,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
 <p>DuckDB. INSERT Statement: INSERT OR REPLACE. <a href="https://duckdb.org/docs/sql/statements/insert" class="uri">https://duckdb.org/docs/sql/statements/insert</a></p>
 <hr>
-<p><em>Gerado a partir de <code>SetOption.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>SetOption.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>
@@ -1522,6 +1541,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            // default icon
+            link.classList.add("external");
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -1916,6 +1937,80 @@ window.addEventListener('message', function(event){
   });
 })();
 </script>
+<script>
+/* Ampliacao dos diagramas Mermaid: o clique abre uma copia do SVG em uma janela
+   sobreposta, ajustada a area visivel; o clique fora do diagrama, o botao de fechar ou
+   a tecla Esc encerram a ampliacao. As imagens comuns ja usam o lightbox do Quarto. */
+(function(){
+  function fechar(){
+    var janela = document.querySelector('.pf-ampliado');
+    if(janela) janela.remove();
+    document.removeEventListener('keydown', teclaEsc);
+  }
+  function teclaEsc(ev){ if(ev.key === 'Escape') fechar(); }
+  function abrir(svg){
+    var janela = document.createElement('div');
+    janela.className = 'pf-ampliado';
+    janela.setAttribute('role', 'dialog');
+    janela.setAttribute('aria-label', 'Diagrama ampliado');
+    var quadro = document.createElement('div');
+    quadro.className = 'pf-ampliado-quadro';
+    var copia = svg.cloneNode(true);
+    copia.removeAttribute('style');
+    copia.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    quadro.appendChild(copia);
+    var botao = document.createElement('button');
+    botao.className = 'pf-ampliado-fechar';
+    botao.setAttribute('aria-label', 'Fechar');
+    botao.innerHTML = '&times;';
+    janela.appendChild(quadro);
+    janela.appendChild(botao);
+    janela.addEventListener('click', function(ev){ if(ev.target === janela || ev.target === botao) fechar(); });
+    document.body.appendChild(janela);
+    document.addEventListener('keydown', teclaEsc);
+    botao.focus();
+  }
+  /* O Mermaid desenha os diagramas apos o carregamento; o clique e tratado por delegacao */
+  document.addEventListener('click', function(ev){
+    if(document.querySelector('.pf-ampliado')) return;
+    var svg = ev.target.closest && ev.target.closest('.mermaid svg, .mermaid-js svg');
+    if(!svg || ev.target.closest('a')) return;
+    abrir(svg);
+  });
+})();
+</script>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

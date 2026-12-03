@@ -4,7 +4,7 @@
 #' BalanceClassAdanear(database, balanceClassConfig, nThreads)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Balanceia a base de treino combinando oversampling sintética adaptativa (ADASYN) da
 #' classe minoritária e undersampling NearMiss da classe majoritária, por meio de
@@ -29,7 +29,7 @@
 #' convertidas para inteiro antes do balanceamento e permanecem inteiras no resultado.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BalanceClassAdanear, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "BalanceClassAdanear_fluxo")`
 #'
@@ -38,8 +38,7 @@
 #'   show_imports = "packages", lines = FALSE), "BalanceClassAdanear_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @param database Data frame com `TARGET` e as features.
 #' @param balanceClassConfig Lista com `adasyn_k`, `adasyn_ratio`, `nearmiss_k` e

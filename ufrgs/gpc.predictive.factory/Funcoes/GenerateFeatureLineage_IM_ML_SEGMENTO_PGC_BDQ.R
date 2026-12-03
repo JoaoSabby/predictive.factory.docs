@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Seleciona, na data de referência, a descrição do segmento PGC de cada cliente válido em
 #' `POS_CLIENTE_SEGMENTO_PGC_BDQ`, com espaços substituídos por underline.
@@ -52,7 +52,7 @@
 #' tabela de saída não é criada.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ_fluxo")`
@@ -63,8 +63,7 @@
 #'   "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de

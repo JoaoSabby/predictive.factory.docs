@@ -4,7 +4,7 @@
 #' DeployDuckdb()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Copia para o banco nativo do DuckDB (`dk`) as linhas das tabelas `ML_*` publicadas no
 #' banco em memória (`im`) durante a execução, já com os identificadores definitivos.
@@ -31,7 +31,7 @@
 #' não são alteradas. Em caso de erro, a transação é desfeita e as tabelas de `im` são
 #' preservadas.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DeployDuckdb, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "DeployDuckdb_fluxo")`
 #'
@@ -40,7 +40,7 @@
 #'   show_imports = "packages", lines = FALSE), "DeployDuckdb_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui,
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui,
 #' com `AssignIdentifiers_ML_IM()`, a `ConsolidateTables_ML()`.
 #'
 #' @section Efeitos Colaterais:

@@ -12,7 +12,7 @@ BuildPipeline()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Monta a lista completa de nodes do pipeline preditivo, concatenando os pipelines de
 cada fase e aplicando a todos os nodes os ganchos de inicialização e de registro de
@@ -48,10 +48,17 @@ Os caminhos de log são lidos do ambiente global, onde foram publicados por
 `LoadPredictiveModelRunConfig()` em `_Setup.R`.
 :::
 
+## Estrutura da Função
+
+![](figures/BuildPipeline_fluxo.png){fig-alt="Diagrama BuildPipeline_fluxo"}
+
+## Funções Chamadas
+
+![](figures/BuildPipeline_dependencias.png){fig-alt="Diagrama BuildPipeline_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -106,4 +113,4 @@ tarchetypes: Target hooks.
 
 ---
 
-*Gerado a partir de `BuildPipeline.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipeline.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -11,7 +11,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava em `im.ML_MODEL_ARTIFACT` uma instância de artefato do modelo: o conteúdo na
 #' coluna correspondente ao armazenamento do tipo de artefato, o resumo SHA-256 e os
@@ -41,12 +41,12 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, extraída de
-#' `Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+#' `Publish_ML_MODEL_ARTIFACT()`, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - substitui uma linha em `im.ML_MODEL_ARTIFACT`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(InsertModelArtifact, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "InsertModelArtifact_fluxo")`
 #'

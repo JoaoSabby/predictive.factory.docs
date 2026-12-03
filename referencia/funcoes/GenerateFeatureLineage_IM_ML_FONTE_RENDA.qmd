@@ -22,7 +22,7 @@ GenerateFeatureLineage_IM_ML_FONTE_RENDA(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Soma, por cliente válido, o valor de rendimento e o valor de folha de pagamento na data
 de referência, excluindo clientes sem renda e valores extremos.
@@ -77,10 +77,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+## Estrutura da Função
+
+![](figures/GenerateFeatureLineage_IM_ML_FONTE_RENDA_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_FONTE_RENDA_fluxo"}
+
+## Funções Chamadas
+
+![](figures/GenerateFeatureLineage_IM_ML_FONTE_RENDA_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_FONTE_RENDA_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 

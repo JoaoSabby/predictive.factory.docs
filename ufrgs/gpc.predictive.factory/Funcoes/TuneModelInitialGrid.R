@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Lê os candidatos avaliados no tuning do mesmo contexto de modelo no mês anterior e
 #' os devolve, nas escalas da busca, como grade inicial da Bayesian optimization
@@ -45,9 +45,9 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto como ponto de extensão e implementada
-#' na versão 0.2.0, em estágio experimental.
+#' na versão 0.2.0, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModelInitialGrid, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "TuneModelInitialGrid_fluxo")`
 #'

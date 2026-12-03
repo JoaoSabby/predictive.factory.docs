@@ -4,7 +4,7 @@
 #' DropTables_ML_IM()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Remove todas as tabelas do catálogo `im` (DuckDB em memória) ao final de uma
 #' execução concluída, liberando a memória ocupada pelas publicações provisórias e
@@ -19,12 +19,12 @@
 #' As tabelas são listadas em `duckdb_tables()` filtrando `database_name = 'im'`.
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - remove as tabelas do catálogo `im`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DropTables_ML_IM, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "DropTables_ML_IM_fluxo")`
 #'

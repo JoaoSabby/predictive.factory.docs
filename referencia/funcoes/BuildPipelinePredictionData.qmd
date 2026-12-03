@@ -12,7 +12,7 @@ BuildPipelinePredictionData()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria os nodes de feature engineering da base de predição: verificação e registro da
 geração de features, definição dos clientes válidos, geração de cada lineage,
@@ -42,15 +42,23 @@ várias learning tasks rodam sobre a mesma data de referência.
 | `predictionTable_FEATURE_STORE` | `Generate_IM_ML_FEATURE_STORE()` | lineages de predição |
 | `featureStorePredicao` | `Publish_ML_FEATURE_STORE()` | `predictionTable_FEATURE_STORE`, `featureGenerationPredicao` |
 
+## Funções Chamadas
+
+![](figures/BuildPipelinePredictionData_dependencias.png){fig-alt="Diagrama BuildPipelinePredictionData_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 (reaproveitamento por `featureGenerationProcessed`, carga da feature store no
-DuckDB), em estágio experimental.
+DuckDB), em estágio homologado.
 
 ## Efeitos Colaterais
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+
+## Estrutura da Função
+
+![](figures/BuildPipelinePredictionData_fluxo.png){fig-alt="Diagrama BuildPipelinePredictionData_fluxo"}
 
 ## Retorno
 
@@ -92,4 +100,4 @@ Source Software, 6(57), 2959.
 
 ---
 
-*Gerado a partir de `BuildPipelinePredictionData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePredictionData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

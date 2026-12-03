@@ -3,11 +3,13 @@
 #' @usage
 #' RenderRoxygenToQuarto(
 #'   listFunctions = list.files("Funcoes", pattern = "\\.R$", full.names = TRUE),
-#'   pathOutputQmd = file.path("docs", "help_functions")
+#'   pathOutputQmd = file.path("docs", "help_functions"),
+#'   dependencyFiles = character(0L),
+#'   badgeFiles = character(0L)
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Lê o cabeçalho roxygen2 de cada arquivo de função informado, converte o conteúdo para
 #' Markdown do Quarto e grava uma página `.qmd` por função, com o nome da função definida
@@ -89,18 +91,30 @@
 #' | `dontrun` e `donttest` | Removidas, preservando o código interno                 |
 #' +------------------------+---------------------------------------------------------+
 #'
-#' O selo `lifecycle::badge("estagio")` escrito como código R inline vira imagem com link
-#' para a descrição do estágio, com texto alternativo "Ciclo de vida: <Estágio>" para leitores
-#' de tela e sem legenda de figura; o `.svg` é copiado do pacote lifecycle para a subpasta
-#' `figures`. Sem o pacote, o selo vira o nome do estágio em negrito. Callouts, ícones,
+#' O selo `lifecycle::badge("estagio")` escrito como código R inline vira imagem com
+#' link para a descrição do estágio, com texto alternativo "Ciclo de vida: <Estágio>"
+#' para leitores de tela e sem legenda de figura; o `.svg` é copiado do pacote lifecycle
+#' para a subpasta `figures`. Sem o pacote, o selo vira o nome do estágio em negrito.
+#' Callouts, ícones,
 #' tabelas em grade, listas `#.` e fórmulas `$...$` já estão em sintaxe do Quarto e são
 #' copiados sem alteração.
 #'
+#' As seções Estrutura da Função e Funções Chamadas declaram os diagramas do pacote
+#' \pkg{flow} como código R inline, `flow_embed(flow_view(...), "nome")` e
+#' `flow_embed(flow_view_deps(...), "nome")`. Esse código é executado por
+#' `RenderFlowDiagram()`: o \pkg{flow} grava o diagrama do \pkg{nomnoml} em HTML, o
+#' navegador sem interface do \pkg{chromote} desenha o canvas e a imagem é exportada em
+#' PNG para `figures/<nome>.png`, na resolução natural do desenho. A imagem só é refeita
+#' quando o arquivo da função é mais recente. As funções são carregadas com
+#' `keep.source = TRUE`, para que os comentários `##` virem os títulos dos blocos de
+#' Estrutura da Função; `dependencyFiles` acrescenta as funções chamadas de outras pastas
+#' (como `gpc.gerais`) ao diagrama de Funções Chamadas.
+#'
 #' ::: {.callout-warning}
 #' <i class="fa-solid fa-triangle-exclamation"></i> **Seções Omitidas:**
-#' As seções Fluxo Lógico e Funções Chamadas contêm código R inline, avaliado apenas na
-#' geração de arquivos `.Rd`, e são omitidas das páginas. As tags `export`, `importFrom` e
-#' `eval` também são ignoradas, pois dependem da compilação de um pacote.
+#' Sem os pacotes \pkg{flow} e \pkg{chromote}, as seções de diagramas são omitidas. Os
+#' demais códigos R inline não são avaliados, e as tags `export`, `importFrom` e `eval`
+#' são ignoradas, pois dependem da compilação de um pacote.
 #' :::
 #'
 #' ::: {.callout-important}
@@ -111,7 +125,7 @@
 #' usar um locale UTF-8.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(RenderRoxygenToQuarto, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "RenderRoxygenToQuarto_fluxo")`
 #'
@@ -120,8 +134,7 @@
 #'   show_imports = "packages", lines = FALSE), "RenderRoxygenToQuarto_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Auditoria dos Cabeçalhos:
 #' A função emite um aviso (`warning`), sem interromper o processamento, quando:
@@ -138,9 +151,11 @@
 #'   sobrescrevendo arquivos existentes com o mesmo nome;
 #' - cria `pathOutputQmd` e a subpasta `figures` quando não existem;
 #' - copia os selos de ciclo de vida usados do pacote lifecycle para `figures`;
+#' - grava os diagramas do \pkg{flow} em `figures` e abre uma sessão do navegador sem
+#'   interface (\pkg{chromote}), encerrada ao final;
 #' - emite mensagens (`message`) e avisos (`warning`) no console.
 #'
-#' Nenhum arquivo de `listFunctions` é alterado, e nenhuma conexão externa é aberta.
+#' Nenhum arquivo de `listFunctions` é alterado, e nenhuma conexão de rede é aberta.
 #'
 #' @section Complexidade Computacional:
 #' Sendo \eqn{n} o número de arquivos, \eqn{L_i} o número de caracteres do arquivo \eqn{i}
@@ -155,6 +170,12 @@
 #' @param pathOutputQmd Vetor de caracteres de comprimento 1 com a pasta de destino das
 #'   páginas `.qmd`. A pasta é criada recursivamente quando não existe (padrão:
 #'   `file.path("docs", "help_functions")`).
+#' @param dependencyFiles Vetor de caracteres com arquivos `.R` de funções chamadas que
+#'   não são documentadas, carregados apenas para os diagramas (padrão: nenhum).
+#' @param badgeFiles Vetor de caracteres com selos SVG de estágios próprios do projeto,
+#'   nomeados `lifecycle-<estagio>.svg`, como `homologado`; têm precedência sobre os selos
+#'   do pacote \pkg{lifecycle} e apontam para a seção de versionamento do livro (padrão:
+#'   nenhum).
 #'
 #' @returns Retorna invisivelmente (`invisible`) um vetor de caracteres com os caminhos
 #'   dos arquivos gerados: uma página `.qmd` por arquivo com cabeçalho roxygen2, seguida
@@ -197,13 +218,18 @@
 #' )
 #' }
 #'
+#' @importFrom chromote ChromoteSession
+#' @importFrom jsonlite base64_dec
 #' @importFrom roxygen2 parse_file
 #' @importFrom tools file_path_sans_ext
+#' @importFrom utils capture.output
 #'
 #' @export
 RenderRoxygenToQuarto <- function(
     listFunctions = list.files("Funcoes", pattern = "\\.R$", full.names = TRUE),
-    pathOutputQmd = file.path("docs", "help_functions")
+    pathOutputQmd = file.path("docs", "help_functions"),
+    dependencyFiles = character(0L),
+    badgeFiles = character(0L)
 ){
 
   ## Validacao dos arquivos de funcoes
@@ -228,6 +254,39 @@ RenderRoxygenToQuarto <- function(
   # Pasta dos selos de ciclo de vida e disponibilidade do pacote lifecycle
   figuresDir <- file.path(pathOutputQmd, "figures")
   hasLifecycle <- requireNamespace("lifecycle", quietly = TRUE)
+
+  # Selos de estagios proprios do projeto (como lifecycle-homologado.svg), copiados para
+  # figures; tem precedencia sobre os selos do pacote lifecycle
+  if(length(badgeFiles) > 0L){
+    dir.create(figuresDir, recursive = TRUE, showWarnings = FALSE)
+    file.copy(badgeFiles, figuresDir, overwrite = TRUE)
+  }
+
+  ## Ambiente dos diagramas do flow
+  # Os diagramas exigem os pacotes flow (desenho) e chromote (navegador sem interface)
+  hasFlow <- requireNamespace("flow", quietly = TRUE) &&
+    requireNamespace("chromote", quietly = TRUE)
+
+  # Carrega as funcoes do projeto e as dependencias com o codigo-fonte preservado
+  # (keep.source), para que os comentarios ## virem os titulos dos blocos do diagrama
+  diagramEnv <- new.env(parent = globalenv())
+  chromeSession <- NULL
+  if(hasFlow){
+    invisible(lapply(c(dependencyFiles, listFunctions), function(sourceFile){
+      try(sys.source(sourceFile, envir = diagramEnv, keep.source = TRUE), silent = TRUE)
+    }))
+
+    # Sessao unica do navegador para todos os diagramas, encerrada ao final; o desenho
+    # em canvas (flow.svg = FALSE) mede o texto com a fonte real e evita sobreposicoes
+    chromeSession <- chromote::ChromoteSession$new()
+    oldOptions <- options(flow.svg = FALSE)
+    on.exit({
+      try(chromeSession$close(), silent = TRUE)
+      options(oldOptions)
+    }, add = TRUE)
+  } else {
+    message("Pacotes flow e chromote ausentes: as seções de diagramas são omitidas.")
+  }
 
   # Tags exigidas pelo padrao de documentacao do projeto
   requiredTags <- c("title", "usage", "description", "details", "return", "examples")
@@ -375,7 +434,15 @@ RenderRoxygenToQuarto <- function(
       sectionText <- if(grepl("\n", tagSection)) sub("^[^\n]*\n", "", tagSection) else ""
       sectionText <- trimws(ConvertLifecycleBadge(sectionText, figuresDir, hasLifecycle))
 
-      # Codigo R inline, como os diagramas do flow, so e avaliado na geracao de .Rd
+      # Diagramas do flow: o codigo inline e executado e a imagem gerada e inserida
+      if(grepl("^`r\\s+flow_embed\\(", sectionText)){
+        diagramMarkdown <- RenderFlowDiagram(sectionText, diagramEnv, figuresDir,
+                                             functionFile, chromeSession)
+        if(is.null(diagramMarkdown)) return(character(0L))
+        return(c(paste0("## ", sectionTitle), "", diagramMarkdown, ""))
+      }
+
+      # Demais codigos R inline nao sao avaliados; secoes vazias sao omitidas
       if(grepl("^`r ", sectionText) || sectionText == ""){
         return(character(0L))
       }
@@ -561,6 +628,70 @@ ReplaceRdMacro <- function(text, macroName, nArgs, Formatter){
   return(text)
 }
 
+# Executa o diagrama do flow declarado como `r flow_embed(flow_view(...), "nome")` e
+# grava a imagem PNG em figuresDir, com a resolucao natural do canvas desenhado pelo
+# nomnoml. A imagem so e refeita quando o arquivo da funcao e mais recente. Retorna o
+# Markdown da imagem ou NULL quando o diagrama nao pode ser gerado.
+RenderFlowDiagram <- function(sectionText, diagramEnv, figuresDir, functionFile, chromeSession){
+
+  # Sem navegador disponivel, a secao e omitida
+  if(is.null(chromeSession)) return(NULL)
+
+  # Expressao flow_embed(chamada, "nome"), sem as marcas do codigo inline
+  embedText <- sub("`\\s*$", "", sub("^`r\\s+", "", sectionText))
+  embedCall <- tryCatch(str2lang(embedText), error = function(e) NULL)
+  if(is.null(embedCall) || !identical(embedCall[[1L]], as.name("flow_embed"))){
+    return(NULL)
+  }
+
+  # Chamada do diagrama (flow_view ou flow_view_deps) e arquivo de destino
+  diagramCall <- embedCall[[2L]]
+  diagramName <- as.character(embedCall[[3L]])
+  pngFile <- file.path(figuresDir, paste0(diagramName, ".png"))
+
+  # Gera a imagem quando ausente ou mais antiga que o arquivo da funcao
+  if(!file.exists(pngFile) || file.mtime(pngFile) < file.mtime(functionFile)){
+
+    # O flow grava o diagrama em HTML (canvas do nomnoml)
+    htmlFile <- tempfile("flow_", fileext = ".html")
+    on.exit(unlink(htmlFile), add = TRUE)
+    diagramCall$out <- htmlFile
+    diagramCall[[1L]] <- call("::", as.name("flow"), diagramCall[[1L]])
+    # O flow imprime as funcoes anonimas encontradas; a saida e descartada
+    diagramOk <- tryCatch({
+      invisible(utils::capture.output(suppressMessages(eval(diagramCall, envir = diagramEnv))))
+      TRUE
+    }, error = function(e){
+      WarnHeader(diagramName, "diagrama não gerado: ", conditionMessage(e))
+      FALSE
+    })
+    if(!diagramOk) return(NULL)
+
+    # Abre o HTML no navegador e aguarda o carregamento e o desenho do canvas
+    loadEvent <- chromeSession$Page$loadEventFired(wait_ = FALSE)
+    chromeSession$Page$navigate(paste0("file://", normalizePath(htmlFile)), wait_ = FALSE)
+    chromeSession$wait_for(loadEvent)
+    Sys.sleep(0.5)
+
+    # Exporta o canvas em PNG (data URL em base64), na resolucao natural do desenho
+    dataUrl <- chromeSession$Runtime$evaluate(paste0(
+      "(function(){const c = document.querySelector('canvas');",
+      "return c ? c.toDataURL('image/png') : '';})()"
+    ))$result$value
+    if(is.null(dataUrl) || !nzchar(dataUrl)){
+      WarnHeader(diagramName, "canvas do diagrama não encontrado")
+      return(NULL)
+    }
+
+    # Grava a imagem decodificada
+    dir.create(figuresDir, recursive = TRUE, showWarnings = FALSE)
+    writeBin(jsonlite::base64_dec(sub("^data:image/png;base64,", "", dataUrl)), pngFile)
+  }
+
+  # Imagem com texto alternativo; o lightbox do livro permite ampliar
+  return(paste0("![](figures/", basename(pngFile), "){fig-alt=\"Diagrama ", diagramName, "\"}"))
+}
+
 # Converte `r lifecycle::badge("estagio")` em imagem com link para o estagio.
 # O svg e copiado do pacote lifecycle para a subpasta figures da saida.
 ConvertLifecycleBadge <- function(text, figuresDir, hasLifecycle){
@@ -575,9 +706,22 @@ ConvertLifecycleBadge <- function(text, figuresDir, hasLifecycle){
     stageLabel <- paste0(toupper(substr(lifecycleStage, 1L, 1L)),
                          substr(lifecycleStage, 2L, nchar(lifecycleStage)))
     badgeFile <- paste0("lifecycle-", lifecycleStage, ".svg")
+    badgeLocal <- file.path(figuresDir, badgeFile)
     badgeSource <- if(hasLifecycle){
       system.file("help", "figures", badgeFile, package = "lifecycle")
     } else ""
+
+    # Estagio proprio do projeto: selo ja copiado para figures e link para a secao do
+    # livro que define o estagio, pois o pacote lifecycle nao o descreve
+    if(badgeSource == "" && file.exists(badgeLocal)){
+      badgeMarkdown <- paste0(
+        "[![](figures/", badgeFile, ")",
+        "{fig-alt=\"Ciclo de vida: ", stageLabel, "\"}]",
+        "(/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)"
+      )
+      regmatches(text, badgeMatch) <- badgeMarkdown
+      next
+    }
 
     # Com o svg disponivel, gera imagem com link e texto alternativo; sem ele, texto em negrito.
     # A legenda vazia evita que o Quarto transforme o selo em figura com legenda

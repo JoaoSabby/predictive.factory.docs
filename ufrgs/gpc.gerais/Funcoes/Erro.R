@@ -11,7 +11,7 @@
 #' A verificação considera todas as classes do objeto, de modo que equivale a
 #' `inherits(param, "try-error")`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Erro, code = FALSE),
 #'   "Erro_fluxo")`
 #'

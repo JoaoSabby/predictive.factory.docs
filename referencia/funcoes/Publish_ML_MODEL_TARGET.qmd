@@ -17,7 +17,7 @@ Publish_ML_MODEL_TARGET(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Grava em `im.ML_MODEL_TARGET` o TARGET de cada cliente da modelagem, a data do
 evento (`EVENT_DATE`) e o papel do registro na divisão da amostra
@@ -52,10 +52,18 @@ A gravação é feita inteiramente em SQL, sem trazer linhas ao R:
 `DATA_TARGET_LIMIT`, para os positivos, e a própria `DATA_REFERENCIA` para os
 negativos.
 
+## Estrutura da Função
+
+![](figures/Publish_ML_MODEL_TARGET_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_TARGET_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Publish_ML_MODEL_TARGET_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_TARGET_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-SQL a partir de `im.SPLIT_SET`, com `EVENT_DATE`), em estágio experimental.
+SQL a partir de `im.SPLIT_SET`, com `EVENT_DATE`), em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -109,4 +117,4 @@ Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

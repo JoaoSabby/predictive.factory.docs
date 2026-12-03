@@ -4,7 +4,7 @@
 #' LoadPredictiveModelRunConfig()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Lê o arquivo `_PredictiveModelRunConfig.yaml` do modelo em execução, converte a data de
 #' referência para `Date` e publica a configuração no ambiente global e nas opções da
@@ -28,7 +28,7 @@
 #' sobrescritos sem aviso.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(LoadPredictiveModelRunConfig, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "LoadPredictiveModelRunConfig_fluxo")`
 #'
@@ -38,8 +38,7 @@
 #'   "LoadPredictiveModelRunConfig_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - cria ou sobrescreve, em `.GlobalEnv`, os objetos de `modelRunConfig`,

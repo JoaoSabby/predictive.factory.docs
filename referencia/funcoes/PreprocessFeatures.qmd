@@ -12,7 +12,7 @@ PreprocessFeatures(historicalData)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Grava em `im.DATA_MODEL` os dados históricos com missing values imputation, em SQL
 no DuckDB em memória.
@@ -35,15 +35,23 @@ sobre a porção de treino, e aplicadas pela projeção SQL do artefato
 `SELECT_FEATURES_FILTER`. Isso evita que categorias observadas apenas no holdout
 influenciem a definição da matriz do modelo (data leakage).
 
+## Estrutura da Função
+
+![](figures/PreprocessFeatures_fluxo.png){fig-alt="Diagrama PreprocessFeatures_fluxo"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (execução em
 SQL no DuckDB; one-hot transferido para a projeção da feature selection), em estágio
-experimental.
+homologado.
 
 ## Efeitos Colaterais
 
 - recria a tabela `im.DATA_MODEL`.
+
+## Funções Chamadas
+
+![](figures/PreprocessFeatures_dependencias.png){fig-alt="Diagrama PreprocessFeatures_dependencias"}
 
 ## Retorno
 
@@ -86,4 +94,4 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 ---
 
-*Gerado a partir de `PreprocessFeatures.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PreprocessFeatures.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

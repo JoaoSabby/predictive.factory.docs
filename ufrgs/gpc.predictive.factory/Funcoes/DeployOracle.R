@@ -4,7 +4,7 @@
 #' DeployOracle(origem = "im", modelRegistry = NULL)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Copia para o Oracle Database, pelo catálogo `ora_bulk` (extensão `oraduck`, carga em
 #' lote), as linhas das tabelas `ML_*` publicadas no banco em memória (`im`) durante a
@@ -39,7 +39,7 @@
 #' `modelRegistry` e às suas gerações de features (treino e predição), pois `dk` já
 #' recebeu todos os resultados em `DeployDuckdb()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DeployOracle, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "DeployOracle_fluxo")`
 #'
@@ -48,7 +48,7 @@
 #'   show_imports = "packages", lines = FALSE), "DeployOracle_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui
 #' `Deploy_ORACLE()`.
 #'
 #' @section Efeitos Colaterais:

@@ -4,7 +4,7 @@
 #' Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig, modelRegistry = 0L)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava em `im.ML_MODEL_ARTIFACT` os cinco artefatos de auditoria da execução:
 #' ambiente, manifesto do pipeline, metadados dos nodes, progresso e telemetria de
@@ -27,7 +27,7 @@
 #' A telemetria é registrada por `LogNodeRunTelemetry()` em um arquivo por node; os
 #' arquivos são lidos por `autometric::log_read()` e empilhados.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Publish_ML_MODEL_ARTIFACT_LOG, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Publish_ML_MODEL_ARTIFACT_LOG_fluxo")`
 #'
@@ -37,7 +37,7 @@
 #'   "Publish_ML_MODEL_ARTIFACT_LOG_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - substitui até cinco linhas em `im.ML_MODEL_ARTIFACT`.

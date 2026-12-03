@@ -4,7 +4,7 @@
 #' InitializeNodeRun()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Prepara o processo antes da execução de cada node do pipeline, encerrando todas as
 #' conexões de banco de dados abertas.
@@ -15,7 +15,7 @@
 #' desconexão prévia evita o uso de conexões herdadas de nodes anteriores, inválidas ou
 #' ligadas a outro contexto.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(InitializeNodeRun, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "InitializeNodeRun_fluxo")`
 #'
@@ -24,8 +24,7 @@
 #'   show_imports = "packages", lines = FALSE), "InitializeNodeRun_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha todas as conexões de banco de dados abertas no processo, por meio de

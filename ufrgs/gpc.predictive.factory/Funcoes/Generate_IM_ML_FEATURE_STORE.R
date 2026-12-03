@@ -27,7 +27,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Une, por `SEQUENCIA_CLIENTE`, a tabela de clientes válidos e todas as tabelas de
 #' lineages em uma única tabela in-memory `IM_ML_FEATURE_STORE_{SUFIXO}`, acrescida
@@ -64,7 +64,7 @@
 #' Os argumentos `dataFeaturesSummary`, `dataFeaturesSnapshot`, `dataFeaturesLandmark` e
 #' `dataFeaturesSnapshot` não são usados no corpo da função.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Generate_IM_ML_FEATURE_STORE, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Generate_IM_ML_FEATURE_STORE_fluxo")`
 #'
@@ -74,8 +74,7 @@
 #'   "Generate_IM_ML_FEATURE_STORE_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - cria o join group `IM_JG_ML_FEATURE_STORE_{SUFIXO}` no Oracle;

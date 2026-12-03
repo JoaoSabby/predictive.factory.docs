@@ -12,7 +12,7 @@ PredictModelData(featureStore, featureGeneration, selectFeaturesFilter)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Grava em `im.PREDICTION_DATA` a matriz de predição: a feature store da geração de
 predição, com a mesma missing values imputation do treino e a mesma projeção SQL do
@@ -42,14 +42,22 @@ na predição resulta em uma indicadora constante zero. Nenhuma estatística é
 recalculada na base de predição, o que evita data leakage e mantém o modelo
 reprodutível a partir do artefato.
 
+## Estrutura da Função
+
+![](figures/PredictModelData_fluxo.png){fig-alt="Diagrama PredictModelData_fluxo"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, em substituição a
-`ConsolidatePredictionData()`, em estágio experimental.
+`ConsolidatePredictionData()`, em estágio homologado.
 
 ## Efeitos Colaterais
 
 - recria a tabela `im.PREDICTION_DATA`.
+
+## Funções Chamadas
+
+![](figures/PredictModelData_dependencias.png){fig-alt="Diagrama PredictModelData_dependencias"}
 
 ## Retorno
 
@@ -82,4 +90,4 @@ Data, 6(4), 15.
 
 ---
 
-*Gerado a partir de `PredictModelData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

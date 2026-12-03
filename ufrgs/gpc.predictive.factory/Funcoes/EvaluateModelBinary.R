@@ -13,7 +13,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Conjunto padronizado de métricas de classificação binária, criado por
 #' `yardstick::metric_set()`. Combina métricas baseadas em probabilidade e métricas
@@ -45,7 +45,7 @@
 #' `pr_auc` é mais informativa que a `roc_auc`, pois depende diretamente da precisão na
 #' classe positiva.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(EvaluateModelBinary, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "EvaluateModelBinary_fluxo")`
 #'
@@ -54,8 +54,7 @@
 #'   show_imports = "packages", lines = FALSE), "EvaluateModelBinary_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @param data Data frame com as colunas de valor real, classe predita e probabilidade.
 #' @param truth Coluna do valor real (fator com dois níveis).

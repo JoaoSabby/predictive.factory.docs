@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Lê de `im.SPLIT_SET` as três porções de um fold da validação cruzada, aplica a
 #' projeção do filtro de features, balanceia a porção de ajuste e grava as três
@@ -31,12 +31,12 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do
-#' fold em SQL a partir de `FOLD_ID`), em estágio experimental.
+#' fold em SQL a partir de `FOLD_ID`), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - grava três arquivos binários em `dirDMatrix`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModelFoldDataXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "TuneModelFoldDataXGBoost_fluxo")`
 #'

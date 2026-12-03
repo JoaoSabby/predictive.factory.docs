@@ -12,7 +12,7 @@
 #' `missing()`. Quando o próprio argumento `parametro` não é informado, a função
 #' chama a si mesma para reportar a omissão.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ErroParametroNaoInformado, code = FALSE),
 #'   "ErroParametroNaoInformado_fluxo")`
 #'

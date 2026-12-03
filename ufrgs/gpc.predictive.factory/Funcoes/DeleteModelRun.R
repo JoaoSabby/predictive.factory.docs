@@ -9,7 +9,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Exclui do Oracle Database e do DuckDB nativo (`dk`) a execução mais recente de um
 #' contexto de modelo (target, horizonte preditivo, summary window e landmark window),
@@ -38,7 +38,7 @@
 #' Predictive Factory. A função informa o modelo localizado antes de excluir.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DeleteModelRun, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "DeleteModelRun_fluxo")`
 #'
@@ -47,7 +47,7 @@
 #'   show_imports = "packages", lines = FALSE), "DeleteModelRun_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - cria e remove o arquivo `predictive_factory.lock`, como `RunPipeline()`, para não

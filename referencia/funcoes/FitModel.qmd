@@ -12,7 +12,7 @@ FitModel(splitSet, selectFeaturesFilter, hyperParams)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Ponto de despacho do ajuste final: chama a implementação do algoritmo configurado na
 opção `predy_engine_model` e devolve o caminho do arquivo do modelo.
@@ -34,7 +34,15 @@ arquivo `FitModel<Algoritmo>.R`.
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (remoção do
-LightGBM), em estágio experimental.
+LightGBM), em estágio homologado.
+
+## Estrutura da Função
+
+![](figures/FitModel_fluxo.png){fig-alt="Diagrama FitModel_fluxo"}
+
+## Funções Chamadas
+
+![](figures/FitModel_dependencias.png){fig-alt="Diagrama FitModel_dependencias"}
 
 ## Retorno
 
@@ -76,4 +84,4 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `FitModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

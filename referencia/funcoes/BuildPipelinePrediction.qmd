@@ -12,7 +12,7 @@ BuildPipelinePrediction()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria os nodes que preparam a base de predição com o filtro de features do modelo e
 calculam as probabilidades de cada cliente.
@@ -32,14 +32,22 @@ zero em todas as colunas one-hot da feature.
 | `predictionData` | `PredictModelData()` | `featureStorePredicao`, `featureGenerationPredicao`, `selectFeaturesFilter` |
 | `predictionResults` | `PredictModel()` | `fileModel`, `predictionData`, `selectFeaturesFilter` |
 
+## Funções Chamadas
+
+![](figures/BuildPipelinePrediction_dependencias.png){fig-alt="Diagrama BuildPipelinePrediction_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
-(`PredictModelData()` com o filtro de features), em estágio experimental.
+(`PredictModelData()` com o filtro de features), em estágio homologado.
 
 ## Efeitos Colaterais
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+
+## Estrutura da Função
+
+![](figures/BuildPipelinePrediction_fluxo.png){fig-alt="Diagrama BuildPipelinePrediction_fluxo"}
 
 ## Retorno
 
@@ -79,4 +87,4 @@ Data, 6(4), 15.
 
 ---
 
-*Gerado a partir de `BuildPipelinePrediction.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePrediction.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

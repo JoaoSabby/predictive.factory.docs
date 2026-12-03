@@ -17,7 +17,7 @@ Publish_ML_MODEL_REGISTRY(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Registra o modelo preditivo em `im.ML_MODEL_REGISTRY` com o identificador provisório
 `0` e o devolve, para uso na gravação do target, dos artefatos e das predições.
@@ -48,10 +48,18 @@ As versões dos pacotes usados não são gravadas no registro: elas ficam nos me
 cada artefato, lidas na execução com `packageVersion()`
 (`Publish_ML_MODEL_ARTIFACT()`).
 
+## Estrutura da Função
+
+![](figures/Publish_ML_MODEL_REGISTRY_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_REGISTRY_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Publish_ML_MODEL_REGISTRY_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_REGISTRY_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-`im` com identificador provisório), em estágio experimental.
+`im` com identificador provisório), em estágio homologado.
 
 ## Efeitos Colaterais
 

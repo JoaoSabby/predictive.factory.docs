@@ -10,10 +10,13 @@ number-sections: false
 :::
 
 ::: {.pf-epigrafe}
-“Comme quelqu’un pourroit dire de moy que j’ay seulement faict icy un amas de fleurs
-estrangeres, n’y ayant fourny du mien que le filet à les lier”
+“Comme quelqu’vn pourroit dire de moy : que i’ay seulement faict icy vn amas de fleurs
+estrangeres, n’y ayant fourny du mien, que le filet à les lier.”
 
-<span class="pf-epigrafe-fonte">[@montaigne1965, p. 1055]</span>
+<span class="pf-epigrafe-traducao">Bem poderia alguém dizer de mim que aqui não fiz mais
+que reunir um ramalhete de flores alheias, sem nada pôr de meu senão o fio que as ata.</span>
+
+<span class="pf-epigrafe-fonte">[@montaigne1595, liv. III, cap. XII]</span>
 :::
 
 

@@ -20,7 +20,7 @@ TuneModelEvaluateFoldsAdapter(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Função objetivo passada a `rBayesianOptimization::BayesianOptimization()`: recebe um
 ponto do espaço de busca, nas escalas transformadas, converte-o para a escala do
@@ -59,11 +59,19 @@ namespace `debugger`, com os hiperparâmetros, o resultado e o tempo.
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de `TuneModel()`, em estágio
-experimental.
+homologado.
 
 ## Efeitos Colaterais
 
 - incrementa a opção `tmpCount`, contador de avaliações.
+
+## Estrutura da Função
+
+![](figures/TuneModelEvaluateFoldsAdapter_fluxo.png){fig-alt="Diagrama TuneModelEvaluateFoldsAdapter_fluxo"}
+
+## Funções Chamadas
+
+![](figures/TuneModelEvaluateFoldsAdapter_dependencias.png){fig-alt="Diagrama TuneModelEvaluateFoldsAdapter_dependencias"}
 
 ## Retorno
 
@@ -105,4 +113,4 @@ Machine Learning Algorithms. Advances in Neural Information Processing Systems 2
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

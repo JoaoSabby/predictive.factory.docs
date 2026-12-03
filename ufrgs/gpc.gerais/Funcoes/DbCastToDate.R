@@ -13,7 +13,7 @@
 #' `NLS_DATE_FORMAT` da sessão ser compatível com `'YYYY-MM-DD'` (ver
 #' \code{\link{DbCastSQL}}).
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbCastToDate, code = FALSE),
 #'   "DbCastToDate_fluxo")`
 #'

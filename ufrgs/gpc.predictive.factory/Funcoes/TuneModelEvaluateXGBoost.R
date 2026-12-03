@@ -4,7 +4,7 @@
 #' TuneModelEvaluateXGBoost(xgbTuneSetTrain, xgbTuneSetValid, xgbTuneSetTest, params)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Ajusta um modelo XGBoost com os hiperparâmetros candidatos na porção de treino do fold,
 #' com parada antecipada na porção de validação, e mede a área sob a curva precisão-recall
@@ -19,7 +19,7 @@
 #' A predição mantém `TARGET` e `.pred_positive`, probabilidade da classe positiva usada
 #' por `yardstick::pr_auc_vec()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModelEvaluateXGBoost, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "TuneModelEvaluateXGBoost_fluxo")`
 #'
@@ -28,8 +28,7 @@
 #'   show_imports = "packages", lines = FALSE), "TuneModelEvaluateXGBoost_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @param xgbTuneSetTrain `xgb.DMatrix` de treino do fold, balanceada e com pesos.
 #' @param xgbTuneSetValid `xgb.DMatrix` de validação do fold, usada na parada antecipada.

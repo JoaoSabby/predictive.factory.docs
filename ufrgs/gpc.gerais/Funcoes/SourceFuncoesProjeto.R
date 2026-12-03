@@ -14,7 +14,7 @@
 #' \code{\link[compiler]{cmpfun}} com nível de otimização 3, o que pressupõe a regra de
 #' uma função por arquivo, com o nome do arquivo.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(SourceFuncoesProjeto, code = FALSE),
 #'   "SourceFuncoesProjeto_fluxo")`
 #'

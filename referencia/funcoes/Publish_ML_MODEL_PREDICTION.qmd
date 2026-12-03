@@ -17,7 +17,7 @@ Publish_ML_MODEL_PREDICTION(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com
 a faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
@@ -46,10 +46,18 @@ A faixa de risco usa o limiar $t$ da opção `predy_positive_class_threshold` (p
 `TARGET_INDICATOR_RYG` e `TARGET_MEDIAN_SIM` (a mediana $m$). Os registros
 anteriores do mesmo modelo são substituídos.
 
+## Estrutura da Função
+
+![](figures/Publish_ML_MODEL_PREDICTION_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_PREDICTION_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Publish_ML_MODEL_PREDICTION_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_PREDICTION_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-`im` com identificadores provisórios), em estágio experimental.
+`im` com identificadores provisórios), em estágio homologado.
 
 ## Efeitos Colaterais
 

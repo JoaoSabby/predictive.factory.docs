@@ -12,7 +12,7 @@ ConvertTuneHistoryXGBoost(history, params, nrounds = 2000L)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Converte o histórico de `rBayesianOptimization::BayesianOptimization()`, expresso nas
 escalas transformadas da busca, em candidatos com os nomes e as escalas nativas do
@@ -50,7 +50,15 @@ O histórico convertido alimenta a view
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
+
+## Estrutura da Função
+
+![](figures/ConvertTuneHistoryXGBoost_fluxo.png){fig-alt="Diagrama ConvertTuneHistoryXGBoost_fluxo"}
+
+## Funções Chamadas
+
+![](figures/ConvertTuneHistoryXGBoost_dependencias.png){fig-alt="Diagrama ConvertTuneHistoryXGBoost_dependencias"}
 
 ## Retorno
 
@@ -88,4 +96,4 @@ XGBoost Parameters.
 
 ---
 
-*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

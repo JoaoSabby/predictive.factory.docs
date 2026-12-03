@@ -4,7 +4,7 @@
 #' BuildPipelineFinish()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria o node `pipelineFinish`, que registra o horário de término e a memória usada ao
 #' final da execução do pipeline.
@@ -29,13 +29,12 @@
 #'   show_imports = "packages", lines = FALSE), "BuildPipelineFinish_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso do pipeline.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildPipelineFinish, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildPipelineFinish_fluxo")`
 #'

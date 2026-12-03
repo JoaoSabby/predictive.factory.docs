@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Gera sexo e idade em anos completos de cada cliente da tabela `CLIENTE`, com a idade
 #' calculada no último dia do mês de referência.
@@ -49,7 +49,7 @@
 #' A data de referência entra na expressão da idade por `DbBindVariables("dataFeatures")`,
 #' concatenada ao texto SQL do CTAS como variável declarada no bloco PL/SQL.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_CLIENTE,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateFeatureLineage_IM_ML_CLIENTE_fluxo")`
@@ -60,8 +60,7 @@
 #'   "GenerateFeatureLineage_IM_ML_CLIENTE_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de

@@ -4,7 +4,7 @@
 #' DbAudit(tagId, nomeTabela, query = NULL)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Coleta o diagnóstico de execução de um comando `CREATE TABLE AS SELECT` (CTAS)
 #' executado no Oracle Database e o devolve como um único documento JSON, com um
@@ -79,7 +79,7 @@
 #'   DbAudit --> toJSON
 #' ```
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbAudit, code = FALSE),
 #'   "DbAudit_fluxo")`
 #'

@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Identifica os clientes válidos com operação em crédito em liquidação na data de
 #' referência, isto é, operações de `OPERACAO_BANRI` com sistema gestor `BRW`.
@@ -45,7 +45,7 @@
 #' igual a `TRUE`. Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo
 #' após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO_fluxo")`
@@ -56,8 +56,7 @@
 #'   "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de

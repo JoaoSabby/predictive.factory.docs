@@ -17,7 +17,7 @@ SelectFeatures(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Aplica a feature selection por filtros sobre a porção não holdout de `im.SPLIT_SET`
 e devolve o artefato `SELECT_FEATURES_FILTER`: as features numéricas e as
@@ -63,11 +63,19 @@ podem, por isso, ser ligeiramente otimistas; o holdout (`TEST`) não participa d
 seleção e mantém a avaliação final isenta.
 :::
 
+## Estrutura da Função
+
+![](figures/SelectFeatures_fluxo.png){fig-alt="Diagrama SelectFeatures_fluxo"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (filtros de
 variância em SQL, categorias fixadas no treino e projeção SQL como artefato), em
-estágio experimental.
+estágio homologado.
+
+## Funções Chamadas
+
+![](figures/SelectFeatures_dependencias.png){fig-alt="Diagrama SelectFeatures_dependencias"}
 
 ## Retorno
 
@@ -115,4 +123,4 @@ Selection. Journal of Machine Learning Research, 3, 1157-1182.
 
 ---
 
-*Gerado a partir de `SelectFeatures.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SelectFeatures.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

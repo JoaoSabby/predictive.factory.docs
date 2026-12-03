@@ -11,7 +11,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria no Oracle Database uma tabela In-Memory (prefixo `IM_`) por
 #' `CREATE TABLE AS SELECT` (CTAS), a partir de uma query `dbplyr` ou de um texto
@@ -70,7 +70,7 @@
 #'   DbCreateTableMemoryFromQuery --> DbCleanTablesMemory
 #' ```
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbCreateTableMemoryFromQuery, code = FALSE),
 #'   "DbCreateTableMemoryFromQuery_fluxo")`
 #'

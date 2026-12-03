@@ -12,7 +12,7 @@ TuneModelEvaluateXGBoostFolds(params)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Avalia um conjunto candidato de hiperparâmetros em todos os folds, em paralelo, e
 retorna a média do desempenho no formato exigido por `BayesianOptimization()`.
@@ -36,10 +36,17 @@ A execução usa `furrr::future_map()` com `chunk_size = 1`, de modo que cada fo
 tarefa independente do plano `future` registrado em `TuneModel()`, e `seed = 42L` para
 fluxos de números aleatórios reprodutíveis.
 
+## Estrutura da Função
+
+![](figures/TuneModelEvaluateXGBoostFolds_fluxo.png){fig-alt="Diagrama TuneModelEvaluateXGBoostFolds_fluxo"}
+
+## Funções Chamadas
+
+![](figures/TuneModelEvaluateXGBoostFolds_dependencias.png){fig-alt="Diagrama TuneModelEvaluateXGBoostFolds_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Retorno
 
@@ -85,4 +92,4 @@ furrr: Apply Mapping Functions in Parallel using Futures.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

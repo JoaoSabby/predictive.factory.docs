@@ -57,6 +57,10 @@ Atualizado em 03/12/2026.
   (`SUREG.NOME_SUREG`, com `_` no lugar dos espaços), sem a FK para `SUREG`;
   `DefineValidCustomers()` mantém clientes com `DATA_OBITO` nula; opções sem uso
   removidas (`max_trees`, `stop_iter` e `predy_columns_key_context`).
+- **Identidade visual (03/12):** cores da marca do cliente nos temas e nos links,
+  `ENUM` de `Vf4Sureg` com os nomes da `SUREG`, `VegPerfilCliente` como `VARCHAR2(4)`,
+  diagramas do `flow` nas páginas de funções, estágio *homologado*, apêndice de
+  licenças e epígrafe na edição original de 1588.
 
 ## Em aberto
 
@@ -67,14 +71,8 @@ Atualizado em 03/12/2026.
   `rBayesianOptimization`, chamada por `TuneModel()`, e o pacote segue em `_targets.R`.
 - **`RenderRoxygenToQuarto()`:** reescrita sem `for` e sem funções aninhadas; como não é
   chamada pelo pipeline, passou para `Sources/`.
-- **Epígrafe:** citação da edição consultada (1965) com a data original da obra.
 - **Pacote `options`:** ainda usado em `gpc.gerais` (`GetConfig()`, `DuckdbConnection()`)
   e carregado em `_Setup.R` e `_targets.R`; a Predictive Factory não depende mais dele.
-- **`Vf4Sureg`:** declarar no DDL do DuckDB o `ENUM` com os nomes da tabela `SUREG`
-  (`NOME_SUREG` com `_` no lugar dos espaços); até lá, a coluna fica `VARCHAR`. Confirmar
-  o tamanho de `NOME_SUREG` (a lineage usa `VARCHAR2(60)`).
-- **`VegPerfilCliente`:** localizar a tabela de cadastro dos perfis e definir o `ENUM`
-  no DuckDB; hoje a coluna é `USMALLINT` com faixa de 1001 a 2999.
 - **`IND_OBITO`:** criar em `CLIENTE` a coluna virtual `IND_OBITO` (`'S'` ou `'N'`),
   derivada de `DATA_OBITO`, para simplificar o filtro de clientes vivos.
 

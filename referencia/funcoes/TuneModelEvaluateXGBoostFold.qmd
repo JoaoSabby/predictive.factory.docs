@@ -12,7 +12,7 @@ TuneModelEvaluateXGBoostFold(fold, params)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Carrega as três matrizes do fold e devolve a AUC-PR do candidato de hiperparâmetros
 na porção de avaliação, por `TuneModelEvaluateXGBoost()`.
@@ -33,7 +33,15 @@ por `TuneModelFoldDataXGBoost()`, com `params$innerThreads` threads.
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de
-`TuneModelEvaluateXGBoostFolds()`, em estágio experimental.
+`TuneModelEvaluateXGBoostFolds()`, em estágio homologado.
+
+## Estrutura da Função
+
+![](figures/TuneModelEvaluateXGBoostFold_fluxo.png){fig-alt="Diagrama TuneModelEvaluateXGBoostFold_fluxo"}
+
+## Funções Chamadas
+
+![](figures/TuneModelEvaluateXGBoostFold_dependencias.png){fig-alt="Diagrama TuneModelEvaluateXGBoostFold_dependencias"}
 
 ## Retorno
 
@@ -72,4 +80,4 @@ curves. Proceedings of ICML 2006, 233-240.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFold.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFold.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

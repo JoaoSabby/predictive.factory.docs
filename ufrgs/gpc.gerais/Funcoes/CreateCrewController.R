@@ -13,7 +13,7 @@
 #' falhas por tarefa (`crashes_max`) e preservação de variáveis globais, opções e
 #' pacotes entre tarefas (`reset_* = FALSE`), sem coleta de lixo entre tarefas.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CreateCrewController, code = FALSE),
 #'   "CreateCrewController_fluxo")`
 #'

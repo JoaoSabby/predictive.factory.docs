@@ -11,7 +11,7 @@
 #' (\code{\link[lubridate]{days_in_month}}), o que considera anos bissextos. A
 #' conversão usa \code{\link[lubridate]{ymd}}. A função é vetorizada.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DataNoUltimoDia, code = FALSE),
 #'   "DataNoUltimoDia_fluxo")`
 #'

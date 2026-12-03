@@ -4,7 +4,7 @@
 #' BuildPipelineHistoricalData()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria os nodes de feature engineering da base de treino: verificação e registro da
 #' geração de features, definição dos clientes válidos, geração de cada lineage,
@@ -55,7 +55,7 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 #' (reaproveitamento por `featureGenerationProcessed` em substituição a `tar_skip()`,
-#' carga da feature store no DuckDB), em estágio experimental.
+#' carga da feature store no DuckDB), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`;
@@ -63,7 +63,7 @@
 #'   `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e
 #'   `summaryWindow`).
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildPipelineHistoricalData, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildPipelineHistoricalData_fluxo")`
 #'

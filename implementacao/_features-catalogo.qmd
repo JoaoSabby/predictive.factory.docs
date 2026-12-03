@@ -104,7 +104,7 @@
 
 | Feature | Domínio | Descrição | Nome no estudo |
 |:---|:---|:---|:---|
-| `Vf4Sureg` | categorias de texto | Nome da superintendência regional (`NOME_SUREG`), com `_` no lugar dos espaços; texto de até 60 caracteres | `BranchRegion` |
+| `Vf4Sureg` | 16 categorias: `NAO_IDENTIFICADA`, `DIRECAO_GERAL`, `SUREG_SUL`, `SUREG_SERRA`, `SUREG_CENTRO`, `SUREG_FRONTEIRA`, `SUREG_NOROESTE`, `SUREG_ALTO_URUGUAI`, `SUREG_LESTE`, `SUREG_GESTAO_DG`, `SUREG_PORTO_ALEGRE`, `SUREG_OUTROS_ESTADOS`, `AGENCIA_DIGITAL`, `SUREG_POA_CENTRO_SUL`, `COM_CORPORATIVO`, `SUREG_SEDE` | Nome da superintendência regional (`NOME_SUREG`), com `_` no lugar dos espaços; texto de até 60 caracteres | `BranchRegion` |
 | `Vf4Categoria` | 6 categorias: `A`, `B`, `C`, `D`, `E`, `F` | Categoria da agência (`CATEGORIA`); texto de um caractere | `BranchCategory` |
 | `AgenciaDigital` | $\{0, 1\}$ | Lógico: `TRUE` quando `COD_AGENCIA == 1800` | — |
 
@@ -214,7 +214,7 @@
 | `VegLimiteCartao` | $\mathbb{R}_{\ge 0}$ | Mediana mensal de `LIMITE_CARTAO`; decimal (12, 2) | `BankCardLimit` |
 | `VegClassificacaoRisco` | $\{1, \ldots, 12\}$ | Classificação de risco no mês de referência; texto de dois caracteres | `CreditScore` |
 | `VegTotScore` | $\mathbb{R}_{\ge 0}$ | Score total do cliente no mês de referência; decimal (2, 2) | `ContCreditScore` |
-| `VegPerfilCliente` | $\{1001, \ldots, 2999\}$ | Código do perfil do cliente; texto de quatro caracteres | `ProfProfile` |
+| `VegPerfilCliente` | códigos de texto de `1001` a `2999` | Código do perfil do cliente; texto de quatro caracteres | `ProfProfile` |
 | `VegFuncPublico` | $\{0, 1\}$ | Lógico: perfil de funcionalismo público ou do Banrisul | `CivilServant` |
 | `VegTemCredito` | $\{0, 1\}$ | Lógico: `IND_TEM_CREDITO == "S"`; nulo quando o indicador é nulo | `HasCredit` |
 

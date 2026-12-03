@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se
 #' o modelo preditivo já foi registrado para a combinação de parâmetros informada e,
@@ -82,7 +82,7 @@
 #' registro em `ML_MODEL_REGISTRY` interrompe a execução antes da geração de dados.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(RunPipeline, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "RunPipeline_fluxo")`
 #'
@@ -92,7 +92,7 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (etapas de
-#' identificadores e deploy após o `tar_make()`), em estágio experimental.
+#' identificadores e deploy após o `tar_make()`), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - registra `on.exit(TerminateNodeRun())`, que fecha todas as conexões de banco de dados

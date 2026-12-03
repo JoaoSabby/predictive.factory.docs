@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Seleciona, na data de referência, o estado civil, o nível de escolaridade e o tipo de
 #' cliente registrados em `HISTORICO_CLIENTE` para os clientes válidos.
@@ -44,7 +44,7 @@
 #' espera-se um registro por cliente no mês. Clientes ausentes da tabela recebem valor
 #' nulo nas colunas deste grupo após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE_fluxo")`
@@ -55,8 +55,7 @@
 #'   "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de

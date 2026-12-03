@@ -12,7 +12,7 @@
 #' falhar, a lista é considerada vazia. Erros ao liberar resultados ou desconectar
 #' são ignorados, de modo que conexões já inválidas não interrompem a limpeza.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbDisconnectAll, code = FALSE),
 #'   "DbDisconnectAll_fluxo")`
 #'

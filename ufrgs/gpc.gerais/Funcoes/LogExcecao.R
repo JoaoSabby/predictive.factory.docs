@@ -12,7 +12,7 @@
 #' partir do 22º caractere (o trecho que identifica o projeto). A gravação usa
 #' \code{\link[data.table]{fwrite}} com `append = TRUE`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(LogExcecao, code = FALSE),
 #'   "LogExcecao_fluxo")`
 #'

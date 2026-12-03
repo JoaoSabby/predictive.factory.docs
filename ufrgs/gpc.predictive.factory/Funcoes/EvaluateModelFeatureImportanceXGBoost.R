@@ -4,7 +4,7 @@
 #' EvaluateModelFeatureImportanceXGBoost(fileModel)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Calcula a importância de cada feature do modelo final pelas três medidas do XGBoost
 #' (gain, cover e frequency) e devolve o conteúdo do artefato
@@ -23,7 +23,7 @@
 #' em nenhuma divisão não constam do resultado. O resultado é ordenado pelo `gain`, em
 #' ordem decrescente, e alimenta o model card (`PublishVetiverModelCard()`).
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(EvaluateModelFeatureImportanceXGBoost, prefix = "##",
 #'   code = FALSE, narrow = TRUE), "EvaluateModelFeatureImportanceXGBoost_fluxo")`
 #'
@@ -33,7 +33,7 @@
 #'   "EvaluateModelFeatureImportanceXGBoost_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @param fileModel Caminho do arquivo do modelo, devolvido por `FitModel()`.
 #'

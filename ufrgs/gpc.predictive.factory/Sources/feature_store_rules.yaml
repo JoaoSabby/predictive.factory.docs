@@ -554,14 +554,15 @@
     value: 0.0
 - column: VegPerfilCliente
   lineage: RISCO_CLIENTE
-  data_type: USMALLINT
+  data_type: VARCHAR
   not_null: false
   description: Código do perfil do cliente; texto de quatro caracteres
-  check_sql: '"VegPerfilCliente" BETWEEN 1001 AND 2999'
+  check_sql: LENGTH("VegPerfilCliente") = 4 AND "VegPerfilCliente" BETWEEN '1001'
+    AND '2999'
   rule:
-    type: between
-    left: 1001.0
-    right: 2999.0
+    type: expr
+    sql: VegPerfilCliente IS NULL OR (LENGTH(VegPerfilCliente) = 4 AND VegPerfilCliente
+      BETWEEN '1001' AND '2999')
 - column: VegTemCredito
   lineage: RISCO_CLIENTE
   data_type: BOOLEAN
@@ -868,10 +869,32 @@
     - F
 - column: Vf4Sureg
   lineage: HISTORICO_AGENCIA
-  data_type: VARCHAR
+  data_type: ENUM('NAO_IDENTIFICADA', 'DIRECAO_GERAL', 'SUREG_SUL', 'SUREG_SERRA',
+    'SUREG_CENTRO', 'SUREG_FRONTEIRA', 'SUREG_NOROESTE', 'SUREG_ALTO_URUGUAI', 'SUREG_LESTE',
+    'SUREG_GESTAO_DG', 'SUREG_PORTO_ALEGRE', 'SUREG_OUTROS_ESTADOS', 'AGENCIA_DIGITAL',
+    'SUREG_POA_CENTRO_SUL', 'COM_CORPORATIVO', 'SUREG_SEDE')
   not_null: false
   description: Nome da superintendência regional (`NOME_SUREG`), com `_` no lugar
     dos espaços; texto de até 60 caracteres
+  rule:
+    type: in_set
+    set:
+    - NAO_IDENTIFICADA
+    - DIRECAO_GERAL
+    - SUREG_SUL
+    - SUREG_SERRA
+    - SUREG_CENTRO
+    - SUREG_FRONTEIRA
+    - SUREG_NOROESTE
+    - SUREG_ALTO_URUGUAI
+    - SUREG_LESTE
+    - SUREG_GESTAO_DG
+    - SUREG_PORTO_ALEGRE
+    - SUREG_OUTROS_ESTADOS
+    - AGENCIA_DIGITAL
+    - SUREG_POA_CENTRO_SUL
+    - COM_CORPORATIVO
+    - SUREG_SEDE
 - column: VfpIncidenciaCompraUso
   lineage: RFM
   data_type: BOOLEAN

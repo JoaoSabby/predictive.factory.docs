@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Identifica, na data de referência, se o cliente válido está vinculado a um funcionário
 #' na tabela `CARTEIRA_CLIENTE_META`.
@@ -45,7 +45,7 @@
 #' `Generate_IM_ML_FEATURE_STORE()`. Se houver mais de um registro por cliente no mês, a
 #' junção na feature store replica as linhas desse cliente.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META_fluxo")`
@@ -56,8 +56,7 @@
 #'   "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de

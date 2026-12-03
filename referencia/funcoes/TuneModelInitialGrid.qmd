@@ -18,7 +18,7 @@ TuneModelInitialGrid(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Lê os candidatos avaliados no tuning do mesmo contexto de modelo no mês anterior e
 os devolve, nas escalas da busca, como grade inicial da Bayesian optimization
@@ -67,7 +67,15 @@ flowchart LR
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto como ponto de extensão e implementada
-na versão 0.2.0, em estágio experimental.
+na versão 0.2.0, em estágio homologado.
+
+## Estrutura da Função
+
+![](figures/TuneModelInitialGrid_fluxo.png){fig-alt="Diagrama TuneModelInitialGrid_fluxo"}
+
+## Funções Chamadas
+
+![](figures/TuneModelInitialGrid_dependencias.png){fig-alt="Diagrama TuneModelInitialGrid_dependencias"}
 
 ## Retorno
 
@@ -108,4 +116,4 @@ Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
 
 ---
 
-*Gerado a partir de `TuneModelInitialGrid.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelInitialGrid.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -4,7 +4,7 @@
 #' PredictModelData(featureStore, featureGeneration, selectFeaturesFilter)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava em `im.PREDICTION_DATA` a matriz de predição: a feature store da geração de
 #' predição, com a mesma missing values imputation do treino e a mesma projeção SQL do
@@ -25,13 +25,13 @@
 #' recalculada na base de predição, o que evita data leakage e mantém o modelo
 #' reprodutível a partir do artefato.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(PredictModelData, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PredictModelData_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em substituição a
-#' `ConsolidatePredictionData()`, em estágio experimental.
+#' `ConsolidatePredictionData()`, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - recria a tabela `im.PREDICTION_DATA`.

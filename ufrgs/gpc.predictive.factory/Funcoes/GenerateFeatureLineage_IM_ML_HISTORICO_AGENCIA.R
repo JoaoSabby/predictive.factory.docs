@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Associa a cada cliente válido o nome da superintendência regional, a categoria da
 #' agência e o indicador de agência digital, na data de referência.
@@ -54,7 +54,7 @@
 #' `HISTORICO_AGENCIA` tiver mais de uma categoria não nula para a mesma agência no mês, a
 #' junção replica as linhas do cliente.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA_fluxo")`
@@ -65,8 +65,7 @@
 #'   "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de

@@ -12,7 +12,7 @@ PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria o objeto `vetiver_model` a partir do modelo XGBoost final e o grava, versionado,
 no board de pastas do vetiver, dentro da pasta do modelo (`vetiverPath`).
@@ -39,9 +39,17 @@ referência continua sendo o JSON do XGBoost em `ML_MODEL_ARTIFACT`
 camada de implantação e a base do model card (`PublishVetiverModelCard()`), e prepara
 a integração futura com o MLflow.
 
+## Estrutura da Função
+
+![](figures/PublishVetiverModel_fluxo.png){fig-alt="Diagrama PublishVetiverModel_fluxo"}
+
+## Funções Chamadas
+
+![](figures/PublishVetiverModel_dependencias.png){fig-alt="Diagrama PublishVetiverModel_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 

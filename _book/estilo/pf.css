@@ -178,6 +178,7 @@ td, th { vertical-align: top; }
   color: var(--bs-secondary-color, #57606a);
 }
 .pf-epigrafe p { margin-bottom: 0.35rem; }
+.pf-epigrafe-traducao { display: block; font-style: normal; font-size: 0.9rem; margin-top: 0.25rem; }
 .pf-epigrafe-fonte { display: block; text-align: right; font-style: normal; font-size: 0.85rem; }
 
 /* Linha do tempo das linguagens (implementacao/arquitetura.qmd) */
@@ -207,10 +208,10 @@ td, th { vertical-align: top; }
 .pf-tl .cartao strong { font-size: 1.02rem; }
 .pf-tl .cartao .tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--pf-cor); margin-left: .5rem; }
 .pf-tl .cartao p { margin: .25rem 0 0; font-size: .9rem; }
-.pf-tl [data-cat="sistemas"] { --pf-cor: #4c6ef5; }
-.pf-tl [data-cat="dados"] { --pf-cor: #12a37f; }
-.pf-tl [data-cat="aplicacoes"] { --pf-cor: #e8590c; }
-.pf-tl [data-cat="novas"] { --pf-cor: #ae3ec9; }
+.pf-tl [data-cat="sistemas"] { --pf-cor: #0094FF; }
+.pf-tl [data-cat="dados"] { --pf-cor: #13978D; }
+.pf-tl [data-cat="aplicacoes"] { --pf-cor: #000050; }
+.pf-tl [data-cat="novas"] { --pf-cor: #7558C8; }
 
 /* Grupos (subgraph) dos diagramas Mermaid: fundo claro e texto legivel.
    O tema do Quarto pinta o grupo com a cor de texto mais clara, que fica escura. */
@@ -263,3 +264,83 @@ body.pf-expandido #quarto-margin-sidebar { display: none !important; }
 }
 .pf-guia-interativo p { margin: .2rem 0; }
 .pf-guia-interativo strong { color: var(--bs-body-color); }
+
+/* Identidade visual: uma cor da marca para cada tipo de link (secao Cores e identidade
+   visual do capitulo de padroes). As cores vem das variaveis definidas nos temas claro e
+   escuro; o roxo nao e usado em links, pois lembra link ja visitado. */
+main.content a:not(.termo-glossario):not(.quarto-xref):not([role="doc-biblioref"]):not(.anchorjs-link) {
+  text-decoration-line: underline;
+  text-underline-offset: 0.16em;
+}
+/* Links externos (Azul da marca), identificados pelo endereco absoluto */
+main.content a[href^="http"]:not(.termo-glossario):not([role="doc-biblioref"]) {
+  color: var(--pf-link-externo);
+}
+/* Citacoes da bibliografia (Turquesa da marca), sem sublinhado */
+main.content a[role="doc-biblioref"], main.content .citation a {
+  color: var(--pf-link-referencia);
+  text-decoration: none;
+}
+/* Glossario: texto na cor do corpo e sublinhado pontilhado no Azul oficial */
+:root:root { --gl-cor: #0094FF; }
+body.quarto-dark.quarto-dark { --gl-cor: #0094FF; }
+
+/* Marcador de lista em hexagono (elemento de apoio do manual da marca), com a altura
+   aproximada da letra maiuscula; aplicado apenas as listas do texto */
+main.content ul:not([class]) > li { list-style: none; position: relative; }
+main.content ul:not([class]) > li::before {
+  content: ""; position: absolute; left: -1.05em; top: 0.42em;
+  width: 0.62em; height: 0.7em; background: var(--pf-hexagono);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpolygon points='12,2 22,7.5 22,18.5 12,24 2,18.5 2,7.5' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") no-repeat center / contain;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpolygon points='12,2 22,7.5 22,18.5 12,24 2,18.5 2,7.5' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* Ampliacao dos diagramas Mermaid: o diagrama indica que pode ser ampliado e, ao clique,
+   abre em uma janela sobreposta (recursos/ampliar-diagramas.html) */
+.cell-output-display .mermaid, pre.mermaid, div.mermaid { cursor: zoom-in; }
+.pf-ampliado {
+  position: fixed; inset: 0; z-index: 2000; background: rgba(0, 0, 40, 0.82);
+  display: flex; align-items: center; justify-content: center; cursor: zoom-out;
+}
+.pf-ampliado .pf-ampliado-quadro {
+  background: var(--bs-body-bg, #fff); border-radius: .5rem; padding: 1.25rem;
+  width: 94vw; height: 90vh; overflow: auto; cursor: default;
+}
+.pf-ampliado .pf-ampliado-quadro svg { width: 100% !important; height: 100% !important; max-width: none !important; }
+.pf-ampliado .pf-ampliado-fechar {
+  position: absolute; top: 1rem; right: 1.25rem; color: #fff; font-size: 2rem;
+  background: none; border: 0; line-height: 1; cursor: pointer;
+}
+
+/* Cartao de demonstracao das cores (secao Cores e identidade visual): os dois temas sao
+   exibidos lado a lado com cores fixas, independentes do tema ativo na pagina */
+.pf-cartao-cores { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.pf-cartao-tema { border-radius: .5rem; padding: 1rem 1.25rem; border: 1px solid rgba(0,0,80,.15); font-size: .95rem; }
+.pf-cartao-tema p { margin-bottom: .6rem; }
+.pf-cartao-titulo { font-weight: 600; margin-bottom: .5rem; }
+.pf-cartao-claro { background: #fff; color: #1d2033; }
+.pf-cartao-claro .pf-cartao-titulo, .pf-cartao-claro .pf-ex-interno { color: #000050; }
+.pf-cartao-claro .pf-ex-externo { color: #0067B2; }
+.pf-cartao-claro .pf-ex-referencia { color: #0E6C65; }
+.pf-cartao-escuro { background: #0B0D1F; color: #e6e8f2; }
+.pf-cartao-escuro .pf-cartao-titulo { color: #fff; }
+.pf-cartao-escuro .pf-ex-interno { color: #A5A5C1; }
+.pf-cartao-escuro .pf-ex-externo { color: #59B9FF; }
+.pf-cartao-escuro .pf-ex-referencia { color: #1CD8CA; }
+.pf-cartao-tema a { cursor: default; }
+.pf-ex-interno { text-decoration: underline; text-underline-offset: .16em; }
+.pf-ex-externo { text-decoration: underline; text-underline-offset: .16em; }
+.pf-ex-externo::after { content: " \2197"; font-size: .8em; }
+.pf-ex-referencia { text-decoration: none; }
+.pf-ex-glossario { text-decoration: underline dotted #0094FF; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.pf-cartao-tema ul.pf-ex-lista { padding-left: 1.4em; margin-bottom: .6rem; }
+.pf-cartao-tema ul.pf-ex-lista > li { list-style: none; position: relative; }
+.pf-cartao-tema ul.pf-ex-lista > li::before {
+  content: ""; position: absolute; left: -1.05em; top: 0.42em; width: 0.62em; height: 0.7em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpolygon points='12,2 22,7.5 22,18.5 12,24 2,18.5 2,7.5' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") no-repeat center / contain;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpolygon points='12,2 22,7.5 22,18.5 12,24 2,18.5 2,7.5' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.pf-cartao-claro ul.pf-ex-lista > li::before { background: #0094FF; }
+.pf-cartao-escuro ul.pf-ex-lista > li::before { background: #1CD8CA; }
+.pf-ex-callouts { display: flex; gap: .5rem; flex-wrap: wrap; }
+.pf-ex-callouts span { border-left: 4px solid var(--c); padding: .15rem .6rem; border-radius: .25rem; background: color-mix(in srgb, var(--c) 14%, transparent); font-size: .85rem; }

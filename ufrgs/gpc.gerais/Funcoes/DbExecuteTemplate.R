@@ -13,7 +13,7 @@
 #' quebras de linha e aspas são removidas e os espaços são normalizados
 #' (\code{\link[stringr]{str_squish}}).
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbExecuteTemplate, code = FALSE),
 #'   "DbExecuteTemplate_fluxo")`
 #'

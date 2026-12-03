@@ -4,7 +4,7 @@
 #' TuneModelBoundsXGBoost()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Retorna os intervalos de busca da otimização bayesiana para os hiperparâmetros do
 #' XGBoost, com transformações de escala que distribuem melhor a busca em parâmetros de
@@ -33,7 +33,7 @@
 #' reversão das escalas é feita na função objetivo de `TuneModel()` e na montagem de
 #' `results`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModelBoundsXGBoost, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "TuneModelBoundsXGBoost_fluxo")`
 #'
@@ -42,8 +42,7 @@
 #'   show_imports = "packages", lines = FALSE), "TuneModelBoundsXGBoost_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @returns Lista nomeada de vetores numéricos de comprimento 2 (limite inferior e
 #'   superior), no formato esperado pelo argumento `bounds` de `BayesianOptimization()`.

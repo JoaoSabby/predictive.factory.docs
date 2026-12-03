@@ -117,16 +117,17 @@ readLogo <- function(logoName){
     return(NULL)
   }
   bytes <- readBin(logoPath, "raw", file.info(logoPath)$size)
-  toInt <- function(raw4) sum(as.integer(raw4) * c(16777216, 65536, 256, 1))
-  list(data = base64Encode(bytes), ratio = toInt(bytes[17:20]) / toInt(bytes[21:24]))
+  # Largura e altura do PNG: inteiros de 4 bytes big-endian nos offsets 17 e 21 (IHDR)
+  dims <- vapply(list(bytes[17:20], bytes[21:24]), function(raw4) sum(as.integer(raw4) * c(16777216, 65536, 256, 1)), numeric(1L))
+  list(data = base64Encode(bytes), ratio = dims[1L] / dims[2L])
 }
 
 dir.create("images/badges", recursive = TRUE, showWarnings = FALSE)
 fragmentLines <- c("<!-- Gerado por scripts/badges.R -->")
-currentGroup <- ""
 iconSize <- 14
 
-for(rowIndex in seq_len(nrow(badgeTable))){
+# Cada linha da tabela gera o arquivo SVG do shield e devolve o link HTML que o exibe
+badgeLinks <- vapply(seq_len(nrow(badgeTable)), function(rowIndex){
   badge <- badgeTable[rowIndex, ]
   isLogo <- startsWith(badge$icone, "logo-")
   icon <- if(isLogo) readLogo(sub("^logo-", "", badge$icone)) else readIcon(badge$icone)
@@ -159,19 +160,16 @@ for(rowIndex in seq_len(nrow(badgeTable))){
     labelCenter, label, labelCenter, label,
     leftWidth + rightWidth / 2, value, leftWidth + rightWidth / 2, value)
   writeLines(svg, file.path("images/badges", sprintf("%s.svg", badge$arquivo)), useBytes = TRUE)
-
-  if(badge$grupo != currentGroup){
-    if(nzchar(currentGroup)){
-      fragmentLines <- c(fragmentLines, "</p>")
-    }
-    fragmentLines <- c(fragmentLines, sprintf('<p class="pf-badges" aria-label="%s">', badge$grupo))
-    currentGroup <- badge$grupo
-  }
-  fragmentLines <- c(fragmentLines, sprintf(
+  sprintf(
     '<a href="%s" target="_blank" rel="noopener" title="%s"><img src="images/badges/%s.svg" alt="%s: %s"></a>',
-    badge$link, value, badge$arquivo, label, value))
-}
-fragmentLines <- c(fragmentLines, "</p>")
+    badge$link, value, badge$arquivo, label, value)
+}, character(1L))
+
+# Os links sao agrupados em um paragrafo por grupo, na ordem em que os grupos aparecem
+fragmentLines <- c(fragmentLines, unlist(lapply(unique(badgeTable$grupo), function(groupName){
+  c(sprintf('<p class="pf-badges" aria-label="%s">', groupName),
+    badgeLinks[badgeTable$grupo == groupName], "</p>")
+})))
 # Linguagens na capa (_badges.qmd); tecnologias na secao Infraestrutura da Arquitetura
 # (_badges-tecnologias.qmd), com caminho relativo a pasta implementacao/
 posTec <- grep('aria-label="Technologies"', fragmentLines)

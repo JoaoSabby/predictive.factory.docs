@@ -12,7 +12,7 @@ CreateCrewControllerGroup()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria o grupo de controladores `crew` usado pelo pipeline `targets`: um controlador de
 contingência com um worker e um controlador dedicado à geração das lineages.
@@ -35,10 +35,17 @@ O controlador `GenerateFeatureLineage` usa `Fallback` como `backup`. A opção
 `tar_option_set(controller = ...)` em `_targets.R`, e os nodes são associados ao
 controlador por `tar_resources_crew(controller = "GenerateFeatureLineage")`.
 
+## Estrutura da Função
+
+![](figures/CreateCrewControllerGroup_fluxo.png){fig-alt="Diagrama CreateCrewControllerGroup_fluxo"}
+
+## Funções Chamadas
+
+![](figures/CreateCrewControllerGroup_dependencias.png){fig-alt="Diagrama CreateCrewControllerGroup_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Retorno
 
@@ -80,4 +87,4 @@ The targets R Package User Manual: Distributed computing.
 
 ---
 
-*Gerado a partir de `CreateCrewControllerGroup.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateCrewControllerGroup.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

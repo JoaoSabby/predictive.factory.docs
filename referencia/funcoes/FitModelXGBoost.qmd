@@ -12,7 +12,7 @@ FitModelXGBoost(splitSet, selectFeaturesFilter, hyperParams)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Ajusta o modelo XGBoost binário final com os hiperparâmetros otimizados, grava o
 modelo em JSON compactado em `.zip` na pasta de artefatos e devolve o caminho do
@@ -47,15 +47,23 @@ com $w_i = 10$ quando $y_i = 1$ e $w_i = 1$ quando $y_i = 0$.
 Os hiperparâmetros são lidos de `hyperParams$results`, na escala do XGBoost. A
 semente do XGBoost é `42`.
 
+## Estrutura da Função
+
+![](figures/FitModelXGBoost_fluxo.png){fig-alt="Diagrama FitModelXGBoost_fluxo"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (matrizes de
 `im.SPLIT_SET`, early stopping e leitura correta de `results`), em estágio
-experimental.
+homologado.
 
 ## Efeitos Colaterais
 
 - grava `predictive_model.zip` na pasta de artefatos do modelo.
+
+## Funções Chamadas
+
+![](figures/FitModelXGBoost_dependencias.png){fig-alt="Diagrama FitModelXGBoost_dependencias"}
 
 ## Retorno
 
@@ -98,4 +106,4 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `FitModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

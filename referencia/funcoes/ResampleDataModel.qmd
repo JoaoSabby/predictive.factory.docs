@@ -18,7 +18,7 @@ ResampleDataModel(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Atribui a cada cliente de `im.DATA_MODEL` um papel na divisão da amostra
 (`SPLIT_ROLE`) e um fold de validação cruzada (`FOLD_ID`), de forma estratificada
@@ -67,14 +67,22 @@ ajuste usa `TRAIN` com `FOLD_ID` $\neq j$, o early stopping usa `VALID` com
 A validação é feita apenas por holdout e validação cruzada de `nFolds` folds, por
 decisão do ambiente corporativo; Brito et al. (2024) usaram 100 folds.
 
+## Estrutura da Função
+
+![](figures/ResampleDataModel_fluxo.png){fig-alt="Diagrama ResampleDataModel_fluxo"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, em substituição a
-`rsample::initial_split()` e `rsample::vfold_cv()`, em estágio experimental.
+`rsample::initial_split()` e `rsample::vfold_cv()`, em estágio homologado.
 
 ## Efeitos Colaterais
 
 - recria a tabela `im.SPLIT_SET`.
+
+## Funções Chamadas
+
+![](figures/ResampleDataModel_dependencias.png){fig-alt="Diagrama ResampleDataModel_dependencias"}
 
 ## Retorno
 
@@ -121,4 +129,4 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `ResampleDataModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ResampleDataModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

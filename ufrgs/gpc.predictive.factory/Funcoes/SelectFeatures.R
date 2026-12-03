@@ -9,7 +9,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Aplica a feature selection por filtros sobre a porção não holdout de `im.SPLIT_SET`
 #' e devolve o artefato `SELECT_FEATURES_FILTER`: as features numéricas e as
@@ -45,14 +45,14 @@
 #' seleção e mantém a avaliação final isenta.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(SelectFeatures, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "SelectFeatures_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (filtros de
 #' variância em SQL, categorias fixadas no treino e projeção SQL como artefato), em
-#' estágio experimental.
+#' estágio homologado.
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(SelectFeatures, max_depth = 2,

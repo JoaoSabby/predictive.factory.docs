@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava em `im.ML_MODEL_ARTIFACT` os oito artefatos do modelo produzidos no
 #' pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de
@@ -44,7 +44,7 @@
 #' A gravação de cada instância é feita por `InsertModelArtifact()`, que monta os
 #' metadados de integridade, linhagem e proveniência.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Publish_ML_MODEL_ARTIFACT, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Publish_ML_MODEL_ARTIFACT_fluxo")`
 #'
@@ -55,7 +55,7 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
 #' `im`, filtro da feature selection com SQL de projeção, importância das features, model
-#' card e relatórios do pointblank), em estágio experimental.
+#' card e relatórios do pointblank), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - substitui oito linhas em `im.ML_MODEL_ARTIFACT`.

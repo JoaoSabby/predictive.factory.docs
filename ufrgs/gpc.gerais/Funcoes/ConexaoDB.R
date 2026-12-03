@@ -20,7 +20,7 @@
 #' A função não testa se a conexão reutilizada continua válida; essa recuperação é
 #' feita por \code{\link{Db}}, que descarta a conexão e tenta novamente em caso de erro.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ConexaoDB, code = FALSE),
 #'   "ConexaoDB_fluxo")`
 #'

@@ -17,7 +17,7 @@ DeleteModelRun(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Exclui do Oracle Database e do DuckDB nativo (`dk`) a execução mais recente de um
 contexto de modelo (target, horizonte preditivo, summary window e landmark window),
@@ -56,9 +56,17 @@ que espelha o Oracle e contém também execuções ainda não disponibilizadas.
 Predictive Factory. A função informa o modelo localizado antes de excluir.
 :::
 
+## Estrutura da Função
+
+![](figures/DeleteModelRun_fluxo.png){fig-alt="Diagrama DeleteModelRun_fluxo"}
+
+## Funções Chamadas
+
+![](figures/DeleteModelRun_dependencias.png){fig-alt="Diagrama DeleteModelRun_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -107,4 +115,4 @@ Oracle. Database SQL Language Reference 19c: DELETE.
 
 ---
 
-*Gerado a partir de `DeleteModelRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeleteModelRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

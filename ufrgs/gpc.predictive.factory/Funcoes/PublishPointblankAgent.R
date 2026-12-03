@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Aplica, com um agent do pointblank, as regras do DDL de `ML_FEATURE_STORE` às gerações
 #' de treino e de predição do modelo em `im.ML_FEATURE_STORE` e grava o relatório em HTML
@@ -42,7 +42,7 @@
 #' pois o próprio banco já impõe as restrições. A verificação roda no DuckDB, sem trazer
 #' os dados ao R.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(PublishPointblankAgent, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PublishPointblankAgent_fluxo")`
 #'
@@ -51,7 +51,7 @@
 #'   show_imports = "packages", lines = FALSE), "PublishPointblankAgent_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - grava `POINTBLANK_VALID_I_<idModel>.html` em `modelRunConfig$paths$reportsPath`.

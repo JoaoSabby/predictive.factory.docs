@@ -4,7 +4,7 @@
 #' ConsolidateHistoricalData(table_TARGET, featureStore, featureGeneration)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Une o target da learning task, gerado no Oracle Database, à feature store de treino,
 #' carregada no DuckDB em memória, e grava o resultado em `im.HISTORICAL_DATA`.
@@ -27,13 +27,13 @@
 #' para o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre
 #' apenas na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ConsolidateHistoricalData, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "ConsolidateHistoricalData_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (consolidação
-#' em SQL no DuckDB, com `EVENT_DATE`), em estágio experimental.
+#' em SQL no DuckDB, com `EVENT_DATE`), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - recria a tabela `im.HISTORICAL_DATA`.

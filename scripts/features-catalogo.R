@@ -120,7 +120,7 @@ FormatarDominio <- function(coluna, tipos, checks){
   base <- if(inteiro) "\\mathbb{Z}" else "\\mathbb{R}"
   condicao <- if(coluna %in% names(checks)) checks[[coluna]] else ""
   lista <- Capturar(condicao, "IN \\((.*)\\)")[[1L]]
-  faixa <- Capturar(condicao, "BETWEEN (-?[\\d.]+) AND (-?[\\d.]+)")[[1L]]
+  faixa <- Capturar(condicao, "BETWEEN ('?)(-?[\\d.]+)'? AND '?(-?[\\d.]+)'?")[[1L]]
   if(!is.null(lista)){
     itens <- trimws(strsplit(lista[2L], ",", fixed = TRUE)[[1L]])
     texto <- startsWith(itens, "'")
@@ -132,7 +132,9 @@ FormatarDominio <- function(coluna, tipos, checks){
     itens[texto] <- paste0("\\texttt{", gsub("_", "\\_", gsub("'", "", itens[texto], fixed = TRUE), fixed = TRUE), "}")
     return(paste0("$\\{", paste(itens, collapse = ", "), "\\}$"))
   }
-  if(!is.null(faixa)) return(sprintf("$\\{%s, \\ldots, %s\\}$", faixa[2L], faixa[3L]))
+  # Faixa entre aspas: codigo de texto (ex.: VegPerfilCliente); sem aspas: faixa numerica
+  if(!is.null(faixa) && nzchar(faixa[2L])) return(sprintf("códigos de texto de `%s` a `%s`", faixa[3L], faixa[4L]))
+  if(!is.null(faixa)) return(sprintf("$\\{%s, \\ldots, %s\\}$", faixa[3L], faixa[4L]))
   if(grepl(">= 0", condicao, fixed = TRUE)) return(sprintf("$%s_{\\ge 0}$", base))
   if(startsWith(tipo, "VARCHAR")) return("categorias de texto")
   sprintf("$%s$", base)
@@ -188,7 +190,8 @@ GerarRegras <- function(lineagePorFeature, descricaoPorFeature){
   texto <- strsplit(texto, "\n);", fixed = TRUE)[[1L]][1L]
   colunas <- CapturarTodos(texto, "(?m)^\\s+\"?([A-Za-z]\\w*)\"?\\s+(INTEGER|UTINYINT|USMALLINT|UINTEGER|BOOLEAN|DECIMAL\\(\\d+,\\d+\\)|ENUM\\([^)]*\\)|VARCHAR|DATE)\\s*(NOT NULL)?")
   corpos <- CapturarTodos(texto, "(?m)CHECK \\( (.*?) \\),?$")[, 2L]
-  nomesCheck <- vapply(Capturar(corpos, "^\"(\\w+)\""), function(m) if(is.null(m)) NA_character_ else m[2L], "")
+  # A coluna do CHECK e o primeiro identificador, inclusive dentro de funcao (ex.: LENGTH)
+  nomesCheck <- vapply(Capturar(corpos, "^(?:\\w+\\()?\"(\\w+)\""), function(m) if(is.null(m)) NA_character_ else m[2L], "")
   checks <- UltimoPorNome(stats::setNames(corpos[!is.na(nomesCheck)], nomesCheck[!is.na(nomesCheck)]))
   descricaoPorFeature <- c(descricaoPorFeature, colunasChave)
   raizes <- vapply(strsplit(names(lineagePorFeature), "_", fixed = TRUE), `[`, "", 1L)

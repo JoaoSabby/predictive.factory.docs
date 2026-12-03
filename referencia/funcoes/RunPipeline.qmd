@@ -18,7 +18,7 @@ RunPipeline(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se
 o modelo preditivo já foi registrado para a combinação de parâmetros informada e,
@@ -101,10 +101,18 @@ Uma segunda chamada com os mesmos parâmetros não reprocessa o modelo: a exist�
 registro em `ML_MODEL_REGISTRY` interrompe a execução antes da geração de dados.
 :::
 
+## Estrutura da Função
+
+![](figures/RunPipeline_fluxo.png){fig-alt="Diagrama RunPipeline_fluxo"}
+
+## Funções Chamadas
+
+![](figures/RunPipeline_dependencias.png){fig-alt="Diagrama RunPipeline_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (etapas de
-identificadores e deploy após o `tar_make()`), em estágio experimental.
+identificadores e deploy após o `tar_make()`), em estágio homologado.
 
 ## Efeitos Colaterais
 

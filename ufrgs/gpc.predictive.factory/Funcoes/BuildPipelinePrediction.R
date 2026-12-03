@@ -4,7 +4,7 @@
 #' BuildPipelinePrediction()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria os nodes que preparam a base de predição com o filtro de features do modelo e
 #' calculam as probabilidades de cada cliente.
@@ -29,12 +29,12 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
-#' (`PredictModelData()` com o filtro de features), em estágio experimental.
+#' (`PredictModelData()` com o filtro de features), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildPipelinePrediction, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildPipelinePrediction_fluxo")`
 #'

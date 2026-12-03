@@ -4,7 +4,7 @@
 #' ShowStartupBanner(modelRunConfig)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Escreve no console o banner de início da execução do pipeline, com o PID do processo, a
 #' data e hora, o identificador do modelo e os parâmetros de contexto da execução.
@@ -21,7 +21,7 @@
 #' terminal, a largura pode não ser obtida e a construção da linha do banner pode falhar.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ShowStartupBanner, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "ShowStartupBanner_fluxo")`
 #'
@@ -30,8 +30,7 @@
 #'   show_imports = "packages", lines = FALSE), "ShowStartupBanner_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console o banner, os parâmetros do modelo e o aviso de resolução do DAG;

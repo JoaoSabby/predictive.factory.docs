@@ -12,7 +12,7 @@ GetOption(key)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Retorna o valor de uma opção `predy_*` gravada por `SetOptions()` na tabela
 `im.ML_LIBRARY_OPTION`.
@@ -40,9 +40,17 @@ O valor é lido da coluna `OPTION_VALUE` (JSON) e convertido para R por
 A leitura ocorre pelo servidor Quack, de modo que o processo principal e os workers
 do `crew` veem o mesmo valor. A chave inexistente interrompe a chamada.
 
+## Estrutura da Função
+
+![](figures/GetOption_fluxo.png){fig-alt="Diagrama GetOption_fluxo"}
+
+## Funções Chamadas
+
+![](figures/GetOption_dependencias.png){fig-alt="Diagrama GetOption_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Retorno
 
@@ -76,4 +84,4 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 ---
 
-*Gerado a partir de `GetOption.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GetOption.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

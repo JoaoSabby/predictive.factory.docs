@@ -4,7 +4,7 @@
 #' TemplateRead(fileTemplate)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Lê o arquivo `<fileTemplate>.template` da pasta indicada pela variável de
 #' ambiente `R_DIR_TEMPLATE` (`/soft/bdq/link/ufrgs/gpc.templates`) e devolve o
@@ -30,7 +30,7 @@
 #'   TemplateRead --> sub
 #' ```
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TemplateRead, code = FALSE),
 #'   "TemplateRead_fluxo")`
 #'

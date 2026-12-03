@@ -12,7 +12,7 @@
 #' atribui máscaras de afinidade exclusivas com preferência por recursos do
 #' mesmo nó NUMA.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CreateNestedCluster, code = FALSE),
 #'   "CreateNestedCluster_fluxo")`
 #'

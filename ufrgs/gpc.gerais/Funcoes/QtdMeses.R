@@ -13,7 +13,7 @@
 #' Quando uma das datas é `NA`, retorna `NA`; quando a data final é anterior à
 #' inicial, gera erro.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(QtdMeses, code = FALSE),
 #'   "QtdMeses_fluxo")`
 #'

@@ -8,7 +8,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Carrega em `im.ML_FEATURE_STORE` a feature store da geração: a partir da tabela
 #' In-Memory do Oracle Database gerada na execução, quando o contexto é novo, ou a
@@ -44,7 +44,7 @@
 #' A leitura usa o catálogo `ora_bulk` (extensão `oraduck`), que transfere o resultado em
 #' lotes de Arrow, adequado ao volume da feature store.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Publish_ML_FEATURE_STORE, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Publish_ML_FEATURE_STORE_fluxo")`
 #'
@@ -54,7 +54,7 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (carga em
-#' `im` e reaproveitamento do contexto), em estágio experimental.
+#' `im` e reaproveitamento do contexto), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - substitui em `im.ML_FEATURE_STORE` as linhas da geração.

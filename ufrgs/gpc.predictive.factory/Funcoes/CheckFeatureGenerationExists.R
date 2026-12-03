@@ -9,7 +9,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Indica se a geração de features do contexto (data de referência das features,
 #' summary window e landmark window) já está registrada em `ML_FEATURE_GENERATION`
@@ -29,7 +29,7 @@
 #' A consulta usa `Db("ML_FEATURE_GENERATION")` (dbplyr sobre a conexão Oracle) e
 #' `DbExists()`, que traduz o teste em `EXISTS` sem trazer linhas para o R.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CheckFeatureGenerationExists, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "CheckFeatureGenerationExists_fluxo")`
 #'
@@ -40,7 +40,7 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em substituição a
-#' `CheckFeatureStoreExists()`, em estágio experimental.
+#' `CheckFeatureStoreExists()`, em estágio homologado.
 #'
 #' @param tablesInitialized Objeto devolvido pelo node `tablesInitialized`. Não é
 #'   usado no corpo da função: estabelece a dependência no grafo do `targets`.

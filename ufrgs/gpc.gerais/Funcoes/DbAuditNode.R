@@ -4,7 +4,7 @@
 #' DbAuditNode(nodeName, nodeScript, tagId, nomeTabela, nosOpcionais = character(0))
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Renderiza e executa no Oracle Database um script de auditoria da pasta
 #' `gpc.templates` e devolve o texto executado, com seu resumo SHA-256, e o
@@ -34,7 +34,7 @@
 #'   DbAuditNode --> fromJSON
 #' ```
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbAuditNode, code = FALSE),
 #'   "DbAuditNode_fluxo")`
 #'

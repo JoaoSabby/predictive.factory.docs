@@ -9,7 +9,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Executa no DuckDB em memória a projeção das features sobre uma tabela de `im`,
 #' filtrada por uma condição, e lê o resultado no R em formato colunar Apache Arrow,
@@ -35,9 +35,9 @@
 #' ```
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(FetchModelMatrix, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "FetchModelMatrix_fluxo")`
 #'

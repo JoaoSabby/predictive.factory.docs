@@ -4,7 +4,7 @@
 #' SetOption(key, value, description = NULL)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava ou substitui o valor de uma opção na tabela `im.ML_LIBRARY_OPTION`. A alteração
 #' vale para todos os processos da execução corrente e é descartada na próxima chamada de
@@ -15,7 +15,7 @@
 #' `INSERT OR REPLACE`. Quando `description` é `NULL`, a descrição já existente é
 #' mantida. Para alterar o padrão de forma permanente, edite `Sources/options.yaml`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(SetOption, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "SetOption_fluxo")`
 #'
@@ -24,7 +24,7 @@
 #'   show_imports = "packages", lines = FALSE), "SetOption_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - grava ou substitui uma linha de `im.ML_LIBRARY_OPTION`.

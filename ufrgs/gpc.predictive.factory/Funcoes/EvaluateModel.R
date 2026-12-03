@@ -4,7 +4,7 @@
 #' EvaluateModel(fileModel, splitSet, selectFeaturesFilter)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Carrega o modelo XGBoost ajustado, aplica-o à porção de holdout (`TEST`) de
 #' `im.SPLIT_SET` e calcula as métricas de desempenho binário definidas em
@@ -21,13 +21,13 @@
 #' O holdout não participa da feature selection, do tuning nem do ajuste; as métricas
 #' refletem a distribuição observada das classes.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(EvaluateModel, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "EvaluateModel_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (holdout lido
-#' de `im.SPLIT_SET`), em estágio experimental.
+#' de `im.SPLIT_SET`), em estágio homologado.
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(EvaluateModel, max_depth = 2,

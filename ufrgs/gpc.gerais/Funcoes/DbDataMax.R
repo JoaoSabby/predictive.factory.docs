@@ -11,7 +11,7 @@
 #' \code{\link{Adb}}. O máximo é calculado no banco (`MAX`, ignorando nulos), coletado
 #' e convertido para `Date`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbDataMax, code = FALSE),
 #'   "DbDataMax_fluxo")`
 #'

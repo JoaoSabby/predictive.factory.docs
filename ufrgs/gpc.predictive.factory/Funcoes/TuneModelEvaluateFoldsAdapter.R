@@ -12,7 +12,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Função objetivo passada a `rBayesianOptimization::BayesianOptimization()`: recebe um
 #' ponto do espaço de busca, nas escalas transformadas, converte-o para a escala do
@@ -35,12 +35,12 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, extraída de `TuneModel()`, em estágio
-#' experimental.
+#' homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - incrementa a opção `tmpCount`, contador de avaliações.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModelEvaluateFoldsAdapter, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "TuneModelEvaluateFoldsAdapter_fluxo")`
 #'

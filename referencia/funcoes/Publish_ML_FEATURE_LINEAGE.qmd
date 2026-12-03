@@ -19,7 +19,7 @@ Publish_ML_FEATURE_LINEAGE(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Grava em `im.ML_FEATURE_LINEAGE` o registro de uma lineage da geração de
 features: o contrato da execução (`LINEAGE_CONTRACT`) e a auditoria de cada CTAS
@@ -59,11 +59,19 @@ identificador é o provisório atribuído por `Publish_ML_FEATURE_GENERATION()`.
 Um registro anterior da mesma lineage e geração é substituído, o que permite
 reexecutar o node.
 
+## Estrutura da Função
+
+![](figures/Publish_ML_FEATURE_LINEAGE_fluxo.png){fig-alt="Diagrama Publish_ML_FEATURE_LINEAGE_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Publish_ML_FEATURE_LINEAGE_dependencias.png){fig-alt="Diagrama Publish_ML_FEATURE_LINEAGE_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 (`LINEAGE_CONTENT` com a auditoria dos CTAS, gravação em `im`), em estágio
-experimental.
+homologado.
 
 ## Efeitos Colaterais
 
@@ -119,4 +127,4 @@ OpenLineage. Object Model and RunEvent specification 2.0.2.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

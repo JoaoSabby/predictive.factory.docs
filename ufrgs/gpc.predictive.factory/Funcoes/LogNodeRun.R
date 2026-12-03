@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Envolve o comando de um node do pipeline: ativa a captura da saída do console
 #' (traces) e a telemetria de hardware, avalia o comando, registra o status, a duração e a
@@ -38,7 +38,7 @@
 #' O processo é considerado worker quando `MASTER_PID` está definido e difere do PID
 #' atual.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(LogNodeRun, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "LogNodeRun_fluxo")`
 #'
@@ -47,8 +47,7 @@
 #'   show_imports = "packages", lines = FALSE), "LogNodeRun_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - cria um arquivo de trace e um arquivo de telemetria por execução de node;

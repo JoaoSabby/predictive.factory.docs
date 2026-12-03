@@ -13,7 +13,7 @@
 #' pelo nome lógico, o argumento é tratado como nome físico, e a busca é refeita a
 #' partir do nome lógico associado; nesse caso, `NomeTabela` contém o nome lógico.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Tabela, code = FALSE),
 #'   "Tabela_fluxo")`
 #'

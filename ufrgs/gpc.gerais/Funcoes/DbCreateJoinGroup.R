@@ -28,7 +28,7 @@
 #' @section Funções Chamadas:
 #' \code{\link{ConexaoDB}}, \code{\link[DBI]{dbExecute}}.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbCreateJoinGroup, code = FALSE),
 #'   "DbCreateJoinGroup_fluxo")`
 #'

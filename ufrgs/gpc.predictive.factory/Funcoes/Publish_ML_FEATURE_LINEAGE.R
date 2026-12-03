@@ -11,7 +11,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava em `im.ML_FEATURE_LINEAGE` o registro de uma lineage da geração de
 #' features: o contrato da execução (`LINEAGE_CONTRACT`) e a auditoria de cada CTAS
@@ -39,7 +39,7 @@
 #' Um registro anterior da mesma lineage e geração é substituído, o que permite
 #' reexecutar o node.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Publish_ML_FEATURE_LINEAGE, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Publish_ML_FEATURE_LINEAGE_fluxo")`
 #'
@@ -51,7 +51,7 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 #' (`LINEAGE_CONTENT` com a auditoria dos CTAS, gravação em `im`), em estágio
-#' experimental.
+#' homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - substitui o registro da lineage em `im.ML_FEATURE_LINEAGE`.

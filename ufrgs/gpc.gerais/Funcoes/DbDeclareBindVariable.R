@@ -4,7 +4,7 @@
 #' DbDeclareBindVariable(nomeVariavel, valor)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Monta a linha de declaração de uma variável do bloco PL/SQL do template de
 #' CTAS (`ctas_create_table_inmemory_as_select.sql.template`). O valor da
@@ -57,7 +57,7 @@
 #'   DbDeclareBindVariable --> gsub
 #' ```
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbDeclareBindVariable, code = FALSE),
 #'   "DbDeclareBindVariable_fluxo")`
 #'

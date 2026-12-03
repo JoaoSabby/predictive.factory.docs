@@ -4,7 +4,7 @@
 #' TuneModelEvaluateXGBoostFold(fold, params)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Carrega as três matrizes do fold e devolve a AUC-PR do candidato de hiperparâmetros
 #' na porção de avaliação, por `TuneModelEvaluateXGBoost()`.
@@ -16,9 +16,9 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, extraída de
-#' `TuneModelEvaluateXGBoostFolds()`, em estágio experimental.
+#' `TuneModelEvaluateXGBoostFolds()`, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModelEvaluateXGBoostFold, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "TuneModelEvaluateXGBoostFold_fluxo")`
 #'

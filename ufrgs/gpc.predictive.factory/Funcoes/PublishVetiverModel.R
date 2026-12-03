@@ -4,7 +4,7 @@
 #' PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria o objeto `vetiver_model` a partir do modelo XGBoost final e o grava, versionado,
 #' no board de pastas do vetiver, dentro da pasta do modelo (`vetiverPath`).
@@ -22,7 +22,7 @@
 #' camada de implantação e a base do model card (`PublishVetiverModelCard()`), e prepara
 #' a integração futura com o MLflow.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(PublishVetiverModel, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PublishVetiverModel_fluxo")`
 #'
@@ -31,7 +31,7 @@
 #'   show_imports = "packages", lines = FALSE), "PublishVetiverModel_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - grava uma nova versão do pin `<idModel>` em `modelRunConfig$paths$vetiverPath`.

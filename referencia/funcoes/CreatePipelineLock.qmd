@@ -12,7 +12,7 @@ CreatePipelineLock(descricao)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria o arquivo `predictive_factory.lock` na pasta `gpc.predictive.factory`, que marca
 uma execução em andamento, ou interrompe a chamada quando o arquivo já existe.
@@ -35,9 +35,17 @@ A remoção cabe a quem chamou, com `on.exit(unlink(arquivoLock), add = TRUE)`, 
 que o lock seja liberado com sucesso ou com erro. Se o processo do R for encerrado à
 força, o arquivo permanece e deve ser removido manualmente.
 
+## Estrutura da Função
+
+![](figures/CreatePipelineLock_fluxo.png){fig-alt="Diagrama CreatePipelineLock_fluxo"}
+
+## Funções Chamadas
+
+![](figures/CreatePipelineLock_dependencias.png){fig-alt="Diagrama CreatePipelineLock_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -78,4 +86,4 @@ R Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R ba
 
 ---
 
-*Gerado a partir de `CreatePipelineLock.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreatePipelineLock.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

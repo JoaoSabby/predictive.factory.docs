@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Gera o model card do modelo em PDF, nas seções propostas por Mitchell et al. (2019),
 #' a partir do objeto vetiver, das métricas do holdout, da importância das features e do
@@ -53,7 +53,7 @@
 #' renderizado do template `Sources/model_card_template.Rmd` com o `rmarkdown` e o
 #' XeLaTeX.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(PublishVetiverModelCard, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PublishVetiverModelCard_fluxo")`
 #'
@@ -62,7 +62,7 @@
 #'   show_imports = "packages", lines = FALSE), "PublishVetiverModelCard_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - grava `VETIVER_MODEL_CARD_<idModel>.pdf` em `modelRunConfig$paths$reportsPath`.

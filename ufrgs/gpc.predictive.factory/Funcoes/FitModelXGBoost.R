@@ -4,7 +4,7 @@
 #' FitModelXGBoost(splitSet, selectFeaturesFilter, hyperParams)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Ajusta o modelo XGBoost binário final com os hiperparâmetros otimizados, grava o
 #' modelo em JSON compactado em `.zip` na pasta de artefatos e devolve o caminho do
@@ -28,14 +28,14 @@
 #' Os hiperparâmetros são lidos de `hyperParams$results`, na escala do XGBoost. A
 #' semente do XGBoost é `42`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(FitModelXGBoost, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "FitModelXGBoost_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (matrizes de
 #' `im.SPLIT_SET`, early stopping e leitura correta de `results`), em estágio
-#' experimental.
+#' homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - grava `predictive_model.zip` na pasta de artefatos do modelo.

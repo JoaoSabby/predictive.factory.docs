@@ -4,7 +4,7 @@
 #' AssignIdentifiers_ML_IM()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Troca, nas tabelas `ML_*` do banco em memória (`im`), os identificadores provisórios
 #' da execução pelos identificadores definitivos, obtidos das sequences do banco nativo
@@ -35,7 +35,7 @@
 #' A função é idempotente: quando `im` já não tem identificadores provisórios (retomada
 #' após uma falha nos deploys), apenas devolve os identificadores presentes.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(AssignIdentifiers_ML_IM, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "AssignIdentifiers_ML_IM_fluxo")`
 #'
@@ -44,7 +44,7 @@
 #'   show_imports = "packages", lines = FALSE), "AssignIdentifiers_ML_IM_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental; com
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado; com
 #' `DeployDuckdb()` e `DeployOracle()`, substitui `ConsolidateTables_ML()` e
 #' `Deploy_ORACLE()`.
 #'

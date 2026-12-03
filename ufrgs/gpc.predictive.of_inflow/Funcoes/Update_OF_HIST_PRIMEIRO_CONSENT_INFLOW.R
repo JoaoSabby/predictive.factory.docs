@@ -4,7 +4,7 @@
 #' Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW(dataReferencia)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Mantém no Oracle Database a tabela `OF_HIST_PRIMEIRO_CONSENT_INFLOW`, com a data do
 #' primeiro consentimento autorizado de Open Finance de entrada (consentimentos recebidos
@@ -25,12 +25,12 @@
 #' posteriores.
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 da learning task, em estágio experimental.
+#' Função introduzida na versão 0.1.0 da learning task, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - recria a tabela `OF_HIST_PRIMEIRO_CONSENT_INFLOW` no Oracle quando desatualizada.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW_fluxo")`

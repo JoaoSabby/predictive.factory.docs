@@ -7,7 +7,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Lê o arquivo `Sources/options.yaml` e grava as opções `predy_*` na tabela
 #' `im.ML_LIBRARY_OPTION`, no banco em memória servido pelo Quack, de onde todos os
@@ -33,7 +33,7 @@
 #' A função deve ser chamada depois de `CheckExecutionContext_IM()`, que pode remover as
 #' tabelas de `im`, e antes de `targets::tar_make()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(SetOptions, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "SetOptions_fluxo")`
 #'
@@ -42,7 +42,7 @@
 #'   show_imports = "packages", lines = FALSE), "SetOptions_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental. Substitui
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado. Substitui
 #' `DefineOptions()` e o pacote `options`.
 #'
 #' @section Efeitos Colaterais:

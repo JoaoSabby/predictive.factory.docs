@@ -12,7 +12,7 @@ DropTables_ML_IM()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Remove todas as tabelas do catálogo `im` (DuckDB em memória) ao final de uma
 execução concluída, liberando a memória ocupada pelas publicações provisórias e
@@ -29,11 +29,19 @@ As tabelas são listadas em `duckdb_tables()` filtrando `database_name = 'im'`.
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
 - remove as tabelas do catálogo `im`.
+
+## Estrutura da Função
+
+![](figures/DropTables_ML_IM_fluxo.png){fig-alt="Diagrama DropTables_ML_IM_fluxo"}
+
+## Funções Chamadas
+
+![](figures/DropTables_ML_IM_dependencias.png){fig-alt="Diagrama DropTables_ML_IM_dependencias"}
 
 ## Retorno
 
@@ -69,4 +77,4 @@ DuckDB. DROP Statement.
 
 ---
 
-*Gerado a partir de `DropTables_ML_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DropTables_ML_IM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

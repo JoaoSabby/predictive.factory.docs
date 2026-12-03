@@ -21,7 +21,7 @@ EvaluateModelBinary(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Conjunto padronizado de métricas de classificação binária, criado por
 `yardstick::metric_set()`. Combina métricas baseadas em probabilidade e métricas
@@ -67,10 +67,17 @@ por `yardstick::metric_set()`, avaliado na carga do arquivo. As métricas são:
 `pr_auc` é mais informativa que a `roc_auc`, pois depende diretamente da precisão na
 classe positiva.
 
+## Estrutura da Função
+
+![](figures/EvaluateModelBinary_fluxo.png){fig-alt="Diagrama EvaluateModelBinary_fluxo"}
+
+## Funções Chamadas
+
+![](figures/EvaluateModelBinary_dependencias.png){fig-alt="Diagrama EvaluateModelBinary_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Retorno
 
@@ -122,4 +129,4 @@ yardstick: Tidy Characterizations of Model Performance.
 
 ---
 
-*Gerado a partir de `EvaluateModelBinary.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModelBinary.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

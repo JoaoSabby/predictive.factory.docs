@@ -73,10 +73,15 @@ if(nzchar(projetoPath)){
     stop("RenderRoxygenToQuarto.R nao encontrado em ", renderPath)
   }
   source(renderPath, encoding = "UTF-8")
+  # Funcoes de gpc.gerais, carregadas apenas para os diagramas de funcoes chamadas
+  geraisFiles <- list.files(file.path(dirname(projetoPath), "gpc.gerais", "Funcoes"),
+                            pattern = "\\.R$", full.names = TRUE)
   RenderRoxygenToQuarto(
     listFunctions = list.files(file.path(projetoPath, "Funcoes"), pattern = "\\.R$",
                                full.names = TRUE),
-    pathOutputQmd = funcoesDir
+    pathOutputQmd = funcoesDir,
+    dependencyFiles = geraisFiles,
+    badgeFiles = file.path("estilo", "lifecycle-homologado.svg")
   )
   # O indice por familia gerado pela funcao e substituido pelo indice por etapa do livro
   unlink(file.path(funcoesDir, "index.qmd"))
@@ -116,13 +121,10 @@ if(length(foraCsv) > 0L){
 }
 
 # Titulo de cada pagina, lido do subtitulo YAML
-ordem$titulo <- character(nrow(ordem))
-for(i in seq_len(nrow(ordem))){
-  ordem$titulo[i] <- LerCampoYaml(
-    readLines(file.path(funcoesDir, paste0(ordem$funcao[i], ".qmd")), encoding = "UTF-8"),
-    "subtitle"
-  )
-}
+ordem$titulo <- vapply(ordem$funcao, function(funcao){
+  LerCampoYaml(readLines(file.path(funcoesDir, paste0(funcao, ".qmd")), encoding = "UTF-8"),
+               "subtitle")
+}, character(1L), USE.NAMES = FALSE)
 
 # Learning tasks: paginas das funcoes proprias de cada task, em pastas separadas
 tasksDir <- file.path("referencia", "learning-tasks")
@@ -132,30 +134,36 @@ if(nzchar(projetoPath)){
   pastasTasks <- list.dirs(dirname(projetoPath), recursive = FALSE)
   pastasTasks <- pastasTasks[grepl("^gpc\\.predictive\\.", basename(pastasTasks)) &
                                basename(pastasTasks) != basename(projetoPath)]
-  for(pastaTask in pastasTasks){
+  invisible(lapply(pastasTasks, function(pastaTask){
+    # Funcoes da factory e de gpc.gerais entram apenas nos diagramas de funcoes chamadas
     RenderRoxygenToQuarto(
       listFunctions = list.files(file.path(pastaTask, "Funcoes"), pattern = "\\.R$", full.names = TRUE),
-      pathOutputQmd = file.path(tasksDir, sub("^gpc\\.predictive\\.", "", basename(pastaTask)))
+      pathOutputQmd = file.path(tasksDir, sub("^gpc\\.predictive\\.", "", basename(pastaTask))),
+      dependencyFiles = c(geraisFiles, list.files(file.path(projetoPath, "Funcoes"),
+                                                  pattern = "\\.R$", full.names = TRUE)),
+      badgeFiles = file.path("estilo", "lifecycle-homologado.svg")
     )
     unlink(file.path(tasksDir, sub("^gpc\\.predictive\\.", "", basename(pastaTask)), "index.qmd"))
-  }
+  }))
   # Titulo das paginas com o nome da task, pois as funcoes se repetem entre tasks
-  for(paginaTask in list.files(tasksDir, pattern = "\\.qmd$", recursive = TRUE, full.names = TRUE)){
+  invisible(lapply(list.files(tasksDir, pattern = "\\.qmd$", recursive = TRUE, full.names = TRUE),
+                   function(paginaTask){
     linhas <- readLines(paginaTask, encoding = "UTF-8")
     linhas <- sub('^title: "(.*)"$', paste0('title: "\\1 · ', basename(dirname(paginaTask)), '"'), linhas)
     writeLines(enc2utf8(linhas), paginaTask, useBytes = TRUE)
-  }
+  }))
 }
-for(pastaTask in list.dirs(tasksDir, recursive = FALSE)){
-  for(arquivo in sort(list.files(pastaTask, pattern = "\\.qmd$"))){
+# Paginas de cada learning task, com o subtitulo de cada funcao
+tasks <- rbind(tasks, do.call(rbind, lapply(list.dirs(tasksDir, recursive = FALSE), function(pastaTask){
+  do.call(rbind, lapply(sort(list.files(pastaTask, pattern = "\\.qmd$")), function(arquivo){
     CorrigirMermaid(file.path(pastaTask, arquivo))
-    tasks <- rbind(tasks, data.frame(
+    data.frame(
       task = basename(pastaTask),
       funcao = tools::file_path_sans_ext(arquivo),
       titulo = LerCampoYaml(readLines(file.path(pastaTask, arquivo), encoding = "UTF-8"), "subtitle")
-    ))
-  }
-}
+    )
+  }))
+})))
 
 # Atualiza a lista de capitulos da Referencia de funcoes no _quarto.yml, entre os marcadores
 quartoYml <- readLines("_quarto.yml", encoding = "UTF-8")
@@ -174,13 +182,12 @@ writeLines(enc2utf8(quartoYml), "_quarto.yml", useBytes = TRUE)
 
 # Indice da Referencia de funcoes: uma tabela por etapa, na ordem do pipeline
 etapas <- unique(ordem$etapa)
-indice <- avisoGerado
-for(etapa in etapas){
+indice <- c(avisoGerado, unlist(lapply(etapas, function(etapa){
   bloco <- ordem[ordem$etapa == etapa, , drop = FALSE]
-  indice <- c(indice, "", paste0("## ", etapa), "", "| Função | Descrição |", "|---|---|",
-              paste0("| [", bloco$funcao, "](funcoes/", bloco$funcao, ".qmd) | ",
-                     gsub("|", "\\|", bloco$titulo, fixed = TRUE), " |"))
-}
+  c("", paste0("## ", etapa), "", "| Função | Descrição |", "|---|---|",
+    paste0("| [", bloco$funcao, "](funcoes/", bloco$funcao, ".qmd) | ",
+           gsub("|", "\\|", bloco$titulo, fixed = TRUE), " |"))
+})))
 # Tabela das learning tasks
 if(nrow(tasks) > 0L){
   indice <- c(indice, "", "## Learning tasks", "", "| Learning task | Função | Descrição |", "|---|---|---|",
@@ -190,8 +197,7 @@ if(nrow(tasks) > 0L){
 writeLines(enc2utf8(indice), file.path("referencia", "_indice-funcoes.qmd"), useBytes = TRUE)
 
 # Versao para o PDF: cada pagina vira uma secao, sem o cabecalho YAML
-pdf <- avisoGerado
-for(funcao in ordem$funcao){
+pdf <- c(avisoGerado, unlist(lapply(ordem$funcao, function(funcao){
   linhas <- readLines(file.path(funcoesDir, paste0(funcao, ".qmd")), encoding = "UTF-8")
   fimYaml <- which(linhas == "---")[2L]
   corpo <- linhas[(fimYaml + 1L):length(linhas)]
@@ -202,10 +208,9 @@ for(funcao in ordem$funcao){
   corpo <- gsub("\\]\\(([A-Za-z0-9_.]+)\\.qmd\\)", "](#fn-\\1)", corpo)
   # Imagens das paginas (fluxogramas do flow) ficam em referencia/funcoes/figures
   corpo <- gsub("](figures/", "](referencia/funcoes/figures/", corpo, fixed = TRUE)
-  pdf <- c(pdf, "", paste0("## ", funcao, " {#fn-", funcao, " .unnumbered}"), "",
-           paste0("*", ordem$titulo[ordem$funcao == funcao], "*"), corpo)
-}
-for(i in seq_len(nrow(tasks))){
+  c("", paste0("## ", funcao, " {#fn-", funcao, " .unnumbered}"), "",
+    paste0("*", ordem$titulo[ordem$funcao == funcao], "*"), corpo)
+})), unlist(lapply(seq_len(nrow(tasks)), function(i){
   linhas <- readLines(file.path(tasksDir, tasks$task[i], paste0(tasks$funcao[i], ".qmd")), encoding = "UTF-8")
   fimYaml <- which(linhas == "---")[2L]
   corpo <- linhas[(fimYaml + 1L):length(linhas)]
@@ -213,9 +218,11 @@ for(i in seq_len(nrow(tasks))){
   corpo <- sub("^## ", "### ", corpo)
   corpo <- corpo[!grepl("^\\[!\\[", corpo)]
   corpo <- gsub("\\]\\(([A-Za-z0-9_.]+)\\.qmd\\)", "](#fn-\\1)", corpo)
-  pdf <- c(pdf, "", paste0("## ", tasks$funcao[i], " (", tasks$task[i], ") {#fn-", tasks$task[i], "-", tasks$funcao[i], " .unnumbered}"), "",
-           paste0("*", tasks$titulo[i], "*"), corpo)
-}
+  # Imagens das paginas (diagramas do flow) ficam na pasta figures da task
+  corpo <- gsub("](figures/", paste0("](", tasksDir, "/", tasks$task[i], "/figures/"), corpo, fixed = TRUE)
+  c("", paste0("## ", tasks$funcao[i], " (", tasks$task[i], ") {#fn-", tasks$task[i], "-", tasks$funcao[i], " .unnumbered}"), "",
+    paste0("*", tasks$titulo[i], "*"), corpo)
+})))
 writeLines(enc2utf8(pdf), "_referencia-pdf.qmd", useBytes = TRUE)
 
 # Paginas HTML sem numero de capitulo: o titulo YAML vira cabecalho {.unnumbered}

@@ -12,7 +12,7 @@ LogNodeRunTraces(logsTracesPath, targetName, sufixoTempo, isWorker)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Abre o arquivo de trace `{targetName}_{sufixoTempo}.log` e redireciona para ele a saída
 padrão e as mensagens do processo que executa o target.
@@ -33,10 +33,17 @@ saída também continua no console; nos workers, vai apenas para o arquivo. As m
 (`type = "message"`) vão apenas para o arquivo. O encerramento dos dois `sink()` e da
 conexão é feito no `on.exit()` de `LogNodeRun()`.
 
+## Estrutura da Função
+
+![](figures/LogNodeRunTraces_fluxo.png){fig-alt="Diagrama LogNodeRunTraces_fluxo"}
+
+## Funções Chamadas
+
+![](figures/LogNodeRunTraces_dependencias.png){fig-alt="Diagrama LogNodeRunTraces_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -80,4 +87,4 @@ R Core Team. sink: Send R Output to a File.
 
 ---
 
-*Gerado a partir de `LogNodeRunTraces.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTraces.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

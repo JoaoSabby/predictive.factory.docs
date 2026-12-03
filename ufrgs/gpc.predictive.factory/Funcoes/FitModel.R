@@ -4,7 +4,7 @@
 #' FitModel(splitSet, selectFeaturesFilter, hyperParams)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Ponto de despacho do ajuste final: chama a implementação do algoritmo configurado na
 #' opção `predy_engine_model` e devolve o caminho do arquivo do modelo.
@@ -16,9 +16,9 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (remoção do
-#' LightGBM), em estágio experimental.
+#' LightGBM), em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(FitModel, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "FitModel_fluxo")`
 #'

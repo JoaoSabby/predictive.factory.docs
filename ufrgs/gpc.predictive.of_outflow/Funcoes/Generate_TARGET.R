@@ -11,7 +11,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de saída de
 #' consentimento de Open Finance (`OF_OUTFLOW`): `TARGET` é verdadeiro para o cliente
@@ -35,7 +35,7 @@
 #' na Predictive Factory. Cada learning task define a sua `Generate_TARGET()`; é a única
 #' função do pipeline que pertence à learning task, e não à Predictive Factory.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Generate_TARGET, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Generate_TARGET_fluxo")`
 #'
@@ -44,8 +44,7 @@
 #'   show_imports = "packages", lines = FALSE), "Generate_TARGET_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - atualiza a tabela `OF_HIST_PRIMEIRO_CONSENT_OUTFLOW` no Oracle;

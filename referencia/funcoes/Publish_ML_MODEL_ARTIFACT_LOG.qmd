@@ -12,7 +12,7 @@ Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig, modelRegistry = 0L)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Grava em `im.ML_MODEL_ARTIFACT` os cinco artefatos de auditoria da execução:
 ambiente, manifesto do pipeline, metadados dos nodes, progresso e telemetria de
@@ -43,9 +43,17 @@ processos, memória, limite de threads, `lscpu` e informações de sessão.
 A telemetria é registrada por `LogNodeRunTelemetry()` em um arquivo por node; os
 arquivos são lidos por `autometric::log_read()` e empilhados.
 
+## Estrutura da Função
+
+![](figures/Publish_ML_MODEL_ARTIFACT_LOG_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_ARTIFACT_LOG_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Publish_ML_MODEL_ARTIFACT_LOG_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_ARTIFACT_LOG_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -99,4 +107,4 @@ autometric: Background Resource Logging. R package.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

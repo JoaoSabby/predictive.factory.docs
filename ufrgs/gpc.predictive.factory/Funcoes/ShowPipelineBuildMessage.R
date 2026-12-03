@@ -4,7 +4,7 @@
 #' ShowPipelineBuildMessage(pipelineName)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Exibe no console uma etapa de progresso com o nome da função construtora que fez a
 #' chamada e a descrição do pipeline em construção.
@@ -14,7 +14,7 @@
 #' `ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da
 #' função construtora do pipeline, como em `BuildPipelineHistoricalData()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ShowPipelineBuildMessage, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "ShowPipelineBuildMessage_fluxo")`
 #'
@@ -23,8 +23,7 @@
 #'   show_imports = "packages", lines = FALSE), "ShowPipelineBuildMessage_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - inicia uma etapa de progresso com `cli::cli_progress_step()`, encerrada por

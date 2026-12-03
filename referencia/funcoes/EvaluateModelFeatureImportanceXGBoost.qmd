@@ -12,7 +12,7 @@ EvaluateModelFeatureImportanceXGBoost(fileModel)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Calcula a importância de cada feature do modelo final pelas três medidas do XGBoost
 (gain, cover e frequency) e devolve o conteúdo do artefato
@@ -38,9 +38,17 @@ As três medidas somam 1 sobre as features usadas pelo modelo; features que não
 em nenhuma divisão não constam do resultado. O resultado é ordenado pelo `gain`, em
 ordem decrescente, e alimenta o model card (`PublishVetiverModelCard()`).
 
+## Estrutura da Função
+
+![](figures/EvaluateModelFeatureImportanceXGBoost_fluxo.png){fig-alt="Diagrama EvaluateModelFeatureImportanceXGBoost_fluxo"}
+
+## Funções Chamadas
+
+![](figures/EvaluateModelFeatureImportanceXGBoost_dependencias.png){fig-alt="Diagrama EvaluateModelFeatureImportanceXGBoost_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Retorno
 
@@ -88,4 +96,4 @@ XGBoost. Feature Importance (`xgb.importance`).
 
 ---
 
-*Gerado a partir de `EvaluateModelFeatureImportanceXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModelFeatureImportanceXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

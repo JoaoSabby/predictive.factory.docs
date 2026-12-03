@@ -12,7 +12,7 @@ BuildPipelineBegin()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria o node `pipelineBegin`, que registra o início da execução e captura metadados do
 usuário, do processo, do servidor e da sessão R.
@@ -42,16 +42,24 @@ A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
 campos
 e valores da saída de `lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
 
+## Funções Chamadas
+
+![](figures/BuildPipelineBegin_dependencias.png){fig-alt="Diagrama BuildPipelineBegin_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (node
-`tablesInitialized`), em estágio experimental.
+`tablesInitialized`), em estágio homologado.
 
 ## Efeitos Colaterais
 
 - escreve no console a etapa de progresso do pipeline
   (`ShowPipelineBuildMessage()`);
 - na execução do target: executa o comando de sistema `lscpu`.
+
+## Estrutura da Função
+
+![](figures/BuildPipelineBegin_fluxo.png){fig-alt="Diagrama BuildPipelineBegin_fluxo"}
 
 ## Retorno
 

@@ -12,7 +12,7 @@ BuildPipelineModeling()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria os nodes de modelagem: data preprocessing, divisão da amostra, feature
 selection, hyperparameter tuning, ajuste do modelo e avaliação no holdout.
@@ -48,15 +48,23 @@ flowchart LR
 | `performanceMetrics` | `EvaluateModel()` | métricas no holdout (`TEST`) |
 | `featureImportance` | `EvaluateModelFeatureImportanceXGBoost()` | importância das features (gain, cover e frequency) |
 
+## Funções Chamadas
+
+![](figures/BuildPipelineModeling_dependencias.png){fig-alt="Diagrama BuildPipelineModeling_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (preparação
 em SQL no DuckDB, divisão determinística e filtro de features como artefato), em
-estágio experimental.
+estágio homologado.
 
 ## Efeitos Colaterais
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+
+## Estrutura da Função
+
+![](figures/BuildPipelineModeling_fluxo.png){fig-alt="Diagrama BuildPipelineModeling_fluxo"}
 
 ## Retorno
 
@@ -102,4 +110,4 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 ---
 
-*Gerado a partir de `BuildPipelineModeling.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineModeling.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

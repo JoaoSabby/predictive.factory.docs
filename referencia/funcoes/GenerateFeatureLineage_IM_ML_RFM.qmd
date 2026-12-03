@@ -22,7 +22,7 @@ GenerateFeatureLineage_IM_ML_RFM(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Calcula, para cada cliente válido, indicadores de recência, frequência e valor
 monetário (RFM) de movimentações de crédito, de captação e de compras, a partir da
@@ -97,10 +97,17 @@ mudam.
 Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 `Generate_IM_ML_FEATURE_STORE()`.
 
+## Estrutura da Função
+
+![](figures/GenerateFeatureLineage_IM_ML_RFM_fluxo.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_RFM_fluxo"}
+
+## Funções Chamadas
+
+![](figures/GenerateFeatureLineage_IM_ML_RFM_dependencias.png){fig-alt="Diagrama GenerateFeatureLineage_IM_ML_RFM_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 

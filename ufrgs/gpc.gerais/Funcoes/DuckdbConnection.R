@@ -31,7 +31,7 @@
 #'
 #' A conexão é guardada na opção `duckdbConnection` e na variável global de mesmo nome.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DuckdbConnection, code = FALSE),
 #'   "DuckdbConnection_fluxo")`
 #'

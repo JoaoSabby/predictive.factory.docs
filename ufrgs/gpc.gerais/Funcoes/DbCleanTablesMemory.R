@@ -13,7 +13,7 @@
 #' critério INMEMORY de \code{\link{DbDropMemoryTable}}. O caractere `_` no padrão
 #' `LIKE` corresponde a qualquer caractere.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbCleanTablesMemory, code = FALSE),
 #'   "DbCleanTablesMemory_fluxo")`
 #'

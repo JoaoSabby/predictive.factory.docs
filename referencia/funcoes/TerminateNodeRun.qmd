@@ -12,7 +12,7 @@ TerminateNodeRun()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Executa as finalizações de segurança de um node ou de uma execução do pipeline,
 encerrando todas as conexões de banco de dados abertas.
@@ -23,10 +23,17 @@ encerrando todas as conexões de banco de dados abertas.
 `GenerateFeatureLineage_IM_ML_*`. Dessa forma, as conexões são fechadas também quando a
 função chamadora termina com erro.
 
+## Estrutura da Função
+
+![](figures/TerminateNodeRun_fluxo.png){fig-alt="Diagrama TerminateNodeRun_fluxo"}
+
+## Funções Chamadas
+
+![](figures/TerminateNodeRun_dependencias.png){fig-alt="Diagrama TerminateNodeRun_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -71,4 +78,4 @@ DBI: R Database Interface.
 
 ---
 
-*Gerado a partir de `TerminateNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TerminateNodeRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

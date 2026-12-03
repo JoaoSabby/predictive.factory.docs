@@ -15,7 +15,7 @@
 #' coleta) é definido no template. O SQL gerado é exibido no console antes da
 #' execução, e as etapas são acompanhadas por \code{\link[cli]{cli_progress_step}}.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbGatherStats, code = FALSE),
 #'   "DbGatherStats_fluxo")`
 #'

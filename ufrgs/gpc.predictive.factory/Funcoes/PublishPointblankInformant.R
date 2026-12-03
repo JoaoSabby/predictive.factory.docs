@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Monta, com um informant do pointblank, o dicionário das colunas de
 #' `ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório
@@ -26,7 +26,7 @@
 #' O informant lê da tabela apenas as dimensões (número de linhas e de colunas), em
 #' `incorporate()`; nenhum valor de cliente é incluído no relatório.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(PublishPointblankInformant, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PublishPointblankInformant_fluxo")`
 #'
@@ -36,7 +36,7 @@
 #'   "PublishPointblankInformant_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - grava `POINTBLANK_INFO_<idModel>.html` em `modelRunConfig$paths$reportsPath`.

@@ -18,7 +18,7 @@ TuneModelFoldDataXGBoost(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Lê de `im.SPLIT_SET` as três porções de um fold da validação cruzada, aplica a
 projeção do filtro de features, balanceia a porção de ajuste e grava as três
@@ -51,11 +51,19 @@ leitura e o balanceamento.
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do
-fold em SQL a partir de `FOLD_ID`), em estágio experimental.
+fold em SQL a partir de `FOLD_ID`), em estágio homologado.
 
 ## Efeitos Colaterais
 
 - grava três arquivos binários em `dirDMatrix`.
+
+## Estrutura da Função
+
+![](figures/TuneModelFoldDataXGBoost_fluxo.png){fig-alt="Diagrama TuneModelFoldDataXGBoost_fluxo"}
+
+## Funções Chamadas
+
+![](figures/TuneModelFoldDataXGBoost_dependencias.png){fig-alt="Diagrama TuneModelFoldDataXGBoost_dependencias"}
 
 ## Retorno
 
@@ -94,4 +102,4 @@ XGBoost. DMatrix binary format.
 
 ---
 
-*Gerado a partir de `TuneModelFoldDataXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelFoldDataXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -12,7 +12,7 @@ BalanceClassAdanear(database, balanceClassConfig, nThreads)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Balanceia a base de treino combinando oversampling sintética adaptativa (ADASYN) da
 classe minoritária e undersampling NearMiss da classe majoritária, por meio de
@@ -48,10 +48,17 @@ com valores em $\{0, 1, NA\}$. As colunas que já eram lógicas em `database` fo
 convertidas para inteiro antes do balanceamento e permanecem inteiras no resultado.
 :::
 
+## Estrutura da Função
+
+![](figures/BalanceClassAdanear_fluxo.png){fig-alt="Diagrama BalanceClassAdanear_fluxo"}
+
+## Funções Chamadas
+
+![](figures/BalanceClassAdanear_dependencias.png){fig-alt="Diagrama BalanceClassAdanear_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Retorno
 
@@ -95,4 +102,4 @@ from Imbalanced Datasets.
 
 ---
 
-*Gerado a partir de `BalanceClassAdanear.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClassAdanear.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

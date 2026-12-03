@@ -7,7 +7,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Lê os tipos das colunas de uma tabela do catálogo `im` e devolve a lista de seleção
 #' SQL que aplica a missing values imputation da Predictive Factory, usada no treino
@@ -35,9 +35,9 @@
 #' As colunas de `colunasPreservadas` são mantidas sem alteração.
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildImputationSelect, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildImputationSelect_fluxo")`
 #'

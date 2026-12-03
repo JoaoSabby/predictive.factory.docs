@@ -12,7 +12,7 @@ ShowStartupBanner(modelRunConfig)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Escreve no console o banner de início da execução do pipeline, com o PID do processo, a
 data e hora, o identificador do modelo e os parâmetros de contexto da execução.
@@ -36,10 +36,17 @@ A chamada `system2("tput", "cols")` requer terminal compatível. Em sessões sem
 terminal, a largura pode não ser obtida e a construção da linha do banner pode falhar.
 :::
 
+## Estrutura da Função
+
+![](figures/ShowStartupBanner_fluxo.png){fig-alt="Diagrama ShowStartupBanner_fluxo"}
+
+## Funções Chamadas
+
+![](figures/ShowStartupBanner_dependencias.png){fig-alt="Diagrama ShowStartupBanner_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -83,4 +90,4 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowStartupBanner.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowStartupBanner.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

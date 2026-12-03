@@ -3620,7 +3620,7 @@ CREATE TABLE ML_FEATURE_STORE (
   "VegLimiteCartao"                          NUMBER(16, 2),
   "VegLimiteFinal"                           NUMBER(16, 2),
   "VegLimiteMaximo"                          NUMBER(16, 2),
-  "VegPerfilCliente"                         NUMBER(4),
+  "VegPerfilCliente"                         VARCHAR2(4),
   "VegTemCredito"                            NUMBER(1),
   "VegTotScore"                              NUMBER(2, 2),
   "VeiIndFolhaBcoAtu"                        NUMBER(1),
@@ -3822,7 +3822,18 @@ CK_ML_FEATURE_STORE_VEGCLASSIFICACAORISCO CHECK (
 -- CK_ML_FEATURE_STORE_VEGPERFILCLIENTE
 ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
 CK_ML_FEATURE_STORE_VEGPERFILCLIENTE CHECK (
-   "VegPerfilCliente" BETWEEN 1001 AND 2999
+   LENGTH("VegPerfilCliente") = 4 AND "VegPerfilCliente" BETWEEN '1001' AND '2999'
+) ENABLE VALIDATE;
+
+-- CK_ML_FEATURE_STORE_VF4SUREG
+ALTER TABLE ML_FEATURE_STORE ADD CONSTRAINT 
+CK_ML_FEATURE_STORE_VF4SUREG CHECK (
+   "Vf4Sureg" IN (
+      'NAO_IDENTIFICADA', 'DIRECAO_GERAL', 'SUREG_SUL', 'SUREG_SERRA',
+      'SUREG_CENTRO', 'SUREG_FRONTEIRA', 'SUREG_NOROESTE', 'SUREG_ALTO_URUGUAI',
+      'SUREG_LESTE', 'SUREG_GESTAO_DG', 'SUREG_PORTO_ALEGRE', 'SUREG_OUTROS_ESTADOS',
+      'AGENCIA_DIGITAL', 'SUREG_POA_CENTRO_SUL', 'COM_CORPORATIVO', 'SUREG_SEDE'
+   )
 ) ENABLE VALIDATE;
 
 -- CK_ML_FEATURE_STORE_AGENCIADIGITAL

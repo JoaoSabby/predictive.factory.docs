@@ -12,7 +12,7 @@
 #' `tipo = "log"`, é gravada por \code{\link{LogExcecao}}. Outros valores não produzem
 #' efeito.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Msg, code = FALSE),
 #'   "Msg_fluxo")`
 #'

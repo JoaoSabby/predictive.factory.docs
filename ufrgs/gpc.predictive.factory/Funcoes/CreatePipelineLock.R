@@ -4,7 +4,7 @@
 #' CreatePipelineLock(descricao)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria o arquivo `predictive_factory.lock` na pasta `gpc.predictive.factory`, que marca
 #' uma execução em andamento, ou interrompe a chamada quando o arquivo já existe.
@@ -20,7 +20,7 @@
 #' que o lock seja liberado com sucesso ou com erro. Se o processo do R for encerrado à
 #' força, o arquivo permanece e deve ser removido manualmente.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CreatePipelineLock, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "CreatePipelineLock_fluxo")`
 #'
@@ -29,7 +29,7 @@
 #'   show_imports = "packages", lines = FALSE), "CreatePipelineLock_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - cria o arquivo `predictive_factory.lock`.

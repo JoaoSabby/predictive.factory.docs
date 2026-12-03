@@ -17,7 +17,7 @@
 #' Por ser definida no ambiente global, a função mascara `dplyr::collect()` nas
 #' chamadas sem prefixo de pacote.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(collect, code = FALSE),
 #'   "collect_fluxo")`
 #'

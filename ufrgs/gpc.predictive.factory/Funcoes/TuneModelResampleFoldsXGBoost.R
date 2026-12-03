@@ -4,7 +4,7 @@
 #' TuneModelResampleFoldsXGBoost(splitSet, selectFeaturesFilter, params)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria a pasta temporária das matrizes e prepara, para cada fold de `im.SPLIT_SET`, as
 #' matrizes de ajuste, early stopping e avaliação.
@@ -19,12 +19,12 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds lidos
-#' de `FOLD_ID`), em estágio experimental.
+#' de `FOLD_ID`), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - recria a pasta das matrizes e grava três arquivos por fold.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModelResampleFoldsXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "TuneModelResampleFoldsXGBoost_fluxo")`
 #'

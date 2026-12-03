@@ -8,7 +8,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Lê de `im.SPLIT_SET` as porções de ajuste (`TRAIN`) e de early stopping (`VALID`) de
 #' todos os folds, aplica a projeção do filtro de features e devolve as duas matrizes
@@ -25,9 +25,9 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
-#' `im.SPLIT_SET`), em estágio experimental.
+#' `im.SPLIT_SET`), em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(FitModelDataXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "FitModelDataXGBoost_fluxo")`
 #'

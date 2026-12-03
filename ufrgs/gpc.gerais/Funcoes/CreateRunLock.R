@@ -12,7 +12,7 @@
 #' início e o usuário do sistema (`USER`). Um arquivo existente é sobrescrito. O
 #' conteúdo também é exibido no console.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CreateRunLock, code = FALSE),
 #'   "CreateRunLock_fluxo")`
 #'

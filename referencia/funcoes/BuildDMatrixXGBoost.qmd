@@ -17,7 +17,7 @@ BuildDMatrixXGBoost(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Converte a lista devolvida por `FetchModelMatrix()` em `xgboost::xgb.DMatrix`, com
 rótulo, e, quando solicitado, aplica o imbalanced data treatment e os pesos de
@@ -50,7 +50,15 @@ Sem `TARGET` (predição), a matriz é criada sem rótulo.
 
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
+
+## Estrutura da Função
+
+![](figures/BuildDMatrixXGBoost_fluxo.png){fig-alt="Diagrama BuildDMatrixXGBoost_fluxo"}
+
+## Funções Chamadas
+
+![](figures/BuildDMatrixXGBoost_dependencias.png){fig-alt="Diagrama BuildDMatrixXGBoost_dependencias"}
 
 ## Retorno
 
@@ -97,4 +105,4 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BuildDMatrixXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildDMatrixXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

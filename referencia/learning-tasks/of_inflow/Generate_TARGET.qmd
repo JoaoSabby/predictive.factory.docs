@@ -19,7 +19,7 @@ Generate_TARGET(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de entrada
 de consentimento de Open Finance (`OF_INFLOW`): `TARGET` é verdadeiro para o cliente
@@ -55,10 +55,17 @@ válido cujo primeiro consentimento de entrada ocorreu no período do target.
 na Predictive Factory. Cada learning task define a sua `Generate_TARGET()`; é a única
 função do pipeline que pertence à learning task, e não à Predictive Factory.
 
+## Estrutura da Função
+
+![](figures/Generate_TARGET_fluxo.png){fig-alt="Diagrama Generate_TARGET_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Generate_TARGET_dependencias.png){fig-alt="Diagrama Generate_TARGET_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 

@@ -15,7 +15,7 @@ window.__pfSearchData = [
     "href": "index.html#estrutura-do-documento",
     "title": "Predictive Factory",
     "section": "Estrutura do documento",
-    "text": "Estrutura do documento\n\n\n\n\nIntrodução\nContexto, objetivos e organização do documento.\n\n\n\n\n\nFundamentos\nPadrões, normas e conceitos, e os métodos de Machine Learning com componentes interativos.\n\n\n\n\n\nArquitetura\nFluxo completo, fluxo de dados entre Oracle, DuckDB, Arrow e R, modelo de dados, contratos, qualidade e infraestrutura.\n\n\n\n\n\nFeatures\nSampling strategy, aggregation windows, catálogo de features e lineages auditadas.\n\n\n\n\n\nModeling\nPreparação em SQL, divisão determinística, hiperparâmetros e encadeamento do tuning.\n\n\n\n\n\nReferências\nUma página por função da Predictive Factory e das learning tasks, gerada dos cabeçalhos roxygen.\n\n\n\n\n\nGlossário\nTermos técnicos na denominação original, com definição em português.\n\n\n\n\n\n\n\n\n\nNotaExecução sem internet\n\n\n\nO livro não depende de internet nem de servidor. Depois de quarto render, abra _book/index.html com dois cliques. A busca, as fórmulas, os ícones e os componentes interativos funcionam direto do disco.\n\n\n\n Escola de Administração · UFRGS · Banrisul\n\n\n\n\n\nBRITO, João B. G. et al. A Framework to Improve Churn Prediction Performance in Retail Banking. Financial Innovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and Explaining Customer Data Sharing in the Open Banking. In: : Communications em Computer e Information Science.Cham: Springer, 2026.\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology., b2022. Disponível em: &lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 23053:2022: Framework for Artificial Intelligence Systems Using Machine Learning., a2022. Disponível em: &lt;https://www.iso.org/standard/74438.html&gt;\n\n\nMONTAIGNE, Michel de. Les Essais. Paris: Presses universitaires de France, 1965.",
+    "text": "Estrutura do documento\n\n\n\n\nIntrodução\nContexto, objetivos e organização do documento.\n\n\n\n\n\nFundamentos\nPadrões, normas e conceitos, e os métodos de Machine Learning com componentes interativos.\n\n\n\n\n\nArquitetura\nFluxo completo, fluxo de dados entre Oracle, DuckDB, Arrow e R, modelo de dados, contratos, qualidade e infraestrutura.\n\n\n\n\n\nFeatures\nSampling strategy, aggregation windows, catálogo de features e lineages auditadas.\n\n\n\n\n\nModeling\nPreparação em SQL, divisão determinística, hiperparâmetros e encadeamento do tuning.\n\n\n\n\n\nReferências\nUma página por função da Predictive Factory e das learning tasks, gerada dos cabeçalhos roxygen.\n\n\n\n\n\nGlossário\nTermos técnicos na denominação original, com definição em português.\n\n\n\n\n\n\n\n\n\nNotaExecução sem internet\n\n\n\nO livro não depende de internet nem de servidor. Depois de quarto render, abra _book/index.html com dois cliques. A busca, as fórmulas, os ícones e os componentes interativos funcionam direto do disco.\n\n\n\n Escola de Administração · UFRGS · Banrisul\n\n\n\n\n\nBRITO, João B. G. et al. A Framework to Improve Churn Prediction Performance in Retail Banking. Financial Innovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and Explaining Customer Data Sharing in the Open Banking. In: : Communications em Computer e Information Science.Cham: Springer, 2026.\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology., b2022. Disponível em: &lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 23053:2022: Framework for Artificial Intelligence Systems Using Machine Learning., a2022. Disponível em: &lt;https://www.iso.org/standard/74438.html&gt;\n\n\nMONTAIGNE, Michel de. Les Essais de Michel Seigneur de Montaigne. Edition nouvelle, trouvee apres le deceds de l’Autheur, reveuë & augmentée par luy d’un tiers plus qu’aux precedentes Impressions ed. Paris: Abel L’Angelier, 1595.",
     "crumbs": [
       "Predictive Factory"
     ]
@@ -127,7 +127,7 @@ window.__pfSearchData = [
     "href": "fundamentos/padroes-normas-conceitos.html#sec-normas-padroes",
     "title": "2  Padrões, normas e conceitos",
     "section": "2.2 Normas, padrões e especificações",
-    "text": "2.2 Normas, padrões e especificações\n\n2.2.1 Distinção entre norma, padrão e especificação\nNorma provém do latim norma, esquadro de carpinteiro e, por extensão, regra (Cunha, 2010). No sentido técnico, é o documento estabelecido por consenso e aprovado por organismo reconhecido, que fixa regras ou características para uso comum e repetido (International Organization for Standardization; International Electrotechnical Commission, 2004). Padrão, do latim medieval patronus, designa também o modelo de referência adotado amplamente sem homologação formal, como o SemVer. Especificação é o documento técnico que descreve com precisão um formato ou comportamento, como as especificações do W3C e da IETF. A distinção informa o grau de respaldo de cada referência adotada.\nAté o formato de um arquivo segue norma. O JSON é definido pela RFC 8259 da IETF e pela ECMA-404 (Bray, 2017; Ecma International, 2017) e é o formato das mensagens das APIs do Open Banking e do Open Finance (Seção 2.1.2). O YAML, usado no arquivo _PredictiveModelRunConfig.yaml de configuração da execução do modelo, segue a especificação YAML 1.2.2 (Ben-Kiki; Evans; Net, 2021). O JSON Schema é uma especificação construída sobre o JSON para descrever e validar documentos (Wright et al., 2022); o projeto que o mantém declarou-se independente de fundações em 2025 (JSON Schema Organization, 2025).\n\n\n2.2.2 Organismos de normalização\nA ISO e a IEC mantêm o comitê técnico conjunto ISO/IEC JTC 1, de tecnologia da informação. Nele, o subcomitê SC 32 responde por gestão e intercâmbio de dados, inclusive SQL e registros de metadados, e o SC 42 por inteligência artificial (ISO/IEC JTC 1, 2026). Completam o quadro o W3C, a IETF, a Ecma International, a OpenID Foundation, a Linux Foundation (por meio da LF AI & Data e da OpenSSF), o Transaction Processing Performance Council (TPC), o MLCommons e a DAMA International.\n\n\n2.2.3 Versionamento do projeto\nA Predictive Factory está na versão 0.1.0. Pelo versionamento semântico (SemVer), a versão maior zero destina-se ao desenvolvimento inicial: a interface pública pode mudar a qualquer momento e não deve ser considerada estável (Preston-Werner, 2013). Cada função declara, no cabeçalho roxygen2, o estágio de ciclo de vida experimental, convenção do pacote lifecycle para funções ainda sujeitas a mudanças (Henry; Wickham, 2026). As duas convenções dão lastro normativo à maturidade do projeto, sem estágios próprios.\n\n\n2.2.4 Padrões e normas adotados\nNa Tabela 2.2, a coluna Situação indica se a referência está aplicada no código ou na documentação do projeto (adotado) ou se orienta decisões ainda não implementadas (referência). A classificação segue a evidência nas funções e em seus cabeçalhos roxygen2, critério que torna cada indicação verificável. A última coluna relaciona a referência ao setor bancário.\n\n\n\nTabela 2.2: Padrões, normas e referências do projeto\n\n\n\n\n\n\n\n\n\n\n\n\nÁrea\nReferência e organismo\nSituação\nFinalidade no projeto\nRelação com o setor bancário\n\n\n\n\nTrabalho terminológico\nISO 704:2022; ISO 1087:2019 (ISO/TC 37)\nadotado\nConceitos, termos e definições dos verbetes\nBase terminológica do dicionário de dados exigido pela Resolução Conjunta nº 18/2025 (Brasil. Conselho Monetário Nacional; Banco Central do Brasil, 2025)\n\n\nTesauros\nISO 25964-1:2011 (ISO/TC 46)\nreferência\nRelações de equivalência, hierarquia e associação entre termos\nGlossários de negócio da governança de dados (DAMA International, 2017)\n\n\nVocabulários na Web\nW3C SKOS (2009)\nreferência\nRepresentação do glossário como esquema de conceitos\nPublicação interoperável de glossários de negócio\n\n\nOntologia de alto nível\nISO/IEC 21838-2:2021 (BFO; JTC 1/SC 32)\nreferência\nDistinção entre entidades que persistem e processos\nUso indireto, na modelagem conceitual dos dados\n\n\nTerminologia de IA\nISO/IEC 22989:2022 (JTC 1/SC 42)\nadotado\nConceitos e termos de IA e Machine Learning\nVocabulário comum entre desenvolvedores, validadores e auditores de modelos\n\n\nArquitetura de ML\nISO/IEC 23053:2022 (JTC 1/SC 42)\nreferência\nComponentes e funções de sistemas baseados em ML\nDescrição do sistema na documentação técnica do AI Act (União Europeia, 2024)\n\n\nCiclo de vida de IA\nISO/IEC 5338:2023 (JTC 1/SC 42)\nreferência\nProcessos do ciclo de vida e sua relação com MLOps\nCiclo de vida do modelo na SR 26-2 e na SS1/23 (Board of Governors of the Federal Reserve System, 2026; Prudential Regulation Authority, 2023)\n\n\nQualidade de dados para ML\nISO/IEC 5259-1:2024 (JTC 1/SC 42)\nreferência\nVocabulário de qualidade dos dados de análise e ML\nQualidade de dados exigida pelo BCBS 239 e pela Resolução Conjunta nº 18/2025\n\n\nRegistro de metadados\nISO/IEC 11179-3:2023 (JTC 1/SC 32)\nreferência\nMetamodelo do registro de metadados\nDicionários de dados e metadados de risco (Basel Committee on Banking Supervision, 2013)\n\n\nNomenclatura\nISO/IEC 11179-5:2015, em revisão (JTC 1/SC 32)\nadotado\nRegras de formação dos nomes de funções e elementos de dados\nRastreabilidade entre nome, conceito e dado\n\n\nGestão de dados\nDAMA-DMBOK, 2ª ed. revisada, 2024 (DAMA)\nadotado\nGovernança, metadados, qualidade e auditoria dos dados\nReferência profissional da governança de dados bancários\n\n\nCatálogo de dados\nW3C DCAT 3 (2024)\nreferência\nDescrição de catálogos, conjuntos de dados e distribuições\nInventário de dados de risco (Basel Committee on Banking Supervision, 2013)\n\n\nMensagens financeiras\nISO 20022 (ISO/TC 68)\nreferência\nVocabulário de dados financeiros\nPadrão internacional de mensagens financeiras (ISO 20022 Registration Authority, 2026)\n\n\nLinguagem de consulta\nISO/IEC 9075-2:2023, SQL/Foundation (JTC 1/SC 32)\nadotado\nConsultas de composição de features e do TARGET\nLinguagem dos bancos de dados relacionais das instituições\n\n\nFonte de dados\nOracle Database 19c EE, 19.32 ou superior (Oracle)\nadotado\nComposição das features e do TARGET; data warehouse, In-Memory e ML no banco\nProcessamento analítico junto aos dados, sem cópia para fora do banco\n\n\nDesempenho analítico\nTPC-H 3.0.1; TPC-DS 4.0.0 (TPC)\nreferência\nReferência de desempenho para bancos analíticos\nDimensionamento de plataformas analíticas\n\n\nIntercâmbio de dados\nRFC 8259 (IETF); ECMA-404 (Ecma)\nadotado\nSintaxe JSON; o modelo ajustado é gravado em JSON\nFormato das APIs do Open Banking e do Open Finance (Open Banking Limited, 2026; Open Finance Brasil, 2025)\n\n\nConfiguração\nYAML 1.2.2 (2021)\nadotado\nArquivos de configuração da execução\nConfiguração declarativa, versionável e auditável\n\n\nEstrutura do contrato\nJSON Schema 2020-12 (projeto JSON Schema)\nreferência\nValidação do envelope, de tipos e de restrições\nBase dos esquemas OpenAPI das APIs do Open Finance (Banco Central do Brasil, 2025)\n\n\nSemântica do contrato\nW3C JSON-LD 1.1 (2020)\nreferência\nAssociação dos termos a identificadores semânticos via @context\nInteroperabilidade semântica de metadados\n\n\nContratos de dados\nODCS 3.0.0; vigente: 3.2.0, 2026 (Bitol, LF AI & Data)\nreferência\nEsquemas, regras de qualidade e acordos de nível de serviço\nAcordos verificáveis entre produtores e consumidores de dados\n\n\nIdentificação\nRFC 9562, UUIDv7 (IETF)\nreferência\nIdentificadores ordenáveis pelo instante de geração\nIdentificação de eventos em trilhas de auditoria\n\n\nData e hora\nRFC 3339, atualizada pela RFC 9557 (IETF)\nreferência\nRepresentação de instantes\nCarimbo de tempo inequívoco de registros\n\n\nVersionamento\nSemVer 2.0.0\nadotado\nVersão 0.1.0 do projeto; MAJOR.MINOR.PATCH de artefatos\nVersões de modelos no inventário exigido pela SR 26-2 (Board of Governors of the Federal Reserve System, 2026)\n\n\nOrquestração\ntargets (rOpenSci)\nadotado\nPipeline como grafo de nodes, com execução apenas do que mudou (Landau, 2021)\nReprodutibilidade dos resultados submetidos à validação independente\n\n\nLinhagem\nOpenLineage, esquema RunEvent 2.0.2 (LF AI & Data)\nreferência\nEventos de execução (Run), jobs e conjuntos de entrada e saída (OpenLineage Project, 2026)\nLinhagem de dados exigida pelo BCBS 239\n\n\nProveniência\nSLSA 1.2; predicado provenance/v1 (OpenSSF)\nreferência\nAtestação de como e por qual executor um artefato foi produzido\nSegurança da cadeia de software (Brasil. Conselho Monetário Nacional, 2021)\n\n\nInventário de componentes\nCycloneDX 1.7 / ECMA-424, 2ª ed., 2025 (OWASP; Ecma TC54)\nreferência\nInventário de software, modelos e dados\nGestão de componentes de terceiros (Brasil. Conselho Monetário Nacional, 2021)\n\n\nComponentes e licenças\nSPDX 3.0.1; ISO/IEC 5962:2021, SPDX 2.2.1 (Linux Foundation)\nreferência\nComponentes, licenças e relações de proveniência\nConformidade de licenças de software\n\n\nIntercâmbio de modelos\nONNX (LF AI & Data)\nreferência\nRepresentação de modelos independente de biblioteca (ONNX Project, 2026)\nPortabilidade de modelos entre plataformas\n\n\nDesempenho de sistemas de ML\nMLPerf, Training e Inference v6.1, 2026 (MLCommons)\nreferência\nReferência de desempenho de hardware e software de ML\nDimensionamento de infraestrutura de ML\n\n\nOperação de modelos\nMLOps (Eken et al., 2025; Kreuzberger; Kühl; Hirschl, 2023)\nadotado\nPipeline reprodutível, registro e telemetria das execuções\nValidação e monitoramento contínuos (Board of Governors of the Federal Reserve System, 2026; Prudential Regulation Authority, 2023)\n\n\nOperação de dados\nDataOps (Munappy et al., 2020)\nreferência\nAutomação, validação e observabilidade dos fluxos de dados\nQualidade e tempestividade dos dados (Basel Committee on Banking Supervision, 2013)\n\n\nOperação de bancos de dados\nDBOps (Campbell; Majors, 2017; DORA, 2026)\nreferência\nVersionamento e implantação de mudanças em esquemas e objetos\nControle de mudanças auditável\n\n\nDocumentação de modelos\nModel Cards (Mitchell et al., 2019)\nadotado\nModel card de cada modelo publicado (VETIVER_MODEL_CARD)\nDocumentação de modelo exigida pela SR 26-2 e pela SS1/23\n\n\nBibliotecas de modelagem e de métricas\nDocumentação oficial de cada pacote R\nadotado\nDetalhadas no capítulo Teoria e métodos (Capítulo 3)\n—\n\n\nConvenções internas\nConvenções da Predictive Factory\nadotado\nNomes de funções, variáveis, tabelas e artefatos\n—\n\n\nObras de referência\nEncyclopedia of Machine Learning and Data Science; Encyclopedia of Machine Learning and Data Mining; International Encyclopedia of Statistical Science; Encyclopedia of Big Data; Springer Series in the Data Sciences (Springer)\nreferência\nDefinições de Machine Learning, Data Mining, estatística e Data Science\n—\n\n\nComputação de alto desempenho\nHECC Knowledge Base: Glossary (NASA) (NASA Advanced Supercomputing Division, 2026)\nreferência\nTermos de High Performance Computing (HPC) usados na infraestrutura do projeto\nDimensionamento do servidor de processamento\n\n\n\n\n\n\n\n\n2.2.5 Base científica do projeto\nA referência científica da Predictive Factory é o framework de Brito et al. (2024) para customer churn prediction no varejo bancário, que encadeia data preprocessing, feature engineering, imbalanced data treatment e modelagem. O trabalho subsequente de Brito et al. (2026) aplica arcabouço semelhante à predição do compartilhamento de dados no Open Finance, com dados de instituição financeira brasileira (Seção 2.1.2). As etapas de modelagem são detalhadas no capítulo Teoria e métodos (Capítulo 3).",
+    "text": "2.2 Normas, padrões e especificações\n\n2.2.1 Distinção entre norma, padrão e especificação\nNorma provém do latim norma, esquadro de carpinteiro e, por extensão, regra (Cunha, 2010). No sentido técnico, é o documento estabelecido por consenso e aprovado por organismo reconhecido, que fixa regras ou características para uso comum e repetido (International Organization for Standardization; International Electrotechnical Commission, 2004). Padrão, do latim medieval patronus, designa também o modelo de referência adotado amplamente sem homologação formal, como o SemVer. Especificação é o documento técnico que descreve com precisão um formato ou comportamento, como as especificações do W3C e da IETF. A distinção informa o grau de respaldo de cada referência adotada.\nAté o formato de um arquivo segue norma. O JSON é definido pela RFC 8259 da IETF e pela ECMA-404 (Bray, 2017; Ecma International, 2017) e é o formato das mensagens das APIs do Open Banking e do Open Finance (Seção 2.1.2). O YAML, usado no arquivo _PredictiveModelRunConfig.yaml de configuração da execução do modelo, segue a especificação YAML 1.2.2 (Ben-Kiki; Evans; Net, 2021). O JSON Schema é uma especificação construída sobre o JSON para descrever e validar documentos (Wright et al., 2022); o projeto que o mantém declarou-se independente de fundações em 2025 (JSON Schema Organization, 2025).\n\n\n2.2.2 Organismos de normalização\nA ISO e a IEC mantêm o comitê técnico conjunto ISO/IEC JTC 1, de tecnologia da informação. Nele, o subcomitê SC 32 responde por gestão e intercâmbio de dados, inclusive SQL e registros de metadados, e o SC 42 por inteligência artificial (ISO/IEC JTC 1, 2026). Completam o quadro o W3C, a IETF, a Ecma International, a OpenID Foundation, a Linux Foundation (por meio da LF AI & Data e da OpenSSF), o Transaction Processing Performance Council (TPC), o MLCommons e a DAMA International.\n\n\n2.2.3 Versionamento do projeto\nA Predictive Factory está na versão 0.1.0. Pelo versionamento semântico (SemVer), a versão maior zero destina-se ao desenvolvimento inicial: a interface pública pode mudar a qualquer momento e não deve ser considerada estável (Preston-Werner, 2013).\nO ciclo de vida de cada função é declarado no cabeçalho roxygen2 e exibido como selo no início da respectiva página da Referência de funções. A declaração segue as convenções do pacote lifecycle, que define os estágios experimental, stable, superseded e deprecated (Henry; Wickham, 2026), acrescidas de um estágio próprio do projeto, homologado. Uma função homologada é usada pela Predictive Factory ou por uma learning task e teve o código, o cabeçalho roxygen2 e o comportamento revisados para esse uso. As funções de apoio que não participam do pipeline permanecem no estágio experimental.\n\n\n2.2.4 Padrões e normas adotados\nNa Tabela 2.2, a coluna Situação indica se a referência está aplicada no código ou na documentação do projeto (adotado) ou se orienta decisões ainda não implementadas (referência). A classificação segue a evidência nas funções e em seus cabeçalhos roxygen2, critério que torna cada indicação verificável. A última coluna relaciona a referência ao setor bancário.\n\n\n\nTabela 2.2: Padrões, normas e referências do projeto\n\n\n\n\n\n\n\n\n\n\n\n\nÁrea\nReferência e organismo\nSituação\nFinalidade no projeto\nRelação com o setor bancário\n\n\n\n\nTrabalho terminológico\nISO 704:2022; ISO 1087:2019 (ISO/TC 37)\nadotado\nConceitos, termos e definições dos verbetes\nBase terminológica do dicionário de dados exigido pela Resolução Conjunta nº 18/2025 (Brasil. Conselho Monetário Nacional; Banco Central do Brasil, 2025)\n\n\nTesauros\nISO 25964-1:2011 (ISO/TC 46)\nreferência\nRelações de equivalência, hierarquia e associação entre termos\nGlossários de negócio da governança de dados (DAMA International, 2017)\n\n\nVocabulários na Web\nW3C SKOS (2009)\nreferência\nRepresentação do glossário como esquema de conceitos\nPublicação interoperável de glossários de negócio\n\n\nOntologia de alto nível\nISO/IEC 21838-2:2021 (BFO; JTC 1/SC 32)\nreferência\nDistinção entre entidades que persistem e processos\nUso indireto, na modelagem conceitual dos dados\n\n\nTerminologia de IA\nISO/IEC 22989:2022 (JTC 1/SC 42)\nadotado\nConceitos e termos de IA e Machine Learning\nVocabulário comum entre desenvolvedores, validadores e auditores de modelos\n\n\nArquitetura de ML\nISO/IEC 23053:2022 (JTC 1/SC 42)\nreferência\nComponentes e funções de sistemas baseados em ML\nDescrição do sistema na documentação técnica do AI Act (União Europeia, 2024)\n\n\nCiclo de vida de IA\nISO/IEC 5338:2023 (JTC 1/SC 42)\nreferência\nProcessos do ciclo de vida e sua relação com MLOps\nCiclo de vida do modelo na SR 26-2 e na SS1/23 (Board of Governors of the Federal Reserve System, 2026; Prudential Regulation Authority, 2023)\n\n\nQualidade de dados para ML\nISO/IEC 5259-1:2024 (JTC 1/SC 42)\nreferência\nVocabulário de qualidade dos dados de análise e ML\nQualidade de dados exigida pelo BCBS 239 e pela Resolução Conjunta nº 18/2025\n\n\nRegistro de metadados\nISO/IEC 11179-3:2023 (JTC 1/SC 32)\nreferência\nMetamodelo do registro de metadados\nDicionários de dados e metadados de risco (Basel Committee on Banking Supervision, 2013)\n\n\nNomenclatura\nISO/IEC 11179-5:2015, em revisão (JTC 1/SC 32)\nadotado\nRegras de formação dos nomes de funções e elementos de dados\nRastreabilidade entre nome, conceito e dado\n\n\nGestão de dados\nDAMA-DMBOK, 2ª ed. revisada, 2024 (DAMA)\nadotado\nGovernança, metadados, qualidade e auditoria dos dados\nReferência profissional da governança de dados bancários\n\n\nCatálogo de dados\nW3C DCAT 3 (2024)\nreferência\nDescrição de catálogos, conjuntos de dados e distribuições\nInventário de dados de risco (Basel Committee on Banking Supervision, 2013)\n\n\nMensagens financeiras\nISO 20022 (ISO/TC 68)\nreferência\nVocabulário de dados financeiros\nPadrão internacional de mensagens financeiras (ISO 20022 Registration Authority, 2026)\n\n\nLinguagem de consulta\nISO/IEC 9075-2:2023, SQL/Foundation (JTC 1/SC 32)\nadotado\nConsultas de composição de features e do TARGET\nLinguagem dos bancos de dados relacionais das instituições\n\n\nFonte de dados\nOracle Database 19c EE, 19.32 ou superior (Oracle)\nadotado\nComposição das features e do TARGET; data warehouse, In-Memory e ML no banco\nProcessamento analítico junto aos dados, sem cópia para fora do banco\n\n\nDesempenho analítico\nTPC-H 3.0.1; TPC-DS 4.0.0 (TPC)\nreferência\nReferência de desempenho para bancos analíticos\nDimensionamento de plataformas analíticas\n\n\nIntercâmbio de dados\nRFC 8259 (IETF); ECMA-404 (Ecma)\nadotado\nSintaxe JSON; o modelo ajustado é gravado em JSON\nFormato das APIs do Open Banking e do Open Finance (Open Banking Limited, 2026; Open Finance Brasil, 2025)\n\n\nConfiguração\nYAML 1.2.2 (2021)\nadotado\nArquivos de configuração da execução\nConfiguração declarativa, versionável e auditável\n\n\nEstrutura do contrato\nJSON Schema 2020-12 (projeto JSON Schema)\nreferência\nValidação do envelope, de tipos e de restrições\nBase dos esquemas OpenAPI das APIs do Open Finance (Banco Central do Brasil, 2025)\n\n\nSemântica do contrato\nW3C JSON-LD 1.1 (2020)\nreferência\nAssociação dos termos a identificadores semânticos via @context\nInteroperabilidade semântica de metadados\n\n\nContratos de dados\nODCS 3.0.0; vigente: 3.2.0, 2026 (Bitol, LF AI & Data)\nreferência\nEsquemas, regras de qualidade e acordos de nível de serviço\nAcordos verificáveis entre produtores e consumidores de dados\n\n\nIdentificação\nRFC 9562, UUIDv7 (IETF)\nreferência\nIdentificadores ordenáveis pelo instante de geração\nIdentificação de eventos em trilhas de auditoria\n\n\nData e hora\nRFC 3339, atualizada pela RFC 9557 (IETF)\nreferência\nRepresentação de instantes\nCarimbo de tempo inequívoco de registros\n\n\nVersionamento\nSemVer 2.0.0\nadotado\nVersão 0.1.0 do projeto; MAJOR.MINOR.PATCH de artefatos\nVersões de modelos no inventário exigido pela SR 26-2 (Board of Governors of the Federal Reserve System, 2026)\n\n\nOrquestração\ntargets (rOpenSci)\nadotado\nPipeline como grafo de nodes, com execução apenas do que mudou (Landau, 2021)\nReprodutibilidade dos resultados submetidos à validação independente\n\n\nLinhagem\nOpenLineage, esquema RunEvent 2.0.2 (LF AI & Data)\nreferência\nEventos de execução (Run), jobs e conjuntos de entrada e saída (OpenLineage Project, 2026)\nLinhagem de dados exigida pelo BCBS 239\n\n\nProveniência\nSLSA 1.2; predicado provenance/v1 (OpenSSF)\nreferência\nAtestação de como e por qual executor um artefato foi produzido\nSegurança da cadeia de software (Brasil. Conselho Monetário Nacional, 2021)\n\n\nInventário de componentes\nCycloneDX 1.7 / ECMA-424, 2ª ed., 2025 (OWASP; Ecma TC54)\nreferência\nInventário de software, modelos e dados\nGestão de componentes de terceiros (Brasil. Conselho Monetário Nacional, 2021)\n\n\nComponentes e licenças\nSPDX 3.0.1; ISO/IEC 5962:2021, SPDX 2.2.1 (Linux Foundation)\nreferência\nComponentes, licenças e relações de proveniência\nConformidade de licenças de software\n\n\nIntercâmbio de modelos\nONNX (LF AI & Data)\nreferência\nRepresentação de modelos independente de biblioteca (ONNX Project, 2026)\nPortabilidade de modelos entre plataformas\n\n\nDesempenho de sistemas de ML\nMLPerf, Training e Inference v6.1, 2026 (MLCommons)\nreferência\nReferência de desempenho de hardware e software de ML\nDimensionamento de infraestrutura de ML\n\n\nOperação de modelos\nMLOps (Eken et al., 2025; Kreuzberger; Kühl; Hirschl, 2023)\nadotado\nPipeline reprodutível, registro e telemetria das execuções\nValidação e monitoramento contínuos (Board of Governors of the Federal Reserve System, 2026; Prudential Regulation Authority, 2023)\n\n\nOperação de dados\nDataOps (Munappy et al., 2020)\nreferência\nAutomação, validação e observabilidade dos fluxos de dados\nQualidade e tempestividade dos dados (Basel Committee on Banking Supervision, 2013)\n\n\nOperação de bancos de dados\nDBOps (Campbell; Majors, 2017; DORA, 2026)\nreferência\nVersionamento e implantação de mudanças em esquemas e objetos\nControle de mudanças auditável\n\n\nDocumentação de modelos\nModel Cards (Mitchell et al., 2019)\nadotado\nModel card de cada modelo publicado (VETIVER_MODEL_CARD)\nDocumentação de modelo exigida pela SR 26-2 e pela SS1/23\n\n\nBibliotecas de modelagem e de métricas\nDocumentação oficial de cada pacote R\nadotado\nDetalhadas no capítulo Teoria e métodos (Capítulo 3)\n—\n\n\nConvenções internas\nConvenções da Predictive Factory\nadotado\nNomes de funções, variáveis, tabelas e artefatos\n—\n\n\nObras de referência\nEncyclopedia of Machine Learning and Data Science; Encyclopedia of Machine Learning and Data Mining; International Encyclopedia of Statistical Science; Encyclopedia of Big Data; Springer Series in the Data Sciences (Springer)\nreferência\nDefinições de Machine Learning, Data Mining, estatística e Data Science\n—\n\n\nComputação de alto desempenho\nHECC Knowledge Base: Glossary (NASA) (NASA Advanced Supercomputing Division, 2026)\nreferência\nTermos de High Performance Computing (HPC) usados na infraestrutura do projeto\nDimensionamento do servidor de processamento\n\n\n\n\n\n\n\n\n2.2.5 Base científica do projeto\nA referência científica da Predictive Factory é o framework de Brito et al. (2024) para customer churn prediction no varejo bancário, que encadeia data preprocessing, feature engineering, imbalanced data treatment e modelagem. O trabalho subsequente de Brito et al. (2026) aplica arcabouço semelhante à predição do compartilhamento de dados no Open Finance, com dados de instituição financeira brasileira (Seção 2.1.2). As etapas de modelagem são detalhadas no capítulo Teoria e métodos (Capítulo 3).",
     "crumbs": [
       "Fundamentos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Padrões, normas e conceitos</span>"
@@ -138,7 +138,7 @@ window.__pfSearchData = [
     "href": "fundamentos/padroes-normas-conceitos.html#sec-padroes-documentacao",
     "title": "2  Padrões, normas e conceitos",
     "section": "2.3 Padrões da documentação",
-    "text": "2.3 Padrões da documentação\nEste guia, as páginas de referência das funções e os widgets seguem uma única tipografia, uma única regra de nomes de funções e de tabelas e uma única norma de citação, tanto na versão web quanto na versão em PDF.\n\n2.3.1 Tipografia\nA tipografia padrão da documentação é a família IBM Plex: IBM Plex Sans para o texto e IBM Plex Mono para código, identificadores e valores técnicos. A família foi desenhada por Mike Abbink, da IBM Brand & Experience Design, em colaboração com a Bold Monday, e é distribuída pela IBM sob a SIL Open Font License 1.1 (IBM, 2017). É a tipografia da linguagem de design da IBM (IBM, 2026a) e do Carbon Design System, que a emprega em interfaces de software, painéis, tabelas de dados e documentação técnica (IBM, 2026b).\n\n\n\nTabela 2.3: Características da IBM Plex relevantes para a documentação técnica\n\n\n\n\n\n\n\n\n\nCaracterística\nEfeito na leitura\n\n\n\n\nNeo-grotesca com traços humanistas\nEstrutura neutra, com terminais abertos e curvas que facilitam a leitura contínua\n\n\nAltura-x elevada\nMinúsculas legíveis em corpos pequenos e em telas de média densidade\n\n\nAberturas amplas (a, c, e, g, s)\nFormas internas que não se fecham em tela, o que acelera o reconhecimento das palavras\n\n\nGlifos técnicos desambiguados\n1, l e I distintos entre si, assim como 0 e O, o que evita leituras erradas em nomes de colunas e valores\n\n\nAlgarismos tabulares (OpenType tnum)\nDígitos de mesma largura, alinhados em coluna nas tabelas de métricas e de parâmetros\n\n\nFamília Sans e Mono coordenadas\nCódigo inline e identificadores com proporção e peso próximos aos do texto corrido\n\n\n\n\n\n\nA escolha segue a literatura de legibilidade: a altura-x, as aberturas e a diferenciação entre caracteres semelhantes são os traços com maior efeito no desempenho de leitura em tela (Beier, 2012; Bigelow, 2019), e a proporção entre corpo, entrelinha e medida da linha segue os fundamentos de Bringhurst (2012).\n\n\n\n\n\n\nNota\n\n\n\nUso sem acesso à internet: os arquivos das fontes acompanham o projeto em estilo/fontes/ (WOFF2 para a web e TrueType para o PDF). A versão web declara as fontes por @font-face com caminho local e não carrega recursos de servidores externos; o PDF é gerado pelo XeLaTeX a partir dos mesmos arquivos, sem instalar as fontes no sistema.\n\n\n\n\n2.3.2 Nomes de funções\nOs nomes das funções chamadas pelas etapas do pipeline seguem o padrão verbo + objeto direto + qualificador opcional. Os componentes são escritos em inglês e concatenados em PascalCase, sem espaços; nomes técnicos preservam a capitalização convencional, como em XGBoost.\n\n\n\nTabela 2.4: Componentes do nome de uma função\n\n\n\n\n\n\n\n\n\n\nComponente\nRegra\nExemplo\n\n\n\n\nVerbo\nForma base do verbo que expressa a operação\nPreprocess, Select, Fit, Build\n\n\nObjeto direto\nEntidade sobre a qual a função atua ou artefato que produz\nFeatures, Model, Pipeline\n\n\nQualificador\nQuando necessário, algoritmo, estratégia, critério ou finalidade\nXGBoost, HistoricalData, Folds\n\n\n\n\n\n\nA regra é descrita a seguir na Extended Backus–Naur Form (EBNF), metanotação para regras de formação (International Organization for Standardization, 1996). Cada produção define, à esquerda de =, um símbolo não terminal pela expressão à direita: a vírgula concatena os componentes na ordem indicada, a barra vertical separa alternativas, os colchetes admitem zero ou uma ocorrência e o ponto e vírgula encerra a produção. A primeira produção define a estrutura; as demais trazem um vocabulário ilustrativo, tirado das funções do projeto.\nNomeDeFuncao = Verbo, ObjetoDireto, [Qualificador] ;\nVerbo        = \"Preprocess\" | \"Select\" | \"Fit\" | \"Build\" | \"Tune\" ;\nObjetoDireto = \"Features\" | \"Model\" | \"Pipeline\" ;\nQualificador = \"XGBoost\" | \"HistoricalData\" | \"ResampleFoldsXGBoost\" ;\nCada percurso de Início a Fim no diagrama sintático da Figura 2.1 corresponde a uma forma válida; o caminho direto do objeto ao fim representa a omissão do qualificador.\n\n\n\n\n\n\nflowchart LR\n  inicio((Início)) --&gt; verbo[Verbo]\n  verbo --&gt; objeto[Objeto direto]\n  objeto --&gt; fim((Fim))\n  objeto --&gt; qualificador[Qualificador]\n  qualificador --&gt; fim\n\n\n\n\nFigura 2.1: Diagrama sintático do nome de uma função\n\n\n\n\n\n\n\n\nTabela 2.5: Aplicação da regra no pipeline\n\n\n\n\n\n\n\n\n\nFunção\nOperação representada\n\n\n\n\nPreprocessFeatures\nPré-processar as features (imputação e arredondamento)\n\n\nSelectFeatures\nSelecionar as features pelos filtros de variância e de correlação\n\n\nFitModelXGBoost\nAjustar o modelo com XGBoost\n\n\nBuildPipelineHistoricalData\nConstruir a etapa do pipeline que gera os dados históricos\n\n\nTuneModelResampleFoldsXGBoost\nPreparar os folds do hyperparameter tuning do XGBoost\n\n\n\n\n\n\nQuando o objeto direto é uma tabela do banco de dados ou a variável alvo, o nome conserva o identificador em maiúsculas, separado do verbo por sublinhado, como em Publish_ML_MODEL_REGISTRY, GenerateFeatureLineage_IM_ML_* e Generate_TARGET. Variáveis seguem camelCase, e cada função fica em um arquivo próprio, Funcoes/&lt;NomeDaFuncao&gt;.R.\n\n\n2.3.3 Regras do código R\nO R é uma linguagem vetorizada, e o código do projeto é escrito dessa forma. As operações são aplicadas a vetores inteiros, e as iterações usam a família apply ou as funções map dos pacotes purrr e furrr; o comando for, próprio de linguagens não vetorizadas, não é usado.\nFunções anônimas podem e devem ser usadas dentro de funções, como argumento das funções de iteração. O que não se admite é definir uma função nomeada dentro de outra: cada função nomeada fica em um arquivo próprio, Funcoes/&lt;NomeDaFuncao&gt;.R, com o seu cabeçalho roxygen2, para que entre na referência das funções. A única exceção é o adapter de TuneModel(), exigido pela interface do pacote rBayesianOptimization.\n\n\n2.3.4 Nomes de tabelas e conexões\nAs tabelas da Predictive Factory são nomeadas em maiúsculas, com os componentes separados por sublinhado, do mais geral ao mais específico: domínio + escopo + objeto. O domínio ML reúne as tabelas de Machine Learning; o escopo indica a área do processo (MODEL, FEATURE ou LIBRARY); e o objeto, a entidade guardada. A composição é análoga à dos princípios de nomes de elementos de dados da ISO/IEC 11179-5, em que um termo de contexto qualifica o termo seguinte (International Organization for Standardization, 2015).\n\n\n\nTabela 2.6: Domínio, escopo e objeto das tabelas ML_*\n\n\n\n\n\n\n\n\n\n\nDomínio\nEscopo\nObjetos\n\n\n\n\nML\nMODEL\nREGISTRY (registro do modelo), TARGET (variável alvo), ARTIFACT (artefatos), PREDICTION (predições)\n\n\nML\nFEATURE\nGENERATION (geração das features), LINEAGE (linhagens), STORE (feature store)\n\n\nML\nLIBRARY\nMETHOD (métodos), ARTIFACT (tipos de artefato)\n\n\n\n\n\n\nO mesmo objeto pode aparecer em escopos diferentes: ML_MODEL_ARTIFACT guarda os artefatos de cada modelo, e ML_LIBRARY_ARTIFACT, o catálogo dos tipos de artefato. O escopo desfaz a ambiguidade.\nNas consultas, o nome da tabela é precedido pelo prefixo da conexão do DuckDB, que indica onde a tabela está e por qual caminho é acessada.\n\n\n\nTabela 2.7: Prefixos de conexão do DuckDB\n\n\n\n\n\n\n\n\n\nPrefixo\nConexão\n\n\n\n\nim\nBanco em memória do DuckDB, pela conexão do Quack (porta 9496)\n\n\nora\nOracle Database, pela extensão oracle\n\n\nora_bulk\nOracle Database, pela extensão oraduck, para cargas em lote\n\n\ndk\nBanco nativo do DuckDB, pela conexão do Quack (porta 9494)\n\n\n\n\n\n\nDuas variações completam o padrão. As tabelas de trabalho no Oracle Database In-Memory levam o prefixo IM_, seguido do domínio, da entidade e, quando houver, do conjunto (TREINO ou PREDICAO), como em IM_ML_FEATURE_STORE_TREINO e IM_ML_RFM_PREDICAO. As views levam o prefixo VW_, seguido da tabela de origem e de um qualificador, como em VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC. O prefixo de tabela IM_ (Oracle In-Memory) não se confunde com o prefixo de conexão im (DuckDB em memória).\nNomeQualificado = [Conexao, \".\"], NomeTabela ;\nConexao         = \"im\" | \"ora\" | \"ora_bulk\" | \"dk\" ;\nNomeTabela      = Dominio, \"_\", Escopo, \"_\", Objeto ;\nDominio         = \"ML\" ;\nEscopo          = \"MODEL\" | \"FEATURE\" | \"LIBRARY\" ;\nObjeto          = \"REGISTRY\" | \"TARGET\" | \"ARTIFACT\" | \"PREDICTION\"\n                | \"GENERATION\" | \"LINEAGE\" | \"STORE\" | \"METHOD\" ;\nTabelaTrabalho  = \"IM_\", Dominio, \"_\", Entidade, [\"_\", Conjunto] ;\nConjunto        = \"TREINO\" | \"PREDICAO\" ;\nNomeView        = \"VW_\", NomeTabela, \"_\", Qualificador ;\n\n\n\n\n\n\nflowchart LR\n  inicio((Início)) --&gt; conexao[Conexão]\n  conexao --&gt; ponto([\".\"])\n  ponto --&gt; dominio[Domínio]\n  inicio --&gt; dominio\n  dominio --&gt; escopo[Escopo]\n  escopo --&gt; objeto[Objeto]\n  objeto --&gt; fim((Fim))\n\n\n\n\nFigura 2.2: Diagrama sintático do nome qualificado de uma tabela ML_*\n\n\n\n\n\n\n\n2.3.5 Lineage e provenance\nOs dois termos descrevem a origem de um resultado, mas o projeto reserva cada um a um escopo. Lineage pertence exclusivamente ao escopo das features: a geração de cada conjunto de features por uma função GenerateFeatureLineage_IM_ML_* e o seu registro em ML_FEATURE_LINEAGE. Fora desse escopo, o termo é provenance: a origem dos artefatos de modelo (ML_MODEL_ARTIFACT) e da biblioteca (ML_LIBRARY_ARTIFACT) é a sua provenance.\nA distinção vale mesmo quando o padrão empregado é o mesmo. Os contratos dos artefatos de modelo e de biblioteca também registram a execução no formato do OpenLineage (OpenLineage Project, 2026) e a atestação no predicado provenance/v1 do SLSA; o nome do padrão não altera o termo do projeto, que continua sendo provenance.\n\n\n2.3.6 Citações e referências\nAs citações e as referências seguem as normas da Associação Brasileira de Normas Técnicas: a NBR 10520, para as citações no texto, no sistema autor-data (Associação Brasileira de Normas Técnicas, 2023), e a NBR 6023, para a elaboração da lista de referências (Associação Brasileira de Normas Técnicas, 2025). A formatação é aplicada pelo estilo CSL da ABNT (abnt.csl) sobre o arquivo BibTeX do projeto (referencias.bib), tanto na web quanto no PDF; a lista completa está na Bibliografia.",
+    "text": "2.3 Padrões da documentação\nEste guia, as páginas de referência das funções e os widgets seguem uma única tipografia, uma única regra de nomes de funções e de tabelas e uma única norma de citação, tanto na versão web quanto na versão em PDF.\n\n2.3.1 Tipografia\nA tipografia padrão da documentação é a família IBM Plex: IBM Plex Sans para o texto e IBM Plex Mono para código, identificadores e valores técnicos. A família foi desenhada por Mike Abbink, da IBM Brand & Experience Design, em colaboração com a Bold Monday, e é distribuída pela IBM sob a SIL Open Font License 1.1 (IBM, 2017). É a tipografia da linguagem de design da IBM (IBM, 2026a) e do Carbon Design System, que a emprega em interfaces de software, painéis, tabelas de dados e documentação técnica (IBM, 2026b).\n\n\n\nTabela 2.3: Características da IBM Plex relevantes para a documentação técnica\n\n\n\n\n\n\n\n\n\nCaracterística\nEfeito na leitura\n\n\n\n\nNeo-grotesca com traços humanistas\nEstrutura neutra, com terminais abertos e curvas que facilitam a leitura contínua\n\n\nAltura-x elevada\nMinúsculas legíveis em corpos pequenos e em telas de média densidade\n\n\nAberturas amplas (a, c, e, g, s)\nFormas internas que não se fecham em tela, o que acelera o reconhecimento das palavras\n\n\nGlifos técnicos desambiguados\n1, l e I distintos entre si, assim como 0 e O, o que evita leituras erradas em nomes de colunas e valores\n\n\nAlgarismos tabulares (OpenType tnum)\nDígitos de mesma largura, alinhados em coluna nas tabelas de métricas e de parâmetros\n\n\nFamília Sans e Mono coordenadas\nCódigo inline e identificadores com proporção e peso próximos aos do texto corrido\n\n\n\n\n\n\nA escolha segue a literatura de legibilidade: a altura-x, as aberturas e a diferenciação entre caracteres semelhantes são os traços com maior efeito no desempenho de leitura em tela (Beier, 2012; Bigelow, 2019), e a proporção entre corpo, entrelinha e medida da linha segue os fundamentos de Bringhurst (2012).\n\n\n\n\n\n\nNota\n\n\n\nUso sem acesso à internet: os arquivos das fontes acompanham o projeto em estilo/fontes/ (WOFF2 para a web e TrueType para o PDF). A versão web declara as fontes por @font-face com caminho local e não carrega recursos de servidores externos; o PDF é gerado pelo XeLaTeX a partir dos mesmos arquivos, sem instalar as fontes no sistema.\n\n\n\n\n2.3.2 Cores e identidade visual\nAs cores da documentação seguem a paleta digital do manual da marca Banrisul: Azul #0094FF, Roxo #936FFA, Turquesa #1CD8CA e Azul escuro #000050. A tipografia não segue o manual, pelo motivo exposto em Seção 2.3.1. Cada tipo de link recebe uma cor própria, de modo que o leitor distinga, antes do clique, se o destino é outra seção da documentação, um endereço externo, uma referência bibliográfica ou um verbete do glossário. O Roxo não é usado em links, pois a convenção dos navegadores associa essa cor ao link já visitado.\n\n  \n    Tema claro\n    Consulte a seção de lineage, a\n      especificação OpenLineage, a referência\n      Chen e Guestrin (2016) e o verbete\n      feature store.\n    Marcador em hexágonoLista do texto\n    \n      NotaDicaImportante\n    \n  \n  \n    Tema escuro\n    Consulte a seção de lineage, a\n      especificação OpenLineage, a referência\n      Chen e Guestrin (2016) e o verbete\n      feature store.\n    Marcador em hexágonoLista do texto\n    \n      NotaDicaImportante\n    \n  \n\n\n\n\nTabela 2.4: Cores da identidade visual por elemento e contraste sobre o fundo de cada tema\n\n\n\n\n\n\n\n\n\n\n\nElemento\nTema claro\nTema escuro\nObservação\n\n\n\n\nLink interno\n#000050 (18,8:1)\n#A5A5C1 (8,0:1)\nAzul escuro da marca, com sublinhado contínuo\n\n\nLink externo\n#0067B2 (5,9:1)\n#59B9FF (9,0:1)\nTom derivado do Azul, com o ícone ↗\n\n\nReferência bibliográfica\n#0E6C65 (6,3:1)\n#1CD8CA (10,7:1)\nTom derivado da Turquesa, sem sublinhado\n\n\nVerbete do glossário\ncor do texto\ncor do texto\nSublinhado pontilhado no Azul #0094FF\n\n\nBarra de navegação e títulos\n#000050\n#FFFFFF\nAzul escuro da marca\n\n\nFundo da página\n#FFFFFF\n#0B0D1F\nFundo escuro derivado do Azul escuro\n\n\nCallout de nota\n#0094FF\n#0094FF\nAzul da marca\n\n\nCallout de dica\n#1CD8CA\n#1CD8CA\nTurquesa da marca\n\n\nCallout importante\n#936FFA\n#936FFA\nRoxo da marca\n\n\nMarcador de lista\n#0094FF\n#1CD8CA\nHexágono, elemento de apoio do manual\n\n\nDiagramas Mermaid\n#E8F4FF e #0067B2\n#0D1A3A e #59B9FF\nFundo dos nós e cor das arestas\n\n\nLinha do tempo\n#0094FF, #13978D, #000050, #7558C8\nidem\nSistemas, dados, aplicações e novas tecnologias\n\n\nLinks no PDF\n#000050, #0067B2, #0E6C65\nnão se aplica\nInternos, externos e citações\n\n\n\n\n\n\nO contraste entre parênteses é a razão de luminância relativa sobre o fundo do tema, calculada conforme as WCAG 2.2 (World Wide Web Consortium, 2023); todos os textos de link atendem ao nível AA (mínimo de 4,5:1). As cores puras da paleta, como o Azul #0094FF e a Turquesa #1CD8CA, não atingem esse mínimo sobre o fundo branco e, por isso, aparecem no tema claro apenas em elementos gráficos (bordas, marcadores e sublinhados), enquanto o texto usa os tons derivados. O manual da marca condiciona o uso de cores fora da paleta à aprovação da área de marketing; os tons derivados desta tabela são, portanto, uma proposta sujeita a essa validação.\n\n\n2.3.3 Nomes de funções\nOs nomes das funções chamadas pelas etapas do pipeline seguem o padrão verbo + objeto direto + qualificador opcional. Os componentes são escritos em inglês e concatenados em PascalCase, sem espaços; nomes técnicos preservam a capitalização convencional, como em XGBoost.\n\n\n\nTabela 2.5: Componentes do nome de uma função\n\n\n\n\n\n\n\n\n\n\nComponente\nRegra\nExemplo\n\n\n\n\nVerbo\nForma base do verbo que expressa a operação\nPreprocess, Select, Fit, Build\n\n\nObjeto direto\nEntidade sobre a qual a função atua ou artefato que produz\nFeatures, Model, Pipeline\n\n\nQualificador\nQuando necessário, algoritmo, estratégia, critério ou finalidade\nXGBoost, HistoricalData, Folds\n\n\n\n\n\n\nA regra é descrita a seguir na Extended Backus–Naur Form (EBNF), metanotação para regras de formação (International Organization for Standardization, 1996). Cada produção define, à esquerda de =, um símbolo não terminal pela expressão à direita: a vírgula concatena os componentes na ordem indicada, a barra vertical separa alternativas, os colchetes admitem zero ou uma ocorrência e o ponto e vírgula encerra a produção. A primeira produção define a estrutura; as demais trazem um vocabulário ilustrativo, tirado das funções do projeto.\nNomeDeFuncao = Verbo, ObjetoDireto, [Qualificador] ;\nVerbo        = \"Preprocess\" | \"Select\" | \"Fit\" | \"Build\" | \"Tune\" ;\nObjetoDireto = \"Features\" | \"Model\" | \"Pipeline\" ;\nQualificador = \"XGBoost\" | \"HistoricalData\" | \"ResampleFoldsXGBoost\" ;\nCada percurso de Início a Fim no diagrama sintático da Figura 2.1 corresponde a uma forma válida; o caminho direto do objeto ao fim representa a omissão do qualificador.\n\n\n\n\n\n\nflowchart LR\n  inicio((Início)) --&gt; verbo[Verbo]\n  verbo --&gt; objeto[Objeto direto]\n  objeto --&gt; fim((Fim))\n  objeto --&gt; qualificador[Qualificador]\n  qualificador --&gt; fim\n\n\n\n\nFigura 2.1: Diagrama sintático do nome de uma função\n\n\n\n\n\n\n\n\nTabela 2.6: Aplicação da regra no pipeline\n\n\n\n\n\n\n\n\n\nFunção\nOperação representada\n\n\n\n\nPreprocessFeatures\nPré-processar as features (imputação e arredondamento)\n\n\nSelectFeatures\nSelecionar as features pelos filtros de variância e de correlação\n\n\nFitModelXGBoost\nAjustar o modelo com XGBoost\n\n\nBuildPipelineHistoricalData\nConstruir a etapa do pipeline que gera os dados históricos\n\n\nTuneModelResampleFoldsXGBoost\nPreparar os folds do hyperparameter tuning do XGBoost\n\n\n\n\n\n\nQuando o objeto direto é uma tabela do banco de dados ou a variável alvo, o nome conserva o identificador em maiúsculas, separado do verbo por sublinhado, como em Publish_ML_MODEL_REGISTRY, GenerateFeatureLineage_IM_ML_* e Generate_TARGET. Variáveis seguem camelCase, e cada função fica em um arquivo próprio, Funcoes/&lt;NomeDaFuncao&gt;.R.\n\n\n2.3.4 Regras do código R\nO R é uma linguagem vetorizada, e o código do projeto é escrito dessa forma. As operações são aplicadas a vetores inteiros, e as iterações usam a família apply ou as funções map dos pacotes purrr e furrr; o comando for, próprio de linguagens não vetorizadas, não é usado.\nFunções anônimas podem e devem ser usadas dentro de funções, como argumento das funções de iteração. O que não se admite é definir uma função nomeada dentro de outra: cada função nomeada fica em um arquivo próprio, Funcoes/&lt;NomeDaFuncao&gt;.R, com o seu cabeçalho roxygen2, para que entre na referência das funções. A única exceção é o adapter de TuneModel(), exigido pela interface do pacote rBayesianOptimization.\n\n\n2.3.5 Nomes de tabelas e conexões\nAs tabelas da Predictive Factory são nomeadas em maiúsculas, com os componentes separados por sublinhado, do mais geral ao mais específico: domínio + escopo + objeto. O domínio ML reúne as tabelas de Machine Learning; o escopo indica a área do processo (MODEL, FEATURE ou LIBRARY); e o objeto, a entidade guardada. A composição é análoga à dos princípios de nomes de elementos de dados da ISO/IEC 11179-5, em que um termo de contexto qualifica o termo seguinte (International Organization for Standardization, 2015).\n\n\n\nTabela 2.7: Domínio, escopo e objeto das tabelas ML_*\n\n\n\n\n\n\n\n\n\n\nDomínio\nEscopo\nObjetos\n\n\n\n\nML\nMODEL\nREGISTRY (registro do modelo), TARGET (variável alvo), ARTIFACT (artefatos), PREDICTION (predições)\n\n\nML\nFEATURE\nGENERATION (geração das features), LINEAGE (linhagens), STORE (feature store)\n\n\nML\nLIBRARY\nMETHOD (métodos), ARTIFACT (tipos de artefato)\n\n\n\n\n\n\nO mesmo objeto pode aparecer em escopos diferentes: ML_MODEL_ARTIFACT guarda os artefatos de cada modelo, e ML_LIBRARY_ARTIFACT, o catálogo dos tipos de artefato. O escopo desfaz a ambiguidade.\nNas consultas, o nome da tabela é precedido pelo prefixo da conexão do DuckDB, que indica onde a tabela está e por qual caminho é acessada.\n\n\n\nTabela 2.8: Prefixos de conexão do DuckDB\n\n\n\n\n\n\n\n\n\nPrefixo\nConexão\n\n\n\n\nim\nBanco em memória do DuckDB, pela conexão do Quack (porta 9496)\n\n\nora\nOracle Database, pela extensão oracle\n\n\nora_bulk\nOracle Database, pela extensão oraduck, para cargas em lote\n\n\ndk\nBanco nativo do DuckDB, pela conexão do Quack (porta 9494)\n\n\n\n\n\n\nDuas variações completam o padrão. As tabelas de trabalho no Oracle Database In-Memory levam o prefixo IM_, seguido do domínio, da entidade e, quando houver, do conjunto (TREINO ou PREDICAO), como em IM_ML_FEATURE_STORE_TREINO e IM_ML_RFM_PREDICAO. As views levam o prefixo VW_, seguido da tabela de origem e de um qualificador, como em VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC. O prefixo de tabela IM_ (Oracle In-Memory) não se confunde com o prefixo de conexão im (DuckDB em memória).\nNomeQualificado = [Conexao, \".\"], NomeTabela ;\nConexao         = \"im\" | \"ora\" | \"ora_bulk\" | \"dk\" ;\nNomeTabela      = Dominio, \"_\", Escopo, \"_\", Objeto ;\nDominio         = \"ML\" ;\nEscopo          = \"MODEL\" | \"FEATURE\" | \"LIBRARY\" ;\nObjeto          = \"REGISTRY\" | \"TARGET\" | \"ARTIFACT\" | \"PREDICTION\"\n                | \"GENERATION\" | \"LINEAGE\" | \"STORE\" | \"METHOD\" ;\nTabelaTrabalho  = \"IM_\", Dominio, \"_\", Entidade, [\"_\", Conjunto] ;\nConjunto        = \"TREINO\" | \"PREDICAO\" ;\nNomeView        = \"VW_\", NomeTabela, \"_\", Qualificador ;\n\n\n\n\n\n\nflowchart LR\n  inicio((Início)) --&gt; conexao[Conexão]\n  conexao --&gt; ponto([\".\"])\n  ponto --&gt; dominio[Domínio]\n  inicio --&gt; dominio\n  dominio --&gt; escopo[Escopo]\n  escopo --&gt; objeto[Objeto]\n  objeto --&gt; fim((Fim))\n\n\n\n\nFigura 2.2: Diagrama sintático do nome qualificado de uma tabela ML_*\n\n\n\n\n\n\n\n2.3.6 Lineage e provenance\nOs dois termos descrevem a origem de um resultado, mas o projeto reserva cada um a um escopo. Lineage pertence exclusivamente ao escopo das features: a geração de cada conjunto de features por uma função GenerateFeatureLineage_IM_ML_* e o seu registro em ML_FEATURE_LINEAGE. Fora desse escopo, o termo é provenance: a origem dos artefatos de modelo (ML_MODEL_ARTIFACT) e da biblioteca (ML_LIBRARY_ARTIFACT) é a sua provenance.\nA distinção vale mesmo quando o padrão empregado é o mesmo. Os contratos dos artefatos de modelo e de biblioteca também registram a execução no formato do OpenLineage (OpenLineage Project, 2026) e a atestação no predicado provenance/v1 do SLSA; o nome do padrão não altera o termo do projeto, que continua sendo provenance.\n\n\n2.3.7 Citações e referências\nAs citações e as referências seguem as normas da Associação Brasileira de Normas Técnicas: a NBR 10520, para as citações no texto, no sistema autor-data (Associação Brasileira de Normas Técnicas, 2023), e a NBR 6023, para a elaboração da lista de referências (Associação Brasileira de Normas Técnicas, 2025). A formatação é aplicada pelo estilo CSL da ABNT (abnt.csl) sobre o arquivo BibTeX do projeto (referencias.bib), tanto na web quanto no PDF; a lista completa está na Bibliografia.",
     "crumbs": [
       "Fundamentos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Padrões, normas e conceitos</span>"
@@ -149,7 +149,7 @@ window.__pfSearchData = [
     "href": "fundamentos/padroes-normas-conceitos.html#sec-organizacao-conhecimento",
     "title": "2  Padrões, normas e conceitos",
     "section": "2.4 Organização do conhecimento",
-    "text": "2.4 Organização do conhecimento\nA organização do conhecimento estuda a descrição, a representação e a classificação de conceitos e documentos (Hjørland, 2008). No projeto, ela assegura que cada elemento tenha um significado único, um termo preferencial, uma definição registrada e um nome consistente em cada implementação.\n\n2.4.1 Conceito, termo e verbete\nConceito é a unidade de conhecimento; termo é a designação verbal do conceito em uma linguagem de especialidade (International Organization for Standardization, 2019, 2022a). Um mesmo termo pode designar conceitos distintos, e o projeto separa as formas. TARGET, em maiúsculas, é a variável-alvo, isto é, a variável dependente do modelo preditivo; targets é o pacote R de pipelines (Landau, 2021); e cada etapa declarada com tar_target() é um node, o nó do grafo do pipeline, termo que o Apache Hamilton também usa em Python (Apache Software Foundation, 2026). Inversamente, um mesmo conceito pode receber termos diferentes: as funções usavam Run (ConfigurePredictiveModelRun()) e Execution (InitializeTargetExecution()) para designar a execução. A versão 0.1.0 padronizou Run, termo do OpenLineage (OpenLineage Project, 2026), como em InitializeNodeRun(). Registrar essas relações evita ambiguidades na documentação e no código.\nO verbete, diminutivo de verbo (do latim verbum, “palavra”), é a unidade do glossário que reúne termo, definição, exemplo e fontes (Cunha, 2010). No glossário deste guia, o verbete mantém o termo no idioma original, em geral o inglês, com a definição em português. A escolha conecta o leitor ao termo de maior circulação internacional e facilita a consulta às normas e à literatura.\n\n\n2.4.2 Elementos da organização do conhecimento\n\n\n\nTabela 2.8: Elementos da organização do conhecimento, com exemplos do projeto\n\n\n\n\n\n\n\n\n\n\nElemento\nPergunta que resolve\nExemplo no projeto\n\n\n\n\nTaxonomia\nDe que tipo é?\nUm modelo preditivo binário é um tipo de modelo de classificação.\n\n\nOntologia\nCom o que se relaciona e de que forma?\nUm node do pipeline produz um artefato; o modelo preditivo é identificado no registro pelo alvo de predição, pela data de referência, pelo horizonte e pelas janelas.\n\n\nTerminologia\nQual termo designa o conceito?\nLineage designa a origem rastreável de um conjunto de features, gerada por uma função GenerateFeatureLineage_IM_ML_*.\n\n\nVerbete\nOnde se registra a definição?\nO verbete feature store reúne definição, exemplo e fontes no glossário.\n\n\nNomenclatura\nComo o elemento recebe nome em cada implementação?\nPublish_ML_MODEL_REGISTRY() em R, ML_MODEL_REGISTRY no Oracle e runId no OpenLineage.\n\n\n\n\n\n\nA taxonomia, do grego táxis (“ordem”) e nómos (“lei”), organiza os conceitos do mais geral ao mais específico (Cunha, 2010). As famílias declaradas nos cabeçalhos das funções (@family) formam uma taxonomia do código, com dezessete classes, entre elas Feature Lineage, Feature Store, Construção do Pipeline, Publicação do Modelo e Registro de Execução. A ontologia, do grego ón, óntos (“ente”) e lógos (“estudo”), explicita classes, relações e axiomas do domínio (Gruber, 1993). A norma ISO/IEC 21838-2 distingue entidades que persistem, como um artefato, de processos que ocorrem no tempo, como uma execução (Arp; Smith; Spear, 2015; International Organization for Standardization, 2021).\n\n\n2.4.3 Termos correlatos\n\n\n\nTabela 2.9: Termos da organização do conhecimento e o que organizam\n\n\n\n\n\n\n\n\n\n\nAspecto\nTermo\nO que organiza\n\n\n\n\nSignificado\nSemântica\nO significado dos termos e das representações. Ex.: o que a data de referência representa em cada lineage.\n\n\nSignificado\nConceito\nA unidade de conhecimento designada por um termo. Ex.: o conceito de feature store designado pelas tabelas IM_ML_FEATURE_STORE_{SUFIXO} e ML_FEATURE_STORE.\n\n\nTermos\nTerminologia\nO conjunto de termos de um domínio e sua relação com os conceitos.\n\n\nTermos\nVocabulário controlado\nOs valores autorizados e suas formas preferenciais. Ex.: as três faixas de risco (verde, amarela e vermelha) gravadas em PREDICTION_DETAILS.\n\n\nTermos\nNomenclatura\nAs regras de formação de nomes. Ex.: funções em PascalCase iniciadas por verbo, variáveis em camelCase e tabelas em maiúsculas com prefixo ML_ ou IM_ML_.\n\n\nDefinições\nGlossário\nA coleção de verbetes que documentam os termos.\n\n\nClassificação\nTaxonomia\nA hierarquia de conceitos. Ex.: modelo preditivo → modelo de classificação → modelo preditivo binário.\n\n\nClassificação\nClassificação facetada\nA classificação por dimensões independentes. Ex.: um artefato classificado por formato (Parquet ou qs2), por fase (treino ou predição) e por família de função.\n\n\nClassificação e recuperação\nTesauro\nO vocabulário estruturado com relações de equivalência, hierarquia e associação (International Organization for Standardization, 2011). Ex.: supervised learning é mais amplo que classificação; classificação associa-se a matriz de confusão.\n\n\nRelações\nModelo conceitual\nAs entidades do domínio e suas relações. Ex.: a feature store une, por SEQUENCIA_CLIENTE, os clientes válidos e as lineages de features.\n\n\nRelações e axiomas\nOntologia\nClasses, propriedades, relações e axiomas que explicitam o significado das entidades.\n\n\nMetadados técnicos\nDicionário de dados\nNome, tipo, unidade, domínio de valores e regras de cada elemento. Ex.: a seção Dicionário de Features dos cabeçalhos das funções de lineage.\n\n\nInventário\nCatálogo de dados\nOs ativos de dados, sua localização, descrição e responsáveis. Ex.: a tabela ML_LIBRARY_ARTIFACT, que cataloga os tipos de artefato e seus contratos.\n\n\n\n\n\n\nO tesauro, do latim thesaurus (“tesouro”, “depósito”), ocupa posição intermediária entre o glossário, que define termos, e a ontologia, que formaliza relações; o W3C SKOS é sua representação usual na Web (Cunha, 2010; Miles; Bechhofer, 2009).\n\n\n2.4.4 Estrutura conceitual\n\n\n\n\n\n\nflowchart TD\n    C[\"&lt;b&gt;Camada conceitual&lt;/b&gt;&lt;br/&gt;conceito · taxonomia · tesauro · ontologia\"]\n    T[\"&lt;b&gt;Camada terminológica&lt;/b&gt;&lt;br/&gt;termo · vocabulário controlado · glossário e verbetes\"]\n    I[\"&lt;b&gt;Camada de implementação&lt;/b&gt;&lt;br/&gt;nomenclatura · dicionário de dados · catálogo de dados · esquemas e contratos\"]\n    C --&gt;|\"o conceito é designado por um termo\"| T\n    T --&gt;|\"o termo é implementado por um nome\"| I\n    C -.-&gt;|\"a ontologia fundamenta os esquemas\"| I\n\n\n\n\nFigura 2.3: Camadas da organização do conhecimento na Predictive Factory.\n\n\n\n\n\nA camada conceitual responde pelo significado; a terminológica, pela designação e pela definição; a de implementação, pelos nomes, pelos dicionários, pelos catálogos e pelos esquemas que materializam os conceitos no código e no banco de dados (Figura 2.3).",
+    "text": "2.4 Organização do conhecimento\nA organização do conhecimento estuda a descrição, a representação e a classificação de conceitos e documentos (Hjørland, 2008). No projeto, ela assegura que cada elemento tenha um significado único, um termo preferencial, uma definição registrada e um nome consistente em cada implementação.\n\n2.4.1 Conceito, termo e verbete\nConceito é a unidade de conhecimento; termo é a designação verbal do conceito em uma linguagem de especialidade (International Organization for Standardization, 2019, 2022a). Um mesmo termo pode designar conceitos distintos, e o projeto separa as formas. TARGET, em maiúsculas, é a variável-alvo, isto é, a variável dependente do modelo preditivo; targets é o pacote R de pipelines (Landau, 2021); e cada etapa declarada com tar_target() é um node, o nó do grafo do pipeline, termo que o Apache Hamilton também usa em Python (Apache Software Foundation, 2026). Inversamente, um mesmo conceito pode receber termos diferentes: as funções usavam Run (ConfigurePredictiveModelRun()) e Execution (InitializeTargetExecution()) para designar a execução. A versão 0.1.0 padronizou Run, termo do OpenLineage (OpenLineage Project, 2026), como em InitializeNodeRun(). Registrar essas relações evita ambiguidades na documentação e no código.\nO verbete, diminutivo de verbo (do latim verbum, “palavra”), é a unidade do glossário que reúne termo, definição, exemplo e fontes (Cunha, 2010). No glossário deste guia, o verbete mantém o termo no idioma original, em geral o inglês, com a definição em português. A escolha conecta o leitor ao termo de maior circulação internacional e facilita a consulta às normas e à literatura.\n\n\n2.4.2 Elementos da organização do conhecimento\n\n\n\nTabela 2.9: Elementos da organização do conhecimento, com exemplos do projeto\n\n\n\n\n\n\n\n\n\n\nElemento\nPergunta que resolve\nExemplo no projeto\n\n\n\n\nTaxonomia\nDe que tipo é?\nUm modelo preditivo binário é um tipo de modelo de classificação.\n\n\nOntologia\nCom o que se relaciona e de que forma?\nUm node do pipeline produz um artefato; o modelo preditivo é identificado no registro pelo alvo de predição, pela data de referência, pelo horizonte e pelas janelas.\n\n\nTerminologia\nQual termo designa o conceito?\nLineage designa a origem rastreável de um conjunto de features, gerada por uma função GenerateFeatureLineage_IM_ML_*.\n\n\nVerbete\nOnde se registra a definição?\nO verbete feature store reúne definição, exemplo e fontes no glossário.\n\n\nNomenclatura\nComo o elemento recebe nome em cada implementação?\nPublish_ML_MODEL_REGISTRY() em R, ML_MODEL_REGISTRY no Oracle e runId no OpenLineage.\n\n\n\n\n\n\nA taxonomia, do grego táxis (“ordem”) e nómos (“lei”), organiza os conceitos do mais geral ao mais específico (Cunha, 2010). As famílias declaradas nos cabeçalhos das funções (@family) formam uma taxonomia do código, com dezessete classes, entre elas Feature Lineage, Feature Store, Construção do Pipeline, Publicação do Modelo e Registro de Execução. A ontologia, do grego ón, óntos (“ente”) e lógos (“estudo”), explicita classes, relações e axiomas do domínio (Gruber, 1993). A norma ISO/IEC 21838-2 distingue entidades que persistem, como um artefato, de processos que ocorrem no tempo, como uma execução (Arp; Smith; Spear, 2015; International Organization for Standardization, 2021).\n\n\n2.4.3 Termos correlatos\n\n\n\nTabela 2.10: Termos da organização do conhecimento e o que organizam\n\n\n\n\n\n\n\n\n\n\nAspecto\nTermo\nO que organiza\n\n\n\n\nSignificado\nSemântica\nO significado dos termos e das representações. Ex.: o que a data de referência representa em cada lineage.\n\n\nSignificado\nConceito\nA unidade de conhecimento designada por um termo. Ex.: o conceito de feature store designado pelas tabelas IM_ML_FEATURE_STORE_{SUFIXO} e ML_FEATURE_STORE.\n\n\nTermos\nTerminologia\nO conjunto de termos de um domínio e sua relação com os conceitos.\n\n\nTermos\nVocabulário controlado\nOs valores autorizados e suas formas preferenciais. Ex.: as três faixas de risco (verde, amarela e vermelha) gravadas em PREDICTION_DETAILS.\n\n\nTermos\nNomenclatura\nAs regras de formação de nomes. Ex.: funções em PascalCase iniciadas por verbo, variáveis em camelCase e tabelas em maiúsculas com prefixo ML_ ou IM_ML_.\n\n\nDefinições\nGlossário\nA coleção de verbetes que documentam os termos.\n\n\nClassificação\nTaxonomia\nA hierarquia de conceitos. Ex.: modelo preditivo → modelo de classificação → modelo preditivo binário.\n\n\nClassificação\nClassificação facetada\nA classificação por dimensões independentes. Ex.: um artefato classificado por formato (Parquet ou qs2), por fase (treino ou predição) e por família de função.\n\n\nClassificação e recuperação\nTesauro\nO vocabulário estruturado com relações de equivalência, hierarquia e associação (International Organization for Standardization, 2011). Ex.: supervised learning é mais amplo que classificação; classificação associa-se a matriz de confusão.\n\n\nRelações\nModelo conceitual\nAs entidades do domínio e suas relações. Ex.: a feature store une, por SEQUENCIA_CLIENTE, os clientes válidos e as lineages de features.\n\n\nRelações e axiomas\nOntologia\nClasses, propriedades, relações e axiomas que explicitam o significado das entidades.\n\n\nMetadados técnicos\nDicionário de dados\nNome, tipo, unidade, domínio de valores e regras de cada elemento. Ex.: a seção Dicionário de Features dos cabeçalhos das funções de lineage.\n\n\nInventário\nCatálogo de dados\nOs ativos de dados, sua localização, descrição e responsáveis. Ex.: a tabela ML_LIBRARY_ARTIFACT, que cataloga os tipos de artefato e seus contratos.\n\n\n\n\n\n\nO tesauro, do latim thesaurus (“tesouro”, “depósito”), ocupa posição intermediária entre o glossário, que define termos, e a ontologia, que formaliza relações; o W3C SKOS é sua representação usual na Web (Cunha, 2010; Miles; Bechhofer, 2009).\n\n\n2.4.4 Estrutura conceitual\n\n\n\n\n\n\nflowchart TD\n    C[\"&lt;b&gt;Camada conceitual&lt;/b&gt;&lt;br/&gt;conceito · taxonomia · tesauro · ontologia\"]\n    T[\"&lt;b&gt;Camada terminológica&lt;/b&gt;&lt;br/&gt;termo · vocabulário controlado · glossário e verbetes\"]\n    I[\"&lt;b&gt;Camada de implementação&lt;/b&gt;&lt;br/&gt;nomenclatura · dicionário de dados · catálogo de dados · esquemas e contratos\"]\n    C --&gt;|\"o conceito é designado por um termo\"| T\n    T --&gt;|\"o termo é implementado por um nome\"| I\n    C -.-&gt;|\"a ontologia fundamenta os esquemas\"| I\n\n\n\n\nFigura 2.3: Camadas da organização do conhecimento na Predictive Factory.\n\n\n\n\n\nA camada conceitual responde pelo significado; a terminológica, pela designação e pela definição; a de implementação, pelos nomes, pelos dicionários, pelos catálogos e pelos esquemas que materializam os conceitos no código e no banco de dados (Figura 2.3).",
     "crumbs": [
       "Fundamentos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Padrões, normas e conceitos</span>"
@@ -160,7 +160,7 @@ window.__pfSearchData = [
     "href": "fundamentos/padroes-normas-conceitos.html#sec-conceitos-primarios",
     "title": "2  Padrões, normas e conceitos",
     "section": "2.5 Conceitos primários do processo preditivo",
-    "text": "2.5 Conceitos primários do processo preditivo\n\n2.5.1 Modelo, método, técnica e algoritmo\nA etimologia distingue termos frequentemente usados como sinônimos (Cunha, 2010):\n\nModelo, do italiano modello, derivado do latim modulus, diminutivo de modus (“medida”): representação simplificada de um fenômeno. Em Machine Learning, o modelo é a construção matemática que produz inferência ou predição a partir de dados de entrada (International Organization for Standardization, 2022b). Todo modelo é uma aproximação (Box, 1976).\nMétodo, do grego méthodos (metá, “através de”, e hodós, “caminho”): o procedimento ordenado para atingir um fim, como a cross-validation.\nTécnica, do grego tékhnē (“arte”, “ofício”): o modo prático de executar uma etapa do método, como o random undersampling.\nAlgoritmo, do nome do matemático persa al-Khwārizmī: a sequência finita e inequívoca de instruções que implementa uma técnica.\n\nNo projeto, o termo preferencial é modelo preditivo. Ele é identificado no registro pela combinação do alvo de predição informado a RunPipeline() (targetModel), da data de referência, do horizonte e das janelas (CheckPredictiveModelExists()). Dado, do latim datum (“o que é dado”), é a matéria-prima de todos esses elementos.\n\n\n2.5.2 Pipeline\nPipeline, do inglês pipe (“tubo”) e line (“linha”), designa a sequência de etapas em que a saída de uma alimenta a seguinte (Harper, 2026). Os sistemas que gerenciam pipelines distinguem-se pela unidade de trabalho, pela forma de declarar dependências e pelo ambiente de execução (Suter et al., 2025): há gerenciadores de dependência derivados do Make, orquestradores de fluxos agendados e plataformas de ciclo de vida de Machine Learning. O projeto adota o pacote R targets, que declara o pipeline como grafo de dependências e executa apenas as etapas desatualizadas (Landau, 2021). Cada etapa é um node, e cada execução de um node é um Run, registrado por LogNodeRun(). O pipeline completo está na seção Fluxo completo (Seção 5.1).\n\n\n2.5.3 Publicação\nPublicação, do latim publicare (“tornar público”), designa no projeto o registro persistente do que o pipeline produziu. As funções Publish_ML_*, reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo, os artefatos e as predições nas tabelas ML_* do DuckDB, que são consolidadas no banco nativo do DuckDB (dk) e disponibilizadas no Oracle Database (Seção 5.2). O registro é o inventário consultável dos modelos, como exige a gestão de risco de modelo (Board of Governors of the Federal Reserve System, 2026). Os Model Cards propõem um relato padronizado do modelo publicado, com uso pretendido, dados de avaliação e limitações (Mitchell et al., 2019); análise de 32.111 desses relatos mostrou que a documentação ainda é desigual entre seções (Liang et al., 2024). No projeto, cada execução gera o model card do modelo (Seção 7.6), e as demais informações ficam no registro do modelo e nos contratos dos artefatos (Seção 5.4).\n\n\n\n\nAGÊNCIA NACIONAL DE PROTEÇÃO DE DADOS. Agenda Regulatória para o biênio 2025-2026: Resolução CD/ANPD nº 23, de 9 de dezembro de 2024, alterada pela Resolução CD/ANPD nº 31, de 22 de dezembro de 2025. Brasília, 2025. Disponível em: &lt;https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1&gt;. Acesso em: 29 nov. 2026\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Hamilton: Functions, nodes & dataflow. [S.l.: S.n.].\n\n\nARP, Robert; SMITH, Barry; SPEAR, Andrew D. Building Ontologies with Basic Formal Ontology. Cambridge: MIT Press, 2015.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 10520: informação e documentação: citações em documentos: apresentação. Rio de JaneiroABNT, 2023.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023: informação e documentação: referências: elaboração. Rio de JaneiroABNT, 2025.\n\n\nBANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de maio de 2025: divulga a versão 7.0 do Manual de APIs do Open Finance. Brasília, 2025. Disponível em: &lt;https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf&gt;. Acesso em: 29 nov. 2026\n\n\nBASEL COMMITTEE ON BANKING SUPERVISION. Principles for Effective Risk Data Aggregation and Risk Reporting. [S.l.]: Bank for International Settlements, 2013. Disponível em: &lt;https://www.bis.org/publ/bcbs239.htm&gt;.\n\n\nBEIER, Sofie. Reading Letters: Designing for Legibility. Amsterdam: BIS Publishers, 2012.\n\n\nBEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. YAML Ain’t Markup Language (YAML) Version 1.2.2., 2021. Disponível em: &lt;https://yaml.org/spec/1.2.2/&gt;\n\n\nBIGELOW, Charles. Typeface features and legibility research. Vision Research, v. 165, p. 162–172, 2019.\n\n\nBOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM. SR 26-2: Revised Guidance on Model Risk Management., 2026. Disponível em: &lt;https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm&gt;. Acesso em: 29 nov. 2026\n\n\nBOX, George E. P. Science and Statistics. Journal of the American Statistical Association, v. 71, n. 356, p. 791–799, 1976.\n\n\nBRASIL. Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais., 2018. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm&gt;. Acesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.557, de 23 de fevereiro de 2017., 2017. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4557&tipo=Resolu%C3%A7%C3%A3o&gt;. Acesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.893, de 26 de fevereiro de 2021: política de segurança cibernética e requisitos para a contratação de serviços de processamento e armazenamento de dados e de computação em nuvem., 2021. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 5.274, de 18 de dezembro de 2025: altera a Resolução CMN nº 4.893, de 26 de fevereiro de 2021., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução Conjunta nº 18, de 28 de novembro de 2025: dispõe sobre a política de qualidade das informações prestadas na esfera de atuação do Banco Central do Brasil., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. PODER EXECUTIVO. Projeto de Lei nº 6.237, de 2025: institui o Sistema Nacional para Desenvolvimento, Regulação e Governança de Inteligência Artificial. Brasília, 2025. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2025/pl/pl-6237.htm&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. SENADO FEDERAL. Projeto de Lei nº 2.338, de 2023: dispõe sobre o uso da inteligência artificial., 2023. Disponível em: &lt;https://www25.senado.leg.br/web/atividade/materias/-/materia/157233&gt;. Acesso em: 29 nov. 2026\n\n\nBRAY, Tim. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format. Internet Engineering Task Force, 2017. Disponível em: &lt;https://www.rfc-editor.org/rfc/rfc8259&gt;\n\n\nBRINGHURST, Robert. The Elements of Typographic Style. 4. ed. Seattle: Hartley & Marks, 2012.\n\n\nBRITO, João B. G. et al. A Framework to Improve Churn Prediction Performance in Retail Banking. Financial Innovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and Explaining Customer Data Sharing in the Open Banking. In: : Communications em Computer e Information Science.Cham: Springer, 2026.\n\n\nCÂMARA DOS DEPUTADOS. Comissão aprova regra sobre uso de dados por inteligência artificial (PL nº 6.706/2025). Agência Câmara de Notícias, 2026. Disponível em: &lt;https://www.camara.leg.br/noticias/1297801-comissao-aprova-regra-sobre-uso-de-dados-por-inteligencia-artificial&gt;. Acesso em: 29 nov. 2026\n\n\nCAMPBELL, Laine; MAJORS, Charity. Database Reliability Engineering: Designing and Operating Resilient Database Systems. Sebastopol: O’Reilly Media, 2017.\n\n\nCOMPETITION AND MARKETS AUTHORITY. The Retail Banking Market Investigation Order 2017. London, 2017. Disponível em: &lt;https://www.gov.uk/government/publications/retail-banking-market-investigation-order-2017&gt;. Acesso em: 29 nov. 2026\n\n\nCONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução Conjunta nº 1, de 4 de maio de 2020: dispõe sobre a implementação do Sistema Financeiro Aberto (Open Banking). Brasília, 2020. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1&gt;. Acesso em: 29 nov. 2026\n\n\nCUNHA, Antônio Geraldo da. Dicionário Etimológico da Língua Portuguesa. 4. ed. Rio de Janeiro: Lexikon, 2010.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK: Data Management Body of Knowledge. 2. ed. Basking Ridge: Technics Publications, 2017.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK2 Revised Edition: FAQs. [S.l.: S.n.].\n\n\nDEMAREST ADVOGADOS. Inteligência artificial reacende debates na Câmara dos Deputados., 2026. Disponível em: &lt;https://www.demarest.com.br/inteligencia-artificial-reacende-debates-na-camara-dos-deputados/&gt;. Acesso em: 29 nov. 2026\n\n\nDORA. Capabilities: Database Change Management., 2026. Disponível em: &lt;https://dora.dev/capabilities/database-change-management/&gt;. Acesso em: 29 nov. 2026\n\n\nECMA INTERNATIONAL. ECMA-404: The JSON Data Interchange Syntax., 2017. Disponível em: &lt;https://ecma-international.org/publications-and-standards/standards/ecma-404/&gt;\n\n\nEKEN, Beyza et al. A Multivocal Review of MLOps Practices, Challenges and Open Issues. ACM Computing Surveys, v. 58, n. 2, p. 39, 2025.\n\n\nEROGLU, Hakan et al. Opening doors to open finance: evidence from the international experience. [S.l.]: Bank for International Settlements, 2026. Disponível em: &lt;https://www.bis.org/publ/bppdf/bispap168.htm&gt;. Acesso em: 29 nov. 2026.\n\n\nFUTURE OF PRIVACY FORUM. The AI Act Implementation Timeline: What Changes Under the AI Omnibus?, 2026. Disponível em: &lt;https://fpf.org/?p=250371&gt;. Acesso em: 29 nov. 2026\n\n\nGRUBER, Thomas R. A Translation Approach to Portable Ontology Specifications. Knowledge Acquisition, v. 5, n. 2, p. 199–220, 1993.\n\n\nHARPER, Douglas. Online Etymology Dictionary: pipeline., 2026. Disponível em: &lt;https://www.etymonline.com/word/pipeline&gt;. Acesso em: 29 nov. 2026\n\n\nHENRY, Lionel; WICKHAM, Hadley. lifecycle: Manage the Life Cycle of your Package Functions. [S.l.: S.n.].\n\n\nHJØRLAND, Birger. What is Knowledge Organization (KO)? Knowledge Organization, v. 35, n. 2-3, p. 86–101, 2008.\n\n\nIBM. IBM Plex: the package of IBM’s typeface., 2017. Disponível em: &lt;https://github.com/IBM/plex&gt;. Acesso em: 1 dez. 2026\n\n\nIBM. IBM Design Language: Typeface., a2026. Disponível em: &lt;https://www.ibm.com/design/language/typography/typeface/&gt;. Acesso em: 1 dez. 2026\n\n\nIBM. Carbon Design System: Typography overview., b2026. Disponível em: &lt;https://carbondesignsystem.com/elements/typography/overview/&gt;. Acesso em: 1 dez. 2026\n\n\nINSTITUTO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL. PL 2338/2023: onde está o projeto de lei de IA em outubro de 2026., 2026. Disponível em: &lt;https://institutobrasileiro.ia.br/artigos/pl-2338-2023-onde-esta-o-projeto-de-lei-de-ia/&gt;. Acesso em: 29 nov. 2026\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 14977:1996: Information technology: Syntactic metalanguage: Extended BNF. GenevaISO, 1996. Disponível em: &lt;https://www.iso.org/standard/26153.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 25964-1:2011: Information and Documentation: Thesauri and Interoperability with Other Vocabularies: Part 1: Thesauri for Information Retrieval., 2011. Disponível em: &lt;https://www.iso.org/standard/53657.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 11179-5:2015: Information technology: Metadata registries (MDR): Part 5: Naming principles. GenevaISO, 2015. Disponível em: &lt;https://www.iso.org/standard/60341.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 1087:2019: Terminology Work and Terminology Science: Vocabulary., 2019. Disponível em: &lt;https://www.iso.org/standard/62330.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 21838-2:2021: Information Technology: Top-Level Ontologies (TLO): Part 2: Basic Formal Ontology (BFO)., 2021. Disponível em: &lt;https://www.iso.org/standard/74572.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology., b2022. Disponível em: &lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 704:2022: Terminology Work: Principles and Methods., a2022. Disponível em: &lt;https://www.iso.org/standard/79077.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL ELECTROTECHNICAL COMMISSION. ISO/IEC Guide 2:2004: Standardization and Related Activities: General Vocabulary., 2004. Disponível em: &lt;https://www.iso.org/standard/39976.html&gt;\n\n\nISO 20022 REGISTRATION AUTHORITY. ISO 20022: Universal Financial Industry Message Scheme. [S.l.: S.n.].\n\n\nISO/IEC JTC 1. ISO/IEC JTC 1: Information Technology., 2026. Disponível em: &lt;https://jtc1info.org/&gt;. Acesso em: 29 nov. 2026\n\n\nJSON SCHEMA ORGANIZATION. JSON Schema Blog: publicação de 13 de janeiro de 2025 sobre a estabilidade da especificação., 2025. Disponível em: &lt;https://json-schema.org/blog/posts/stable-json-schema&gt;. Acesso em: 29 nov. 2026\n\n\nKREUZBERGER, Dominik; KÜHL, Niklas; HIRSCHL, Sebastian. Machine Learning Operations (MLOps): Overview, Definition, and Architecture. IEEE Access, v. 11, p. 31866–31879, 2023.\n\n\nLANDAU, William Michael. The targets R Package: a Dynamic Make-like Function-Oriented Pipeline Toolkit for Reproducibility and High-Performance Computing. Journal of Open Source Software, v. 6, n. 57, p. 2959, 2021.\n\n\nLIANG, Weixin et al. Systematic Analysis of 32,111 AI Model Cards Characterizes Documentation Practice in AI. Nature Machine Intelligence, v. 6, n. 7, p. 744–753, 2024.\n\n\nMILES, Alistair; BECHHOFER, Sean. SKOS Simple Knowledge Organization System Reference. World Wide Web Consortium, 2009. Disponível em: &lt;https://www.w3.org/TR/skos-reference/&gt;\n\n\nMITCHELL, Margaret et al. Model Cards for Model Reporting. In: New York: ACM, 2019.\n\n\nMUNAPPY, Aiswarya Raj et al. From Ad-Hoc Data Analytics to DataOps. In: ACM, 2020.\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. HECC Knowledge Base: Glossary. High-End Computing Capability (HECC), NASA Ames Research Center, 2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb/glossary/&gt;. Acesso em: 30 nov. 2026\n\n\nONNX PROJECT. ONNX: Open Neural Network Exchange: Intermediate Representation. [S.l.: S.n.].\n\n\nOPEN BANKING LIMITED. Open Banking Standard: Security Profiles. [S.l.: S.n.].\n\n\nOPEN FINANCE BRASIL. Open Finance Brasil Financial-grade API Security Profile: versão 2.1.0. [S.l.: S.n.].\n\n\nOPENLINEAGE PROJECT. OpenLineage: Object Model. [S.l.: S.n.].\n\n\nPRESTON-WERNER, Tom. Semantic Versioning 2.0.0. [S.l.: S.n.].\n\n\nPRUDENTIAL REGULATION AUTHORITY. SS1/23: Model Risk Management Principles for Banks. Bank of England, 2023. Disponível em: &lt;https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss&gt;. Acesso em: 29 nov. 2026\n\n\nSUTER, Frédéric et al. A Terminology for Scientific Workflow Systems. Future Generation Computer Systems, v. 174, p. 107974, 2025.\n\n\nUNIÃO EUROPEIA. Diretiva (UE) 2015/2366 do Parlamento Europeu e do Conselho, de 25 de novembro de 2015, relativa aos serviços de pagamento no mercado interno (PSD2)., 2015. Disponível em: &lt;https://eur-lex.europa.eu/eli/dir/2015/2366/oj&gt;. Acesso em: 29 nov. 2026\n\n\nUNIÃO EUROPEIA. Regulamento (UE) 2024/1689 do Parlamento Europeu e do Conselho, de 13 de junho de 2024, que cria regras harmonizadas em matéria de inteligência artificial., 2024. Disponível em: &lt;https://eur-lex.europa.eu/eli/reg/2024/1689/oj&gt;. Acesso em: 29 nov. 2026\n\n\nWRIGHT, Austin et al. JSON Schema: A Media Type for Describing JSON Documents., 2022. Disponível em: &lt;https://json-schema.org/draft/2020-12/json-schema-core&gt;. Acesso em: 20 out. 2026",
+    "text": "2.5 Conceitos primários do processo preditivo\n\n2.5.1 Modelo, método, técnica e algoritmo\nA etimologia distingue termos frequentemente usados como sinônimos (Cunha, 2010):\n\nModelo, do italiano modello, derivado do latim modulus, diminutivo de modus (“medida”): representação simplificada de um fenômeno. Em Machine Learning, o modelo é a construção matemática que produz inferência ou predição a partir de dados de entrada (International Organization for Standardization, 2022b). Todo modelo é uma aproximação (Box, 1976).\nMétodo, do grego méthodos (metá, “através de”, e hodós, “caminho”): o procedimento ordenado para atingir um fim, como a cross-validation.\nTécnica, do grego tékhnē (“arte”, “ofício”): o modo prático de executar uma etapa do método, como o random undersampling.\nAlgoritmo, do nome do matemático persa al-Khwārizmī: a sequência finita e inequívoca de instruções que implementa uma técnica.\n\nNo projeto, o termo preferencial é modelo preditivo. Ele é identificado no registro pela combinação do alvo de predição informado a RunPipeline() (targetModel), da data de referência, do horizonte e das janelas (CheckPredictiveModelExists()). Dado, do latim datum (“o que é dado”), é a matéria-prima de todos esses elementos.\n\n\n2.5.2 Pipeline\nPipeline, do inglês pipe (“tubo”) e line (“linha”), designa a sequência de etapas em que a saída de uma alimenta a seguinte (Harper, 2026). Os sistemas que gerenciam pipelines distinguem-se pela unidade de trabalho, pela forma de declarar dependências e pelo ambiente de execução (Suter et al., 2025): há gerenciadores de dependência derivados do Make, orquestradores de fluxos agendados e plataformas de ciclo de vida de Machine Learning. O projeto adota o pacote R targets, que declara o pipeline como grafo de dependências e executa apenas as etapas desatualizadas (Landau, 2021). Cada etapa é um node, e cada execução de um node é um Run, registrado por LogNodeRun(). O pipeline completo está na seção Fluxo completo (Seção 5.1).\n\n\n2.5.3 Publicação\nPublicação, do latim publicare (“tornar público”), designa no projeto o registro persistente do que o pipeline produziu. As funções Publish_ML_*, reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo, os artefatos e as predições nas tabelas ML_* do DuckDB, que são consolidadas no banco nativo do DuckDB (dk) e disponibilizadas no Oracle Database (Seção 5.2). O registro é o inventário consultável dos modelos, como exige a gestão de risco de modelo (Board of Governors of the Federal Reserve System, 2026). Os Model Cards propõem um relato padronizado do modelo publicado, com uso pretendido, dados de avaliação e limitações (Mitchell et al., 2019); análise de 32.111 desses relatos mostrou que a documentação ainda é desigual entre seções (Liang et al., 2024). No projeto, cada execução gera o model card do modelo (Seção 7.6), e as demais informações ficam no registro do modelo e nos contratos dos artefatos (Seção 5.4).\n\n\n\n\nAGÊNCIA NACIONAL DE PROTEÇÃO DE DADOS. Agenda Regulatória para o biênio 2025-2026: Resolução CD/ANPD nº 23, de 9 de dezembro de 2024, alterada pela Resolução CD/ANPD nº 31, de 22 de dezembro de 2025. Brasília, 2025. Disponível em: &lt;https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1&gt;. Acesso em: 29 nov. 2026\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Hamilton: Functions, nodes & dataflow. [S.l.: S.n.].\n\n\nARP, Robert; SMITH, Barry; SPEAR, Andrew D. Building Ontologies with Basic Formal Ontology. Cambridge: MIT Press, 2015.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 10520: informação e documentação: citações em documentos: apresentação. Rio de JaneiroABNT, 2023.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023: informação e documentação: referências: elaboração. Rio de JaneiroABNT, 2025.\n\n\nBANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de maio de 2025: divulga a versão 7.0 do Manual de APIs do Open Finance. Brasília, 2025. Disponível em: &lt;https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf&gt;. Acesso em: 29 nov. 2026\n\n\nBASEL COMMITTEE ON BANKING SUPERVISION. Principles for Effective Risk Data Aggregation and Risk Reporting. [S.l.]: Bank for International Settlements, 2013. Disponível em: &lt;https://www.bis.org/publ/bcbs239.htm&gt;.\n\n\nBEIER, Sofie. Reading Letters: Designing for Legibility. Amsterdam: BIS Publishers, 2012.\n\n\nBEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. YAML Ain’t Markup Language (YAML) Version 1.2.2., 2021. Disponível em: &lt;https://yaml.org/spec/1.2.2/&gt;\n\n\nBIGELOW, Charles. Typeface features and legibility research. Vision Research, v. 165, p. 162–172, 2019.\n\n\nBOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM. SR 26-2: Revised Guidance on Model Risk Management., 2026. Disponível em: &lt;https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm&gt;. Acesso em: 29 nov. 2026\n\n\nBOX, George E. P. Science and Statistics. Journal of the American Statistical Association, v. 71, n. 356, p. 791–799, 1976.\n\n\nBRASIL. Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais., 2018. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm&gt;. Acesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.557, de 23 de fevereiro de 2017., 2017. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4557&tipo=Resolu%C3%A7%C3%A3o&gt;. Acesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.893, de 26 de fevereiro de 2021: política de segurança cibernética e requisitos para a contratação de serviços de processamento e armazenamento de dados e de computação em nuvem., 2021. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 5.274, de 18 de dezembro de 2025: altera a Resolução CMN nº 4.893, de 26 de fevereiro de 2021., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução Conjunta nº 18, de 28 de novembro de 2025: dispõe sobre a política de qualidade das informações prestadas na esfera de atuação do Banco Central do Brasil., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. PODER EXECUTIVO. Projeto de Lei nº 6.237, de 2025: institui o Sistema Nacional para Desenvolvimento, Regulação e Governança de Inteligência Artificial. Brasília, 2025. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2025/pl/pl-6237.htm&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. SENADO FEDERAL. Projeto de Lei nº 2.338, de 2023: dispõe sobre o uso da inteligência artificial., 2023. Disponível em: &lt;https://www25.senado.leg.br/web/atividade/materias/-/materia/157233&gt;. Acesso em: 29 nov. 2026\n\n\nBRAY, Tim. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format. Internet Engineering Task Force, 2017. Disponível em: &lt;https://www.rfc-editor.org/rfc/rfc8259&gt;\n\n\nBRINGHURST, Robert. The Elements of Typographic Style. 4. ed. Seattle: Hartley & Marks, 2012.\n\n\nBRITO, João B. G. et al. A Framework to Improve Churn Prediction Performance in Retail Banking. Financial Innovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and Explaining Customer Data Sharing in the Open Banking. In: : Communications em Computer e Information Science.Cham: Springer, 2026.\n\n\nCÂMARA DOS DEPUTADOS. Comissão aprova regra sobre uso de dados por inteligência artificial (PL nº 6.706/2025). Agência Câmara de Notícias, 2026. Disponível em: &lt;https://www.camara.leg.br/noticias/1297801-comissao-aprova-regra-sobre-uso-de-dados-por-inteligencia-artificial&gt;. Acesso em: 29 nov. 2026\n\n\nCAMPBELL, Laine; MAJORS, Charity. Database Reliability Engineering: Designing and Operating Resilient Database Systems. Sebastopol: O’Reilly Media, 2017.\n\n\nCOMPETITION AND MARKETS AUTHORITY. The Retail Banking Market Investigation Order 2017. London, 2017. Disponível em: &lt;https://www.gov.uk/government/publications/retail-banking-market-investigation-order-2017&gt;. Acesso em: 29 nov. 2026\n\n\nCONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução Conjunta nº 1, de 4 de maio de 2020: dispõe sobre a implementação do Sistema Financeiro Aberto (Open Banking). Brasília, 2020. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1&gt;. Acesso em: 29 nov. 2026\n\n\nCUNHA, Antônio Geraldo da. Dicionário Etimológico da Língua Portuguesa. 4. ed. Rio de Janeiro: Lexikon, 2010.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK: Data Management Body of Knowledge. 2. ed. Basking Ridge: Technics Publications, 2017.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK2 Revised Edition: FAQs. [S.l.: S.n.].\n\n\nDEMAREST ADVOGADOS. Inteligência artificial reacende debates na Câmara dos Deputados., 2026. Disponível em: &lt;https://www.demarest.com.br/inteligencia-artificial-reacende-debates-na-camara-dos-deputados/&gt;. Acesso em: 29 nov. 2026\n\n\nDORA. Capabilities: Database Change Management., 2026. Disponível em: &lt;https://dora.dev/capabilities/database-change-management/&gt;. Acesso em: 29 nov. 2026\n\n\nECMA INTERNATIONAL. ECMA-404: The JSON Data Interchange Syntax., 2017. Disponível em: &lt;https://ecma-international.org/publications-and-standards/standards/ecma-404/&gt;\n\n\nEKEN, Beyza et al. A Multivocal Review of MLOps Practices, Challenges and Open Issues. ACM Computing Surveys, v. 58, n. 2, p. 39, 2025.\n\n\nEROGLU, Hakan et al. Opening doors to open finance: evidence from the international experience. [S.l.]: Bank for International Settlements, 2026. Disponível em: &lt;https://www.bis.org/publ/bppdf/bispap168.htm&gt;. Acesso em: 29 nov. 2026.\n\n\nFUTURE OF PRIVACY FORUM. The AI Act Implementation Timeline: What Changes Under the AI Omnibus?, 2026. Disponível em: &lt;https://fpf.org/?p=250371&gt;. Acesso em: 29 nov. 2026\n\n\nGRUBER, Thomas R. A Translation Approach to Portable Ontology Specifications. Knowledge Acquisition, v. 5, n. 2, p. 199–220, 1993.\n\n\nHARPER, Douglas. Online Etymology Dictionary: pipeline., 2026. Disponível em: &lt;https://www.etymonline.com/word/pipeline&gt;. Acesso em: 29 nov. 2026\n\n\nHENRY, Lionel; WICKHAM, Hadley. lifecycle: Manage the Life Cycle of your Package Functions. [S.l.: S.n.].\n\n\nHJØRLAND, Birger. What is Knowledge Organization (KO)? Knowledge Organization, v. 35, n. 2-3, p. 86–101, 2008.\n\n\nIBM. IBM Plex: the package of IBM’s typeface., 2017. Disponível em: &lt;https://github.com/IBM/plex&gt;. Acesso em: 1 dez. 2026\n\n\nIBM. IBM Design Language: Typeface., a2026. Disponível em: &lt;https://www.ibm.com/design/language/typography/typeface/&gt;. Acesso em: 1 dez. 2026\n\n\nIBM. Carbon Design System: Typography overview., b2026. Disponível em: &lt;https://carbondesignsystem.com/elements/typography/overview/&gt;. Acesso em: 1 dez. 2026\n\n\nINSTITUTO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL. PL 2338/2023: onde está o projeto de lei de IA em outubro de 2026., 2026. Disponível em: &lt;https://institutobrasileiro.ia.br/artigos/pl-2338-2023-onde-esta-o-projeto-de-lei-de-ia/&gt;. Acesso em: 29 nov. 2026\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 14977:1996: Information technology: Syntactic metalanguage: Extended BNF. GenevaISO, 1996. Disponível em: &lt;https://www.iso.org/standard/26153.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 25964-1:2011: Information and Documentation: Thesauri and Interoperability with Other Vocabularies: Part 1: Thesauri for Information Retrieval., 2011. Disponível em: &lt;https://www.iso.org/standard/53657.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 11179-5:2015: Information technology: Metadata registries (MDR): Part 5: Naming principles. GenevaISO, 2015. Disponível em: &lt;https://www.iso.org/standard/60341.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 1087:2019: Terminology Work and Terminology Science: Vocabulary., 2019. Disponível em: &lt;https://www.iso.org/standard/62330.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 21838-2:2021: Information Technology: Top-Level Ontologies (TLO): Part 2: Basic Formal Ontology (BFO)., 2021. Disponível em: &lt;https://www.iso.org/standard/74572.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology., b2022. Disponível em: &lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 704:2022: Terminology Work: Principles and Methods., a2022. Disponível em: &lt;https://www.iso.org/standard/79077.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL ELECTROTECHNICAL COMMISSION. ISO/IEC Guide 2:2004: Standardization and Related Activities: General Vocabulary., 2004. Disponível em: &lt;https://www.iso.org/standard/39976.html&gt;\n\n\nISO 20022 REGISTRATION AUTHORITY. ISO 20022: Universal Financial Industry Message Scheme. [S.l.: S.n.].\n\n\nISO/IEC JTC 1. ISO/IEC JTC 1: Information Technology., 2026. Disponível em: &lt;https://jtc1info.org/&gt;. Acesso em: 29 nov. 2026\n\n\nJSON SCHEMA ORGANIZATION. JSON Schema Blog: publicação de 13 de janeiro de 2025 sobre a estabilidade da especificação., 2025. Disponível em: &lt;https://json-schema.org/blog/posts/stable-json-schema&gt;. Acesso em: 29 nov. 2026\n\n\nKREUZBERGER, Dominik; KÜHL, Niklas; HIRSCHL, Sebastian. Machine Learning Operations (MLOps): Overview, Definition, and Architecture. IEEE Access, v. 11, p. 31866–31879, 2023.\n\n\nLANDAU, William Michael. The targets R Package: a Dynamic Make-like Function-Oriented Pipeline Toolkit for Reproducibility and High-Performance Computing. Journal of Open Source Software, v. 6, n. 57, p. 2959, 2021.\n\n\nLIANG, Weixin et al. Systematic Analysis of 32,111 AI Model Cards Characterizes Documentation Practice in AI. Nature Machine Intelligence, v. 6, n. 7, p. 744–753, 2024.\n\n\nMILES, Alistair; BECHHOFER, Sean. SKOS Simple Knowledge Organization System Reference. World Wide Web Consortium, 2009. Disponível em: &lt;https://www.w3.org/TR/skos-reference/&gt;\n\n\nMITCHELL, Margaret et al. Model Cards for Model Reporting. In: New York: ACM, 2019.\n\n\nMUNAPPY, Aiswarya Raj et al. From Ad-Hoc Data Analytics to DataOps. In: ACM, 2020.\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. HECC Knowledge Base: Glossary. High-End Computing Capability (HECC), NASA Ames Research Center, 2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb/glossary/&gt;. Acesso em: 30 nov. 2026\n\n\nONNX PROJECT. ONNX: Open Neural Network Exchange: Intermediate Representation. [S.l.: S.n.].\n\n\nOPEN BANKING LIMITED. Open Banking Standard: Security Profiles. [S.l.: S.n.].\n\n\nOPEN FINANCE BRASIL. Open Finance Brasil Financial-grade API Security Profile: versão 2.1.0. [S.l.: S.n.].\n\n\nOPENLINEAGE PROJECT. OpenLineage: Object Model. [S.l.: S.n.].\n\n\nPRESTON-WERNER, Tom. Semantic Versioning 2.0.0. [S.l.: S.n.].\n\n\nPRUDENTIAL REGULATION AUTHORITY. SS1/23: Model Risk Management Principles for Banks. Bank of England, 2023. Disponível em: &lt;https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss&gt;. Acesso em: 29 nov. 2026\n\n\nSUTER, Frédéric et al. A Terminology for Scientific Workflow Systems. Future Generation Computer Systems, v. 174, p. 107974, 2025.\n\n\nUNIÃO EUROPEIA. Diretiva (UE) 2015/2366 do Parlamento Europeu e do Conselho, de 25 de novembro de 2015, relativa aos serviços de pagamento no mercado interno (PSD2)., 2015. Disponível em: &lt;https://eur-lex.europa.eu/eli/dir/2015/2366/oj&gt;. Acesso em: 29 nov. 2026\n\n\nUNIÃO EUROPEIA. Regulamento (UE) 2024/1689 do Parlamento Europeu e do Conselho, de 13 de junho de 2024, que cria regras harmonizadas em matéria de inteligência artificial., 2024. Disponível em: &lt;https://eur-lex.europa.eu/eli/reg/2024/1689/oj&gt;. Acesso em: 29 nov. 2026\n\n\nWORLD WIDE WEB CONSORTIUM. Web Content Accessibility Guidelines (WCAG) 2.2. [S.l.]: W3C, 2023. Disponível em: &lt;https://www.w3.org/TR/WCAG22/&gt;.\n\n\nWRIGHT, Austin et al. JSON Schema: A Media Type for Describing JSON Documents., 2022. Disponível em: &lt;https://json-schema.org/draft/2020-12/json-schema-core&gt;. Acesso em: 20 out. 2026",
     "crumbs": [
       "Fundamentos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Padrões, normas e conceitos</span>"
@@ -490,7 +490,7 @@ window.__pfSearchData = [
     "href": "implementacao/features.html#sec-aggregation-windows",
     "title": "6  Features",
     "section": "6.2 Aggregation windows",
-    "text": "6.2 Aggregation windows\nCada feature resume o histórico mensal de um cliente sobre uma aggregation window. Seja xc,tx_{c,t} o valor mensal de uma medida para o cliente cc no mês tt, e ff o mês de referência das features. A Predictive Factory usa três tipos de janela, seguindo Brito et al. (2024):\n\n\n\nTabela 6.2: Tipos de aggregation window\n\n\n\n\n\n\n\n\n\n\nJanela\nDefinição\nUso típico\n\n\n\n\nSnapshot\nxc=xc,⌈f⌉x_c = x_{c,\\lceil f \\rceil}: valor no último dia do mês de referência\nAtributos cadastrais, saldos e situação no mês\n\n\nSummary window\nxc=g(xc,f⊕(−(S−1)),…,xc,f)x_c = g\\left(x_{c,f \\oplus (-(S-1))}, \\ldots, x_{c,f}\\right), com gg mediana, média, mínimo, máximo ou desvio padrão\nComportamento recente, robusto a meses atípicos\n\n\nLandmark window\nxc=h({t∈[f⊕(−(L−1)),f]:xc,t&gt;0})x_c = h\\left(\\{t \\in [f \\oplus (-(L-1)), f] : x_{c,t} &gt; 0\\}\\right), com hh recência ou frequência\nRecência, frequência e eventos raros (RFM)\n\n\n\n\n\n\nA mediana dos últimos seis meses, adotada no artigo de referência para as variáveis contínuas, é o caso g=medianag = \\operatorname{mediana} e S=6S = 6. A landmark window de 36 meses permite medir recência e frequência de eventos pouco frequentes, como portabilidades e liquidações antecipadas.\n\n6.2.1 Catálogo de features\nAs tabelas a seguir listam as features de cada lineage, com o domínio e a descrição. O domínio vem das restrições CHECK da tabela ML_FEATURE_STORE no Oracle; quando não há restrição, é o conjunto numérico do tipo da coluna. Para o conjunto de clientes válidos 𝒞f\\mathcal{C}_f na data ff, a notação x∈Dx \\in D significa ∀c∈𝒞f,xc∈D\\forall c \\in \\mathcal{C}_f,\\ x_c \\in D; por exemplo, para o sexo do cadastro, ∀c∈𝒞f,𝚂𝚎𝚡𝚘c∈{𝙵,𝙼}\\forall c \\in \\mathcal{C}_f,\\ \\texttt{Sexo}_c \\in \\{\\texttt{F}, \\texttt{M}\\}. A coluna “Nome no estudo” indica o nome da feature no estudo de Brito et al. (2026), quando ela foi usada.\n\n\n\n\nTabela 6.3: Lineages, aggregation windows e número de features (88 features; 69 com nome no estudo)\n\n\n\n\n\n\n\n\n\n\nLineage\nAggregation windows\nFeatures\n\n\n\n\nBHL_MARGEM_CONTRIBUICAO\nsnapshot, summary window\n4\n\n\nCARTAO_CREDITO\nsnapshot\n2\n\n\nCARTEIRA_CLIENTE_META\nsnapshot\n1\n\n\nCLIENTE\nsnapshot\n2\n\n\nCOMPOSICAO_DIVIDA\nsnapshot, summary window\n1\n\n\nCREDITO_LIQUIDACAO\nsnapshot\n1\n\n\nDEBITO_AUTOMATICO\nsnapshot\n2\n\n\nFONTE_RENDA\nsnapshot\n2\n\n\nHISTORICO_AGENCIA\nsnapshot\n3\n\n\nHISTORICO_CLIENTE\nsnapshot\n3\n\n\nLIMITE_CLI_MES\nsnapshot, summary window\n1\n\n\nPERFIL_RISCO\nsnapshot\n1\n\n\nPORTABILIDADE_CREDITO\nsnapshot, summary window\n7\n\n\nPORTABILIDADE_SALARIO\nsnapshot, summary window\n7\n\n\nPOS_KPI_CLIENTE_PF_MES\nsnapshot\n4\n\n\nRFM\nsnapshot, landmark window, summary window\n22\n\n\nRISCO_CLIENTE\nsnapshot, summary window\n9\n\n\nSEGMENTO_PGC_BDQ\nsnapshot\n1\n\n\nSHARE_WALLET\nsnapshot\n6\n\n\nSLD_CONTA_CORR_POUP\nsnapshot, summary window\n2\n\n\nTOMADOR_CREDITO\nsnapshot, summary window\n5\n\n\nUSO_DIGITAL\nsnapshot, summary window\n2\n\n\n\n\n\n\n\n\nBHL_MARGEM_CONTRIBUICAO\nGerar a Linhagem de Features de Margem de Contribuição. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVerQtdProdutos\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMediana mensal do número de produtos BACEN distintos (COD_PRODUTO_BACEN); inteiro\nDistinctProducts\n\n\nVerTotalMensalVlrEfetivo\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da soma de VLR_EFETIVO; decimal (12, 2)\nEffectiveMonthlyTransact\n\n\nVerSdMensalVlrMc\nℝ≥0\\mathbb{R}_{\\ge 0}\nDesvio padrão amostral da soma mensal de VLR_MC; decimal (12, 4)\n—\n\n\nVerTotalMensalVlrMc\nℝ\\mathbb{R}\nMediana mensal da soma de VLR_MC; decimal (12, 2)\nTotalContributionMargin\n\n\n\n\n\nCARTAO_CREDITO\nGerar a Linhagem de Features de Cartão de Crédito. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeqTemCartaoCredito\n{0,1}\\{0, 1\\}\nLógico: cliente com saldo em conta do grupo de gestão 105\nHasCreditCard\n\n\nVeqUsaCartaoCredito\n{0,1}\\{0, 1\\}\nLógico: cliente com valor positivo no subgrupo 30107\nUsedCreditCard\n\n\n\n\n\nCARTEIRA_CLIENTE_META\nGerar a Linhagem de Features de Carteira de Clientes. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVe2FunciBanrisul\n{0,1}\\{0, 1\\}\nLógico: TRUE quando há funcionário vinculado (COD_FUNCIONARIO não nulo)\nDedicatedAccMgr\n\n\n\n\n\nCLIENTE\nGerar a Linhagem de Features de Dados Cadastrais do Cliente. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nSexo\n{𝙵,𝙼}\\{\\texttt{F}, \\texttt{M}\\}\nSexo cadastral (SEXO); texto de um caractere\n—\n\n\nIdade\n{0,…,140}\\{0, \\ldots, 140\\}\nIdade em anos completos no fim do mês de referência; inteiro\n—\n\n\n\n\n\nCOMPOSICAO_DIVIDA\nGerar a Linhagem de Features de Composição de Dívida. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeqPossuiComposicaoDivida\n{0,1}\\{0, 1\\}\nLógico: TRUE para clientes com conta de composição de dívida na janela\nDebtRenegotiation\n\n\n\n\n\nCREDITO_LIQUIDACAO\nGerar a Linhagem de Features de Crédito em Liquidação. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVekPossuiCreditoLiquidacao\n{0,1}\\{0, 1\\}\nLógico: TRUE para clientes com operação em crédito em liquidação\nOverdueCredit\n\n\n\n\n\nDEBITO_AUTOMATICO\nGerar a Linhagem de Features de Débito Automático. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVewQtdDebitoAutomatico\nℤ≥0\\mathbb{Z}_{\\ge 0}\nNúmero de registros de contas de débito automático no mês; inteiro de dois dígitos\nDirectDebitsCount\n\n\nVeqDebitoAutomatico\n{0,1}\\{0, 1\\}\nLógico: TRUE para clientes com débito automático\nAutoDebitUsage\n\n\n\n\n\nFONTE_RENDA\nGerar a Linhagem de Features de Fonte de Renda. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVe6ValorRendimento\nℝ\\mathbb{R}\nSoma de VALOR_RENDIMENTO no mês; decimal (12, 2)\nTotalIncome\n\n\nVe6ValorFolhaPgto\nℝ≥0\\mathbb{R}_{\\ge 0}\nSoma de VALOR_FOLHA_PGTO no mês; decimal (12, 2)\nPaycheckVal\n\n\n\n\n\nHISTORICO_AGENCIA\nGerar a Linhagem de Features de Agência do Cliente. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVf4Sureg\ncategorias de texto\nNome da superintendência regional (NOME_SUREG), com _ no lugar dos espaços; texto de até 60 caracteres\nBranchRegion\n\n\nVf4Categoria\n6 categorias: A, B, C, D, E, F\nCategoria da agência (CATEGORIA); texto de um caractere\nBranchCategory\n\n\nAgenciaDigital\n{0,1}\\{0, 1\\}\nLógico: TRUE quando COD_AGENCIA == 1800\n—\n\n\n\n\n\nHISTORICO_CLIENTE\nGerar a Linhagem de Features de Histórico Cadastral do Cliente. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nEstadoCivil\n{1,…,7}\\{1, \\ldots, 7\\}\nEstado civil (ESTADO_CIVIL); texto de um caractere\nSingle\n\n\nNivelEscolaridade\n{1,…,29}\\{1, \\ldots, 29\\}\nNível de escolaridade (COD_NIVEL_ESCOLARIDADE); texto de dois caracteres\nElemSchool\n\n\nTipoCliente\n{𝙶𝙲,𝙾𝙽,𝙿𝙻,𝙾𝚄}\\{\\texttt{GC}, \\texttt{ON}, \\texttt{PL}, \\texttt{OU}\\}\nTipo de cliente (TIPO_CLIENTE); texto de dois caracteres\nCustSegC\n\n\n\n\n\nLIMITE_CLI_MES\nGerar a Linhagem de Features de Limite de Conta. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVepLimiteConta\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da soma de LIMITE_CONTA positivo; decimal (12, 2)\nBankOverdraftLimit\n\n\n\n\n\nPERFIL_RISCO\nGerar a Linhagem de Features de Perfil de Risco. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeiIndFolhaBcoAtu\n{0,1}\\{0, 1\\}\nLógico: TRUE quando o cliente recebe folha de pagamento no banco\nSalaryWithBank\n\n\n\n\n\nPORTABILIDADE_CREDITO\nGerar a Linhagem de Features de Portabilidade de Crédito. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVh5ValorPortabilidadeCreditoEntrada\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do valor de portabilidade de entrada; decimal (16, 2)\nInflowCreditPort\n\n\nVh5ValorPortabilidadeCreditoSaida\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do valor de portabilidade de saída; decimal (16, 2)\nOutflowCreditPort\n\n\nVh5TipoPortabilidadeCredito_E\n{0,1}\\{0, 1\\}\nLógico: somente entrada (entrada positiva e saída zero)\nCreditPortInflow\n\n\nVh5TipoPortabilidadeCredito_S\n{0,1}\\{0, 1\\}\nLógico: somente saída (entrada zero e saída positiva)\nMonthCreditPort\n\n\nVh5TipoPortabilidadeCredito_ES\n{0,1}\\{0, 1\\}\nLógico: entrada e saída iguais a zero\nAnyCreditPort\n\n\nVh5ValorLiquidoPortabilidadeCreditoSaida\nℝ\\mathbb{R}\nSaída menos entrada; decimal (10, 2)\nNetCreditPort\n\n\nVh5PossuiPortabilidadeCreditoSaida\n{0,1}\\{0, 1\\}\nLógico: valor líquido de saída positivo\nPrevCreditPort\n\n\n\n\n\nPORTABILIDADE_SALARIO\nGerar a Linhagem de Features de Portabilidade de Salário. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVh4ValorPortabilidadeSalarioEntrada\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do valor de entrada; decimal (10, 2)\nInflowSalaryPort\n\n\nVh4ValorPortabilidadeSalarioSaida\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do valor de saída; decimal (10, 2)\nOutflowSalaryPort\n\n\nVh4TipoPortabilidadeSalario_E\n{0,1}\\{0, 1\\}\nLógico: somente entrada\nSalaryPortInflow\n\n\nVh4TipoPortabilidadeSalario_S\n{0,1}\\{0, 1\\}\nLógico: somente saída\n—\n\n\nVh4TipoPortabilidadeSalario_ES\n{0,1}\\{0, 1\\}\nLógico: entrada e saída positivas\n—\n\n\nVh4ValorLiquidoPortabilidadeSalarioSaida\nℝ\\mathbb{R}\nSaída menos entrada; decimal (10, 2)\nNetSalaryPort\n\n\nVh4PossuiPortabilidadeSalarioSaida\n{0,1}\\{0, 1\\}\nLógico: valor líquido de saída positivo\nSalaryPortOutflow\n\n\n\n\n\nPOS_KPI_CLIENTE_PF_MES\nGerar a Linhagem de Features de Indicadores do Cliente Pessoa Física. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nCicloVida\nℤ≥0\\mathbb{Z}_{\\ge 0}\nCiclo de vida do cliente (CICLO_VIDA); inteiro de dois dígitos\nLifeCycleIBGE\n\n\nSegmentoComercial\n{51,53,54}\\{51, 53, 54\\}\nSegmento comercial (COD_SEGMENTO_COMERCIAL); texto de dois caracteres\nCustSegA\n\n\nTempoCoorte\nℤ≥0\\mathbb{Z}_{\\ge 0}\nTempo de coorte (TEMPO_COORTE); inteiro de três dígitos\nCohort\n\n\nMaturidadeDigital\n{1,…,4}\\{1, \\ldots, 4\\}\nMaturidade digital (MATURIDADE_DIGITAL); texto de um caractere\nNoDigitalActivity\n\n\n\n\n\nRFM\nGerar a Linhagem de Features de Recência, Frequência e Valor Monetário. Aggregation windows: snapshot, landmark window, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeqCreditoSaldo\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do saldo de crédito na summary window; decimal (14, 2)\nTotalCreditValue\n\n\nVeqCaptacaoSaldo\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do saldo de captação na summary window; decimal (14, 2)\nTotalInvestValue\n\n\nVeqVolumeTransacoesMensaisTotal\nℝ\\mathbb{R}\nMediana mensal do volume total; decimal (14, 2)\nMonthlyTransactedValue\n\n\nVeqIncidenciaCompra\n{0,1}\\{0, 1\\}\nLógico: movimento em MTB_EFETIVO_MENSAL no mês de referência\nPurchaseIncidence\n\n\nVfpIncidenciaCompraUso\n{0,1}\\{0, 1\\}\nLógico: compra em TRANSACOES no mês de referência\nMobileUseIncidence\n\n\nVeqCreditoIncidencia\n{0,1}\\{0, 1\\}\nLógico: saldo de crédito diferente de zero no mês de referência\nCreditPurchaseIncidence\n\n\nVeqCaptacaoIncidencia\n{0,1}\\{0, 1\\}\nLógico: saldo de captação diferente de zero no mês de referência\nInvestmentIncidence\n\n\nVeqQtdTransacoesMensaisUnica\nℤ≥0\\mathbb{Z}_{\\ge 0}\nNúmero de registros de movimento no mês de referência; inteiro\nMonthlyTransactions\n\n\nVeqRecenciaCompra\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses desde o último movimento; inteiro\nPurchaseRecency\n\n\nVeqCreditoRecencia\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses desde a última incidência de crédito; inteiro\nRecentCreditPurchase\n\n\nVeqCaptacaoRecencia\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses desde a última incidência de captação; inteiro\nRecentInvestments\n\n\nVfpRecenciaCompraUso\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses desde a última compra; inteiro\nRecentMobileUse\n\n\nVeqCreditoQtdReducao\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses consecutivos de redução do saldo de crédito; inteiro\nTerminatedCredits\n\n\nVeqCaptacaoQtdReducao\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses consecutivos de redução do saldo de captação; inteiro\nTerminatedInvestments\n\n\nVeqFreqMensalAcumulada\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses acumulados com movimento; inteiro\nPurchaseFreq\n\n\nVeqFreqMensalAcumuladaRelativa\nℝ≥0\\mathbb{R}_{\\ge 0}\nFração dos meses da série com movimento; decimal (7, 6)\nRelPurchaseFreq\n\n\nVeqFreqMensalAcumuladaCredito\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses acumulados com incidência de crédito\n—\n\n\nVeqFreqMensalAcumuladaCreditoRelativa\nℝ≥0\\mathbb{R}_{\\ge 0}\nFração dos meses com incidência de crédito\n—\n\n\nVeqFreqMensalAcumuladaCaptacao\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses acumulados com incidência de captação\n—\n\n\nVeqFreqMensalAcumuladaCaptacaoRelativa\nℝ≥0\\mathbb{R}_{\\ge 0}\nFração dos meses com incidência de captação\n—\n\n\nVeqFreqMensalAcumuladaCompraUso\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses acumulados com compra\n—\n\n\nVeqFreqMensalAcumuladaCompraUsoRelativa\nℝ≥0\\mathbb{R}_{\\ge 0}\nFração dos meses com compra\n—\n\n\n\n\n\nRISCO_CLIENTE\nGerar a Linhagem de Features de Risco e Limites do Cliente. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVegLimiteCalculado\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal de LIMITE_CALCULADO; decimal (12, 2)\nAdjBankCreditLimit\n\n\nVegLimiteFinal\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal de LIMITE_FINAL; decimal (12, 2)\nBankTotalLimit\n\n\nVegLimiteMaximo\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal de LIMITE_MAXIMO; decimal (12, 2)\nMaxBankLimit\n\n\nVegLimiteCartao\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal de LIMITE_CARTAO; decimal (12, 2)\nBankCardLimit\n\n\nVegClassificacaoRisco\n{1,…,12}\\{1, \\ldots, 12\\}\nClassificação de risco no mês de referência; texto de dois caracteres\nCreditScore\n\n\nVegTotScore\nℝ≥0\\mathbb{R}_{\\ge 0}\nScore total do cliente no mês de referência; decimal (2, 2)\nContCreditScore\n\n\nVegPerfilCliente\n{1001,…,2999}\\{1001, \\ldots, 2999\\}\nCódigo do perfil do cliente; texto de quatro caracteres\nProfProfile\n\n\nVegFuncPublico\n{0,1}\\{0, 1\\}\nLógico: perfil de funcionalismo público ou do Banrisul\nCivilServant\n\n\nVegTemCredito\n{0,1}\\{0, 1\\}\nLógico: IND_TEM_CREDITO == \"S\"; nulo quando o indicador é nulo\nHasCredit\n\n\n\n\n\nSEGMENTO_PGC_BDQ\nGerar a Linhagem de Features de Segmento PGC. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nSegmento\n15 categorias: AFI_Tomador_Superior, AFI_Tomador, AFI_Ambos, AFI_Investidor, AFI_Neutro, PER_Tomador_Superior, PER_Tomador, PER_Ambos, PER_Investidor, PER_Neutro, VAR_Tomador_Superior, VAR_Tomador, VAR_Ambos, VAR_Investidor, VAR_Neutro\nDescrição do segmento PGC com underline no lugar de espaços; texto de até 22 caracteres\nCustSegB\n\n\n\n\n\nSHARE_WALLET\nGerar a Linhagem de Features de Participação na Carteira de Crédito. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nMontante_BAN\nℝ≥0\\mathbb{R}_{\\ge 0}\nSoma dos montantes no Banrisul em todos os grupos\n—\n\n\nMontante_SFN\nℝ≥0\\mathbb{R}_{\\ge 0}\nSoma dos montantes no SFN em todos os grupos\n—\n\n\nShareOfWallet_GERAL\nℝ≥0\\mathbb{R}_{\\ge 0}\nParticipação geral do Banrisul, pela fórmula de detalhes\nWalletShare_Total\n\n\nQtdOperacoesSFN\nℤ≥0\\mathbb{Z}_{\\ge 0}\nQuantidade de operações no SFN; inteiro de quatro dígitos\n—\n\n\nQtdInstituicoesSFN\nℤ≥0\\mathbb{Z}_{\\ge 0}\nQuantidade de instituições financeiras no SFN; inteiro de quatro dígitos\n—\n\n\nQtdInstituicoesOUTRAS\nℤ≥0\\mathbb{Z}_{\\ge 0}\nmax(QtdInstituicoesSFN−1,0)\\max(\\mathrm{QtdInstituicoesSFN} - 1, 0); inteiro de quatro dígitos\n—\n\n\n\n\n\nSLD_CONTA_CORR_POUP\nGerar a Linhagem de Features de Saldos em Conta Corrente e Poupança. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeqSaldoVeqSaldoContaCorrente\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da soma dos saldos em depósito à vista; decimal (10, 2)\n—\n\n\nVeqSaldoVeqSaldoPoupanca\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da soma dos saldos em poupança; decimal (10, 2)\n—\n\n\n\n\n\nTOMADOR_CREDITO\nGerar a Linhagem de Features de Crédito Tomado. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVelCreditoTomadoSFN_Ori\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do crédito tomado no SFN, sem imputação; decimal (12, 2)\nTotalNatSysCredit\n\n\nCreditoTomadoSFN\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do crédito no SFN, com imputação pelo valor do Banrisul; decimal (12, 2)\nNationalCredit\n\n\nVekCreditoTomadoBanrisul_Ori\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do crédito tomado no Banrisul, sem imputação; decimal (12, 2)\nTotalUnpaidCredit\n\n\nCreditoTomadoBanrisul\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do crédito no Banrisul, com zero para meses ausentes; decimal (12, 2)\nTotalBankCredit\n\n\nRazaoCreditoTomado\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da razão Banrisul sobre SFN, limitada a 1; decimal (7, 6)\nCreditRatio\n\n\n\n\n\nUSO_DIGITAL\nGerar a Linhagem de Features de Uso de Canais Digitais. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVfpQtdDigitalFinanceiro\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMediana mensal da quantidade de transações financeiras; inteiro de quatro dígitos\nMobileTransactions\n\n\nVfpQtdDigitalConsulta\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMediana mensal da quantidade de consultas; inteiro de quatro dígitos\nMobileInteractions",
+    "text": "6.2 Aggregation windows\nCada feature resume o histórico mensal de um cliente sobre uma aggregation window. Seja xc,tx_{c,t} o valor mensal de uma medida para o cliente cc no mês tt, e ff o mês de referência das features. A Predictive Factory usa três tipos de janela, seguindo Brito et al. (2024):\n\n\n\nTabela 6.2: Tipos de aggregation window\n\n\n\n\n\n\n\n\n\n\nJanela\nDefinição\nUso típico\n\n\n\n\nSnapshot\nxc=xc,⌈f⌉x_c = x_{c,\\lceil f \\rceil}: valor no último dia do mês de referência\nAtributos cadastrais, saldos e situação no mês\n\n\nSummary window\nxc=g(xc,f⊕(−(S−1)),…,xc,f)x_c = g\\left(x_{c,f \\oplus (-(S-1))}, \\ldots, x_{c,f}\\right), com gg mediana, média, mínimo, máximo ou desvio padrão\nComportamento recente, robusto a meses atípicos\n\n\nLandmark window\nxc=h({t∈[f⊕(−(L−1)),f]:xc,t&gt;0})x_c = h\\left(\\{t \\in [f \\oplus (-(L-1)), f] : x_{c,t} &gt; 0\\}\\right), com hh recência ou frequência\nRecência, frequência e eventos raros (RFM)\n\n\n\n\n\n\nA mediana dos últimos seis meses, adotada no artigo de referência para as variáveis contínuas, é o caso g=medianag = \\operatorname{mediana} e S=6S = 6. A landmark window de 36 meses permite medir recência e frequência de eventos pouco frequentes, como portabilidades e liquidações antecipadas.\n\n6.2.1 Catálogo de features\nAs tabelas a seguir listam as features de cada lineage, com o domínio e a descrição. O domínio vem das restrições CHECK da tabela ML_FEATURE_STORE no Oracle; quando não há restrição, é o conjunto numérico do tipo da coluna. Para o conjunto de clientes válidos 𝒞f\\mathcal{C}_f na data ff, a notação x∈Dx \\in D significa ∀c∈𝒞f,xc∈D\\forall c \\in \\mathcal{C}_f,\\ x_c \\in D; por exemplo, para o sexo do cadastro, ∀c∈𝒞f,𝚂𝚎𝚡𝚘c∈{𝙵,𝙼}\\forall c \\in \\mathcal{C}_f,\\ \\texttt{Sexo}_c \\in \\{\\texttt{F}, \\texttt{M}\\}. A coluna “Nome no estudo” indica o nome da feature no estudo de Brito et al. (2026), quando ela foi usada.\n\n\n\n\nTabela 6.3: Lineages, aggregation windows e número de features (88 features; 69 com nome no estudo)\n\n\n\n\n\n\n\n\n\n\nLineage\nAggregation windows\nFeatures\n\n\n\n\nBHL_MARGEM_CONTRIBUICAO\nsnapshot, summary window\n4\n\n\nCARTAO_CREDITO\nsnapshot\n2\n\n\nCARTEIRA_CLIENTE_META\nsnapshot\n1\n\n\nCLIENTE\nsnapshot\n2\n\n\nCOMPOSICAO_DIVIDA\nsnapshot, summary window\n1\n\n\nCREDITO_LIQUIDACAO\nsnapshot\n1\n\n\nDEBITO_AUTOMATICO\nsnapshot\n2\n\n\nFONTE_RENDA\nsnapshot\n2\n\n\nHISTORICO_AGENCIA\nsnapshot\n3\n\n\nHISTORICO_CLIENTE\nsnapshot\n3\n\n\nLIMITE_CLI_MES\nsnapshot, summary window\n1\n\n\nPERFIL_RISCO\nsnapshot\n1\n\n\nPORTABILIDADE_CREDITO\nsnapshot, summary window\n7\n\n\nPORTABILIDADE_SALARIO\nsnapshot, summary window\n7\n\n\nPOS_KPI_CLIENTE_PF_MES\nsnapshot\n4\n\n\nRFM\nsnapshot, landmark window, summary window\n22\n\n\nRISCO_CLIENTE\nsnapshot, summary window\n9\n\n\nSEGMENTO_PGC_BDQ\nsnapshot\n1\n\n\nSHARE_WALLET\nsnapshot\n6\n\n\nSLD_CONTA_CORR_POUP\nsnapshot, summary window\n2\n\n\nTOMADOR_CREDITO\nsnapshot, summary window\n5\n\n\nUSO_DIGITAL\nsnapshot, summary window\n2\n\n\n\n\n\n\n\n\nBHL_MARGEM_CONTRIBUICAO\nGerar a Linhagem de Features de Margem de Contribuição. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVerQtdProdutos\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMediana mensal do número de produtos BACEN distintos (COD_PRODUTO_BACEN); inteiro\nDistinctProducts\n\n\nVerTotalMensalVlrEfetivo\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da soma de VLR_EFETIVO; decimal (12, 2)\nEffectiveMonthlyTransact\n\n\nVerSdMensalVlrMc\nℝ≥0\\mathbb{R}_{\\ge 0}\nDesvio padrão amostral da soma mensal de VLR_MC; decimal (12, 4)\n—\n\n\nVerTotalMensalVlrMc\nℝ\\mathbb{R}\nMediana mensal da soma de VLR_MC; decimal (12, 2)\nTotalContributionMargin\n\n\n\n\n\nCARTAO_CREDITO\nGerar a Linhagem de Features de Cartão de Crédito. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeqTemCartaoCredito\n{0,1}\\{0, 1\\}\nLógico: cliente com saldo em conta do grupo de gestão 105\nHasCreditCard\n\n\nVeqUsaCartaoCredito\n{0,1}\\{0, 1\\}\nLógico: cliente com valor positivo no subgrupo 30107\nUsedCreditCard\n\n\n\n\n\nCARTEIRA_CLIENTE_META\nGerar a Linhagem de Features de Carteira de Clientes. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVe2FunciBanrisul\n{0,1}\\{0, 1\\}\nLógico: TRUE quando há funcionário vinculado (COD_FUNCIONARIO não nulo)\nDedicatedAccMgr\n\n\n\n\n\nCLIENTE\nGerar a Linhagem de Features de Dados Cadastrais do Cliente. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nSexo\n{𝙵,𝙼}\\{\\texttt{F}, \\texttt{M}\\}\nSexo cadastral (SEXO); texto de um caractere\n—\n\n\nIdade\n{0,…,140}\\{0, \\ldots, 140\\}\nIdade em anos completos no fim do mês de referência; inteiro\n—\n\n\n\n\n\nCOMPOSICAO_DIVIDA\nGerar a Linhagem de Features de Composição de Dívida. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeqPossuiComposicaoDivida\n{0,1}\\{0, 1\\}\nLógico: TRUE para clientes com conta de composição de dívida na janela\nDebtRenegotiation\n\n\n\n\n\nCREDITO_LIQUIDACAO\nGerar a Linhagem de Features de Crédito em Liquidação. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVekPossuiCreditoLiquidacao\n{0,1}\\{0, 1\\}\nLógico: TRUE para clientes com operação em crédito em liquidação\nOverdueCredit\n\n\n\n\n\nDEBITO_AUTOMATICO\nGerar a Linhagem de Features de Débito Automático. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVewQtdDebitoAutomatico\nℤ≥0\\mathbb{Z}_{\\ge 0}\nNúmero de registros de contas de débito automático no mês; inteiro de dois dígitos\nDirectDebitsCount\n\n\nVeqDebitoAutomatico\n{0,1}\\{0, 1\\}\nLógico: TRUE para clientes com débito automático\nAutoDebitUsage\n\n\n\n\n\nFONTE_RENDA\nGerar a Linhagem de Features de Fonte de Renda. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVe6ValorRendimento\nℝ\\mathbb{R}\nSoma de VALOR_RENDIMENTO no mês; decimal (12, 2)\nTotalIncome\n\n\nVe6ValorFolhaPgto\nℝ≥0\\mathbb{R}_{\\ge 0}\nSoma de VALOR_FOLHA_PGTO no mês; decimal (12, 2)\nPaycheckVal\n\n\n\n\n\nHISTORICO_AGENCIA\nGerar a Linhagem de Features de Agência do Cliente. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVf4Sureg\n16 categorias: NAO_IDENTIFICADA, DIRECAO_GERAL, SUREG_SUL, SUREG_SERRA, SUREG_CENTRO, SUREG_FRONTEIRA, SUREG_NOROESTE, SUREG_ALTO_URUGUAI, SUREG_LESTE, SUREG_GESTAO_DG, SUREG_PORTO_ALEGRE, SUREG_OUTROS_ESTADOS, AGENCIA_DIGITAL, SUREG_POA_CENTRO_SUL, COM_CORPORATIVO, SUREG_SEDE\nNome da superintendência regional (NOME_SUREG), com _ no lugar dos espaços; texto de até 60 caracteres\nBranchRegion\n\n\nVf4Categoria\n6 categorias: A, B, C, D, E, F\nCategoria da agência (CATEGORIA); texto de um caractere\nBranchCategory\n\n\nAgenciaDigital\n{0,1}\\{0, 1\\}\nLógico: TRUE quando COD_AGENCIA == 1800\n—\n\n\n\n\n\nHISTORICO_CLIENTE\nGerar a Linhagem de Features de Histórico Cadastral do Cliente. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nEstadoCivil\n{1,…,7}\\{1, \\ldots, 7\\}\nEstado civil (ESTADO_CIVIL); texto de um caractere\nSingle\n\n\nNivelEscolaridade\n{1,…,29}\\{1, \\ldots, 29\\}\nNível de escolaridade (COD_NIVEL_ESCOLARIDADE); texto de dois caracteres\nElemSchool\n\n\nTipoCliente\n{𝙶𝙲,𝙾𝙽,𝙿𝙻,𝙾𝚄}\\{\\texttt{GC}, \\texttt{ON}, \\texttt{PL}, \\texttt{OU}\\}\nTipo de cliente (TIPO_CLIENTE); texto de dois caracteres\nCustSegC\n\n\n\n\n\nLIMITE_CLI_MES\nGerar a Linhagem de Features de Limite de Conta. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVepLimiteConta\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da soma de LIMITE_CONTA positivo; decimal (12, 2)\nBankOverdraftLimit\n\n\n\n\n\nPERFIL_RISCO\nGerar a Linhagem de Features de Perfil de Risco. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeiIndFolhaBcoAtu\n{0,1}\\{0, 1\\}\nLógico: TRUE quando o cliente recebe folha de pagamento no banco\nSalaryWithBank\n\n\n\n\n\nPORTABILIDADE_CREDITO\nGerar a Linhagem de Features de Portabilidade de Crédito. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVh5ValorPortabilidadeCreditoEntrada\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do valor de portabilidade de entrada; decimal (16, 2)\nInflowCreditPort\n\n\nVh5ValorPortabilidadeCreditoSaida\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do valor de portabilidade de saída; decimal (16, 2)\nOutflowCreditPort\n\n\nVh5TipoPortabilidadeCredito_E\n{0,1}\\{0, 1\\}\nLógico: somente entrada (entrada positiva e saída zero)\nCreditPortInflow\n\n\nVh5TipoPortabilidadeCredito_S\n{0,1}\\{0, 1\\}\nLógico: somente saída (entrada zero e saída positiva)\nMonthCreditPort\n\n\nVh5TipoPortabilidadeCredito_ES\n{0,1}\\{0, 1\\}\nLógico: entrada e saída iguais a zero\nAnyCreditPort\n\n\nVh5ValorLiquidoPortabilidadeCreditoSaida\nℝ\\mathbb{R}\nSaída menos entrada; decimal (10, 2)\nNetCreditPort\n\n\nVh5PossuiPortabilidadeCreditoSaida\n{0,1}\\{0, 1\\}\nLógico: valor líquido de saída positivo\nPrevCreditPort\n\n\n\n\n\nPORTABILIDADE_SALARIO\nGerar a Linhagem de Features de Portabilidade de Salário. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVh4ValorPortabilidadeSalarioEntrada\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do valor de entrada; decimal (10, 2)\nInflowSalaryPort\n\n\nVh4ValorPortabilidadeSalarioSaida\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do valor de saída; decimal (10, 2)\nOutflowSalaryPort\n\n\nVh4TipoPortabilidadeSalario_E\n{0,1}\\{0, 1\\}\nLógico: somente entrada\nSalaryPortInflow\n\n\nVh4TipoPortabilidadeSalario_S\n{0,1}\\{0, 1\\}\nLógico: somente saída\n—\n\n\nVh4TipoPortabilidadeSalario_ES\n{0,1}\\{0, 1\\}\nLógico: entrada e saída positivas\n—\n\n\nVh4ValorLiquidoPortabilidadeSalarioSaida\nℝ\\mathbb{R}\nSaída menos entrada; decimal (10, 2)\nNetSalaryPort\n\n\nVh4PossuiPortabilidadeSalarioSaida\n{0,1}\\{0, 1\\}\nLógico: valor líquido de saída positivo\nSalaryPortOutflow\n\n\n\n\n\nPOS_KPI_CLIENTE_PF_MES\nGerar a Linhagem de Features de Indicadores do Cliente Pessoa Física. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nCicloVida\nℤ≥0\\mathbb{Z}_{\\ge 0}\nCiclo de vida do cliente (CICLO_VIDA); inteiro de dois dígitos\nLifeCycleIBGE\n\n\nSegmentoComercial\n{51,53,54}\\{51, 53, 54\\}\nSegmento comercial (COD_SEGMENTO_COMERCIAL); texto de dois caracteres\nCustSegA\n\n\nTempoCoorte\nℤ≥0\\mathbb{Z}_{\\ge 0}\nTempo de coorte (TEMPO_COORTE); inteiro de três dígitos\nCohort\n\n\nMaturidadeDigital\n{1,…,4}\\{1, \\ldots, 4\\}\nMaturidade digital (MATURIDADE_DIGITAL); texto de um caractere\nNoDigitalActivity\n\n\n\n\n\nRFM\nGerar a Linhagem de Features de Recência, Frequência e Valor Monetário. Aggregation windows: snapshot, landmark window, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeqCreditoSaldo\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do saldo de crédito na summary window; decimal (14, 2)\nTotalCreditValue\n\n\nVeqCaptacaoSaldo\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do saldo de captação na summary window; decimal (14, 2)\nTotalInvestValue\n\n\nVeqVolumeTransacoesMensaisTotal\nℝ\\mathbb{R}\nMediana mensal do volume total; decimal (14, 2)\nMonthlyTransactedValue\n\n\nVeqIncidenciaCompra\n{0,1}\\{0, 1\\}\nLógico: movimento em MTB_EFETIVO_MENSAL no mês de referência\nPurchaseIncidence\n\n\nVfpIncidenciaCompraUso\n{0,1}\\{0, 1\\}\nLógico: compra em TRANSACOES no mês de referência\nMobileUseIncidence\n\n\nVeqCreditoIncidencia\n{0,1}\\{0, 1\\}\nLógico: saldo de crédito diferente de zero no mês de referência\nCreditPurchaseIncidence\n\n\nVeqCaptacaoIncidencia\n{0,1}\\{0, 1\\}\nLógico: saldo de captação diferente de zero no mês de referência\nInvestmentIncidence\n\n\nVeqQtdTransacoesMensaisUnica\nℤ≥0\\mathbb{Z}_{\\ge 0}\nNúmero de registros de movimento no mês de referência; inteiro\nMonthlyTransactions\n\n\nVeqRecenciaCompra\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses desde o último movimento; inteiro\nPurchaseRecency\n\n\nVeqCreditoRecencia\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses desde a última incidência de crédito; inteiro\nRecentCreditPurchase\n\n\nVeqCaptacaoRecencia\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses desde a última incidência de captação; inteiro\nRecentInvestments\n\n\nVfpRecenciaCompraUso\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses desde a última compra; inteiro\nRecentMobileUse\n\n\nVeqCreditoQtdReducao\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses consecutivos de redução do saldo de crédito; inteiro\nTerminatedCredits\n\n\nVeqCaptacaoQtdReducao\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses consecutivos de redução do saldo de captação; inteiro\nTerminatedInvestments\n\n\nVeqFreqMensalAcumulada\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses acumulados com movimento; inteiro\nPurchaseFreq\n\n\nVeqFreqMensalAcumuladaRelativa\nℝ≥0\\mathbb{R}_{\\ge 0}\nFração dos meses da série com movimento; decimal (7, 6)\nRelPurchaseFreq\n\n\nVeqFreqMensalAcumuladaCredito\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses acumulados com incidência de crédito\n—\n\n\nVeqFreqMensalAcumuladaCreditoRelativa\nℝ≥0\\mathbb{R}_{\\ge 0}\nFração dos meses com incidência de crédito\n—\n\n\nVeqFreqMensalAcumuladaCaptacao\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses acumulados com incidência de captação\n—\n\n\nVeqFreqMensalAcumuladaCaptacaoRelativa\nℝ≥0\\mathbb{R}_{\\ge 0}\nFração dos meses com incidência de captação\n—\n\n\nVeqFreqMensalAcumuladaCompraUso\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMeses acumulados com compra\n—\n\n\nVeqFreqMensalAcumuladaCompraUsoRelativa\nℝ≥0\\mathbb{R}_{\\ge 0}\nFração dos meses com compra\n—\n\n\n\n\n\nRISCO_CLIENTE\nGerar a Linhagem de Features de Risco e Limites do Cliente. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVegLimiteCalculado\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal de LIMITE_CALCULADO; decimal (12, 2)\nAdjBankCreditLimit\n\n\nVegLimiteFinal\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal de LIMITE_FINAL; decimal (12, 2)\nBankTotalLimit\n\n\nVegLimiteMaximo\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal de LIMITE_MAXIMO; decimal (12, 2)\nMaxBankLimit\n\n\nVegLimiteCartao\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal de LIMITE_CARTAO; decimal (12, 2)\nBankCardLimit\n\n\nVegClassificacaoRisco\n{1,…,12}\\{1, \\ldots, 12\\}\nClassificação de risco no mês de referência; texto de dois caracteres\nCreditScore\n\n\nVegTotScore\nℝ≥0\\mathbb{R}_{\\ge 0}\nScore total do cliente no mês de referência; decimal (2, 2)\nContCreditScore\n\n\nVegPerfilCliente\ncódigos de texto de 1001 a 2999\nCódigo do perfil do cliente; texto de quatro caracteres\nProfProfile\n\n\nVegFuncPublico\n{0,1}\\{0, 1\\}\nLógico: perfil de funcionalismo público ou do Banrisul\nCivilServant\n\n\nVegTemCredito\n{0,1}\\{0, 1\\}\nLógico: IND_TEM_CREDITO == \"S\"; nulo quando o indicador é nulo\nHasCredit\n\n\n\n\n\nSEGMENTO_PGC_BDQ\nGerar a Linhagem de Features de Segmento PGC. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nSegmento\n15 categorias: AFI_Tomador_Superior, AFI_Tomador, AFI_Ambos, AFI_Investidor, AFI_Neutro, PER_Tomador_Superior, PER_Tomador, PER_Ambos, PER_Investidor, PER_Neutro, VAR_Tomador_Superior, VAR_Tomador, VAR_Ambos, VAR_Investidor, VAR_Neutro\nDescrição do segmento PGC com underline no lugar de espaços; texto de até 22 caracteres\nCustSegB\n\n\n\n\n\nSHARE_WALLET\nGerar a Linhagem de Features de Participação na Carteira de Crédito. Aggregation windows: snapshot.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nMontante_BAN\nℝ≥0\\mathbb{R}_{\\ge 0}\nSoma dos montantes no Banrisul em todos os grupos\n—\n\n\nMontante_SFN\nℝ≥0\\mathbb{R}_{\\ge 0}\nSoma dos montantes no SFN em todos os grupos\n—\n\n\nShareOfWallet_GERAL\nℝ≥0\\mathbb{R}_{\\ge 0}\nParticipação geral do Banrisul, pela fórmula de detalhes\nWalletShare_Total\n\n\nQtdOperacoesSFN\nℤ≥0\\mathbb{Z}_{\\ge 0}\nQuantidade de operações no SFN; inteiro de quatro dígitos\n—\n\n\nQtdInstituicoesSFN\nℤ≥0\\mathbb{Z}_{\\ge 0}\nQuantidade de instituições financeiras no SFN; inteiro de quatro dígitos\n—\n\n\nQtdInstituicoesOUTRAS\nℤ≥0\\mathbb{Z}_{\\ge 0}\nmax(QtdInstituicoesSFN−1,0)\\max(\\mathrm{QtdInstituicoesSFN} - 1, 0); inteiro de quatro dígitos\n—\n\n\n\n\n\nSLD_CONTA_CORR_POUP\nGerar a Linhagem de Features de Saldos em Conta Corrente e Poupança. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVeqSaldoVeqSaldoContaCorrente\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da soma dos saldos em depósito à vista; decimal (10, 2)\n—\n\n\nVeqSaldoVeqSaldoPoupanca\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da soma dos saldos em poupança; decimal (10, 2)\n—\n\n\n\n\n\nTOMADOR_CREDITO\nGerar a Linhagem de Features de Crédito Tomado. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVelCreditoTomadoSFN_Ori\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do crédito tomado no SFN, sem imputação; decimal (12, 2)\nTotalNatSysCredit\n\n\nCreditoTomadoSFN\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do crédito no SFN, com imputação pelo valor do Banrisul; decimal (12, 2)\nNationalCredit\n\n\nVekCreditoTomadoBanrisul_Ori\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do crédito tomado no Banrisul, sem imputação; decimal (12, 2)\nTotalUnpaidCredit\n\n\nCreditoTomadoBanrisul\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal do crédito no Banrisul, com zero para meses ausentes; decimal (12, 2)\nTotalBankCredit\n\n\nRazaoCreditoTomado\nℝ≥0\\mathbb{R}_{\\ge 0}\nMediana mensal da razão Banrisul sobre SFN, limitada a 1; decimal (7, 6)\nCreditRatio\n\n\n\n\n\nUSO_DIGITAL\nGerar a Linhagem de Features de Uso de Canais Digitais. Aggregation windows: snapshot, summary window.\n\n\n\n\n\n\n\n\n\nFeature\nDomínio\nDescrição\nNome no estudo\n\n\n\n\nVfpQtdDigitalFinanceiro\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMediana mensal da quantidade de transações financeiras; inteiro de quatro dígitos\nMobileTransactions\n\n\nVfpQtdDigitalConsulta\nℤ≥0\\mathbb{Z}_{\\ge 0}\nMediana mensal da quantidade de consultas; inteiro de quatro dígitos\nMobileInteractions",
     "crumbs": [
       "Implementação",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Features</span>"
@@ -837,11 +837,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/SetOptions.html#estrutura-da-função",
+    "href": "referencia/funcoes/SetOptions.html#estrutura-da-função",
+    "title": "SetOptions",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "SetOptions"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/SetOptions.html#funções-chamadas",
+    "href": "referencia/funcoes/SetOptions.html#funções-chamadas",
+    "title": "SetOptions",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "SetOptions"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/SetOptions.html#ciclo-de-vida",
     "href": "referencia/funcoes/SetOptions.html#ciclo-de-vida",
     "title": "SetOptions",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental. Substitui DefineOptions() e o pacote options.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado. Substitui DefineOptions() e o pacote options.",
     "crumbs": [
       "Referência das funções",
       "SetOptions"
@@ -907,7 +929,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/SetOptions.html#referências",
     "title": "SetOptions",
     "section": "Referências",
-    "text": "Referências\nYAML Language Development Team. YAML Ain’t Markup Language, versão 1.2.2. https://yaml.org/spec/1.2.2/\nIETF. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format. https://www.rfc-editor.org/rfc/rfc8259\nDuckDB. JSON Type. https://duckdb.org/docs/data/json/json_type\n\nGerado a partir de SetOptions.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nYAML Language Development Team. YAML Ain’t Markup Language, versão 1.2.2. https://yaml.org/spec/1.2.2/\nIETF. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format. https://www.rfc-editor.org/rfc/rfc8259\nDuckDB. JSON Type. https://duckdb.org/docs/data/json/json_type\n\nGerado a partir de SetOptions.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "SetOptions"
@@ -969,11 +991,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GetOption.html#estrutura-da-função",
+    "href": "referencia/funcoes/GetOption.html#estrutura-da-função",
+    "title": "GetOption",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GetOption"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GetOption.html#funções-chamadas",
+    "href": "referencia/funcoes/GetOption.html#funções-chamadas",
+    "title": "GetOption",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GetOption"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GetOption.html#ciclo-de-vida",
     "href": "referencia/funcoes/GetOption.html#ciclo-de-vida",
     "title": "GetOption",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GetOption"
@@ -1028,7 +1072,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GetOption.html#referências",
     "title": "GetOption",
     "section": "Referências",
-    "text": "Referências\nOoms, J. (2014). The jsonlite Package: A Practical and Consistent Mapping Between JSON Data and R Objects. arXiv:1403.2805. https://arxiv.org/abs/1403.2805\nDuckDB. JSON Type. https://duckdb.org/docs/data/json/json_type\n\nGerado a partir de GetOption.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOoms, J. (2014). The jsonlite Package: A Practical and Consistent Mapping Between JSON Data and R Objects. arXiv:1403.2805. https://arxiv.org/abs/1403.2805\nDuckDB. JSON Type. https://duckdb.org/docs/data/json/json_type\n\nGerado a partir de GetOption.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GetOption"
@@ -1090,11 +1134,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/SetOption.html#estrutura-da-função",
+    "href": "referencia/funcoes/SetOption.html#estrutura-da-função",
+    "title": "SetOption",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "SetOption"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/SetOption.html#funções-chamadas",
+    "href": "referencia/funcoes/SetOption.html#funções-chamadas",
+    "title": "SetOption",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "SetOption"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/SetOption.html#ciclo-de-vida",
     "href": "referencia/funcoes/SetOption.html#ciclo-de-vida",
     "title": "SetOption",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "SetOption"
@@ -1160,7 +1226,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/SetOption.html#referências",
     "title": "SetOption",
     "section": "Referências",
-    "text": "Referências\nDuckDB. INSERT Statement: INSERT OR REPLACE. https://duckdb.org/docs/sql/statements/insert\n\nGerado a partir de SetOption.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB. INSERT Statement: INSERT OR REPLACE. https://duckdb.org/docs/sql/statements/insert\n\nGerado a partir de SetOption.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "SetOption"
@@ -1222,11 +1288,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/RunPipeline.html#estrutura-da-função",
+    "href": "referencia/funcoes/RunPipeline.html#estrutura-da-função",
+    "title": "RunPipeline",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "RunPipeline"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/RunPipeline.html#funções-chamadas",
+    "href": "referencia/funcoes/RunPipeline.html#funções-chamadas",
+    "title": "RunPipeline",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "RunPipeline"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/RunPipeline.html#ciclo-de-vida",
     "href": "referencia/funcoes/RunPipeline.html#ciclo-de-vida",
     "title": "RunPipeline",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (etapas de identificadores e deploy após o tar_make()), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (etapas de identificadores e deploy após o tar_make()), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "RunPipeline"
@@ -1354,11 +1442,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/CheckPredictiveModelExists.html#estrutura-da-função",
+    "href": "referencia/funcoes/CheckPredictiveModelExists.html#estrutura-da-função",
+    "title": "CheckPredictiveModelExists",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "CheckPredictiveModelExists"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/CheckPredictiveModelExists.html#funções-chamadas",
+    "href": "referencia/funcoes/CheckPredictiveModelExists.html#funções-chamadas",
+    "title": "CheckPredictiveModelExists",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "CheckPredictiveModelExists"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/CheckPredictiveModelExists.html#ciclo-de-vida",
     "href": "referencia/funcoes/CheckPredictiveModelExists.html#ciclo-de-vida",
     "title": "CheckPredictiveModelExists",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "CheckPredictiveModelExists"
@@ -1424,7 +1534,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CheckPredictiveModelExists.html#referências",
     "title": "CheckPredictiveModelExists",
     "section": "Referências",
-    "text": "Referências\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de CheckPredictiveModelExists.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de CheckPredictiveModelExists.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CheckPredictiveModelExists"
@@ -1486,11 +1596,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/ConfigurePredictiveModelRun.html#estrutura-da-função",
+    "href": "referencia/funcoes/ConfigurePredictiveModelRun.html#estrutura-da-função",
+    "title": "ConfigurePredictiveModelRun",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "ConfigurePredictiveModelRun"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ConfigurePredictiveModelRun.html#funções-chamadas",
+    "href": "referencia/funcoes/ConfigurePredictiveModelRun.html#funções-chamadas",
+    "title": "ConfigurePredictiveModelRun",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "ConfigurePredictiveModelRun"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/ConfigurePredictiveModelRun.html#ciclo-de-vida",
     "href": "referencia/funcoes/ConfigurePredictiveModelRun.html#ciclo-de-vida",
     "title": "ConfigurePredictiveModelRun",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "ConfigurePredictiveModelRun"
@@ -1607,11 +1739,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/LoadPredictiveModelRunConfig.html#estrutura-da-função",
+    "href": "referencia/funcoes/LoadPredictiveModelRunConfig.html#estrutura-da-função",
+    "title": "LoadPredictiveModelRunConfig",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "LoadPredictiveModelRunConfig"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/LoadPredictiveModelRunConfig.html#funções-chamadas",
+    "href": "referencia/funcoes/LoadPredictiveModelRunConfig.html#funções-chamadas",
+    "title": "LoadPredictiveModelRunConfig",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "LoadPredictiveModelRunConfig"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/LoadPredictiveModelRunConfig.html#ciclo-de-vida",
     "href": "referencia/funcoes/LoadPredictiveModelRunConfig.html#ciclo-de-vida",
     "title": "LoadPredictiveModelRunConfig",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "LoadPredictiveModelRunConfig"
@@ -1677,7 +1831,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LoadPredictiveModelRunConfig.html#referências",
     "title": "LoadPredictiveModelRunConfig",
     "section": "Referências",
-    "text": "Referências\nYAML Ain’t Markup Language, versão 1.2. https://yaml.org/spec/1.2.2/\nyaml: Methods to Convert R Data to YAML and Back. https://cran.r-project.org/package=yaml\n\nGerado a partir de LoadPredictiveModelRunConfig.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nYAML Ain’t Markup Language, versão 1.2. https://yaml.org/spec/1.2.2/\nyaml: Methods to Convert R Data to YAML and Back. https://cran.r-project.org/package=yaml\n\nGerado a partir de LoadPredictiveModelRunConfig.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LoadPredictiveModelRunConfig"
@@ -1739,11 +1893,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/ShowStartupBanner.html#estrutura-da-função",
+    "href": "referencia/funcoes/ShowStartupBanner.html#estrutura-da-função",
+    "title": "ShowStartupBanner",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "ShowStartupBanner"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ShowStartupBanner.html#funções-chamadas",
+    "href": "referencia/funcoes/ShowStartupBanner.html#funções-chamadas",
+    "title": "ShowStartupBanner",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "ShowStartupBanner"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/ShowStartupBanner.html#ciclo-de-vida",
     "href": "referencia/funcoes/ShowStartupBanner.html#ciclo-de-vida",
     "title": "ShowStartupBanner",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "ShowStartupBanner"
@@ -1809,7 +1985,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ShowStartupBanner.html#referências",
     "title": "ShowStartupBanner",
     "section": "Referências",
-    "text": "Referências\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de ShowStartupBanner.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de ShowStartupBanner.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ShowStartupBanner"
@@ -1860,11 +2036,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/CreateCrewControllerGroup.html#estrutura-da-função",
+    "href": "referencia/funcoes/CreateCrewControllerGroup.html#estrutura-da-função",
+    "title": "CreateCrewControllerGroup",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "CreateCrewControllerGroup"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/CreateCrewControllerGroup.html#funções-chamadas",
+    "href": "referencia/funcoes/CreateCrewControllerGroup.html#funções-chamadas",
+    "title": "CreateCrewControllerGroup",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "CreateCrewControllerGroup"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/CreateCrewControllerGroup.html#ciclo-de-vida",
     "href": "referencia/funcoes/CreateCrewControllerGroup.html#ciclo-de-vida",
     "title": "CreateCrewControllerGroup",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "CreateCrewControllerGroup"
@@ -1919,7 +2117,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CreateCrewControllerGroup.html#referências",
     "title": "CreateCrewControllerGroup",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. crew: A Distributed Worker Launcher Framework. https://wlandau.github.io/crew/\nThe targets R Package User Manual: Distributed computing. https://books.ropensci.org/targets/crew.html\n\nGerado a partir de CreateCrewControllerGroup.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. crew: A Distributed Worker Launcher Framework. https://wlandau.github.io/crew/\nThe targets R Package User Manual: Distributed computing. https://books.ropensci.org/targets/crew.html\n\nGerado a partir de CreateCrewControllerGroup.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CreateCrewControllerGroup"
@@ -1970,11 +2168,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BuildPipeline.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildPipeline.html#estrutura-da-função",
+    "title": "BuildPipeline",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipeline"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildPipeline.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildPipeline.html#funções-chamadas",
+    "title": "BuildPipeline",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipeline"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BuildPipeline.html#ciclo-de-vida",
     "href": "referencia/funcoes/BuildPipeline.html#ciclo-de-vida",
     "title": "BuildPipeline",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BuildPipeline"
@@ -2040,7 +2260,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipeline.html#referências",
     "title": "BuildPipeline",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\ntarchetypes: Target hooks. https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html\n\nGerado a partir de BuildPipeline.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\ntarchetypes: Target hooks. https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html\n\nGerado a partir de BuildPipeline.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipeline"
@@ -2102,11 +2322,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/ShowPipelineBuildMessage.html#estrutura-da-função",
+    "href": "referencia/funcoes/ShowPipelineBuildMessage.html#estrutura-da-função",
+    "title": "ShowPipelineBuildMessage",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "ShowPipelineBuildMessage"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ShowPipelineBuildMessage.html#funções-chamadas",
+    "href": "referencia/funcoes/ShowPipelineBuildMessage.html#funções-chamadas",
+    "title": "ShowPipelineBuildMessage",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "ShowPipelineBuildMessage"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/ShowPipelineBuildMessage.html#ciclo-de-vida",
     "href": "referencia/funcoes/ShowPipelineBuildMessage.html#ciclo-de-vida",
     "title": "ShowPipelineBuildMessage",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "ShowPipelineBuildMessage"
@@ -2234,11 +2476,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BuildPipelineBegin.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildPipelineBegin.html#funções-chamadas",
+    "title": "BuildPipelineBegin",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelineBegin"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BuildPipelineBegin.html#ciclo-de-vida",
     "href": "referencia/funcoes/BuildPipelineBegin.html#ciclo-de-vida",
     "title": "BuildPipelineBegin",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (node tablesInitialized), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (node tablesInitialized), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineBegin"
@@ -2250,6 +2503,17 @@ window.__pfSearchData = [
     "title": "BuildPipelineBegin",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nescreve no console a etapa de progresso do pipeline (ShowPipelineBuildMessage());\nna execução do target: executa o comando de sistema lscpu.",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelineBegin"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildPipelineBegin.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildPipelineBegin.html#estrutura-da-função",
+    "title": "BuildPipelineBegin",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineBegin"
@@ -2366,11 +2630,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BuildPipelineHistoricalData.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildPipelineHistoricalData.html#funções-chamadas",
+    "title": "BuildPipelineHistoricalData",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelineHistoricalData"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BuildPipelineHistoricalData.html#ciclo-de-vida",
     "href": "referencia/funcoes/BuildPipelineHistoricalData.html#ciclo-de-vida",
     "title": "BuildPipelineHistoricalData",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (reaproveitamento por featureGenerationProcessed em substituição a tar_skip(), carga da feature store no DuckDB), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (reaproveitamento por featureGenerationProcessed em substituição a tar_skip(), carga da feature store no DuckDB), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineHistoricalData"
@@ -2382,6 +2657,17 @@ window.__pfSearchData = [
     "title": "BuildPipelineHistoricalData",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nescreve no console a etapa de progresso por meio de ShowPipelineBuildMessage();\ndepende dos objetos globais de datas e janelas publicados por LoadPredictiveModelRunConfig() (por exemplo, dataModelFeatures e summaryWindow).",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelineHistoricalData"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildPipelineHistoricalData.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildPipelineHistoricalData.html#estrutura-da-função",
+    "title": "BuildPipelineHistoricalData",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineHistoricalData"
@@ -2498,11 +2784,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BuildPipelineModeling.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildPipelineModeling.html#funções-chamadas",
+    "title": "BuildPipelineModeling",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelineModeling"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BuildPipelineModeling.html#ciclo-de-vida",
     "href": "referencia/funcoes/BuildPipelineModeling.html#ciclo-de-vida",
     "title": "BuildPipelineModeling",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (preparação em SQL no DuckDB, divisão determinística e filtro de features como artefato), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (preparação em SQL no DuckDB, divisão determinística e filtro de features como artefato), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineModeling"
@@ -2514,6 +2811,17 @@ window.__pfSearchData = [
     "title": "BuildPipelineModeling",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nescreve no console a etapa de progresso por meio de ShowPipelineBuildMessage().",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelineModeling"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildPipelineModeling.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildPipelineModeling.html#estrutura-da-função",
+    "title": "BuildPipelineModeling",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineModeling"
@@ -2568,7 +2876,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelineModeling.html#referências",
     "title": "BuildPipelineModeling",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\nKuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach for Predictive Models. Chapman & Hall/CRC. https://doi.org/10.1201/9781315108230\n\nGerado a partir de BuildPipelineModeling.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\nKuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach for Predictive Models. Chapman & Hall/CRC. https://doi.org/10.1201/9781315108230\n\nGerado a partir de BuildPipelineModeling.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineModeling"
@@ -2630,11 +2938,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BuildPipelinePredictionData.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildPipelinePredictionData.html#funções-chamadas",
+    "title": "BuildPipelinePredictionData",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelinePredictionData"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BuildPipelinePredictionData.html#ciclo-de-vida",
     "href": "referencia/funcoes/BuildPipelinePredictionData.html#ciclo-de-vida",
     "title": "BuildPipelinePredictionData",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (reaproveitamento por featureGenerationProcessed, carga da feature store no DuckDB), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (reaproveitamento por featureGenerationProcessed, carga da feature store no DuckDB), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePredictionData"
@@ -2646,6 +2965,17 @@ window.__pfSearchData = [
     "title": "BuildPipelinePredictionData",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nescreve no console a etapa de progresso por meio de ShowPipelineBuildMessage().",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelinePredictionData"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildPipelinePredictionData.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildPipelinePredictionData.html#estrutura-da-função",
+    "title": "BuildPipelinePredictionData",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePredictionData"
@@ -2700,7 +3030,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePredictionData.html#referências",
     "title": "BuildPipelinePredictionData",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de BuildPipelinePredictionData.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de BuildPipelinePredictionData.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePredictionData"
@@ -2762,11 +3092,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BuildPipelinePrediction.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildPipelinePrediction.html#funções-chamadas",
+    "title": "BuildPipelinePrediction",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelinePrediction"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BuildPipelinePrediction.html#ciclo-de-vida",
     "href": "referencia/funcoes/BuildPipelinePrediction.html#ciclo-de-vida",
     "title": "BuildPipelinePrediction",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (PredictModelData() com o filtro de features), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (PredictModelData() com o filtro de features), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePrediction"
@@ -2778,6 +3119,17 @@ window.__pfSearchData = [
     "title": "BuildPipelinePrediction",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nescreve no console a etapa de progresso por meio de ShowPipelineBuildMessage().",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelinePrediction"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildPipelinePrediction.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildPipelinePrediction.html#estrutura-da-função",
+    "title": "BuildPipelinePrediction",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePrediction"
@@ -2832,7 +3184,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePrediction.html#referências",
     "title": "BuildPipelinePrediction",
     "section": "Referências",
-    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de BuildPipelinePrediction.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de BuildPipelinePrediction.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePrediction"
@@ -2894,11 +3246,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BuildPipelinePublication.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildPipelinePublication.html#funções-chamadas",
+    "title": "BuildPipelinePublication",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelinePublication"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BuildPipelinePublication.html#ciclo-de-vida",
     "href": "referencia/funcoes/BuildPipelinePublication.html#ciclo-de-vida",
     "title": "BuildPipelinePublication",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (publicação em im; remoção de publishTables e publishLibrary), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (publicação em im; remoção de publishTables e publishLibrary), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePublication"
@@ -2910,6 +3273,17 @@ window.__pfSearchData = [
     "title": "BuildPipelinePublication",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nescreve no console a etapa de progresso por meio de ShowPipelineBuildMessage().",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelinePublication"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildPipelinePublication.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildPipelinePublication.html#estrutura-da-função",
+    "title": "BuildPipelinePublication",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePublication"
@@ -3026,11 +3400,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BuildPipelineFinish.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildPipelineFinish.html#funções-chamadas",
+    "title": "BuildPipelineFinish",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelineFinish"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BuildPipelineFinish.html#ciclo-de-vida",
     "href": "referencia/funcoes/BuildPipelineFinish.html#ciclo-de-vida",
     "title": "BuildPipelineFinish",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineFinish"
@@ -3042,6 +3427,17 @@ window.__pfSearchData = [
     "title": "BuildPipelineFinish",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nescreve no console a etapa de progresso do pipeline.",
+    "crumbs": [
+      "Referência das funções",
+      "BuildPipelineFinish"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildPipelineFinish.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildPipelineFinish.html#estrutura-da-função",
+    "title": "BuildPipelineFinish",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineFinish"
@@ -3147,11 +3543,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/InitializeNodeRun.html#estrutura-da-função",
+    "href": "referencia/funcoes/InitializeNodeRun.html#estrutura-da-função",
+    "title": "InitializeNodeRun",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "InitializeNodeRun"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/InitializeNodeRun.html#funções-chamadas",
+    "href": "referencia/funcoes/InitializeNodeRun.html#funções-chamadas",
+    "title": "InitializeNodeRun",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "InitializeNodeRun"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/InitializeNodeRun.html#ciclo-de-vida",
     "href": "referencia/funcoes/InitializeNodeRun.html#ciclo-de-vida",
     "title": "InitializeNodeRun",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "InitializeNodeRun"
@@ -3217,7 +3635,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/InitializeNodeRun.html#referências",
     "title": "InitializeNodeRun",
     "section": "Referências",
-    "text": "Referências\ntarchetypes: Archetypes for Targets. https://docs.ropensci.org/tarchetypes/\nDBI: R Database Interface. https://dbi.r-dbi.org/\n\nGerado a partir de InitializeNodeRun.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\ntarchetypes: Archetypes for Targets. https://docs.ropensci.org/tarchetypes/\nDBI: R Database Interface. https://dbi.r-dbi.org/\n\nGerado a partir de InitializeNodeRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "InitializeNodeRun"
@@ -3279,11 +3697,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/LogNodeRun.html#estrutura-da-função",
+    "href": "referencia/funcoes/LogNodeRun.html#estrutura-da-função",
+    "title": "LogNodeRun",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "LogNodeRun"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/LogNodeRun.html#funções-chamadas",
+    "href": "referencia/funcoes/LogNodeRun.html#funções-chamadas",
+    "title": "LogNodeRun",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "LogNodeRun"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/LogNodeRun.html#ciclo-de-vida",
     "href": "referencia/funcoes/LogNodeRun.html#ciclo-de-vida",
     "title": "LogNodeRun",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRun"
@@ -3349,7 +3789,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRun.html#referências",
     "title": "LogNodeRun",
     "section": "Referências",
-    "text": "Referências\nSigelman, B. H., Barroso, L. A., Burrows, M., et al. (2010). Dapper, a Large-Scale Distributed Systems Tracing Infrastructure. Google Technical Report dapper-2010-1. https://research.google/pubs/pub36356/\ntarchetypes: Target hooks. https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html\nautometric: Background Resource Logging. https://wlandau.github.io/autometric/\n\nGerado a partir de LogNodeRun.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nSigelman, B. H., Barroso, L. A., Burrows, M., et al. (2010). Dapper, a Large-Scale Distributed Systems Tracing Infrastructure. Google Technical Report dapper-2010-1. https://research.google/pubs/pub36356/\ntarchetypes: Target hooks. https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html\nautometric: Background Resource Logging. https://wlandau.github.io/autometric/\n\nGerado a partir de LogNodeRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRun"
@@ -3411,11 +3851,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/LogNodeRunTraces.html#estrutura-da-função",
+    "href": "referencia/funcoes/LogNodeRunTraces.html#estrutura-da-função",
+    "title": "LogNodeRunTraces",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "LogNodeRunTraces"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/LogNodeRunTraces.html#funções-chamadas",
+    "href": "referencia/funcoes/LogNodeRunTraces.html#funções-chamadas",
+    "title": "LogNodeRunTraces",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "LogNodeRunTraces"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/LogNodeRunTraces.html#ciclo-de-vida",
     "href": "referencia/funcoes/LogNodeRunTraces.html#ciclo-de-vida",
     "title": "LogNodeRunTraces",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunTraces"
@@ -3481,7 +3943,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRunTraces.html#referências",
     "title": "LogNodeRunTraces",
     "section": "Referências",
-    "text": "Referências\nR Core Team. sink: Send R Output to a File. https://stat.ethz.ch/R-manual/R-devel/library/base/html/sink.html\n\nGerado a partir de LogNodeRunTraces.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nR Core Team. sink: Send R Output to a File. https://stat.ethz.ch/R-manual/R-devel/library/base/html/sink.html\n\nGerado a partir de LogNodeRunTraces.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunTraces"
@@ -3543,11 +4005,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/LogNodeRunTelemetry.html#estrutura-da-função",
+    "href": "referencia/funcoes/LogNodeRunTelemetry.html#estrutura-da-função",
+    "title": "LogNodeRunTelemetry",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "LogNodeRunTelemetry"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/LogNodeRunTelemetry.html#funções-chamadas",
+    "href": "referencia/funcoes/LogNodeRunTelemetry.html#funções-chamadas",
+    "title": "LogNodeRunTelemetry",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "LogNodeRunTelemetry"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/LogNodeRunTelemetry.html#ciclo-de-vida",
     "href": "referencia/funcoes/LogNodeRunTelemetry.html#ciclo-de-vida",
     "title": "LogNodeRunTelemetry",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunTelemetry"
@@ -3613,7 +4097,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRunTelemetry.html#referências",
     "title": "LogNodeRunTelemetry",
     "section": "Referências",
-    "text": "Referências\nautometric: Background Resource Logging. https://wlandau.github.io/autometric/\n\nGerado a partir de LogNodeRunTelemetry.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nautometric: Background Resource Logging. https://wlandau.github.io/autometric/\n\nGerado a partir de LogNodeRunTelemetry.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunTelemetry"
@@ -3675,11 +4159,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/LogNodeRunAudit.html#estrutura-da-função",
+    "href": "referencia/funcoes/LogNodeRunAudit.html#estrutura-da-função",
+    "title": "LogNodeRunAudit",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "LogNodeRunAudit"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/LogNodeRunAudit.html#funções-chamadas",
+    "href": "referencia/funcoes/LogNodeRunAudit.html#funções-chamadas",
+    "title": "LogNodeRunAudit",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "LogNodeRunAudit"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/LogNodeRunAudit.html#ciclo-de-vida",
     "href": "referencia/funcoes/LogNodeRunAudit.html#ciclo-de-vida",
     "title": "LogNodeRunAudit",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunAudit"
@@ -3745,7 +4251,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRunAudit.html#referências",
     "title": "LogNodeRunAudit",
     "section": "Referências",
-    "text": "Referências\nRFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files, usado como referência para arquivos delimitados. https://www.rfc-editor.org/rfc/rfc4180\n\nGerado a partir de LogNodeRunAudit.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nRFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files, usado como referência para arquivos delimitados. https://www.rfc-editor.org/rfc/rfc4180\n\nGerado a partir de LogNodeRunAudit.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunAudit"
@@ -3796,11 +4302,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/TerminateNodeRun.html#estrutura-da-função",
+    "href": "referencia/funcoes/TerminateNodeRun.html#estrutura-da-função",
+    "title": "TerminateNodeRun",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TerminateNodeRun"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TerminateNodeRun.html#funções-chamadas",
+    "href": "referencia/funcoes/TerminateNodeRun.html#funções-chamadas",
+    "title": "TerminateNodeRun",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "TerminateNodeRun"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/TerminateNodeRun.html#ciclo-de-vida",
     "href": "referencia/funcoes/TerminateNodeRun.html#ciclo-de-vida",
     "title": "TerminateNodeRun",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "TerminateNodeRun"
@@ -3866,7 +4394,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TerminateNodeRun.html#referências",
     "title": "TerminateNodeRun",
     "section": "Referências",
-    "text": "Referências\nDBI: R Database Interface. https://dbi.r-dbi.org/\n\nGerado a partir de TerminateNodeRun.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDBI: R Database Interface. https://dbi.r-dbi.org/\n\nGerado a partir de TerminateNodeRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TerminateNodeRun"
@@ -3928,11 +4456,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/CreatePipelineLock.html#estrutura-da-função",
+    "href": "referencia/funcoes/CreatePipelineLock.html#estrutura-da-função",
+    "title": "CreatePipelineLock",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "CreatePipelineLock"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/CreatePipelineLock.html#funções-chamadas",
+    "href": "referencia/funcoes/CreatePipelineLock.html#funções-chamadas",
+    "title": "CreatePipelineLock",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "CreatePipelineLock"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/CreatePipelineLock.html#ciclo-de-vida",
     "href": "referencia/funcoes/CreatePipelineLock.html#ciclo-de-vida",
     "title": "CreatePipelineLock",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "CreatePipelineLock"
@@ -3998,7 +4548,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CreatePipelineLock.html#referências",
     "title": "CreatePipelineLock",
     "section": "Referências",
-    "text": "Referências\nR Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R base. https://stat.ethz.ch/R-manual/R-devel/library/base/html/files.html\n\nGerado a partir de CreatePipelineLock.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nR Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R base. https://stat.ethz.ch/R-manual/R-devel/library/base/html/files.html\n\nGerado a partir de CreatePipelineLock.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CreatePipelineLock"
@@ -4064,7 +4614,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CheckExecutionContext_IM.html#ciclo-de-vida",
     "title": "CheckExecutionContext_IM",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "CheckExecutionContext_IM"
@@ -4076,6 +4626,28 @@ window.__pfSearchData = [
     "title": "CheckExecutionContext_IM",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\npode remover as tabelas de im, criar im.RUN_CONTEXT e invalidar o store.",
+    "crumbs": [
+      "Referência das funções",
+      "CheckExecutionContext_IM"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/CheckExecutionContext_IM.html#estrutura-da-função",
+    "href": "referencia/funcoes/CheckExecutionContext_IM.html#estrutura-da-função",
+    "title": "CheckExecutionContext_IM",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "CheckExecutionContext_IM"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/CheckExecutionContext_IM.html#funções-chamadas",
+    "href": "referencia/funcoes/CheckExecutionContext_IM.html#funções-chamadas",
+    "title": "CheckExecutionContext_IM",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "CheckExecutionContext_IM"
@@ -4130,7 +4702,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CheckExecutionContext_IM.html#referências",
     "title": "CheckExecutionContext_IM",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de CheckExecutionContext_IM.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de CheckExecutionContext_IM.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CheckExecutionContext_IM"
@@ -4192,11 +4764,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/CreateMemoryTables.html#estrutura-da-função",
+    "href": "referencia/funcoes/CreateMemoryTables.html#estrutura-da-função",
+    "title": "CreateMemoryTables",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "CreateMemoryTables"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/CreateMemoryTables.html#funções-chamadas",
+    "href": "referencia/funcoes/CreateMemoryTables.html#funções-chamadas",
+    "title": "CreateMemoryTables",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "CreateMemoryTables"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/CreateMemoryTables.html#ciclo-de-vida",
     "href": "referencia/funcoes/CreateMemoryTables.html#ciclo-de-vida",
     "title": "CreateMemoryTables",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui InitializeTables_ML().",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui InitializeTables_ML().",
     "crumbs": [
       "Referência das funções",
       "CreateMemoryTables"
@@ -4262,7 +4856,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CreateMemoryTables.html#referências",
     "title": "CreateMemoryTables",
     "section": "Referências",
-    "text": "Referências\nDuckDB Foundation. CREATE TABLE Statement. https://duckdb.org/docs/sql/statements/create_table\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de CreateMemoryTables.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB Foundation. CREATE TABLE Statement. https://duckdb.org/docs/sql/statements/create_table\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de CreateMemoryTables.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CreateMemoryTables"
@@ -4313,11 +4907,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/AssignIdentifiers_ML_IM.html#estrutura-da-função",
+    "href": "referencia/funcoes/AssignIdentifiers_ML_IM.html#estrutura-da-função",
+    "title": "AssignIdentifiers_ML_IM",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "AssignIdentifiers_ML_IM"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/AssignIdentifiers_ML_IM.html#funções-chamadas",
+    "href": "referencia/funcoes/AssignIdentifiers_ML_IM.html#funções-chamadas",
+    "title": "AssignIdentifiers_ML_IM",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "AssignIdentifiers_ML_IM"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/AssignIdentifiers_ML_IM.html#ciclo-de-vida",
     "href": "referencia/funcoes/AssignIdentifiers_ML_IM.html#ciclo-de-vida",
     "title": "AssignIdentifiers_ML_IM",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental; com DeployDuckdb() e DeployOracle(), substitui ConsolidateTables_ML() e Deploy_ORACLE().",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado; com DeployDuckdb() e DeployOracle(), substitui ConsolidateTables_ML() e Deploy_ORACLE().",
     "crumbs": [
       "Referência das funções",
       "AssignIdentifiers_ML_IM"
@@ -4383,7 +4999,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/AssignIdentifiers_ML_IM.html#referências",
     "title": "AssignIdentifiers_ML_IM",
     "section": "Referências",
-    "text": "Referências\nDuckDB Foundation. Sequences: nextval. https://duckdb.org/docs/sql/statements/create_sequence\nDuckDB Foundation. UPDATE Statement: Update From Other Table. https://duckdb.org/docs/sql/statements/update\nDuckDB Foundation. Transaction Management. https://duckdb.org/docs/sql/statements/transactions\n\nGerado a partir de AssignIdentifiers_ML_IM.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB Foundation. Sequences: nextval. https://duckdb.org/docs/sql/statements/create_sequence\nDuckDB Foundation. UPDATE Statement: Update From Other Table. https://duckdb.org/docs/sql/statements/update\nDuckDB Foundation. Transaction Management. https://duckdb.org/docs/sql/statements/transactions\n\nGerado a partir de AssignIdentifiers_ML_IM.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "AssignIdentifiers_ML_IM"
@@ -4434,11 +5050,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/DeployDuckdb.html#estrutura-da-função",
+    "href": "referencia/funcoes/DeployDuckdb.html#estrutura-da-função",
+    "title": "DeployDuckdb",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "DeployDuckdb"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/DeployDuckdb.html#funções-chamadas",
+    "href": "referencia/funcoes/DeployDuckdb.html#funções-chamadas",
+    "title": "DeployDuckdb",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "DeployDuckdb"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/DeployDuckdb.html#ciclo-de-vida",
     "href": "referencia/funcoes/DeployDuckdb.html#ciclo-de-vida",
     "title": "DeployDuckdb",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui, com AssignIdentifiers_ML_IM(), a ConsolidateTables_ML().",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui, com AssignIdentifiers_ML_IM(), a ConsolidateTables_ML().",
     "crumbs": [
       "Referência das funções",
       "DeployDuckdb"
@@ -4566,11 +5204,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/DeployOracle.html#estrutura-da-função",
+    "href": "referencia/funcoes/DeployOracle.html#estrutura-da-função",
+    "title": "DeployOracle",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "DeployOracle"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/DeployOracle.html#funções-chamadas",
+    "href": "referencia/funcoes/DeployOracle.html#funções-chamadas",
+    "title": "DeployOracle",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "DeployOracle"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/DeployOracle.html#ciclo-de-vida",
     "href": "referencia/funcoes/DeployOracle.html#ciclo-de-vida",
     "title": "DeployOracle",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui Deploy_ORACLE().",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui Deploy_ORACLE().",
     "crumbs": [
       "Referência das funções",
       "DeployOracle"
@@ -4691,7 +5351,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DropTables_ML_IM.html#ciclo-de-vida",
     "title": "DropTables_ML_IM",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "DropTables_ML_IM"
@@ -4703,6 +5363,28 @@ window.__pfSearchData = [
     "title": "DropTables_ML_IM",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nremove as tabelas do catálogo im.",
+    "crumbs": [
+      "Referência das funções",
+      "DropTables_ML_IM"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/DropTables_ML_IM.html#estrutura-da-função",
+    "href": "referencia/funcoes/DropTables_ML_IM.html#estrutura-da-função",
+    "title": "DropTables_ML_IM",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "DropTables_ML_IM"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/DropTables_ML_IM.html#funções-chamadas",
+    "href": "referencia/funcoes/DropTables_ML_IM.html#funções-chamadas",
+    "title": "DropTables_ML_IM",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "DropTables_ML_IM"
@@ -4757,7 +5439,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DropTables_ML_IM.html#referências",
     "title": "DropTables_ML_IM",
     "section": "Referências",
-    "text": "Referências\nDuckDB. DROP Statement. https://duckdb.org/docs/sql/statements/drop\n\nGerado a partir de DropTables_ML_IM.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB. DROP Statement. https://duckdb.org/docs/sql/statements/drop\n\nGerado a partir de DropTables_ML_IM.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "DropTables_ML_IM"
@@ -4819,11 +5501,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/DeleteModelRun.html#estrutura-da-função",
+    "href": "referencia/funcoes/DeleteModelRun.html#estrutura-da-função",
+    "title": "DeleteModelRun",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "DeleteModelRun"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/DeleteModelRun.html#funções-chamadas",
+    "href": "referencia/funcoes/DeleteModelRun.html#funções-chamadas",
+    "title": "DeleteModelRun",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "DeleteModelRun"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/DeleteModelRun.html#ciclo-de-vida",
     "href": "referencia/funcoes/DeleteModelRun.html#ciclo-de-vida",
     "title": "DeleteModelRun",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "DeleteModelRun"
@@ -4889,7 +5593,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DeleteModelRun.html#referências",
     "title": "DeleteModelRun",
     "section": "Referências",
-    "text": "Referências\nOracle. Database SQL Language Reference 19c: DELETE. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/DELETE.html\n\nGerado a partir de DeleteModelRun.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle. Database SQL Language Reference 19c: DELETE. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/DELETE.html\n\nGerado a partir de DeleteModelRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "DeleteModelRun"
@@ -4951,11 +5655,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/CheckFeatureGenerationExists.html#estrutura-da-função",
+    "href": "referencia/funcoes/CheckFeatureGenerationExists.html#estrutura-da-função",
+    "title": "CheckFeatureGenerationExists",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "CheckFeatureGenerationExists"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/CheckFeatureGenerationExists.html#funções-chamadas",
+    "href": "referencia/funcoes/CheckFeatureGenerationExists.html#funções-chamadas",
+    "title": "CheckFeatureGenerationExists",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "CheckFeatureGenerationExists"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/CheckFeatureGenerationExists.html#ciclo-de-vida",
     "href": "referencia/funcoes/CheckFeatureGenerationExists.html#ciclo-de-vida",
     "title": "CheckFeatureGenerationExists",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em substituição a CheckFeatureStoreExists(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em substituição a CheckFeatureStoreExists(), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "CheckFeatureGenerationExists"
@@ -5010,7 +5736,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CheckFeatureGenerationExists.html#referências",
     "title": "CheckFeatureGenerationExists",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de CheckFeatureGenerationExists.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de CheckFeatureGenerationExists.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CheckFeatureGenerationExists"
@@ -5072,11 +5798,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/DefineValidCustomers.html#estrutura-da-função",
+    "href": "referencia/funcoes/DefineValidCustomers.html#estrutura-da-função",
+    "title": "DefineValidCustomers",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "DefineValidCustomers"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/DefineValidCustomers.html#funções-chamadas",
+    "href": "referencia/funcoes/DefineValidCustomers.html#funções-chamadas",
+    "title": "DefineValidCustomers",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "DefineValidCustomers"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/DefineValidCustomers.html#ciclo-de-vida",
     "href": "referencia/funcoes/DefineValidCustomers.html#ciclo-de-vida",
     "title": "DefineValidCustomers",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "DefineValidCustomers"
@@ -5226,11 +5974,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO"
@@ -5380,11 +6150,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO"
@@ -5534,11 +6326,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META"
@@ -5688,11 +6502,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_CLIENTE",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_CLIENTE"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_CLIENTE",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_CLIENTE"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_CLIENTE",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CLIENTE"
@@ -5842,11 +6678,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA"
@@ -5996,11 +6854,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO"
@@ -6150,11 +7030,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO"
@@ -6304,11 +7206,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_FONTE_RENDA",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_FONTE_RENDA"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_FONTE_RENDA",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_FONTE_RENDA"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_FONTE_RENDA",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_FONTE_RENDA"
@@ -6458,11 +7382,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA"
@@ -6612,11 +7558,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE"
@@ -6766,11 +7734,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES"
@@ -6920,11 +7910,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_PERFIL_RISCO",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_PERFIL_RISCO"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_PERFIL_RISCO",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_PERFIL_RISCO"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_PERFIL_RISCO",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PERFIL_RISCO"
@@ -7074,11 +8086,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO"
@@ -7228,11 +8262,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO"
@@ -7382,11 +8438,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES"
@@ -7536,11 +8614,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_RFM",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_RFM"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_RFM",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_RFM"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_RFM",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_RFM"
@@ -7690,11 +8790,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE"
@@ -7844,11 +8966,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ"
@@ -7998,11 +9142,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_SHARE_WALLET",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_SHARE_WALLET"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_SHARE_WALLET",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_SHARE_WALLET"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_SHARE_WALLET",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SHARE_WALLET"
@@ -8152,11 +9318,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP"
@@ -8306,11 +9494,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO"
@@ -8460,11 +9670,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html#estrutura-da-função",
+    "title": "GenerateFeatureLineage_IM_ML_USO_DIGITAL",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_USO_DIGITAL"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html#funções-chamadas",
+    "title": "GenerateFeatureLineage_IM_ML_USO_DIGITAL",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateFeatureLineage_IM_ML_USO_DIGITAL"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html#ciclo-de-vida",
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html#ciclo-de-vida",
     "title": "GenerateFeatureLineage_IM_ML_USO_DIGITAL",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_USO_DIGITAL"
@@ -8614,11 +9846,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html#estrutura-da-função",
+    "href": "referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html#estrutura-da-função",
+    "title": "Generate_IM_ML_FEATURE_STORE",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Generate_IM_ML_FEATURE_STORE"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html#funções-chamadas",
+    "href": "referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html#funções-chamadas",
+    "title": "Generate_IM_ML_FEATURE_STORE",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Generate_IM_ML_FEATURE_STORE"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html#ciclo-de-vida",
     "href": "referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html#ciclo-de-vida",
     "title": "Generate_IM_ML_FEATURE_STORE",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Generate_IM_ML_FEATURE_STORE"
@@ -8706,7 +9960,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html#referências",
     "title": "Generate_IM_ML_FEATURE_STORE",
     "section": "Referências",
-    "text": "Referências\nHermann, J., & Del Balso, M. (2017). Meet Michelangelo: Uber’s Machine Learning Platform. Uber Engineering Blog. https://www.uber.com/blog/michelangelo-machine-learning-platform/\nOracle Database In-Memory Guide: Join Groups. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de Generate_IM_ML_FEATURE_STORE.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHermann, J., & Del Balso, M. (2017). Meet Michelangelo: Uber’s Machine Learning Platform. Uber Engineering Blog. https://www.uber.com/blog/michelangelo-machine-learning-platform/\nOracle Database In-Memory Guide: Join Groups. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de Generate_IM_ML_FEATURE_STORE.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Generate_IM_ML_FEATURE_STORE"
@@ -8768,11 +10022,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/ConsolidateHistoricalData.html#estrutura-da-função",
+    "href": "referencia/funcoes/ConsolidateHistoricalData.html#estrutura-da-função",
+    "title": "ConsolidateHistoricalData",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "ConsolidateHistoricalData"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/ConsolidateHistoricalData.html#ciclo-de-vida",
     "href": "referencia/funcoes/ConsolidateHistoricalData.html#ciclo-de-vida",
     "title": "ConsolidateHistoricalData",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (consolidação em SQL no DuckDB, com EVENT_DATE), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (consolidação em SQL no DuckDB, com EVENT_DATE), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "ConsolidateHistoricalData"
@@ -8784,6 +10049,17 @@ window.__pfSearchData = [
     "title": "ConsolidateHistoricalData",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nrecria a tabela im.HISTORICAL_DATA.",
+    "crumbs": [
+      "Referência das funções",
+      "ConsolidateHistoricalData"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ConsolidateHistoricalData.html#funções-chamadas",
+    "href": "referencia/funcoes/ConsolidateHistoricalData.html#funções-chamadas",
+    "title": "ConsolidateHistoricalData",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "ConsolidateHistoricalData"
@@ -8904,7 +10180,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildImputationSelect.html#ciclo-de-vida",
     "title": "BuildImputationSelect",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "BuildImputationSelect"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildImputationSelect.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildImputationSelect.html#estrutura-da-função",
+    "title": "BuildImputationSelect",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "BuildImputationSelect"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildImputationSelect.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildImputationSelect.html#funções-chamadas",
+    "title": "BuildImputationSelect",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "BuildImputationSelect"
@@ -9021,11 +10319,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PreprocessFeatures.html#estrutura-da-função",
+    "href": "referencia/funcoes/PreprocessFeatures.html#estrutura-da-função",
+    "title": "PreprocessFeatures",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "PreprocessFeatures"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/PreprocessFeatures.html#ciclo-de-vida",
     "href": "referencia/funcoes/PreprocessFeatures.html#ciclo-de-vida",
     "title": "PreprocessFeatures",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (execução em SQL no DuckDB; one-hot transferido para a projeção da feature selection), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (execução em SQL no DuckDB; one-hot transferido para a projeção da feature selection), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "PreprocessFeatures"
@@ -9037,6 +10346,17 @@ window.__pfSearchData = [
     "title": "PreprocessFeatures",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nrecria a tabela im.DATA_MODEL.",
+    "crumbs": [
+      "Referência das funções",
+      "PreprocessFeatures"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PreprocessFeatures.html#funções-chamadas",
+    "href": "referencia/funcoes/PreprocessFeatures.html#funções-chamadas",
+    "title": "PreprocessFeatures",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "PreprocessFeatures"
@@ -9091,7 +10411,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PreprocessFeatures.html#referências",
     "title": "PreprocessFeatures",
     "section": "Referências",
-    "text": "Referências\nKuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach for Predictive Models. Chapman & Hall/CRC. https://doi.org/10.1201/9781315108230\n\nGerado a partir de PreprocessFeatures.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach for Predictive Models. Chapman & Hall/CRC. https://doi.org/10.1201/9781315108230\n\nGerado a partir de PreprocessFeatures.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PreprocessFeatures"
@@ -9153,11 +10473,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/ResampleDataModel.html#estrutura-da-função",
+    "href": "referencia/funcoes/ResampleDataModel.html#estrutura-da-função",
+    "title": "ResampleDataModel",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "ResampleDataModel"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/ResampleDataModel.html#ciclo-de-vida",
     "href": "referencia/funcoes/ResampleDataModel.html#ciclo-de-vida",
     "title": "ResampleDataModel",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em substituição a rsample::initial_split() e rsample::vfold_cv(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em substituição a rsample::initial_split() e rsample::vfold_cv(), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "ResampleDataModel"
@@ -9169,6 +10500,17 @@ window.__pfSearchData = [
     "title": "ResampleDataModel",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nrecria a tabela im.SPLIT_SET.",
+    "crumbs": [
+      "Referência das funções",
+      "ResampleDataModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ResampleDataModel.html#funções-chamadas",
+    "href": "referencia/funcoes/ResampleDataModel.html#funções-chamadas",
+    "title": "ResampleDataModel",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "ResampleDataModel"
@@ -9223,7 +10565,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ResampleDataModel.html#referências",
     "title": "ResampleDataModel",
     "section": "Referências",
-    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of IJCAI 1995, 1137-1143.\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de ResampleDataModel.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of IJCAI 1995, 1137-1143.\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de ResampleDataModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ResampleDataModel"
@@ -9285,11 +10627,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/SelectFeatures.html#estrutura-da-função",
+    "href": "referencia/funcoes/SelectFeatures.html#estrutura-da-função",
+    "title": "SelectFeatures",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "SelectFeatures"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/SelectFeatures.html#ciclo-de-vida",
     "href": "referencia/funcoes/SelectFeatures.html#ciclo-de-vida",
     "title": "SelectFeatures",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (filtros de variância em SQL, categorias fixadas no treino e projeção SQL como artefato), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (filtros de variância em SQL, categorias fixadas no treino e projeção SQL como artefato), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "SelectFeatures"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/SelectFeatures.html#funções-chamadas",
+    "href": "referencia/funcoes/SelectFeatures.html#funções-chamadas",
+    "title": "SelectFeatures",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "SelectFeatures"
@@ -9344,7 +10708,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/SelectFeatures.html#referências",
     "title": "SelectFeatures",
     "section": "Referências",
-    "text": "Referências\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer. https://doi.org/10.1007/978-1-4614-6849-3\nGuyon, I., & Elisseeff, A. (2003). An Introduction to Variable and Feature Selection. Journal of Machine Learning Research, 3, 1157-1182. https://www.jmlr.org/papers/v3/guyon03a.html\n\nGerado a partir de SelectFeatures.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer. https://doi.org/10.1007/978-1-4614-6849-3\nGuyon, I., & Elisseeff, A. (2003). An Introduction to Variable and Feature Selection. Journal of Machine Learning Research, 3, 1157-1182. https://www.jmlr.org/papers/v3/guyon03a.html\n\nGerado a partir de SelectFeatures.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "SelectFeatures"
@@ -9410,7 +10774,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FetchModelMatrix.html#ciclo-de-vida",
     "title": "FetchModelMatrix",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "FetchModelMatrix"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/FetchModelMatrix.html#estrutura-da-função",
+    "href": "referencia/funcoes/FetchModelMatrix.html#estrutura-da-função",
+    "title": "FetchModelMatrix",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "FetchModelMatrix"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/FetchModelMatrix.html#funções-chamadas",
+    "href": "referencia/funcoes/FetchModelMatrix.html#funções-chamadas",
+    "title": "FetchModelMatrix",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "FetchModelMatrix"
@@ -9465,7 +10851,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FetchModelMatrix.html#referências",
     "title": "FetchModelMatrix",
     "section": "Referências",
-    "text": "Referências\nApache Arrow. Columnar Format Specification. https://arrow.apache.org/docs/format/Columnar.html\nDuckDB. R Client: Arrow integration. https://duckdb.org/docs/api/r\n\nGerado a partir de FetchModelMatrix.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nApache Arrow. Columnar Format Specification. https://arrow.apache.org/docs/format/Columnar.html\nDuckDB. R Client: Arrow integration. https://duckdb.org/docs/api/r\n\nGerado a partir de FetchModelMatrix.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "FetchModelMatrix"
@@ -9531,7 +10917,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildDMatrixXGBoost.html#ciclo-de-vida",
     "title": "BuildDMatrixXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "BuildDMatrixXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#estrutura-da-função",
+    "title": "BuildDMatrixXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "BuildDMatrixXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#funções-chamadas",
+    "title": "BuildDMatrixXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "BuildDMatrixXGBoost"
@@ -9586,7 +10994,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildDMatrixXGBoost.html#referências",
     "title": "BuildDMatrixXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nHe, H., & Garcia, E. A. (2009). Learning from Imbalanced Data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BuildDMatrixXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nHe, H., & Garcia, E. A. (2009). Learning from Imbalanced Data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BuildDMatrixXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildDMatrixXGBoost"
@@ -9648,11 +11056,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/TuneModel.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModel.html#estrutura-da-função",
+    "title": "TuneModel",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModel.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModel.html#funções-chamadas",
+    "title": "TuneModel",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModel"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/TuneModel.html#ciclo-de-vida",
     "href": "referencia/funcoes/TuneModel.html#ciclo-de-vida",
     "title": "TuneModel",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds de im.SPLIT_SET, função objetivo em arquivo próprio, grade inicial encadeada e remoção do motor LightGBM), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds de im.SPLIT_SET, função objetivo em arquivo próprio, grade inicial encadeada e remoção do motor LightGBM), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "TuneModel"
@@ -9729,7 +11159,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModel.html#referências",
     "title": "TuneModel",
     "section": "Referências",
-    "text": "Referências\nJones, D. R., Schonlau, M., & Welch, W. J. (1998). Efficient global optimization of expensive black-box functions. Journal of Global Optimization, 13(4), 455-492. https://doi.org/10.1023/A:1008306431147\nShahriari, B., Swersky, K., Wang, Z., Adams, R. P., & de Freitas, N. (2016). Taking the human out of the loop: A review of Bayesian optimization. Proceedings of the IEEE, 104(1), 148-175. https://doi.org/10.1109/JPROC.2015.2494218\nrBayesianOptimization: Bayesian Optimization of Hyperparameters. https://cran.r-project.org/package=rBayesianOptimization\n\nGerado a partir de TuneModel.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nJones, D. R., Schonlau, M., & Welch, W. J. (1998). Efficient global optimization of expensive black-box functions. Journal of Global Optimization, 13(4), 455-492. https://doi.org/10.1023/A:1008306431147\nShahriari, B., Swersky, K., Wang, Z., Adams, R. P., & de Freitas, N. (2016). Taking the human out of the loop: A review of Bayesian optimization. Proceedings of the IEEE, 104(1), 148-175. https://doi.org/10.1109/JPROC.2015.2494218\nrBayesianOptimization: Bayesian Optimization of Hyperparameters. https://cran.r-project.org/package=rBayesianOptimization\n\nGerado a partir de TuneModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModel"
@@ -9795,7 +11225,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelInitialGrid.html#ciclo-de-vida",
     "title": "TuneModelInitialGrid",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto como ponto de extensão e implementada na versão 0.2.0, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto como ponto de extensão e implementada na versão 0.2.0, em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelInitialGrid"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelInitialGrid.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModelInitialGrid.html#estrutura-da-função",
+    "title": "TuneModelInitialGrid",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelInitialGrid"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelInitialGrid.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModelInitialGrid.html#funções-chamadas",
+    "title": "TuneModelInitialGrid",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "TuneModelInitialGrid"
@@ -9850,7 +11302,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelInitialGrid.html#referências",
     "title": "TuneModelInitialGrid",
     "section": "Referências",
-    "text": "Referências\nFeurer, M., Springenberg, J. T., & Hutter, F. (2015). Initializing Bayesian Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015. https://doi.org/10.1609/aaai.v29i1.9354\n\nGerado a partir de TuneModelInitialGrid.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nFeurer, M., Springenberg, J. T., & Hutter, F. (2015). Initializing Bayesian Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015. https://doi.org/10.1609/aaai.v29i1.9354\n\nGerado a partir de TuneModelInitialGrid.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelInitialGrid"
@@ -9901,11 +11353,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/TuneModelBoundsXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModelBoundsXGBoost.html#estrutura-da-função",
+    "title": "TuneModelBoundsXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelBoundsXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelBoundsXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModelBoundsXGBoost.html#funções-chamadas",
+    "title": "TuneModelBoundsXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelBoundsXGBoost"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/TuneModelBoundsXGBoost.html#ciclo-de-vida",
     "href": "referencia/funcoes/TuneModelBoundsXGBoost.html#ciclo-de-vida",
     "title": "TuneModelBoundsXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "TuneModelBoundsXGBoost"
@@ -9960,7 +11434,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelBoundsXGBoost.html#referências",
     "title": "TuneModelBoundsXGBoost",
     "section": "Referências",
-    "text": "Referências\nBergstra, J., & Bengio, Y. (2012). Random search for hyper-parameter optimization. Journal of Machine Learning Research, 13, 281-305. https://www.jmlr.org/papers/v13/bergstra12a.html\nXGBoost Documentation: Parameters. https://xgboost.readthedocs.io/en/stable/parameter.html\n\nGerado a partir de TuneModelBoundsXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBergstra, J., & Bengio, Y. (2012). Random search for hyper-parameter optimization. Journal of Machine Learning Research, 13, 281-305. https://www.jmlr.org/papers/v13/bergstra12a.html\nXGBoost Documentation: Parameters. https://xgboost.readthedocs.io/en/stable/parameter.html\n\nGerado a partir de TuneModelBoundsXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelBoundsXGBoost"
@@ -10026,7 +11500,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#ciclo-de-vida",
     "title": "TuneModelResampleFoldsXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds lidos de FOLD_ID), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds lidos de FOLD_ID), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "TuneModelResampleFoldsXGBoost"
@@ -10038,6 +11512,28 @@ window.__pfSearchData = [
     "title": "TuneModelResampleFoldsXGBoost",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nrecria a pasta das matrizes e grava três arquivos por fold.",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelResampleFoldsXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#estrutura-da-função",
+    "title": "TuneModelResampleFoldsXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelResampleFoldsXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#funções-chamadas",
+    "title": "TuneModelResampleFoldsXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "TuneModelResampleFoldsXGBoost"
@@ -10092,7 +11588,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#referências",
     "title": "TuneModelResampleFoldsXGBoost",
     "section": "Referências",
-    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of IJCAI 1995, 1137-1143.\n\nGerado a partir de TuneModelResampleFoldsXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of IJCAI 1995, 1137-1143.\n\nGerado a partir de TuneModelResampleFoldsXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelResampleFoldsXGBoost"
@@ -10158,7 +11654,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#ciclo-de-vida",
     "title": "TuneModelFoldDataXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do fold em SQL a partir de FOLD_ID), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do fold em SQL a partir de FOLD_ID), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "TuneModelFoldDataXGBoost"
@@ -10170,6 +11666,28 @@ window.__pfSearchData = [
     "title": "TuneModelFoldDataXGBoost",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\ngrava três arquivos binários em dirDMatrix.",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelFoldDataXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#estrutura-da-função",
+    "title": "TuneModelFoldDataXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelFoldDataXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#funções-chamadas",
+    "title": "TuneModelFoldDataXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "TuneModelFoldDataXGBoost"
@@ -10224,7 +11742,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#referências",
     "title": "TuneModelFoldDataXGBoost",
     "section": "Referências",
-    "text": "Referências\nXGBoost. DMatrix binary format. https://xgboost.readthedocs.io/en/stable/R-package/index.html\n\nGerado a partir de TuneModelFoldDataXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nXGBoost. DMatrix binary format. https://xgboost.readthedocs.io/en/stable/R-package/index.html\n\nGerado a partir de TuneModelFoldDataXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelFoldDataXGBoost"
@@ -10286,11 +11804,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BalanceClass.html#estrutura-da-função",
+    "href": "referencia/funcoes/BalanceClass.html#estrutura-da-função",
+    "title": "BalanceClass",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "BalanceClass"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BalanceClass.html#funções-chamadas",
+    "href": "referencia/funcoes/BalanceClass.html#funções-chamadas",
+    "title": "BalanceClass",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BalanceClass"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BalanceClass.html#ciclo-de-vida",
     "href": "referencia/funcoes/BalanceClass.html#ciclo-de-vida",
     "title": "BalanceClass",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BalanceClass"
@@ -10345,7 +11885,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BalanceClass.html#referências",
     "title": "BalanceClass",
     "section": "Referências",
-    "text": "Referências\nHe, H., & Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BalanceClass.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHe, H., & Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BalanceClass.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BalanceClass"
@@ -10407,11 +11947,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BalanceClassRandomUnder.html#estrutura-da-função",
+    "href": "referencia/funcoes/BalanceClassRandomUnder.html#estrutura-da-função",
+    "title": "BalanceClassRandomUnder",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "BalanceClassRandomUnder"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BalanceClassRandomUnder.html#funções-chamadas",
+    "href": "referencia/funcoes/BalanceClassRandomUnder.html#funções-chamadas",
+    "title": "BalanceClassRandomUnder",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BalanceClassRandomUnder"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BalanceClassRandomUnder.html#ciclo-de-vida",
     "href": "referencia/funcoes/BalanceClassRandomUnder.html#ciclo-de-vida",
     "title": "BalanceClassRandomUnder",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BalanceClassRandomUnder"
@@ -10466,7 +12028,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BalanceClassRandomUnder.html#referências",
     "title": "BalanceClassRandomUnder",
     "section": "Referências",
-    "text": "Referências\nHe, H., & Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BalanceClassRandomUnder.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHe, H., & Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BalanceClassRandomUnder.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BalanceClassRandomUnder"
@@ -10528,11 +12090,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/BalanceClassAdanear.html#estrutura-da-função",
+    "href": "referencia/funcoes/BalanceClassAdanear.html#estrutura-da-função",
+    "title": "BalanceClassAdanear",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "BalanceClassAdanear"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BalanceClassAdanear.html#funções-chamadas",
+    "href": "referencia/funcoes/BalanceClassAdanear.html#funções-chamadas",
+    "title": "BalanceClassAdanear",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "BalanceClassAdanear"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/BalanceClassAdanear.html#ciclo-de-vida",
     "href": "referencia/funcoes/BalanceClassAdanear.html#ciclo-de-vida",
     "title": "BalanceClassAdanear",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "BalanceClassAdanear"
@@ -10587,7 +12171,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BalanceClassAdanear.html#referências",
     "title": "BalanceClassAdanear",
     "section": "Referências",
-    "text": "Referências\nHe, H., Bai, Y., Garcia, E. A., & Li, S. (2008). ADASYN: Adaptive synthetic sampling approach for imbalanced learning. IEEE International Joint Conference on Neural Networks, 1322-1328. https://doi.org/10.1109/IJCNN.2008.4633969\nMani, I., & Zhang, I. (2003). kNN approach to unbalanced data distributions: a case study involving information extraction. Proceedings of the ICML Workshop on Learning from Imbalanced Datasets.\n\nGerado a partir de BalanceClassAdanear.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHe, H., Bai, Y., Garcia, E. A., & Li, S. (2008). ADASYN: Adaptive synthetic sampling approach for imbalanced learning. IEEE International Joint Conference on Neural Networks, 1322-1328. https://doi.org/10.1109/IJCNN.2008.4633969\nMani, I., & Zhang, I. (2003). kNN approach to unbalanced data distributions: a case study involving information extraction. Proceedings of the ICML Workshop on Learning from Imbalanced Datasets.\n\nGerado a partir de BalanceClassAdanear.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BalanceClassAdanear"
@@ -10653,7 +12237,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateFoldsAdapter.html#ciclo-de-vida",
     "title": "TuneModelEvaluateFoldsAdapter",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de TuneModel(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de TuneModel(), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateFoldsAdapter"
@@ -10665,6 +12249,28 @@ window.__pfSearchData = [
     "title": "TuneModelEvaluateFoldsAdapter",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nincrementa a opção tmpCount, contador de avaliações.",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelEvaluateFoldsAdapter"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelEvaluateFoldsAdapter.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModelEvaluateFoldsAdapter.html#estrutura-da-função",
+    "title": "TuneModelEvaluateFoldsAdapter",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelEvaluateFoldsAdapter"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelEvaluateFoldsAdapter.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModelEvaluateFoldsAdapter.html#funções-chamadas",
+    "title": "TuneModelEvaluateFoldsAdapter",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateFoldsAdapter"
@@ -10719,7 +12325,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateFoldsAdapter.html#referências",
     "title": "TuneModelEvaluateFoldsAdapter",
     "section": "Referências",
-    "text": "Referências\nSnoek, J., Larochelle, H., & Adams, R. P. (2012). Practical Bayesian Optimization of Machine Learning Algorithms. Advances in Neural Information Processing Systems 25. https://arxiv.org/abs/1206.2944\n\nGerado a partir de TuneModelEvaluateFoldsAdapter.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nSnoek, J., Larochelle, H., & Adams, R. P. (2012). Practical Bayesian Optimization of Machine Learning Algorithms. Advances in Neural Information Processing Systems 25. https://arxiv.org/abs/1206.2944\n\nGerado a partir de TuneModelEvaluateFoldsAdapter.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateFoldsAdapter"
@@ -10781,11 +12387,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#estrutura-da-função",
+    "title": "TuneModelEvaluateXGBoostFolds",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelEvaluateXGBoostFolds"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#funções-chamadas",
+    "title": "TuneModelEvaluateXGBoostFolds",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelEvaluateXGBoostFolds"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#ciclo-de-vida",
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#ciclo-de-vida",
     "title": "TuneModelEvaluateXGBoostFolds",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFolds"
@@ -10840,7 +12468,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#referências",
     "title": "TuneModelEvaluateXGBoostFolds",
     "section": "Referências",
-    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of the 14th IJCAI, 1137-1143.\nfurrr: Apply Mapping Functions in Parallel using Futures. https://furrr.futureverse.org/\n\nGerado a partir de TuneModelEvaluateXGBoostFolds.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of the 14th IJCAI, 1137-1143.\nfurrr: Apply Mapping Functions in Parallel using Futures. https://furrr.futureverse.org/\n\nGerado a partir de TuneModelEvaluateXGBoostFolds.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFolds"
@@ -10906,7 +12534,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#ciclo-de-vida",
     "title": "TuneModelEvaluateXGBoostFold",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de TuneModelEvaluateXGBoostFolds(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de TuneModelEvaluateXGBoostFolds(), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelEvaluateXGBoostFold"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#estrutura-da-função",
+    "title": "TuneModelEvaluateXGBoostFold",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelEvaluateXGBoostFold"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#funções-chamadas",
+    "title": "TuneModelEvaluateXGBoostFold",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFold"
@@ -10961,7 +12611,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#referências",
     "title": "TuneModelEvaluateXGBoostFold",
     "section": "Referências",
-    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of ICML 2006, 233-240. https://doi.org/10.1145/1143844.1143874\n\nGerado a partir de TuneModelEvaluateXGBoostFold.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of ICML 2006, 233-240. https://doi.org/10.1145/1143844.1143874\n\nGerado a partir de TuneModelEvaluateXGBoostFold.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFold"
@@ -11023,11 +12673,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/TuneModelEvaluateXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/TuneModelEvaluateXGBoost.html#estrutura-da-função",
+    "title": "TuneModelEvaluateXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelEvaluateXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/TuneModelEvaluateXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/TuneModelEvaluateXGBoost.html#funções-chamadas",
+    "title": "TuneModelEvaluateXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "TuneModelEvaluateXGBoost"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/TuneModelEvaluateXGBoost.html#ciclo-de-vida",
     "href": "referencia/funcoes/TuneModelEvaluateXGBoost.html#ciclo-de-vida",
     "title": "TuneModelEvaluateXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoost"
@@ -11082,7 +12754,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoost.html#referências",
     "title": "TuneModelEvaluateXGBoost",
     "section": "Referências",
-    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nPrechelt, L. (1998). Early stopping: but when? Neural Networks: Tricks of the Trade, Lecture Notes in Computer Science, 1524, 55-69. https://doi.org/10.1007/3-540-49430-8_3\n\nGerado a partir de TuneModelEvaluateXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nPrechelt, L. (1998). Early stopping: but when? Neural Networks: Tricks of the Trade, Lecture Notes in Computer Science, 1524, 55-69. https://doi.org/10.1007/3-540-49430-8_3\n\nGerado a partir de TuneModelEvaluateXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoost"
@@ -11148,7 +12820,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#ciclo-de-vida",
     "title": "ConvertTuneHistoryXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "ConvertTuneHistoryXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#estrutura-da-função",
+    "title": "ConvertTuneHistoryXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "ConvertTuneHistoryXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#funções-chamadas",
+    "title": "ConvertTuneHistoryXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "ConvertTuneHistoryXGBoost"
@@ -11203,7 +12897,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#referências",
     "title": "ConvertTuneHistoryXGBoost",
     "section": "Referências",
-    "text": "Referências\nXGBoost Parameters. https://xgboost.readthedocs.io/en/stable/parameter.html\n\nGerado a partir de ConvertTuneHistoryXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nXGBoost Parameters. https://xgboost.readthedocs.io/en/stable/parameter.html\n\nGerado a partir de ConvertTuneHistoryXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ConvertTuneHistoryXGBoost"
@@ -11269,7 +12963,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModel.html#ciclo-de-vida",
     "title": "FitModel",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (remoção do LightGBM), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (remoção do LightGBM), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "FitModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/FitModel.html#estrutura-da-função",
+    "href": "referencia/funcoes/FitModel.html#estrutura-da-função",
+    "title": "FitModel",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "FitModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/FitModel.html#funções-chamadas",
+    "href": "referencia/funcoes/FitModel.html#funções-chamadas",
+    "title": "FitModel",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "FitModel"
@@ -11324,7 +13040,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModel.html#referências",
     "title": "FitModel",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de FitModel.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de FitModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "FitModel"
@@ -11386,11 +13102,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/FitModelXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/FitModelXGBoost.html#estrutura-da-função",
+    "title": "FitModelXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "FitModelXGBoost"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/FitModelXGBoost.html#ciclo-de-vida",
     "href": "referencia/funcoes/FitModelXGBoost.html#ciclo-de-vida",
     "title": "FitModelXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (matrizes de im.SPLIT_SET, early stopping e leitura correta de results), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (matrizes de im.SPLIT_SET, early stopping e leitura correta de results), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "FitModelXGBoost"
@@ -11402,6 +13129,17 @@ window.__pfSearchData = [
     "title": "FitModelXGBoost",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\ngrava predictive_model.zip na pasta de artefatos do modelo.",
+    "crumbs": [
+      "Referência das funções",
+      "FitModelXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/FitModelXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/FitModelXGBoost.html#funções-chamadas",
+    "title": "FitModelXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "FitModelXGBoost"
@@ -11456,7 +13194,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModelXGBoost.html#referências",
     "title": "FitModelXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de FitModelXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de FitModelXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "FitModelXGBoost"
@@ -11522,7 +13260,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModelDataXGBoost.html#ciclo-de-vida",
     "title": "FitModelDataXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de im.SPLIT_SET), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de im.SPLIT_SET), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "FitModelDataXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#estrutura-da-função",
+    "title": "FitModelDataXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "FitModelDataXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#funções-chamadas",
+    "title": "FitModelDataXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "FitModelDataXGBoost"
@@ -11577,7 +13337,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModelDataXGBoost.html#referências",
     "title": "FitModelDataXGBoost",
     "section": "Referências",
-    "text": "Referências\nPrechelt, L. (2012). Early Stopping: But When? In Neural Networks: Tricks of the Trade (2nd ed., pp. 53-67). Springer. https://doi.org/10.1007/978-3-642-35289-8_5\n\nGerado a partir de FitModelDataXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nPrechelt, L. (2012). Early Stopping: But When? In Neural Networks: Tricks of the Trade (2nd ed., pp. 53-67). Springer. https://doi.org/10.1007/978-3-642-35289-8_5\n\nGerado a partir de FitModelDataXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "FitModelDataXGBoost"
@@ -11643,7 +13403,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LoadModelXGBoost.html#ciclo-de-vida",
     "title": "LoadModelXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de EvaluateModel() e PredictModel(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de EvaluateModel() e PredictModel(), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "LoadModelXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/LoadModelXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/LoadModelXGBoost.html#estrutura-da-função",
+    "title": "LoadModelXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "LoadModelXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/LoadModelXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/LoadModelXGBoost.html#funções-chamadas",
+    "title": "LoadModelXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "LoadModelXGBoost"
@@ -11698,7 +13480,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LoadModelXGBoost.html#referências",
     "title": "LoadModelXGBoost",
     "section": "Referências",
-    "text": "Referências\nXGBoost. Introduction to Model IO. https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html\n\nGerado a partir de LoadModelXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nXGBoost. Introduction to Model IO. https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html\n\nGerado a partir de LoadModelXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LoadModelXGBoost"
@@ -11760,11 +13542,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/EvaluateModel.html#estrutura-da-função",
+    "href": "referencia/funcoes/EvaluateModel.html#estrutura-da-função",
+    "title": "EvaluateModel",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModel"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/EvaluateModel.html#ciclo-de-vida",
     "href": "referencia/funcoes/EvaluateModel.html#ciclo-de-vida",
     "title": "EvaluateModel",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (holdout lido de im.SPLIT_SET), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (holdout lido de im.SPLIT_SET), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModel.html#funções-chamadas",
+    "href": "referencia/funcoes/EvaluateModel.html#funções-chamadas",
+    "title": "EvaluateModel",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "EvaluateModel"
@@ -11819,7 +13623,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModel.html#referências",
     "title": "EvaluateModel",
     "section": "Referências",
-    "text": "Referências\nSaito, T., & Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de EvaluateModel.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nSaito, T., & Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de EvaluateModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModel"
@@ -11881,11 +13685,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PredictModelXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/PredictModelXGBoost.html#estrutura-da-função",
+    "title": "PredictModelXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "PredictModelXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PredictModelXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/PredictModelXGBoost.html#funções-chamadas",
+    "title": "PredictModelXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "PredictModelXGBoost"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/PredictModelXGBoost.html#ciclo-de-vida",
     "href": "referencia/funcoes/PredictModelXGBoost.html#ciclo-de-vida",
     "title": "PredictModelXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "PredictModelXGBoost"
@@ -11940,7 +13766,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModelXGBoost.html#referências",
     "title": "PredictModelXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nFriedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics, 29(5), 1189-1232. https://doi.org/10.1214/aos/1013203451\n\nGerado a partir de PredictModelXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nFriedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics, 29(5), 1189-1232. https://doi.org/10.1214/aos/1013203451\n\nGerado a partir de PredictModelXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PredictModelXGBoost"
@@ -12002,11 +13828,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#estrutura-da-função",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#estrutura-da-função",
+    "title": "EvaluateModelBinary",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelBinary"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#funções-chamadas",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#funções-chamadas",
+    "title": "EvaluateModelBinary",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelBinary"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/EvaluateModelBinary.html#ciclo-de-vida",
     "href": "referencia/funcoes/EvaluateModelBinary.html#ciclo-de-vida",
     "title": "EvaluateModelBinary",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModelBinary"
@@ -12061,7 +13909,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModelBinary.html#referências",
     "title": "EvaluateModelBinary",
     "section": "Referências",
-    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nFawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874. https://doi.org/10.1016/j.patrec.2005.10.010\nSaito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\nyardstick: Tidy Characterizations of Model Performance. https://yardstick.tidymodels.org/\n\nGerado a partir de EvaluateModelBinary.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nFawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874. https://doi.org/10.1016/j.patrec.2005.10.010\nSaito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\nyardstick: Tidy Characterizations of Model Performance. https://yardstick.tidymodels.org/\n\nGerado a partir de EvaluateModelBinary.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModelBinary"
@@ -12123,11 +13971,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#estrutura-da-função",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#estrutura-da-função",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#funções-chamadas",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#funções-chamadas",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#ciclo-de-vida",
     "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#ciclo-de-vida",
     "title": "EvaluateModelFeatureImportanceXGBoost",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModelFeatureImportanceXGBoost"
@@ -12182,7 +14052,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#referências",
     "title": "EvaluateModelFeatureImportanceXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T.; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785-794. https://doi.org/10.1145/2939672.2939785\nXGBoost. Feature Importance (xgb.importance). https://xgboost.readthedocs.io/en/stable/R-package/\n\nGerado a partir de EvaluateModelFeatureImportanceXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T.; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785-794. https://doi.org/10.1145/2939672.2939785\nXGBoost. Feature Importance (xgb.importance). https://xgboost.readthedocs.io/en/stable/R-package/\n\nGerado a partir de EvaluateModelFeatureImportanceXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModelFeatureImportanceXGBoost"
@@ -12244,11 +14114,22 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PredictModelData.html#estrutura-da-função",
+    "href": "referencia/funcoes/PredictModelData.html#estrutura-da-função",
+    "title": "PredictModelData",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "PredictModelData"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/PredictModelData.html#ciclo-de-vida",
     "href": "referencia/funcoes/PredictModelData.html#ciclo-de-vida",
     "title": "PredictModelData",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em substituição a ConsolidatePredictionData(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em substituição a ConsolidatePredictionData(), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "PredictModelData"
@@ -12260,6 +14141,17 @@ window.__pfSearchData = [
     "title": "PredictModelData",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nrecria a tabela im.PREDICTION_DATA.",
+    "crumbs": [
+      "Referência das funções",
+      "PredictModelData"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PredictModelData.html#funções-chamadas",
+    "href": "referencia/funcoes/PredictModelData.html#funções-chamadas",
+    "title": "PredictModelData",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "PredictModelData"
@@ -12314,7 +14206,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModelData.html#referências",
     "title": "PredictModelData",
     "section": "Referências",
-    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de PredictModelData.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de PredictModelData.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PredictModelData"
@@ -12376,11 +14268,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PredictModel.html#estrutura-da-função",
+    "href": "referencia/funcoes/PredictModel.html#estrutura-da-função",
+    "title": "PredictModel",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "PredictModel"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/PredictModel.html#ciclo-de-vida",
     "href": "referencia/funcoes/PredictModel.html#ciclo-de-vida",
     "title": "PredictModel",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de im.PREDICTION_DATA por Arrow), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de im.PREDICTION_DATA por Arrow), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "PredictModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PredictModel.html#funções-chamadas",
+    "href": "referencia/funcoes/PredictModel.html#funções-chamadas",
+    "title": "PredictModel",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "PredictModel"
@@ -12435,7 +14349,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModel.html#referências",
     "title": "PredictModel",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de PredictModel.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de PredictModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PredictModel"
@@ -12497,11 +14411,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#estrutura-da-função",
+    "href": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#estrutura-da-função",
+    "title": "Publish_ML_FEATURE_GENERATION",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_FEATURE_GENERATION"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#funções-chamadas",
+    "href": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#funções-chamadas",
+    "title": "Publish_ML_FEATURE_GENERATION",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_FEATURE_GENERATION"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#ciclo-de-vida",
     "href": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#ciclo-de-vida",
     "title": "Publish_ML_FEATURE_GENERATION",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im com identificador provisório), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im com identificador provisório), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_GENERATION"
@@ -12567,7 +14503,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#referências",
     "title": "Publish_ML_FEATURE_GENERATION",
     "section": "Referências",
-    "text": "Referências\nISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3. https://www.iso.org/standard/78915.html\n\nGerado a partir de Publish_ML_FEATURE_GENERATION.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3. https://www.iso.org/standard/78915.html\n\nGerado a partir de Publish_ML_FEATURE_GENERATION.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_GENERATION"
@@ -12629,11 +14565,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#estrutura-da-função",
+    "href": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#estrutura-da-função",
+    "title": "Publish_ML_FEATURE_LINEAGE",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_FEATURE_LINEAGE"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#funções-chamadas",
+    "href": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#funções-chamadas",
+    "title": "Publish_ML_FEATURE_LINEAGE",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_FEATURE_LINEAGE"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#ciclo-de-vida",
     "href": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#ciclo-de-vida",
     "title": "Publish_ML_FEATURE_LINEAGE",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (LINEAGE_CONTENT com a auditoria dos CTAS, gravação em im), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (LINEAGE_CONTENT com a auditoria dos CTAS, gravação em im), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_LINEAGE"
@@ -12699,7 +14657,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#referências",
     "title": "Publish_ML_FEATURE_LINEAGE",
     "section": "Referências",
-    "text": "Referências\nOpenLineage. Object Model and RunEvent specification 2.0.2. https://openlineage.io/spec/2-0-2/OpenLineage.json\n\nGerado a partir de Publish_ML_FEATURE_LINEAGE.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOpenLineage. Object Model and RunEvent specification 2.0.2. https://openlineage.io/spec/2-0-2/OpenLineage.json\n\nGerado a partir de Publish_ML_FEATURE_LINEAGE.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_LINEAGE"
@@ -12761,11 +14719,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#estrutura-da-função",
+    "href": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#estrutura-da-função",
+    "title": "Publish_ML_FEATURE_STORE",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_FEATURE_STORE"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#funções-chamadas",
+    "href": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#funções-chamadas",
+    "title": "Publish_ML_FEATURE_STORE",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_FEATURE_STORE"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#ciclo-de-vida",
     "href": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#ciclo-de-vida",
     "title": "Publish_ML_FEATURE_STORE",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (carga em im e reaproveitamento do contexto), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (carga em im e reaproveitamento do contexto), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_STORE"
@@ -12893,11 +14873,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_REGISTRY.html#estrutura-da-função",
+    "href": "referencia/funcoes/Publish_ML_MODEL_REGISTRY.html#estrutura-da-função",
+    "title": "Publish_ML_MODEL_REGISTRY",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_REGISTRY"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_REGISTRY.html#funções-chamadas",
+    "href": "referencia/funcoes/Publish_ML_MODEL_REGISTRY.html#funções-chamadas",
+    "title": "Publish_ML_MODEL_REGISTRY",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_REGISTRY"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_MODEL_REGISTRY.html#ciclo-de-vida",
     "href": "referencia/funcoes/Publish_ML_MODEL_REGISTRY.html#ciclo-de-vida",
     "title": "Publish_ML_MODEL_REGISTRY",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im com identificador provisório), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im com identificador provisório), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_REGISTRY"
@@ -13025,11 +15027,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#estrutura-da-função",
+    "href": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#estrutura-da-função",
+    "title": "Publish_ML_MODEL_TARGET",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_TARGET"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#funções-chamadas",
+    "href": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#funções-chamadas",
+    "title": "Publish_ML_MODEL_TARGET",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_TARGET"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#ciclo-de-vida",
     "href": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#ciclo-de-vida",
     "title": "Publish_ML_MODEL_TARGET",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em SQL a partir de im.SPLIT_SET, com EVENT_DATE), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em SQL a partir de im.SPLIT_SET, com EVENT_DATE), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_TARGET"
@@ -13095,7 +15119,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#referências",
     "title": "Publish_ML_MODEL_TARGET",
     "section": "Referências",
-    "text": "Referências\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer. https://doi.org/10.1007/978-1-4614-6849-3\n\nGerado a partir de Publish_ML_MODEL_TARGET.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer. https://doi.org/10.1007/978-1-4614-6849-3\n\nGerado a partir de Publish_ML_MODEL_TARGET.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_TARGET"
@@ -13157,11 +15181,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#estrutura-da-função",
+    "href": "referencia/funcoes/PublishVetiverModel.html#estrutura-da-função",
+    "title": "PublishVetiverModel",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#funções-chamadas",
+    "href": "referencia/funcoes/PublishVetiverModel.html#funções-chamadas",
+    "title": "PublishVetiverModel",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/PublishVetiverModel.html#ciclo-de-vida",
     "href": "referencia/funcoes/PublishVetiverModel.html#ciclo-de-vida",
     "title": "PublishVetiverModel",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "PublishVetiverModel"
@@ -13289,11 +15335,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#estrutura-da-função",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#estrutura-da-função",
+    "title": "PublishVetiverModelCard",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#funções-chamadas",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#funções-chamadas",
+    "title": "PublishVetiverModelCard",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/PublishVetiverModelCard.html#ciclo-de-vida",
     "href": "referencia/funcoes/PublishVetiverModelCard.html#ciclo-de-vida",
     "title": "PublishVetiverModelCard",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "PublishVetiverModelCard"
@@ -13359,7 +15427,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PublishVetiverModelCard.html#referências",
     "title": "PublishVetiverModelCard",
     "section": "Referências",
-    "text": "Referências\nMitchell, M.; Wu, S.; Zaldivar, A.; Barnes, P.; Vasserman, L.; Hutchinson, B.; Spitzer, E.; Raji, I. D.; Gebru, T. (2019). Model Cards for Model Reporting. Proceedings of the Conference on Fairness, Accountability, and Transparency, 220-229. https://doi.org/10.1145/3287560.3287596\nPosit. vetiver: Model Cards. https://vetiver.posit.co/learn-more/model-card.html\nSaito, T.; Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de PublishVetiverModelCard.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nMitchell, M.; Wu, S.; Zaldivar, A.; Barnes, P.; Vasserman, L.; Hutchinson, B.; Spitzer, E.; Raji, I. D.; Gebru, T. (2019). Model Cards for Model Reporting. Proceedings of the Conference on Fairness, Accountability, and Transparency, 220-229. https://doi.org/10.1145/3287560.3287596\nPosit. vetiver: Model Cards. https://vetiver.posit.co/learn-more/model-card.html\nSaito, T.; Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de PublishVetiverModelCard.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PublishVetiverModelCard"
@@ -13421,11 +15489,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#estrutura-da-função",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#estrutura-da-função",
+    "title": "PublishPointblankAgent",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#funções-chamadas",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#funções-chamadas",
+    "title": "PublishPointblankAgent",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/PublishPointblankAgent.html#ciclo-de-vida",
     "href": "referencia/funcoes/PublishPointblankAgent.html#ciclo-de-vida",
     "title": "PublishPointblankAgent",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "PublishPointblankAgent"
@@ -13553,11 +15643,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#estrutura-da-função",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#estrutura-da-função",
+    "title": "PublishPointblankInformant",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#funções-chamadas",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#funções-chamadas",
+    "title": "PublishPointblankInformant",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/PublishPointblankInformant.html#ciclo-de-vida",
     "href": "referencia/funcoes/PublishPointblankInformant.html#ciclo-de-vida",
     "title": "PublishPointblankInformant",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "PublishPointblankInformant"
@@ -13685,11 +15797,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#estrutura-da-função",
+    "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#estrutura-da-função",
+    "title": "Publish_ML_MODEL_ARTIFACT",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_ARTIFACT"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#funções-chamadas",
+    "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#funções-chamadas",
+    "title": "Publish_ML_MODEL_ARTIFACT",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_ARTIFACT"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#ciclo-de-vida",
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#ciclo-de-vida",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im, filtro da feature selection com SQL de projeção, importância das features, model card e relatórios do pointblank), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im, filtro da feature selection com SQL de projeção, importância das features, model card e relatórios do pointblank), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13755,7 +15889,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#referências",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nISO/IEC 23053:2022. Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML). https://www.iso.org/standard/74438.html\n\nGerado a partir de Publish_ML_MODEL_ARTIFACT.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nISO/IEC 23053:2022. Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML). https://www.iso.org/standard/74438.html\n\nGerado a partir de Publish_ML_MODEL_ARTIFACT.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13821,7 +15955,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ReadZipEntryRaw.html#ciclo-de-vida",
     "title": "ReadZipEntryRaw",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "ReadZipEntryRaw"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ReadZipEntryRaw.html#estrutura-da-função",
+    "href": "referencia/funcoes/ReadZipEntryRaw.html#estrutura-da-função",
+    "title": "ReadZipEntryRaw",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "ReadZipEntryRaw"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/ReadZipEntryRaw.html#funções-chamadas",
+    "href": "referencia/funcoes/ReadZipEntryRaw.html#funções-chamadas",
+    "title": "ReadZipEntryRaw",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "ReadZipEntryRaw"
@@ -13942,7 +16098,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/InsertModelArtifact.html#ciclo-de-vida",
     "title": "InsertModelArtifact",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de Publish_ML_MODEL_ARTIFACT(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de Publish_ML_MODEL_ARTIFACT(), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "InsertModelArtifact"
@@ -13954,6 +16110,28 @@ window.__pfSearchData = [
     "title": "InsertModelArtifact",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nsubstitui uma linha em im.ML_MODEL_ARTIFACT.",
+    "crumbs": [
+      "Referência das funções",
+      "InsertModelArtifact"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/InsertModelArtifact.html#estrutura-da-função",
+    "href": "referencia/funcoes/InsertModelArtifact.html#estrutura-da-função",
+    "title": "InsertModelArtifact",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "InsertModelArtifact"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/InsertModelArtifact.html#funções-chamadas",
+    "href": "referencia/funcoes/InsertModelArtifact.html#funções-chamadas",
+    "title": "InsertModelArtifact",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "InsertModelArtifact"
@@ -14074,7 +16252,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildArtifactMetadata.html#ciclo-de-vida",
     "title": "BuildArtifactMetadata",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de Publish_ML_MODEL_ARTIFACT(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de Publish_ML_MODEL_ARTIFACT(), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "BuildArtifactMetadata"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildArtifactMetadata.html#estrutura-da-função",
+    "href": "referencia/funcoes/BuildArtifactMetadata.html#estrutura-da-função",
+    "title": "BuildArtifactMetadata",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "BuildArtifactMetadata"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/BuildArtifactMetadata.html#funções-chamadas",
+    "href": "referencia/funcoes/BuildArtifactMetadata.html#funções-chamadas",
+    "title": "BuildArtifactMetadata",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "BuildArtifactMetadata"
@@ -14129,7 +16329,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildArtifactMetadata.html#referências",
     "title": "BuildArtifactMetadata",
     "section": "Referências",
-    "text": "Referências\nOpenLineage. Object Model and RunEvent specification 2.0.2. https://openlineage.io/spec/2-0-2/OpenLineage.json\nSLSA. Provenance v1.0. https://slsa.dev/spec/v1.0/provenance\nEcma International (2024). ECMA-424: CycloneDX Bill of Materials Specification. https://ecma-international.org/publications-and-standards/standards/ecma-424/\n\nGerado a partir de BuildArtifactMetadata.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOpenLineage. Object Model and RunEvent specification 2.0.2. https://openlineage.io/spec/2-0-2/OpenLineage.json\nSLSA. Provenance v1.0. https://slsa.dev/spec/v1.0/provenance\nEcma International (2024). ECMA-424: CycloneDX Bill of Materials Specification. https://ecma-international.org/publications-and-standards/standards/ecma-424/\n\nGerado a partir de BuildArtifactMetadata.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildArtifactMetadata"
@@ -14184,7 +16384,29 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateUUIDv7.html#ciclo-de-vida",
     "title": "GenerateUUIDv7",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de Publish_ML_MODEL_ARTIFACT(), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, extraída de Publish_ML_MODEL_ARTIFACT(), em estágio homologado.",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateUUIDv7"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateUUIDv7.html#estrutura-da-função",
+    "href": "referencia/funcoes/GenerateUUIDv7.html#estrutura-da-função",
+    "title": "GenerateUUIDv7",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "GenerateUUIDv7"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/GenerateUUIDv7.html#funções-chamadas",
+    "href": "referencia/funcoes/GenerateUUIDv7.html#funções-chamadas",
+    "title": "GenerateUUIDv7",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "GenerateUUIDv7"
@@ -14239,7 +16461,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateUUIDv7.html#referências",
     "title": "GenerateUUIDv7",
     "section": "Referências",
-    "text": "Referências\nDavis, K., Peabody, B., & Leach, P. (2024). RFC 9562: Universally Unique IDentifiers (UUIDs). IETF. https://www.rfc-editor.org/rfc/rfc9562\n\nGerado a partir de GenerateUUIDv7.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, K., Peabody, B., & Leach, P. (2024). RFC 9562: Universally Unique IDentifiers (UUIDs). IETF. https://www.rfc-editor.org/rfc/rfc9562\n\nGerado a partir de GenerateUUIDv7.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateUUIDv7"
@@ -14301,11 +16523,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_PREDICTION.html#estrutura-da-função",
+    "href": "referencia/funcoes/Publish_ML_MODEL_PREDICTION.html#estrutura-da-função",
+    "title": "Publish_ML_MODEL_PREDICTION",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_PREDICTION"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_PREDICTION.html#funções-chamadas",
+    "href": "referencia/funcoes/Publish_ML_MODEL_PREDICTION.html#funções-chamadas",
+    "title": "Publish_ML_MODEL_PREDICTION",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_PREDICTION"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_MODEL_PREDICTION.html#ciclo-de-vida",
     "href": "referencia/funcoes/Publish_ML_MODEL_PREDICTION.html#ciclo-de-vida",
     "title": "Publish_ML_MODEL_PREDICTION",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im com identificadores provisórios), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im com identificadores provisórios), em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_PREDICTION"
@@ -14433,11 +16677,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#estrutura-da-função",
+    "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#estrutura-da-função",
+    "title": "Publish_ML_MODEL_ARTIFACT_LOG",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_ARTIFACT_LOG"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#funções-chamadas",
+    "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#funções-chamadas",
+    "title": "Publish_ML_MODEL_ARTIFACT_LOG",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Publish_ML_MODEL_ARTIFACT_LOG"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#ciclo-de-vida",
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#ciclo-de-vida",
     "title": "Publish_ML_MODEL_ARTIFACT_LOG",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT_LOG"
@@ -14503,7 +16769,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#referências",
     "title": "Publish_ML_MODEL_ARTIFACT_LOG",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\nautometric: Background Resource Logging. R package. https://wlandau.github.io/autometric/\n\nGerado a partir de Publish_ML_MODEL_ARTIFACT_LOG.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\nautometric: Background Resource Logging. R package. https://wlandau.github.io/autometric/\n\nGerado a partir de Publish_ML_MODEL_ARTIFACT_LOG.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT_LOG"
@@ -14565,11 +16831,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/learning-tasks/desercao/Generate_TARGET.html#estrutura-da-função",
+    "href": "referencia/learning-tasks/desercao/Generate_TARGET.html#estrutura-da-função",
+    "title": "Generate_TARGET · desercao",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Generate_TARGET · desercao"
+    ]
+  },
+  {
+    "objectID": "referencia/learning-tasks/desercao/Generate_TARGET.html#funções-chamadas",
+    "href": "referencia/learning-tasks/desercao/Generate_TARGET.html#funções-chamadas",
+    "title": "Generate_TARGET · desercao",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Generate_TARGET · desercao"
+    ]
+  },
+  {
     "objectID": "referencia/learning-tasks/desercao/Generate_TARGET.html#ciclo-de-vida",
     "href": "referencia/learning-tasks/desercao/Generate_TARGET.html#ciclo-de-vida",
     "title": "Generate_TARGET · desercao",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Generate_TARGET · desercao"
@@ -14697,11 +16985,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/learning-tasks/of_inflow/Generate_TARGET.html#estrutura-da-função",
+    "href": "referencia/learning-tasks/of_inflow/Generate_TARGET.html#estrutura-da-função",
+    "title": "Generate_TARGET · of_inflow",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Generate_TARGET · of_inflow"
+    ]
+  },
+  {
+    "objectID": "referencia/learning-tasks/of_inflow/Generate_TARGET.html#funções-chamadas",
+    "href": "referencia/learning-tasks/of_inflow/Generate_TARGET.html#funções-chamadas",
+    "title": "Generate_TARGET · of_inflow",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Generate_TARGET · of_inflow"
+    ]
+  },
+  {
     "objectID": "referencia/learning-tasks/of_inflow/Generate_TARGET.html#ciclo-de-vida",
     "href": "referencia/learning-tasks/of_inflow/Generate_TARGET.html#ciclo-de-vida",
     "title": "Generate_TARGET · of_inflow",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Generate_TARGET · of_inflow"
@@ -14833,7 +17143,7 @@ window.__pfSearchData = [
     "href": "referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.html#ciclo-de-vida",
     "title": "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 da learning task, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 da learning task, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow"
@@ -14845,6 +17155,28 @@ window.__pfSearchData = [
     "title": "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nrecria a tabela OF_HIST_PRIMEIRO_CONSENT_INFLOW no Oracle quando desatualizada.",
+    "crumbs": [
+      "Referência das funções",
+      "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow"
+    ]
+  },
+  {
+    "objectID": "referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.html#estrutura-da-função",
+    "href": "referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.html#estrutura-da-função",
+    "title": "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow"
+    ]
+  },
+  {
+    "objectID": "referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.html#funções-chamadas",
+    "href": "referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.html#funções-chamadas",
+    "title": "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow"
@@ -14961,11 +17293,33 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/learning-tasks/of_outflow/Generate_TARGET.html#estrutura-da-função",
+    "href": "referencia/learning-tasks/of_outflow/Generate_TARGET.html#estrutura-da-função",
+    "title": "Generate_TARGET · of_outflow",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Generate_TARGET · of_outflow"
+    ]
+  },
+  {
+    "objectID": "referencia/learning-tasks/of_outflow/Generate_TARGET.html#funções-chamadas",
+    "href": "referencia/learning-tasks/of_outflow/Generate_TARGET.html#funções-chamadas",
+    "title": "Generate_TARGET · of_outflow",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
+    "crumbs": [
+      "Referência das funções",
+      "Generate_TARGET · of_outflow"
+    ]
+  },
+  {
     "objectID": "referencia/learning-tasks/of_outflow/Generate_TARGET.html#ciclo-de-vida",
     "href": "referencia/learning-tasks/of_outflow/Generate_TARGET.html#ciclo-de-vida",
     "title": "Generate_TARGET · of_outflow",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Generate_TARGET · of_outflow"
@@ -15097,7 +17451,7 @@ window.__pfSearchData = [
     "href": "referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.html#ciclo-de-vida",
     "title": "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 da learning task, em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 da learning task, em estágio homologado.",
     "crumbs": [
       "Referência das funções",
       "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow"
@@ -15109,6 +17463,28 @@ window.__pfSearchData = [
     "title": "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nrecria a tabela OF_HIST_PRIMEIRO_CONSENT_OUTFLOW no Oracle quando desatualizada.",
+    "crumbs": [
+      "Referência das funções",
+      "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow"
+    ]
+  },
+  {
+    "objectID": "referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.html#estrutura-da-função",
+    "href": "referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.html#estrutura-da-função",
+    "title": "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow",
+    "section": "Estrutura da Função",
+    "text": "Estrutura da Função",
+    "crumbs": [
+      "Referência das funções",
+      "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow"
+    ]
+  },
+  {
+    "objectID": "referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.html#funções-chamadas",
+    "href": "referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.html#funções-chamadas",
+    "title": "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow",
+    "section": "Funções Chamadas",
+    "text": "Funções Chamadas",
     "crumbs": [
       "Referência das funções",
       "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow"
@@ -15174,7 +17550,7 @@ window.__pfSearchData = [
     "href": "apendices/referencias.html",
     "title": "Apêndice A — Bibliografia",
     "section": "",
-    "text": "AGÊNCIA NACIONAL DE PROTEÇÃO DE DADOS. Agenda Regulatória para o\nbiênio 2025-2026: Resolução CD/ANPD nº 23, de 9 de dezembro de 2024,\nalterada pela Resolução CD/ANPD nº 31, de 22 de dezembro de\n2025. Brasília, 2025. Disponível em: &lt;https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1&gt;.\nAcesso em: 29 nov. 2026\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Hamilton:\nFunctions, nodes & dataflow. [S.l.: S.n.].\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Arrow:\nColumnar Format. [S.l.: S.n.].\n\n\nARP, Robert; SMITH, Barry; SPEAR, Andrew D. Building Ontologies\nwith Basic Formal Ontology. Cambridge: MIT Press, 2015.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR\n10520: informação e documentação: citações em documentos:\napresentação. Rio de JaneiroABNT, 2023.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023:\ninformação e documentação: referências: elaboração. Rio de\nJaneiroABNT, 2025.\n\n\nBANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de\nmaio de 2025: divulga a versão 7.0 do Manual de APIs do Open\nFinance. Brasília, 2025. Disponível em: &lt;https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf&gt;.\nAcesso em: 29 nov. 2026\n\n\nBASEL COMMITTEE ON BANKING SUPERVISION. Principles for Effective\nRisk Data Aggregation and Risk Reporting. [S.l.]: Bank\nfor International Settlements, 2013. Disponível em: &lt;https://www.bis.org/publ/bcbs239.htm&gt;.\n\n\nBEIER, Sofie. Reading Letters: Designing for\nLegibility. Amsterdam: BIS Publishers, 2012.\n\n\nBEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. YAML Ain’t Markup\nLanguage (YAML) Version 1.2.2., 2021. Disponível em: &lt;https://yaml.org/spec/1.2.2/&gt;\n\n\nBIGELOW, Charles. Typeface features\nand legibility research. Vision Research, v. 165,\np. 162–172, 2019.\n\n\nBOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM. SR 26-2:\nRevised Guidance on Model Risk Management., 2026. Disponível\nem: &lt;https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm&gt;.\nAcesso em: 29 nov. 2026\n\n\nBOX, George E. P. Science and\nStatistics. Journal of the American Statistical\nAssociation, v. 71, n. 356, p. 791–799, 1976.\n\n\nBRASIL. Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de\nProteção de Dados Pessoais., 2018. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm&gt;.\nAcesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.557, de\n23 de fevereiro de 2017., 2017. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4557&tipo=Resolu%C3%A7%C3%A3o&gt;.\nAcesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.893, de\n26 de fevereiro de 2021: política de segurança cibernética e requisitos\npara a contratação de serviços de processamento e armazenamento de dados\ne de computação em nuvem., 2021. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 5.274, de\n18 de dezembro de 2025: altera a Resolução CMN nº 4.893, de 26 de\nfevereiro de 2021., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL.\nResolução Conjunta nº 18, de 28 de novembro de 2025: dispõe\nsobre a política de qualidade das informações prestadas na esfera de\natuação do Banco Central do Brasil., 2025. Disponível em:\n&lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. PODER EXECUTIVO. Projeto de Lei nº 6.237, de 2025:\ninstitui o Sistema Nacional para Desenvolvimento, Regulação e Governança\nde Inteligência Artificial. Brasília, 2025. Disponível em:\n&lt;https://www.planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2025/pl/pl-6237.htm&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. SENADO FEDERAL. Projeto de Lei nº 2.338, de 2023: dispõe\nsobre o uso da inteligência artificial., 2023. Disponível em:\n&lt;https://www25.senado.leg.br/web/atividade/materias/-/materia/157233&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRAY, Tim. RFC 8259: The JavaScript Object Notation (JSON) Data\nInterchange Format. Internet Engineering Task Force, 2017.\nDisponível em: &lt;https://www.rfc-editor.org/rfc/rfc8259&gt;\n\n\nBRINGHURST, Robert. The Elements of Typographic Style.\n4. ed. Seattle: Hartley & Marks, 2012.\n\n\nBRITO, João B. G. et al. A Framework to Improve\nChurn Prediction Performance in Retail Banking. Financial\nInnovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and\nExplaining Customer Data Sharing in the Open Banking. In: :\nCommunications em Computer e Information Science.Cham: Springer, 2026.\n\n\nCÂMARA DOS DEPUTADOS. Comissão aprova regra sobre uso de dados\npor inteligência artificial (PL nº 6.706/2025). Agência Câmara\nde Notícias, 2026. Disponível em: &lt;https://www.camara.leg.br/noticias/1297801-comissao-aprova-regra-sobre-uso-de-dados-por-inteligencia-artificial&gt;.\nAcesso em: 29 nov. 2026\n\n\nCAMPBELL, Laine; MAJORS, Charity. Database Reliability\nEngineering: Designing and Operating Resilient Database\nSystems. Sebastopol: O’Reilly Media, 2017.\n\n\nCHEN, Tianqi; GUESTRIN, Carlos. XGBoost: A Scalable Tree\nBoosting System. In: ACM, 2016. Disponível em: &lt;https://arxiv.org/abs/1603.02754&gt;\n\n\nCOMPETITION AND MARKETS AUTHORITY. The Retail Banking Market\nInvestigation Order 2017. London, 2017. Disponível em: &lt;https://www.gov.uk/government/publications/retail-banking-market-investigation-order-2017&gt;.\nAcesso em: 29 nov. 2026\n\n\nCONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução\nConjunta nº 1, de 4 de maio de 2020: dispõe sobre a implementação do\nSistema Financeiro Aberto (Open Banking). Brasília, 2020.\nDisponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1&gt;.\nAcesso em: 29 nov. 2026\n\n\nCUNHA, Antônio Geraldo da. Dicionário Etimológico da Língua\nPortuguesa. 4. ed. Rio de Janeiro: Lexikon, 2010.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK:\nData Management Body of Knowledge. 2. ed. Basking Ridge:\nTechnics Publications, 2017.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK2\nRevised Edition: FAQs. [S.l.: S.n.].\n\n\nDAVIS, Jesse; GOADRICH, Mark. The Relationship Between\nPrecision-Recall and ROC Curves. In: 2006.\n\n\nDELL TECHNOLOGIES. PowerEdge\nMX740c: Spec Sheet. [S.l.: S.n.].\n\n\nDEMAREST ADVOGADOS. Inteligência artificial reacende debates na\nCâmara dos Deputados., 2026. Disponível em: &lt;https://www.demarest.com.br/inteligencia-artificial-reacende-debates-na-camara-dos-deputados/&gt;.\nAcesso em: 29 nov. 2026\n\n\nDORA. Capabilities: Database Change Management., 2026.\nDisponível em: &lt;https://dora.dev/capabilities/database-change-management/&gt;.\nAcesso em: 29 nov. 2026\n\n\nDUCKDB FOUNDATION. DuckDB\nDocumentation: Attach and In-Memory Databases. [S.l.:\nS.n.].\n\n\nECMA INTERNATIONAL. ECMA-404: The JSON Data Interchange\nSyntax., 2017. Disponível em: &lt;https://ecma-international.org/publications-and-standards/standards/ecma-404/&gt;\n\n\nEKEN, Beyza et al. A\nMultivocal Review of MLOps Practices, Challenges and Open\nIssues. ACM Computing Surveys, v. 58, n. 2, p. 39,\n2025.\n\n\nEROGLU, Hakan et al. Opening doors to open finance:\nevidence from the international experience. [S.l.]:\nBank for International Settlements, 2026. Disponível em: &lt;https://www.bis.org/publ/bppdf/bispap168.htm&gt;.\nAcesso em: 29 nov. 2026.\n\n\nFADER, Peter S.; HARDIE, Bruce G. S.; LEE, Ka Lok. RFM and\nCLV: Using Iso-Value Curves for Customer Base Analysis.\nJournal of Marketing Research, v. 42, n. 4, p. 415–430,\n2005.\n\n\nFAWCETT, Tom. An\nIntroduction to ROC Analysis. Pattern\nRecognition Letters, v. 27, n. 8, p. 861–874, 2006.\n\n\nFEURER, Matthias; SPRINGENBERG, Jost Tobias; HUTTER, Frank. Initializing\nBayesian Hyperparameter Optimization via Meta-Learning.\nIn: 2015.\n\n\nFUTURE OF PRIVACY FORUM. The AI Act Implementation Timeline:\nWhat Changes Under the AI Omnibus?, 2026. Disponível em: &lt;https://fpf.org/?p=250371&gt;.\nAcesso em: 29 nov. 2026\n\n\nGARRY, Chris. Apollo-11: Original Apollo 11 Guidance Computer\n(AGC) Source Code for the Command and Lunar Modules.\nRepositório GitHub, 2016. Disponível em: &lt;https://github.com/chrislgarry/Apollo-11&gt;.\nAcesso em: 1 dez. 2026\n\n\nGRUBER, Thomas R. A\nTranslation Approach to Portable Ontology Specifications.\nKnowledge Acquisition, v. 5, n. 2, p. 199–220, 1993.\n\n\nGUYON, Isabelle; ELISSEEFF, André. An Introduction to\nVariable and Feature Selection. Journal of Machine Learning\nResearch, v. 3, p. 1157–1182, 2003.\n\n\nHARPER, Douglas. Online Etymology Dictionary:\npipeline., 2026. Disponível em: &lt;https://www.etymonline.com/word/pipeline&gt;.\nAcesso em: 29 nov. 2026\n\n\nHASTIE, Trevor; TIBSHIRANI, Robert; FRIEDMAN, Jerome. The Elements of\nStatistical Learning: Data Mining, Inference, and\nPrediction. 2. ed. New York: Springer, 2009.\n\n\nHE, Haibo et al. ADASYN:\nAdaptive Synthetic Sampling Approach for Imbalanced Learning.\nIn: 2008.\n\n\nHELDT, Rodrigo; SILVEIRA, Cleo Schmitt; LUCE, Fernando Bins. Predicting Customer\nValue per Product: From RFM to RFM/P.\nJournal of Business Research, v. 127, p. 444–453, 2021.\n\n\nHENRY, Lionel; WICKHAM, Hadley. lifecycle:\nManage the Life Cycle of your Package Functions. [S.l.:\nS.n.].\n\n\nHERMANN, Jeremy; DEL BALSO, Mike. Meet\nMichelangelo: Uber’s Machine Learning\nPlatform. Uber Engineering Blog, 2017. Disponível em: &lt;https://www.uber.com/blog/michelangelo-machine-learning-platform/&gt;\n\n\nHJØRLAND, Birger. What is Knowledge Organization (KO)?\nKnowledge Organization, v. 35, n. 2-3, p. 86–101, 2008.\n\n\nIANNONE, Richard. pointblank: Data Validation\nand Organization of Metadata for Local and Remote Tables.\n[S.l.: S.n.].\n\n\nIBM. IBM Plex: the package of IBM’s\ntypeface., 2017. Disponível em: &lt;https://github.com/IBM/plex&gt;.\nAcesso em: 1 dez. 2026\n\n\nIBM. IBM Design Language: Typeface.,\nb2026. Disponível em: &lt;https://www.ibm.com/design/language/typography/typeface/&gt;.\nAcesso em: 1 dez. 2026\n\n\nIBM. Carbon Design System: Typography\noverview., a2026. Disponível em: &lt;https://carbondesignsystem.com/elements/typography/overview/&gt;.\nAcesso em: 1 dez. 2026\n\n\nINSTITUTO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL. PL 2338/2023:\nonde está o projeto de lei de IA em outubro de 2026., 2026.\nDisponível em: &lt;https://institutobrasileiro.ia.br/artigos/pl-2338-2023-onde-esta-o-projeto-de-lei-de-ia/&gt;.\nAcesso em: 29 nov. 2026\n\n\nINTEL CORPORATION. Intel\nXeon Platinum 8260 Processor: Specifications. [S.l.:\nS.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI DPC++/C++ Compiler Developer Guide and Reference.\n[S.l.: S.n.].\n\n\nINTEL CORPORATION. Compiling\nand Running an OpenMP Application. [S.l.: S.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI Math Kernel Library Developer Reference. [S.l.:\nS.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI Threading Building Blocks Developer Guide.\n[S.l.: S.n.].\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n14977:1996: Information technology: Syntactic metalanguage:\nExtended BNF. GenevaISO, 1996. Disponível em: &lt;https://www.iso.org/standard/26153.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO\n25964-1:2011: Information and Documentation: Thesauri and\nInteroperability with Other Vocabularies: Part 1: Thesauri for\nInformation Retrieval., 2011. Disponível em: &lt;https://www.iso.org/standard/53657.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n11179-5:2015: Information technology: Metadata registries (MDR):\nPart 5: Naming principles. GenevaISO, 2015. Disponível em:\n&lt;https://www.iso.org/standard/60341.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 1087:2019:\nTerminology Work and Terminology Science: Vocabulary., 2019.\nDisponível em: &lt;https://www.iso.org/standard/62330.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n21838-2:2021: Information Technology: Top-Level Ontologies (TLO): Part\n2: Basic Formal Ontology (BFO)., 2021. Disponível em: &lt;https://www.iso.org/standard/74572.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n22989:2022: Information Technology: Artificial Intelligence: Artificial\nIntelligence Concepts and Terminology., a2022. Disponível em:\n&lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n23053:2022: Framework for Artificial Intelligence Systems Using Machine\nLearning., b2022. Disponível em: &lt;https://www.iso.org/standard/74438.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 704:2022:\nTerminology Work: Principles and Methods., c2022. Disponível\nem: &lt;https://www.iso.org/standard/79077.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL\nELECTROTECHNICAL COMMISSION. ISO/IEC Guide 2:2004:\nStandardization and Related Activities: General Vocabulary.,\n2004. Disponível em: &lt;https://www.iso.org/standard/39976.html&gt;\n\n\nISO 20022 REGISTRATION AUTHORITY. ISO 20022: Universal Financial Industry\nMessage Scheme. [S.l.: S.n.].\n\n\nISO/IEC JTC 1. ISO/IEC JTC 1: Information Technology.,\n2026. Disponível em: &lt;https://jtc1info.org/&gt;. Acesso em:\n29 nov. 2026\n\n\nJONES, Donald R.; SCHONLAU, Matthias; WELCH, William J. Efficient Global\nOptimization of Expensive Black-Box Functions. Journal of\nGlobal Optimization, v. 13, n. 4, p. 455–492, 1998.\n\n\nJSON SCHEMA ORGANIZATION. JSON Schema Blog: publicação de 13 de\njaneiro de 2025 sobre a estabilidade da especificação., 2025.\nDisponível em: &lt;https://json-schema.org/blog/posts/stable-json-schema&gt;.\nAcesso em: 29 nov. 2026\n\n\nKAUFMAN, Shachar et al. Leakage in Data Mining:\nFormulation, Detection, and Avoidance. ACM Transactions on\nKnowledge Discovery from Data, v. 6, n. 4, p. 1–21, 2012.\n\n\nKLEEN, Andi et al. numactl: NUMA Policy\nControl. [S.l.: S.n.].\n\n\nKOHAVI, Ron. A Study of Cross-Validation and Bootstrap for Accuracy\nEstimation and Model Selection. In: 1995.\n\n\nKREUZBERGER, Dominik; KÜHL, Niklas; HIRSCHL, Sebastian. Machine Learning\nOperations (MLOps): Overview, Definition, and\nArchitecture. IEEE Access, v. 11, p. 31866–31879,\n2023.\n\n\nKUHN, Max; JOHNSON, Kjell. Feature Engineering and Selection:\nA Practical Approach for Predictive Models.\n[S.l.]: Chapman; Hall/CRC, 2019.\n\n\nLANDAU, William Michael. The targets R\nPackage: a Dynamic Make-like Function-Oriented Pipeline\nToolkit for Reproducibility and High-Performance Computing.\nJournal of Open Source Software, v. 6, n. 57, p. 2959,\n2021.\n\n\nLEIJEN, Daan; ZORN, Benjamin; MOURA, Leonardo de. Mimalloc: Free\nList Sharding in Action. [S.l.]: Microsoft Research,\n2019. Disponível em: &lt;https://www.microsoft.com/en-us/research/publication/mimalloc-free-list-sharding-in-action/&gt;.\n\n\nLIANG, Weixin et al. Systematic Analysis of\n32,111 AI Model Cards Characterizes Documentation Practice\nin AI. Nature Machine Intelligence, v.\n6, n. 7, p. 744–753, 2024.\n\n\nLINUX KERNEL ORGANIZATION. tuna: Thread\nand IRQ Affinity Tuning. [S.l.: S.n.].\n\n\nMANI, Inderjeet; ZHANG, Jianping. kNN Approach to\nUnbalanced Data Distributions: A Case Study Involving Information\nExtraction. In: 2003.\n\n\nMARS, Jason et al. The Jaseci Programming Paradigm and\nRuntime Stack: Building Scale-out Production Applications Easy and\nFast. arXiv:2305.09864, 2023. Disponível em: &lt;https://arxiv.org/abs/2305.09864&gt;\n\n\nMICROSOFT. mimalloc: Compact General\nPurpose Allocator. [S.l.: S.n.].\n\n\nMILES, Alistair; BECHHOFER, Sean. SKOS Simple Knowledge\nOrganization System Reference. World Wide Web Consortium, 2009.\nDisponível em: &lt;https://www.w3.org/TR/skos-reference/&gt;\n\n\nMITCHELL, Margaret et al. Model Cards for Model\nReporting. In: New York: ACM, 2019.\n\n\nMONTAIGNE, Michel de. Les Essais. Paris: Presses\nuniversitaires de France, 1965.\n\n\nMUNAPPY, Aiswarya Raj et al. From Ad-Hoc Data\nAnalytics to DataOps. In: ACM, 2020.\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. HECC\nKnowledge Base: Glossary. High-End Computing Capability (HECC),\nNASA Ames Research Center, b2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb/glossary/&gt;.\nAcesso em: 30 nov. 2026\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. Cascade Lake Processor\nNumbering. HECC Knowledge Base, a2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb_upload/image/cascade_lake_processor_numbering.jpg&gt;.\nAcesso em: 1 dez. 2026\n\n\nONNX PROJECT. ONNX: Open Neural Network\nExchange: Intermediate Representation. [S.l.:\nS.n.].\n\n\nOPEN BANKING LIMITED. Open\nBanking Standard: Security Profiles. [S.l.: S.n.].\n\n\nOPEN FINANCE BRASIL. Open\nFinance Brasil Financial-grade API Security Profile: versão\n2.1.0. [S.l.: S.n.].\n\n\nOPENLINEAGE PROJECT. OpenLineage:\nObject Model. [S.l.: S.n.].\n\n\nOPENMP ARCHITECTURE REVIEW BOARD. OpenMP Application Programming\nInterface. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nLinux: Reviewing TuneD Profiles. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase Administrator’s Guide, 19c. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase In-Memory Guide, 19c: Optimizing Aggregation.\n[S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase JSON Developer’s Guide, 19c. [S.l.:\nS.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase SQL Language Reference, 19c. [S.l.:\nS.n.].\n\n\nPRECHELT, Lutz. Early\nStopping: But When? In: Neural Networks: Tricks of\nthe Trade. Lecture Notes em Computer Science. [S.l.]:\nSpringer, 1998. v. 1524 p. 55–69.\n\n\nPRESTON-WERNER, Tom. Semantic Versioning\n2.0.0. [S.l.: S.n.].\n\n\nPRUDENTIAL REGULATION AUTHORITY. SS1/23: Model Risk Management\nPrinciples for Banks. Bank of England, 2023. Disponível em:\n&lt;https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss&gt;.\nAcesso em: 29 nov. 2026\n\n\nRAASVELDT, Mark; MÜHLEISEN, Hannes. DuckDB: an\nEmbeddable Analytical Database. In: 2019.\n\n\nRED HAT. tuned: Tuning Profile\nDelivery Mechanism. [S.l.: S.n.].\n\n\nRITCHIE, Dennis M. The\nDevelopment of the C Language. ACM SIGPLAN\nNotices, v. 28, n. 3, p. 201–208, 1993.\n\n\nROGOZHNIKOV, Alex. Gradient Boosting Interactive\nPlayground., 2016. Disponível em: &lt;https://arogozhnikov.github.io/2016/07/05/gradient_boosting_playground.html&gt;.\nAcesso em: 2 dez. 2026\n\n\nSAITO, Takaya; REHMSMEIER, Marc. The Precision-Recall\nPlot Is More Informative than the ROC Plot When Evaluating\nBinary Classifiers on Imbalanced Datasets. PLOS\nONE, v. 10, n. 3, p. e0118432, 2015.\n\n\nSHAHRIARI, Bobak et al. Taking the Human Out\nof the Loop: A Review of Bayesian Optimization.\nProceedings of the IEEE, v. 104, n. 1, p. 148–175,\n2016.\n\n\nSILGE, Julia. vetiver:\nVersion, Share, Deploy, and Monitor Models. [S.l.:\nS.n.].\n\n\nSILGE, Julia. pins: Pin,\nDiscover, and Share Resources. [S.l.: S.n.].\n\n\nSNOEK, Jasper; LAROCHELLE, Hugo; ADAMS, Ryan P. Practical\nBayesian Optimization of Machine Learning Algorithms.\nIn: 2012.\n\n\nSUTER, Frédéric et al. A Terminology for\nScientific Workflow Systems. Future Generation Computer\nSystems, v. 174, p. 107974, 2025.\n\n\nTHE LINUX KERNEL DOCUMENTATION. Documentation\nfor /proc/sys/vm/, versão 5.14. [S.l.: S.n.].\n\n\nTORVALDS, Linus. Re: [RFC] Convert builin-mailinfo.c to use The\nBetter String Library. Lista de discussão git@vger.kernel.org,\n2007. Disponível em: &lt;https://public-inbox.org/git/alpine.LFD.0.999.0709061839510.5626@evo.linux-foundation.org/&gt;.\nAcesso em: 1 dez. 2026\n\n\nUNIÃO EUROPEIA. Diretiva (UE) 2015/2366 do Parlamento Europeu e\ndo Conselho, de 25 de novembro de 2015, relativa aos serviços de\npagamento no mercado interno (PSD2)., 2015. Disponível em:\n&lt;https://eur-lex.europa.eu/eli/dir/2015/2366/oj&gt;.\nAcesso em: 29 nov. 2026\n\n\nUNIÃO EUROPEIA. Regulamento (UE) 2024/1689 do Parlamento Europeu\ne do Conselho, de 13 de junho de 2024, que cria regras harmonizadas em\nmatéria de inteligência artificial., 2024. Disponível em:\n&lt;https://eur-lex.europa.eu/eli/reg/2024/1689/oj&gt;.\nAcesso em: 29 nov. 2026\n\n\nUXL FOUNDATION. oneAPI:\nOpen Source Projects. [S.l.: S.n.].\n\n\nWRIGHT, Austin et al. JSON Schema: A Media\nType for Describing JSON Documents., 2022. Disponível em:\n&lt;https://json-schema.org/draft/2020-12/json-schema-core&gt;.\nAcesso em: 20 out. 2026",
+    "text": "AGÊNCIA NACIONAL DE PROTEÇÃO DE DADOS. Agenda Regulatória para o\nbiênio 2025-2026: Resolução CD/ANPD nº 23, de 9 de dezembro de 2024,\nalterada pela Resolução CD/ANPD nº 31, de 22 de dezembro de\n2025. Brasília, 2025. Disponível em: &lt;https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1&gt;.\nAcesso em: 29 nov. 2026\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Hamilton:\nFunctions, nodes & dataflow. [S.l.: S.n.].\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Arrow:\nColumnar Format. [S.l.: S.n.].\n\n\nARP, Robert; SMITH, Barry; SPEAR, Andrew D. Building Ontologies\nwith Basic Formal Ontology. Cambridge: MIT Press, 2015.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR\n10520: informação e documentação: citações em documentos:\napresentação. Rio de JaneiroABNT, 2023.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023:\ninformação e documentação: referências: elaboração. Rio de\nJaneiroABNT, 2025.\n\n\nBANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de\nmaio de 2025: divulga a versão 7.0 do Manual de APIs do Open\nFinance. Brasília, 2025. Disponível em: &lt;https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf&gt;.\nAcesso em: 29 nov. 2026\n\n\nBASEL COMMITTEE ON BANKING SUPERVISION. Principles for Effective\nRisk Data Aggregation and Risk Reporting. [S.l.]: Bank\nfor International Settlements, 2013. Disponível em: &lt;https://www.bis.org/publ/bcbs239.htm&gt;.\n\n\nBEIER, Sofie. Reading Letters: Designing for\nLegibility. Amsterdam: BIS Publishers, 2012.\n\n\nBEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. YAML Ain’t Markup\nLanguage (YAML) Version 1.2.2., 2021. Disponível em: &lt;https://yaml.org/spec/1.2.2/&gt;\n\n\nBIGELOW, Charles. Typeface features\nand legibility research. Vision Research, v. 165,\np. 162–172, 2019.\n\n\nBOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM. SR 26-2:\nRevised Guidance on Model Risk Management., 2026. Disponível\nem: &lt;https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm&gt;.\nAcesso em: 29 nov. 2026\n\n\nBOX, George E. P. Science and\nStatistics. Journal of the American Statistical\nAssociation, v. 71, n. 356, p. 791–799, 1976.\n\n\nBRASIL. Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de\nProteção de Dados Pessoais., 2018. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm&gt;.\nAcesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.557, de\n23 de fevereiro de 2017., 2017. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4557&tipo=Resolu%C3%A7%C3%A3o&gt;.\nAcesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.893, de\n26 de fevereiro de 2021: política de segurança cibernética e requisitos\npara a contratação de serviços de processamento e armazenamento de dados\ne de computação em nuvem., 2021. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 5.274, de\n18 de dezembro de 2025: altera a Resolução CMN nº 4.893, de 26 de\nfevereiro de 2021., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL.\nResolução Conjunta nº 18, de 28 de novembro de 2025: dispõe\nsobre a política de qualidade das informações prestadas na esfera de\natuação do Banco Central do Brasil., 2025. Disponível em:\n&lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. PODER EXECUTIVO. Projeto de Lei nº 6.237, de 2025:\ninstitui o Sistema Nacional para Desenvolvimento, Regulação e Governança\nde Inteligência Artificial. Brasília, 2025. Disponível em:\n&lt;https://www.planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2025/pl/pl-6237.htm&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. SENADO FEDERAL. Projeto de Lei nº 2.338, de 2023: dispõe\nsobre o uso da inteligência artificial., 2023. Disponível em:\n&lt;https://www25.senado.leg.br/web/atividade/materias/-/materia/157233&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRAY, Tim. RFC 8259: The JavaScript Object Notation (JSON) Data\nInterchange Format. Internet Engineering Task Force, 2017.\nDisponível em: &lt;https://www.rfc-editor.org/rfc/rfc8259&gt;\n\n\nBRINGHURST, Robert. The Elements of Typographic Style.\n4. ed. Seattle: Hartley & Marks, 2012.\n\n\nBRITO, João B. G. et al. A Framework to Improve\nChurn Prediction Performance in Retail Banking. Financial\nInnovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and\nExplaining Customer Data Sharing in the Open Banking. In: :\nCommunications em Computer e Information Science.Cham: Springer, 2026.\n\n\nCÂMARA DOS DEPUTADOS. Comissão aprova regra sobre uso de dados\npor inteligência artificial (PL nº 6.706/2025). Agência Câmara\nde Notícias, 2026. Disponível em: &lt;https://www.camara.leg.br/noticias/1297801-comissao-aprova-regra-sobre-uso-de-dados-por-inteligencia-artificial&gt;.\nAcesso em: 29 nov. 2026\n\n\nCAMPBELL, Laine; MAJORS, Charity. Database Reliability\nEngineering: Designing and Operating Resilient Database\nSystems. Sebastopol: O’Reilly Media, 2017.\n\n\nCHEN, Tianqi; GUESTRIN, Carlos. XGBoost: A Scalable Tree\nBoosting System. In: ACM, 2016. Disponível em: &lt;https://arxiv.org/abs/1603.02754&gt;\n\n\nCOMPETITION AND MARKETS AUTHORITY. The Retail Banking Market\nInvestigation Order 2017. London, 2017. Disponível em: &lt;https://www.gov.uk/government/publications/retail-banking-market-investigation-order-2017&gt;.\nAcesso em: 29 nov. 2026\n\n\nCONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução\nConjunta nº 1, de 4 de maio de 2020: dispõe sobre a implementação do\nSistema Financeiro Aberto (Open Banking). Brasília, 2020.\nDisponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1&gt;.\nAcesso em: 29 nov. 2026\n\n\nCUNHA, Antônio Geraldo da. Dicionário Etimológico da Língua\nPortuguesa. 4. ed. Rio de Janeiro: Lexikon, 2010.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK:\nData Management Body of Knowledge. 2. ed. Basking Ridge:\nTechnics Publications, 2017.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK2\nRevised Edition: FAQs. [S.l.: S.n.].\n\n\nDAVIS, Jesse; GOADRICH, Mark. The Relationship Between\nPrecision-Recall and ROC Curves. In: 2006.\n\n\nDELL TECHNOLOGIES. PowerEdge\nMX740c: Spec Sheet. [S.l.: S.n.].\n\n\nDEMAREST ADVOGADOS. Inteligência artificial reacende debates na\nCâmara dos Deputados., 2026. Disponível em: &lt;https://www.demarest.com.br/inteligencia-artificial-reacende-debates-na-camara-dos-deputados/&gt;.\nAcesso em: 29 nov. 2026\n\n\nDORA. Capabilities: Database Change Management., 2026.\nDisponível em: &lt;https://dora.dev/capabilities/database-change-management/&gt;.\nAcesso em: 29 nov. 2026\n\n\nDUCKDB FOUNDATION. DuckDB\nDocumentation: Attach and In-Memory Databases. [S.l.:\nS.n.].\n\n\nECMA INTERNATIONAL. ECMA-404: The JSON Data Interchange\nSyntax., 2017. Disponível em: &lt;https://ecma-international.org/publications-and-standards/standards/ecma-404/&gt;\n\n\nEKEN, Beyza et al. A\nMultivocal Review of MLOps Practices, Challenges and Open\nIssues. ACM Computing Surveys, v. 58, n. 2, p. 39,\n2025.\n\n\nEROGLU, Hakan et al. Opening doors to open finance:\nevidence from the international experience. [S.l.]:\nBank for International Settlements, 2026. Disponível em: &lt;https://www.bis.org/publ/bppdf/bispap168.htm&gt;.\nAcesso em: 29 nov. 2026.\n\n\nFADER, Peter S.; HARDIE, Bruce G. S.; LEE, Ka Lok. RFM and\nCLV: Using Iso-Value Curves for Customer Base Analysis.\nJournal of Marketing Research, v. 42, n. 4, p. 415–430,\n2005.\n\n\nFAWCETT, Tom. An\nIntroduction to ROC Analysis. Pattern\nRecognition Letters, v. 27, n. 8, p. 861–874, 2006.\n\n\nFEURER, Matthias; SPRINGENBERG, Jost Tobias; HUTTER, Frank. Initializing\nBayesian Hyperparameter Optimization via Meta-Learning.\nIn: 2015.\n\n\nFUTURE OF PRIVACY FORUM. The AI Act Implementation Timeline:\nWhat Changes Under the AI Omnibus?, 2026. Disponível em: &lt;https://fpf.org/?p=250371&gt;.\nAcesso em: 29 nov. 2026\n\n\nGARRY, Chris. Apollo-11: Original Apollo 11 Guidance Computer\n(AGC) Source Code for the Command and Lunar Modules.\nRepositório GitHub, 2016. Disponível em: &lt;https://github.com/chrislgarry/Apollo-11&gt;.\nAcesso em: 1 dez. 2026\n\n\nGRUBER, Thomas R. A\nTranslation Approach to Portable Ontology Specifications.\nKnowledge Acquisition, v. 5, n. 2, p. 199–220, 1993.\n\n\nGUYON, Isabelle; ELISSEEFF, André. An Introduction to\nVariable and Feature Selection. Journal of Machine Learning\nResearch, v. 3, p. 1157–1182, 2003.\n\n\nHARPER, Douglas. Online Etymology Dictionary:\npipeline., 2026. Disponível em: &lt;https://www.etymonline.com/word/pipeline&gt;.\nAcesso em: 29 nov. 2026\n\n\nHASTIE, Trevor; TIBSHIRANI, Robert; FRIEDMAN, Jerome. The Elements of\nStatistical Learning: Data Mining, Inference, and\nPrediction. 2. ed. New York: Springer, 2009.\n\n\nHE, Haibo et al. ADASYN:\nAdaptive Synthetic Sampling Approach for Imbalanced Learning.\nIn: 2008.\n\n\nHELDT, Rodrigo; SILVEIRA, Cleo Schmitt; LUCE, Fernando Bins. Predicting Customer\nValue per Product: From RFM to RFM/P.\nJournal of Business Research, v. 127, p. 444–453, 2021.\n\n\nHENRY, Lionel; WICKHAM, Hadley. lifecycle:\nManage the Life Cycle of your Package Functions. [S.l.:\nS.n.].\n\n\nHERMANN, Jeremy; DEL BALSO, Mike. Meet\nMichelangelo: Uber’s Machine Learning\nPlatform. Uber Engineering Blog, 2017. Disponível em: &lt;https://www.uber.com/blog/michelangelo-machine-learning-platform/&gt;\n\n\nHJØRLAND, Birger. What is Knowledge Organization (KO)?\nKnowledge Organization, v. 35, n. 2-3, p. 86–101, 2008.\n\n\nIANNONE, Richard. pointblank: Data Validation\nand Organization of Metadata for Local and Remote Tables.\n[S.l.: S.n.].\n\n\nIBM. IBM Plex: the package of IBM’s\ntypeface., 2017. Disponível em: &lt;https://github.com/IBM/plex&gt;.\nAcesso em: 1 dez. 2026\n\n\nIBM. IBM Design Language: Typeface.,\nb2026. Disponível em: &lt;https://www.ibm.com/design/language/typography/typeface/&gt;.\nAcesso em: 1 dez. 2026\n\n\nIBM. Carbon Design System: Typography\noverview., a2026. Disponível em: &lt;https://carbondesignsystem.com/elements/typography/overview/&gt;.\nAcesso em: 1 dez. 2026\n\n\nINSTITUTO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL. PL 2338/2023:\nonde está o projeto de lei de IA em outubro de 2026., 2026.\nDisponível em: &lt;https://institutobrasileiro.ia.br/artigos/pl-2338-2023-onde-esta-o-projeto-de-lei-de-ia/&gt;.\nAcesso em: 29 nov. 2026\n\n\nINTEL CORPORATION. Intel End User License Agreement for\nDeveloper Tools., 2024. Disponível em: &lt;https://www.intel.com/content/www/us/en/developer/articles/license/end-user-license-agreement.html&gt;.\nAcesso em: 3 dez. 2026\n\n\nINTEL CORPORATION. Intel\nXeon Platinum 8260 Processor: Specifications. [S.l.:\nS.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI DPC++/C++ Compiler Developer Guide and Reference.\n[S.l.: S.n.].\n\n\nINTEL CORPORATION. Compiling\nand Running an OpenMP Application. [S.l.: S.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI Math Kernel Library Developer Reference. [S.l.:\nS.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI Threading Building Blocks Developer Guide.\n[S.l.: S.n.].\n\n\nINTEL CORPORATION. Intel oneAPI Math Kernel Library: License\nFAQ., d2026. Disponível em: &lt;https://www.intel.com/content/www/us/en/developer/articles/tool/onemkl-license-faq.html&gt;.\nAcesso em: 3 dez. 2026\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n14977:1996: Information technology: Syntactic metalanguage:\nExtended BNF. GenevaISO, 1996. Disponível em: &lt;https://www.iso.org/standard/26153.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO\n25964-1:2011: Information and Documentation: Thesauri and\nInteroperability with Other Vocabularies: Part 1: Thesauri for\nInformation Retrieval., 2011. Disponível em: &lt;https://www.iso.org/standard/53657.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n11179-5:2015: Information technology: Metadata registries (MDR):\nPart 5: Naming principles. GenevaISO, 2015. Disponível em:\n&lt;https://www.iso.org/standard/60341.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 1087:2019:\nTerminology Work and Terminology Science: Vocabulary., 2019.\nDisponível em: &lt;https://www.iso.org/standard/62330.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n21838-2:2021: Information Technology: Top-Level Ontologies (TLO): Part\n2: Basic Formal Ontology (BFO)., 2021. Disponível em: &lt;https://www.iso.org/standard/74572.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n22989:2022: Information Technology: Artificial Intelligence: Artificial\nIntelligence Concepts and Terminology., a2022. Disponível em:\n&lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n23053:2022: Framework for Artificial Intelligence Systems Using Machine\nLearning., b2022. Disponível em: &lt;https://www.iso.org/standard/74438.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 704:2022:\nTerminology Work: Principles and Methods., c2022. Disponível\nem: &lt;https://www.iso.org/standard/79077.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL\nELECTROTECHNICAL COMMISSION. ISO/IEC Guide 2:2004:\nStandardization and Related Activities: General Vocabulary.,\n2004. Disponível em: &lt;https://www.iso.org/standard/39976.html&gt;\n\n\nISO 20022 REGISTRATION AUTHORITY. ISO 20022: Universal Financial Industry\nMessage Scheme. [S.l.: S.n.].\n\n\nISO/IEC JTC 1. ISO/IEC JTC 1: Information Technology.,\n2026. Disponível em: &lt;https://jtc1info.org/&gt;. Acesso em:\n29 nov. 2026\n\n\nJONES, Donald R.; SCHONLAU, Matthias; WELCH, William J. Efficient Global\nOptimization of Expensive Black-Box Functions. Journal of\nGlobal Optimization, v. 13, n. 4, p. 455–492, 1998.\n\n\nJSON SCHEMA ORGANIZATION. JSON Schema Blog: publicação de 13 de\njaneiro de 2025 sobre a estabilidade da especificação., 2025.\nDisponível em: &lt;https://json-schema.org/blog/posts/stable-json-schema&gt;.\nAcesso em: 29 nov. 2026\n\n\nKAUFMAN, Shachar et al. Leakage in Data Mining:\nFormulation, Detection, and Avoidance. ACM Transactions on\nKnowledge Discovery from Data, v. 6, n. 4, p. 1–21, 2012.\n\n\nKLEEN, Andi et al. numactl: NUMA Policy\nControl. [S.l.: S.n.].\n\n\nKOHAVI, Ron. A Study of Cross-Validation and Bootstrap for Accuracy\nEstimation and Model Selection. In: 1995.\n\n\nKREUZBERGER, Dominik; KÜHL, Niklas; HIRSCHL, Sebastian. Machine Learning\nOperations (MLOps): Overview, Definition, and\nArchitecture. IEEE Access, v. 11, p. 31866–31879,\n2023.\n\n\nKUHN, Max; JOHNSON, Kjell. Feature Engineering and Selection:\nA Practical Approach for Predictive Models.\n[S.l.]: Chapman; Hall/CRC, 2019.\n\n\nLANDAU, William Michael. The targets R\nPackage: a Dynamic Make-like Function-Oriented Pipeline\nToolkit for Reproducibility and High-Performance Computing.\nJournal of Open Source Software, v. 6, n. 57, p. 2959,\n2021.\n\n\nLEIJEN, Daan; ZORN, Benjamin; MOURA, Leonardo de. Mimalloc: Free\nList Sharding in Action. [S.l.]: Microsoft Research,\n2019. Disponível em: &lt;https://www.microsoft.com/en-us/research/publication/mimalloc-free-list-sharding-in-action/&gt;.\n\n\nLIANG, Weixin et al. Systematic Analysis of\n32,111 AI Model Cards Characterizes Documentation Practice\nin AI. Nature Machine Intelligence, v.\n6, n. 7, p. 744–753, 2024.\n\n\nLINUX FOUNDATION. SPDX License List., 2026. Disponível\nem: &lt;https://spdx.org/licenses/&gt;.\nAcesso em: 3 dez. 2026\n\n\nLINUX KERNEL ORGANIZATION. tuna: Thread\nand IRQ Affinity Tuning. [S.l.: S.n.].\n\n\nMANI, Inderjeet; ZHANG, Jianping. kNN Approach to\nUnbalanced Data Distributions: A Case Study Involving Information\nExtraction. In: 2003.\n\n\nMARS, Jason et al. The Jaseci Programming Paradigm and\nRuntime Stack: Building Scale-out Production Applications Easy and\nFast. arXiv:2305.09864, 2023. Disponível em: &lt;https://arxiv.org/abs/2305.09864&gt;\n\n\nMICROSOFT. mimalloc: Compact General\nPurpose Allocator. [S.l.: S.n.].\n\n\nMILES, Alistair; BECHHOFER, Sean. SKOS Simple Knowledge\nOrganization System Reference. World Wide Web Consortium, 2009.\nDisponível em: &lt;https://www.w3.org/TR/skos-reference/&gt;\n\n\nMITCHELL, Margaret et al. Model Cards for Model\nReporting. In: New York: ACM, 2019.\n\n\nMONTAIGNE, Michel de. Les Essais de Michel Seigneur de\nMontaigne. Edition nouvelle, trouvee apres le deceds de\nl’Autheur, reveuë & augmentée par luy d’un tiers plus qu’aux\nprecedentes Impressions ed. Paris: Abel L’Angelier, 1595.\n\n\nMUNAPPY, Aiswarya Raj et al. From Ad-Hoc Data\nAnalytics to DataOps. In: ACM, 2020.\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. HECC\nKnowledge Base: Glossary. High-End Computing Capability (HECC),\nNASA Ames Research Center, b2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb/glossary/&gt;.\nAcesso em: 30 nov. 2026\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. Cascade Lake Processor\nNumbering. HECC Knowledge Base, a2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb_upload/image/cascade_lake_processor_numbering.jpg&gt;.\nAcesso em: 1 dez. 2026\n\n\nONNX PROJECT. ONNX: Open Neural Network\nExchange: Intermediate Representation. [S.l.:\nS.n.].\n\n\nOPEN BANKING LIMITED. Open\nBanking Standard: Security Profiles. [S.l.: S.n.].\n\n\nOPEN FINANCE BRASIL. Open\nFinance Brasil Financial-grade API Security Profile: versão\n2.1.0. [S.l.: S.n.].\n\n\nOPENLINEAGE PROJECT. OpenLineage:\nObject Model. [S.l.: S.n.].\n\n\nOPENMP ARCHITECTURE REVIEW BOARD. OpenMP Application Programming\nInterface. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nLinux: Reviewing TuneD Profiles. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase Administrator’s Guide, 19c. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase In-Memory Guide, 19c: Optimizing Aggregation.\n[S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase JSON Developer’s Guide, 19c. [S.l.:\nS.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase SQL Language Reference, 19c. [S.l.:\nS.n.].\n\n\nPRECHELT, Lutz. Early\nStopping: But When? In: Neural Networks: Tricks of\nthe Trade. Lecture Notes em Computer Science. [S.l.]:\nSpringer, 1998. v. 1524 p. 55–69.\n\n\nPRESTON-WERNER, Tom. Semantic Versioning\n2.0.0. [S.l.: S.n.].\n\n\nPRUDENTIAL REGULATION AUTHORITY. SS1/23: Model Risk Management\nPrinciples for Banks. Bank of England, 2023. Disponível em:\n&lt;https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss&gt;.\nAcesso em: 29 nov. 2026\n\n\nRAASVELDT, Mark; MÜHLEISEN, Hannes. DuckDB: an\nEmbeddable Analytical Database. In: 2019.\n\n\nRED HAT. tuned: Tuning Profile\nDelivery Mechanism. [S.l.: S.n.].\n\n\nRITCHIE, Dennis M. The\nDevelopment of the C Language. ACM SIGPLAN\nNotices, v. 28, n. 3, p. 201–208, 1993.\n\n\nROGOZHNIKOV, Alex. Gradient Boosting Interactive\nPlayground., 2016. Disponível em: &lt;https://arogozhnikov.github.io/2016/07/05/gradient_boosting_playground.html&gt;.\nAcesso em: 2 dez. 2026\n\n\nSAITO, Takaya; REHMSMEIER, Marc. The Precision-Recall\nPlot Is More Informative than the ROC Plot When Evaluating\nBinary Classifiers on Imbalanced Datasets. PLOS\nONE, v. 10, n. 3, p. e0118432, 2015.\n\n\nSHAHRIARI, Bobak et al. Taking the Human Out\nof the Loop: A Review of Bayesian Optimization.\nProceedings of the IEEE, v. 104, n. 1, p. 148–175,\n2016.\n\n\nSILGE, Julia. vetiver:\nVersion, Share, Deploy, and Monitor Models. [S.l.:\nS.n.].\n\n\nSILGE, Julia. pins: Pin,\nDiscover, and Share Resources. [S.l.: S.n.].\n\n\nSNOEK, Jasper; LAROCHELLE, Hugo; ADAMS, Ryan P. Practical\nBayesian Optimization of Machine Learning Algorithms.\nIn: 2012.\n\n\nSUTER, Frédéric et al. A Terminology for\nScientific Workflow Systems. Future Generation Computer\nSystems, v. 174, p. 107974, 2025.\n\n\nTHE LINUX KERNEL DOCUMENTATION. Documentation\nfor /proc/sys/vm/, versão 5.14. [S.l.: S.n.].\n\n\nTORVALDS, Linus. Re: [RFC] Convert builin-mailinfo.c to use The\nBetter String Library. Lista de discussão git@vger.kernel.org,\n2007. Disponível em: &lt;https://public-inbox.org/git/alpine.LFD.0.999.0709061839510.5626@evo.linux-foundation.org/&gt;.\nAcesso em: 1 dez. 2026\n\n\nUNIÃO EUROPEIA. Diretiva (UE) 2015/2366 do Parlamento Europeu e\ndo Conselho, de 25 de novembro de 2015, relativa aos serviços de\npagamento no mercado interno (PSD2)., 2015. Disponível em:\n&lt;https://eur-lex.europa.eu/eli/dir/2015/2366/oj&gt;.\nAcesso em: 29 nov. 2026\n\n\nUNIÃO EUROPEIA. Regulamento (UE) 2024/1689 do Parlamento Europeu\ne do Conselho, de 13 de junho de 2024, que cria regras harmonizadas em\nmatéria de inteligência artificial., 2024. Disponível em:\n&lt;https://eur-lex.europa.eu/eli/reg/2024/1689/oj&gt;.\nAcesso em: 29 nov. 2026\n\n\nUXL FOUNDATION. oneAPI:\nOpen Source Projects. [S.l.: S.n.].\n\n\nWORLD WIDE WEB CONSORTIUM. Web Content Accessibility Guidelines\n(WCAG) 2.2. [S.l.]: W3C, 2023. Disponível em: &lt;https://www.w3.org/TR/WCAG22/&gt;.\n\n\nWRIGHT, Austin et al. JSON Schema: A Media\nType for Describing JSON Documents., 2022. Disponível em:\n&lt;https://json-schema.org/draft/2020-12/json-schema-core&gt;.\nAcesso em: 20 out. 2026",
     "crumbs": [
       "Apêndices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Bibliografia</span>"
@@ -15570,7 +17946,7 @@ window.__pfSearchData = [
     "href": "apendices/glossario.html#gl-lineage",
     "title": "Apêndice B — Glossário",
     "section": "lineage",
-    "text": "lineage\nOrigem rastreável de um dado: de onde vem, por quais transformações passou e em que execução foi produzido. No projeto, cada função GenerateFeatureLineage_IM_ML_* gera um conjunto de features por uma sequência de CTAS no Oracle Database, e a auditoria de cada CTAS é gravada em ML_FEATURE_LINEAGE.LINEAGE_CONTENT (Basel Committee on Banking Supervision, 2013; OpenLineage Project, 2026). O termo é exclusivo do escopo das features; para os demais artefatos, usa-se provenance. Ver Seção 2.3.5.\n Voltar à leitura",
+    "text": "lineage\nOrigem rastreável de um dado: de onde vem, por quais transformações passou e em que execução foi produzido. No projeto, cada função GenerateFeatureLineage_IM_ML_* gera um conjunto de features por uma sequência de CTAS no Oracle Database, e a auditoria de cada CTAS é gravada em ML_FEATURE_LINEAGE.LINEAGE_CONTENT (Basel Committee on Banking Supervision, 2013; OpenLineage Project, 2026). O termo é exclusivo do escopo das features; para os demais artefatos, usa-se provenance. Ver Seção 2.3.6.\n Voltar à leitura",
     "crumbs": [
       "Apêndices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Glossário</span>"
@@ -15735,7 +18111,7 @@ window.__pfSearchData = [
     "href": "apendices/glossario.html#gl-provenance",
     "title": "Apêndice B — Glossário",
     "section": "provenance",
-    "text": "provenance\nOrigem rastreável de um artefato que não é feature: como, por qual execução e a partir de quais insumos foi produzido. No projeto, designa a origem dos artefatos de modelo (ML_MODEL_ARTIFACT) e da biblioteca (ML_LIBRARY_ARTIFACT), ainda que o contrato registre a execução no formato do OpenLineage e a atestação no SLSA (OpenLineage Project, 2026). Ver Seção 2.3.5.\n Voltar à leitura",
+    "text": "provenance\nOrigem rastreável de um artefato que não é feature: como, por qual execução e a partir de quais insumos foi produzido. No projeto, designa a origem dos artefatos de modelo (ML_MODEL_ARTIFACT) e da biblioteca (ML_LIBRARY_ARTIFACT), ainda que o contrato registre a execução no formato do OpenLineage e a atestação no SLSA (OpenLineage Project, 2026). Ver Seção 2.3.6.\n Voltar à leitura",
     "crumbs": [
       "Apêndices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Glossário</span>"
@@ -15915,6 +18291,39 @@ window.__pfSearchData = [
     "crumbs": [
       "Apêndices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Glossário</span>"
+    ]
+  },
+  {
+    "objectID": "apendices/licencas.html",
+    "href": "apendices/licencas.html",
+    "title": "Apêndice C — Licenças",
+    "section": "",
+    "text": "C.1 Pacotes R\nEste apêndice relaciona as licenças dos pacotes R e das aplicações usados pela Predictive Factory e por este livro. As licenças foram levantadas do campo License do arquivo DESCRIPTION de cada pacote e da documentação oficial de cada aplicação. A relação tem caráter informativo e não substitui o texto integral de cada licença, que prevalece em caso de divergência.\nA Tabela C.1 agrupa os pacotes carregados pelo projeto e as dependências obrigatórias (Depends, Imports e LinkingTo) pela licença declarada, com a versão de cada pacote. A grafia do campo License varia entre pacotes para a mesma licença: MIT e MIT + file LICENSE, por exemplo, ou GPL (&gt;= 2) e GPL-2 | GPL-3. Por isso, as grafias foram normalizadas para os identificadores da lista SPDX (Linux Foundation, 2026), e a referência ao arquivo LICENSE, que registra o titular dos direitos, foi omitida. Os pacotes da distribuição base do R (stats, utils, parallel e outros) seguem a licença do próprio R e não constam da tabela.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Licenças</span>"
+    ]
+  },
+  {
+    "objectID": "apendices/licencas.html#sec-licencas-pacotes",
+    "href": "apendices/licencas.html#sec-licencas-pacotes",
+    "title": "Apêndice C — Licenças",
+    "section": "",
+    "text": "Tabela C.1: Licenças dos pacotes R da Predictive Factory\n\n\n\n\n\n\n\n\n\n\nLicença\nPacotes\nPacotes e versões\n\n\n\n\nMIT\n158\nasciicast v2.3.1; askpass v1.2.1; autometric v0.1.2; bigD v0.3.1; blastula v0.3.6; blob v1.3.0; brio v1.1.5; broom v1.0.13; bslib v0.12.0; bundle v0.1.3; butcher v0.4.0; cachem v1.1.0; callr v3.8.0; cellranger v1.1.0; cereal v0.1.0; charport v0.3.0; cheapr v1.5.2; chromote v0.5.1; cli v3.6.6; clock v0.7.4; collections v0.3.12; conflicted v1.2.1; cpp11 v0.5.5; crayon v1.5.3; crew v1.3.3; curl v8.2.0; dbplyr v2.6.0; desc v1.4.3; dials v1.4.5; dplyr v1.2.1; dtplyr v1.3.3; duckdb v2.0.1; duckplyr v1.2.2; evaluate v1.0.5; farver v2.1.2; fastmap v1.2.0; finetune v1.3.0; flow v0.3.0; fontawesome v0.5.3; forcats v1.0.1; fs v2.1.0; furrr v0.4.0; gargle v1.7.0; generics v0.1.4; ggplot2 v4.0.5; glue v1.8.1; googledrive v2.2.0; googlesheets4 v1.1.3; gt v1.4.0; gtable v0.3.6; hardhat v1.4.4; haven v2.6.0; here v1.0.2; hms v1.1.4; htmlwidgets v1.6.4; httr v1.4.9; ids v1.0.1; infer v1.1.0; isoband v0.3.0; jquerylib v0.1.4; jsonlite v2.0.0; jsonvalidate v1.5.0; juicyjuice v0.1.0; later v1.4.8; lifecycle v1.0.5; lightgbm v4.7.0; litedown v1.0; lobstr v1.2.2; logger v0.4.3; lubridate v1.9.5; magick v2.9.1; magrittr v2.0.5; markdown v2.1; memoise v2.0.1; mirai v2.7.4; modeldata v1.6.0; modelenv v0.2.0; mori v0.2.2; nanonext v1.10.4; nomnoml v0.3.0; openssl v2.6.0; options v0.3.1; otel v0.3.0; parsnip v1.7.0; patchwork v1.3.2; pillar v1.11.1; pkgbuild v1.4.8; pkgconfig v2.0.3; pkgload v1.5.3; pointblank v0.12.4; praise v1.0.0; prettyunits v1.2.0; processx v3.10.0; progress v1.2.3; promises v1.5.0; ps v1.9.3; purrr v1.2.2; R6 v2.6.1; ragg v1.5.2; rapidoc v9.3.4; rappdirs v0.3.4; reactable v0.4.5; reactR v0.6.1; readr v2.2.0; readxl v1.6.0; recipes v1.4.0; rematch v2.0.0; rematch2 v2.1.2; remotes v2.5.0; reprex v2.1.1; rlang v1.3.0; rmarkdown v2.32; rprojroot v2.1.1; rsample v1.3.2; rstudioapi v0.19.0; rvest v1.0.5; S7 v1.0.0; sass v0.5.0; scales v1.4.0; secretbase v1.3.1; sfd v0.1.0; slider v0.3.3; sparsevctrs v0.4.0; stringr v1.6.0; styler v1.11.0; sys v3.4.3; systemfonts v1.3.5; tailor v0.1.0; tarchetypes v0.14.2; targets v1.12.1; testthat v3.3.2; textshaping v1.1.0; themis v1.1.0; tibble v3.3.1; tidymodels v1.5.0; tidyr v1.3.2; tidyselect v1.2.1; tidyverse v2.0.0; tinytex v0.62; tune v2.1.0; tzdb v0.5.0; uuid v1.2-2; V8 v8.3.0; vctrs v0.7.3; vetiver v0.2.8; viridisLite v0.4.3; vroom v1.7.1; waldo v0.6.2; warp v0.2.3; webshot2 v0.1.2; withr v3.0.3; workflows v1.3.0; workflowsets v1.1.1; xfun v0.63; xgb2sql v0.1.3; xml2 v1.6.0; yardstick v1.5.0; zip v3.0.2\n\n\nGPL-2.0-or-later\n35\nbackports v1.5.1; base64enc v0.1-6; bit v4.6.0; bit64 v4.8.6; bitops v1.1-0; class v7.3-24; codetools v0.2-20; collapse v2.1.9; diagram v1.6.5; DiceKriging v1.6.1; diffobj v0.3.10; digest v0.6.39; future.apply v1.21.0; highr v0.12; htmltools v0.5.9; igraph v2.3.4; ipred v0.9-16; knitr v1.52; lattice v0.23-1; lbfgs v1.2.1.2; MASS v7.3-60.0.1; Matrix v1.6-5; mime v0.13; nnet v7.3-21; png v0.1-9; prodlim v2026.03.11; Rcpp v1.1.2; RcppArmadillo v15.8.0-1; Rfast v2.1.5.2; ROCR v1.0-12; rpart v4.1.27; splitTools v1.0.1; SQUAREM v2026.1; timeDate v4052.112; zigg v0.0.2\n\n\nGPL-3.0-only\n13\nassertthat v0.2.1; base64url v1.4; caTools v1.18.4; clipr v0.8.1; DiceDesign v1.10; GauPro v0.2.17; gower v1.0.2; kit v0.0.21; lhs v1.3.0; modelr v0.1.11; qs2 v0.5.0; splitfngr v0.1.2; whisker v0.4.1\n\n\nApache-2.0\n12\narrow v26.0.1.1; foreach v1.5.2; future v1.82.0; iterators v1.0.14; lava v1.11; listenv v1.1.0; pins v1.4.2; progressr v1.1.0; RColorBrewer v1.1-3; tictoc v1.2.1; utf8 v1.2.6; xgboost v3.2.1.1\n\n\nGPL-2.0-only\n11\nGPfit v1.0-9; gplots v3.3.0; gtools v3.9.5; MLmetrics v1.1.3; numDeriv v2016.8-1.1; pacman v0.5.1; ParBayesianOptimization v1.5.0; rBayesianOptimization v1.2.2; ROSE v0.0-4; sessioninfo v1.2.4; websocket v1.4.4\n\n\nLGPL-2.1-or-later\n8\nDBI v1.4.0; globals v0.20.0; parallelly v1.50.0; R.cache v0.17.0; R.methodsS3 v1.8.2; R.oo v1.27.1; R.utils v2.13.0; survival v3.8-13\n\n\nGPL-3.0-or-later\n5\ndbscan v1.3.0; RANN v2.6.3; RcppParallel v6.2.1; shape v1.4.6.1; timechange v0.4.0\n\n\nBSD-2-Clause\n3\ncommonmark v2.0.0; coop v0.6-3; getPass v0.2-4\n\n\nBSD-3-Clause\n2\nselectr v0.8-1; yaml v2.3.12\n\n\nAGPL-3.0\n1\nRhpcBLASctl v0.23-42\n\n\nBSL-1.0\n1\nAsioHeaders v1.30.2-1\n\n\nLGPL-3.0-or-later\n1\nmixopt v0.1.3\n\n\nLicença própria (file LICENSE)\n1\nstringi v1.8.9\n\n\nMIT | Unlimited\n1\nlabeling v0.4.3\n\n\nMPL-2.0\n1\ndata.table v1.18.6.1\n\n\nUnlimited\n1\nKernSmooth v2.23-27\n\n\n\n\n\n\n\n\n\n\n\n\nNota\n\n\n\nAtualização da tabela: a tabela é gerada a partir de apendices/licencas-pacotes.csv pelo script scripts/licencas.R, executado antes de cada renderização do livro. O CSV é produzido pela função ExportPackageLicenses() de gpc.gerais, executada no servidor com os pacotes carregados pelo projeto:\nExportPackageLicenses(\n  packages = pacman::p_loaded(),\n  path = \"apendices/licencas-pacotes.csv\"\n)\nExecutada no servidor, a função registra as versões instaladas e inclui os pacotes que não são publicados no CRAN (intercept, mltools, ROracle, sbyadanear, sbyops, tibbleprint e tidyonnx), ausentes da versão atual da tabela, cujas licenças foram levantadas do repositório CRAN.",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Licenças</span>"
+    ]
+  },
+  {
+    "objectID": "apendices/licencas.html#sec-licencas-aplicacoes",
+    "href": "apendices/licencas.html#sec-licencas-aplicacoes",
+    "title": "Apêndice C — Licenças",
+    "section": "C.2 Aplicações e recursos",
+    "text": "C.2 Aplicações e recursos\n\n\n\nTabela C.2: Licenças das aplicações e dos recursos do projeto e do livro\n\n\n\n\n\n\n\n\n\n\nAplicação ou recurso\nUso no projeto\nLicença\n\n\n\n\nR\nLinguagem e ambiente de execução\nGPL-2.0-only | GPL-3.0-only\n\n\nRStudio Server (edição aberta)\nAmbiente de desenvolvimento\nAGPL-3.0\n\n\nOracle Linux\nSistema operacional do servidor\nGPL-2.0-only (núcleo) e licenças dos componentes\n\n\nOracle Database 19c Enterprise Edition\nBanco de dados corporativo\nLicença comercial da Oracle\n\n\nDuckDB\nBanco de dados analítico em processo\nMIT\n\n\nXGBoost\nAlgoritmo de gradient boosting\nApache-2.0\n\n\nIntel oneAPI Base e HPC Toolkits\nCompiladores da compilação do ambiente\nIntel End User License Agreement for Developer Tools (Intel Corporation, 2024)\n\n\nIntel oneAPI Math Kernel Library (oneMKL)\nÁlgebra linear otimizada\nIntel Simplified Software License (Intel Corporation, 2026)\n\n\n7-Zip\nCompactação dos backups\nLGPL-2.1-only, com a restrição de unRAR\n\n\nQuarto\nPublicação do livro\nMIT\n\n\nPandoc\nConversão de documentos\nGPL-2.0-or-later\n\n\nTeX Live (XeLaTeX)\nGeração do PDF\nLicenças livres dos componentes, como a LPPL-1.3c\n\n\nChromium\nGeração de imagens e PDF\nBSD-3-Clause\n\n\nMermaid\nDiagramas do livro\nMIT\n\n\nBootstrap e GLightbox\nTema e ampliação de imagens do livro\nMIT\n\n\nIBM Plex\nTipografia\nOFL-1.1\n\n\nFont Awesome Free\nÍcones\nCC-BY-4.0 (ícones), OFL-1.1 (fontes) e MIT (código)\n\n\nBootstrap Icons\nÍcones dos shields\nMIT\n\n\nSimple Icons\nÍcones dos shields\nCC0-1.0\n\n\n\n\n\n\n\n\n\n\nINTEL CORPORATION. Intel End User License Agreement for Developer Tools., 2024. Disponível em: &lt;https://www.intel.com/content/www/us/en/developer/articles/license/end-user-license-agreement.html&gt;. Acesso em: 3 dez. 2026\n\n\nINTEL CORPORATION. Intel oneAPI Math Kernel Library: License FAQ., 2026. Disponível em: &lt;https://www.intel.com/content/www/us/en/developer/articles/tool/onemkl-license-faq.html&gt;. Acesso em: 3 dez. 2026\n\n\nLINUX FOUNDATION. SPDX License List., 2026. Disponível em: &lt;https://spdx.org/licenses/&gt;. Acesso em: 3 dez. 2026",
+    "crumbs": [
+      "Apêndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Licenças</span>"
     ]
   }
 ];

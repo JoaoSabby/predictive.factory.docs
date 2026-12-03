@@ -9,7 +9,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Converte a lista devolvida por `FetchModelMatrix()` em `xgboost::xgb.DMatrix`, com
 #' rótulo, e, quando solicitado, aplica o imbalanced data treatment e os pesos de
@@ -31,9 +31,9 @@
 #' Sem `TARGET` (predição), a matriz é criada sem rótulo.
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildDMatrixXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildDMatrixXGBoost_fluxo")`
 #'

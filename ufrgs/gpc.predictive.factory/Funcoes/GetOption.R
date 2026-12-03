@@ -4,7 +4,7 @@
 #' GetOption(key)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Retorna o valor de uma opção `predy_*` gravada por `SetOptions()` na tabela
 #' `im.ML_LIBRARY_OPTION`.
@@ -25,7 +25,7 @@
 #' A leitura ocorre pelo servidor Quack, de modo que o processo principal e os workers
 #' do `crew` veem o mesmo valor. A chave inexistente interrompe a chamada.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GetOption, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "GetOption_fluxo")`
 #'
@@ -34,7 +34,7 @@
 #'   show_imports = "packages", lines = FALSE), "GetOption_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @param key Nome da opção (vetor de caracteres de comprimento 1), por exemplo
 #'   `"predy_engine_model"`.

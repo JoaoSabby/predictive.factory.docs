@@ -12,7 +12,7 @@ BuildPipelineHistoricalData()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria os nodes de feature engineering da base de treino: verificação e registro da
 geração de features, definição dos clientes válidos, geração de cada lineage,
@@ -57,11 +57,15 @@ task (por exemplo, `gpc.predictive.of_inflow/Funcoes`).
 Todos os nodes usam `deployment = "worker"`; as lineages usam o controlador `crew`
 `GenerateFeatureLineage`.
 
+## Funções Chamadas
+
+![](figures/BuildPipelineHistoricalData_dependencias.png){fig-alt="Diagrama BuildPipelineHistoricalData_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 (reaproveitamento por `featureGenerationProcessed` em substituição a `tar_skip()`,
-carga da feature store no DuckDB), em estágio experimental.
+carga da feature store no DuckDB), em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -69,6 +73,10 @@ carga da feature store no DuckDB), em estágio experimental.
 - depende dos objetos globais de datas e janelas publicados por
   `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e
   `summaryWindow`).
+
+## Estrutura da Função
+
+![](figures/BuildPipelineHistoricalData_fluxo.png){fig-alt="Diagrama BuildPipelineHistoricalData_fluxo"}
 
 ## Retorno
 

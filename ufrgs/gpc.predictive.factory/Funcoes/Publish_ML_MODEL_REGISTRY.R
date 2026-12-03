@@ -9,7 +9,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Registra o modelo preditivo em `im.ML_MODEL_REGISTRY` com o identificador provisório
 #' `0` e o devolve, para uso na gravação do target, dos artefatos e das predições.
@@ -30,7 +30,7 @@
 #' cada artefato, lidas na execução com `packageVersion()`
 #' (`Publish_ML_MODEL_ARTIFACT()`).
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Publish_ML_MODEL_REGISTRY, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "Publish_ML_MODEL_REGISTRY_fluxo")`
 #'
@@ -40,7 +40,7 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-#' `im` com identificador provisório), em estágio experimental.
+#' `im` com identificador provisório), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - substitui o registro provisório em `im.ML_MODEL_REGISTRY`.

@@ -4,7 +4,7 @@
 #' BalanceClassRandomUnder(database, balanceClassConfig)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Reduz a classe majoritária (`TARGET == "Nao"`) por amostragem aleatória sem reposição,
 #' em proporção ao tamanho da classe minoritária, e mantém todos os registros da classe
@@ -19,7 +19,7 @@
 #' resultado contém primeiro os registros majoritários amostrados e depois os
 #' minoritários.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BalanceClassRandomUnder, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "BalanceClassRandomUnder_fluxo")`
 #'
@@ -28,8 +28,7 @@
 #'   show_imports = "packages", lines = FALSE), "BalanceClassRandomUnder_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @param database Data frame com `TARGET` (níveis `"Sim"` e `"Nao"`) e as features.
 #' @param balanceClassConfig Lista com o elemento numérico `under_sampling`, razão entre

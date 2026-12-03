@@ -12,7 +12,7 @@ TuneModelResampleFoldsXGBoost(splitSet, selectFeaturesFilter, params)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria a pasta temporária das matrizes e prepara, para cada fold de `im.SPLIT_SET`, as
 matrizes de ajuste, early stopping e avaliação.
@@ -37,11 +37,19 @@ A pasta é `<tempdir()>/<idModel>`, recriada a cada execução.
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds lidos
-de `FOLD_ID`), em estágio experimental.
+de `FOLD_ID`), em estágio homologado.
 
 ## Efeitos Colaterais
 
 - recria a pasta das matrizes e grava três arquivos por fold.
+
+## Estrutura da Função
+
+![](figures/TuneModelResampleFoldsXGBoost_fluxo.png){fig-alt="Diagrama TuneModelResampleFoldsXGBoost_fluxo"}
+
+## Funções Chamadas
+
+![](figures/TuneModelResampleFoldsXGBoost_dependencias.png){fig-alt="Diagrama TuneModelResampleFoldsXGBoost_dependencias"}
 
 ## Retorno
 
@@ -80,4 +88,4 @@ and model selection. Proceedings of IJCAI 1995, 1137-1143.
 
 ---
 
-*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

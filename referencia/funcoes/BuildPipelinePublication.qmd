@@ -12,7 +12,7 @@ BuildPipelinePublication()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Cria os nodes que publicam o registro do modelo, o target, os artefatos e as
 predições nas tabelas `ML_*` do DuckDB em memória (`im`), com identificadores
@@ -49,14 +49,22 @@ dependem do registro da geração.
 | `publishArtifacts` | `Publish_ML_MODEL_ARTIFACT()` | `im.ML_MODEL_ARTIFACT` |
 | `publishPrediction` | `Publish_ML_MODEL_PREDICTION()` | `im.ML_MODEL_PREDICTION` |
 
+## Funções Chamadas
+
+![](figures/BuildPipelinePublication_dependencias.png){fig-alt="Diagrama BuildPipelinePublication_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (publicação em
-`im`; remoção de `publishTables` e `publishLibrary`), em estágio experimental.
+`im`; remoção de `publishTables` e `publishLibrary`), em estágio homologado.
 
 ## Efeitos Colaterais
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+
+## Estrutura da Função
+
+![](figures/BuildPipelinePublication_fluxo.png){fig-alt="Diagrama BuildPipelinePublication_fluxo"}
 
 ## Retorno
 

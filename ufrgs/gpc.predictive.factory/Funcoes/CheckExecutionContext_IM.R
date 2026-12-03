@@ -4,7 +4,7 @@
 #' CheckExecutionContext_IM(idModel, storePath)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Verifica, antes do `tar_make()`, se o catálogo `im` guarda as publicações do mesmo
 #' modelo. Se guarda, a execução é uma retomada e `im` é preservado; caso contrário, `im`
@@ -29,12 +29,12 @@
 #' também a marca.
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - pode remover as tabelas de `im`, criar `im.RUN_CONTEXT` e invalidar o store.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CheckExecutionContext_IM, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "CheckExecutionContext_IM_fluxo")`
 #'

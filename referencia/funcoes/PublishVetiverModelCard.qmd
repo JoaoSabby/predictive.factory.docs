@@ -18,7 +18,7 @@ PublishVetiverModelCard(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Gera o model card do modelo em PDF, nas seções propostas por Mitchell et al. (2019),
 a partir do objeto vetiver, das métricas do holdout, da importância das features e do
@@ -72,9 +72,17 @@ A PR-AUC de um classificador aleatório é igual à prevalência do evento; a ra
 renderizado do template `Sources/model_card_template.Rmd` com o `rmarkdown` e o
 XeLaTeX.
 
+## Estrutura da Função
+
+![](figures/PublishVetiverModelCard_fluxo.png){fig-alt="Diagrama PublishVetiverModelCard_fluxo"}
+
+## Funções Chamadas
+
+![](figures/PublishVetiverModelCard_dependencias.png){fig-alt="Diagrama PublishVetiverModelCard_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -133,4 +141,4 @@ the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE
 
 ---
 
-*Gerado a partir de `PublishVetiverModelCard.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PublishVetiverModelCard.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

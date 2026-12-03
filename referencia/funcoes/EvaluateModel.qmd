@@ -12,7 +12,7 @@ EvaluateModel(fileModel, splitSet, selectFeaturesFilter)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Carrega o modelo XGBoost ajustado, aplica-o à porção de holdout (`TEST`) de
 `im.SPLIT_SET` e calcula as métricas de desempenho binário definidas em
@@ -38,10 +38,18 @@ Carrega o modelo XGBoost ajustado, aplica-o à porção de holdout (`TEST`) de
 O holdout não participa da feature selection, do tuning nem do ajuste; as métricas
 refletem a distribuição observada das classes.
 
+## Estrutura da Função
+
+![](figures/EvaluateModel_fluxo.png){fig-alt="Diagrama EvaluateModel_fluxo"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (holdout lido
-de `im.SPLIT_SET`), em estágio experimental.
+de `im.SPLIT_SET`), em estágio homologado.
+
+## Funções Chamadas
+
+![](figures/EvaluateModel_dependencias.png){fig-alt="Diagrama EvaluateModel_dependencias"}
 
 ## Retorno
 
@@ -85,4 +93,4 @@ than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLO
 
 ---
 
-*Gerado a partir de `EvaluateModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

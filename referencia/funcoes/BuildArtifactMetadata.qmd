@@ -20,7 +20,7 @@ BuildArtifactMetadata(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Monta o documento `CONTENT_METADATA` de um artefato de `ML_MODEL_ARTIFACT`, que
 liga a instância ao contrato do seu tipo e registra integridade, linhagem,
@@ -58,7 +58,15 @@ execução, o que torna o BOM fiel ao ambiente que produziu o artefato.
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de
-`Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+`Publish_ML_MODEL_ARTIFACT()`, em estágio homologado.
+
+## Estrutura da Função
+
+![](figures/BuildArtifactMetadata_fluxo.png){fig-alt="Diagrama BuildArtifactMetadata_fluxo"}
+
+## Funções Chamadas
+
+![](figures/BuildArtifactMetadata_dependencias.png){fig-alt="Diagrama BuildArtifactMetadata_dependencias"}
 
 ## Retorno
 
@@ -115,4 +123,4 @@ Ecma International (2024). ECMA-424: CycloneDX Bill of Materials Specification.
 
 ---
 
-*Gerado a partir de `BuildArtifactMetadata.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildArtifactMetadata.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

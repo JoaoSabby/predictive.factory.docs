@@ -75,9 +75,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-6e5c6edfba9864283ec8a15cfc66d8ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ffefe092925f0bfb23b97cd24a026fc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5bceeaad9fa993c5886b02ab72a5364b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-ffefe092925f0bfb23b97cd24a026fc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-62eec835f3509a7632d32dc7b8fc8d08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0281eeb03b679b6adc6a573478ec9eee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-62eec835f3509a7632d32dc7b8fc8d08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/glossario-1.0.0/glossario.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -1270,6 +1270,12 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossário</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./apendices/licencas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Licenças</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -1387,7 +1393,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">02/12/2026</p>
+      <p class="date-modified">03/12/2026</p>
     </div>
   </div>
     
@@ -1404,8 +1410,9 @@ div.csl-indent {
 <p><a href="./autores.html">Ver autores e participantes</a></p>
 </div>
 <div class="pf-epigrafe">
-<p>“Comme quelqu’un pourroit dire de moy que j’ay seulement faict icy un amas de fleurs estrangeres, n’y ayant fourny du mien que le filet à les lier”</p>
-<p><span class="pf-epigrafe-fonte"><span class="citation" data-cites="montaigne1965">(<a href="apendices/referencias.html#ref-montaigne1965" role="doc-biblioref">Montaigne, 1965, p. 1055</a>)</span></span></p>
+<p>“Comme quelqu’vn pourroit dire de moy : que i’ay seulement faict icy vn amas de fleurs estrangeres, n’y ayant fourny du mien, que le filet à les lier.”</p>
+<p><span class="pf-epigrafe-traducao">Bem poderia alguém dizer de mim que aqui não fiz mais que reunir um ramalhete de flores alheias, sem nada pôr de meu senão o fio que as ata.</span></p>
+<p><span class="pf-epigrafe-fonte"><span class="citation" data-cites="montaigne1595">(<a href="apendices/referencias.html#ref-montaigne1595" role="doc-biblioref">Montaigne, 1595, liv. III</a>, cap. XII)</span></span></p>
 </div>
 <!-- Capa interativa do pipeline. Para editar: textos em data-titulo, data-texto e
      data-link de cada etapa. Cores e espaçamentos em estilo/pf.css (seção "Capa"). -->
@@ -1584,8 +1591,8 @@ INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO/IEC 22989:2022: Info
 <div id="ref-iso23053" class="csl-entry" role="listitem">
 INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO/IEC 23053:2022: Framework for Artificial Intelligence Systems Using Machine Learning</strong>., a2022. Disponível em: &lt;<a href="https://www.iso.org/standard/74438.html">https://www.iso.org/standard/74438.html</a>&gt;
 </div>
-<div id="ref-montaigne1965" class="csl-entry" role="listitem">
-MONTAIGNE, Michel de. <strong>Les Essais</strong>. Paris: Presses universitaires de France, 1965.
+<div id="ref-montaigne1595" class="csl-entry" role="listitem">
+MONTAIGNE, Michel de. <strong>Les Essais de Michel Seigneur de Montaigne</strong>. Edition nouvelle, trouvee apres le deceds de l’Autheur, reveuë &amp; augmentée par luy d’un tiers plus qu’aux precedentes Impressions ed. Paris: Abel L’Angelier, 1595.
 </div>
 </div>
 </section>
@@ -1697,6 +1704,8 @@ MONTAIGNE, Michel de. <strong>Les Essais</strong>. Paris: Presses universitaires
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            // default icon
+            link.classList.add("external");
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -2085,6 +2094,48 @@ window.addEventListener('message', function(event){
     });
     if(ferramentas) ferramentas.appendChild(botao);
     aplicar(ler(), botao);
+  });
+})();
+</script>
+<script>
+/* Ampliacao dos diagramas Mermaid: o clique abre uma copia do SVG em uma janela
+   sobreposta, ajustada a area visivel; o clique fora do diagrama, o botao de fechar ou
+   a tecla Esc encerram a ampliacao. As imagens comuns ja usam o lightbox do Quarto. */
+(function(){
+  function fechar(){
+    var janela = document.querySelector('.pf-ampliado');
+    if(janela) janela.remove();
+    document.removeEventListener('keydown', teclaEsc);
+  }
+  function teclaEsc(ev){ if(ev.key === 'Escape') fechar(); }
+  function abrir(svg){
+    var janela = document.createElement('div');
+    janela.className = 'pf-ampliado';
+    janela.setAttribute('role', 'dialog');
+    janela.setAttribute('aria-label', 'Diagrama ampliado');
+    var quadro = document.createElement('div');
+    quadro.className = 'pf-ampliado-quadro';
+    var copia = svg.cloneNode(true);
+    copia.removeAttribute('style');
+    copia.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    quadro.appendChild(copia);
+    var botao = document.createElement('button');
+    botao.className = 'pf-ampliado-fechar';
+    botao.setAttribute('aria-label', 'Fechar');
+    botao.innerHTML = '&times;';
+    janela.appendChild(quadro);
+    janela.appendChild(botao);
+    janela.addEventListener('click', function(ev){ if(ev.target === janela || ev.target === botao) fechar(); });
+    document.body.appendChild(janela);
+    document.addEventListener('keydown', teclaEsc);
+    botao.focus();
+  }
+  /* O Mermaid desenha os diagramas apos o carregamento; o clique e tratado por delegacao */
+  document.addEventListener('click', function(ev){
+    if(document.querySelector('.pf-ampliado')) return;
+    var svg = ev.target.closest && ev.target.closest('.mermaid svg, .mermaid-js svg');
+    if(!svg || ev.target.closest('a')) return;
+    abrir(svg);
   });
 })();
 </script>

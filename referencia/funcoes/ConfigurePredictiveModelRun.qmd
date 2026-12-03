@@ -18,7 +18,7 @@ ConfigurePredictiveModelRun(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Gera o identificador do modelo, cria a estrutura de pastas da execução, calcula todas
 as datas de treino e de predição a partir da data de referência e das janelas, grava a
@@ -80,10 +80,17 @@ de treino, o que evita vazamento temporal entre preditores e alvo.
 Os parâmetros operacionais (número de folds e threads) não fazem parte da
 configuração: vêm das opções `predy_*` (`SetOptions()` e `GetOption()`).
 
+## Estrutura da Função
+
+![](figures/ConfigurePredictiveModelRun_fluxo.png){fig-alt="Diagrama ConfigurePredictiveModelRun_fluxo"}
+
+## Funções Chamadas
+
+![](figures/ConfigurePredictiveModelRun_dependencias.png){fig-alt="Diagrama ConfigurePredictiveModelRun_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 

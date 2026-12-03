@@ -4,7 +4,7 @@
 #' GenerateUUIDv7()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Gera um identificador UUID na versão 7 (RFC 9562), ordenável pelo instante de
 #' criação, usado nos identificadores de execução dos metadados de artefatos
@@ -27,9 +27,9 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, extraída de
-#' `Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+#' `Publish_ML_MODEL_ARTIFACT()`, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateUUIDv7, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateUUIDv7_fluxo")`
 #'

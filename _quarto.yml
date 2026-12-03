@@ -7,6 +7,8 @@ project:
     - recursos/
     - estilo/fontes/
     - ebook_pdf.pdf
+  pre-render:
+    - scripts/licencas.R
   post-render:
     - scripts/busca-offline.R
     - scripts/icones-offline.R
@@ -187,6 +189,7 @@ book:
   appendices:
     - apendices/referencias.qmd
     - apendices/glossario.qmd
+    - apendices/licencas.qmd
 
 format:
   html:
@@ -213,12 +216,14 @@ format:
     footnotes-hover: true
     lightbox: auto
     link-external-newwindow: true
+    link-external-icon: true
     date-modified: last-modified
     include-in-header:
       - file: recursos/acessibilidade.html
     include-after-body:
       - file: recursos/ajuste-iframes.html
       - file: recursos/expandir-conteudo.html
+      - file: recursos/ampliar-diagramas.html
 
 # Glossario: termos cadastrados em glossario.yaml e marcados no texto com [termo]{.gl}
 filters:

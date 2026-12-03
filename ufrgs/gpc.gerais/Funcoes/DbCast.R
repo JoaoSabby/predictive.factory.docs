@@ -13,7 +13,7 @@
 #' combinado com esses metadados para gerar a instrução `CAST`, injetada no
 #' `mutate()` com `!!!`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbCast, code = FALSE),
 #'   "DbCast_fluxo")`
 #'

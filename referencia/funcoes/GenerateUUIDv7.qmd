@@ -12,7 +12,7 @@ GenerateUUIDv7()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Gera um identificador UUID na versão 7 (RFC 9562), ordenável pelo instante de
 criação, usado nos identificadores de execução dos metadados de artefatos
@@ -37,7 +37,15 @@ favorece índices e a leitura cronológica dos metadados.
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de
-`Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
+`Publish_ML_MODEL_ARTIFACT()`, em estágio homologado.
+
+## Estrutura da Função
+
+![](figures/GenerateUUIDv7_fluxo.png){fig-alt="Diagrama GenerateUUIDv7_fluxo"}
+
+## Funções Chamadas
+
+![](figures/GenerateUUIDv7_dependencias.png){fig-alt="Diagrama GenerateUUIDv7_dependencias"}
 
 ## Retorno
 
@@ -82,4 +90,4 @@ IDentifiers (UUIDs). IETF.
 
 ---
 
-*Gerado a partir de `GenerateUUIDv7.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateUUIDv7.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -12,7 +12,7 @@ ConsolidateHistoricalData(table_TARGET, featureStore, featureGeneration)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Une o target da learning task, gerado no Oracle Database, à feature store de treino,
 carregada no DuckDB em memória, e grava o resultado em `im.HISTORICAL_DATA`.
@@ -44,14 +44,22 @@ O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é in
 para o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre
 apenas na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 
+## Estrutura da Função
+
+![](figures/ConsolidateHistoricalData_fluxo.png){fig-alt="Diagrama ConsolidateHistoricalData_fluxo"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (consolidação
-em SQL no DuckDB, com `EVENT_DATE`), em estágio experimental.
+em SQL no DuckDB, com `EVENT_DATE`), em estágio homologado.
 
 ## Efeitos Colaterais
 
 - recria a tabela `im.HISTORICAL_DATA`.
+
+## Funções Chamadas
+
+![](figures/ConsolidateHistoricalData_dependencias.png){fig-alt="Diagrama ConsolidateHistoricalData_dependencias"}
 
 ## Retorno
 

@@ -4,7 +4,7 @@
 #' LogNodeRunTraces(logsTracesPath, targetName, sufixoTempo, isWorker)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Abre o arquivo de trace `{targetName}_{sufixoTempo}.log` e redireciona para ele a saída
 #' padrão e as mensagens do processo que executa o target.
@@ -15,7 +15,7 @@
 #' (`type = "message"`) vão apenas para o arquivo. O encerramento dos dois `sink()` e da
 #' conexão é feito no `on.exit()` de `LogNodeRun()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(LogNodeRunTraces, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "LogNodeRunTraces_fluxo")`
 #'
@@ -25,8 +25,7 @@
 #'   "LogNodeRunTraces_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - cria o arquivo de trace e abre uma conexão de escrita;

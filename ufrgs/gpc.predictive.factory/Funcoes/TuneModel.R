@@ -4,7 +4,7 @@
 #' TuneModel(splitSet, selectFeaturesFilter)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Executa a Bayesian optimization dos hiperparâmetros do XGBoost, avaliando cada
 #' candidato pela média da AUC-PR nos folds de `im.SPLIT_SET`, e devolve o melhor
@@ -37,7 +37,7 @@
 #' A busca ocorre em escalas transformadas (`TuneModelBoundsXGBoost()`), revertidas por
 #' \deqn{\eta = 10^{u_1}, \quad w = 2^{u_2}, \quad \gamma = e^{u_3} - 1, \quad \lambda = 2^{u_4}.}
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModel, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "TuneModel_fluxo")`
 #'
@@ -48,7 +48,7 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds de
 #' `im.SPLIT_SET`, função objetivo em arquivo próprio, grade inicial encadeada e remoção
-#' do motor LightGBM), em estágio experimental.
+#' do motor LightGBM), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - cria um cluster e altera o plano `future`; no `on.exit()`, restaura o plano

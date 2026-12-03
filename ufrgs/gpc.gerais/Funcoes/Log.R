@@ -12,7 +12,7 @@
 #' cada chamada acrescenta uma linha ao arquivo do dia. O carimbo de tempo tem o
 #' formato `%Y-%m-%d %H:%M:%S:` e é anexado ao fim da mensagem.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Log, code = FALSE),
 #'   "Log_fluxo")`
 #'

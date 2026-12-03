@@ -16,7 +16,7 @@ Publish_ML_FEATURE_STORE(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Carrega em `im.ML_FEATURE_STORE` a feature store da geração: a partir da tabela
 In-Memory do Oracle Database gerada na execução, quando o contexto é novo, ou a
@@ -61,10 +61,18 @@ Os tipos do DuckDB são mais restritos que os do Oracle, e a conversão é expl�
 A leitura usa o catálogo `ora_bulk` (extensão `oraduck`), que transfere o resultado em
 lotes de Arrow, adequado ao volume da feature store.
 
+## Estrutura da Função
+
+![](figures/Publish_ML_FEATURE_STORE_fluxo.png){fig-alt="Diagrama Publish_ML_FEATURE_STORE_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Publish_ML_FEATURE_STORE_dependencias.png){fig-alt="Diagrama Publish_ML_FEATURE_STORE_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (carga em
-`im` e reaproveitamento do contexto), em estágio experimental.
+`im` e reaproveitamento do contexto), em estágio homologado.
 
 ## Efeitos Colaterais
 

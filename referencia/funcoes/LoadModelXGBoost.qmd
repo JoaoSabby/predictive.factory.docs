@@ -12,7 +12,7 @@ LoadModelXGBoost(fileModel)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Descompacta o arquivo `predictive_model.zip` produzido por `FitModelXGBoost()` e
 carrega o modelo JSON como objeto `xgb.Booster`.
@@ -32,7 +32,15 @@ permite carregá-lo também em Python, Java ou C++. A leitura usa
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, extraída de `EvaluateModel()` e
-`PredictModel()`, em estágio experimental.
+`PredictModel()`, em estágio homologado.
+
+## Estrutura da Função
+
+![](figures/LoadModelXGBoost_fluxo.png){fig-alt="Diagrama LoadModelXGBoost_fluxo"}
+
+## Funções Chamadas
+
+![](figures/LoadModelXGBoost_dependencias.png){fig-alt="Diagrama LoadModelXGBoost_dependencias"}
 
 ## Retorno
 
@@ -74,4 +82,4 @@ XGBoost. Introduction to Model IO.
 
 ---
 
-*Gerado a partir de `LoadModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

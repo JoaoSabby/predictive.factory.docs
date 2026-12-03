@@ -4,7 +4,7 @@
 #' LogNodeRunTelemetry(logsTelemetryPath, targetName, sufixoTempo, workerPid)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Inicia o registro de uso de recursos do processo que executa o node, com leitura a
 #' cada segundo, no arquivo `{targetName}_{sufixoTempo}.log`.
@@ -15,7 +15,7 @@
 #' `autometric::log_stop()` no `on.exit()` de `LogNodeRun()`. Quando o pacote
 #' autometric não está instalado, a função não executa nenhuma ação.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(LogNodeRunTelemetry, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "LogNodeRunTelemetry_fluxo")`
 #'
@@ -25,8 +25,7 @@
 #'   "LogNodeRunTelemetry_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - inicia um processo de registro em segundo plano e cria o arquivo de telemetria.

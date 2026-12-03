@@ -12,7 +12,7 @@ LogNodeRunTelemetry(logsTelemetryPath, targetName, sufixoTempo, workerPid)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Inicia o registro de uso de recursos do processo que executa o node, com leitura a
 cada segundo, no arquivo `{targetName}_{sufixoTempo}.log`.
@@ -33,10 +33,17 @@ processo identificado por `workerPid`. O encerramento é feito por
 `autometric::log_stop()` no `on.exit()` de `LogNodeRun()`. Quando o pacote
 autometric não está instalado, a função não executa nenhuma ação.
 
+## Estrutura da Função
+
+![](figures/LogNodeRunTelemetry_fluxo.png){fig-alt="Diagrama LogNodeRunTelemetry_fluxo"}
+
+## Funções Chamadas
+
+![](figures/LogNodeRunTelemetry_dependencias.png){fig-alt="Diagrama LogNodeRunTelemetry_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
+Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -78,4 +85,4 @@ autometric: Background Resource Logging.
 
 ---
 
-*Gerado a partir de `LogNodeRunTelemetry.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTelemetry.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

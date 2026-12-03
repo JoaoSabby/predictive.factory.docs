@@ -22,7 +22,7 @@ Publish_ML_MODEL_ARTIFACT(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Grava em `im.ML_MODEL_ARTIFACT` os oito artefatos do modelo produzidos no
 pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de
@@ -67,11 +67,19 @@ feature selection é reaplicado na predição por `PredictModelData()`.
 A gravação de cada instância é feita por `InsertModelArtifact()`, que monta os
 metadados de integridade, linhagem e proveniência.
 
+## Estrutura da Função
+
+![](figures/Publish_ML_MODEL_ARTIFACT_fluxo.png){fig-alt="Diagrama Publish_ML_MODEL_ARTIFACT_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Publish_ML_MODEL_ARTIFACT_dependencias.png){fig-alt="Diagrama Publish_ML_MODEL_ARTIFACT_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
 `im`, filtro da feature selection com SQL de projeção, importância das features, model
-card e relatórios do pointblank), em estágio experimental.
+card e relatórios do pointblank), em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -135,4 +143,4 @@ Machine Learning (ML).
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

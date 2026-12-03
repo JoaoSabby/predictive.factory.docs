@@ -4,7 +4,7 @@
 #' ConvertTuneHistoryXGBoost(history, params, nrounds = 2000L)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Converte o histórico de `rBayesianOptimization::BayesianOptimization()`, expresso nas
 #' escalas transformadas da busca, em candidatos com os nomes e as escalas nativas do
@@ -32,9 +32,9 @@
 #' `TuneModelInitialGrid()` nas execuções seguintes.
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ConvertTuneHistoryXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "ConvertTuneHistoryXGBoost_fluxo")`
 #'

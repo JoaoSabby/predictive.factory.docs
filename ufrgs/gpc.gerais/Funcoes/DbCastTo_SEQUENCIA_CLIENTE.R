@@ -11,7 +11,7 @@
 #' A expressão é capturada sem avaliação e repassada a \code{\link{DbCastToInteger}}
 #' com `bquote()`, preservando o nome da coluna.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbCastTo_SEQUENCIA_CLIENTE, code = FALSE),
 #'   "DbCastTo_SEQUENCIA_CLIENTE_fluxo")`
 #'

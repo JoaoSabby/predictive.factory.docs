@@ -28,7 +28,7 @@
 #' pelo `NLS_DATE_FORMAT` da sessão antes do `TO_DATE`; o formato da sessão deve ser
 #' compatível com `'YYYY-MM-DD'`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbCastSQL, code = FALSE),
 #'   "DbCastSQL_fluxo")`
 #'

@@ -4,7 +4,7 @@
 #' CreateCrewControllerGroup()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria o grupo de controladores `crew` usado pelo pipeline `targets`: um controlador de
 #' contingência com um worker e um controlador dedicado à geração das lineages.
@@ -26,7 +26,7 @@
 #' `tar_option_set(controller = ...)` em `_targets.R`, e os nodes são associados ao
 #' controlador por `tar_resources_crew(controller = "GenerateFeatureLineage")`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CreateCrewControllerGroup, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "CreateCrewControllerGroup_fluxo")`
 #'
@@ -35,8 +35,7 @@
 #'   show_imports = "packages", lines = FALSE), "CreateCrewControllerGroup_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @returns Objeto `crew_class_controller_group` com os controladores `Fallback` e
 #'   `GenerateFeatureLineage`.

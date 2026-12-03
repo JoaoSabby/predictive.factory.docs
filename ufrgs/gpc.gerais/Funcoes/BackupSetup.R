@@ -10,7 +10,7 @@
 #' O arquivo verificado é `<parSys$DirDados>Backup/Backup_AAAAMMDD.zip`. Assim, a
 #' chamada na inicialização do projeto gera no máximo um backup por dia.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BackupSetup, code = FALSE),
 #'   "BackupSetup_fluxo")`
 #'

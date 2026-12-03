@@ -12,7 +12,7 @@ DeployDuckdb()
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Copia para o banco nativo do DuckDB (`dk`) as linhas das tabelas `ML_*` publicadas no
 banco em memória (`im`) durante a execução, já com os identificadores definitivos.
@@ -40,9 +40,17 @@ ficam com o mesmo snapshot. Gerações apenas reaproveitadas não têm linhas em
 não são alteradas. Em caso de erro, a transação é desfeita e as tabelas de `im` são
 preservadas.
 
+## Estrutura da Função
+
+![](figures/DeployDuckdb_fluxo.png){fig-alt="Diagrama DeployDuckdb_fluxo"}
+
+## Funções Chamadas
+
+![](figures/DeployDuckdb_dependencias.png){fig-alt="Diagrama DeployDuckdb_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui,
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui,
 com `AssignIdentifiers_ML_IM()`, a `ConsolidateTables_ML()`.
 
 ## Efeitos Colaterais

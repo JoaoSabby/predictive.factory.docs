@@ -12,7 +12,7 @@
 #' `parSys$AdbPerc`. A resolução do nome e a recuperação de falhas de conexão seguem
 #' \code{\link{Db}}.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Adb, code = FALSE),
 #'   "Adb_fluxo")`
 #'

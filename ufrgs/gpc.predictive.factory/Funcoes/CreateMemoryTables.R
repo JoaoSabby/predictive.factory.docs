@@ -4,7 +4,7 @@
 #' CreateMemoryTables(pipelineBegin)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria no banco em memória (`im`) uma tabela vazia para cada tabela `ML_*` do banco
 #' nativo do DuckDB (`dk`), com a mesma estrutura, para receber as publicações da
@@ -30,7 +30,7 @@
 #'
 #' É chamada pelo node `tablesInitialized` de `BuildPipelineBegin()`, com `cue` `always`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CreateMemoryTables, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "CreateMemoryTables_fluxo")`
 #'
@@ -39,7 +39,7 @@
 #'   show_imports = "packages", lines = FALSE), "CreateMemoryTables_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental; substitui
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado; substitui
 #' `InitializeTables_ML()`.
 #'
 #' @section Efeitos Colaterais:

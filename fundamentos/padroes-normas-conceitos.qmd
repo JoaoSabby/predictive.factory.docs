@@ -147,15 +147,20 @@ quadro o W3C, a IETF, a Ecma International, a OpenID Foundation, a Linux Foundat
 meio da LF AI & Data e da OpenSSF), o Transaction Processing Performance Council (TPC), o
 MLCommons e a DAMA International.
 
-### Versionamento do projeto
+### Versionamento do projeto {#sec-versionamento}
 
 A Predictive Factory está na versão 0.1.0. Pelo
 [versionamento semântico]{.gl key="semantic versioning"} (SemVer), a versão maior zero
 destina-se ao desenvolvimento inicial: a interface pública pode mudar a qualquer momento
-e não deve ser considerada estável [@semver]. Cada função declara, no cabeçalho roxygen2,
-o estágio de ciclo de vida *experimental*, convenção do pacote `lifecycle` para funções
-ainda sujeitas a mudanças [@lifecycle]. As duas convenções dão lastro normativo à
-maturidade do projeto, sem estágios próprios.
+e não deve ser considerada estável [@semver].
+
+O ciclo de vida de cada função é declarado no cabeçalho roxygen2 e exibido como selo no
+início da respectiva página da Referência de funções. A declaração segue as convenções do
+pacote `lifecycle`, que define os estágios *experimental*, *stable*, *superseded* e
+*deprecated* [@lifecycle], acrescidas de um estágio próprio do projeto, *homologado*.
+Uma função homologada é usada pela Predictive Factory ou por uma learning task e teve o
+código, o cabeçalho roxygen2 e o comportamento revisados para esse uso. As funções de
+apoio que não participam do pipeline permanecem no estágio *experimental*.
 
 ### Padrões e normas adotados
 
@@ -256,6 +261,74 @@ segue os fundamentos de @bringhurst2012.
 por `@font-face` com caminho local e não carrega recursos de servidores externos; o PDF é
 gerado pelo XeLaTeX a partir dos mesmos arquivos, sem instalar as fontes no sistema.
 :::
+
+### Cores e identidade visual {#sec-cores}
+
+As cores da documentação seguem a paleta digital do manual da marca Banrisul: Azul
+`#0094FF`, Roxo `#936FFA`, Turquesa `#1CD8CA` e Azul escuro `#000050`. A tipografia não
+segue o manual, pelo motivo exposto em @sec-tipografia. Cada tipo de link recebe uma cor
+própria, de modo que o leitor distinga, antes do clique, se o destino é outra seção da
+documentação, um endereço externo, uma referência bibliográfica ou um verbete do glossário.
+O Roxo não é usado em links, pois a convenção dos navegadores associa essa cor ao link já
+visitado.
+
+::: {.content-visible when-format="html"}
+
+```{=html}
+<div class="pf-cartao-cores">
+  <div class="pf-cartao-tema pf-cartao-claro">
+    <p class="pf-cartao-titulo">Tema claro</p>
+    <p>Consulte a <a class="pf-ex-interno">seção de lineage</a>, a
+      <a class="pf-ex-externo">especificação OpenLineage</a>, a referência
+      <a class="pf-ex-referencia">Chen e Guestrin (2016)</a> e o verbete
+      <span class="pf-ex-glossario">feature store</span>.</p>
+    <ul class="pf-ex-lista"><li>Marcador em hexágono</li><li>Lista do texto</li></ul>
+    <div class="pf-ex-callouts">
+      <span style="--c:#0094FF">Nota</span><span style="--c:#1CD8CA">Dica</span><span style="--c:#936FFA">Importante</span>
+    </div>
+  </div>
+  <div class="pf-cartao-tema pf-cartao-escuro">
+    <p class="pf-cartao-titulo">Tema escuro</p>
+    <p>Consulte a <a class="pf-ex-interno">seção de lineage</a>, a
+      <a class="pf-ex-externo">especificação OpenLineage</a>, a referência
+      <a class="pf-ex-referencia">Chen e Guestrin (2016)</a> e o verbete
+      <span class="pf-ex-glossario">feature store</span>.</p>
+    <ul class="pf-ex-lista"><li>Marcador em hexágono</li><li>Lista do texto</li></ul>
+    <div class="pf-ex-callouts">
+      <span style="--c:#0094FF">Nota</span><span style="--c:#1CD8CA">Dica</span><span style="--c:#936FFA">Importante</span>
+    </div>
+  </div>
+</div>
+```
+
+:::
+
+: Cores da identidade visual por elemento e contraste sobre o fundo de cada tema {#tbl-cores tbl-colwidths="[24,19,19,38]"}
+
+| Elemento | Tema claro | Tema escuro | Observação |
+|:---|:---|:---|:---|
+| Link interno | `#000050` (18,8:1) | `#A5A5C1` (8,0:1) | Azul escuro da marca, com sublinhado contínuo |
+| Link externo | `#0067B2` (5,9:1) | `#59B9FF` (9,0:1) | Tom derivado do Azul, com o ícone ↗ |
+| Referência bibliográfica | `#0E6C65` (6,3:1) | `#1CD8CA` (10,7:1) | Tom derivado da Turquesa, sem sublinhado |
+| Verbete do glossário | cor do texto | cor do texto | Sublinhado pontilhado no Azul `#0094FF` |
+| Barra de navegação e títulos | `#000050` | `#FFFFFF` | Azul escuro da marca |
+| Fundo da página | `#FFFFFF` | `#0B0D1F` | Fundo escuro derivado do Azul escuro |
+| Callout de nota | `#0094FF` | `#0094FF` | Azul da marca |
+| Callout de dica | `#1CD8CA` | `#1CD8CA` | Turquesa da marca |
+| Callout importante | `#936FFA` | `#936FFA` | Roxo da marca |
+| Marcador de lista | `#0094FF` | `#1CD8CA` | Hexágono, elemento de apoio do manual |
+| Diagramas Mermaid | `#E8F4FF` e `#0067B2` | `#0D1A3A` e `#59B9FF` | Fundo dos nós e cor das arestas |
+| Linha do tempo | `#0094FF`, `#13978D`, `#000050`, `#7558C8` | idem | Sistemas, dados, aplicações e novas tecnologias |
+| Links no PDF | `#000050`, `#0067B2`, `#0E6C65` | não se aplica | Internos, externos e citações |
+
+O contraste entre parênteses é a razão de luminância relativa sobre o fundo do tema,
+calculada conforme as WCAG 2.2 [@wcag22]; todos os textos de link atendem ao nível AA
+(mínimo de 4,5:1). As cores puras da paleta, como o Azul `#0094FF` e a Turquesa `#1CD8CA`,
+não atingem esse mínimo sobre o fundo branco e, por isso, aparecem no tema claro apenas em
+elementos gráficos (bordas, marcadores e sublinhados), enquanto o texto usa os tons
+derivados. O manual da marca condiciona o uso de cores fora da paleta à aprovação da área
+de marketing; os tons derivados desta tabela são, portanto, uma proposta sujeita a essa
+validação.
 
 ### Nomes de funções {#sec-nomes-funcoes}
 

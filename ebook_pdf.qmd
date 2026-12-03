@@ -60,6 +60,10 @@ format:
       - Scale=MatchLowercase
     fontsize: 11pt
     colorlinks: true
+    linkcolor: pfazulescuro
+    urlcolor: pfazul
+    citecolor: pfturquesa
+    filecolor: pfazul
     geometry:
       - top=30mm
       - left=30mm
@@ -70,9 +74,11 @@ format:
         \thispagestyle{empty}\vspace*{\fill}
         \begin{flushright}
         \begin{minipage}{0.72\linewidth}\raggedleft\itshape
-        ``Comme quelqu'un pourroit dire de moy que j'ay seulement faict icy un amas de fleurs
-        estrangeres, n'y ayant fourny du mien que le filet \`a les lier''\\[0.6em]
-        \upshape (Montaigne, 1965, p. 1055)
+        ``Comme quelqu'vn pourroit dire de moy : que i'ay seulement faict icy vn amas de
+        fleurs estrangeres, n'y ayant fourny du mien, que le filet \`a les lier.''\\[0.6em]
+        \upshape\small Bem poderia alguém dizer de mim que aqui não fiz mais que reunir um
+        ramalhete de flores alheias, sem nada pôr de meu senão o fio que as ata.\\[0.6em]
+        (Montaigne, 1595, liv. III, cap. XII)
         \end{minipage}
         \end{flushright}
         \vspace*{\fill}
@@ -80,6 +86,11 @@ format:
     include-in-header:
       text: |
         \usepackage{fvextra}
+        % Cores da identidade visual: Azul escuro para links internos, Azul derivado para
+        % enderecos externos e Turquesa derivada para citacoes (contraste AA sobre o branco)
+        \definecolor{pfazulescuro}{HTML}{000050}
+        \definecolor{pfazul}{HTML}{0067B2}
+        \definecolor{pfturquesa}{HTML}{0E6C65}
         % Limita figuras e diagramas a area util da pagina, preservando a proporcao
         \usepackage[export]{adjustbox}
         \let\pfIncludeGraphics\includegraphics
@@ -143,3 +154,5 @@ format:
 :::
 
 {{< include apendices/glossario.qmd >}}
+
+{{< include apendices/licencas.qmd >}}

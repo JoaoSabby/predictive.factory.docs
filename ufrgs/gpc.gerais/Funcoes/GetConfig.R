@@ -12,7 +12,7 @@
 #' ordem, a opção do R, a variável de ambiente associada e o valor padrão declarado.
 #' Qualquer erro na consulta resulta no retorno de `default`; avisos são suprimidos.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GetConfig, code = FALSE),
 #'   "GetConfig_fluxo")`
 #'

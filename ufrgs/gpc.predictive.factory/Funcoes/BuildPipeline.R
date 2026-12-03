@@ -4,7 +4,7 @@
 #' BuildPipeline()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Monta a lista completa de nodes do pipeline preditivo, concatenando os pipelines de
 #' cada fase e aplicando a todos os nodes os ganchos de inicialização e de registro de
@@ -39,7 +39,7 @@
 #' `LoadPredictiveModelRunConfig()` em `_Setup.R`.
 #' :::
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildPipeline, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "BuildPipeline_fluxo")`
 #'
@@ -48,8 +48,7 @@
 #'   show_imports = "packages", lines = FALSE), "BuildPipeline_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console as etapas de progresso de cada fase e as encerra com

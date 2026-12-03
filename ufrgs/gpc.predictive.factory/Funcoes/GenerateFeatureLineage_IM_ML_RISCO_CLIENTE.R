@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Gera, para cada cliente válido, a classificação de risco, o score, o perfil, os
 #' indicadores de funcionalismo público e de crédito na data de referência, e as medianas
@@ -62,7 +62,7 @@
 #' Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em
 #' `Generate_IM_ML_FEATURE_STORE()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_RISCO_CLIENTE,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE_fluxo")`
@@ -73,8 +73,7 @@
 #'   "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de

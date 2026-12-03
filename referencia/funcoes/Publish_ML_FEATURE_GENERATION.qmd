@@ -17,7 +17,7 @@ Publish_ML_FEATURE_GENERATION(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Devolve o identificador da geração de features do contexto. Quando o contexto já
 foi publicado, devolve o identificador definitivo do DuckDB nativo (`dk`); caso
@@ -53,10 +53,18 @@ O `LINEAGE_CONTRACT` da geração lista as lineages registradas no ambiente
 | `TRUE` | `dk.ML_FEATURE_GENERATION` (definitivo) | nenhuma |
 | `FALSE` | provisório (`-AAAAMM`) | `im.ML_FEATURE_GENERATION` |
 
+## Estrutura da Função
+
+![](figures/Publish_ML_FEATURE_GENERATION_fluxo.png){fig-alt="Diagrama Publish_ML_FEATURE_GENERATION_fluxo"}
+
+## Funções Chamadas
+
+![](figures/Publish_ML_FEATURE_GENERATION_dependencias.png){fig-alt="Diagrama Publish_ML_FEATURE_GENERATION_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação
-em `im` com identificador provisório), em estágio experimental.
+em `im` com identificador provisório), em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -111,4 +119,4 @@ ISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

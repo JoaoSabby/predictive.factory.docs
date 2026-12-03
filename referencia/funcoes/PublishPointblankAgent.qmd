@@ -18,7 +18,7 @@ PublishPointblankAgent(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Aplica, com um agent do pointblank, as regras do DDL de `ML_FEATURE_STORE` às gerações
 de treino e de predição do modelo em `im.ML_FEATURE_STORE` e grava o relatório em HTML
@@ -61,9 +61,17 @@ O agent não interrompe nem alerta o pipeline: o relatório é evidência de con
 pois o próprio banco já impõe as restrições. A verificação roda no DuckDB, sem trazer
 os dados ao R.
 
+## Estrutura da Função
+
+![](figures/PublishPointblankAgent_fluxo.png){fig-alt="Diagrama PublishPointblankAgent_fluxo"}
+
+## Funções Chamadas
+
+![](figures/PublishPointblankAgent_dependencias.png){fig-alt="Diagrama PublishPointblankAgent_dependencias"}
+
 ## Ciclo de Vida
 
-Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 
 ## Efeitos Colaterais
 

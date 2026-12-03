@@ -12,7 +12,7 @@ PredictModel(fileModel, predictionData, selectFeaturesFilter)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Aplica o modelo XGBoost à matriz de predição de `im.PREDICTION_DATA` e devolve, por
 cliente, a probabilidade do evento e a classe predita.
@@ -36,10 +36,18 @@ A classe é atribuída por `PredictModelXGBoost()` com o ponto de corte da opç�
 `predy_positive_class_threshold`. As faixas de risco (verde, amarelo e vermelho) são
 calculadas na publicação (`Publish_ML_MODEL_PREDICTION()`).
 
+## Estrutura da Função
+
+![](figures/PredictModel_fluxo.png){fig-alt="Diagrama PredictModel_fluxo"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
-`im.PREDICTION_DATA` por Arrow), em estágio experimental.
+`im.PREDICTION_DATA` por Arrow), em estágio homologado.
+
+## Funções Chamadas
+
+![](figures/PredictModel_dependencias.png){fig-alt="Diagrama PredictModel_dependencias"}
 
 ## Retorno
 
@@ -72,4 +80,4 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `PredictModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

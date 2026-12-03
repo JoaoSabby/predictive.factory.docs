@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Calcula a probabilidade da classe positiva com um modelo XGBoost binário e converte a
 #' probabilidade em classe predita por um ponto de corte.
@@ -27,7 +27,7 @@
 #' pontos de corte operacionais diferentes. O fator `.pred_class` tem `positive` como
 #' primeiro nível, compatível com `event_level = "first"` do `yardstick`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(PredictModelXGBoost, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PredictModelXGBoost_fluxo")`
 #'
@@ -36,8 +36,7 @@
 #'   show_imports = "packages", lines = FALSE), "PredictModelXGBoost_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @param data Objeto `xgb.DMatrix` com as mesmas features usadas no ajuste.
 #' @param model Objeto `xgb.Booster` ajustado com objetivo `binary:logistic`.

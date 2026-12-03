@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Consulta a tabela `ML_MODEL_REGISTRY` para saber se já existe modelo preditivo
 #' registrado para a combinação de alvo, data de referência, horizonte e janelas. Quando o
@@ -38,7 +38,7 @@
 #' A existência é avaliada por `DbExists()`, sem trazer as linhas para a memória do R.
 #' Quando o modelo não existe, a função retorna imediatamente, sem mensagens.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(CheckPredictiveModelExists, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "CheckPredictiveModelExists_fluxo")`
 #'
@@ -48,8 +48,7 @@
 #'   "CheckPredictiveModelExists_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - abre ou reutiliza a conexão com o banco Oracle por meio de `Db()`;

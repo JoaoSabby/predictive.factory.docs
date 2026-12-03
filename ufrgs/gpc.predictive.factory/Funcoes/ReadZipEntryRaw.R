@@ -4,7 +4,7 @@
 #' ReadZipEntryRaw(fileZip)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Extrai o primeiro arquivo de um `.zip` para a pasta temporária e devolve o seu conteúdo
 #' como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e
@@ -16,9 +16,9 @@
 #' Gravar o `.zip` tornaria o conteúdo incompatível com o formato registrado.
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#' Função introduzida na versão 0.2.0 do projeto, em estágio homologado.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ReadZipEntryRaw, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "ReadZipEntryRaw_fluxo")`
 #'

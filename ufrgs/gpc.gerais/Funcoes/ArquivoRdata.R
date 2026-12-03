@@ -12,7 +12,7 @@
 #' recursiva: a pasta do projeto deve existir. O sufixo `_Amostra` é acrescentado
 #' quando `amostra = TRUE`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ArquivoRdata, code = FALSE),
 #'   "ArquivoRdata_fluxo")`
 #'

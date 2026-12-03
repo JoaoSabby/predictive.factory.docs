@@ -12,7 +12,7 @@ TuneModel(splitSet, selectFeaturesFilter)
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Executa a Bayesian optimization dos hiperparâmetros do XGBoost, avaliando cada
 candidato pela média da AUC-PR nos folds de `im.SPLIT_SET`, e devolve o melhor
@@ -54,11 +54,19 @@ A busca ocorre em escalas transformadas (`TuneModelBoundsXGBoost()`), revertidas
 
 $$\eta = 10^{u_1}, \quad w = 2^{u_2}, \quad \gamma = e^{u_3} - 1, \quad \lambda = 2^{u_4}.$$
 
+## Estrutura da Função
+
+![](figures/TuneModel_fluxo.png){fig-alt="Diagrama TuneModel_fluxo"}
+
+## Funções Chamadas
+
+![](figures/TuneModel_dependencias.png){fig-alt="Diagrama TuneModel_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (folds de
 `im.SPLIT_SET`, função objetivo em arquivo próprio, grade inicial encadeada e remoção
-do motor LightGBM), em estágio experimental.
+do motor LightGBM), em estágio homologado.
 
 ## Efeitos Colaterais
 
@@ -128,4 +136,4 @@ rBayesianOptimization: Bayesian Optimization of Hyperparameters.
 
 ---
 
-*Gerado a partir de `TuneModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

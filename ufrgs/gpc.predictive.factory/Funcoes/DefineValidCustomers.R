@@ -13,7 +13,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria no Oracle a tabela in-memory `IM_ML_CLIENTES_VALIDOS_{SUFIXO}` com a população de
 #' clientes pessoa física elegíveis à modelagem ou à predição, isto é, ativos em todos os
@@ -53,7 +53,7 @@
 #' referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
 #' `tabelaClientesValidosPredicao`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DefineValidCustomers, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "DefineValidCustomers_fluxo")`
 #'
@@ -62,8 +62,7 @@
 #'   show_imports = "packages", lines = FALSE), "DefineValidCustomers_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - remove, se existir, e recria a tabela `IM_ML_CLIENTES_VALIDOS_{SUFIXO}` no Oracle,

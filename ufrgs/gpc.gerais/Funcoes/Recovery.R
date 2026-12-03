@@ -14,7 +14,7 @@
 #' (data, dia da semana e informações retornadas pela descompactação) é exibido em
 #' uma caixa formatada com \code{\link[cli]{boxx}}.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Recovery, code = FALSE),
 #'   "Recovery_fluxo")`
 #'

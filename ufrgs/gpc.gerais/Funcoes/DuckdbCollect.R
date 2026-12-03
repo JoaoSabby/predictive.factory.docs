@@ -25,7 +25,7 @@
 #'   descarta a hora segundo a convenção do projeto para essa coluna.
 #' }
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DuckdbCollect, code = FALSE),
 #'   "DuckdbCollect_fluxo")`
 #'

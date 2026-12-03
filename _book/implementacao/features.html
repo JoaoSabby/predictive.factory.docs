@@ -66,9 +66,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-6e5c6edfba9864283ec8a15cfc66d8ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ffefe092925f0bfb23b97cd24a026fc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5bceeaad9fa993c5886b02ab72a5364b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-ffefe092925f0bfb23b97cd24a026fc0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-62eec835f3509a7632d32dc7b8fc8d08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-0281eeb03b679b6adc6a573478ec9eee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-62eec835f3509a7632d32dc7b8fc8d08.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/glossario-1.0.0/glossario.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -1264,6 +1264,12 @@ div.csl-indent {
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Glossário</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../apendices/licencas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Licenças</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -1925,7 +1931,7 @@ Tabela&nbsp;6.3: Lineages, aggregation windows e número de features (88 feature
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>Vf4Sureg</code></td>
-<td style="text-align: left;">categorias de texto</td>
+<td style="text-align: left;">16 categorias: <code>NAO_IDENTIFICADA</code>, <code>DIRECAO_GERAL</code>, <code>SUREG_SUL</code>, <code>SUREG_SERRA</code>, <code>SUREG_CENTRO</code>, <code>SUREG_FRONTEIRA</code>, <code>SUREG_NOROESTE</code>, <code>SUREG_ALTO_URUGUAI</code>, <code>SUREG_LESTE</code>, <code>SUREG_GESTAO_DG</code>, <code>SUREG_PORTO_ALEGRE</code>, <code>SUREG_OUTROS_ESTADOS</code>, <code>AGENCIA_DIGITAL</code>, <code>SUREG_POA_CENTRO_SUL</code>, <code>COM_CORPORATIVO</code>, <code>SUREG_SEDE</code></td>
 <td style="text-align: left;">Nome da superintendência regional (<code>NOME_SUREG</code>), com <code>_</code> no lugar dos espaços; texto de até 60 caracteres</td>
 <td style="text-align: left;"><code>BranchRegion</code></td>
 </tr>
@@ -2425,7 +2431,7 @@ Tabela&nbsp;6.3: Lineages, aggregation windows e número de features (88 feature
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>VegPerfilCliente</code></td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1001</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>2999</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1001, \ldots, 2999\}</annotation></semantics></math></td>
+<td style="text-align: left;">códigos de texto de <code>1001</code> a <code>2999</code></td>
 <td style="text-align: left;">Código do perfil do cliente; texto de quatro caracteres</td>
 <td style="text-align: left;"><code>ProfProfile</code></td>
 </tr>
@@ -3044,6 +3050,8 @@ KAUFMAN, Shachar <em>et al.</em> <a href="https://doi.org/10.1145/2382577.238257
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            // default icon
+            link.classList.add("external");
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -3435,6 +3443,48 @@ window.addEventListener('message', function(event){
     });
     if(ferramentas) ferramentas.appendChild(botao);
     aplicar(ler(), botao);
+  });
+})();
+</script>
+<script>
+/* Ampliacao dos diagramas Mermaid: o clique abre uma copia do SVG em uma janela
+   sobreposta, ajustada a area visivel; o clique fora do diagrama, o botao de fechar ou
+   a tecla Esc encerram a ampliacao. As imagens comuns ja usam o lightbox do Quarto. */
+(function(){
+  function fechar(){
+    var janela = document.querySelector('.pf-ampliado');
+    if(janela) janela.remove();
+    document.removeEventListener('keydown', teclaEsc);
+  }
+  function teclaEsc(ev){ if(ev.key === 'Escape') fechar(); }
+  function abrir(svg){
+    var janela = document.createElement('div');
+    janela.className = 'pf-ampliado';
+    janela.setAttribute('role', 'dialog');
+    janela.setAttribute('aria-label', 'Diagrama ampliado');
+    var quadro = document.createElement('div');
+    quadro.className = 'pf-ampliado-quadro';
+    var copia = svg.cloneNode(true);
+    copia.removeAttribute('style');
+    copia.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    quadro.appendChild(copia);
+    var botao = document.createElement('button');
+    botao.className = 'pf-ampliado-fechar';
+    botao.setAttribute('aria-label', 'Fechar');
+    botao.innerHTML = '&times;';
+    janela.appendChild(quadro);
+    janela.appendChild(botao);
+    janela.addEventListener('click', function(ev){ if(ev.target === janela || ev.target === botao) fechar(); });
+    document.body.appendChild(janela);
+    document.addEventListener('keydown', teclaEsc);
+    botao.focus();
+  }
+  /* O Mermaid desenha os diagramas apos o carregamento; o clique e tratado por delegacao */
+  document.addEventListener('click', function(ev){
+    if(document.querySelector('.pf-ampliado')) return;
+    var svg = ev.target.closest && ev.target.closest('.mermaid svg, .mermaid-js svg');
+    if(!svg || ev.target.closest('a')) return;
+    abrir(svg);
   });
 })();
 </script>

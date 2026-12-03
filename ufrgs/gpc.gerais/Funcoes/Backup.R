@@ -22,7 +22,7 @@
 #' \code{\link{Zip}} e copiado para `parSys$DirBackupProjetos`, substituindo um
 #' arquivo de mesmo nome.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(Backup, code = FALSE),
 #'   "Backup_fluxo")`
 #'

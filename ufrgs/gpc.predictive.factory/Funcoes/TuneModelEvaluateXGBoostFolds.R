@@ -4,7 +4,7 @@
 #' TuneModelEvaluateXGBoostFolds(params)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Avalia um conjunto candidato de hiperparâmetros em todos os folds, em paralelo, e
 #' retorna a média do desempenho no formato exigido por `BayesianOptimization()`.
@@ -19,7 +19,7 @@
 #' tarefa independente do plano `future` registrado em `TuneModel()`, e `seed = 42L` para
 #' fluxos de números aleatórios reprodutíveis.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(TuneModelEvaluateXGBoostFolds, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "TuneModelEvaluateXGBoostFolds_fluxo")`
 #'
@@ -29,8 +29,7 @@
 #'   "TuneModelEvaluateXGBoostFolds_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @param params Lista montada em `TuneModel()`, com `splits` (lista de caminhos `Train`,
 #'   `Valid` e `Test` por fold), `innerThreads`, as classes positiva e negativa e os

@@ -4,7 +4,7 @@
 #' BuildPipelinePredictionData()
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Cria os nodes de feature engineering da base de predição: verificação e registro da
 #' geração de features, definição dos clientes válidos, geração de cada lineage,
@@ -40,12 +40,12 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
 #' (reaproveitamento por `featureGenerationProcessed`, carga da feature store no
-#' DuckDB), em estágio experimental.
+#' DuckDB), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(BuildPipelinePredictionData, prefix = "##", code = FALSE, narrow = TRUE),
 #'   "BuildPipelinePredictionData_fluxo")`
 #'

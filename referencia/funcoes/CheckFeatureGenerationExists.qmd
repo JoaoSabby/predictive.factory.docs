@@ -17,7 +17,7 @@ CheckFeatureGenerationExists(
 
 ## Descrição
 
-[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![](figures/lifecycle-homologado.svg){fig-alt="Ciclo de vida: Homologado"}](/fundamentos/padroes-normas-conceitos.qmd#sec-versionamento)
 
 Indica se a geração de features do contexto (data de referência das features,
 summary window e landmark window) já está registrada em `ML_FEATURE_GENERATION`
@@ -47,10 +47,18 @@ apenas em `dk` pode pertencer a uma execução interrompida antes do deploy.
 A consulta usa `Db("ML_FEATURE_GENERATION")` (dbplyr sobre a conexão Oracle) e
 `DbExists()`, que traduz o teste em `EXISTS` sem trazer linhas para o R.
 
+## Estrutura da Função
+
+![](figures/CheckFeatureGenerationExists_fluxo.png){fig-alt="Diagrama CheckFeatureGenerationExists_fluxo"}
+
+## Funções Chamadas
+
+![](figures/CheckFeatureGenerationExists_dependencias.png){fig-alt="Diagrama CheckFeatureGenerationExists_dependencias"}
+
 ## Ciclo de Vida
 
 Função introduzida na versão 0.2.0 do projeto, em substituição a
-`CheckFeatureStoreExists()`, em estágio experimental.
+`CheckFeatureStoreExists()`, em estágio homologado.
 
 ## Retorno
 
@@ -86,4 +94,4 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `CheckFeatureGenerationExists.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckFeatureGenerationExists.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

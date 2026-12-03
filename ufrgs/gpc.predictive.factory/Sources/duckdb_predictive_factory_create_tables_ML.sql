@@ -24,17 +24,17 @@
 #'
 #' O tamanho do inteiro sem sinal segue o maior entre o número de dígitos da lineage e a
 #' precisão do Oracle. A restrição que o tipo já garante não é repetida (`IN (0, 1)`,
-#' a lista do `ENUM` e `>= 0`); as demais são mantidas, como as faixas de `Idade` e de
-#' `VegPerfilCliente`. O `ENUM` é declarado na própria coluna, e não por `CREATE TYPE`,
+#' a lista do `ENUM` e `>= 0`); as demais são mantidas, como a faixa de `Idade` e o
+#' formato de `VegPerfilCliente`. O `ENUM` é declarado na própria coluna, e não por `CREATE TYPE`,
 #' para que as tabelas de `im`, criadas a partir de `dk`, herdem o tipo. As chaves
 #' (`SEQUENCIA_CLIENTE` e os identificadores `ID_*`) mantêm `INTEGER`, como nas junções
 #' com o Oracle. As funções que trocam dados com o Oracle fazem a conversão:
 #' `Publish_ML_FEATURE_STORE()` na carga e `DeployOracle()` na cópia de volta.
 #'
 #' O `ENUM` marca as features categóricas: na seleção de features, cada categoria de uma
-#' coluna `ENUM` ou `VARCHAR` gera uma indicadora (one-hot encoding). `Vf4Sureg` (nome da
-#' superintendência regional, da tabela `SUREG`) permanece `VARCHAR` até que a lista de
-#' nomes seja declarada como `ENUM`.
+#' coluna `ENUM` ou `VARCHAR` gera uma indicadora (one-hot encoding). Os valores do `ENUM`
+#' de `Vf4Sureg` são os nomes da tabela `SUREG` (`NOME_SUREG`); `VegPerfilCliente` é um
+#' código de quatro dígitos guardado como texto (`VARCHAR`), como na lineage.
 #'
 #' As restrições declaradas por `ALTER TABLE` no Oracle entram no próprio `CREATE TABLE`,
 #' pois o DuckDB não aceita a inclusão posterior; `TRUNC(x, 'MM')` vira
@@ -190,7 +190,7 @@ CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_STORE (
   "VegLimiteCartao"                        DECIMAL(16,2)  ,
   "VegLimiteFinal"                         DECIMAL(16,2)  ,
   "VegLimiteMaximo"                        DECIMAL(16,2)  ,
-  "VegPerfilCliente"                       USMALLINT      ,
+  "VegPerfilCliente"                       VARCHAR        ,
   "VegTemCredito"                          BOOLEAN        ,
   "VegTotScore"                            DECIMAL(2,2)   ,
   "VeiIndFolhaBcoAtu"                      BOOLEAN        ,
@@ -230,7 +230,7 @@ CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_STORE (
   "VerTotalMensalVlrMc"                    DECIMAL(16,2)  ,
   "VewQtdDebitoAutomatico"                 UTINYINT       ,
   "Vf4Categoria"                           ENUM('A', 'B', 'C', 'D', 'E', 'F') ,
-  "Vf4Sureg"                               VARCHAR        ,
+  "Vf4Sureg"                               ENUM('NAO_IDENTIFICADA', 'DIRECAO_GERAL', 'SUREG_SUL', 'SUREG_SERRA', 'SUREG_CENTRO', 'SUREG_FRONTEIRA', 'SUREG_NOROESTE', 'SUREG_ALTO_URUGUAI', 'SUREG_LESTE', 'SUREG_GESTAO_DG', 'SUREG_PORTO_ALEGRE', 'SUREG_OUTROS_ESTADOS', 'AGENCIA_DIGITAL', 'SUREG_POA_CENTRO_SUL', 'COM_CORPORATIVO', 'SUREG_SEDE') ,
   "VfpIncidenciaCompraUso"                 BOOLEAN        ,
   "VfpQtdDigitalConsulta"                  USMALLINT      ,
   "VfpQtdDigitalFinanceiro"                USMALLINT      ,
@@ -252,7 +252,7 @@ CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_STORE (
   CONSTRAINT CK_ML_FEATURE_STORE_DATA_REFERENCIA CHECK ( "DATA_REFERENCIA" = date_trunc('month', "DATA_REFERENCIA")::DATE ),
   CONSTRAINT CK_ML_FEATURE_STORE_SEQUENCIA_CLIENTE CHECK ( "SEQUENCIA_CLIENTE" > 0 ),
   CONSTRAINT CK_ML_FEATURE_STORE_IDADE CHECK ( "Idade" BETWEEN 0 AND 140 ),
-  CONSTRAINT CK_ML_FEATURE_STORE_VEGPERFILCLIENTE CHECK ( "VegPerfilCliente" BETWEEN 1001 AND 2999 ),
+  CONSTRAINT CK_ML_FEATURE_STORE_VEGPERFILCLIENTE CHECK ( LENGTH("VegPerfilCliente") = 4 AND "VegPerfilCliente" BETWEEN '1001' AND '2999' ),
   CONSTRAINT CK_ML_FEATURE_STORE_CREDITOTOMADOBANRISUL CHECK ( "CreditoTomadoBanrisul" >= 0 ),
   CONSTRAINT CK_ML_FEATURE_STORE_CREDITOTOMADOSFN CHECK ( "CreditoTomadoSFN" >= 0 ),
   CONSTRAINT CK_ML_FEATURE_STORE_MONTANTE_BAN CHECK ( "Montante_BAN" >= 0 ),

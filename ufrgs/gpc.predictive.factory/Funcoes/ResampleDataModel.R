@@ -10,7 +10,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Atribui a cada cliente de `im.DATA_MODEL` um papel na divisão da amostra
 #' (`SPLIT_ROLE`) e um fold de validação cruzada (`FOLD_ID`), de forma estratificada
@@ -46,13 +46,13 @@
 #' A validação é feita apenas por holdout e validação cruzada de `nFolds` folds, por
 #' decisão do ambiente corporativo; Brito et al. (2024) usaram 100 folds.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(ResampleDataModel, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "ResampleDataModel_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em substituição a
-#' `rsample::initial_split()` e `rsample::vfold_cv()`, em estágio experimental.
+#' `rsample::initial_split()` e `rsample::vfold_cv()`, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - recria a tabela `im.SPLIT_SET`.

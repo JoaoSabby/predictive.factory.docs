@@ -4,7 +4,7 @@
 #' PreprocessFeatures(historicalData)
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Grava em `im.DATA_MODEL` os dados históricos com missing values imputation, em SQL
 #' no DuckDB em memória.
@@ -20,14 +20,14 @@
 #' `SELECT_FEATURES_FILTER`. Isso evita que categorias observadas apenas no holdout
 #' influenciem a definição da matriz do modelo (data leakage).
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(PreprocessFeatures, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "PreprocessFeatures_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (execução em
 #' SQL no DuckDB; one-hot transferido para a projeção da feature selection), em estágio
-#' experimental.
+#' homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - recria a tabela `im.DATA_MODEL`.

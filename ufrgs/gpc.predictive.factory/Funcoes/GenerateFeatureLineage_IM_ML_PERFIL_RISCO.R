@@ -14,7 +14,7 @@
 #' )
 #'
 #' @description
-#' `r lifecycle::badge("experimental")`
+#' `r lifecycle::badge("homologado")`
 #'
 #' Identifica, na data de referência, se o cliente válido recebe folha de pagamento no
 #' banco, conforme `PERFIL_RISCO`.
@@ -46,7 +46,7 @@
 #' espera-se um registro por cliente no mês. Clientes ausentes da tabela recebem valor
 #' nulo nas colunas deste grupo após a junção em `Generate_IM_ML_FEATURE_STORE()`.
 #'
-#' @section Fluxo Lógico:
+#' @section Estrutura da Função:
 #' `r flow_embed(flow_view(GenerateFeatureLineage_IM_ML_PERFIL_RISCO,
 #'   prefix = "##", code = FALSE, narrow = TRUE),
 #'   "GenerateFeatureLineage_IM_ML_PERFIL_RISCO_fluxo")`
@@ -57,8 +57,7 @@
 #'   "GenerateFeatureLineage_IM_ML_PERFIL_RISCO_dependencias")`
 #'
 #' @section Ciclo de Vida:
-#' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-#' pode mudar entre versões 0.x sem garantia de compatibilidade.
+#' Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
 #' - fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de

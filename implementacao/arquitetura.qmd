@@ -618,6 +618,35 @@ tem os seus núcleos, com dois identificadores lógicos por núcleo físico
 os soquetes se comunicam pelo UltraPath Interconnect. O nó da NASA tem 20 núcleos por
 soquete, e o Xeon Platinum 8260 tem 24, mas a organização é a mesma.
 
+::: {.content-visible when-format="html"}
+{{< include /_badges-tecnologias.qmd >}}
+:::
+
+A @tbl-processador resume a configuração do servidor e o significado de cada
+característica [@intel8260; @dellmx740c].
+
+: Configuração do processador e do servidor {#tbl-processador tbl-colwidths="[24,30,46]"}
+
+| Característica | Servidor | Significado |
+|:---|:---|:---|
+| Processadores | 2 × Intel Xeon Platinum 8260 (Cascade Lake, 2019) | Dois soquetes (dual socket) no Dell PowerEdge MX740c |
+| Núcleos e threads | 24 núcleos e 48 threads por processador; 48 e 96 no servidor | Hyper-threading: duas threads lógicas por núcleo físico |
+| Frequência | 2,40 GHz base; 3,90 GHz turbo | Frequência nominal e máxima de um núcleo |
+| Cache L3 | 35,75 MB por processador | Memória rápida compartilhada pelos núcleos do soquete |
+| Memória | DDR4-2933, 6 canais por processador; cerca de 1,4 TB | Memória local de cada soquete (NUMA) |
+| Interconexão | 3 links UPI | Comunicação entre os dois soquetes |
+| **Extensões do conjunto de instruções** | **SSE4.2, AVX, AVX2 e AVX-512** | Instruções adicionais que aplicam a mesma operação a vários dados de uma vez (SIMD); o AVX-512 opera sobre vetores de 512 bits, ou oito números de precisão dupla |
+| **Unidades FMA de AVX-512** | **2 por núcleo; 96 no servidor** | Fused multiply-add: multiplicação e adição em uma única instrução, sobre vetores de 512 bits |
+
+![Configuração típica de dois soquetes (2S) da segunda geração Intel Xeon Scalable: memória DDR4 local de cada processador, ligação entre os soquetes pelo Intel UPI e PCI Express. Fonte: Intel.](/images/intel_xeon_2s_configuracao.png){#fig-xeon-2s fig-alt="Diagrama da Intel com dois processadores Xeon Scalable de segunda geração lado a lado, cada um com seis canais de memória DDR4, ligados entre si pelo Intel UPI; abaixo, as conexões DMI e PCI Express e o chipset Intel C620." width="80%"}
+
+Esses recursos ficam ociosos na maior parte das instalações. Programas distribuídos já
+compilados, como o R, os pacotes e as bibliotecas dos repositórios públicos, são gerados
+para o conjunto de instruções x86-64 comum a todos os processadores e não usam o AVX-512
+nem as unidades FMA. Na Predictive Factory, a pilha de software é compilada para o
+Cascade Lake (@sec-compilacao), de modo que o cálculo numérico usa os registradores de
+512 bits e as duas unidades FMA de cada núcleo.
+
 ![Configuração de um nó Cascade Lake-SP: numeração dos núcleos físicos e lógicos, controladores de memória e UltraPath Interconnect. Fonte: NASA Advanced Supercomputing Division [@nasacascadelake].](/images/cascade_lake_processor_numbering.jpg){#fig-cascade-lake fig-alt="Esquema da NASA de um nó com dois soquetes Cascade Lake-SP: em cada soquete, 20 núcleos numerados com o par físico e lógico, dois controladores de memória com 48 GB DDR4 cada e interface PCI Express; os soquetes ligados pelo UltraPath Interconnect a 62,4 GB/s." width="75%"}
 
 Essa organização explica as escolhas de execução: o acesso à memória do outro soquete é
@@ -643,9 +672,45 @@ High Performance Computing seguem o glossário do HECC da NASA [@nasahecc].
 | Apache Arrow | Formato colunar de troca com o R [@apachearrow] |
 | Oracle Database 19c EE | Origem dos dados e destino dos resultados [@oracleinmemory19] |
 
-As bibliotecas compiladas usam as opções `-O3 -march=cascadelake -mtune=cascadelake`,
-que habilitam as instruções AVX-512 do processador. A análise de desempenho usa o Intel
-VTune Profiler.
+### Compilação {#sec-compilacao}
+
+Todas as aplicações e bibliotecas escritas em C, C++ e Fortran (o R, os pacotes com
+código nativo, o DuckDB, o XGBoost e a `sbyadanear`) foram compiladas com os compiladores
+Intel oneAPI, `icx`, `icpx` e `ifx` [@intelcompiler; @oneapi], configurados para o
+processador do servidor (@tbl-compilacao). A análise de desempenho usa o Intel VTune
+Profiler.
+
+: Opções de compilação {#tbl-compilacao tbl-colwidths="[30,70]"}
+
+| Opção | Efeito |
+|:---|:---|
+| `-march=cascadelake` | Gera instruções específicas do Cascade Lake, inclusive AVX-512 e FMA; o binário só executa nesse processador ou em sucessores compatíveis |
+| `-mtune=cascadelake` | Ordena e agenda as instruções para a microarquitetura Cascade Lake, aproveitando os recursos avançados de aceleração |
+| `-O3` | Nível máximo de otimização, com vetorização automática dos laços |
+
+### Perfil do sistema operacional {#sec-tuned}
+
+O servidor deixou o perfil de economia de energia (powersave) e passou ao perfil TuneD
+`hpc-ml-cascadelake`, criado para o projeto. Ele herda o perfil `throughput-performance`
+e o combina com ajustes próprios para cargas de HPC e Machine Learning
+[@oracletuned; @tunedgithub; @kernelsysctlvm], resumidos na @tbl-tuned.
+
+: Ajustes do perfil TuneD `hpc-ml-cascadelake` {#tbl-tuned tbl-colwidths="[24,36,40]"}
+
+| Subsistema | Ajuste | Objetivo |
+|:---|:---|:---|
+| CPU | `governor=performance`, `energy_perf_bias=performance`, `min_perf_pct=100` | Frequência máxima constante, sem latência de troca de estado |
+| Memória virtual | `swappiness=1`, `vfs_cache_pressure=1`, `zone_reclaim_mode=0` | Manter dados e metadados em cache na memória |
+| Escrita em disco | `dirty_ratio=30`, `dirty_background_ratio=15`, retenção de 60 s | Usar a RAM como amortecedor de escrita, com continuidade de energia garantida |
+| Alocação | `max_map_count=1048576`, `overcommit_memory=1` | Comportar reservas antecipadas de bibliotecas numéricas e arquivos mapeados |
+| NUMA | `kernel.numa_balancing=0` | Não interferir na afinidade definida por `numactl` e `KMP_AFFINITY` |
+| Escalonador | `sched_migration_cost_ns=5000000` (5 ms) | Reduzir a migração de threads e preservar os caches L1 e L2 |
+| Rede | buffers de 16 MiB, `busy_read` e `busy_poll` de 50 µs | Ingestão do Oracle com menor latência, alinhada ao `sqlnet.ora` (buffers de 16 MiB e SDU de 2 MiB) |
+| Huge pages | `transparent_hugepages=madvise` | Páginas grandes apenas quando a aplicação pede |
+| Disco NVMe | `readahead` de 16 MiB, `elevator=none` | Leitura sequencial de arquivos colunares e fila gerida pelo controlador |
+
+O isolamento de núcleos físicos não fica no perfil: é aplicado com o `tuna` durante o
+treinamento e desfeito ao final, para não reservar o servidor fora dessas janelas.
 
 ## Execução {#sec-execucao}
 

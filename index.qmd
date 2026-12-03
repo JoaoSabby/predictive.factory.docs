@@ -24,13 +24,7 @@ estrangeres, n’y ayant fourny du mien que le filet à les lier”
 :::
 
 ::: {.pf-resumo}
-<!-- Apresentação do projeto em um parágrafo. -->
-A Predictive Factory é a engine que transforma o framework de customer churn prediction
-de @brito2024 em um pipeline corporativo de Machine Learning. A partir de uma data de
-referência, ela gera as features no Oracle Database, treina e avalia um modelo XGBoost
-para cada learning task e disponibiliza no Oracle as predições, os artefatos e a lineage
-de cada execução. Este Technical Guide reúne os fundamentos, a arquitetura, as features,
-a modelagem e a referência de todas as funções, e é a especificação da implementação.
+{{< include _resumo.qmd >}}
 :::
 
 ## Estrutura do documento

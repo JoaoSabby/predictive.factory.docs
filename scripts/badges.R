@@ -6,7 +6,8 @@
 #   si-<nome> ou bi-<nome>: SVG monocromatico em images/badges/icones/ (Simple Icons CC0, Bootstrap Icons MIT),
 #                           desenhado em branco;
 #   logo-<nome>: logotipo colorido em PNG em images/badges/logos/<nome>.png, embutido em base64.
-# Saida: images/badges/<arquivo>.svg e _badges.qmd (fragmento incluido no index)
+# Saida: images/badges/<arquivo>.svg, _badges.qmd (linguagens, no index) e
+#   _badges-tecnologias.qmd (tecnologias, na secao Infraestrutura)
 
 if(!isTRUE(l10n_info()[["UTF-8"]])){
   invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
@@ -148,5 +149,12 @@ for(rowIndex in seq_len(nrow(badgeTable))){
     badge$link, value, badge$arquivo, label, value))
 }
 fragmentLines <- c(fragmentLines, "</p>")
-writeLines(c("```{=html}", fragmentLines, "```"), "_badges.qmd", useBytes = TRUE)
+# Linguagens na capa (_badges.qmd); tecnologias na secao Infraestrutura da Arquitetura
+# (_badges-tecnologias.qmd), com caminho relativo a pasta implementacao/
+posTec <- grep('aria-label="Technologies"', fragmentLines)
+fimTec <- posTec + which(fragmentLines[(posTec + 1L):length(fragmentLines)] == "</p>")[1L]
+blocoTec <- fragmentLines[posTec:fimTec]
+blocoTec <- gsub('src="images/badges/', 'src="../images/badges/', blocoTec, fixed = TRUE)
+writeLines(c("```{=html}", fragmentLines[-(posTec:fimTec)], "```"), "_badges.qmd", useBytes = TRUE)
+writeLines(c("```{=html}", blocoTec, "```"), "_badges-tecnologias.qmd", useBytes = TRUE)
 message(sprintf("Shields gerados: %d.", nrow(badgeTable)))

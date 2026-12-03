@@ -16,8 +16,7 @@
 #' definitivos e a disponibilização no DuckDB nativo (`dk`) e no Oracle Database ocorrem
 #' uma única vez, após o término do `tar_make()`, em `RunPipeline()`
 #' (`AssignIdentifiers_ML_IM()`, `DeployDuckdb()` e `DeployOracle()`). Essa separação
-#' garante que o Oracle
-#' receba apenas execuções completas.
+#' garante que o Oracle receba apenas execuções completas.
 #'
 #' Os relatórios entram em `ML_MODEL_ARTIFACT` pelo `Publish_ML_MODEL_ARTIFACT()`: o
 #' model card em PDF (`VETIVER_MODEL_CARD`) e os relatórios do pointblank em HTML
@@ -51,6 +50,10 @@
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BuildPipelinePublication, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "BuildPipelinePublication_fluxo")`
 #'
 #' @returns Lista invisível de objetos `tar_target`.
 #'

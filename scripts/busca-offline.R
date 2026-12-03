@@ -1,18 +1,32 @@
-# ------------------------------------------------------------------------------
-# busca-offline.R
-#
-# Etapa pos-renderizacao (post-render no _quarto.yml) que habilita a busca do
-# livro quando o index.html e aberto direto do disco (protocolo file://), sem
-# servidor local.
-#
-# O script de busca do Quarto le o indice search.json com fetch(), que o
-# navegador bloqueia em file://, e exibe um alerta. Este script:
-#   1. le o _book/search.json gerado pelo Quarto;
-#   2. grava o indice como variavel JavaScript no inicio do quarto-search.js;
-#   3. troca a leitura via fetch() pelo uso dessa variavel e remove o alerta.
-#
-# O arquivo alterado fica apenas em _book/; os arquivos do Quarto nao mudam.
-# ------------------------------------------------------------------------------
+#' @title Habilitar a Busca do Livro Aberto Direto do Disco
+#'
+#' @description
+#' Etapa pós-renderização (`post-render` em `_quarto.yml`) que habilita a busca do livro
+#' quando o `index.html` é aberto direto do disco (protocolo `file://`), sem servidor
+#' local.
+#'
+#' @details
+#' O script de busca do Quarto lê o índice `search.json` com `fetch()`, que o navegador
+#' bloqueia em `file://`, e exibe um alerta. Este script:
+#'
+#' 1. lê o `_book/search.json` gerado pelo Quarto;
+#' 1. grava o índice como variável JavaScript no início do `quarto-search.js`;
+#' 1. troca a leitura via `fetch()` pelo uso dessa variável e remove o alerta.
+#'
+#' O arquivo alterado fica apenas em `_book/`; os arquivos do Quarto não mudam. Em uma
+#' renderização parcial (um único arquivo), a busca pode não ser gerada, e o script
+#' encerra sem alterações.
+#'
+#' @references
+#' Quarto. Project Scripts (pre-render e post-render).
+#' \url{https://quarto.org/docs/projects/scripts.html}
+#'
+#' MDN Web Docs. Fetch API. \url{https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API}
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
 
 ## Localizar os arquivos gerados pela renderizacao
 # Pasta de saida informada pelo Quarto (padrao: _book)

@@ -1,6 +1,7 @@
 #' @title Preparar uma consulta DuckDB para coleta no R
 #'
-#' @usage DuckdbCollect(query)
+#' @usage
+#' DuckdbCollect(query)
 #'
 #' @description
 #' Ajusta a projeção de consultas provenientes da extensão oracle antes da coleta.
@@ -24,11 +25,19 @@
 #'   descarta a hora segundo a convenção do projeto para essa coluna.
 #' }
 #'
-#' @section Flow Chart:
-#' `r flow_embed(flow_view(DuckdbCollect, code = FALSE), "DuckdbCollect")`
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DuckdbCollect, code = FALSE),
+#'   "DuckdbCollect_fluxo")`
 #'
-#' @param query Consulta lazy do dbplyr em uma conexão DuckDB aberta.
-#' @return Consulta lazy com os mesmos nomes, ordem das colunas e agrupamento.
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DuckdbCollect, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DuckdbCollect_dependencias")`
+#'
+#' @param query Consulta lazy do dbplyr; consultas de outras conexões são devolvidas
+#'   sem alteração.
+#'
+#' @returns Consulta lazy com os mesmos nomes, ordem das colunas e agrupamento.
 #'   Retorna o próprio objeto de entrada quando nenhum ajuste se aplica.
 #'
 #' @seealso \code{\link[dplyr]{collect}}, \code{\link[dbplyr]{sql_render}}.
@@ -48,15 +57,16 @@
 #' @export
 DuckdbCollect <- function(query){
   
-  # Se nao for conexao duckdb
-  if(!"tbl_duckdb_connection" %in% class(teste)){
+  # Consultas de outras conexoes (ex.: Oracle via ROracle) seguem sem ajuste
+  if(!"tbl_duckdb_connection" %in% class(query)){
     return(query)
   }
   
   # Guarda conexao
   queryConnect <- remote_con(query)
   
-  # O template concentra as regras. A consulta entra em $1 como texto vinculado.
+  # O template concentra as regras de conversao; a consulta entra em $1 como
+  # texto vinculado
   castTemplate <- TemplateRender(
     fileTemplate = "duckdb_query_cast.sql",
     tagsTemplate = list(
@@ -64,18 +74,19 @@ DuckdbCollect <- function(query){
     )
   )
   
-  # O DuckDB retorna apenas o SELECT ajustado ou NULL quando a coleta ja pode seguir.
+  # O DuckDB retorna o SELECT ajustado, ou NULL quando a coleta pode seguir sem ajuste
   adjustedSql <- dbGetQuery(
     conn = queryConnect, 
     statement = castTemplate, 
     params = list(as.character(sql_render(query)))
   )$query_sql
   
+  # Sem ajuste aplicavel, a consulta original e devolvida
   if(is.na(adjustedSql)){
     return(query)
   }
   
-  # Reaproveitar as colunas conhecidas e manter os grupos na coleta pelo dplyr.
+  # Reaproveita as colunas conhecidas e mantem os grupos na coleta pelo dplyr
   newQuery <- tbl(queryConnect, sql(adjustedSql), vars = colnames(query)) |>
     group_by(!!!groups(query))
   

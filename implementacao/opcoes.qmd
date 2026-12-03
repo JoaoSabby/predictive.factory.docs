@@ -27,7 +27,7 @@ acessado como cliente pelo processo principal e por todos os workers do `crew`, 
 | `SetOption(key, value)` | altera uma opção durante a execução, para todos os processos |
 
 Uma única coluna `JSON` substitui colunas por tipo (inteiro, número, binário, texto),
-porque várias opções são vetores ou listas (por exemplo, `predy_columns_key_context` e
+porque várias opções são vetores ou listas (por exemplo, `predy_engine_model_xgboost` e
 `predy_balance_class`). O JSON é lido do mesmo modo por R, Python ou Julia, e a
 tabela pode ser consultada por SQL: `SELECT OPTION_VALUE->>'method' FROM
 im.ML_LIBRARY_OPTION WHERE OPTION_KEY = 'predy_balance_class'`.
@@ -45,14 +45,13 @@ $\lfloor (\text{threads\_limit} - 2) / \text{tune\_num\_folds} \rfloor$.
 | Opção | Valor padrão |
 |---|---|
 | [`predy_engine_model`](#opt-predy-engine-model) | `"xgboost"` |
-| [`predy_engine_model_xgboost`](#opt-predy-engine-model-xgboost) | vetor ou objeto (ver descrição) |
+| [`predy_engine_model_xgboost`](#opt-predy-engine-model-xgboost) | `{"max_delta_step":1,"reg_alpha":0.5}` |
 | [`predy_tune_num_folds`](#opt-predy-tune-num-folds) | `5` |
 | [`predy_positive_class_threshold`](#opt-predy-positive-class-threshold) | `0.5` |
 | [`predy_threads_limit`](#opt-predy-threads-limit) | `null (calculado)` |
 | [`predy_tune_debug`](#opt-predy-tune-debug) | `false` |
 | [`predy_tune_threads_outer`](#opt-predy-tune-threads-outer) | `2` |
 | [`predy_tune_threads_inner`](#opt-predy-tune-threads-inner) | `null (calculado)` |
-| [`predy_columns_key_context`](#opt-predy-columns-key-context) | vetor ou objeto (ver descrição) |
 | [`predy_features_modal_frequency_threshold`](#opt-predy-features-modal-frequency-threshold) | `0.995` |
 | [`predy_features_correlation_threshold`](#opt-predy-features-correlation-threshold) | `0.995` |
 | [`predy_training_set_prop`](#opt-predy-training-set-prop) | `0.9` |
@@ -80,24 +79,10 @@ Valor padrão:
 
 ```json
 {
-  "max_trees": 3000,
   "max_delta_step": 1,
-  "stop_iter": 50,
   "reg_alpha": 0.5
 }
 ```
-
-**max_trees**
-
-Número máximo de árvores (nrounds) para o treinamento do XGBoost.
-Tipagem: integer. Intervalo técnico: $[100, 20000]$. O XGBoost minimiza a função
-objetivo regularizada:
-
-$$\mathcal{L}^{(t)} = \sum_{i=1}^n l(y_i, \hat{y}_i^{(t-1)} + f_t(x_i)) + \Omega(f_t)$$
-
-Este parâmetro define o limite superior para $K$ iterações aditivas. Valores
-elevados aumentam a capacidade do modelo, mas elevam exponencialmente o risco de
-overfitting sem a devida regularização.
 
 **max_delta_step**
 
@@ -110,17 +95,6 @@ $$w_j = \min(max\_delta\_step, |w_j|)$$
 Em cenários de classes desbalanceadas, onde a logística frequentemente diverge, um
 valor $max\_delta\_step > 0$ atua como uma trava conservadora para a estabilidade da
 atualização dos pesos.
-
-**stop_iter**
-
-Limiar de iterações para parada prematura (early stopping). Tipagem: integer.
-Intervalo técnico: $[1, 500]$. Interrompe o processo iterativo se a métrica de
-avaliação não apresentar ganho após 'stop_iter' rodadas consecutivas.
-
-$$\text{Se } \mathcal{M}^{(t)} \leq \mathcal{M}^{(t-stop\_iter)} \implies \text{Stop}$$
-
-Valores muito baixos podem causar interrupção prematura em modelos que necessitam de
-mais tempo para ajustar variações de baixa frequência.
 
 **reg_alpha**
 
@@ -230,47 +204,6 @@ null
 
 Quantidade de threads máxima no nível interno do paralelismo aninhado para o
 processamento de otimização de hiperparâmetros.
-
-### `predy_columns_key_context` {#opt-predy-columns-key-context .unnumbered}
-
-Valor padrão:
-
-```json
-["SEQUENCIA_CLIENTE", "DATA_REFERENCIA_TARGET", "DATA_REFERENCIA_FEATURE", "HORIZONTE_PREDITIVO", "JANELA_AGREGACAO", "JANELA_HISTORICO"]
-```
-
-Além da variável dependente (*TARGET*) e das
-*features* utilizadas como preditores, a base de dados contém um terceiro grupo de
-colunas denominadas
-**colunas chave e contexto**. Essas colunas não participam diretamente do processo
-de estimação do modelo — não são fornecidas como entrada ao algoritmo de aprendizado
-nem constituem o evento que se deseja predizer. Sua função é identificar e
-qualificar cada observação dentro do contexto operacional e temporal em que foi
-gerada. As colunas de contexto respondem a perguntas do tipo:
-*quem* é o sujeito da observação,
-*quando* as
-*features* foram mensuradas,
-*quando* o
-*target* foi observado e
-*qual* a configuração temporal da janela de modelagem utilizada. Dessa forma, uma
-mesma entidade pode aparecer múltiplas vezes na ABT sob diferentes configurações de
-contexto — por exemplo, distintas safras ou horizontes preditivos —, e as colunas de
-contexto são o que permite distinguir e rastrear essas ocorrências. No presente
-projeto, as colunas de contexto são: -
-**`SEQUENCIA_CLIENTE`**: identificador único do sujeito de modelagem; -
-**`DATA_REFERENCIA_TARGET`**: data de referência utilizada para construção do
-*target*; -
-**`DATA_REFERENCIA_FEATURE`**: data de referência a partir da qual as
-*features* foram calculadas; -
-**`HORIZONTE_PREDITIVO`**: intervalo de tempo entre a observação das
-*features* e o evento-alvo; -
-**`JANELA_AGREGACAO`**: período utilizado para agregação temporal das
-*features*; -
-**`JANELA_HISTORICO`**: extensão do histórico retrospectivo considerado no cálculo
-das
-*features*. Essas colunas são preservadas para fins de rastreabilidade,
-estratificação de amostras, validação temporal e auditoria dos resultados
-preditivos, sendo removidas do conjunto de entrada do modelo antes do treinamento.
 
 ### `predy_features_modal_frequency_threshold` {#opt-predy-features-modal-frequency-threshold .unnumbered}
 

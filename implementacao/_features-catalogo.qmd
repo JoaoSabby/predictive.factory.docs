@@ -104,7 +104,7 @@
 
 | Feature | Domínio | Descrição | Nome no estudo |
 |:---|:---|:---|:---|
-| `Vf4Sureg` | $\mathbb{Z}_{\ge 0}$ | Código da superintendência regional (`COD_SUREG`); texto de até quatro caracteres | `BranchRegion` |
+| `Vf4Sureg` | categorias de texto | Nome da superintendência regional (`NOME_SUREG`), com `_` no lugar dos espaços; texto de até 60 caracteres | `BranchRegion` |
 | `Vf4Categoria` | 6 categorias: `A`, `B`, `C`, `D`, `E`, `F` | Categoria da agência (`CATEGORIA`); texto de um caractere | `BranchCategory` |
 | `AgenciaDigital` | $\{0, 1\}$ | Lógico: `TRUE` quando `COD_AGENCIA == 1800` | — |
 
@@ -193,7 +193,7 @@
 | `VfpRecenciaCompraUso` | $\mathbb{Z}_{\ge 0}$ | Meses desde a última compra; inteiro | `RecentMobileUse` |
 | `VeqCreditoQtdReducao` | $\mathbb{Z}_{\ge 0}$ | Meses consecutivos de redução do saldo de crédito; inteiro | `TerminatedCredits` |
 | `VeqCaptacaoQtdReducao` | $\mathbb{Z}_{\ge 0}$ | Meses consecutivos de redução do saldo de captação; inteiro | `TerminatedInvestments` |
-| `VeqFreqMensalAcumulada` | $\mathbb{Z}_{\ge 0}$ | Meses acumulados com movimento | `PurchaseFreq` |
+| `VeqFreqMensalAcumulada` | $\mathbb{Z}_{\ge 0}$ | Meses acumulados com movimento; inteiro | `PurchaseFreq` |
 | `VeqFreqMensalAcumuladaRelativa` | $\mathbb{R}_{\ge 0}$ | Fração dos meses da série com movimento; decimal (7, 6) | `RelPurchaseFreq` |
 | `VeqFreqMensalAcumuladaCredito` | $\mathbb{Z}_{\ge 0}$ | Meses acumulados com incidência de crédito | — |
 | `VeqFreqMensalAcumuladaCreditoRelativa` | $\mathbb{R}_{\ge 0}$ | Fração dos meses com incidência de crédito | — |

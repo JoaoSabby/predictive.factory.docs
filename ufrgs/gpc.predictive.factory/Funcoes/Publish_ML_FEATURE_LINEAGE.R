@@ -114,6 +114,7 @@ Publish_ML_FEATURE_LINEAGE <- function(
     ",
     params = list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow))
   )$ID_ML_FEATURE_GENERATION
+  # Interrompe quando a geracao de features nao esta registrada
   if(length(idGeracao) == 0L){
     stop(glue::glue("Geracao de features nao registrada para {dataGeracao}"), call. = FALSE)
   }
@@ -152,6 +153,7 @@ Publish_ML_FEATURE_LINEAGE <- function(
     statement = "DELETE FROM im.ML_FEATURE_LINEAGE WHERE ID_ML_FEATURE_GENERATION = ? AND LINEAGE_NAME = ?",
     params = list(as.integer(idGeracao[1L]), lineageName)
   )
+  # Grava a lineage com o conteudo das etapas
   DBI::dbExecute(
     conn = DuckdbConnection(),
     statement = "

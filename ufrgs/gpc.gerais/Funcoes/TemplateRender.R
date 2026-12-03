@@ -1,44 +1,55 @@
-#' @title Substituição de Variáveis em Arquivo Modelo
-#' 
-#' @usage RenderTemplate(fileTemplate, tagsTemplate)
-#' 
-#' @description Lê o conteúdo de um arquivo de texto genérico (como scripts de controle
-#' .ctl, scripts SQL ou arquivos de configuração) e substitui marcadores delimitados
-#' por chaves, no formato \code{\{\{chave\}\}}, pelos respectivos valores informados.
-#' 
-#' @details A função processa a leitura integral do arquivo especificado em
-#'   \code{fileTemplate}
-#' e itera sobre o vetor ou lista nomeada \code{tagsTemplate}. A operação de mapeamento e
-#' substituição textual pode ser formalizada matematicamente como uma composição de
-#' transformações sobre o domínio textual:
-#' \deqn{T_{i} = \mathrm{gsub}(\{\{k_i\}\}, v_i, T_{i-1})}
-#' onde cada par \eqn{(k_i, v_i)} corresponde à chave e ao seu valor associado.
+#' @title Renderizar um Template com Substituição de Marcadores
 #'
-#' @section Flow Chart: 
-#' `r flow::flow_embed(flow::flow_view(TemplateRenderControlFileLoader), "TemplateRenderControlFileLoader")`
-#' 
-#' @param fileTemplate Vetor de caracteres (\code{character}) de comprimento 1 indicando o
-#' caminho completo ou relativo para o arquivo modelo.
-#' @param tagsTemplate Vetor de caracteres com elementos nomeados ou lista nomeada
-#'   contendo
-#' os pares chave-valor a serem aplicados na substituição.
-#' 
-#' @return Vetor de caracteres (\code{character}) contendo o texto resultante após a
-#' aplicação de todas as substituições.
-#' 
-#' @seealso \code{\link[base]{readLines}}, \code{\link[base]{gsub}}
-#' 
+#' @usage
+#' TemplateRender(fileTemplate, tagsTemplate)
+#'
+#' @description
+#' Lê um template de `gpc.templates` com \code{\link{TemplateRead}} e substitui os
+#' marcadores delimitados por chaves duplas, no formato `{{tag}}`, pelos valores de
+#' `tagsTemplate`.
+#'
+#' @details
+#' Os pares de `tagsTemplate` são copiados como variáveis para o ambiente da função
+#' (\code{\link[base]{list2env}}), e o texto é interpolado por \code{\link[glue]{glue}}
+#' com os delimitadores `{{` e `}}`. Cada marcador é, portanto, avaliado como uma
+#' expressão R nesse ambiente: um marcador sem tag correspondente gera erro de objeto
+#' não encontrado, o que impede o envio ao banco de um SQL com marcadores remanescentes.
+#'
+#' A substituição equivale à composição
+#' \deqn{T_i = \mathrm{sub}(\{\{k_i\}\}, v_i, T_{i-1}), \quad i = 1, \ldots, n,}
+#' em que \eqn{(k_i, v_i)} são os pares de `tagsTemplate` e \eqn{T_0} é o template.
+#' Chaves simples (`{x}`) não são interpretadas, o que preserva blocos PL/SQL e JSON.
+#'
+#' @section Fluxo Lógico:
+#' 1. Valida que `tagsTemplate` é nomeado e que `R_DIR_TEMPLATE` está definida.
+#' 1. Lê o template, sem o cabeçalho de documentação.
+#' 1. Substitui os marcadores pelos valores das tags.
+#'
+#' @section Funções Chamadas:
+#' \code{\link{TemplateRead}}, \code{\link[glue]{glue}}.
+#'
+#' @param fileTemplate Caractere de comprimento 1 com o nome do template, sem a extensão
+#'   `.template` (ex.: `"ctas_create_table_inmemory_as_select.sql"`).
+#' @param tagsTemplate Lista ou vetor nomeado com os valores dos marcadores; todos os
+#'   elementos devem ter nome.
+#'
+#' @returns Objeto `glue` (caractere de comprimento 1) com o texto renderizado.
+#'
+#' @seealso \code{\link{TemplateRead}}, \code{\link{DbExecuteTemplate}}
+#'
+#' @references
+#' Hester, J.; Bryan, J. glue: Interpreted String Literals.
+#' \url{https://glue.tidyverse.org/reference/glue.html}
+#'
 #' @examples
 #' \dontrun{
-#' conteudoProcessado <- RenderTemplate(
-#'   fileTemplate = "oracle_control_file_loader.ctr", 
-#'   tagsTemplate = c(
-#'     table_name = "HISTORICO_CLIENTE"
-#'   )
+#' sqlCtas <- TemplateRender(
+#'   fileTemplate = "ctas_create_table_inmemory_as_select.sql",
+#'   tagsTemplate = list(tag_table_name = "IM_ML_CLIENTE_TREINO")
 #' )
 #' }
-#' @importFrom glue glue
 #'
+#' @importFrom glue glue
 #' @export
 TemplateRender <- function(fileTemplate, tagsTemplate){
   
@@ -58,10 +69,12 @@ TemplateRender <- function(fileTemplate, tagsTemplate){
   # Carrega o template
   templateContent <- TemplateRead(fileTemplate)
   
-  # Extrai as tags e conteudos para objetos proprios
-  list2env(tagsTemplate, envir = environment())
+  # Copia cada tag como variavel do ambiente da funcao, para que o glue resolva
+  # os marcadores {{tag}} pelos respectivos valores
+  list2env(as.list(tagsTemplate), envir = environment())
   
-  # Substitui as tags pelos conteudos
+  # Substitui as tags pelos conteudos; apenas chaves duplas sao delimitadores,
+  # de modo que chaves simples do SQL ou do PL/SQL permanecem intactas
   templateContent <- glue::glue(
     glue::glue("{templateContent}"),
     .open = "{{", 

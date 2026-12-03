@@ -13,6 +13,15 @@
 #' ele é interpretado como `tamanho` (ex.: `DbCastToInteger(9)`), e a função retorna os
 #' metadados.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbCastToInteger, code = FALSE),
+#'   "DbCastToInteger_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbCastToInteger, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbCastToInteger_dependencias")`
+#'
 #' @param expressaoAlvo Nome da coluna, expressão ou `NULL`.
 #' @param tamanho Inteiro com a quantidade de dígitos.
 #'

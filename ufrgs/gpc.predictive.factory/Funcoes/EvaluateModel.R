@@ -29,6 +29,11 @@
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (holdout lido
 #' de `im.SPLIT_SET`), em estágio experimental.
 #'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(EvaluateModel, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "EvaluateModel_dependencias")`
+#'
 #' @param fileModel Caminho do arquivo do modelo, devolvido por `FitModel()`.
 #' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.

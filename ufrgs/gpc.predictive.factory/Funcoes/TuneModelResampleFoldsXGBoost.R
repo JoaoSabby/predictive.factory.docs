@@ -24,6 +24,15 @@
 #' @section Efeitos Colaterais:
 #' - recria a pasta das matrizes e grava três arquivos por fold.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(TuneModelResampleFoldsXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "TuneModelResampleFoldsXGBoost_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(TuneModelResampleFoldsXGBoost, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "TuneModelResampleFoldsXGBoost_dependencias")`
+#'
 #' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
 #' @param params Lista de parâmetros montada por `TuneModel()`, com `nFolds` e

@@ -26,7 +26,8 @@
 #' #. em `POS_KPI_CLIENTE_PF_MES`, possui `IND_ATIVO == "S"` e `IDADE` entre 0 e 120 em
 #'    meses entre `dataFeaturesSummary` e `dataFeaturesSnapshot`;
 #' #. em `CLIENTE`, possui `SEXO` igual a `"F"` ou `"M"`, `DATA_NASC_FUND` posterior a
-#'    1905-12-31 e `DATA_OBITO` posterior a `dataFeaturesSnapshot`;
+#'    1905-12-31 e `DATA_OBITO` nula (cliente vivo) ou posterior a
+#'    `dataFeaturesSnapshot`;
 #' #. em `HISTORICO_CLIENTE`, possui registro no mesmo mês de referência;
 #' #. em `CONTA_BANRISUL` na `dataReferencia`, não aparece somente como segundo titular
 #'    (`SEQUENCIA_CLIENTE_TIT2`) sem nenhuma conta como titular;
@@ -38,16 +39,16 @@
 #' \deqn{|M_c| = a}
 #' em que \eqn{a} é `summaryWindow`.
 #'
-#' ::: {.callout-warning}
-#' <i class="fa-solid fa-triangle-exclamation"></i> **Comparações com Nulos:**
-#' Em SQL, a comparação `DATA_OBITO > dataFeaturesSnapshot` não é verdadeira quando
-#' `DATA_OBITO` é nulo. Clientes sem data de óbito preenchida só permanecem na população
-#' se a coluna usar uma data sentinela no lugar de nulo.
+#' ::: {.callout-note}
+#' <i class="fa-solid fa-circle-info"></i> **Comparações com Nulos:**
+#' No Oracle, uma comparação com nulo resulta em `UNKNOWN`, e uma condição `UNKNOWN` no
+#' `WHERE` não retorna a linha. Por isso, o teste de óbito é
+#' `is.na(DATA_OBITO) | DATA_OBITO > dataFeaturesSnapshot` (traduzido para
+#' `DATA_OBITO IS NULL OR DATA_OBITO > ...`), que mantém os clientes sem data de óbito.
 #' :::
 #'
 #' Quando `featureGenerationProcessed` é `TRUE`, a função retorna o nome da tabela sem
-#' executar a
-#' consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
+#' executar a consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
 #' `dataFeaturesSnapshot` não são usados no corpo da função; os valores padrão são de
 #' referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
 #' `tabelaClientesValidosPredicao`.
@@ -95,8 +96,7 @@
 #' +---------------------+-------------------------------------------------+
 #'
 #' @param featureGenerationProcessed Lógico de comprimento 1. Quando `TRUE`, indica que a
-#'   feature
-#'   store já existe e a tabela não é recriada (padrão: `FALSE`).
+#'   feature store já existe e a tabela não é recriada (padrão: `FALSE`).
 #' @param sufixoTabela Vetor de caracteres; o primeiro elemento, em maiúsculas, compõe o
 #'   nome da tabela, como `"TREINO"` ou `"PREDICAO"` (padrão: `"TREINO"`).
 #' @param dataReferencia Data de referência usada no filtro de `CONTA_BANRISUL` (valor de
@@ -123,6 +123,9 @@
 #' @references
 #' Oracle Database In-Memory Guide.
 #' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/}
+#'
+#' Oracle Database SQL Language Reference 19c: Nulls.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html}
 #'
 #' dbplyr: A dplyr back end for databases.
 #' \url{https://dbplyr.tidyverse.org/}
@@ -180,7 +183,7 @@ DefineValidCustomers <- function(
         filter(
           (SEXO %in% c("F", "M")),
           (DATA_NASC_FUND > "1905-12-31"),
-          (DATA_OBITO > dataFeaturesSnapshot)
+          (is.na(DATA_OBITO) | DATA_OBITO > dataFeaturesSnapshot)
         ),
       by = "SEQUENCIA_CLIENTE"
     ) |> 

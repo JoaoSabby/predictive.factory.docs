@@ -144,6 +144,7 @@ PublishVetiverModelCard <- function(
       GROUP BY SPLIT_ROLE
     ")
   )
+  # Separa as linhas de treino (TRAIN e VALID) e de teste (TEST)
   treino <- divisao[divisao$SPLIT_ROLE != "TEST", , drop = FALSE]
   teste <- divisao[divisao$SPLIT_ROLE == "TEST", , drop = FALSE]
   # Metricas do holdout indexadas pelo nome
@@ -183,6 +184,7 @@ PublishVetiverModelCard <- function(
     modelRunConfig$paths$reportsPath,
     paste0("VETIVER_MODEL_CARD_", modelRunConfig$idModel, ".pdf")
   )
+  # Renderiza o template R Markdown do model card em PDF (XeLaTeX)
   rmarkdown::render(
     input = file.path(Sys.getenv("DirProjetos"), "gpc.predictive.factory", "Sources", "model_card_template.Rmd"),
     output_format = rmarkdown::pdf_document(latex_engine = "xelatex", toc = FALSE),

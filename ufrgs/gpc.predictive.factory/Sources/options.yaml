@@ -40,20 +40,8 @@ predy_engine_model:
     regularização $L1$ e $L2$ para mitigação de sobreajuste.
 
 predy_engine_model_xgboost:
-  value: {"max_trees": 3000, "max_delta_step": 1, "stop_iter": 50, "reg_alpha": 0.5}
+  value: {"max_delta_step": 1, "reg_alpha": 0.5}
   description: |-
-    **max_trees**
-
-    Número máximo de árvores (nrounds) para o treinamento do XGBoost.
-    Tipagem: integer. Intervalo técnico: $[100, 20000]$. O XGBoost minimiza a função
-    objetivo regularizada:
-
-    $$\mathcal{L}^{(t)} = \sum_{i=1}^n l(y_i, \hat{y}_i^{(t-1)} + f_t(x_i)) + \Omega(f_t)$$
-
-    Este parâmetro define o limite superior para $K$ iterações aditivas. Valores
-    elevados aumentam a capacidade do modelo, mas elevam exponencialmente o risco de
-    overfitting sem a devida regularização.
-
     **max_delta_step**
 
     Parâmetro de regularização $max\_delta\_step$. Tipagem: integer. Intervalo técnico:
@@ -65,17 +53,6 @@ predy_engine_model_xgboost:
     Em cenários de classes desbalanceadas, onde a logística frequentemente diverge, um
     valor $max\_delta\_step > 0$ atua como uma trava conservadora para a estabilidade da
     atualização dos pesos.
-
-    **stop_iter**
-
-    Limiar de iterações para parada prematura (early stopping). Tipagem: integer.
-    Intervalo técnico: $[1, 500]$. Interrompe o processo iterativo se a métrica de
-    avaliação não apresentar ganho após 'stop_iter' rodadas consecutivas.
-
-    $$\text{Se } \mathcal{M}^{(t)} \leq \mathcal{M}^{(t-stop\_iter)} \implies \text{Stop}$$
-
-    Valores muito baixos podem causar interrupção prematura em modelos que necessitam de
-    mais tempo para ajustar variações de baixa frequência.
 
     **reg_alpha**
 
@@ -155,42 +132,6 @@ predy_tune_threads_inner:
   description: |-
     Quantidade de threads máxima no nível interno do paralelismo aninhado para o
     processamento de otimização de hiperparâmetros.
-
-predy_columns_key_context:
-  value: ["SEQUENCIA_CLIENTE", "DATA_REFERENCIA_TARGET", "DATA_REFERENCIA_FEATURE", "HORIZONTE_PREDITIVO", "JANELA_AGREGACAO", "JANELA_HISTORICO"]
-  description: |-
-    Além da variável dependente (*TARGET*) e das
-    *features* utilizadas como preditores, a base de dados contém um terceiro grupo de
-    colunas denominadas
-    **colunas chave e contexto**. Essas colunas não participam diretamente do processo
-    de estimação do modelo — não são fornecidas como entrada ao algoritmo de aprendizado
-    nem constituem o evento que se deseja predizer. Sua função é identificar e
-    qualificar cada observação dentro do contexto operacional e temporal em que foi
-    gerada. As colunas de contexto respondem a perguntas do tipo:
-    *quem* é o sujeito da observação,
-    *quando* as
-    *features* foram mensuradas,
-    *quando* o
-    *target* foi observado e
-    *qual* a configuração temporal da janela de modelagem utilizada. Dessa forma, uma
-    mesma entidade pode aparecer múltiplas vezes na ABT sob diferentes configurações de
-    contexto — por exemplo, distintas safras ou horizontes preditivos —, e as colunas de
-    contexto são o que permite distinguir e rastrear essas ocorrências. No presente
-    projeto, as colunas de contexto são: -
-    **`SEQUENCIA_CLIENTE`**: identificador único do sujeito de modelagem; -
-    **`DATA_REFERENCIA_TARGET`**: data de referência utilizada para construção do
-    *target*; -
-    **`DATA_REFERENCIA_FEATURE`**: data de referência a partir da qual as
-    *features* foram calculadas; -
-    **`HORIZONTE_PREDITIVO`**: intervalo de tempo entre a observação das
-    *features* e o evento-alvo; -
-    **`JANELA_AGREGACAO`**: período utilizado para agregação temporal das
-    *features*; -
-    **`JANELA_HISTORICO`**: extensão do histórico retrospectivo considerado no cálculo
-    das
-    *features*. Essas colunas são preservadas para fins de rastreabilidade,
-    estratificação de amostras, validação temporal e auditoria dos resultados
-    preditivos, sendo removidas do conjunto de entrada do modelo antes do treinamento.
 
 predy_features_modal_frequency_threshold:
   value: 0.995

@@ -12,6 +12,15 @@
 #' `parSys$AdbPerc`. A resolução do nome e a recuperação de falhas de conexão seguem
 #' \code{\link{Db}}.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(Adb, code = FALSE),
+#'   "Adb_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(Adb, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "Adb_dependencias")`
+#'
 #' @param tabela Caractere. Prefixo, nome lógico ou nome físico da tabela.
 #' @param perc Inteiro entre 1 e 99. Percentual da amostra. Padrão `parSys$AdbPerc`.
 #'

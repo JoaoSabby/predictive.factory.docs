@@ -11,6 +11,15 @@
 #' \code{\link{Adb}}. O máximo é calculado no banco (`MAX`, ignorando nulos), coletado
 #' e convertido para `Date`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbDataMax, code = FALSE),
+#'   "DbDataMax_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbDataMax, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbDataMax_dependencias")`
+#'
 #' @param tabela Caractere com o nome da tabela. Padrão `"HISTORICO_CLIENTE"`.
 #' @param amostra Lógico. Usa a tabela de amostra.
 #'

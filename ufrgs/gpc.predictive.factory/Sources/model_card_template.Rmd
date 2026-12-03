@@ -16,10 +16,31 @@ params:
 ---
 
 <!--
-  Template do model card da Predictive Factory, renderizado por PublishVetiverModelCard()
-  em PDF (rmarkdown e XeLaTeX). Secoes segundo Mitchell et al. (2019), adotadas pelo
-  template de model card do vetiver. Os textos vem do model_card.yaml da learning task,
-  com os marcadores ja substituidos pelos valores da execucao.
+#' @title Template do model card da Predictive Factory
+#'
+#' @description
+#' Documento R Markdown renderizado em PDF (rmarkdown e XeLaTeX) por
+#' `PublishVetiverModelCard()`, com o model card do modelo ajustado na execução.
+#'
+#' @details
+#' As seções seguem Mitchell et al. (2019), adotadas pelo template de model card do
+#' vetiver. Os textos vêm do `model_card.yaml` da learning task, com os marcadores já
+#' substituídos pelos valores da execução. Os parâmetros do documento (`params`) recebem
+#' o objeto vetiver (`v`), o conteúdo do card (`card`), os valores da execução
+#' (`valores`), as métricas do holdout (`metricas`), a importância das features
+#' (`importancia`), a divisão da amostra (`divisao`) e a configuração (`config`).
+#'
+#' @references
+#' Mitchell, M. et al. (2019). Model Cards for Model Reporting. Proceedings of the
+#' Conference on Fairness, Accountability, and Transparency (FAT* '19), 220-229.
+#' \url{https://doi.org/10.1145/3287560.3287596}
+#'
+#' vetiver: Model Cards. \url{https://rstudio.github.io/vetiver-r/articles/model-card.html}
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
 -->
 
 ```{r configuracao, include = FALSE}

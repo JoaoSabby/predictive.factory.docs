@@ -34,6 +34,15 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(ConvertTuneHistoryXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "ConvertTuneHistoryXGBoost_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(ConvertTuneHistoryXGBoost, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "ConvertTuneHistoryXGBoost_dependencias")`
+#'
 #' @param history Data frame `History` devolvido por `BayesianOptimization()`.
 #' @param params Lista de parâmetros de `TuneModel()`, com `reg_alpha` e
 #'   `max_delta_step`.

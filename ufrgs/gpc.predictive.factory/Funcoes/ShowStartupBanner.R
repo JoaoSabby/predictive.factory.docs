@@ -40,8 +40,8 @@
 #'
 #' @param modelRunConfig Lista de configuração do modelo, com a estrutura de
 #'   `LoadPredictiveModelRunConfig()`. São usados `configs$targetModel`,
-#'   `configs$dataReferencia`,
-#'   `configs$predictionHorizon`, `configs$summaryWindow` e `configs$landmarkWindow`.
+#'   `configs$dataReferencia`, `configs$predictionHorizon`, `configs$summaryWindow` e
+#'   `configs$landmarkWindow`.
 #'
 #' @returns `NULL` invisível. A função é usada apenas pelos efeitos no console.
 #'
@@ -101,6 +101,7 @@ ShowStartupBanner <- function(modelRunConfig){
     "*" = "{cli::col_cyan('Janela Historica:')} {cli::col_yellow(modelRunConfig$configs$landmarkWindow)}"
   ))
   
+  # Linha em branco entre os blocos do console
   cli::cli_text("")
   
   ## Aviso de resolucao do DAG

@@ -1,6 +1,7 @@
 #' @title Conexão Persistente do DuckDB com os Catálogos do Projeto
 #'
-#' @usage DuckdbConnection(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH"))
+#' @usage
+#' DuckdbConnection(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH"))
 #'
 #' @description
 #' Abre, uma única vez por sessão, a conexão do DuckDB usada pelo projeto e anexa os
@@ -9,10 +10,9 @@
 #'
 #' @details
 #' A conexão principal é aberta em memória (`:memory:`), local ao processo, com os
-#' diretórios de extensões,
-#' de secrets e de spill configurados, e carrega as extensões usadas pelo departamento. Em
-#' seguida, anexa os catálogos, cujos nomes são os prefixos oficiais das tabelas nas
-#' consultas:
+#' diretórios de extensões, de secrets e de spill configurados, e carrega as extensões
+#' usadas pelo departamento. Em seguida, anexa os catálogos, cujos nomes são os prefixos
+#' oficiais das tabelas nas consultas:
 #'
 #' | Prefixo | Conexão |
 #' |:---|:---|
@@ -26,11 +26,19 @@
 #' pipeline (o principal e os workers `crew`) compartilham as mesmas tabelas. Os endereços
 #' completos, com a porta, vêm das variáveis de ambiente `QUACK_SERVER_ADDRESS_DK` e
 #' `QUACK_SERVER_ADDRESS_IM`, e o token, de `QUACK_SERVER_TOKEN`; nenhum token fica
-#' escrito
-#' no código. As credenciais do Oracle vêm de `parSys`, definido pelo
+#' escrito no código. As credenciais do Oracle vêm de `parSys`, definido pelo
 #' `.Rprofile` corporativo.
 #'
 #' A conexão é guardada na opção `duckdbConnection` e na variável global de mesmo nome.
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DuckdbConnection, code = FALSE),
+#'   "DuckdbConnection_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DuckdbConnection, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DuckdbConnection_dependencias")`
 #'
 #' @param storagePath Caminho da pasta de trabalho do DuckDB, onde ficam os secrets
 #'   (padrão: variável de ambiente `DUCKDB_STORAGE_PATH`).

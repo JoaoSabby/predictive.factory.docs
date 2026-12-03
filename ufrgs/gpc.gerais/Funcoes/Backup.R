@@ -22,6 +22,15 @@
 #' \code{\link{Zip}} e copiado para `parSys$DirBackupProjetos`, substituindo um
 #' arquivo de mesmo nome.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(Backup, code = FALSE),
+#'   "Backup_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(Backup, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "Backup_dependencias")`
+#'
 #' @returns Valor retornado por \code{\link{Zip}}, invisível.
 #'
 #' @seealso \code{\link{BackupSetup}}, \code{\link{Recovery}}, \code{\link{Zip}}
@@ -95,6 +104,7 @@ Backup <- function(){
       value   = TRUE
     )
   
+  # Executaveis e arquivos de configuracao do R, sem recursao
   listaArquivos2 <- list.files(
     path = c(
       "/opt/hpc/R",

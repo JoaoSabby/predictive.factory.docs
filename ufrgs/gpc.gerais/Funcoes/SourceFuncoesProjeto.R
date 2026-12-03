@@ -14,6 +14,15 @@
 #' \code{\link[compiler]{cmpfun}} com nível de otimização 3, o que pressupõe a regra de
 #' uma função por arquivo, com o nome do arquivo.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(SourceFuncoesProjeto, code = FALSE),
+#'   "SourceFuncoesProjeto_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(SourceFuncoesProjeto, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "SourceFuncoesProjeto_dependencias")`
+#'
 #' @param projeto Caractere com o nome da pasta do projeto.
 #' @param compilar Lógico. Compila as funções. Padrão: opção `LoadCompileFunction`
 #'   ou `FALSE`.

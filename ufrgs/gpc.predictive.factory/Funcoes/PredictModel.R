@@ -27,6 +27,11 @@
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
 #' `im.PREDICTION_DATA` por Arrow), em estágio experimental.
 #'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(PredictModel, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "PredictModel_dependencias")`
+#'
 #' @param fileModel Caminho do arquivo do modelo, devolvido por `FitModel()`.
 #' @param predictionData Nome da tabela em `im` devolvido por `PredictModelData()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
@@ -61,6 +66,7 @@ PredictModel <- function(fileModel, predictionData, selectFeaturesFilter){
     projectionSql = "* EXCLUDE (SEQUENCIA_CLIENTE)",
     colunasChave = "SEQUENCIA_CLIENTE"
   )
+  # Garante que a matriz de predicao tenha as mesmas features do modelo ajustado
   if(ncol(matriz$features) != selectFeaturesFilter$feature_count){
     stop("Matriz de predicao diverge do filtro de features do modelo", call. = FALSE)
   }

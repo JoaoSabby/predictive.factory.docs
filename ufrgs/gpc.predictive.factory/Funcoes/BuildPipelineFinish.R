@@ -35,6 +35,10 @@
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso do pipeline.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BuildPipelineFinish, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "BuildPipelineFinish_fluxo")`
+#'
 #' @returns Lista com um objeto `tar_target` (`pipelineFinish`).
 #'
 #' @family Construção do Pipeline

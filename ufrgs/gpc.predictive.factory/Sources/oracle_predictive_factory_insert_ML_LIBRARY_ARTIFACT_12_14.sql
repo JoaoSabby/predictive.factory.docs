@@ -1,17 +1,18 @@
 /*
-#' @title Inclusão dos artefatos 12 a 14 e atualização do contrato 9 em ML_LIBRARY_ARTIFACT
+#' @title Inclusão dos artefatos 12 a 14 e do contrato 9 em ML_LIBRARY_ARTIFACT (Oracle)
 #'
 #' @description
-#' Script incremental para bases em que `ML_LIBRARY_ARTIFACT` já existe: inclui os tipos
-#' `VETIVER_MODEL_CARD` (12), `POINTBLANK_VALID_I` (13) e `POINTBLANK_INFO` (14) e atualiza
-#' o contrato de `EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST` (9), que passa a ser produzido
-#' por `EvaluateModelFeatureImportanceXGBoost()`.
+#' Script incremental para bases em que `ML_LIBRARY_ARTIFACT` já existe: inclui os
+#' tipos `VETIVER_MODEL_CARD` (12), `POINTBLANK_VALID_I` (13) e `POINTBLANK_INFO` (14) e
+#' atualiza o contrato de `EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST` (9), que passa a ser
+#' produzido por `EvaluateModelFeatureImportanceXGBoost()`.
 #'
 #' @details
 #' Os contratos são os mesmos de `oracle_predictive_factory_create_tables_ML.sql` e dos
 #' arquivos JSON desta pasta. Após a execução no Oracle, o catálogo `dk` recebe as mesmas
-#' linhas por `duckdb_predictive_factory_insert_ML_LIBRARY_ARTIFACT_12_14.sql`. Executar uma
-#' única vez; uma segunda execução falha na chave primária, sem alterar os dados.
+#' linhas por `duckdb_predictive_factory_insert_ML_LIBRARY_ARTIFACT_12_14.sql`. O script
+#' deve ser executado uma única vez; uma segunda execução falha na chave primária, sem
+#' alterar os dados.
 #'
 #' @references
 #' 1. ORACLE. *Oracle Database PL/SQL Packages and Types Reference 19c*: DBMS_LOB.

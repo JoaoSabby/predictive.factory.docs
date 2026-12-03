@@ -15,10 +15,10 @@
 #' tipos esperados na predição) e os metadados da execução: identificador do modelo,
 #' target, data de referência, janelas e métricas do holdout.
 #'
-#' O board é uma pasta (`pins::board_folder()`), em
-#' `Dados/<idModel>/vetiver_board`, dentro do store do `targets`; a remoção do store
-#' remove também o board. O modelo de referência continua sendo o JSON do XGBoost em
-#' `ML_MODEL_ARTIFACT` (`FIT_MODEL_XGBOOST_BINARY_LOGISTIC`); o objeto vetiver é a
+#' O board é uma pasta (`pins::board_folder()`), em `Dados/<idModel>/vetiver_board`,
+#' dentro do store do `targets`; a remoção do store remove também o board. O modelo de
+#' referência continua sendo o JSON do XGBoost em `ML_MODEL_ARTIFACT`
+#' (`FIT_MODEL_XGBOOST_BINARY_LOGISTIC`); o objeto vetiver é a
 #' camada de implantação e a base do model card (`PublishVetiverModelCard()`), e prepara
 #' a integração futura com o MLflow.
 #'

@@ -93,6 +93,7 @@ Publish_ML_MODEL_REGISTRY <- function(
     statement = "DELETE FROM im.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?",
     params = list(idProvisorio)
   )
+  # Grava o registro provisorio do modelo
   DBI::dbExecute(
     conn = DuckdbConnection(),
     statement = "

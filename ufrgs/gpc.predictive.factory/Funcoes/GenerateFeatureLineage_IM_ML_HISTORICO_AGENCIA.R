@@ -10,14 +10,14 @@
 #'   dataFeaturesSummary,
 #'   dataFeaturesSnapshot,
 #'   dataFeaturesLandmark,
-#'   dataFeaturesSnapshot
+#'   featureGenerationProcessed = FALSE
 #' )
 #'
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Associa a cada cliente válido a superintendência regional, a categoria da agência e o
-#' indicador de agência digital, na data de referência.
+#' Associa a cada cliente válido o nome da superintendência regional, a categoria da
+#' agência e o indicador de agência digital, na data de referência.
 #'
 #' @details
 #' A agência do cliente é obtida de `POS_KPI_CLIENTE_PF_MES` no mês de `dataFeatures`. A
@@ -26,16 +26,21 @@
 #' é tratada como agência digital; quando `COD_AGENCIA` é nulo, o indicador é nulo, pela
 #' tradução de `ifelse()` em `CASE WHEN` sem ramo `ELSE`.
 #'
+#' O nome da superintendência regional vem da tabela `SUREG`, por `left_join()` em
+#' `COD_SUREG`. Os espaços do nome são substituídos por `_` (`REPLACE(TRIM(...))`), para
+#' que o valor seja um rótulo válido do domínio enumerado (`ENUM`) no DuckDB e das
+#' indicadoras geradas pelo one-hot encoding na seleção de features.
+#'
 #' A função segue o contrato comum das lineages: monta o nome da tabela de saída
 #' `IM_ML_HISTORICO_AGENCIA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-#' retorna esse nome
-#' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-#' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-#' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-#' `lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-#' em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-#' pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-#' para treino e uma vez para predição.
+#' retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+#' contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+#' `DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+#' auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+#' `Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+#' função é descoberta pelos pipelines de dados pelo prefixo
+#' `GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+#' predição.
 #'
 #' As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 #' variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -75,11 +80,12 @@
 #' | Elemento            | Valor                                              |
 #' +=====================+====================================================+
 #' | Tabelas de origem   | `POS_KPI_CLIENTE_PF_MES`, `HISTORICO_AGENCIA`,     |
-#' |                     | `tabelaClientesValidos`                            |
+#' |                     | `SUREG`, `tabelaClientesValidos`                   |
 #' +---------------------+----------------------------------------------------+
 #' | Filtro de período   | `DATA_REFERENCIA == dataFeatures` nas duas tabelas |
 #' +---------------------+----------------------------------------------------+
-#' | Chave de junção     | `SEQUENCIA_CLIENTE`; `COD_AGENCIA` com `COD_VISAO` |
+#' | Chave de junção     | `SEQUENCIA_CLIENTE`; `COD_AGENCIA` com             |
+#' |                     | `COD_VISAO`; `COD_SUREG`                           |
 #' +---------------------+----------------------------------------------------+
 #' | Tabelas temporárias | nenhuma                                            |
 #' +---------------------+----------------------------------------------------+
@@ -92,8 +98,8 @@
 #' +=====================+=============================================================+
 #' | `SEQUENCIA_CLIENTE` | Identificador do cliente                                    |
 #' +---------------------+-------------------------------------------------------------+
-#' | `Vf4Sureg`          | Código da superintendência regional (`COD_SUREG`); texto de |
-#' |                     | até quatro caracteres                                       |
+#' | `Vf4Sureg`          | Nome da superintendência regional (`NOME_SUREG`), com `_`   |
+#' |                     | no lugar dos espaços; texto de até 60 caracteres            |
 #' +---------------------+-------------------------------------------------------------+
 #' | `Vf4Categoria`      | Categoria da agência (`CATEGORIA`); texto de um caractere   |
 #' +---------------------+-------------------------------------------------------------+
@@ -216,9 +222,17 @@ GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA <- function(
         select(COD_AGENCIA = COD_VISAO, CATEGORIA),
       by = "COD_AGENCIA"
     ) |> 
+    # Nome da superintendencia regional, com "_" no lugar dos espacos, para
+    # compor o dominio enumerado (ENUM) e as indicadoras do one-hot
+    left_join(
+      Db("SUREG") |> 
+        select(COD_SUREG, NOME_SUREG) |> 
+        mutate(NOME_SUREG = REPLACE(TRIM(NOME_SUREG), " ", "_")),
+      by = "COD_SUREG"
+    ) |> 
     transmute(
       SEQUENCIA_CLIENTE = !!DbCastTo_SEQUENCIA_CLIENTE(SEQUENCIA_CLIENTE),
-      Vf4Sureg = !!DbCastToCharacter(COD_SUREG, 4L),
+      Vf4Sureg = !!DbCastToCharacter(NOME_SUREG, 60L),
       Vf4Categoria = !!DbCastToCharacter(CATEGORIA, 1L),
       AgenciaDigital = ifelse(
         test = (COD_AGENCIA == 1800L),

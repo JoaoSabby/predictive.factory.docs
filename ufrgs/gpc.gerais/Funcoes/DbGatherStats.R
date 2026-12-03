@@ -15,6 +15,15 @@
 #' coleta) é definido no template. O SQL gerado é exibido no console antes da
 #' execução, e as etapas são acompanhadas por \code{\link[cli]{cli_progress_step}}.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbGatherStats, code = FALSE),
+#'   "DbGatherStats_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbGatherStats, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbGatherStats_dependencias")`
+#'
 #' @param tableName Caractere com o nome físico da tabela.
 #'
 #' @returns `TRUE`, invisível. A função é chamada pelo efeito colateral.
@@ -54,6 +63,7 @@ DbGatherStats <- function(tableName){
     statement = instrucaoColeta
   )
   
+  # Conclui o acompanhamento das etapas no console
   cli_progress_step("Processamento concluido")
   cli_progress_done()
   

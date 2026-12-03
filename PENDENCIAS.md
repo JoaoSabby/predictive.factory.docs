@@ -1,7 +1,7 @@
 # Pendências
 
 Ajustes decididos pelo responsável pelo projeto e o que ainda depende de decisão.
-Atualizado em 01/12/2026.
+Atualizado em 03/12/2026.
 
 ## Aplicado
 
@@ -50,6 +50,13 @@ Atualizado em 01/12/2026.
   de arquitetura.
 - **PDF:** tabelas em corpo menor, com quebra de linha permitida também na primeira
   palavra de cada célula.
+- **Revisão (03/12):** tipos refinados no DuckDB (`BOOLEAN`, inteiros sem sinal e
+  `ENUM`, que identifica as features do one-hot encoding); `VeqFreqMensalAcumulada*`
+  como `Integer(3)`, `QtdInstituicoes*` com `NUMBER(4)` e `VeqQtdTransacoesMensaisUnica`
+  com `NUMBER(6)` no Oracle; `Vf4Sureg` passa a ser o nome da superintendência
+  (`SUREG.NOME_SUREG`, com `_` no lugar dos espaços), sem a FK para `SUREG`;
+  `DefineValidCustomers()` mantém clientes com `DATA_OBITO` nula; opções sem uso
+  removidas (`max_trees`, `stop_iter` e `predy_columns_key_context`).
 
 ## Em aberto
 
@@ -63,3 +70,11 @@ Atualizado em 01/12/2026.
 - **Epígrafe:** citação da edição consultada (1965) com a data original da obra.
 - **Pacote `options`:** ainda usado em `gpc.gerais` (`GetConfig()`, `DuckdbConnection()`)
   e carregado em `_Setup.R` e `_targets.R`; a Predictive Factory não depende mais dele.
+- **`Vf4Sureg`:** declarar no DDL do DuckDB o `ENUM` com os nomes da tabela `SUREG`
+  (`NOME_SUREG` com `_` no lugar dos espaços); até lá, a coluna fica `VARCHAR`. Confirmar
+  o tamanho de `NOME_SUREG` (a lineage usa `VARCHAR2(60)`).
+- **`VegPerfilCliente`:** localizar a tabela de cadastro dos perfis e definir o `ENUM`
+  no DuckDB; hoje a coluna é `USMALLINT` com faixa de 1001 a 2999.
+- **`IND_OBITO`:** criar em `CLIENTE` a coluna virtual `IND_OBITO` (`'S'` ou `'N'`),
+  derivada de `DATA_OBITO`, para simplificar o filtro de clientes vivos.
+

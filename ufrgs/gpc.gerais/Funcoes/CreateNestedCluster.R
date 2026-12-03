@@ -12,6 +12,15 @@
 #' atribui máscaras de afinidade exclusivas com preferência por recursos do
 #' mesmo nó NUMA.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(CreateNestedCluster, code = FALSE),
+#'   "CreateNestedCluster_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(CreateNestedCluster, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "CreateNestedCluster_dependencias")`
+#'
 #' @param outerWorkers Número inteiro positivo que define exatamente quantos
 #'   processos PSOCK devem ser criados. Esse é o único argumento da função.
 #'
@@ -388,6 +397,7 @@ CreateNestedCluster <- function(outerWorkers){
       cpuSets = vector("list", outerWorkers)
     )
   )
+  # Mascaras de CPU definidas para cada worker
   cpuSets <- estadoAlocacao$cpuSets
   
   # Identifica nucleos residuais que nao formaram um grupo completo. Esses
@@ -418,6 +428,8 @@ CreateNestedCluster <- function(outerWorkers){
   launchAffinity <- sort(
     unique(c(callerAffinity, assignedAffinity))
   )
+  # Aplica ao processo chamador a uniao das CPUs, para que os workers herdem uma
+  # afinidade que contenha a respectiva mascara exclusiva
   mcaffinity(launchAffinity)
   
   # Confirma a aplicacao efetiva da mascara antes de iniciar novos processos.
@@ -481,6 +493,7 @@ CreateNestedCluster <- function(outerWorkers){
     use.names = FALSE
   )
   
+  # Interrompe quando algum worker nao recebeu a mascara exclusiva
   if (!all(affinityApplied)){
     stop("Não foi possível aplicar a máscara exclusiva em todos os workers.", call. = FALSE
     )

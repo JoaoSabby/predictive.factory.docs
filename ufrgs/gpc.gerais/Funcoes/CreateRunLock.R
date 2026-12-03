@@ -12,6 +12,15 @@
 #' início e o usuário do sistema (`USER`). Um arquivo existente é sobrescrito. O
 #' conteúdo também é exibido no console.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(CreateRunLock, code = FALSE),
+#'   "CreateRunLock_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(CreateRunLock, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "CreateRunLock_dependencias")`
+#'
 #' @param runPath Caractere com o caminho da pasta da execução.
 #'
 #' @returns Caractere, invisível, com o conteúdo gravado.
@@ -48,6 +57,7 @@ CreateRunLock <- function(runPath){
     con = lockPath
   )
   
+  # Exibe o conteudo gravado no console
   cli_alert_success(mensagem)
   
   # Retorna sucesso invisivel

@@ -17,6 +17,15 @@
 #' Por ser definida no ambiente global, a função mascara `dplyr::collect()` nas
 #' chamadas sem prefixo de pacote.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(collect, code = FALSE),
+#'   "collect_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(collect, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "collect_dependencias")`
+#'
 #' @param x Consulta `tbl_lazy` (\pkg{dbplyr}) ou data frame.
 #' @param ... Ignorado; mantido por compatibilidade com o genérico `collect()`.
 #'
@@ -62,6 +71,7 @@ collect <- function(x, ...){
       )
     )
   
+  # Retorna o resultado coletado
   return(resultado)
 }
 ####

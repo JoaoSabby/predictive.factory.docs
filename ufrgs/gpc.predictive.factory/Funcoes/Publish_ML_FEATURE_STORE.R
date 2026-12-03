@@ -131,6 +131,7 @@ Publish_ML_FEATURE_STORE <- function(
       ORDER BY column_index
     "
   )
+  # Nomes e tipos das colunas de destino, na ordem da tabela
   colunasDestino <- destino$column_name
   tiposDestino <- destino$data_type
   # Colunas da feature store In-Memory do Oracle
@@ -167,6 +168,7 @@ Publish_ML_FEATURE_STORE <- function(
   selecao[colunasDestino == "ID_ML_FEATURE_GENERATION"] <- glue::glue(
     "{as.integer(featureGeneration)} AS ID_ML_FEATURE_GENERATION"
   )
+  # DATA_REFERENCIA: primeiro dia do mes da data das features
   selecao[colunasDestino == "DATA_REFERENCIA"] <-
     "CAST(date_trunc('month', CAST(DATA_REFERENCIA_FEATURE AS DATE)) AS DATE) AS DATA_REFERENCIA"
   # Informa as colunas sem origem

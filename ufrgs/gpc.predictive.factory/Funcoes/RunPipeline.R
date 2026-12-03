@@ -13,10 +13,9 @@
 #' `r lifecycle::badge("experimental")`
 #'
 #' Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se
-#' o
-#' modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
-#' ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
-#' final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
+#' o modelo preditivo já foi registrado para a combinação de parâmetros informada e,
+#' quando ainda não existe, gera a configuração de execução, dispara o pipeline `targets`
+#' e, ao final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
 #'
 #' @details
 #' A identificação de uma execução é a combinação de `targetModel`, `dataReferencia`,
@@ -64,9 +63,8 @@
 #' **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 #' depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
 #' resultados. Por isso, quando o modelo é encontrado no Oracle ou em `dk`,
-#' `RunPipeline()`
-#' verifica se `im` ainda guarda esta execução (mesmo target, data de referência,
-#' horizonte e janelas) com identificadores definitivos e, nesse caso, chama
+#' `RunPipeline()` verifica se `im` ainda guarda esta execução (mesmo target, data de
+#' referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama
 #' `DeployDuckdb()` e `DeployOracle()`, que copiam apenas o que falta, e
 #' `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
 #' em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
@@ -223,6 +221,7 @@ RunPipeline <- function(
       as.integer(summaryWindow), as.integer(landmarkWindow)
     )
   )$ID_ML_MODEL_REGISTRY
+  # Informa quando o modelo esta registrado em dk, mas ainda nao no Oracle (deploy pendente)
   if(!existsPredictiveModel && length(idRegistro) > 0L){
     cli::cli_alert_info("Modelo {.val {idRegistro[1L]}} registrado no DuckDB nativo; completa a disponibilizacao no Oracle")
   }

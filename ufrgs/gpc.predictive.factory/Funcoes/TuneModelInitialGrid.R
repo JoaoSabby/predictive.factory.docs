@@ -47,6 +47,15 @@
 #' Função introduzida na versão 0.1.0 do projeto como ponto de extensão e implementada
 #' na versão 0.2.0, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(TuneModelInitialGrid, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "TuneModelInitialGrid_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(TuneModelInitialGrid, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "TuneModelInitialGrid_dependencias")`
+#'
 #' @param targetModel Nome do target, em maiúsculas.
 #' @param dataReferencia Data de referência da execução.
 #' @param predictionHorizon Inteiro com o horizonte preditivo, em meses.
@@ -102,6 +111,7 @@ TuneModelInitialGrid <- function(
     ",
     params = list(toupper(targetModel), as.integer(predictionHorizon), as.integer(summaryWindow), as.integer(landmarkWindow), dataAnterior)
   )
+  # Sem historico de tuning para o contexto, nao ha grade inicial
   if(nrow(candidatos) == 0L){
     return(NULL)
   }
@@ -116,6 +126,7 @@ TuneModelInitialGrid <- function(
     }),
     init = rep(TRUE, nrow(candidatos))
   )
+  # Mantem os candidatos dentro dos limites atuais; sem candidatos validos, nao ha grade
   candidatos <- candidatos[dentro, names(limites), drop = FALSE]
   if(nrow(candidatos) == 0L){
     return(NULL)

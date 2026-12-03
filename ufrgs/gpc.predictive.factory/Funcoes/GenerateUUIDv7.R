@@ -29,6 +29,15 @@
 #' Função introduzida na versão 0.2.0 do projeto, extraída de
 #' `Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(GenerateUUIDv7, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "GenerateUUIDv7_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(GenerateUUIDv7, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "GenerateUUIDv7_dependencias")`
+#'
 #' @returns Vetor de caracteres de comprimento 1 com o UUID no formato canônico de
 #'   36 caracteres.
 #'

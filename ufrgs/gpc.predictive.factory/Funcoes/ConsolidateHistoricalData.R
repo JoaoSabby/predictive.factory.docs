@@ -24,9 +24,8 @@
 #' ```
 #'
 #' O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1
-#' para
-#' o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre apenas
-#' na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
+#' para o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre
+#' apenas na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(ConsolidateHistoricalData, prefix = "##", code = FALSE,
@@ -38,6 +37,11 @@
 #'
 #' @section Efeitos Colaterais:
 #' - recria a tabela `im.HISTORICAL_DATA`.
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(ConsolidateHistoricalData, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "ConsolidateHistoricalData_dependencias")`
 #'
 #' @param table_TARGET Nome da tabela do target no Oracle, devolvido por
 #'   `Generate_TARGET()`, com `SEQUENCIA_CLIENTE`, `TARGET` e `EVENT_DATE`.

@@ -12,6 +12,15 @@
 #' `tipo = "log"`, é gravada por \code{\link{LogExcecao}}. Outros valores não produzem
 #' efeito.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(Msg, code = FALSE),
+#'   "Msg_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(Msg, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "Msg_dependencias")`
+#'
 #' @param ... Partes da mensagem, concatenadas sem separador.
 #' @param tipo Caractere: `"print"` (padrão) ou `"log"`.
 #'

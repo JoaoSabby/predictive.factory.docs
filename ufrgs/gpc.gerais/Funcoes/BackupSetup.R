@@ -10,6 +10,15 @@
 #' O arquivo verificado é `<parSys$DirDados>Backup/Backup_AAAAMMDD.zip`. Assim, a
 #' chamada na inicialização do projeto gera no máximo um backup por dia.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BackupSetup, code = FALSE),
+#'   "BackupSetup_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(BackupSetup, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "BackupSetup_dependencias")`
+#'
 #' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.
 #'
 #' @seealso \code{\link{Backup}}, \code{\link{Recovery}}

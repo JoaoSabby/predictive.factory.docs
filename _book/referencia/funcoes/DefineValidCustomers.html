@@ -1406,7 +1406,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>A consulta é montada com <code>dbplyr</code> e executada integralmente no banco. Um cliente é válido quando atende a todos os critérios:</p>
 <ol>
 <li>em <code>POS_KPI_CLIENTE_PF_MES</code>, possui <code>IND_ATIVO == "S"</code> e <code>IDADE</code> entre 0 e 120 em meses entre <code>dataFeaturesSummary</code> e <code>dataFeaturesSnapshot</code>;</li>
-<li>em <code>CLIENTE</code>, possui <code>SEXO</code> igual a <code>"F"</code> ou <code>"M"</code>, <code>DATA_NASC_FUND</code> posterior a 1905-12-31 e <code>DATA_OBITO</code> posterior a <code>dataFeaturesSnapshot</code>;</li>
+<li>em <code>CLIENTE</code>, possui <code>SEXO</code> igual a <code>"F"</code> ou <code>"M"</code>, <code>DATA_NASC_FUND</code> posterior a 1905-12-31 e <code>DATA_OBITO</code> nula (cliente vivo) ou posterior a <code>dataFeaturesSnapshot</code>;</li>
 <li>em <code>HISTORICO_CLIENTE</code>, possui registro no mesmo mês de referência;</li>
 <li>em <code>CONTA_BANRISUL</code> na <code>dataReferencia</code>, não aparece somente como segundo titular (<code>SEQUENCIA_CLIENTE_TIT2</code>) sem nenhuma conta como titular;</li>
 <li>o número de meses distintos que atendem aos critérios anteriores é igual a <code>summaryWindow</code>.</li>
@@ -1414,17 +1414,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Sendo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>c</mi></msub><annotation encoding="application/x-tex">M_c</annotation></semantics></math> o conjunto de meses válidos do cliente <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> na janela, a condição final é:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>M</mi><mi>c</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">|M_c| = a</annotation></semantics></math></p>
 <p>em que <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> é <code>summaryWindow</code>.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Aviso
+Nota
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><i class="fa-solid fa-triangle-exclamation"></i> <strong>Comparações com Nulos:</strong> Em SQL, a comparação <code>DATA_OBITO &gt; dataFeaturesSnapshot</code> não é verdadeira quando <code>DATA_OBITO</code> é nulo. Clientes sem data de óbito preenchida só permanecem na população se a coluna usar uma data sentinela no lugar de nulo.</p>
+<p><i class="fa-solid fa-circle-info"></i> <strong>Comparações com Nulos:</strong> No Oracle, uma comparação com nulo resulta em <code>UNKNOWN</code>, e uma condição <code>UNKNOWN</code> no <code>WHERE</code> não retorna a linha. Por isso, o teste de óbito é <code>is.na(DATA_OBITO) | DATA_OBITO &gt; dataFeaturesSnapshot</code> (traduzido para <code>DATA_OBITO IS NULL OR DATA_OBITO &gt; ...</code>), que mantém os clientes sem data de óbito.</p>
 </div>
 </div>
 <p>Quando <code>featureGenerationProcessed</code> é <code>TRUE</code>, a função retorna o nome da tabela sem executar a consulta. Os argumentos <code>landmarkWindow</code>, <code>dataFeaturesLandmark</code> e <code>dataFeaturesSnapshot</code> não são usados no corpo da função; os valores padrão são de referência e são sobrescritos pelos nodes <code>tabelaClientesValidosTreino</code> e <code>tabelaClientesValidosPredicao</code>.</p>
@@ -1531,6 +1531,7 @@ Aviso
 <section id="referências" class="level2">
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
 <p>Oracle Database In-Memory Guide. <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/" class="uri">https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/</a></p>
+<p>Oracle Database SQL Language Reference 19c: Nulls. <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html" class="uri">https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html</a></p>
 <p>dbplyr: A dplyr back end for databases. <a href="https://dbplyr.tidyverse.org/" class="uri">https://dbplyr.tidyverse.org/</a></p>
 <hr>
 <p><em>Gerado a partir de <code>DefineValidCustomers.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>

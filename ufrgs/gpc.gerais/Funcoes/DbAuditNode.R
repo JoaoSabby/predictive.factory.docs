@@ -24,9 +24,6 @@
 #'
 #' O resumo SHA-256 é calculado sobre os bytes UTF-8 do texto executado.
 #'
-#' @section Flow Chart:
-#' `r flow_embed(flow_view(DbAuditNode, code = FALSE), "DbAuditNode")`
-#'
 #' @section Funções Chamadas:
 #' ```{mermaid}
 #' flowchart LR
@@ -36,6 +33,10 @@
 #'   DbAuditNode --> digest
 #'   DbAuditNode --> fromJSON
 #' ```
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbAuditNode, code = FALSE),
+#'   "DbAuditNode_fluxo")`
 #'
 #' @param nodeName Vetor de caracteres de comprimento 1 com o nome do nó no
 #'   documento de auditoria (ex.: `"execution_plan"`).
@@ -61,7 +62,14 @@
 #' )
 #' }
 #'
-#' @seealso `DbAudit()`, `TemplateRender()`
+#' @seealso \code{\link{DbAudit}}, \code{\link{TemplateRender}}
+#'
+#' @references
+#' Oracle Database Reference 19c: Dynamic Performance Views (V$SQL, V$SQL_PLAN).
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/}
+#'
+#' National Institute of Standards and Technology (2015). FIPS PUB 180-4: Secure Hash
+#' Standard (SHS). \url{https://doi.org/10.6028/NIST.FIPS.180-4}
 #'
 #' @importFrom DBI dbGetQuery
 #' @importFrom digest digest

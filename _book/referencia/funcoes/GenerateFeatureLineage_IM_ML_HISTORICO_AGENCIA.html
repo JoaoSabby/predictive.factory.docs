@@ -1345,13 +1345,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  dataFeaturesSummary,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  dataFeaturesSnapshot,</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  dataFeaturesLandmark,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  dataFeaturesSnapshot</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">featureGenerationProcessed =</span> <span class="cn">FALSE</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="descrição" class="level2">
 <h2 class="anchored" data-anchor-id="descrição">Descrição</h2>
 <p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="figures/lifecycle-experimental.svg" class="img-fluid" alt="Ciclo de vida: Experimental"></a></p>
-<p>Associa a cada cliente válido a superintendência regional, a categoria da agência e o indicador de agência digital, na data de referência.</p>
+<p>Associa a cada cliente válido o nome da superintendência regional, a categoria da agência e o indicador de agência digital, na data de referência.</p>
 </section>
 <section id="parâmetros" class="level2">
 <h2 class="anchored" data-anchor-id="parâmetros">Parâmetros</h2>
@@ -1409,6 +1409,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
 <p>A agência do cliente é obtida de <code>POS_KPI_CLIENTE_PF_MES</code> no mês de <code>dataFeatures</code>. A categoria vem de <code>HISTORICO_AGENCIA</code> no mesmo mês, por <code>left_join()</code> entre <code>COD_AGENCIA</code> e <code>COD_VISAO</code>, considerando apenas categorias não nulas. A agência <code>1800</code> é tratada como agência digital; quando <code>COD_AGENCIA</code> é nulo, o indicador é nulo, pela tradução de <code>ifelse()</code> em <code>CASE WHEN</code> sem ramo <code>ELSE</code>.</p>
+<p>O nome da superintendência regional vem da tabela <code>SUREG</code>, por <code>left_join()</code> em <code>COD_SUREG</code>. Os espaços do nome são substituídos por <code>_</code> (<code>REPLACE(TRIM(...))</code>), para que o valor seja um rótulo válido do domínio enumerado (<code>ENUM</code>) no DuckDB e das indicadoras geradas pelo one-hot encoding na seleção de features.</p>
 <p>A função segue o contrato comum das lineages: monta o nome da tabela de saída <code>IM_ML_HISTORICO_AGENCIA_{SUFIXO}</code>; quando <code>featureGenerationProcessed</code> é <code>TRUE</code>, retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada etapa no Oracle por <code>dbplyr</code> e grava o resultado com <code>DbCreateTableMemoryFromQuery()</code>, que devolve a auditoria do CTAS (<code>DbAudit()</code>). As auditorias são acumuladas em <code>lineageSteps</code>, na ordem de execução, e gravadas por <code>Publish_ML_FEATURE_LINEAGE()</code> em <code>LINEAGE_CONTENT</code>; a tabela final é o último item. A função é descoberta pelos pipelines de dados pelo prefixo <code>GenerateFeatureLineage_IM_ML_</code> e executada uma vez para treino e uma vez para predição.</p>
 <p>As datas e janelas do contexto formam a tibble <code>bindVariables</code>, declarada como variáveis do bloco PL/SQL de cada CTAS (<code>DbDeclareBindVariable()</code>). Na consulta, cada data é referenciada por <code>DbBindVariables()</code>, de modo que o texto SQL renderizado pelo R (e o seu <code>query_sha256</code>) é o mesmo em todos os meses; apenas os valores declarados mudam.</p>
 <p>A tabela de origem é filtrada no mês de <code>dataFeatures</code> sem agregação por cliente; espera-se um registro por cliente no mês. Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em <code>Generate_IM_ML_FEATURE_STORE()</code>. Se <code>HISTORICO_AGENCIA</code> tiver mais de uma categoria não nula para a mesma agência no mês, a junção replica as linhas do cliente.</p>
@@ -1441,7 +1442,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>Tabelas de origem</td>
-<td><code>POS_KPI_CLIENTE_PF_MES</code>, <code>HISTORICO_AGENCIA</code>, <code>tabelaClientesValidos</code></td>
+<td><code>POS_KPI_CLIENTE_PF_MES</code>, <code>HISTORICO_AGENCIA</code>, <code>SUREG</code>, <code>tabelaClientesValidos</code></td>
 </tr>
 <tr class="even">
 <td>Filtro de período</td>
@@ -1449,7 +1450,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>Chave de junção</td>
-<td><code>SEQUENCIA_CLIENTE</code>; <code>COD_AGENCIA</code> com <code>COD_VISAO</code></td>
+<td><code>SEQUENCIA_CLIENTE</code>; <code>COD_AGENCIA</code> com <code>COD_VISAO</code>; <code>COD_SUREG</code></td>
 </tr>
 <tr class="even">
 <td>Tabelas temporárias</td>
@@ -1482,7 +1483,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>Vf4Sureg</code></td>
-<td>Código da superintendência regional (<code>COD_SUREG</code>); texto de até quatro caracteres</td>
+<td>Nome da superintendência regional (<code>NOME_SUREG</code>), com <code>_</code> no lugar dos espaços; texto de até 60 caracteres</td>
 </tr>
 <tr class="odd">
 <td><code>Vf4Categoria</code></td>

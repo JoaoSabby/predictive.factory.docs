@@ -40,6 +40,15 @@
 #' @section Efeitos Colaterais:
 #' - incrementa a opção `tmpCount`, contador de avaliações.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(TuneModelEvaluateFoldsAdapter, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "TuneModelEvaluateFoldsAdapter_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(TuneModelEvaluateFoldsAdapter, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "TuneModelEvaluateFoldsAdapter_dependencias")`
+#'
 #' @param colsample_bytree Proporção de colunas por árvore.
 #' @param learning_rate_log10 Logaritmo decimal da taxa de aprendizado.
 #' @param max_depth Profundidade máxima da árvore.
@@ -111,6 +120,7 @@ TuneModelEvaluateFoldsAdapter <- function(
       "tempo {format(Sys.time() - inicio)}"
     )
   }
+  # Atualiza o contador de iteracoes da otimizacao
   options(tmpCount = iteracao)
 
   ## Retorno

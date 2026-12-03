@@ -15,7 +15,8 @@ GenerateFeatureLineage_IM_ML_RFM(
   landmarkWindow = 36L,
   dataFeaturesSummary = "2025-12-01",
   dataFeaturesSnapshot = "2026-05-31",
-  dataFeaturesLandmark = "2023-06-01"
+  dataFeaturesLandmark = "2023-06-01",
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -182,7 +183,7 @@ pode mudar entre versões 0.x sem garantia de compatibilidade.
 | `VeqCaptacaoQtdReducao`                   | Meses consecutivos de redução do saldo  |
 |                                           | de captação; inteiro                    |
 +-------------------------------------------+-----------------------------------------+
-| `VeqFreqMensalAcumulada`                  | Meses acumulados com movimento          |
+| `VeqFreqMensalAcumulada`                  | Meses acumulados com movimento; inteiro |
 +-------------------------------------------+-----------------------------------------+
 | `VeqFreqMensalAcumuladaRelativa`          | Fração dos meses da série com           |
 |                                           | movimento; decimal (7, 6)               |
@@ -276,4 +277,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

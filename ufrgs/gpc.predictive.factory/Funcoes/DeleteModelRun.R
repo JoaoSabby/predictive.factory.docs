@@ -116,10 +116,12 @@ DeleteModelRun <- function(
     ",
     params = list(toupper(targetModel), as.integer(predictionHorizon), as.integer(summaryWindow), as.integer(landmarkWindow))
   )
+  # Encerra sem acao quando nao ha execucao registrada para o contexto
   if(nrow(modelo) == 0L){
     cli::cli_alert_warning("Nenhuma execucao encontrada para {.val {targetModel}}")
     return(invisible(NULL))
   }
+  # Identificador do modelo a excluir e aviso no console
   idModelo <- as.integer(modelo$ID_ML_MODEL_REGISTRY[1L])
   cli::cli_alert_info("Excluindo o modelo {.val {idModelo}} de {.val {modelo$DATA_REFERENCIA[1L]}}")
 
@@ -183,6 +185,7 @@ DeleteModelRun <- function(
     if(destino$confirmar) DBI::dbCommit(destino$conexao)
     as.integer(idsGeracao[excluida])
   })
+  # Consolida as geracoes excluidas em todos os destinos (vetor vazio quando nenhuma)
   geracoesExcluidas <- unique(unlist(excluidasPorDestino))
   if(is.null(geracoesExcluidas)) geracoesExcluidas <- integer(0L)
 

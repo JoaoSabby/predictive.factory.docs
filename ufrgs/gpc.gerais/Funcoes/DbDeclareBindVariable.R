@@ -49,9 +49,6 @@
 #' `DbBindVariables()` não deve ser envolvida por `TO_DATE()` na query.
 #' :::
 #'
-#' @section Flow Chart:
-#' `r flow_embed(flow_view(DbDeclareBindVariable, code = FALSE), "DbDeclareBindVariable")`
-#'
 #' @section Funções Chamadas:
 #' ```{mermaid}
 #' flowchart LR
@@ -59,6 +56,10 @@
 #'   DbDeclareBindVariable --> format
 #'   DbDeclareBindVariable --> gsub
 #' ```
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbDeclareBindVariable, code = FALSE),
+#'   "DbDeclareBindVariable_fluxo")`
 #'
 #' @param nomeVariavel Vetor de caracteres de comprimento 1 com o nome da
 #'   variável, igual ao nome usado em `DbBindVariables()` na query. O nome é

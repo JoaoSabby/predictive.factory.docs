@@ -155,6 +155,7 @@ CheckPredictiveModelExists <- function(
     "v" = "Landmark window: {.val {landmarkWindow}} meses"
   ))
   
+  # Linha em branco entre os blocos do console
   cli_text("")
   
   # Bloco de Persistencia com o icone de banco de dados

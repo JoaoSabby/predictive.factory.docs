@@ -33,6 +33,15 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BuildDMatrixXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "BuildDMatrixXGBoost_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(BuildDMatrixXGBoost, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "BuildDMatrixXGBoost_dependencias")`
+#'
 #' @param modelMatrix Lista devolvida por `FetchModelMatrix()`.
 #' @param balancear Lógico: aplica `BalanceClass()` e pesos (padrão: `FALSE`).
 #' @param pesoPositivo Peso dos positivos quando `balancear = TRUE` (padrão: `10L`).

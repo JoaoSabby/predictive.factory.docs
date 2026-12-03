@@ -78,6 +78,7 @@ EvaluateModelFeatureImportanceXGBoost <- function(fileModel){
     cover = importancia$Cover,
     frequency = importancia$Frequency
   )
+  # Ordena as features pelo ganho, em ordem decrescente, e renumera as linhas
   importancia <- importancia[order(-importancia$gain), , drop = FALSE]
   rownames(importancia) <- NULL
 

@@ -60,9 +60,6 @@
 #' particionamento.
 #' :::
 #'
-#' @section Flow Chart:
-#' `r flow_embed(flow_view(DbCreateTableMemoryFromQuery, code = FALSE), "DbCreateTableMemoryFromQuery")`
-#'
 #' @section Funções Chamadas:
 #' ```{mermaid}
 #' flowchart LR
@@ -72,6 +69,10 @@
 #'   DbCreateTableMemoryFromQuery --> DbGatherStats
 #'   DbCreateTableMemoryFromQuery --> DbCleanTablesMemory
 #' ```
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbCreateTableMemoryFromQuery, code = FALSE),
+#'   "DbCreateTableMemoryFromQuery_fluxo")`
 #'
 #' @param queryConteudo Query `dbplyr` (`tbl_lazy`) ou vetor de caracteres de
 #'   comprimento 1 com o SQL da tabela.

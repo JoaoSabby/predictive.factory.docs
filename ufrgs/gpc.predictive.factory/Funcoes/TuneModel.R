@@ -122,13 +122,15 @@ TuneModel <- function(splitSet, selectFeaturesFilter){
       FROM im.{splitSet} WHERE SPLIT_ROLE <> 'TEST'
     ")
   )
+  # Contagens de classe e numero de features, usados nos limites e no peso das classes
   params$positiveCount <- as.integer(contagens$POSITIVOS)
   params$negativeCount <- as.integer(contagens$NEGATIVOS)
   params$nFeatures     <- as.integer(selectFeaturesFilter$feature_count)
-  # Hiperparametros fixos do XGBoost
+  # Valida o algoritmo: somente o XGBoost esta implementado
   if(params$engine_model != "xgboost"){
     stop("Algoritmo preditivo (engine model) invalido: somente xgboost", call. = FALSE)
   }
+  # Acrescenta os hiperparametros fixos definidos nas opcoes (predy_engine_model_xgboost)
   params <- c(params, GetOption("predy_engine_model_xgboost"))
   # Grade inicial a partir do tuning do mes anterior
   params$initialGrid <- TuneModelInitialGrid(
@@ -144,12 +146,15 @@ TuneModel <- function(splitSet, selectFeaturesFilter){
   foldCluster <- CreateNestedCluster(
     outerWorkers = GetOption("predy_tune_threads_outer")
   )
+  # Registra o cluster como plano future e garante, ao final, o retorno ao plano
+  # sequencial, o encerramento do cluster e a afinidade original de CPUs
   plan(cluster, workers = foldCluster)
   on.exit({
     invisible(try(plan(sequential), silent = TRUE))
     invisible(try(parallel::stopCluster(foldCluster), silent = TRUE))
     invisible(try(parallel::mcaffinity(attr(foldCluster, "originalAffinity")), silent = TRUE))
   }, add = TRUE)
+  # Threads do nivel interno, usadas pelo XGBoost em cada fold
   params$innerThreads <- attr(foldCluster, "innerThreads")
 
   ## Matrizes dos folds

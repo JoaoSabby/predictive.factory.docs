@@ -292,6 +292,7 @@ Db <- function(
     conexaoTabela <- dplyr::tbl(ConexaoDB(), comandoOrigem)
   }
 
+  # Exibe no console o nome da tabela, o prefixo e os hints, quando solicitado
   if(exibirTabela){
     
     corTabela <- make_style("#3ba1f5")

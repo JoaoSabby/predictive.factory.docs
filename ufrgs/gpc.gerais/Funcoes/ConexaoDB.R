@@ -20,6 +20,15 @@
 #' A função não testa se a conexão reutilizada continua válida; essa recuperação é
 #' feita por \code{\link{Db}}, que descarta a conexão e tenta novamente em caso de erro.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(ConexaoDB, code = FALSE),
+#'   "ConexaoDB_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(ConexaoDB, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "ConexaoDB_dependencias")`
+#'
 #' @returns Objeto `OraConnection`, também atribuído a `conexaoDB` no ambiente global.
 #'
 #' @seealso \code{\link{Db}}, \code{\link{DbDisconnectAll}}, \code{\link[DBI]{dbConnect}}

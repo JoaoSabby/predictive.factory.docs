@@ -14,6 +14,15 @@
 #' (data, dia da semana e informações retornadas pela descompactação) é exibido em
 #' uma caixa formatada com \code{\link[cli]{boxx}}.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(Recovery, code = FALSE),
+#'   "Recovery_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(Recovery, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "Recovery_dependencias")`
+#'
 #' @param dataBackup Data alvo do backup (`Date` ou texto `"AAAA-MM-DD"` ou
 #'   `"AAAAMMDD"`).
 #' @param arquivo Reservado para a recuperação de um único arquivo; o valor não é

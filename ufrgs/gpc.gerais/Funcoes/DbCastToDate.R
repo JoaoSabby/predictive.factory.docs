@@ -13,6 +13,15 @@
 #' `NLS_DATE_FORMAT` da sessão ser compatível com `'YYYY-MM-DD'` (ver
 #' \code{\link{DbCastSQL}}).
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbCastToDate, code = FALSE),
+#'   "DbCastToDate_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbCastToDate, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbCastToDate_dependencias")`
+#'
 #' @param expressaoAlvo Nome da coluna, expressão ou `NULL`.
 #'
 #' @returns Objeto `sql` com a conversão ou lista de metadados (ver

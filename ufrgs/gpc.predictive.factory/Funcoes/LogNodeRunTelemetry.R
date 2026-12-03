@@ -80,6 +80,7 @@ LogNodeRunTelemetry <- function(
     )
   }
   
+  # Retorno invisivel (funcao chamada pelo efeito colateral)
   return(invisible(NULL))
 }
 ####

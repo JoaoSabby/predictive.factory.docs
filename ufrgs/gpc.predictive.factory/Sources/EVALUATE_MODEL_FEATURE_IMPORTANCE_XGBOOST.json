@@ -2,7 +2,7 @@
   "$schema": "urn:predictive-factory:schemas:artifact-contract:compound:v2",
   "$id": "urn:predictive-factory:schemas:artifact-contract:evaluate-model-feature-importance-xgboost:v1",
   "title": "evaluate_model_feature_importance_xgboost_contract",
-  "description": "Contrato de artefato para a importância das features do modelo XGBoost (gain, cover e frequency), produzida por EvaluateModel() via xgb.importance().",
+  "description": "Contrato de artefato para a importância das features do modelo XGBoost (gain, cover e frequency), produzida por EvaluateModelFeatureImportanceXGBoost() via xgb.importance().",
   "charset_and_language": {
     "encoding": "UTF-8",
     "document_language": "pt_BR",
@@ -92,7 +92,7 @@
     },
     "operational_metadata": {
       "pipeline_orchestrator": "targets",
-      "node_name": "evaluate_model_feature_importance_xgboost",
+      "node_name": "feature_importance",
       "lifecycle_stage_iso5338": "model_verification_and_validation"
     }
   },

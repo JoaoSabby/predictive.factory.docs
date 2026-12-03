@@ -8,7 +8,7 @@
 #'
 #' Carrega o modelo XGBoost ajustado, aplica-o à porção de holdout (`TEST`) de
 #' `im.SPLIT_SET` e calcula as métricas de desempenho binário definidas em
-#' `EstimateBinaryPerformance`.
+#' `EvaluateModelBinary`.
 #'
 #' @details
 #' 1. carrega o modelo com `LoadModelXGBoost()`;
@@ -37,7 +37,7 @@
 #'
 #' @family Modelagem
 #'
-#' @seealso \code{\link{EstimateBinaryPerformance}}, \code{\link{PredictModelXGBoost}},
+#' @seealso \code{\link{EvaluateModelBinary}}, \code{\link{PredictModelXGBoost}},
 #'   \code{\link{Publish_ML_MODEL_ARTIFACT}}
 #'
 #' @references
@@ -67,7 +67,7 @@ EvaluateModel <- function(fileModel, splitSet, selectFeaturesFilter){
   ## Predicao e metricas
   # Classe e probabilidade da classe positiva
   performanceResult <- PredictModelXGBoost(
-    data = BuildXGBoostDMatrix(modelMatrix = holdout, balancear = FALSE),
+    data = BuildDMatrixXGBoost(modelMatrix = holdout, balancear = FALSE),
     model = fittedModel,
     positive = "Sim",
     negative = "Nao",
@@ -78,7 +78,7 @@ EvaluateModel <- function(fileModel, splitSet, selectFeaturesFilter){
       TARGET_PRED = .pred_class,
       TARGET_PROB = .pred_positive
     ) |>
-    EstimateBinaryPerformance(
+    EvaluateModelBinary(
       truth = TARGET_REAL,
       estimate = TARGET_PRED,
       TARGET_PROB,

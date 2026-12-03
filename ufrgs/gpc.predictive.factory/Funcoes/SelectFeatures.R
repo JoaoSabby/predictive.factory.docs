@@ -67,7 +67,7 @@
 #'
 #' @family Modelagem
 #'
-#' @seealso \code{\link{FetchModelMatrix}}, \code{\link{PrepareDataPredict}},
+#' @seealso \code{\link{FetchModelMatrix}}, \code{\link{PredictModelData}},
 #'   \code{\link{Publish_ML_MODEL_ARTIFACT}}
 #'
 #' @references

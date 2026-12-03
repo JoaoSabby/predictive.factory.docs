@@ -12,7 +12,11 @@ Publish_ML_MODEL_ARTIFACT(
   hyperParams,
   fileModel,
   performanceMetrics,
-  selectFeaturesFilter
+  selectFeaturesFilter,
+  featureImportance,
+  vetiverModelCard,
+  pointblankAgent,
+  pointblankInformant
 )
 ```
 
@@ -20,9 +24,10 @@ Publish_ML_MODEL_ARTIFACT(
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Grava em `im.ML_MODEL_ARTIFACT` os quatro artefatos do modelo produzidos no
+Grava em `im.ML_MODEL_ARTIFACT` os oito artefatos do modelo produzidos no
 pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de
-desempenho no holdout e o filtro da feature selection.
+desempenho no holdout, o filtro da feature selection, a importância das features, o
+model card e os dois relatórios do pointblank.
 
 ## Parâmetros
 
@@ -33,6 +38,10 @@ desempenho no holdout e o filtro da feature selection.
 | `fileModel` | Caminho do arquivo compactado do modelo, devolvido por `FitModel()`. |
 | `performanceMetrics` | Data frame com `METRIC` e `ESTIMATE`, devolvido por `EvaluateModel()`. |
 | `selectFeaturesFilter` | Lista devolvida por `SelectFeatures()`. |
+| `featureImportance` | Data frame devolvido por `EvaluateModelFeatureImportanceXGBoost()`. |
+| `vetiverModelCard` | Caminho do PDF devolvido por `PublishVetiverModelCard()`. |
+| `pointblankAgent` | Caminho do HTML devolvido por `PublishPointblankAgent()`. |
+| `pointblankInformant` | Caminho do HTML devolvido por `PublishPointblankInformant()`. |
 
 ## Detalhes
 
@@ -45,11 +54,15 @@ contrato no meta-contrato da Predictive Factory:
 | `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | bytes UTF-8 do modelo XGBoost em JSON, extraídos do `.zip`; a compressão fica com o SecureFile do Oracle | `CONTENT_RAW_COMPRESS` |
 | `EVALUATE_MODEL_PERFORMANCE_BINARY` | `performanceMetrics` | limiar e métricas com o método de `ML_LIBRARY_METHOD` | `CONTENT_JSON` |
 | `SELECT_FEATURES_FILTER` | `selectFeaturesFilter` | listas de features, filtros e SQL de projeção | `CONTENT_JSON` |
+| `EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST` | `featureImportance` | gain, cover e frequency de cada feature | `CONTENT_JSON` |
+| `VETIVER_MODEL_CARD` | `vetiverModelCard` | bytes do model card em PDF | `CONTENT_RAW` |
+| `POINTBLANK_VALID_I` | `pointblankAgent` | relatório de conformidade da feature store em HTML | `CONTENT_TEXT` |
+| `POINTBLANK_INFO` | `pointblankInformant` | dicionário da feature store em HTML | `CONTENT_TEXT` |
 
 O histórico do tuning é a fonte da view
 `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, lida por
 `TuneModelInitialGrid()` nas execuções seguintes do mesmo contexto. O filtro da
-feature selection é reaplicado na predição por `PrepareDataPredict()`.
+feature selection é reaplicado na predição por `PredictModelData()`.
 
 A gravação de cada instância é feita por `InsertModelArtifact()`, que monta os
 metadados de integridade, linhagem e proveniência.
@@ -57,11 +70,12 @@ metadados de integridade, linhagem e proveniência.
 ## Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-`im`, filtro da feature selection com SQL de projeção), em estágio experimental.
+`im`, filtro da feature selection com SQL de projeção, importância das features, model
+card e relatórios do pointblank), em estágio experimental.
 
 ## Efeitos Colaterais
 
-- substitui quatro linhas em `im.ML_MODEL_ARTIFACT`.
+- substitui oito linhas em `im.ML_MODEL_ARTIFACT`.
 
 ## Retorno
 
@@ -75,7 +89,11 @@ Publish_ML_MODEL_ARTIFACT(
   hyperParams = hyperParams,
   fileModel = fileModel,
   performanceMetrics = performanceMetrics,
-  selectFeaturesFilter = selectFeaturesFilter
+  selectFeaturesFilter = selectFeaturesFilter,
+  featureImportance = featureImportance,
+  vetiverModelCard = vetiverModelCard,
+  pointblankAgent = pointblankAgent,
+  pointblankInformant = pointblankInformant
 )
 ```
 
@@ -93,13 +111,17 @@ Publish_ML_MODEL_ARTIFACT(
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [PublishPointblankAgent](PublishPointblankAgent.qmd)
+- [PublishPointblankInformant](PublishPointblankInformant.qmd)
+- [PublishVetiverModel](PublishVetiverModel.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
 - [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
 
 ## Ver também
 
 - [InsertModelArtifact](InsertModelArtifact.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
-- [PrepareDataPredict](PrepareDataPredict.qmd)
+- [PredictModelData](PredictModelData.qmd)
 
 ## Referências
 

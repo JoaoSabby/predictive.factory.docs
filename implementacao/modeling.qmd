@@ -30,7 +30,7 @@ decimais, `COALESCE(CAST(x AS INTEGER), 0)` para lógicos e `COALESCE(x, 'NA')` 
 texto. Na maioria das features, a ausência indica que não houve o evento, e o zero é o
 valor de domínio correto; em uma feature categórica, a ausência vira a categoria `'NA'`,
 que passa pelos mesmos filtros que as demais. A mesma função é usada na predição
-(`PrepareDataPredict()`).
+(`PredictModelData()`).
 
 ### Divisão da amostra {#sec-split}
 
@@ -236,7 +236,7 @@ gitGraph
 
 `EvaluateModel()` aplica o modelo à porção `TEST` e calcula PR-AUC, ROC-AUC,
 sensibilidade, especificidade e acurácia, com `Sim` como classe positiva
-[@saito2015; @fawcett2006]. Na predição, `PrepareDataPredict()` aplica à feature store
+[@saito2015; @fawcett2006]. Na predição, `PredictModelData()` aplica à feature store
 de predição a mesma imputação e a mesma projeção do treino e grava a matriz em
 `im.PREDICTION_DATA`; `PredictModel()` confere o número de colunas com o artefato e
 calcula a probabilidade de cada cliente.
@@ -244,6 +244,46 @@ calcula a probabilidade de cada cliente.
 `Publish_ML_MODEL_PREDICTION()` grava a probabilidade, a classe e a faixa de risco em
 `PREDICTION_DETAILS`: verde abaixo do limiar, amarela entre o limiar e a mediana das
 probabilidades acima dele, e vermelha acima da mediana (@sec-faixas-risco).
+
+`EvaluateModelFeatureImportanceXGBoost()` calcula a importância de cada feature do modelo
+final pelas três medidas do XGBoost: gain, cover e frequency [@chen2016].
+
+## Model card e relatórios {#sec-model-card}
+
+A publicação gera, além das tabelas, três documentos que tornam o modelo e os dados
+auditáveis por pessoas, gravados como artefatos em `ML_MODEL_ARTIFACT`
+(@tbl-documentos-modelo).
+
+: Documentos gerados em cada execução {#tbl-documentos-modelo tbl-colwidths="[26,24,50]"}
+
+| Artefato | Função | Conteúdo |
+|:---|:---|:---|
+| `VETIVER_MODEL_CARD` (PDF) | `PublishVetiverModelCard()` | Model card do modelo, nas seções de @mitchell2019 |
+| `POINTBLANK_VALID_I` (HTML) | `PublishPointblankAgent()` | Conformidade da feature store com o DDL, por lineage, nas gerações de treino e de predição |
+| `POINTBLANK_INFO` (HTML) | `PublishPointblankInformant()` | Dicionário da feature store, com as normas de referência |
+
+**Vetiver.** `PublishVetiverModel()` grava o modelo como objeto do vetiver [@vetiver], em
+um board de pastas do pins [@pins] dentro da pasta do modelo (`vetiver_board`), com os
+metadados da execução. O JSON do XGBoost continua sendo o modelo de referência no
+Oracle; o objeto vetiver é a camada de implantação e prepara a integração futura com o
+MLflow.
+
+**Model card.** O model card documenta o que o modelo é, para que serve, como foi
+avaliado e quais são os seus limites [@mitchell2019]. O texto de cada learning task fica
+no arquivo `model_card.yaml` da pasta do projeto e é escrito uma vez. As frases aceitam
+marcadores, como `{pr_auc}` e `{prevalence_test}`, preenchidos com os valores de cada
+execução. Uma das frases compara a PR-AUC do modelo com a de um classificador aleatório,
+que é igual à proporção de eventos [@saito2015], e informa quantas vezes o modelo supera o
+acaso.
+
+**Pointblank.** Os relatórios do pointblank [@pointblank] apresentam a feature store em
+formato próprio para auditoria. As regras vêm do DDL de `ML_FEATURE_STORE`: tipo de dado,
+colunas obrigatórias e restrições `CHECK`, extraídos por `scripts/features-catalogo.R`
+para `Sources/feature_store_rules.yaml`. O agent (fluxo VALID-I do pacote) executa as
+regras no DuckDB e mostra o resultado por lineage e por geração; não interrompe o
+pipeline, pois o próprio banco já impõe as restrições. O informant monta o dicionário das
+colunas e as seções de normas, origem das regras e observações, sem valores de clientes.
+Os relatórios ficam em HTML em `CONTENT_TEXT`, que o Oracle Text pode indexar.
 
 ## Tabelas ML_MODEL_* {#sec-tabelas-modelo}
 

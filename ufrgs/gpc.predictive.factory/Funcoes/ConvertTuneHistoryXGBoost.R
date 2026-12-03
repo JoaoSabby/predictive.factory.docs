@@ -24,7 +24,7 @@
 #' | `Value` | `score` | AUC-PR média dos folds |
 #'
 #' `alpha` e `max_delta_step` são os valores fixos de `params`; `scale_pos_weight` é 1,
-#' pois o peso dos positivos é aplicado por observação (`BuildXGBoostDMatrix()`);
+#' pois o peso dos positivos é aplicado por observação (`BuildDMatrixXGBoost()`);
 #' `nrounds` é o limite de rodadas do tuning, com early stopping.
 #'
 #' O histórico convertido alimenta a view

@@ -95,12 +95,12 @@ hyperParams$results
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
-- [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateFoldsAdapter](TuneModelEvaluateFoldsAdapter.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
+- [TuneModelFoldDataXGBoost](TuneModelFoldDataXGBoost.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 

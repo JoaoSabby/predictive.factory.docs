@@ -92,7 +92,7 @@
 | [ResampleDataModel](funcoes/ResampleDataModel.qmd) | Dividir os Dados de Modelagem em Treino, Validação, Holdout e Folds |
 | [SelectFeatures](funcoes/SelectFeatures.qmd) | Selecionar Features por Filtros e Fixar a Projeção do Modelo |
 | [FetchModelMatrix](funcoes/FetchModelMatrix.qmd) | Ler a Matriz do Modelo do DuckDB por Arrow |
-| [BuildXGBoostDMatrix](funcoes/BuildXGBoostDMatrix.qmd) | Construir a Matriz XGBoost a partir da Matriz do Modelo |
+| [BuildDMatrixXGBoost](funcoes/BuildDMatrixXGBoost.qmd) | Construir a Matriz XGBoost a partir da Matriz do Modelo |
 
 ## Hyperparameter tuning
 
@@ -102,7 +102,7 @@
 | [TuneModelInitialGrid](funcoes/TuneModelInitialGrid.qmd) | Recuperar a Grade Inicial do Hyperparameter Tuning |
 | [TuneModelBoundsXGBoost](funcoes/TuneModelBoundsXGBoost.qmd) | Definir os Limites da Busca de Hiperparâmetros do XGBoost |
 | [TuneModelResampleFoldsXGBoost](funcoes/TuneModelResampleFoldsXGBoost.qmd) | Preparar os Folds do Hyperparameter Tuning |
-| [PrepareTuneModelFoldXGBoost](funcoes/PrepareTuneModelFoldXGBoost.qmd) | Preparar as Matrizes XGBoost de um Fold do Tuning |
+| [TuneModelFoldDataXGBoost](funcoes/TuneModelFoldDataXGBoost.qmd) | Preparar as Matrizes XGBoost de um Fold do Tuning |
 | [BalanceClass](funcoes/BalanceClass.qmd) | Balancear as Classes da Base de Treino |
 | [BalanceClassRandomUnder](funcoes/BalanceClassRandomUnder.qmd) | Balancear Classes por Undersampling Aleatória |
 | [BalanceClassAdanear](funcoes/BalanceClassAdanear.qmd) | Balancear Classes com ADASYN e NearMiss |
@@ -118,17 +118,18 @@
 |---|---|
 | [FitModel](funcoes/FitModel.qmd) | Ajustar o Modelo Preditivo Final |
 | [FitModelXGBoost](funcoes/FitModelXGBoost.qmd) | Ajustar o Modelo Final com XGBoost |
-| [PrepareFitModelXGBoost](funcoes/PrepareFitModelXGBoost.qmd) | Preparar as Matrizes XGBoost do Modelo Final |
+| [FitModelDataXGBoost](funcoes/FitModelDataXGBoost.qmd) | Preparar as Matrizes XGBoost do Modelo Final |
 | [LoadModelXGBoost](funcoes/LoadModelXGBoost.qmd) | Carregar o Modelo XGBoost do Arquivo Compactado |
 | [EvaluateModel](funcoes/EvaluateModel.qmd) | Avaliar o Desempenho do Modelo no Holdout |
 | [PredictModelXGBoost](funcoes/PredictModelXGBoost.qmd) | Executar a Predição Binária com XGBoost |
-| [EstimateBinaryPerformance](funcoes/EstimateBinaryPerformance.qmd) | Estimar o Desempenho de um Modelo Preditivo Binário |
+| [EvaluateModelBinary](funcoes/EvaluateModelBinary.qmd) | Avaliar o Desempenho de um Modelo Preditivo Binário |
+| [EvaluateModelFeatureImportanceXGBoost](funcoes/EvaluateModelFeatureImportanceXGBoost.qmd) | Calcular a Importância das Features do Modelo XGBoost |
 
 ## Predição
 
 | Função | Descrição |
 |---|---|
-| [PrepareDataPredict](funcoes/PrepareDataPredict.qmd) | Preparar a Base de Predição com o Filtro de Features do Modelo |
+| [PredictModelData](funcoes/PredictModelData.qmd) | Preparar a Base de Predição com o Filtro de Features do Modelo |
 | [PredictModel](funcoes/PredictModel.qmd) | Calcular as Predições do Modelo |
 
 ## Publicação
@@ -140,6 +141,10 @@
 | [Publish_ML_FEATURE_STORE](funcoes/Publish_ML_FEATURE_STORE.qmd) | Publicar a Feature Store da Geração no DuckDB em Memória |
 | [Publish_ML_MODEL_REGISTRY](funcoes/Publish_ML_MODEL_REGISTRY.qmd) | Registrar o Modelo Preditivo |
 | [Publish_ML_MODEL_TARGET](funcoes/Publish_ML_MODEL_TARGET.qmd) | Publicar o Target e a Divisão da Amostra |
+| [PublishVetiverModel](funcoes/PublishVetiverModel.qmd) | Publicar o Modelo como Objeto Vetiver |
+| [PublishVetiverModelCard](funcoes/PublishVetiverModelCard.qmd) | Publicar o Model Card do Modelo em PDF |
+| [PublishPointblankAgent](funcoes/PublishPointblankAgent.qmd) | Publicar o Relatório de Conformidade da Feature Store com o Pointblank |
+| [PublishPointblankInformant](funcoes/PublishPointblankInformant.qmd) | Publicar o Dicionário da Feature Store com o Pointblank |
 | [Publish_ML_MODEL_ARTIFACT](funcoes/Publish_ML_MODEL_ARTIFACT.qmd) | Publicar os Artefatos do Modelo Preditivo |
 | [ReadZipEntryRaw](funcoes/ReadZipEntryRaw.qmd) | Ler os Bytes do Primeiro Arquivo de um Arquivo Compactado |
 | [InsertModelArtifact](funcoes/InsertModelArtifact.qmd) | Gravar uma Instância de Artefato do Modelo |

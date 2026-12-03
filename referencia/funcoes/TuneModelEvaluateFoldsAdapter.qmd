@@ -82,12 +82,12 @@ TuneModelEvaluateFoldsAdapter()
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
-- [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [TuneModel](TuneModel.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
+- [TuneModelFoldDataXGBoost](TuneModelFoldDataXGBoost.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 

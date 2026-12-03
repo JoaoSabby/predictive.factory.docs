@@ -93,7 +93,7 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 ---
 
-*Gerado a partir de `SetOptions.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SetOptions.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GetOption {#fn-GetOption .unnumbered}
 
@@ -170,7 +170,7 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 ---
 
-*Gerado a partir de `GetOption.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GetOption.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## SetOption {#fn-SetOption .unnumbered}
 
@@ -240,7 +240,7 @@ DuckDB. INSERT Statement: INSERT OR REPLACE.
 
 ---
 
-*Gerado a partir de `SetOption.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SetOption.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## RunPipeline {#fn-RunPipeline .unnumbered}
 
@@ -418,7 +418,7 @@ crew: A Distributed Worker Launcher Framework.
 
 ---
 
-*Gerado a partir de `RunPipeline.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RunPipeline.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CheckPredictiveModelExists {#fn-CheckPredictiveModelExists .unnumbered}
 
@@ -533,7 +533,7 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `CheckPredictiveModelExists.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckPredictiveModelExists.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ConfigurePredictiveModelRun {#fn-ConfigurePredictiveModelRun .unnumbered}
 
@@ -689,7 +689,7 @@ lubridate: Make Dealing with Dates a Little Easier.
 
 ---
 
-*Gerado a partir de `ConfigurePredictiveModelRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConfigurePredictiveModelRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LoadPredictiveModelRunConfig {#fn-LoadPredictiveModelRunConfig .unnumbered}
 
@@ -781,7 +781,7 @@ yaml: Methods to Convert R Data to YAML and Back.
 
 ---
 
-*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ShowStartupBanner {#fn-ShowStartupBanner .unnumbered}
 
@@ -865,7 +865,7 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowStartupBanner.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowStartupBanner.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CreateCrewControllerGroup {#fn-CreateCrewControllerGroup .unnumbered}
 
@@ -946,7 +946,7 @@ The targets R Package User Manual: Distributed computing.
 
 ---
 
-*Gerado a partir de `CreateCrewControllerGroup.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateCrewControllerGroup.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipeline {#fn-BuildPipeline .unnumbered}
 
@@ -1053,7 +1053,7 @@ tarchetypes: Target hooks.
 
 ---
 
-*Gerado a partir de `BuildPipeline.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipeline.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ShowPipelineBuildMessage {#fn-ShowPipelineBuildMessage .unnumbered}
 
@@ -1131,7 +1131,7 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowPipelineBuildMessage.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowPipelineBuildMessage.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelineBegin {#fn-BuildPipelineBegin .unnumbered}
 
@@ -1223,7 +1223,7 @@ sessioninfo: R Session Information.
 
 ---
 
-*Gerado a partir de `BuildPipelineBegin.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineBegin.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelineHistoricalData {#fn-BuildPipelineHistoricalData .unnumbered}
 
@@ -1340,7 +1340,7 @@ tarchetypes: Static branching with tar_map.
 
 ---
 
-*Gerado a partir de `BuildPipelineHistoricalData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineHistoricalData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelineModeling {#fn-BuildPipelineModeling .unnumbered}
 
@@ -1374,6 +1374,7 @@ flowchart LR
   S & F -->|TuneModel| P[/hyperParams/]
   S & F & P -->|FitModel| X[/fileModel/]
   S & F & X -->|EvaluateModel| E[/performanceMetrics/]
+  X -->|EvaluateModelFeatureImportanceXGBoost| I[/featureImportance/]
 ```
 
 ### Nodes do Pipeline
@@ -1386,6 +1387,7 @@ flowchart LR
 | `hyperParams` | `TuneModel()` | melhores hiperparâmetros e histórico |
 | `fileModel` | `FitModel()` | arquivo do modelo (`format = "file"`) |
 | `performanceMetrics` | `EvaluateModel()` | métricas no holdout (`TEST`) |
+| `featureImportance` | `EvaluateModelFeatureImportanceXGBoost()` | importância das features (gain, cover e frequency) |
 
 ### Ciclo de Vida
 
@@ -1441,7 +1443,7 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 ---
 
-*Gerado a partir de `BuildPipelineModeling.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineModeling.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelinePredictionData {#fn-BuildPipelinePredictionData .unnumbered}
 
@@ -1534,7 +1536,7 @@ Source Software, 6(57), 2959.
 
 ---
 
-*Gerado a partir de `BuildPipelinePredictionData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePredictionData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelinePrediction {#fn-BuildPipelinePrediction .unnumbered}
 
@@ -1554,7 +1556,7 @@ calculam as probabilidades de cada cliente.
 
 ### Detalhes
 
-A base de predição é preparada por `PrepareDataPredict()`, que aplica a mesma
+A base de predição é preparada por `PredictModelData()`, que aplica a mesma
 imputação de `PreprocessFeatures()` e a mesma projeção SQL guardada no artefato
 `SELECT_FEATURES_FILTER`. Assim, as colunas e categorias vistas pelo modelo na
 predição são exatamente as do treino; categorias inexistentes no treino resultam em
@@ -1564,13 +1566,13 @@ zero em todas as colunas one-hot da feature.
 
 | Node | Comando | Depende de |
 |---|---|---|
-| `predictionData` | `PrepareDataPredict()` | `featureStorePredicao`, `featureGenerationPredicao`, `selectFeaturesFilter` |
+| `predictionData` | `PredictModelData()` | `featureStorePredicao`, `featureGenerationPredicao`, `selectFeaturesFilter` |
 | `predictionResults` | `PredictModel()` | `fileModel`, `predictionData`, `selectFeaturesFilter` |
 
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
-(`PrepareDataPredict()` com o filtro de features), em estágio experimental.
+(`PredictModelData()` com o filtro de features), em estágio experimental.
 
 ### Efeitos Colaterais
 
@@ -1601,7 +1603,7 @@ listPipelinePredicting <- BuildPipelinePrediction()
 
 ### Ver também
 
-- [PrepareDataPredict](#fn-PrepareDataPredict)
+- [PredictModelData](#fn-PredictModelData)
 - [PredictModel](#fn-PredictModel)
 - [SelectFeatures](#fn-SelectFeatures)
 
@@ -1614,7 +1616,7 @@ Data, 6(4), 15.
 
 ---
 
-*Gerado a partir de `BuildPipelinePrediction.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePrediction.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelinePublication {#fn-BuildPipelinePublication .unnumbered}
 
@@ -1631,7 +1633,8 @@ BuildPipelinePublication()
 
 Cria os nodes que publicam o registro do modelo, o target, os artefatos e as
 predições nas tabelas `ML_*` do DuckDB em memória (`im`), com identificadores
-provisórios.
+provisórios, e os nodes que geram o objeto vetiver, o model card e os relatórios do
+pointblank.
 
 ### Detalhes
 
@@ -1641,6 +1644,11 @@ uma única vez, após o término do `tar_make()`, em `RunPipeline()`
 (`AssignIdentifiers_ML_IM()`, `DeployDuckdb()` e `DeployOracle()`). Essa separação
 garante que o Oracle
 receba apenas execuções completas.
+
+Os relatórios entram em `ML_MODEL_ARTIFACT` pelo `Publish_ML_MODEL_ARTIFACT()`: o
+model card em PDF (`VETIVER_MODEL_CARD`) e os relatórios do pointblank em HTML
+(`POINTBLANK_VALID_I` e `POINTBLANK_INFO`). O deploy não muda: `DeployDuckdb()` e
+`DeployOracle()` levam a tabela inteira para `dk` e para o Oracle.
 
 A geração de features e a feature store são publicadas pelos builders de dados
 (`BuildPipelineHistoricalData()` e `BuildPipelinePredictionData()`), pois as lineages
@@ -1652,6 +1660,10 @@ dependem do registro da geração.
 |---|---|---|
 | `modelRegistry` | `Publish_ML_MODEL_REGISTRY()` | `im.ML_MODEL_REGISTRY` |
 | `publishTarget` | `Publish_ML_MODEL_TARGET()` | `im.ML_MODEL_TARGET` |
+| `vetiverModel` | `PublishVetiverModel()` | pin no board `vetiverPath` |
+| `vetiverModelCard` | `PublishVetiverModelCard()` | PDF em `reportsPath` (`format = "file"`) |
+| `pointblankAgent` | `PublishPointblankAgent()` | HTML em `reportsPath` (`format = "file"`) |
+| `pointblankInformant` | `PublishPointblankInformant()` | HTML em `reportsPath` (`format = "file"`) |
 | `publishArtifacts` | `Publish_ML_MODEL_ARTIFACT()` | `im.ML_MODEL_ARTIFACT` |
 | `publishPrediction` | `Publish_ML_MODEL_PREDICTION()` | `im.ML_MODEL_PREDICTION` |
 
@@ -1693,6 +1705,10 @@ listPipelinePublication <- BuildPipelinePublication()
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
 - [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
 - [AssignIdentifiers_ML_IM](#fn-AssignIdentifiers_ML_IM)
 - [DeployDuckdb](#fn-DeployDuckdb)
 - [DeployOracle](#fn-DeployOracle)
@@ -1705,7 +1721,7 @@ cycle processes.
 
 ---
 
-*Gerado a partir de `BuildPipelinePublication.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePublication.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelineFinish {#fn-BuildPipelineFinish .unnumbered}
 
@@ -1781,7 +1797,7 @@ The targets R Package User Manual.
 
 ---
 
-*Gerado a partir de `BuildPipelineFinish.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineFinish.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## InitializeNodeRun {#fn-InitializeNodeRun .unnumbered}
 
@@ -1854,7 +1870,7 @@ DBI: R Database Interface.
 
 ---
 
-*Gerado a partir de `InitializeNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `InitializeNodeRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LogNodeRun {#fn-LogNodeRun .unnumbered}
 
@@ -1973,7 +1989,7 @@ autometric: Background Resource Logging.
 
 ---
 
-*Gerado a partir de `LogNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LogNodeRunTraces {#fn-LogNodeRunTraces .unnumbered}
 
@@ -2054,7 +2070,7 @@ R Core Team. sink: Send R Output to a File.
 
 ---
 
-*Gerado a partir de `LogNodeRunTraces.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTraces.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LogNodeRunTelemetry {#fn-LogNodeRunTelemetry .unnumbered}
 
@@ -2133,7 +2149,7 @@ autometric: Background Resource Logging.
 
 ---
 
-*Gerado a partir de `LogNodeRunTelemetry.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTelemetry.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LogNodeRunAudit {#fn-LogNodeRunAudit .unnumbered}
 
@@ -2269,7 +2285,7 @@ como referência para arquivos delimitados.
 
 ---
 
-*Gerado a partir de `LogNodeRunAudit.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunAudit.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TerminateNodeRun {#fn-TerminateNodeRun .unnumbered}
 
@@ -2341,7 +2357,7 @@ DBI: R Database Interface.
 
 ---
 
-*Gerado a partir de `TerminateNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TerminateNodeRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CreatePipelineLock {#fn-CreatePipelineLock .unnumbered}
 
@@ -2420,7 +2436,7 @@ R Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R ba
 
 ---
 
-*Gerado a partir de `CreatePipelineLock.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreatePipelineLock.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CheckExecutionContext_IM {#fn-CheckExecutionContext_IM .unnumbered}
 
@@ -2511,7 +2527,7 @@ Source Software, 6(57), 2959.
 
 ---
 
-*Gerado a partir de `CheckExecutionContext_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckExecutionContext_IM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CreateMemoryTables {#fn-CreateMemoryTables .unnumbered}
 
@@ -2606,7 +2622,7 @@ Source Software, 6(57), 2959. <https://doi.org/10.21105/joss.02959>
 
 ---
 
-*Gerado a partir de `CreateMemoryTables.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateMemoryTables.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## AssignIdentifiers_ML_IM {#fn-AssignIdentifiers_ML_IM .unnumbered}
 
@@ -2704,7 +2720,7 @@ DuckDB Foundation. Transaction Management.
 
 ---
 
-*Gerado a partir de `AssignIdentifiers_ML_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `AssignIdentifiers_ML_IM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DeployDuckdb {#fn-DeployDuckdb .unnumbered}
 
@@ -2794,7 +2810,7 @@ DuckDB Foundation. Transaction Management.
 
 ---
 
-*Gerado a partir de `DeployDuckdb.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeployDuckdb.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DeployOracle {#fn-DeployOracle .unnumbered}
 
@@ -2896,7 +2912,7 @@ INSERT).
 
 ---
 
-*Gerado a partir de `DeployOracle.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeployOracle.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DropTables_ML_IM {#fn-DropTables_ML_IM .unnumbered}
 
@@ -2966,7 +2982,7 @@ DuckDB. DROP Statement.
 
 ---
 
-*Gerado a partir de `DropTables_ML_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DropTables_ML_IM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DeleteModelRun {#fn-DeleteModelRun .unnumbered}
 
@@ -3074,7 +3090,7 @@ Oracle. Database SQL Language Reference 19c: DELETE.
 
 ---
 
-*Gerado a partir de `DeleteModelRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeleteModelRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CheckFeatureGenerationExists {#fn-CheckFeatureGenerationExists .unnumbered}
 
@@ -3161,7 +3177,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `CheckFeatureGenerationExists.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckFeatureGenerationExists.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DefineValidCustomers {#fn-DefineValidCustomers .unnumbered}
 
@@ -3316,7 +3332,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `DefineValidCustomers.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DefineValidCustomers.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO {#fn-GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO .unnumbered}
 
@@ -3514,7 +3530,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_CARTAO_CREDITO {#fn-GenerateFeatureLineage_IM_ML_CARTAO_CREDITO .unnumbered}
 
@@ -3695,7 +3711,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META {#fn-GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META .unnumbered}
 
@@ -3867,7 +3883,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_CLIENTE .unnumbered}
 
@@ -4051,7 +4067,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CLIENTE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CLIENTE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA {#fn-GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA .unnumbered}
 
@@ -4228,7 +4244,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO {#fn-GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO .unnumbered}
 
@@ -4399,7 +4415,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO {#fn-GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO .unnumbered}
 
@@ -4577,7 +4593,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_FONTE_RENDA {#fn-GenerateFeatureLineage_IM_ML_FONTE_RENDA .unnumbered}
 
@@ -4762,7 +4778,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_FONTE_RENDA.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_FONTE_RENDA.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA {#fn-GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA .unnumbered}
 
@@ -4942,7 +4958,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE .unnumbered}
 
@@ -5116,7 +5132,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES {#fn-GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES .unnumbered}
 
@@ -5294,7 +5310,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_PERFIL_RISCO {#fn-GenerateFeatureLineage_IM_ML_PERFIL_RISCO .unnumbered}
 
@@ -5466,7 +5482,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_PERFIL_RISCO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_PERFIL_RISCO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO {#fn-GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO .unnumbered}
 
@@ -5687,7 +5703,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO {#fn-GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO .unnumbered}
 
@@ -5888,7 +5904,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES {#fn-GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES .unnumbered}
 
@@ -6067,7 +6083,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_RFM {#fn-GenerateFeatureLineage_IM_ML_RFM .unnumbered}
 
@@ -6344,7 +6360,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_RISCO_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_RISCO_CLIENTE .unnumbered}
 
@@ -6554,7 +6570,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ {#fn-GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ .unnumbered}
 
@@ -6731,7 +6747,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_SHARE_WALLET {#fn-GenerateFeatureLineage_IM_ML_SHARE_WALLET .unnumbered}
 
@@ -6957,7 +6973,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_SHARE_WALLET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_SHARE_WALLET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP {#fn-GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP .unnumbered}
 
@@ -7147,7 +7163,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO {#fn-GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO .unnumbered}
 
@@ -7354,7 +7370,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_USO_DIGITAL {#fn-GenerateFeatureLineage_IM_ML_USO_DIGITAL .unnumbered}
 
@@ -7532,7 +7548,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_USO_DIGITAL.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_USO_DIGITAL.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Generate_IM_ML_FEATURE_STORE {#fn-Generate_IM_ML_FEATURE_STORE .unnumbered}
 
@@ -7715,7 +7731,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ConsolidateHistoricalData {#fn-ConsolidateHistoricalData .unnumbered}
 
@@ -7787,14 +7803,15 @@ ConsolidateHistoricalData(
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
@@ -7813,7 +7830,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `ConsolidateHistoricalData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConsolidateHistoricalData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildImputationSelect {#fn-BuildImputationSelect .unnumbered}
 
@@ -7833,7 +7850,7 @@ BuildImputationSelect(
 
 Lê os tipos das colunas de uma tabela do catálogo `im` e devolve a lista de seleção
 SQL que aplica a missing values imputation da Predictive Factory, usada no treino
-(`PreprocessFeatures()`) e na predição (`PrepareDataPredict()`).
+(`PreprocessFeatures()`) e na predição (`PredictModelData()`).
 
 ### Parâmetros
 
@@ -7882,14 +7899,15 @@ BuildImputationSelect("HISTORICAL_DATA")
 
 **Modelagem**
 
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
@@ -7897,7 +7915,7 @@ BuildImputationSelect("HISTORICAL_DATA")
 ### Ver também
 
 - [PreprocessFeatures](#fn-PreprocessFeatures)
-- [PrepareDataPredict](#fn-PrepareDataPredict)
+- [PredictModelData](#fn-PredictModelData)
 
 ### Referências
 
@@ -7907,7 +7925,7 @@ Little, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data
 
 ---
 
-*Gerado a partir de `BuildImputationSelect.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildImputationSelect.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PreprocessFeatures {#fn-PreprocessFeatures .unnumbered}
 
@@ -7967,15 +7985,16 @@ PreprocessFeatures(historicalData = "HISTORICAL_DATA")
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
 
@@ -7993,7 +8012,7 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 ---
 
-*Gerado a partir de `PreprocessFeatures.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PreprocessFeatures.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ResampleDataModel {#fn-ResampleDataModel .unnumbered}
 
@@ -8084,15 +8103,16 @@ ResampleDataModel(dataModel = "DATA_MODEL")
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [SelectFeatures](#fn-SelectFeatures)
 
@@ -8114,7 +8134,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `ResampleDataModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ResampleDataModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## SelectFeatures {#fn-SelectFeatures .unnumbered}
 
@@ -8200,22 +8220,23 @@ selectFeaturesFilter <- SelectFeatures(splitSet = "SPLIT_SET")
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 
 ### Ver também
 
 - [FetchModelMatrix](#fn-FetchModelMatrix)
-- [PrepareDataPredict](#fn-PrepareDataPredict)
+- [PredictModelData](#fn-PredictModelData)
 - [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
 
 ### Referências
@@ -8229,7 +8250,7 @@ Selection. Journal of Machine Learning Research, 3, 1157-1182.
 
 ---
 
-*Gerado a partir de `SelectFeatures.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SelectFeatures.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## FetchModelMatrix {#fn-FetchModelMatrix .unnumbered}
 
@@ -8307,14 +8328,15 @@ treino <- FetchModelMatrix(
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
@@ -8336,16 +8358,16 @@ DuckDB. R Client: Arrow integration.
 
 ---
 
-*Gerado a partir de `FetchModelMatrix.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FetchModelMatrix.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
-## BuildXGBoostDMatrix {#fn-BuildXGBoostDMatrix .unnumbered}
+## BuildDMatrixXGBoost {#fn-BuildDMatrixXGBoost .unnumbered}
 
 *Construir a Matriz XGBoost a partir da Matriz do Modelo*
 
 ### Uso
 
 ```r
-BuildXGBoostDMatrix(
+BuildDMatrixXGBoost(
   modelMatrix,
   balancear = FALSE,
   pesoPositivo = 10L,
@@ -8396,7 +8418,7 @@ Objeto `xgb.DMatrix`.
 ### Exemplos
 
 ```r
-dTrain <- BuildXGBoostDMatrix(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = 'TRAIN'"), balancear = TRUE)
+dTrain <- BuildDMatrixXGBoost(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = 'TRAIN'"), balancear = TRUE)
 ```
 
 ### Família
@@ -8406,11 +8428,12 @@ dTrain <- BuildXGBoostDMatrix(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = '
 - [BuildImputationSelect](#fn-BuildImputationSelect)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
@@ -8433,7 +8456,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BuildXGBoostDMatrix.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildDMatrixXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModel {#fn-TuneModel .unnumbered}
 
@@ -8529,12 +8552,12 @@ hyperParams$results
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](#fn-ConvertTuneHistoryXGBoost)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModelBoundsXGBoost](#fn-TuneModelBoundsXGBoost)
 - [TuneModelEvaluateFoldsAdapter](#fn-TuneModelEvaluateFoldsAdapter)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
 - [TuneModelEvaluateXGBoostFold](#fn-TuneModelEvaluateXGBoostFold)
 - [TuneModelEvaluateXGBoostFolds](#fn-TuneModelEvaluateXGBoostFolds)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 
@@ -8562,7 +8585,7 @@ rBayesianOptimization: Bayesian Optimization of Hyperparameters.
 
 ---
 
-*Gerado a partir de `TuneModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelInitialGrid {#fn-TuneModelInitialGrid .unnumbered}
 
@@ -8648,13 +8671,13 @@ TuneModelInitialGrid("OF_INFLOW_AUTHORISED", as.Date("2026-10-01"), 3L, 6L, 36L)
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](#fn-ConvertTuneHistoryXGBoost)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModel](#fn-TuneModel)
 - [TuneModelBoundsXGBoost](#fn-TuneModelBoundsXGBoost)
 - [TuneModelEvaluateFoldsAdapter](#fn-TuneModelEvaluateFoldsAdapter)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
 - [TuneModelEvaluateXGBoostFold](#fn-TuneModelEvaluateXGBoostFold)
 - [TuneModelEvaluateXGBoostFolds](#fn-TuneModelEvaluateXGBoostFolds)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 
 ### Ver também
@@ -8671,7 +8694,7 @@ Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
 
 ---
 
-*Gerado a partir de `TuneModelInitialGrid.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelInitialGrid.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelBoundsXGBoost {#fn-TuneModelBoundsXGBoost .unnumbered}
 
@@ -8736,12 +8759,12 @@ tuneModelBounds <- TuneModelBoundsXGBoost()
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](#fn-ConvertTuneHistoryXGBoost)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModel](#fn-TuneModel)
 - [TuneModelEvaluateFoldsAdapter](#fn-TuneModelEvaluateFoldsAdapter)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
 - [TuneModelEvaluateXGBoostFold](#fn-TuneModelEvaluateXGBoostFold)
 - [TuneModelEvaluateXGBoostFolds](#fn-TuneModelEvaluateXGBoostFolds)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 
@@ -8761,7 +8784,7 @@ XGBoost Documentation: Parameters.
 
 ---
 
-*Gerado a partir de `TuneModelBoundsXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelBoundsXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelResampleFoldsXGBoost {#fn-TuneModelResampleFoldsXGBoost .unnumbered}
 
@@ -8790,7 +8813,7 @@ matrizes de ajuste, early stopping e avaliação.
 ### Detalhes
 
 Os folds já estão definidos em `FOLD_ID` por `ResampleDataModel()`; esta função não
-sorteia nada. Cada fold é preparado por `PrepareTuneModelFoldXGBoost()`, em
+sorteia nada. Cada fold é preparado por `TuneModelFoldDataXGBoost()`, em
 sequência, pois a leitura do DuckDB já é paralela e o custo dominante do tuning está
 no treino do XGBoost.
 
@@ -8821,19 +8844,19 @@ params$splits <- TuneModelResampleFoldsXGBoost("SPLIT_SET", selectFeaturesFilter
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](#fn-ConvertTuneHistoryXGBoost)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModel](#fn-TuneModel)
 - [TuneModelBoundsXGBoost](#fn-TuneModelBoundsXGBoost)
 - [TuneModelEvaluateFoldsAdapter](#fn-TuneModelEvaluateFoldsAdapter)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
 - [TuneModelEvaluateXGBoostFold](#fn-TuneModelEvaluateXGBoostFold)
 - [TuneModelEvaluateXGBoostFolds](#fn-TuneModelEvaluateXGBoostFolds)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 
 ### Ver também
 
 - [TuneModel](#fn-TuneModel)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 
 ### Referências
 
@@ -8842,16 +8865,16 @@ and model selection. Proceedings of IJCAI 1995, 1137-1143.
 
 ---
 
-*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
-## PrepareTuneModelFoldXGBoost {#fn-PrepareTuneModelFoldXGBoost .unnumbered}
+## TuneModelFoldDataXGBoost {#fn-TuneModelFoldDataXGBoost .unnumbered}
 
 *Preparar as Matrizes XGBoost de um Fold do Tuning*
 
 ### Uso
 
 ```r
-PrepareTuneModelFoldXGBoost(
+TuneModelFoldDataXGBoost(
   fold,
   splitSet,
   selectFeaturesFilter,
@@ -8907,7 +8930,7 @@ Lista com os caminhos `Train`, `Valid` e `Test`.
 ### Exemplos
 
 ```r
-PrepareTuneModelFoldXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L)
+TuneModelFoldDataXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L)
 ```
 
 ### Família
@@ -8928,7 +8951,7 @@ PrepareTuneModelFoldXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L
 
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 
 ### Referências
 
@@ -8937,7 +8960,7 @@ XGBoost. DMatrix binary format.
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelFoldDataXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BalanceClass {#fn-BalanceClass .unnumbered}
 
@@ -9021,7 +9044,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BalanceClass.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClass.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BalanceClassRandomUnder {#fn-BalanceClassRandomUnder .unnumbered}
 
@@ -9099,7 +9122,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BalanceClassRandomUnder.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClassRandomUnder.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BalanceClassAdanear {#fn-BalanceClassAdanear .unnumbered}
 
@@ -9195,7 +9218,7 @@ from Imbalanced Datasets.
 
 ---
 
-*Gerado a partir de `BalanceClassAdanear.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClassAdanear.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelEvaluateFoldsAdapter {#fn-TuneModelEvaluateFoldsAdapter .unnumbered}
 
@@ -9278,12 +9301,12 @@ TuneModelEvaluateFoldsAdapter()
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](#fn-ConvertTuneHistoryXGBoost)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModel](#fn-TuneModel)
 - [TuneModelBoundsXGBoost](#fn-TuneModelBoundsXGBoost)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
 - [TuneModelEvaluateXGBoostFold](#fn-TuneModelEvaluateXGBoostFold)
 - [TuneModelEvaluateXGBoostFolds](#fn-TuneModelEvaluateXGBoostFolds)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 
@@ -9301,7 +9324,7 @@ Machine Learning Algorithms. Advances in Neural Information Processing Systems 2
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelEvaluateXGBoostFolds {#fn-TuneModelEvaluateXGBoostFolds .unnumbered}
 
@@ -9361,12 +9384,12 @@ tuneResult$Score
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](#fn-ConvertTuneHistoryXGBoost)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModel](#fn-TuneModel)
 - [TuneModelBoundsXGBoost](#fn-TuneModelBoundsXGBoost)
 - [TuneModelEvaluateFoldsAdapter](#fn-TuneModelEvaluateFoldsAdapter)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
 - [TuneModelEvaluateXGBoostFold](#fn-TuneModelEvaluateXGBoostFold)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 
@@ -9387,7 +9410,7 @@ furrr: Apply Mapping Functions in Parallel using Futures.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelEvaluateXGBoostFold {#fn-TuneModelEvaluateXGBoostFold .unnumbered}
 
@@ -9416,7 +9439,7 @@ na porção de avaliação, por `TuneModelEvaluateXGBoost()`.
 
 É a função aplicada a cada fold por `TuneModelEvaluateXGBoostFolds()` nos workers do
 plano `future` (`furrr::future_map()`). As matrizes são lidas dos arquivos gravados
-por `PrepareTuneModelFoldXGBoost()`, com `params$innerThreads` threads.
+por `TuneModelFoldDataXGBoost()`, com `params$innerThreads` threads.
 
 ### Ciclo de Vida
 
@@ -9438,12 +9461,12 @@ TuneModelEvaluateXGBoostFold(1L, params)
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](#fn-ConvertTuneHistoryXGBoost)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModel](#fn-TuneModel)
 - [TuneModelBoundsXGBoost](#fn-TuneModelBoundsXGBoost)
 - [TuneModelEvaluateFoldsAdapter](#fn-TuneModelEvaluateFoldsAdapter)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
 - [TuneModelEvaluateXGBoostFolds](#fn-TuneModelEvaluateXGBoostFolds)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 
@@ -9460,7 +9483,7 @@ curves. Proceedings of ICML 2006, 233-240.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFold.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFold.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelEvaluateXGBoost {#fn-TuneModelEvaluateXGBoost .unnumbered}
 
@@ -9525,12 +9548,12 @@ performanceResult <- TuneModelEvaluateXGBoost(
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](#fn-ConvertTuneHistoryXGBoost)
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModel](#fn-TuneModel)
 - [TuneModelBoundsXGBoost](#fn-TuneModelBoundsXGBoost)
 - [TuneModelEvaluateFoldsAdapter](#fn-TuneModelEvaluateFoldsAdapter)
 - [TuneModelEvaluateXGBoostFold](#fn-TuneModelEvaluateXGBoostFold)
 - [TuneModelEvaluateXGBoostFolds](#fn-TuneModelEvaluateXGBoostFolds)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 
@@ -9552,7 +9575,7 @@ Lecture Notes in Computer Science, 1524, 55-69.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ConvertTuneHistoryXGBoost {#fn-ConvertTuneHistoryXGBoost .unnumbered}
 
@@ -9594,7 +9617,7 @@ XGBoost, no formato do artefato `TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`.
 | `Value` | `score` | AUC-PR média dos folds |
 
 `alpha` e `max_delta_step` são os valores fixos de `params`; `scale_pos_weight` é 1,
-pois o peso dos positivos é aplicado por observação (`BuildXGBoostDMatrix()`);
+pois o peso dos positivos é aplicado por observação (`BuildDMatrixXGBoost()`);
 `nrounds` é o limite de rodadas do tuning, com early stopping.
 
 O histórico convertido alimenta a view
@@ -9619,13 +9642,13 @@ ConvertTuneHistoryXGBoost(hyperParams$History, params)
 
 **Hyperparameter Tuning**
 
-- [PrepareTuneModelFoldXGBoost](#fn-PrepareTuneModelFoldXGBoost)
 - [TuneModel](#fn-TuneModel)
 - [TuneModelBoundsXGBoost](#fn-TuneModelBoundsXGBoost)
 - [TuneModelEvaluateFoldsAdapter](#fn-TuneModelEvaluateFoldsAdapter)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
 - [TuneModelEvaluateXGBoostFold](#fn-TuneModelEvaluateXGBoostFold)
 - [TuneModelEvaluateXGBoostFolds](#fn-TuneModelEvaluateXGBoostFolds)
+- [TuneModelFoldDataXGBoost](#fn-TuneModelFoldDataXGBoost)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
 - [TuneModelResampleFoldsXGBoost](#fn-TuneModelResampleFoldsXGBoost)
 
@@ -9641,7 +9664,7 @@ XGBoost Parameters.
 
 ---
 
-*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## FitModel {#fn-FitModel .unnumbered}
 
@@ -9692,14 +9715,15 @@ fileModel <- FitModel("SPLIT_SET", selectFeaturesFilter, hyperParams)
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
@@ -9717,7 +9741,7 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `FitModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## FitModelXGBoost {#fn-FitModelXGBoost .unnumbered}
 
@@ -9749,7 +9773,7 @@ arquivo.
 As etapas são:
 
 1. matrizes de ajuste (`TRAIN`, balanceada e ponderada) e de early stopping
-    (`VALID`) por `PrepareFitModelXGBoost()`;
+    (`VALID`) por `FitModelDataXGBoost()`;
 1. treino por `xgb.train()` com até 6.000 rodadas e `early_stopping_rounds = 50`,
     árvores `gbtree`, método `hist`, `max_bin = 1024`, objetivo `binary:logistic` e
     métrica `aucpr` na porção `VALID`;
@@ -9789,14 +9813,15 @@ fileModel <- FitModelXGBoost("SPLIT_SET", selectFeaturesFilter, hyperParams)
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
@@ -9804,7 +9829,7 @@ fileModel <- FitModelXGBoost("SPLIT_SET", selectFeaturesFilter, hyperParams)
 ### Ver também
 
 - [FitModel](#fn-FitModel)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [TuneModel](#fn-TuneModel)
 
 ### Referências
@@ -9815,16 +9840,16 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `FitModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
-## PrepareFitModelXGBoost {#fn-PrepareFitModelXGBoost .unnumbered}
+## FitModelDataXGBoost {#fn-FitModelDataXGBoost .unnumbered}
 
 *Preparar as Matrizes XGBoost do Modelo Final*
 
 ### Uso
 
 ```r
-PrepareFitModelXGBoost(
+FitModelDataXGBoost(
   splitSet,
   selectFeaturesFilter,
   nThreads = GetOption("predy_threads_limit")
@@ -9868,17 +9893,18 @@ Lista com `train` e `valid`, objetos `xgb.DMatrix` com rótulo.
 ### Exemplos
 
 ```r
-matrizes <- PrepareFitModelXGBoost("SPLIT_SET", selectFeaturesFilter)
+matrizes <- FitModelDataXGBoost("SPLIT_SET", selectFeaturesFilter)
 ```
 
 ### Família
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
@@ -9890,7 +9916,7 @@ matrizes <- PrepareFitModelXGBoost("SPLIT_SET", selectFeaturesFilter)
 ### Ver também
 
 - [FitModelXGBoost](#fn-FitModelXGBoost)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 
 ### Referências
 
@@ -9900,7 +9926,7 @@ Trade (2nd ed., pp. 53-67). Springer.
 
 ---
 
-*Gerado a partir de `PrepareFitModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelDataXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LoadModelXGBoost {#fn-LoadModelXGBoost .unnumbered}
 
@@ -9949,14 +9975,15 @@ modelo <- LoadModelXGBoost(fileModel)
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
 - [EvaluateModel](#fn-EvaluateModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
@@ -9974,7 +10001,7 @@ XGBoost. Introduction to Model IO.
 
 ---
 
-*Gerado a partir de `LoadModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## EvaluateModel {#fn-EvaluateModel .unnumbered}
 
@@ -9991,7 +10018,7 @@ EvaluateModel(fileModel, splitSet, selectFeaturesFilter)
 
 Carrega o modelo XGBoost ajustado, aplica-o à porção de holdout (`TEST`) de
 `im.SPLIT_SET` e calcula as métricas de desempenho binário definidas em
-`EstimateBinaryPerformance`.
+`EvaluateModelBinary`.
 
 ### Parâmetros
 
@@ -10032,21 +10059,22 @@ EvaluateModel(fileModel, "SPLIT_SET", selectFeaturesFilter)
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
 - [BuildImputationSelect](#fn-BuildImputationSelect)
-- [BuildXGBoostDMatrix](#fn-BuildXGBoostDMatrix)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
 - [FetchModelMatrix](#fn-FetchModelMatrix)
 - [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
 - [FitModelXGBoost](#fn-FitModelXGBoost)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
-- [PrepareFitModelXGBoost](#fn-PrepareFitModelXGBoost)
 - [PreprocessFeatures](#fn-PreprocessFeatures)
 - [ResampleDataModel](#fn-ResampleDataModel)
 - [SelectFeatures](#fn-SelectFeatures)
 
 ### Ver também
 
-- [EstimateBinaryPerformance](#fn-EstimateBinaryPerformance)
+- [EvaluateModelBinary](#fn-EvaluateModelBinary)
 - [PredictModelXGBoost](#fn-PredictModelXGBoost)
 - [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
 
@@ -10059,7 +10087,7 @@ than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLO
 
 ---
 
-*Gerado a partir de `EvaluateModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PredictModelXGBoost {#fn-PredictModelXGBoost .unnumbered}
 
@@ -10134,14 +10162,14 @@ predictionData <- PredictModelXGBoost(
 
 **Avaliação do Modelo**
 
-- [EstimateBinaryPerformance](#fn-EstimateBinaryPerformance)
+- [EvaluateModelBinary](#fn-EvaluateModelBinary)
 
 ### Ver também
 
 - [PredictModel](#fn-PredictModel)
 - [EvaluateModel](#fn-EvaluateModel)
 - [TuneModelEvaluateXGBoost](#fn-TuneModelEvaluateXGBoost)
-- [EstimateBinaryPerformance](#fn-EstimateBinaryPerformance)
+- [EvaluateModelBinary](#fn-EvaluateModelBinary)
 
 ### Referências
 
@@ -10155,16 +10183,16 @@ Annals of Statistics, 29(5), 1189-1232.
 
 ---
 
-*Gerado a partir de `PredictModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
-## EstimateBinaryPerformance {#fn-EstimateBinaryPerformance .unnumbered}
+## EvaluateModelBinary {#fn-EvaluateModelBinary .unnumbered}
 
-*Estimar o Desempenho de um Modelo Preditivo Binário*
+*Avaliar o Desempenho de um Modelo Preditivo Binário*
 
 ### Uso
 
 ```r
-EstimateBinaryPerformance(
+EvaluateModelBinary(
   data,
   truth,
   ...,
@@ -10198,7 +10226,7 @@ dependentes do ponto de corte.
 
 ### Detalhes
 
-`EstimateBinaryPerformance` não é uma função escrita no projeto: é o objeto retornado
+`EvaluateModelBinary` não é uma função escrita no projeto: é o objeto retornado
 por `yardstick::metric_set()`, avaliado na carga do arquivo. As métricas são:
 
 +----------------+---------------+---------------------------------------------+
@@ -10236,7 +10264,7 @@ métrica.
 ### Exemplos
 
 ```r
-EstimateBinaryPerformance(
+EvaluateModelBinary(
   data = performanceData,
   truth = TARGET_REAL,
   estimate = TARGET_PRED,
@@ -10278,16 +10306,105 @@ yardstick: Tidy Characterizations of Model Performance.
 
 ---
 
-*Gerado a partir de `EstimateBinaryPerformance.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModelBinary.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
-## PrepareDataPredict {#fn-PrepareDataPredict .unnumbered}
+## EvaluateModelFeatureImportanceXGBoost {#fn-EvaluateModelFeatureImportanceXGBoost .unnumbered}
+
+*Calcular a Importância das Features do Modelo XGBoost*
+
+### Uso
+
+```r
+EvaluateModelFeatureImportanceXGBoost(fileModel)
+```
+
+### Descrição
+
+
+Calcula a importância de cada feature do modelo final pelas três medidas do XGBoost
+(gain, cover e frequency) e devolve o conteúdo do artefato
+`EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST`.
+
+### Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `fileModel` | Caminho do arquivo do modelo, devolvido por `FitModel()`. |
+
+### Detalhes
+
+A importância é lida das árvores do booster por `xgboost::xgb.importance()`:
+
+| Medida | Significado |
+|---|---|
+| `gain` | Contribuição média da feature para a redução da perda nas divisões em que aparece |
+| `cover` | Proporção média de observações afetadas pelas divisões da feature |
+| `frequency` | Proporção de divisões, entre todas as árvores, que usam a feature |
+
+As três medidas somam 1 sobre as features usadas pelo modelo; features que não aparecem
+em nenhuma divisão não constam do resultado. O resultado é ordenado pelo `gain`, em
+ordem decrescente, e alimenta o model card (`PublishVetiverModelCard()`).
+
+### Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+### Retorno
+
+Data frame com as colunas `feature`, `gain`, `cover` e `frequency`, uma linha
+por feature usada pelo modelo.
+
+### Exemplos
+
+```r
+featureImportance <- EvaluateModelFeatureImportanceXGBoost(fileModel = fileModel)
+```
+
+### Família
+
+**Modelagem**
+
+- [BuildDMatrixXGBoost](#fn-BuildDMatrixXGBoost)
+- [BuildImputationSelect](#fn-BuildImputationSelect)
+- [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
+- [EvaluateModel](#fn-EvaluateModel)
+- [FetchModelMatrix](#fn-FetchModelMatrix)
+- [FitModel](#fn-FitModel)
+- [FitModelDataXGBoost](#fn-FitModelDataXGBoost)
+- [FitModelXGBoost](#fn-FitModelXGBoost)
+- [LoadModelXGBoost](#fn-LoadModelXGBoost)
+- [PreprocessFeatures](#fn-PreprocessFeatures)
+- [ResampleDataModel](#fn-ResampleDataModel)
+- [SelectFeatures](#fn-SelectFeatures)
+
+### Ver também
+
+- [EvaluateModel](#fn-EvaluateModel)
+- [LoadModelXGBoost](#fn-LoadModelXGBoost)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
+
+### Referências
+
+Chen, T.; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings
+of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining,
+785-794. <https://doi.org/10.1145/2939672.2939785>
+
+XGBoost. Feature Importance (`xgb.importance`).
+<https://xgboost.readthedocs.io/en/stable/R-package/>
+
+---
+
+*Gerado a partir de `EvaluateModelFeatureImportanceXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+
+## PredictModelData {#fn-PredictModelData .unnumbered}
 
 *Preparar a Base de Predição com o Filtro de Features do Modelo*
 
 ### Uso
 
 ```r
-PrepareDataPredict(featureStore, featureGeneration, selectFeaturesFilter)
+PredictModelData(featureStore, featureGeneration, selectFeaturesFilter)
 ```
 
 ### Descrição
@@ -10337,7 +10454,7 @@ Vetor de caracteres `"PREDICTION_DATA"`, nome da tabela em `im`.
 ### Exemplos
 
 ```r
-PrepareDataPredict(featureStorePredicao, -202610L, selectFeaturesFilter)
+PredictModelData(featureStorePredicao, -202610L, selectFeaturesFilter)
 ```
 
 ### Família
@@ -10361,7 +10478,7 @@ Data, 6(4), 15.
 
 ---
 
-*Gerado a partir de `PrepareDataPredict.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PredictModel {#fn-PredictModel .unnumbered}
 
@@ -10384,7 +10501,7 @@ cliente, a probabilidade do evento e a classe predita.
 | Parâmetro | Descrição |
 |---|---|
 | `fileModel` | Caminho do arquivo do modelo, devolvido por `FitModel()`. |
-| `predictionData` | Nome da tabela em `im` devolvido por `PrepareDataPredict()`. |
+| `predictionData` | Nome da tabela em `im` devolvido por `PredictModelData()`. |
 | `selectFeaturesFilter` | Lista devolvida por `SelectFeatures()`. |
 
 ### Detalhes
@@ -10418,11 +10535,11 @@ predictionResults <- PredictModel(fileModel, "PREDICTION_DATA", selectFeaturesFi
 
 **Predição**
 
-- [PrepareDataPredict](#fn-PrepareDataPredict)
+- [PredictModelData](#fn-PredictModelData)
 
 ### Ver também
 
-- [PrepareDataPredict](#fn-PrepareDataPredict)
+- [PredictModelData](#fn-PredictModelData)
 - [LoadModelXGBoost](#fn-LoadModelXGBoost)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 
@@ -10434,7 +10551,7 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `PredictModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_FEATURE_GENERATION {#fn-Publish_ML_FEATURE_GENERATION .unnumbered}
 
@@ -10527,6 +10644,10 @@ Publish_ML_FEATURE_GENERATION(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -10542,7 +10663,7 @@ ISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_FEATURE_LINEAGE {#fn-Publish_ML_FEATURE_LINEAGE .unnumbered}
 
@@ -10643,6 +10764,10 @@ Publish_ML_FEATURE_LINEAGE(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -10658,7 +10783,7 @@ OpenLineage. Object Model and RunEvent specification 2.0.2.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_FEATURE_STORE {#fn-Publish_ML_FEATURE_STORE .unnumbered}
 
@@ -10694,7 +10819,7 @@ partir do DuckDB nativo (`dk`), quando o contexto já foi publicado.
 A feature store é o primeiro dos três estados das features: está no nível do
 contexto (data de referência, summary window e landmark window) e não contém o
 TARGET. As etapas seguintes (`ConsolidateHistoricalData()` e
-`PrepareDataPredict()`) leem as features de `im.ML_FEATURE_STORE`.
+`PredictModelData()`) leem as features de `im.ML_FEATURE_STORE`.
 
 | `featureGenerationProcessed` | Origem | Identificador gravado |
 |---|---|---|
@@ -10748,13 +10873,17 @@ Publish_ML_FEATURE_STORE(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
 - [Generate_IM_ML_FEATURE_STORE](#fn-Generate_IM_ML_FEATURE_STORE)
 - [ConsolidateHistoricalData](#fn-ConsolidateHistoricalData)
-- [PrepareDataPredict](#fn-PrepareDataPredict)
+- [PredictModelData](#fn-PredictModelData)
 
 ### Referências
 
@@ -10766,7 +10895,7 @@ Apache Arrow. Columnar Format Specification.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_REGISTRY {#fn-Publish_ML_MODEL_REGISTRY .unnumbered}
 
@@ -10852,6 +10981,10 @@ Publish_ML_MODEL_REGISTRY(
 - [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -10869,7 +11002,7 @@ Model Risk Management.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_TARGET {#fn-Publish_ML_MODEL_TARGET .unnumbered}
 
@@ -10960,6 +11093,10 @@ Publish_ML_MODEL_TARGET(
 - [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -10975,7 +11112,452 @@ Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+
+## PublishVetiverModel {#fn-PublishVetiverModel .unnumbered}
+
+*Publicar o Modelo como Objeto Vetiver*
+
+### Uso
+
+```r
+PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)
+```
+
+### Descrição
+
+
+Cria o objeto `vetiver_model` a partir do modelo XGBoost final e o grava, versionado,
+no board de pastas do vetiver, dentro da pasta do modelo (`vetiverPath`).
+
+### Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `fileModel` | Caminho do arquivo do modelo, devolvido por `FitModel()`. |
+| `performanceMetrics` | Data frame com `METRIC` e `ESTIMATE`, devolvido por `EvaluateModel()`. |
+| `modelRunConfig` | Lista de configuração da execução (`LoadPredictiveModelRunConfig()`). |
+
+### Detalhes
+
+O vetiver padroniza o armazenamento, o versionamento e a implantação de modelos
+preditivos. O objeto reúne o booster, o protótipo das features (nomes e
+tipos esperados na predição) e os metadados da execução: identificador do modelo,
+target, data de referência, janelas e métricas do holdout.
+
+O board é uma pasta (`pins::board_folder()`), em
+`Dados/<idModel>/vetiver_board`, dentro do store do `targets`; a remoção do store
+remove também o board. O modelo de referência continua sendo o JSON do XGBoost em
+`ML_MODEL_ARTIFACT` (`FIT_MODEL_XGBOOST_BINARY_LOGISTIC`); o objeto vetiver é a
+camada de implantação e a base do model card (`PublishVetiverModelCard()`), e prepara
+a integração futura com o MLflow.
+
+### Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+### Efeitos Colaterais
+
+- grava uma nova versão do pin `<idModel>` em `modelRunConfig$paths$vetiverPath`.
+
+### Retorno
+
+Lista com `board` (pasta do board), `name` (nome do pin) e `version` (versão
+gravada).
+
+### Exemplos
+
+```r
+vetiverModel <- PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)
+```
+
+### Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](#fn-BuildArtifactMetadata)
+- [GenerateUUIDv7](#fn-GenerateUUIDv7)
+- [InsertModelArtifact](#fn-InsertModelArtifact)
+- [Publish_ML_FEATURE_GENERATION](#fn-Publish_ML_FEATURE_GENERATION)
+- [Publish_ML_FEATURE_LINEAGE](#fn-Publish_ML_FEATURE_LINEAGE)
+- [Publish_ML_FEATURE_STORE](#fn-Publish_ML_FEATURE_STORE)
+- [Publish_ML_MODEL_ARTIFACT_LOG](#fn-Publish_ML_MODEL_ARTIFACT_LOG)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+- [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
+- [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
+- [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
+
+### Ver também
+
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
+- [FitModel](#fn-FitModel)
+- [LoadModelXGBoost](#fn-LoadModelXGBoost)
+
+### Referências
+
+Posit. vetiver: Version, Share, Deploy, and Monitor Models.
+<https://vetiver.posit.co/>
+
+Posit. pins: Pin, Discover, and Share Resources. <https://pins.rstudio.com/>
+
+---
+
+*Gerado a partir de `PublishVetiverModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+
+## PublishVetiverModelCard {#fn-PublishVetiverModelCard .unnumbered}
+
+*Publicar o Model Card do Modelo em PDF*
+
+### Uso
+
+```r
+PublishVetiverModelCard(
+  vetiverModel,
+  performanceMetrics,
+  featureImportance,
+  splitSet,
+  modelRunConfig
+)
+```
+
+### Descrição
+
+
+Gera o model card do modelo em PDF, nas seções propostas por Mitchell et al. (2019),
+a partir do objeto vetiver, das métricas do holdout, da importância das features e do
+texto da learning task, e devolve o caminho do arquivo (artefato
+`VETIVER_MODEL_CARD`).
+
+### Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `vetiverModel` | Lista devolvida por `PublishVetiverModel()`. |
+| `performanceMetrics` | Data frame com `METRIC` e `ESTIMATE`, devolvido por `EvaluateModel()`. |
+| `featureImportance` | Data frame devolvido por `EvaluateModelFeatureImportanceXGBoost()`. |
+| `splitSet` | Nome da tabela em `im` devolvido por `ResampleDataModel()`. |
+| `modelRunConfig` | Lista de configuração da execução (`LoadPredictiveModelRunConfig()`). |
+
+### Detalhes
+
+O model card documenta o que o modelo é, para que serve, como foi avaliado e quais são
+os seus limites. As seções seguem Mitchell et al. (2019), adotadas pelo template de
+model card do vetiver:
+
+| Seção | Origem do conteúdo |
+|---|---|
+| Detalhes do modelo | objeto vetiver e configuração da execução |
+| Uso pretendido | `model_card.yaml` da learning task |
+| Fatores relevantes | `model_card.yaml` da learning task |
+| Métricas | holdout (`EvaluateModel()`), com frases-modelo do `model_card.yaml` |
+| Dados de treino e de avaliação | `im.SPLIT_SET` e `model_card.yaml` |
+| Análises quantitativas | importância das features e frases-modelo |
+| Considerações éticas | `model_card.yaml` da learning task |
+| Ressalvas e recomendações | `model_card.yaml` da learning task |
+
+O texto de cada learning task fica em `model_card.yaml`, na pasta do projeto da
+learning task, e é escrito uma única vez. Os textos aceitam marcadores entre chaves,
+preenchidos com os valores da execução por `glue::glue_data()`:
+
+| Marcador | Valor |
+|---|---|
+| `{pr_auc}`, `{roc_auc}`, `{sensitivity}`, `{specificity}`, `{accuracy}` | métricas no holdout |
+| `{threshold}` | limiar da classe positiva |
+| `{prevalence_train}`, `{prevalence_test}` | proporção de eventos no treino e no holdout |
+| `{pr_auc_lift}` | razão entre a PR-AUC e a PR-AUC de um classificador aleatório |
+| `{n_train}`, `{n_test}` | clientes no treino e no holdout |
+| `{n_features}`, `{top_features}` | features usadas e as cinco de maior gain |
+| `{target}`, `{data_referencia}`, `{prediction_horizon}` | definição do modelo |
+| `{summary_window}`, `{landmark_window}` | janelas temporais |
+
+A PR-AUC de um classificador aleatório é igual à prevalência do evento; a razão
+`{pr_auc_lift}` mede, de forma objetiva, quanto o modelo supera o acaso. O PDF é
+renderizado do template `Sources/model_card_template.Rmd` com o `rmarkdown` e o
+XeLaTeX.
+
+### Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+### Efeitos Colaterais
+
+- grava `VETIVER_MODEL_CARD_<idModel>.pdf` em `modelRunConfig$paths$reportsPath`.
+
+### Retorno
+
+Caminho do arquivo PDF do model card.
+
+### Exemplos
+
+```r
+arquivoCard <- PublishVetiverModelCard(
+  vetiverModel, performanceMetrics, featureImportance, splitSet, modelRunConfig
+)
+```
+
+### Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](#fn-BuildArtifactMetadata)
+- [GenerateUUIDv7](#fn-GenerateUUIDv7)
+- [InsertModelArtifact](#fn-InsertModelArtifact)
+- [Publish_ML_FEATURE_GENERATION](#fn-Publish_ML_FEATURE_GENERATION)
+- [Publish_ML_FEATURE_LINEAGE](#fn-Publish_ML_FEATURE_LINEAGE)
+- [Publish_ML_FEATURE_STORE](#fn-Publish_ML_FEATURE_STORE)
+- [Publish_ML_MODEL_ARTIFACT_LOG](#fn-Publish_ML_MODEL_ARTIFACT_LOG)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+- [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
+- [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
+- [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
+
+### Ver também
+
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [EvaluateModelFeatureImportanceXGBoost](#fn-EvaluateModelFeatureImportanceXGBoost)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+
+### Referências
+
+Mitchell, M.; Wu, S.; Zaldivar, A.; Barnes, P.; Vasserman, L.; Hutchinson, B.;
+Spitzer, E.; Raji, I. D.; Gebru, T. (2019). Model Cards for Model Reporting.
+Proceedings of the Conference on Fairness, Accountability, and Transparency, 220-229.
+<https://doi.org/10.1145/3287560.3287596>
+
+Posit. vetiver: Model Cards. <https://vetiver.posit.co/learn-more/model-card.html>
+
+Saito, T.; Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than
+the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE,
+10(3), e0118432. <https://doi.org/10.1371/journal.pone.0118432>
+
+---
+
+*Gerado a partir de `PublishVetiverModelCard.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+
+## PublishPointblankAgent {#fn-PublishPointblankAgent .unnumbered}
+
+*Publicar o Relatório de Conformidade da Feature Store com o Pointblank*
+
+### Uso
+
+```r
+PublishPointblankAgent(
+  featureGenerationTreino,
+  featureGenerationPredicao,
+  featureStoreTreino,
+  featureStorePredicao,
+  modelRunConfig
+)
+```
+
+### Descrição
+
+
+Aplica, com um agent do pointblank, as regras do DDL de `ML_FEATURE_STORE` às gerações
+de treino e de predição do modelo em `im.ML_FEATURE_STORE` e grava o relatório em HTML
+(artefato `POINTBLANK_VALID_I`, fluxo Data Quality Reporting do pointblank).
+
+### Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `featureGenerationTreino` | Identificador da geração de treino, devolvido por `Publish_ML_FEATURE_GENERATION()`. |
+| `featureGenerationPredicao` | Identificador da geração de predição, devolvido por `Publish_ML_FEATURE_GENERATION()`. |
+| `featureStoreTreino` | Resultado de `Publish_ML_FEATURE_STORE()` da geração de treino; garante que a feature store está em `im` antes da verificação. |
+| `featureStorePredicao` | Resultado de `Publish_ML_FEATURE_STORE()` da geração de predição. |
+| `modelRunConfig` | Lista de configuração da execução (`LoadPredictiveModelRunConfig()`). |
+
+### Detalhes
+
+As regras vêm de `Sources/feature_store_rules.yaml`, gerado do DDL DuckDB de
+`ML_FEATURE_STORE` por `scripts/features-catalogo.R`. Para cada coluna:
+
+| No DDL | Passo do agent |
+|---|---|
+| tipo `INTEGER`, `DECIMAL`, `VARCHAR`, `DATE` | `col_is_integer()`, `col_is_numeric()`, `col_is_character()`, `col_is_date()` |
+| `NOT NULL` | `col_vals_not_null()` |
+| `CHECK (x IN (...))` | `col_vals_in_set()` |
+| `CHECK (x BETWEEN a AND b)` | `col_vals_between()` |
+| `CHECK (x >= v)` ou `CHECK (x > v)` | `col_vals_gte()` ou `col_vals_gt()` |
+| demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
+
+Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a coluna.
+Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório mostra
+o resultado da geração de treino e o da geração de predição. Os valores ausentes passam
+nas regras de domínio (`na_pass = TRUE`), como no banco.
+
+O agent não interrompe nem alerta o pipeline: o relatório é evidência de conformidade,
+pois o próprio banco já impõe as restrições. A verificação roda no DuckDB, sem trazer
+os dados ao R.
+
+### Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+### Efeitos Colaterais
+
+- grava `POINTBLANK_VALID_I_<idModel>.html` em `modelRunConfig$paths$reportsPath`.
+
+### Retorno
+
+Caminho do arquivo HTML do relatório.
+
+### Exemplos
+
+```r
+arquivoAgent <- PublishPointblankAgent(
+  featureGenerationTreino, featureGenerationPredicao,
+  featureStoreTreino, featureStorePredicao, modelRunConfig
+)
+```
+
+### Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](#fn-BuildArtifactMetadata)
+- [GenerateUUIDv7](#fn-GenerateUUIDv7)
+- [InsertModelArtifact](#fn-InsertModelArtifact)
+- [Publish_ML_FEATURE_GENERATION](#fn-Publish_ML_FEATURE_GENERATION)
+- [Publish_ML_FEATURE_LINEAGE](#fn-Publish_ML_FEATURE_LINEAGE)
+- [Publish_ML_FEATURE_STORE](#fn-Publish_ML_FEATURE_STORE)
+- [Publish_ML_MODEL_ARTIFACT_LOG](#fn-Publish_ML_MODEL_ARTIFACT_LOG)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+- [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
+- [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
+- [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
+
+### Ver também
+
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [Publish_ML_FEATURE_STORE](#fn-Publish_ML_FEATURE_STORE)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+
+### Referências
+
+Iannone, R. pointblank: Data Validation and Organization of Metadata for
+Local and Remote Tables. <https://rstudio.github.io/pointblank/>
+
+Pointblank. Introduction to the Data Quality Reporting Workflow (VALID-I).
+<https://rstudio.github.io/pointblank/articles/VALID-I.html>
+
+---
+
+*Gerado a partir de `PublishPointblankAgent.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+
+## PublishPointblankInformant {#fn-PublishPointblankInformant .unnumbered}
+
+*Publicar o Dicionário da Feature Store com o Pointblank*
+
+### Uso
+
+```r
+PublishPointblankInformant(
+  featureGenerationTreino,
+  featureGenerationPredicao,
+  featureStoreTreino,
+  featureStorePredicao,
+  modelRunConfig
+)
+```
+
+### Descrição
+
+
+Monta, com um informant do pointblank, o dicionário das colunas de
+`ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório em
+HTML (artefato `POINTBLANK_INFO`).
+
+### Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `featureGenerationTreino` | Identificador da geração de treino, devolvido por `Publish_ML_FEATURE_GENERATION()`. |
+| `featureGenerationPredicao` | Identificador da geração de predição, devolvido por `Publish_ML_FEATURE_GENERATION()`. |
+| `featureStoreTreino` | Resultado de `Publish_ML_FEATURE_STORE()` da geração de treino; garante que a feature store está em `im`. |
+| `featureStorePredicao` | Resultado de `Publish_ML_FEATURE_STORE()` da geração de predição. |
+| `modelRunConfig` | Lista de configuração da execução (`LoadPredictiveModelRunConfig()`). |
+
+### Detalhes
+
+Para cada coluna, o relatório traz a descrição, a lineage de origem, o tipo de dado, a
+obrigatoriedade e a regra de domínio, lidos de `Sources/feature_store_rules.yaml`
+(gerado do DDL e dos cabeçalhos roxygen das lineages). As seções gerais, com as normas
+de referência, a origem das regras e as observações, vêm de
+`Sources/pointblank_info.yaml`.
+
+O informant lê da tabela apenas as dimensões (número de linhas e de colunas), em
+`incorporate()`; nenhum valor de cliente é incluído no relatório.
+
+### Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+### Efeitos Colaterais
+
+- grava `POINTBLANK_INFO_<idModel>.html` em `modelRunConfig$paths$reportsPath`.
+
+### Retorno
+
+Caminho do arquivo HTML do relatório.
+
+### Exemplos
+
+```r
+arquivoInformant <- PublishPointblankInformant(
+  featureGenerationTreino, featureGenerationPredicao,
+  featureStoreTreino, featureStorePredicao, modelRunConfig
+)
+```
+
+### Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](#fn-BuildArtifactMetadata)
+- [GenerateUUIDv7](#fn-GenerateUUIDv7)
+- [InsertModelArtifact](#fn-InsertModelArtifact)
+- [Publish_ML_FEATURE_GENERATION](#fn-Publish_ML_FEATURE_GENERATION)
+- [Publish_ML_FEATURE_LINEAGE](#fn-Publish_ML_FEATURE_LINEAGE)
+- [Publish_ML_FEATURE_STORE](#fn-Publish_ML_FEATURE_STORE)
+- [Publish_ML_MODEL_ARTIFACT_LOG](#fn-Publish_ML_MODEL_ARTIFACT_LOG)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+- [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
+- [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
+- [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
+- [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
+
+### Ver também
+
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
+
+### Referências
+
+Iannone, R. pointblank: Data Validation and Organization of Metadata for
+Local and Remote Tables. <https://rstudio.github.io/pointblank/>
+
+Pointblank. Intro to Information Management.
+<https://rstudio.github.io/pointblank/articles/INFO-1.html>
+
+---
+
+*Gerado a partir de `PublishPointblankInformant.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_ARTIFACT {#fn-Publish_ML_MODEL_ARTIFACT .unnumbered}
 
@@ -10989,16 +11571,21 @@ Publish_ML_MODEL_ARTIFACT(
   hyperParams,
   fileModel,
   performanceMetrics,
-  selectFeaturesFilter
+  selectFeaturesFilter,
+  featureImportance,
+  vetiverModelCard,
+  pointblankAgent,
+  pointblankInformant
 )
 ```
 
 ### Descrição
 
 
-Grava em `im.ML_MODEL_ARTIFACT` os quatro artefatos do modelo produzidos no
+Grava em `im.ML_MODEL_ARTIFACT` os oito artefatos do modelo produzidos no
 pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de
-desempenho no holdout e o filtro da feature selection.
+desempenho no holdout, o filtro da feature selection, a importância das features, o
+model card e os dois relatórios do pointblank.
 
 ### Parâmetros
 
@@ -11009,6 +11596,10 @@ desempenho no holdout e o filtro da feature selection.
 | `fileModel` | Caminho do arquivo compactado do modelo, devolvido por `FitModel()`. |
 | `performanceMetrics` | Data frame com `METRIC` e `ESTIMATE`, devolvido por `EvaluateModel()`. |
 | `selectFeaturesFilter` | Lista devolvida por `SelectFeatures()`. |
+| `featureImportance` | Data frame devolvido por `EvaluateModelFeatureImportanceXGBoost()`. |
+| `vetiverModelCard` | Caminho do PDF devolvido por `PublishVetiverModelCard()`. |
+| `pointblankAgent` | Caminho do HTML devolvido por `PublishPointblankAgent()`. |
+| `pointblankInformant` | Caminho do HTML devolvido por `PublishPointblankInformant()`. |
 
 ### Detalhes
 
@@ -11021,11 +11612,15 @@ contrato no meta-contrato da Predictive Factory:
 | `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | bytes UTF-8 do modelo XGBoost em JSON, extraídos do `.zip`; a compressão fica com o SecureFile do Oracle | `CONTENT_RAW_COMPRESS` |
 | `EVALUATE_MODEL_PERFORMANCE_BINARY` | `performanceMetrics` | limiar e métricas com o método de `ML_LIBRARY_METHOD` | `CONTENT_JSON` |
 | `SELECT_FEATURES_FILTER` | `selectFeaturesFilter` | listas de features, filtros e SQL de projeção | `CONTENT_JSON` |
+| `EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST` | `featureImportance` | gain, cover e frequency de cada feature | `CONTENT_JSON` |
+| `VETIVER_MODEL_CARD` | `vetiverModelCard` | bytes do model card em PDF | `CONTENT_RAW` |
+| `POINTBLANK_VALID_I` | `pointblankAgent` | relatório de conformidade da feature store em HTML | `CONTENT_TEXT` |
+| `POINTBLANK_INFO` | `pointblankInformant` | dicionário da feature store em HTML | `CONTENT_TEXT` |
 
 O histórico do tuning é a fonte da view
 `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, lida por
 `TuneModelInitialGrid()` nas execuções seguintes do mesmo contexto. O filtro da
-feature selection é reaplicado na predição por `PrepareDataPredict()`.
+feature selection é reaplicado na predição por `PredictModelData()`.
 
 A gravação de cada instância é feita por `InsertModelArtifact()`, que monta os
 metadados de integridade, linhagem e proveniência.
@@ -11033,11 +11628,12 @@ metadados de integridade, linhagem e proveniência.
 ### Ciclo de Vida
 
 Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-`im`, filtro da feature selection com SQL de projeção), em estágio experimental.
+`im`, filtro da feature selection com SQL de projeção, importância das features, model
+card e relatórios do pointblank), em estágio experimental.
 
 ### Efeitos Colaterais
 
-- substitui quatro linhas em `im.ML_MODEL_ARTIFACT`.
+- substitui oito linhas em `im.ML_MODEL_ARTIFACT`.
 
 ### Retorno
 
@@ -11051,7 +11647,11 @@ Publish_ML_MODEL_ARTIFACT(
   hyperParams = hyperParams,
   fileModel = fileModel,
   performanceMetrics = performanceMetrics,
-  selectFeaturesFilter = selectFeaturesFilter
+  selectFeaturesFilter = selectFeaturesFilter,
+  featureImportance = featureImportance,
+  vetiverModelCard = vetiverModelCard,
+  pointblankAgent = pointblankAgent,
+  pointblankInformant = pointblankInformant
 )
 ```
 
@@ -11069,13 +11669,17 @@ Publish_ML_MODEL_ARTIFACT(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
 
 - [InsertModelArtifact](#fn-InsertModelArtifact)
 - [TuneModelInitialGrid](#fn-TuneModelInitialGrid)
-- [PrepareDataPredict](#fn-PrepareDataPredict)
+- [PredictModelData](#fn-PredictModelData)
 
 ### Referências
 
@@ -11089,7 +11693,7 @@ Machine Learning (ML).
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ReadZipEntryRaw {#fn-ReadZipEntryRaw .unnumbered}
 
@@ -11149,6 +11753,10 @@ bytesModelo <- ReadZipEntryRaw(fileModel)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 
 ### Ver também
 
@@ -11162,7 +11770,7 @@ XGBoost. Introduction to Model IO.
 
 ---
 
-*Gerado a partir de `ReadZipEntryRaw.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ReadZipEntryRaw.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## InsertModelArtifact {#fn-InsertModelArtifact .unnumbered}
 
@@ -11252,6 +11860,10 @@ InsertModelArtifact(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -11267,7 +11879,7 @@ NIST (2015). FIPS 180-4: Secure Hash Standard (SHS).
 
 ---
 
-*Gerado a partir de `InsertModelArtifact.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `InsertModelArtifact.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildArtifactMetadata {#fn-BuildArtifactMetadata .unnumbered}
 
@@ -11359,6 +11971,10 @@ BuildArtifactMetadata(
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -11379,7 +11995,7 @@ Ecma International (2024). ECMA-424: CycloneDX Bill of Materials Specification.
 
 ---
 
-*Gerado a partir de `BuildArtifactMetadata.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildArtifactMetadata.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateUUIDv7 {#fn-GenerateUUIDv7 .unnumbered}
 
@@ -11444,6 +12060,10 @@ GenerateUUIDv7()
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -11458,7 +12078,7 @@ IDentifiers (UUIDs). IETF.
 
 ---
 
-*Gerado a partir de `GenerateUUIDv7.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateUUIDv7.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_PREDICTION {#fn-Publish_ML_MODEL_PREDICTION .unnumbered}
 
@@ -11543,6 +12163,10 @@ Publish_ML_MODEL_PREDICTION(
 - [Publish_ML_MODEL_ARTIFACT](#fn-Publish_ML_MODEL_ARTIFACT)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -11558,7 +12182,7 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_PREDICTION.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_PREDICTION.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_ARTIFACT_LOG {#fn-Publish_ML_MODEL_ARTIFACT_LOG .unnumbered}
 
@@ -11634,6 +12258,10 @@ Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
 - [Publish_ML_MODEL_PREDICTION](#fn-Publish_ML_MODEL_PREDICTION)
 - [Publish_ML_MODEL_REGISTRY](#fn-Publish_ML_MODEL_REGISTRY)
 - [Publish_ML_MODEL_TARGET](#fn-Publish_ML_MODEL_TARGET)
+- [PublishPointblankAgent](#fn-PublishPointblankAgent)
+- [PublishPointblankInformant](#fn-PublishPointblankInformant)
+- [PublishVetiverModel](#fn-PublishVetiverModel)
+- [PublishVetiverModelCard](#fn-PublishVetiverModelCard)
 - [ReadZipEntryRaw](#fn-ReadZipEntryRaw)
 
 ### Ver também
@@ -11654,7 +12282,7 @@ autometric: Background Resource Logging. R package.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## RenderRoxygenToQuarto {#fn-RenderRoxygenToQuarto .unnumbered}
 
@@ -11866,7 +12494,7 @@ Henry, L., & Wickham, H. lifecycle: Lifecycle stages.
 
 ---
 
-*Gerado a partir de `RenderRoxygenToQuarto.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RenderRoxygenToQuarto.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Generate_TARGET (desercao) {#fn-desercao-Generate_TARGET .unnumbered}
 
@@ -11964,7 +12592,7 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Generate_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Generate_TARGET (of_inflow) {#fn-of_inflow-Generate_TARGET .unnumbered}
 
@@ -12064,7 +12692,7 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Generate_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW (of_inflow) {#fn-of_inflow-Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW .unnumbered}
 
@@ -12135,7 +12763,7 @@ Banco Central do Brasil. Open Finance Brasil.
 
 ---
 
-*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Generate_TARGET (of_outflow) {#fn-of_outflow-Generate_TARGET .unnumbered}
 
@@ -12235,7 +12863,7 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Generate_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW (of_outflow) {#fn-of_outflow-Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW .unnumbered}
 
@@ -12306,4 +12934,4 @@ Banco Central do Brasil. Open Finance Brasil.
 
 ---
 
-*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

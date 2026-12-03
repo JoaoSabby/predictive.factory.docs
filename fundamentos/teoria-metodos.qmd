@@ -172,7 +172,7 @@ Antes do treino, os dados são deixados em formato numérico e completo:
   [@kuhn2019]. As categorias são fixadas na feature selection, sobre a porção de treino,
   e aplicadas por uma projeção SQL guardada no artefato `SELECT_FEATURES_FILTER`.
 
-Na predição, a mesma imputação e a mesma projeção são reaplicadas (`PrepareDataPredict()`):
+Na predição, a mesma imputação e a mesma projeção são reaplicadas (`PredictModelData()`):
 uma categoria do treino ausente na predição vira coluna de zeros e uma categoria nova é
 descartada. Assim, o modelo sempre recebe exatamente as colunas com que foi treinado.
 
@@ -288,7 +288,7 @@ quando a proporção de eventos diminui.
 
 {{< include /_interativos/pr-auc.qmd >}}
 
-Com o limiar de 0,5 (opção `predy_positive_class_threshold`), `EstimateBinaryPerformance()`
+Com o limiar de 0,5 (opção `predy_positive_class_threshold`), `EvaluateModelBinary()`
 calcula também accuracy, sensitivity (recall), specificity e as demais métricas da matriz
 de confusão. A separação entre as distribuições de probabilidade das duas classes mostra,
 de forma visual, a capacidade de discriminação do modelo.

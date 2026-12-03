@@ -1,7 +1,7 @@
 #' @title Construir a Matriz XGBoost a partir da Matriz do Modelo
 #'
 #' @usage
-#' BuildXGBoostDMatrix(
+#' BuildDMatrixXGBoost(
 #'   modelMatrix,
 #'   balancear = FALSE,
 #'   pesoPositivo = 10L,
@@ -57,13 +57,13 @@
 #'
 #' @examples
 #' \dontrun{
-#' dTrain <- BuildXGBoostDMatrix(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = 'TRAIN'"), balancear = TRUE)
+#' dTrain <- BuildDMatrixXGBoost(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = 'TRAIN'"), balancear = TRUE)
 #' }
 #'
 #' @importFrom xgboost xgb.DMatrix
 #'
 #' @export
-BuildXGBoostDMatrix <- function(
+BuildDMatrixXGBoost <- function(
     modelMatrix,
     balancear = FALSE,
     pesoPositivo = 10L,

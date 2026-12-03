@@ -985,8 +985,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1015,8 +1015,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1081,8 +1081,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1105,14 +1105,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1149,6 +1155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1297,7 +1327,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">02/12/2026</p>
+      <p class="date-modified">03/12/2026</p>
     </div>
   </div>
     
@@ -1319,7 +1349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
-<p>A base de predição é preparada por <code>PrepareDataPredict()</code>, que aplica a mesma imputação de <code>PreprocessFeatures()</code> e a mesma projeção SQL guardada no artefato <code>SELECT_FEATURES_FILTER</code>. Assim, as colunas e categorias vistas pelo modelo na predição são exatamente as do treino; categorias inexistentes no treino resultam em zero em todas as colunas one-hot da feature.</p>
+<p>A base de predição é preparada por <code>PredictModelData()</code>, que aplica a mesma imputação de <code>PreprocessFeatures()</code> e a mesma projeção SQL guardada no artefato <code>SELECT_FEATURES_FILTER</code>. Assim, as colunas e categorias vistas pelo modelo na predição são exatamente as do treino; categorias inexistentes no treino resultam em zero em todas as colunas one-hot da feature.</p>
 </section>
 <section id="nodes-do-pipeline" class="level2">
 <h2 class="anchored" data-anchor-id="nodes-do-pipeline">Nodes do Pipeline</h2>
@@ -1339,7 +1369,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>predictionData</code></td>
-<td><code>PrepareDataPredict()</code></td>
+<td><code>PredictModelData()</code></td>
 <td><code>featureStorePredicao</code>, <code>featureGenerationPredicao</code>, <code>selectFeaturesFilter</code></td>
 </tr>
 <tr class="even">
@@ -1352,7 +1382,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="ciclo-de-vida" class="level2">
 <h2 class="anchored" data-anchor-id="ciclo-de-vida">Ciclo de Vida</h2>
-<p>Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (<code>PrepareDataPredict()</code> com o filtro de features), em estágio experimental.</p>
+<p>Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (<code>PredictModelData()</code> com o filtro de features), em estágio experimental.</p>
 </section>
 <section id="efeitos-colaterais" class="level2">
 <h2 class="anchored" data-anchor-id="efeitos-colaterais">Efeitos Colaterais</h2>
@@ -1385,7 +1415,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="ver-também" class="level2">
 <h2 class="anchored" data-anchor-id="ver-também">Ver também</h2>
 <ul>
-<li><a href="../../referencia/funcoes/PrepareDataPredict.html">PrepareDataPredict</a></li>
+<li><a href="../../referencia/funcoes/PredictModelData.html">PredictModelData</a></li>
 <li><a href="../../referencia/funcoes/PredictModel.html">PredictModel</a></li>
 <li><a href="../../referencia/funcoes/SelectFeatures.html">SelectFeatures</a></li>
 </ul>

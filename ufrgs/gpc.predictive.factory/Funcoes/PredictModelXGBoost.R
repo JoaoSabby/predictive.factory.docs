@@ -52,7 +52,7 @@
 #' @family Avaliação do Modelo
 #'
 #' @seealso \code{\link{PredictModel}}, \code{\link{EvaluateModel}},
-#'   \code{\link{TuneModelEvaluateXGBoost}}, \code{\link{EstimateBinaryPerformance}}
+#'   \code{\link{TuneModelEvaluateXGBoost}}, \code{\link{EvaluateModelBinary}}
 #'
 #' @references
 #' Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings

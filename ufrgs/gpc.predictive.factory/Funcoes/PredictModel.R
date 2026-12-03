@@ -28,7 +28,7 @@
 #' `im.PREDICTION_DATA` por Arrow), em estágio experimental.
 #'
 #' @param fileModel Caminho do arquivo do modelo, devolvido por `FitModel()`.
-#' @param predictionData Nome da tabela em `im` devolvido por `PrepareDataPredict()`.
+#' @param predictionData Nome da tabela em `im` devolvido por `PredictModelData()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
 #'
 #' @returns Data frame com `SEQUENCIA_CLIENTE`, `TARGET_PRED` (fator com níveis `"Sim"` e
@@ -36,7 +36,7 @@
 #'
 #' @family Predição
 #'
-#' @seealso \code{\link{PrepareDataPredict}}, \code{\link{LoadModelXGBoost}},
+#' @seealso \code{\link{PredictModelData}}, \code{\link{LoadModelXGBoost}},
 #'   \code{\link{Publish_ML_MODEL_PREDICTION}}
 #'
 #' @references
@@ -68,7 +68,7 @@ PredictModel <- function(fileModel, predictionData, selectFeaturesFilter){
   ## Predicao
   # Classe e probabilidade por cliente
   predictingResults <- PredictModelXGBoost(
-    data = BuildXGBoostDMatrix(modelMatrix = matriz, balancear = FALSE),
+    data = BuildDMatrixXGBoost(modelMatrix = matriz, balancear = FALSE),
     model = fittedModel,
     positive = "Sim",
     negative = "Nao",

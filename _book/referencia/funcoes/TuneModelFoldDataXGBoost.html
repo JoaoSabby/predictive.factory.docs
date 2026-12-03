@@ -8,7 +8,7 @@
 
 <meta name="description" content="Technical Guide da Predictive Factory: fundamentos, arquitetura, features, modeling e referência das funções.">
 
-<title>EstimateBinaryPerformance – Predictive Factory</title>
+<title>TuneModelFoldDataXGBoost – Predictive Factory</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -66,8 +66,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../referencia/funcoes/PrepareDataPredict.html" rel="next">
-<link href="../../referencia/funcoes/PredictModelXGBoost.html" rel="prev">
+<link href="../../referencia/funcoes/BalanceClass.html" rel="next">
+<link href="../../referencia/funcoes/TuneModelResampleFoldsXGBoost.html" rel="prev">
 <link href="../../images/favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -470,7 +470,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../referencia/index.html">Referência das funções</a></li><li class="breadcrumb-item"><a href="../../referencia/funcoes/EstimateBinaryPerformance.html">EstimateBinaryPerformance</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../referencia/index.html">Referência das funções</a></li><li class="breadcrumb-item"><a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html">TuneModelFoldDataXGBoost</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -985,8 +985,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1015,8 +1015,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1081,8 +1081,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1105,14 +1105,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1149,6 +1155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1269,6 +1299,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#parâmetros" id="toc-parâmetros" class="nav-link" data-scroll-target="#parâmetros">Parâmetros</a></li>
   <li><a href="#detalhes" id="toc-detalhes" class="nav-link" data-scroll-target="#detalhes">Detalhes</a></li>
   <li><a href="#ciclo-de-vida" id="toc-ciclo-de-vida" class="nav-link" data-scroll-target="#ciclo-de-vida">Ciclo de Vida</a></li>
+  <li><a href="#efeitos-colaterais" id="toc-efeitos-colaterais" class="nav-link" data-scroll-target="#efeitos-colaterais">Efeitos Colaterais</a></li>
   <li><a href="#retorno" id="toc-retorno" class="nav-link" data-scroll-target="#retorno">Retorno</a></li>
   <li><a href="#exemplos" id="toc-exemplos" class="nav-link" data-scroll-target="#exemplos">Exemplos</a></li>
   <li><a href="#família" id="toc-família" class="nav-link" data-scroll-target="#família">Família</a></li>
@@ -1281,10 +1312,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../referencia/index.html">Referência das funções</a></li><li class="breadcrumb-item"><a href="../../referencia/funcoes/EstimateBinaryPerformance.html">EstimateBinaryPerformance</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../referencia/index.html">Referência das funções</a></li><li class="breadcrumb-item"><a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html">TuneModelFoldDataXGBoost</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">EstimateBinaryPerformance</h1>
-<p class="subtitle lead">Estimar o Desempenho de um Modelo Preditivo Binário</p>
+<h1 class="title">TuneModelFoldDataXGBoost</h1>
+<p class="subtitle lead">Preparar as Matrizes XGBoost de um Fold do Tuning</p>
 </div>
 
 
@@ -1296,7 +1327,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">02/12/2026</p>
+      <p class="date-modified">03/12/2026</p>
     </div>
   </div>
     
@@ -1309,21 +1340,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="uso" class="level2">
 <h2 class="anchored" data-anchor-id="uso">Uso</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">EstimateBinaryPerformance</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  data,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  truth,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  ...,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  estimate,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimator =</span> <span class="cn">NULL</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">na_rm =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">event_level =</span> <span class="fu">yardstick_event_level</span>(),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">case_weights =</span> <span class="cn">NULL</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TuneModelFoldDataXGBoost</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  fold,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  splitSet,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  selectFeaturesFilter,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  dirDMatrix,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  nThreads</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="descrição" class="level2">
 <h2 class="anchored" data-anchor-id="descrição">Descrição</h2>
 <p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="figures/lifecycle-experimental.svg" class="img-fluid" alt="Ciclo de vida: Experimental"></a></p>
-<p>Conjunto padronizado de métricas de classificação binária, criado por <code>yardstick::metric_set()</code>. Combina métricas baseadas em probabilidade e métricas dependentes do ponto de corte.</p>
+<p>Lê de <code>im.SPLIT_SET</code> as três porções de um fold da validação cruzada, aplica a projeção do filtro de features, balanceia a porção de ajuste e grava as três matrizes <code>xgb.DMatrix</code> em arquivos binários.</p>
 </section>
 <section id="parâmetros" class="level2">
 <h2 class="anchored" data-anchor-id="parâmetros">Parâmetros</h2>
@@ -1340,138 +1368,115 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>data</code></td>
-<td>Data frame com as colunas de valor real, classe predita e probabilidade.</td>
+<td><code>fold</code></td>
+<td>Inteiro com o número do fold.</td>
 </tr>
 <tr class="even">
-<td><code>truth</code></td>
-<td>Coluna do valor real (fator com dois níveis).</td>
+<td><code>splitSet</code></td>
+<td>Nome da tabela em <code>im</code> devolvido por <code>ResampleDataModel()</code>.</td>
 </tr>
 <tr class="odd">
-<td><code>...</code></td>
-<td>Coluna da probabilidade da classe positiva, usada por <code>pr_auc</code> e <code>roc_auc</code>.</td>
+<td><code>selectFeaturesFilter</code></td>
+<td>Lista devolvida por <code>SelectFeatures()</code>.</td>
 </tr>
 <tr class="even">
-<td><code>estimate</code></td>
-<td>Coluna da classe predita (fator com os mesmos níveis de <code>truth</code>).</td>
+<td><code>dirDMatrix</code></td>
+<td>Pasta dos arquivos das matrizes.</td>
 </tr>
 <tr class="odd">
-<td><code>estimator</code></td>
-<td>Tipo de estimador; <code>NULL</code> usa o padrão binário.</td>
-</tr>
-<tr class="even">
-<td><code>na_rm</code></td>
-<td>Lógico: remove valores ausentes antes do cálculo (padrão: <code>TRUE</code>).</td>
-</tr>
-<tr class="odd">
-<td><code>event_level</code></td>
-<td><code>"first"</code> ou <code>"second"</code>: nível de <code>truth</code> tratado como evento.</td>
-</tr>
-<tr class="even">
-<td><code>case_weights</code></td>
-<td>Coluna opcional de pesos por observação.</td>
+<td><code>nThreads</code></td>
+<td>Inteiro com o número de threads.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
-<p><code>EstimateBinaryPerformance</code> não é uma função escrita no projeto: é o objeto retornado por <code>yardstick::metric_set()</code>, avaliado na carga do arquivo. As métricas são:</p>
+<p>Para o fold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 21%">
-<col style="width: 20%">
-<col style="width: 57%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Métrica</th>
-<th>Tipo</th>
-<th>Definição</th>
+<th>Porção</th>
+<th>Condição em <code>im.SPLIT_SET</code></th>
+<th>Tratamento</th>
+<th>Arquivo</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>pr_auc</code></td>
-<td>probabilidade</td>
-<td>Área sob a curva precisão-recall</td>
+<td>ajuste</td>
+<td><code>SPLIT_ROLE = 'TRAIN' AND FOLD_ID &lt;&gt; j</code></td>
+<td><code>BalanceClass()</code> e pesos</td>
+<td><code>xgb_dmatrix_fold_j_train.data</code></td>
 </tr>
 <tr class="even">
-<td><code>roc_auc</code></td>
-<td>probabilidade</td>
-<td>Área sob a curva ROC</td>
+<td>early stopping</td>
+<td><code>SPLIT_ROLE = 'VALID' AND FOLD_ID &lt;&gt; j</code></td>
+<td>nenhum</td>
+<td><code>xgb_dmatrix_fold_j_valid.data</code></td>
 </tr>
 <tr class="odd">
-<td><code>sens</code></td>
-<td>classe</td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">TP / (TP + FN)</annotation></semantics></math> |</td>
-</tr>
-<tr class="even">
-<td><code>spec</code></td>
-<td>classe</td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>N</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>N</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">TN / (TN + FP)</annotation></semantics></math> |</td>
-</tr>
-<tr class="odd">
-<td><code>recall</code></td>
-<td>classe</td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">TP / (TP + FN)</annotation></semantics></math>, igual à sensibilidade |</td>
-</tr>
-<tr class="even">
-<td><code>accuracy</code></td>
-<td>classe</td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">(TP + TN) / N</annotation></semantics></math> |</td>
-</tr>
-<tr class="odd">
-<td><code>bal_accuracy</code></td>
-<td>classe</td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mo>+</mo><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(sens + spec) / 2</annotation></semantics></math> |</td>
+<td>avaliação</td>
+<td><code>SPLIT_ROLE &lt;&gt; 'TEST' AND FOLD_ID = j</code></td>
+<td>nenhum</td>
+<td><code>xgb_dmatrix_fold_j_test.data</code></td>
 </tr>
 </tbody>
 </table>
-<p><code>yardstick::precision</code> está desativada por comentário. Em bases desbalanceadas, a <code>pr_auc</code> é mais informativa que a <code>roc_auc</code>, pois depende diretamente da precisão na classe positiva.</p>
+<p>As matrizes são gravadas uma vez, antes da Bayesian optimization, e relidas a cada avaliação de candidato por <code>TuneModelEvaluateXGBoostFold()</code>, o que evita repetir a leitura e o balanceamento.</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
 <h2 class="anchored" data-anchor-id="ciclo-de-vida">Ciclo de Vida</h2>
-<p>Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.</p>
+<p>Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do fold em SQL a partir de <code>FOLD_ID</code>), em estágio experimental.</p>
+</section>
+<section id="efeitos-colaterais" class="level2">
+<h2 class="anchored" data-anchor-id="efeitos-colaterais">Efeitos Colaterais</h2>
+<ul>
+<li>grava três arquivos binários em <code>dirDMatrix</code>.</li>
+</ul>
 </section>
 <section id="retorno" class="level2">
 <h2 class="anchored" data-anchor-id="retorno">Retorno</h2>
-<p>Tibble com as colunas <code>.metric</code>, <code>.estimator</code> e <code>.estimate</code>, uma linha por métrica.</p>
+<p>Lista com os caminhos <code>Train</code>, <code>Valid</code> e <code>Test</code>.</p>
 </section>
 <section id="exemplos" class="level2">
 <h2 class="anchored" data-anchor-id="exemplos">Exemplos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">EstimateBinaryPerformance</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> performanceData,</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">truth =</span> TARGET_REAL,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimate =</span> TARGET_PRED,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  TARGET_PROB,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">event_level =</span> <span class="st">"first"</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TuneModelFoldDataXGBoost</span>(<span class="dv">1</span>L, <span class="st">"SPLIT_SET"</span>, selectFeaturesFilter, <span class="fu">tempdir</span>(), <span class="dv">4</span>L)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="família" class="level2">
 <h2 class="anchored" data-anchor-id="família">Família</h2>
-<p><strong>Avaliação do Modelo</strong></p>
+<p><strong>Hyperparameter Tuning</strong></p>
 <ul>
-<li><a href="../../referencia/funcoes/PredictModelXGBoost.html">PredictModelXGBoost</a></li>
+<li><a href="../../referencia/funcoes/ConvertTuneHistoryXGBoost.html">ConvertTuneHistoryXGBoost</a></li>
+<li><a href="../../referencia/funcoes/TuneModel.html">TuneModel</a></li>
+<li><a href="../../referencia/funcoes/TuneModelBoundsXGBoost.html">TuneModelBoundsXGBoost</a></li>
+<li><a href="../../referencia/funcoes/TuneModelEvaluateFoldsAdapter.html">TuneModelEvaluateFoldsAdapter</a></li>
+<li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoost.html">TuneModelEvaluateXGBoost</a></li>
+<li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoostFold.html">TuneModelEvaluateXGBoostFold</a></li>
+<li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoostFolds.html">TuneModelEvaluateXGBoostFolds</a></li>
+<li><a href="../../referencia/funcoes/TuneModelInitialGrid.html">TuneModelInitialGrid</a></li>
+<li><a href="../../referencia/funcoes/TuneModelResampleFoldsXGBoost.html">TuneModelResampleFoldsXGBoost</a></li>
 </ul>
 </section>
 <section id="ver-também" class="level2">
 <h2 class="anchored" data-anchor-id="ver-também">Ver também</h2>
 <ul>
-<li><a href="../../referencia/funcoes/EvaluateModel.html">EvaluateModel</a></li>
-<li><code>yardstick::metric_set</code></li>
-<li><code>yardstick::pr_auc</code></li>
-<li><code>yardstick::roc_auc</code></li>
+<li><a href="../../referencia/funcoes/TuneModelResampleFoldsXGBoost.html">TuneModelResampleFoldsXGBoost</a></li>
+<li><a href="../../referencia/funcoes/FetchModelMatrix.html">FetchModelMatrix</a></li>
+<li><a href="../../referencia/funcoes/BuildDMatrixXGBoost.html">BuildDMatrixXGBoost</a></li>
 </ul>
 </section>
 <section id="referências" class="level2">
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
-<p>Davis, J., &amp; Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. <a href="https://doi.org/10.1145/1143844.1143874" class="uri">https://doi.org/10.1145/1143844.1143874</a></p>
-<p>Fawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874. <a href="https://doi.org/10.1016/j.patrec.2005.10.010" class="uri">https://doi.org/10.1016/j.patrec.2005.10.010</a></p>
-<p>Saito, T., &amp; Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3), e0118432. <a href="https://doi.org/10.1371/journal.pone.0118432" class="uri">https://doi.org/10.1371/journal.pone.0118432</a></p>
-<p>yardstick: Tidy Characterizations of Model Performance. <a href="https://yardstick.tidymodels.org/" class="uri">https://yardstick.tidymodels.org/</a></p>
+<p>XGBoost. DMatrix binary format. <a href="https://xgboost.readthedocs.io/en/stable/R-package/index.html" class="uri">https://xgboost.readthedocs.io/en/stable/R-package/index.html</a></p>
 <hr>
-<p><em>Gerado a partir de <code>EstimateBinaryPerformance.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>TuneModelFoldDataXGBoost.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>
@@ -1897,13 +1902,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../referencia/funcoes/PredictModelXGBoost.html" class="pagination-link" aria-label="PredictModelXGBoost">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">PredictModelXGBoost</span>
+      <a href="../../referencia/funcoes/TuneModelResampleFoldsXGBoost.html" class="pagination-link" aria-label="TuneModelResampleFoldsXGBoost">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">TuneModelResampleFoldsXGBoost</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../referencia/funcoes/PrepareDataPredict.html" class="pagination-link" aria-label="PrepareDataPredict">
-        <span class="nav-page-text">PrepareDataPredict</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../referencia/funcoes/BalanceClass.html" class="pagination-link" aria-label="BalanceClass">
+        <span class="nav-page-text">BalanceClass</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

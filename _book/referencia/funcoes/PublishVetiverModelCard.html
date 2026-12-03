@@ -8,7 +8,7 @@
 
 <meta name="description" content="Technical Guide da Predictive Factory: fundamentos, arquitetura, features, modeling e referência das funções.">
 
-<title>PrepareTuneModelFoldXGBoost – Predictive Factory</title>
+<title>PublishVetiverModelCard – Predictive Factory</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -66,8 +66,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../referencia/funcoes/BalanceClass.html" rel="next">
-<link href="../../referencia/funcoes/TuneModelResampleFoldsXGBoost.html" rel="prev">
+<link href="../../referencia/funcoes/PublishPointblankAgent.html" rel="next">
+<link href="../../referencia/funcoes/PublishVetiverModel.html" rel="prev">
 <link href="../../images/favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -470,7 +470,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../referencia/index.html">Referência das funções</a></li><li class="breadcrumb-item"><a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html">PrepareTuneModelFoldXGBoost</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../referencia/index.html">Referência das funções</a></li><li class="breadcrumb-item"><a href="../../referencia/funcoes/PublishVetiverModelCard.html">PublishVetiverModelCard</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
@@ -985,8 +985,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1015,8 +1015,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1081,8 +1081,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1105,14 +1105,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1149,6 +1155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1282,10 +1312,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../referencia/index.html">Referência das funções</a></li><li class="breadcrumb-item"><a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html">PrepareTuneModelFoldXGBoost</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../referencia/index.html">Referência das funções</a></li><li class="breadcrumb-item"><a href="../../referencia/funcoes/PublishVetiverModelCard.html">PublishVetiverModelCard</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">PrepareTuneModelFoldXGBoost</h1>
-<p class="subtitle lead">Preparar as Matrizes XGBoost de um Fold do Tuning</p>
+<h1 class="title">PublishVetiverModelCard</h1>
+<p class="subtitle lead">Publicar o Model Card do Modelo em PDF</p>
 </div>
 
 
@@ -1297,7 +1327,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">02/12/2026</p>
+      <p class="date-modified">03/12/2026</p>
     </div>
   </div>
     
@@ -1310,18 +1340,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="uso" class="level2">
 <h2 class="anchored" data-anchor-id="uso">Uso</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">PrepareTuneModelFoldXGBoost</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  fold,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  splitSet,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  selectFeaturesFilter,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  dirDMatrix,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  nThreads</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">PublishVetiverModelCard</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  vetiverModel,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  performanceMetrics,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  featureImportance,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  splitSet,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  modelRunConfig</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="descrição" class="level2">
 <h2 class="anchored" data-anchor-id="descrição">Descrição</h2>
 <p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="figures/lifecycle-experimental.svg" class="img-fluid" alt="Ciclo de vida: Experimental"></a></p>
-<p>Lê de <code>im.SPLIT_SET</code> as três porções de um fold da validação cruzada, aplica a projeção do filtro de features, balanceia a porção de ajuste e grava as três matrizes <code>xgb.DMatrix</code> em arquivos binários.</p>
+<p>Gera o model card do modelo em PDF, nas seções propostas por Mitchell et al.&nbsp;(2019), a partir do objeto vetiver, das métricas do holdout, da importância das features e do texto da learning task, e devolve o caminho do arquivo (artefato <code>VETIVER_MODEL_CARD</code>).</p>
 </section>
 <section id="parâmetros" class="level2">
 <h2 class="anchored" data-anchor-id="parâmetros">Parâmetros</h2>
@@ -1338,115 +1368,182 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>fold</code></td>
-<td>Inteiro com o número do fold.</td>
+<td><code>vetiverModel</code></td>
+<td>Lista devolvida por <code>PublishVetiverModel()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>performanceMetrics</code></td>
+<td>Data frame com <code>METRIC</code> e <code>ESTIMATE</code>, devolvido por <code>EvaluateModel()</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>featureImportance</code></td>
+<td>Data frame devolvido por <code>EvaluateModelFeatureImportanceXGBoost()</code>.</td>
 </tr>
 <tr class="even">
 <td><code>splitSet</code></td>
 <td>Nome da tabela em <code>im</code> devolvido por <code>ResampleDataModel()</code>.</td>
 </tr>
 <tr class="odd">
-<td><code>selectFeaturesFilter</code></td>
-<td>Lista devolvida por <code>SelectFeatures()</code>.</td>
-</tr>
-<tr class="even">
-<td><code>dirDMatrix</code></td>
-<td>Pasta dos arquivos das matrizes.</td>
-</tr>
-<tr class="odd">
-<td><code>nThreads</code></td>
-<td>Inteiro com o número de threads.</td>
+<td><code>modelRunConfig</code></td>
+<td>Lista de configuração da execução (<code>LoadPredictiveModelRunConfig()</code>).</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
-<p>Para o fold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>:</p>
+<p>O model card documenta o que o modelo é, para que serve, como foi avaliado e quais são os seus limites. As seções seguem Mitchell et al.&nbsp;(2019), adotadas pelo template de model card do vetiver:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Porção</th>
-<th>Condição em <code>im.SPLIT_SET</code></th>
-<th>Tratamento</th>
-<th>Arquivo</th>
+<th>Seção</th>
+<th>Origem do conteúdo</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>ajuste</td>
-<td><code>SPLIT_ROLE = 'TRAIN' AND FOLD_ID &lt;&gt; j</code></td>
-<td><code>BalanceClass()</code> e pesos</td>
-<td><code>xgb_dmatrix_fold_j_train.data</code></td>
+<td>Detalhes do modelo</td>
+<td>objeto vetiver e configuração da execução</td>
 </tr>
 <tr class="even">
-<td>early stopping</td>
-<td><code>SPLIT_ROLE = 'VALID' AND FOLD_ID &lt;&gt; j</code></td>
-<td>nenhum</td>
-<td><code>xgb_dmatrix_fold_j_valid.data</code></td>
+<td>Uso pretendido</td>
+<td><code>model_card.yaml</code> da learning task</td>
 </tr>
 <tr class="odd">
-<td>avaliação</td>
-<td><code>SPLIT_ROLE &lt;&gt; 'TEST' AND FOLD_ID = j</code></td>
-<td>nenhum</td>
-<td><code>xgb_dmatrix_fold_j_test.data</code></td>
+<td>Fatores relevantes</td>
+<td><code>model_card.yaml</code> da learning task</td>
+</tr>
+<tr class="even">
+<td>Métricas</td>
+<td>holdout (<code>EvaluateModel()</code>), com frases-modelo do <code>model_card.yaml</code></td>
+</tr>
+<tr class="odd">
+<td>Dados de treino e de avaliação</td>
+<td><code>im.SPLIT_SET</code> e <code>model_card.yaml</code></td>
+</tr>
+<tr class="even">
+<td>Análises quantitativas</td>
+<td>importância das features e frases-modelo</td>
+</tr>
+<tr class="odd">
+<td>Considerações éticas</td>
+<td><code>model_card.yaml</code> da learning task</td>
+</tr>
+<tr class="even">
+<td>Ressalvas e recomendações</td>
+<td><code>model_card.yaml</code> da learning task</td>
 </tr>
 </tbody>
 </table>
-<p>As matrizes são gravadas uma vez, antes da Bayesian optimization, e relidas a cada avaliação de candidato por <code>TuneModelEvaluateXGBoostFold()</code>, o que evita repetir a leitura e o balanceamento.</p>
+<p>O texto de cada learning task fica em <code>model_card.yaml</code>, na pasta do projeto da learning task, e é escrito uma única vez. Os textos aceitam marcadores entre chaves, preenchidos com os valores da execução por <code>glue::glue_data()</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Marcador</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>{pr_auc}</code>, <code>{roc_auc}</code>, <code>{sensitivity}</code>, <code>{specificity}</code>, <code>{accuracy}</code></td>
+<td>métricas no holdout</td>
+</tr>
+<tr class="even">
+<td><code>{threshold}</code></td>
+<td>limiar da classe positiva</td>
+</tr>
+<tr class="odd">
+<td><code>{prevalence_train}</code>, <code>{prevalence_test}</code></td>
+<td>proporção de eventos no treino e no holdout</td>
+</tr>
+<tr class="even">
+<td><code>{pr_auc_lift}</code></td>
+<td>razão entre a PR-AUC e a PR-AUC de um classificador aleatório</td>
+</tr>
+<tr class="odd">
+<td><code>{n_train}</code>, <code>{n_test}</code></td>
+<td>clientes no treino e no holdout</td>
+</tr>
+<tr class="even">
+<td><code>{n_features}</code>, <code>{top_features}</code></td>
+<td>features usadas e as cinco de maior gain</td>
+</tr>
+<tr class="odd">
+<td><code>{target}</code>, <code>{data_referencia}</code>, <code>{prediction_horizon}</code></td>
+<td>definição do modelo</td>
+</tr>
+<tr class="even">
+<td><code>{summary_window}</code>, <code>{landmark_window}</code></td>
+<td>janelas temporais</td>
+</tr>
+</tbody>
+</table>
+<p>A PR-AUC de um classificador aleatório é igual à prevalência do evento; a razão <code>{pr_auc_lift}</code> mede, de forma objetiva, quanto o modelo supera o acaso. O PDF é renderizado do template <code>Sources/model_card_template.Rmd</code> com o <code>rmarkdown</code> e o XeLaTeX.</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
 <h2 class="anchored" data-anchor-id="ciclo-de-vida">Ciclo de Vida</h2>
-<p>Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do fold em SQL a partir de <code>FOLD_ID</code>), em estágio experimental.</p>
+<p>Função introduzida na versão 0.2.0 do projeto, em estágio experimental.</p>
 </section>
 <section id="efeitos-colaterais" class="level2">
 <h2 class="anchored" data-anchor-id="efeitos-colaterais">Efeitos Colaterais</h2>
 <ul>
-<li>grava três arquivos binários em <code>dirDMatrix</code>.</li>
+<li>grava <code>VETIVER_MODEL_CARD_&lt;idModel&gt;.pdf</code> em <code>modelRunConfig$paths$reportsPath</code>.</li>
 </ul>
 </section>
 <section id="retorno" class="level2">
 <h2 class="anchored" data-anchor-id="retorno">Retorno</h2>
-<p>Lista com os caminhos <code>Train</code>, <code>Valid</code> e <code>Test</code>.</p>
+<p>Caminho do arquivo PDF do model card.</p>
 </section>
 <section id="exemplos" class="level2">
 <h2 class="anchored" data-anchor-id="exemplos">Exemplos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">PrepareTuneModelFoldXGBoost</span>(<span class="dv">1</span>L, <span class="st">"SPLIT_SET"</span>, selectFeaturesFilter, <span class="fu">tempdir</span>(), <span class="dv">4</span>L)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>arquivoCard <span class="ot">&lt;-</span> <span class="fu">PublishVetiverModelCard</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  vetiverModel, performanceMetrics, featureImportance, splitSet, modelRunConfig</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="família" class="level2">
 <h2 class="anchored" data-anchor-id="família">Família</h2>
-<p><strong>Hyperparameter Tuning</strong></p>
+<p><strong>Publicação do Modelo</strong></p>
 <ul>
-<li><a href="../../referencia/funcoes/ConvertTuneHistoryXGBoost.html">ConvertTuneHistoryXGBoost</a></li>
-<li><a href="../../referencia/funcoes/TuneModel.html">TuneModel</a></li>
-<li><a href="../../referencia/funcoes/TuneModelBoundsXGBoost.html">TuneModelBoundsXGBoost</a></li>
-<li><a href="../../referencia/funcoes/TuneModelEvaluateFoldsAdapter.html">TuneModelEvaluateFoldsAdapter</a></li>
-<li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoost.html">TuneModelEvaluateXGBoost</a></li>
-<li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoostFold.html">TuneModelEvaluateXGBoostFold</a></li>
-<li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoostFolds.html">TuneModelEvaluateXGBoostFolds</a></li>
-<li><a href="../../referencia/funcoes/TuneModelInitialGrid.html">TuneModelInitialGrid</a></li>
-<li><a href="../../referencia/funcoes/TuneModelResampleFoldsXGBoost.html">TuneModelResampleFoldsXGBoost</a></li>
+<li><a href="../../referencia/funcoes/BuildArtifactMetadata.html">BuildArtifactMetadata</a></li>
+<li><a href="../../referencia/funcoes/GenerateUUIDv7.html">GenerateUUIDv7</a></li>
+<li><a href="../../referencia/funcoes/InsertModelArtifact.html">InsertModelArtifact</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_FEATURE_GENERATION.html">Publish_ML_FEATURE_GENERATION</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html">Publish_ML_FEATURE_LINEAGE</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_FEATURE_STORE.html">Publish_ML_FEATURE_STORE</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html">Publish_ML_MODEL_ARTIFACT_LOG</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html">Publish_ML_MODEL_ARTIFACT</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_MODEL_PREDICTION.html">Publish_ML_MODEL_PREDICTION</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_MODEL_REGISTRY.html">Publish_ML_MODEL_REGISTRY</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html">Publish_ML_MODEL_TARGET</a></li>
+<li><a href="../../referencia/funcoes/PublishPointblankAgent.html">PublishPointblankAgent</a></li>
+<li><a href="../../referencia/funcoes/PublishPointblankInformant.html">PublishPointblankInformant</a></li>
+<li><a href="../../referencia/funcoes/PublishVetiverModel.html">PublishVetiverModel</a></li>
+<li><a href="../../referencia/funcoes/ReadZipEntryRaw.html">ReadZipEntryRaw</a></li>
 </ul>
 </section>
 <section id="ver-também" class="level2">
 <h2 class="anchored" data-anchor-id="ver-também">Ver também</h2>
 <ul>
-<li><a href="../../referencia/funcoes/TuneModelResampleFoldsXGBoost.html">TuneModelResampleFoldsXGBoost</a></li>
-<li><a href="../../referencia/funcoes/FetchModelMatrix.html">FetchModelMatrix</a></li>
-<li><a href="../../referencia/funcoes/BuildXGBoostDMatrix.html">BuildXGBoostDMatrix</a></li>
+<li><a href="../../referencia/funcoes/PublishVetiverModel.html">PublishVetiverModel</a></li>
+<li><a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html">EvaluateModelFeatureImportanceXGBoost</a></li>
+<li><a href="../../referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html">Publish_ML_MODEL_ARTIFACT</a></li>
 </ul>
 </section>
 <section id="referências" class="level2">
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
-<p>XGBoost. DMatrix binary format. <a href="https://xgboost.readthedocs.io/en/stable/R-package/index.html" class="uri">https://xgboost.readthedocs.io/en/stable/R-package/index.html</a></p>
+<p>Mitchell, M.; Wu, S.; Zaldivar, A.; Barnes, P.; Vasserman, L.; Hutchinson, B.; Spitzer, E.; Raji, I. D.; Gebru, T. (2019). Model Cards for Model Reporting. Proceedings of the Conference on Fairness, Accountability, and Transparency, 220-229. <a href="https://doi.org/10.1145/3287560.3287596" class="uri">https://doi.org/10.1145/3287560.3287596</a></p>
+<p>Posit. vetiver: Model Cards. <a href="https://vetiver.posit.co/learn-more/model-card.html" class="uri">https://vetiver.posit.co/learn-more/model-card.html</a></p>
+<p>Saito, T.; Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. <a href="https://doi.org/10.1371/journal.pone.0118432" class="uri">https://doi.org/10.1371/journal.pone.0118432</a></p>
 <hr>
-<p><em>Gerado a partir de <code>PrepareTuneModelFoldXGBoost.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>PublishVetiverModelCard.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>
@@ -1872,13 +1969,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../referencia/funcoes/TuneModelResampleFoldsXGBoost.html" class="pagination-link" aria-label="TuneModelResampleFoldsXGBoost">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">TuneModelResampleFoldsXGBoost</span>
+      <a href="../../referencia/funcoes/PublishVetiverModel.html" class="pagination-link" aria-label="PublishVetiverModel">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">PublishVetiverModel</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../referencia/funcoes/BalanceClass.html" class="pagination-link" aria-label="BalanceClass">
-        <span class="nav-page-text">BalanceClass</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../referencia/funcoes/PublishPointblankAgent.html" class="pagination-link" aria-label="PublishPointblankAgent">
+        <span class="nav-page-text">PublishPointblankAgent</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

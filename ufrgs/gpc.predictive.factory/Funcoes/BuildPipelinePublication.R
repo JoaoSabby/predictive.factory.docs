@@ -8,7 +8,8 @@
 #'
 #' Cria os nodes que publicam o registro do modelo, o target, os artefatos e as
 #' predições nas tabelas `ML_*` do DuckDB em memória (`im`), com identificadores
-#' provisórios.
+#' provisórios, e os nodes que geram o objeto vetiver, o model card e os relatórios do
+#' pointblank.
 #'
 #' @details
 #' A publicação dentro do grafo grava somente em `im`. A atribuição dos identificadores
@@ -17,6 +18,11 @@
 #' (`AssignIdentifiers_ML_IM()`, `DeployDuckdb()` e `DeployOracle()`). Essa separação
 #' garante que o Oracle
 #' receba apenas execuções completas.
+#'
+#' Os relatórios entram em `ML_MODEL_ARTIFACT` pelo `Publish_ML_MODEL_ARTIFACT()`: o
+#' model card em PDF (`VETIVER_MODEL_CARD`) e os relatórios do pointblank em HTML
+#' (`POINTBLANK_VALID_I` e `POINTBLANK_INFO`). O deploy não muda: `DeployDuckdb()` e
+#' `DeployOracle()` levam a tabela inteira para `dk` e para o Oracle.
 #'
 #' A geração de features e a feature store são publicadas pelos builders de dados
 #' (`BuildPipelineHistoricalData()` e `BuildPipelinePredictionData()`), pois as lineages
@@ -27,6 +33,10 @@
 #' |---|---|---|
 #' | `modelRegistry` | `Publish_ML_MODEL_REGISTRY()` | `im.ML_MODEL_REGISTRY` |
 #' | `publishTarget` | `Publish_ML_MODEL_TARGET()` | `im.ML_MODEL_TARGET` |
+#' | `vetiverModel` | `PublishVetiverModel()` | pin no board `vetiverPath` |
+#' | `vetiverModelCard` | `PublishVetiverModelCard()` | PDF em `reportsPath` (`format = "file"`) |
+#' | `pointblankAgent` | `PublishPointblankAgent()` | HTML em `reportsPath` (`format = "file"`) |
+#' | `pointblankInformant` | `PublishPointblankInformant()` | HTML em `reportsPath` (`format = "file"`) |
 #' | `publishArtifacts` | `Publish_ML_MODEL_ARTIFACT()` | `im.ML_MODEL_ARTIFACT` |
 #' | `publishPrediction` | `Publish_ML_MODEL_PREDICTION()` | `im.ML_MODEL_PREDICTION` |
 #'
@@ -48,6 +58,8 @@
 #'
 #' @seealso \code{\link{Publish_ML_MODEL_REGISTRY}}, \code{\link{Publish_ML_MODEL_TARGET}},
 #'   \code{\link{Publish_ML_MODEL_ARTIFACT}}, \code{\link{Publish_ML_MODEL_PREDICTION}},
+#'   \code{\link{PublishVetiverModel}}, \code{\link{PublishVetiverModelCard}},
+#'   \code{\link{PublishPointblankAgent}}, \code{\link{PublishPointblankInformant}},
 #'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{DeployDuckdb}},
 #'   \code{\link{DeployOracle}}
 #'
@@ -90,6 +102,51 @@ BuildPipelinePublication <- function(){
       )
     ),
     tar_target(
+      description = "Grava o modelo como objeto vetiver no board da pasta do modelo",
+      name = vetiverModel,
+      command = PublishVetiverModel(
+        fileModel = fileModel,
+        performanceMetrics = performanceMetrics,
+        modelRunConfig = modelRunConfig
+      )
+    ),
+    tar_target(
+      description = "Gera o model card do modelo em PDF",
+      name = vetiverModelCard,
+      command = PublishVetiverModelCard(
+        vetiverModel = vetiverModel,
+        performanceMetrics = performanceMetrics,
+        featureImportance = featureImportance,
+        splitSet = splitSet,
+        modelRunConfig = modelRunConfig
+      ),
+      format = "file"
+    ),
+    tar_target(
+      description = "Gera o relatorio de conformidade da feature store com o DDL (pointblank)",
+      name = pointblankAgent,
+      command = PublishPointblankAgent(
+        featureGenerationTreino = featureGenerationTreino,
+        featureGenerationPredicao = featureGenerationPredicao,
+        featureStoreTreino = featureStoreTreino,
+        featureStorePredicao = featureStorePredicao,
+        modelRunConfig = modelRunConfig
+      ),
+      format = "file"
+    ),
+    tar_target(
+      description = "Gera o dicionario da feature store (pointblank)",
+      name = pointblankInformant,
+      command = PublishPointblankInformant(
+        featureGenerationTreino = featureGenerationTreino,
+        featureGenerationPredicao = featureGenerationPredicao,
+        featureStoreTreino = featureStoreTreino,
+        featureStorePredicao = featureStorePredicao,
+        modelRunConfig = modelRunConfig
+      ),
+      format = "file"
+    ),
+    tar_target(
       description = "Grava os artefatos do modelo em im.ML_MODEL_ARTIFACT",
       name = publishArtifacts,
       command = Publish_ML_MODEL_ARTIFACT(
@@ -97,7 +154,11 @@ BuildPipelinePublication <- function(){
         hyperParams = hyperParams,
         fileModel = fileModel,
         performanceMetrics = performanceMetrics,
-        selectFeaturesFilter = selectFeaturesFilter
+        selectFeaturesFilter = selectFeaturesFilter,
+        featureImportance = featureImportance,
+        vetiverModelCard = vetiverModelCard,
+        pointblankAgent = pointblankAgent,
+        pointblankInformant = pointblankInformant
       )
     ),
     tar_target(

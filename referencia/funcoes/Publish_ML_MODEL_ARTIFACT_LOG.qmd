@@ -75,6 +75,10 @@ Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [PublishPointblankAgent](PublishPointblankAgent.qmd)
+- [PublishPointblankInformant](PublishPointblankInformant.qmd)
+- [PublishVetiverModel](PublishVetiverModel.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
 - [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
 
 ## Ver também

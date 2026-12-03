@@ -1,0 +1,82 @@
+#' @title Texto do model card da learning task Open Finance de saída
+#'
+#' @description
+#' Textos do model card gerado por `PublishVetiverModelCard()` para os modelos da learning
+#' task `gpc.predictive.of_outflow`, nas seções de Mitchell et al. (2019).
+#'
+#' @details
+#' Os textos são escritos uma vez e valem para todas as execuções da learning task. Os
+#' marcadores entre chaves são substituídos pelos valores de cada execução: `{pr_auc}`,
+#' `{roc_auc}`, `{sensitivity}`, `{specificity}`, `{accuracy}`, `{threshold}`,
+#' `{prevalence_train}`, `{prevalence_test}`, `{pr_auc_lift}`, `{n_train}`, `{n_test}`,
+#' `{n_features}`, `{top_features}`, `{target}`, `{data_referencia}`,
+#' `{prediction_horizon}`, `{summary_window}` e `{landmark_window}`. Os textos abaixo
+#' são exemplos e devem ser revisados pela equipe responsável pela learning task.
+#'
+#' @references
+#' Mitchell, M. et al. (2019). Model Cards for Model Reporting. FAT* 2019, 220-229.
+#' https://doi.org/10.1145/3287560.3287596
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+
+model_details:
+  learning_task_name: "Open Finance de saída"
+  description: >-
+    Modelo XGBoost de classificação binária que estima, para cada cliente, a probabilidade
+    de o consentimento de compartilhamento de dados do Banrisul para outras instituições no Open Finance em até {prediction_horizon} meses após a data de referência.
+  developed_by: "Predictive Factory: UFRGS (Escola de Administração) e Banrisul (Gerência de Analytics)"
+  contact: "Gerência de Analytics, Unidade de Inteligência de Dados, Banrisul"
+  license: "Uso interno do Banrisul"
+
+intended_use:
+  primary_uses: >-
+    Ordenar os clientes pela probabilidade estimada, para antecipar ações de relacionamento com clientes com maior propensão a compartilhar dados com concorrentes. As faixas de risco orientam
+    a priorização; a decisão sobre cada cliente permanece com as áreas de negócio.
+  primary_users: >-
+    Áreas de negócio e de relacionamento com clientes, apoiadas pela Gerência de Analytics.
+  out_of_scope: >-
+    Decisões automáticas sobre crédito, preço ou elegibilidade de produtos; uso com clientes
+    pessoa jurídica; uso fora do período de validade da execução, isto é, após a próxima data
+    de referência.
+
+factors: >-
+  O desempenho pode variar entre segmentos de clientes (idade, segmento comercial, canal de
+  relacionamento) e ao longo do tempo, com mudanças de mercado, de produtos e de regulação.
+  Cada execução é treinada com a data de referência {data_referencia}, uma summary window de
+  {summary_window} meses e uma landmark window de {landmark_window} meses.
+
+metrics_interpretation: >-
+  No holdout, a PR-AUC foi {pr_auc}, frente a {prevalence_test} de um classificador aleatório,
+  cuja PR-AUC é igual à proporção de eventos: o modelo é {pr_auc_lift} vezes melhor que o acaso
+  na métrica principal. A ROC-AUC foi {roc_auc}. Com o limiar de {threshold}, a sensitivity
+  foi {sensitivity}, a specificity {specificity} e a accuracy {accuracy}. A PR-AUC é a
+  métrica principal porque o evento é raro, e a ROC-AUC tende a ser otimista nesse cenário.
+
+training_data: >-
+  {n_train} clientes com a feature store da data de referência {data_referencia}, com o
+  target {target} e proporção de eventos de {prevalence_train}. As classes são balanceadas
+  apenas na porção de ajuste, e a divisão é determinística e estratificada pelo target.
+
+evaluation_data: >-
+  {n_test} clientes do holdout (10% da base, estratificado pelo target), com a distribuição
+  original das classes e proporção de eventos de {prevalence_test}. O holdout não participa
+  da feature selection, do balanceamento nem do tuning.
+
+quantitative_analyses: >-
+  O modelo usa {n_features} features. As cinco de maior contribuição (gain) são:
+  {top_features}. A importância indica associação no modelo, não relação causal.
+
+ethical_considerations: >-
+  O modelo usa dados de relacionamento do cliente com o banco, tratados conforme a LGPD e as
+  políticas internas de governança de dados. Não usa atributos sensíveis como raça, religião
+  ou orientação. Variáveis correlacionadas a atributos protegidos, como idade, devem ter o
+  uso acompanhado para evitar tratamento discriminatório.
+
+caveats_recommendations: >-
+  As probabilidades refletem o comportamento observado até a data de referência e devem ser
+  recalculadas a cada mês. Recomenda-se acompanhar a PR-AUC e a proporção de eventos entre
+  execuções e reavaliar o modelo quando houver mudança relevante nos produtos, nas fontes de
+  dados ou na regulação.

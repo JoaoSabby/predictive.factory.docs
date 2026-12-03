@@ -16,7 +16,8 @@ BuildPipelinePublication()
 
 Cria os nodes que publicam o registro do modelo, o target, os artefatos e as
 predições nas tabelas `ML_*` do DuckDB em memória (`im`), com identificadores
-provisórios.
+provisórios, e os nodes que geram o objeto vetiver, o model card e os relatórios do
+pointblank.
 
 ## Detalhes
 
@@ -26,6 +27,11 @@ uma única vez, após o término do `tar_make()`, em `RunPipeline()`
 (`AssignIdentifiers_ML_IM()`, `DeployDuckdb()` e `DeployOracle()`). Essa separação
 garante que o Oracle
 receba apenas execuções completas.
+
+Os relatórios entram em `ML_MODEL_ARTIFACT` pelo `Publish_ML_MODEL_ARTIFACT()`: o
+model card em PDF (`VETIVER_MODEL_CARD`) e os relatórios do pointblank em HTML
+(`POINTBLANK_VALID_I` e `POINTBLANK_INFO`). O deploy não muda: `DeployDuckdb()` e
+`DeployOracle()` levam a tabela inteira para `dk` e para o Oracle.
 
 A geração de features e a feature store são publicadas pelos builders de dados
 (`BuildPipelineHistoricalData()` e `BuildPipelinePredictionData()`), pois as lineages
@@ -37,6 +43,10 @@ dependem do registro da geração.
 |---|---|---|
 | `modelRegistry` | `Publish_ML_MODEL_REGISTRY()` | `im.ML_MODEL_REGISTRY` |
 | `publishTarget` | `Publish_ML_MODEL_TARGET()` | `im.ML_MODEL_TARGET` |
+| `vetiverModel` | `PublishVetiverModel()` | pin no board `vetiverPath` |
+| `vetiverModelCard` | `PublishVetiverModelCard()` | PDF em `reportsPath` (`format = "file"`) |
+| `pointblankAgent` | `PublishPointblankAgent()` | HTML em `reportsPath` (`format = "file"`) |
+| `pointblankInformant` | `PublishPointblankInformant()` | HTML em `reportsPath` (`format = "file"`) |
 | `publishArtifacts` | `Publish_ML_MODEL_ARTIFACT()` | `im.ML_MODEL_ARTIFACT` |
 | `publishPrediction` | `Publish_ML_MODEL_PREDICTION()` | `im.ML_MODEL_PREDICTION` |
 
@@ -78,6 +88,10 @@ listPipelinePublication <- BuildPipelinePublication()
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
 - [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [PublishVetiverModel](PublishVetiverModel.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
+- [PublishPointblankAgent](PublishPointblankAgent.qmd)
+- [PublishPointblankInformant](PublishPointblankInformant.qmd)
 - [AssignIdentifiers_ML_IM](AssignIdentifiers_ML_IM.qmd)
 - [DeployDuckdb](DeployDuckdb.qmd)
 - [DeployOracle](DeployOracle.qmd)

@@ -2,12 +2,12 @@
 subtitle: "Construir a Matriz XGBoost a partir da Matriz do Modelo"
 ---
 
-# BuildXGBoostDMatrix {.unnumbered}
+# BuildDMatrixXGBoost {.unnumbered}
 
 ## Uso
 
 ```r
-BuildXGBoostDMatrix(
+BuildDMatrixXGBoost(
   modelMatrix,
   balancear = FALSE,
   pesoPositivo = 10L,
@@ -59,7 +59,7 @@ Objeto `xgb.DMatrix`.
 ## Exemplos
 
 ```r
-dTrain <- BuildXGBoostDMatrix(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = 'TRAIN'"), balancear = TRUE)
+dTrain <- BuildDMatrixXGBoost(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = 'TRAIN'"), balancear = TRUE)
 ```
 
 ## Família
@@ -69,11 +69,12 @@ dTrain <- BuildXGBoostDMatrix(FetchModelMatrix("SPLIT_SET", sql, "SPLIT_ROLE = '
 - [BuildImputationSelect](BuildImputationSelect.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
+- [EvaluateModelFeatureImportanceXGBoost](EvaluateModelFeatureImportanceXGBoost.qmd)
 - [FetchModelMatrix](FetchModelMatrix.qmd)
 - [FitModel](FitModel.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
 - [LoadModelXGBoost](LoadModelXGBoost.qmd)
-- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
 - [PreprocessFeatures](PreprocessFeatures.qmd)
 - [ResampleDataModel](ResampleDataModel.qmd)
 - [SelectFeatures](SelectFeatures.qmd)
@@ -96,4 +97,4 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BuildXGBoostDMatrix.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildDMatrixXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

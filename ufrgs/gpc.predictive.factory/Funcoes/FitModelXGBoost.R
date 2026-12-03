@@ -14,7 +14,7 @@
 #' As etapas são:
 #'
 #' 1. matrizes de ajuste (`TRAIN`, balanceada e ponderada) e de early stopping
-#'     (`VALID`) por `PrepareFitModelXGBoost()`;
+#'     (`VALID`) por `FitModelDataXGBoost()`;
 #' 1. treino por `xgb.train()` com até 6.000 rodadas e `early_stopping_rounds = 50`,
 #'     árvores `gbtree`, método `hist`, `max_bin = 1024`, objetivo `binary:logistic` e
 #'     métrica `aucpr` na porção `VALID`;
@@ -48,7 +48,7 @@
 #'
 #' @family Modelagem
 #'
-#' @seealso \code{\link{FitModel}}, \code{\link{PrepareFitModelXGBoost}},
+#' @seealso \code{\link{FitModel}}, \code{\link{FitModelDataXGBoost}},
 #'   \code{\link{TuneModel}}
 #'
 #' @references
@@ -67,7 +67,7 @@
 FitModelXGBoost <- function(splitSet, selectFeaturesFilter, hyperParams){
   ## Matrizes do modelo final
   # Ajuste e early stopping
-  matrizes <- PrepareFitModelXGBoost(
+  matrizes <- FitModelDataXGBoost(
     splitSet = splitSet,
     selectFeaturesFilter = selectFeaturesFilter
   )

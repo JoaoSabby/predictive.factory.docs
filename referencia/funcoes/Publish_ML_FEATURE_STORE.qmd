@@ -35,7 +35,7 @@ partir do DuckDB nativo (`dk`), quando o contexto já foi publicado.
 A feature store é o primeiro dos três estados das features: está no nível do
 contexto (data de referência, summary window e landmark window) e não contém o
 TARGET. As etapas seguintes (`ConsolidateHistoricalData()` e
-`PrepareDataPredict()`) leem as features de `im.ML_FEATURE_STORE`.
+`PredictModelData()`) leem as features de `im.ML_FEATURE_STORE`.
 
 | `featureGenerationProcessed` | Origem | Identificador gravado |
 |---|---|---|
@@ -89,13 +89,17 @@ Publish_ML_FEATURE_STORE(
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [PublishPointblankAgent](PublishPointblankAgent.qmd)
+- [PublishPointblankInformant](PublishPointblankInformant.qmd)
+- [PublishVetiverModel](PublishVetiverModel.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
 - [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
 
 ## Ver também
 
 - [Generate_IM_ML_FEATURE_STORE](Generate_IM_ML_FEATURE_STORE.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
-- [PrepareDataPredict](PrepareDataPredict.qmd)
+- [PredictModelData](PredictModelData.qmd)
 
 ## Referências
 

@@ -10,7 +10,7 @@
 #' calculam as probabilidades de cada cliente.
 #'
 #' @details
-#' A base de predição é preparada por `PrepareDataPredict()`, que aplica a mesma
+#' A base de predição é preparada por `PredictModelData()`, que aplica a mesma
 #' imputação de `PreprocessFeatures()` e a mesma projeção SQL guardada no artefato
 #' `SELECT_FEATURES_FILTER`. Assim, as colunas e categorias vistas pelo modelo na
 #' predição são exatamente as do treino; categorias inexistentes no treino resultam em
@@ -19,7 +19,7 @@
 #' @section Nodes do Pipeline:
 #' | Node | Comando | Depende de |
 #' |---|---|---|
-#' | `predictionData` | `PrepareDataPredict()` | `featureStorePredicao`, `featureGenerationPredicao`, `selectFeaturesFilter` |
+#' | `predictionData` | `PredictModelData()` | `featureStorePredicao`, `featureGenerationPredicao`, `selectFeaturesFilter` |
 #' | `predictionResults` | `PredictModel()` | `fileModel`, `predictionData`, `selectFeaturesFilter` |
 #'
 #' @section Funções Chamadas:
@@ -29,7 +29,7 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0
-#' (`PrepareDataPredict()` com o filtro de features), em estágio experimental.
+#' (`PredictModelData()` com o filtro de features), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
@@ -38,7 +38,7 @@
 #'
 #' @family Construção do Pipeline
 #'
-#' @seealso \code{\link{PrepareDataPredict}}, \code{\link{PredictModel}},
+#' @seealso \code{\link{PredictModelData}}, \code{\link{PredictModel}},
 #'   \code{\link{SelectFeatures}}
 #'
 #' @references
@@ -63,7 +63,7 @@ BuildPipelinePrediction <- function(){
     tar_target(
       description = "Prepara im.PREDICTION_DATA com a imputacao e a projecao das features do modelo",
       name = predictionData,
-      command = PrepareDataPredict(
+      command = PredictModelData(
         featureStore = featureStorePredicao,
         featureGeneration = featureGenerationPredicao,
         selectFeaturesFilter = selectFeaturesFilter

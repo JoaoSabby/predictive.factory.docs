@@ -1,0 +1,117 @@
+---
+subtitle: "Publicar o Relatório de Conformidade da Feature Store com o Pointblank"
+---
+
+# PublishPointblankAgent {.unnumbered}
+
+## Uso
+
+```r
+PublishPointblankAgent(
+  featureGenerationTreino,
+  featureGenerationPredicao,
+  featureStoreTreino,
+  featureStorePredicao,
+  modelRunConfig
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Aplica, com um agent do pointblank, as regras do DDL de `ML_FEATURE_STORE` às gerações
+de treino e de predição do modelo em `im.ML_FEATURE_STORE` e grava o relatório em HTML
+(artefato `POINTBLANK_VALID_I`, fluxo Data Quality Reporting do pointblank).
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `featureGenerationTreino` | Identificador da geração de treino, devolvido por `Publish_ML_FEATURE_GENERATION()`. |
+| `featureGenerationPredicao` | Identificador da geração de predição, devolvido por `Publish_ML_FEATURE_GENERATION()`. |
+| `featureStoreTreino` | Resultado de `Publish_ML_FEATURE_STORE()` da geração de treino; garante que a feature store está em `im` antes da verificação. |
+| `featureStorePredicao` | Resultado de `Publish_ML_FEATURE_STORE()` da geração de predição. |
+| `modelRunConfig` | Lista de configuração da execução (`LoadPredictiveModelRunConfig()`). |
+
+## Detalhes
+
+As regras vêm de `Sources/feature_store_rules.yaml`, gerado do DDL DuckDB de
+`ML_FEATURE_STORE` por `scripts/features-catalogo.R`. Para cada coluna:
+
+| No DDL | Passo do agent |
+|---|---|
+| tipo `INTEGER`, `DECIMAL`, `VARCHAR`, `DATE` | `col_is_integer()`, `col_is_numeric()`, `col_is_character()`, `col_is_date()` |
+| `NOT NULL` | `col_vals_not_null()` |
+| `CHECK (x IN (...))` | `col_vals_in_set()` |
+| `CHECK (x BETWEEN a AND b)` | `col_vals_between()` |
+| `CHECK (x >= v)` ou `CHECK (x > v)` | `col_vals_gte()` ou `col_vals_gt()` |
+| demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
+
+Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a coluna.
+Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório mostra
+o resultado da geração de treino e o da geração de predição. Os valores ausentes passam
+nas regras de domínio (`na_pass = TRUE`), como no banco.
+
+O agent não interrompe nem alerta o pipeline: o relatório é evidência de conformidade,
+pois o próprio banco já impõe as restrições. A verificação roda no DuckDB, sem trazer
+os dados ao R.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Efeitos Colaterais
+
+- grava `POINTBLANK_VALID_I_<idModel>.html` em `modelRunConfig$paths$reportsPath`.
+
+## Retorno
+
+Caminho do arquivo HTML do relatório.
+
+## Exemplos
+
+```r
+arquivoAgent <- PublishPointblankAgent(
+  featureGenerationTreino, featureGenerationPredicao,
+  featureStoreTreino, featureStorePredicao, modelRunConfig
+)
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [GenerateUUIDv7](GenerateUUIDv7.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [PublishPointblankInformant](PublishPointblankInformant.qmd)
+- [PublishVetiverModel](PublishVetiverModel.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
+- [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
+
+## Ver também
+
+- [PublishPointblankInformant](PublishPointblankInformant.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+
+## Referências
+
+Iannone, R. pointblank: Data Validation and Organization of Metadata for
+Local and Remote Tables. <https://rstudio.github.io/pointblank/>
+
+Pointblank. Introduction to the Data Quality Reporting Workflow (VALID-I).
+<https://rstudio.github.io/pointblank/articles/VALID-I.html>
+
+---
+
+*Gerado a partir de `PublishPointblankAgent.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -28,7 +28,7 @@ matrizes de ajuste, early stopping e avaliação.
 ## Detalhes
 
 Os folds já estão definidos em `FOLD_ID` por `ResampleDataModel()`; esta função não
-sorteia nada. Cada fold é preparado por `PrepareTuneModelFoldXGBoost()`, em
+sorteia nada. Cada fold é preparado por `TuneModelFoldDataXGBoost()`, em
 sequência, pois a leitura do DuckDB já é paralela e o custo dominante do tuning está
 no treino do XGBoost.
 
@@ -59,19 +59,19 @@ params$splits <- TuneModelResampleFoldsXGBoost("SPLIT_SET", selectFeaturesFilter
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
-- [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [TuneModel](TuneModel.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateFoldsAdapter](TuneModelEvaluateFoldsAdapter.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
 - [TuneModelEvaluateXGBoostFolds](TuneModelEvaluateXGBoostFolds.qmd)
+- [TuneModelFoldDataXGBoost](TuneModelFoldDataXGBoost.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 
 ## Ver também
 
 - [TuneModel](TuneModel.qmd)
-- [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
+- [TuneModelFoldDataXGBoost](TuneModelFoldDataXGBoost.qmd)
 
 ## Referências
 

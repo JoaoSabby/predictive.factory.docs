@@ -59,12 +59,12 @@ tuneResult$Score
 **Hyperparameter Tuning**
 
 - [ConvertTuneHistoryXGBoost](ConvertTuneHistoryXGBoost.qmd)
-- [PrepareTuneModelFoldXGBoost](PrepareTuneModelFoldXGBoost.qmd)
 - [TuneModel](TuneModel.qmd)
 - [TuneModelBoundsXGBoost](TuneModelBoundsXGBoost.qmd)
 - [TuneModelEvaluateFoldsAdapter](TuneModelEvaluateFoldsAdapter.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
 - [TuneModelEvaluateXGBoostFold](TuneModelEvaluateXGBoostFold.qmd)
+- [TuneModelFoldDataXGBoost](TuneModelFoldDataXGBoost.qmd)
 - [TuneModelInitialGrid](TuneModelInitialGrid.qmd)
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 

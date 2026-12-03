@@ -31,7 +31,7 @@ arquivo.
 As etapas são:
 
 1. matrizes de ajuste (`TRAIN`, balanceada e ponderada) e de early stopping
-    (`VALID`) por `PrepareFitModelXGBoost()`;
+    (`VALID`) por `FitModelDataXGBoost()`;
 1. treino por `xgb.train()` com até 6.000 rodadas e `early_stopping_rounds = 50`,
     árvores `gbtree`, método `hist`, `max_bin = 1024`, objetivo `binary:logistic` e
     métrica `aucpr` na porção `VALID`;
@@ -71,14 +71,15 @@ fileModel <- FitModelXGBoost("SPLIT_SET", selectFeaturesFilter, hyperParams)
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 - [BuildImputationSelect](BuildImputationSelect.qmd)
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
+- [EvaluateModelFeatureImportanceXGBoost](EvaluateModelFeatureImportanceXGBoost.qmd)
 - [FetchModelMatrix](FetchModelMatrix.qmd)
 - [FitModel](FitModel.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
 - [LoadModelXGBoost](LoadModelXGBoost.qmd)
-- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
 - [PreprocessFeatures](PreprocessFeatures.qmd)
 - [ResampleDataModel](ResampleDataModel.qmd)
 - [SelectFeatures](SelectFeatures.qmd)
@@ -86,7 +87,7 @@ fileModel <- FitModelXGBoost("SPLIT_SET", selectFeaturesFilter, hyperParams)
 ## Ver também
 
 - [FitModel](FitModel.qmd)
-- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
 - [TuneModel](TuneModel.qmd)
 
 ## Referências

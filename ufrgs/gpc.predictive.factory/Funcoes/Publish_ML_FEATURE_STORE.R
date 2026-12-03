@@ -18,7 +18,7 @@
 #' A feature store é o primeiro dos três estados das features: está no nível do
 #' contexto (data de referência, summary window e landmark window) e não contém o
 #' TARGET. As etapas seguintes (`ConsolidateHistoricalData()` e
-#' `PrepareDataPredict()`) leem as features de `im.ML_FEATURE_STORE`.
+#' `PredictModelData()`) leem as features de `im.ML_FEATURE_STORE`.
 #'
 #' | `featureGenerationProcessed` | Origem | Identificador gravado |
 #' |---|---|---|
@@ -62,7 +62,7 @@
 #' @family Publicação do Modelo
 #'
 #' @seealso \code{\link{Generate_IM_ML_FEATURE_STORE}},
-#'   \code{\link{ConsolidateHistoricalData}}, \code{\link{PrepareDataPredict}}
+#'   \code{\link{ConsolidateHistoricalData}}, \code{\link{PredictModelData}}
 #'
 #' @references
 #' DuckDB. Arrow Integration.

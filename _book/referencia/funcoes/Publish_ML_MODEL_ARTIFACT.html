@@ -67,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../referencia/funcoes/ReadZipEntryRaw.html" rel="next">
-<link href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" rel="prev">
+<link href="../../referencia/funcoes/PublishPointblankInformant.html" rel="prev">
 <link href="../../images/favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -985,8 +985,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1015,8 +1015,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1081,8 +1081,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1105,14 +1105,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1149,6 +1155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1297,7 +1327,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">02/12/2026</p>
+      <p class="date-modified">03/12/2026</p>
     </div>
   </div>
     
@@ -1315,13 +1345,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  hyperParams,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  fileModel,</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  performanceMetrics,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  selectFeaturesFilter</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  selectFeaturesFilter,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  featureImportance,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  vetiverModelCard,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  pointblankAgent,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  pointblankInformant</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="descrição" class="level2">
 <h2 class="anchored" data-anchor-id="descrição">Descrição</h2>
 <p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="figures/lifecycle-experimental.svg" class="img-fluid" alt="Ciclo de vida: Experimental"></a></p>
-<p>Grava em <code>im.ML_MODEL_ARTIFACT</code> os quatro artefatos do modelo produzidos no pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de desempenho no holdout e o filtro da feature selection.</p>
+<p>Grava em <code>im.ML_MODEL_ARTIFACT</code> os oito artefatos do modelo produzidos no pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de desempenho no holdout, o filtro da feature selection, a importância das features, o model card e os dois relatórios do pointblank.</p>
 </section>
 <section id="parâmetros" class="level2">
 <h2 class="anchored" data-anchor-id="parâmetros">Parâmetros</h2>
@@ -1356,6 +1390,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>selectFeaturesFilter</code></td>
 <td>Lista devolvida por <code>SelectFeatures()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>featureImportance</code></td>
+<td>Data frame devolvido por <code>EvaluateModelFeatureImportanceXGBoost()</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>vetiverModelCard</code></td>
+<td>Caminho do PDF devolvido por <code>PublishVetiverModelCard()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>pointblankAgent</code></td>
+<td>Caminho do HTML devolvido por <code>PublishPointblankAgent()</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>pointblankInformant</code></td>
+<td>Caminho do HTML devolvido por <code>PublishPointblankInformant()</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1403,19 +1453,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>listas de features, filtros e SQL de projeção</td>
 <td><code>CONTENT_JSON</code></td>
 </tr>
+<tr class="odd">
+<td><code>EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST</code></td>
+<td><code>featureImportance</code></td>
+<td>gain, cover e frequency de cada feature</td>
+<td><code>CONTENT_JSON</code></td>
+</tr>
+<tr class="even">
+<td><code>VETIVER_MODEL_CARD</code></td>
+<td><code>vetiverModelCard</code></td>
+<td>bytes do model card em PDF</td>
+<td><code>CONTENT_RAW</code></td>
+</tr>
+<tr class="odd">
+<td><code>POINTBLANK_VALID_I</code></td>
+<td><code>pointblankAgent</code></td>
+<td>relatório de conformidade da feature store em HTML</td>
+<td><code>CONTENT_TEXT</code></td>
+</tr>
+<tr class="even">
+<td><code>POINTBLANK_INFO</code></td>
+<td><code>pointblankInformant</code></td>
+<td>dicionário da feature store em HTML</td>
+<td><code>CONTENT_TEXT</code></td>
+</tr>
 </tbody>
 </table>
-<p>O histórico do tuning é a fonte da view <code>VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC</code>, lida por <code>TuneModelInitialGrid()</code> nas execuções seguintes do mesmo contexto. O filtro da feature selection é reaplicado na predição por <code>PrepareDataPredict()</code>.</p>
+<p>O histórico do tuning é a fonte da view <code>VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC</code>, lida por <code>TuneModelInitialGrid()</code> nas execuções seguintes do mesmo contexto. O filtro da feature selection é reaplicado na predição por <code>PredictModelData()</code>.</p>
 <p>A gravação de cada instância é feita por <code>InsertModelArtifact()</code>, que monta os metadados de integridade, linhagem e proveniência.</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
 <h2 class="anchored" data-anchor-id="ciclo-de-vida">Ciclo de Vida</h2>
-<p>Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em <code>im</code>, filtro da feature selection com SQL de projeção), em estágio experimental.</p>
+<p>Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em <code>im</code>, filtro da feature selection com SQL de projeção, importância das features, model card e relatórios do pointblank), em estágio experimental.</p>
 </section>
 <section id="efeitos-colaterais" class="level2">
 <h2 class="anchored" data-anchor-id="efeitos-colaterais">Efeitos Colaterais</h2>
 <ul>
-<li>substitui quatro linhas em <code>im.ML_MODEL_ARTIFACT</code>.</li>
+<li>substitui oito linhas em <code>im.ML_MODEL_ARTIFACT</code>.</li>
 </ul>
 </section>
 <section id="retorno" class="level2">
@@ -1429,8 +1503,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">hyperParams =</span> hyperParams,</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">fileModel =</span> fileModel,</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">performanceMetrics =</span> performanceMetrics,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">selectFeaturesFilter =</span> selectFeaturesFilter</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">selectFeaturesFilter =</span> selectFeaturesFilter,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">featureImportance =</span> featureImportance,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">vetiverModelCard =</span> vetiverModelCard,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">pointblankAgent =</span> pointblankAgent,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">pointblankInformant =</span> pointblankInformant</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="família" class="level2">
 <h2 class="anchored" data-anchor-id="família">Família</h2>
@@ -1446,6 +1524,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="../../referencia/funcoes/Publish_ML_MODEL_PREDICTION.html">Publish_ML_MODEL_PREDICTION</a></li>
 <li><a href="../../referencia/funcoes/Publish_ML_MODEL_REGISTRY.html">Publish_ML_MODEL_REGISTRY</a></li>
 <li><a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html">Publish_ML_MODEL_TARGET</a></li>
+<li><a href="../../referencia/funcoes/PublishPointblankAgent.html">PublishPointblankAgent</a></li>
+<li><a href="../../referencia/funcoes/PublishPointblankInformant.html">PublishPointblankInformant</a></li>
+<li><a href="../../referencia/funcoes/PublishVetiverModel.html">PublishVetiverModel</a></li>
+<li><a href="../../referencia/funcoes/PublishVetiverModelCard.html">PublishVetiverModelCard</a></li>
 <li><a href="../../referencia/funcoes/ReadZipEntryRaw.html">ReadZipEntryRaw</a></li>
 </ul>
 </section>
@@ -1454,7 +1536,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><a href="../../referencia/funcoes/InsertModelArtifact.html">InsertModelArtifact</a></li>
 <li><a href="../../referencia/funcoes/TuneModelInitialGrid.html">TuneModelInitialGrid</a></li>
-<li><a href="../../referencia/funcoes/PrepareDataPredict.html">PrepareDataPredict</a></li>
+<li><a href="../../referencia/funcoes/PredictModelData.html">PredictModelData</a></li>
 </ul>
 </section>
 <section id="referências" class="level2">
@@ -1888,8 +1970,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="pagination-link" aria-label="Publish_ML_MODEL_TARGET">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Publish_ML_MODEL_TARGET</span>
+      <a href="../../referencia/funcoes/PublishPointblankInformant.html" class="pagination-link" aria-label="PublishPointblankInformant">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">PublishPointblankInformant</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

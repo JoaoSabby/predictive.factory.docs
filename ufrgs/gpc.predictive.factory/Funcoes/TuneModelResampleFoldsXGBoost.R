@@ -11,7 +11,7 @@
 #'
 #' @details
 #' Os folds já estão definidos em `FOLD_ID` por `ResampleDataModel()`; esta função não
-#' sorteia nada. Cada fold é preparado por `PrepareTuneModelFoldXGBoost()`, em
+#' sorteia nada. Cada fold é preparado por `TuneModelFoldDataXGBoost()`, em
 #' sequência, pois a leitura do DuckDB já é paralela e o custo dominante do tuning está
 #' no treino do XGBoost.
 #'
@@ -34,7 +34,7 @@
 #'
 #' @family Hyperparameter Tuning
 #'
-#' @seealso \code{\link{TuneModel}}, \code{\link{PrepareTuneModelFoldXGBoost}}
+#' @seealso \code{\link{TuneModel}}, \code{\link{TuneModelFoldDataXGBoost}}
 #'
 #' @references
 #' Kohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation
@@ -57,7 +57,7 @@ TuneModelResampleFoldsXGBoost <- function(splitSet, selectFeaturesFilter, params
   # Tres matrizes por fold
   foldsFilesDMatrix <- lapply(
     X = seq_len(params$nFolds),
-    FUN = PrepareTuneModelFoldXGBoost,
+    FUN = TuneModelFoldDataXGBoost,
     splitSet = splitSet,
     selectFeaturesFilter = selectFeaturesFilter,
     dirDMatrix = dirDMatrix,

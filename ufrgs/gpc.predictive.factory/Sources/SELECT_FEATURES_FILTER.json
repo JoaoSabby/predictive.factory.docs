@@ -2,7 +2,7 @@
   "$schema": "urn:predictive-factory:schemas:artifact-contract:compound:v2",
   "$id": "urn:predictive-factory:schemas:artifact-contract:select-features-filter:v1",
   "title": "select_features_filter_contract",
-  "description": "Contrato de artefato do resultado da feature selection por filtros: listas de features numéricas e categorias mantidas, limiares dos filtros e SQL de projeção com one-hot encoding, gerado por SelectFeatures() e reaplicado na predição por PrepareDataPredict().",
+  "description": "Contrato de artefato do resultado da feature selection por filtros: listas de features numéricas e categorias mantidas, limiares dos filtros e SQL de projeção com one-hot encoding, gerado por SelectFeatures() e reaplicado na predição por PredictModelData().",
   "charset_and_language": {
     "encoding": "UTF-8",
     "document_language": "pt_BR",
@@ -103,7 +103,7 @@
       "domain_name": "predictive_analytics",
       "function_family": "Feature Selection",
       "iso11179_data_element_concept": "selected_feature_list",
-      "semantic_description": "Resultado de SelectFeatures() sobre o treino (SPLIT_ROLE = 'TRAIN') de im.DATA_MODEL: features numéricas e categorias mantidas pelos filtros ZERO_VARIANCE_FILTER e NEAR_ZERO_VARIANCE_FILTER (em SQL no DuckDB) e CORRELATION_FILTER (no R), os limiares usados e o SQL de projeção com o one-hot encoding, reaplicado por PrepareDataPredict() na predição."
+      "semantic_description": "Resultado de SelectFeatures() sobre o treino (SPLIT_ROLE = 'TRAIN') de im.DATA_MODEL: features numéricas e categorias mantidas pelos filtros ZERO_VARIANCE_FILTER e NEAR_ZERO_VARIANCE_FILTER (em SQL no DuckDB) e CORRELATION_FILTER (no R), os limiares usados e o SQL de projeção com o one-hot encoding, reaplicado por PredictModelData() na predição."
     },
     "technical_metadata": {
       "serialization_standard": "JSON Schema Draft 2020-12",

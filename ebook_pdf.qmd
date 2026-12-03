@@ -96,6 +96,10 @@ format:
 <!-- Ordem dos capitulos no PDF. Os componentes interativos ficam apenas no site. -->
 
 
+# Resumo {.unnumbered}
+
+{{< include _resumo.qmd >}}
+
 {{< include prefacio.qmd >}}
 
 {{< include autores.qmd >}}

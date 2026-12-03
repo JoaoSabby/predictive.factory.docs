@@ -81,6 +81,13 @@
   [@iso22989]. No projeto, cada feature é calculada por cliente (`SEQUENCIA_CLIENTE`) e
   data de referência.
 
+"gold standard": >-
+  Padrão ouro: implementação ou método reconhecido como a referência de qualidade, de
+  desempenho e de confiabilidade em sua área, contra a qual as alternativas são
+  comparadas. Na Predictive Factory, designa as bibliotecas e os sistemas, como o Oracle
+  Database, o DuckDB, o XGBoost e o Intel oneAPI, aos quais o processamento é delegado
+  para reduzir a dependência da linguagem de alto nível. Ver @sec-independencia-linguagem.
+
 "feature store": >-
   Repositório que reúne features preparadas, com linhagem e datas de referência, para
   reuso no treinamento e na predição de diferentes modelos; as features não são

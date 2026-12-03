@@ -1308,7 +1308,11 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#sec-requisito-independencia" id="toc-sec-requisito-independencia" class="nav-link" data-scroll-target="#sec-requisito-independencia"><span class="header-section-number">5.6.1</span> Requisito</a></li>
   </ul></li>
-  <li><a href="#sec-infraestrutura" id="toc-sec-infraestrutura" class="nav-link" data-scroll-target="#sec-infraestrutura"><span class="header-section-number">5.7</span> Infraestrutura</a></li>
+  <li><a href="#sec-infraestrutura" id="toc-sec-infraestrutura" class="nav-link" data-scroll-target="#sec-infraestrutura"><span class="header-section-number">5.7</span> Infraestrutura</a>
+  <ul class="collapse">
+  <li><a href="#sec-compilacao" id="toc-sec-compilacao" class="nav-link" data-scroll-target="#sec-compilacao"><span class="header-section-number">5.7.1</span> Compilação</a></li>
+  <li><a href="#sec-tuned" id="toc-sec-tuned" class="nav-link" data-scroll-target="#sec-tuned"><span class="header-section-number">5.7.2</span> Perfil do sistema operacional</a></li>
+  </ul></li>
   <li><a href="#sec-execucao" id="toc-sec-execucao" class="nav-link" data-scroll-target="#sec-execucao"><span class="header-section-number">5.8</span> Execução</a></li>
   </ul>
 </nav>
@@ -2335,23 +2339,119 @@ Tabela&nbsp;5.9: Camadas da Predictive Factory e dependência da linguagem
 </section>
 <section id="sec-infraestrutura" class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="sec-infraestrutura"><span class="header-section-number">5.7</span> Infraestrutura</h2>
-<p>O pipeline executa no servidor de processamento da instituição, um Dell PowerEdge MX740c com dois processadores Intel Xeon Platinum 8260 <span class="citation" data-cites="dellmx740c intel8260">(<a href="../apendices/referencias.html#ref-dellmx740c" role="doc-biblioref">Dell Technologies, 2026</a>; <a href="../apendices/referencias.html#ref-intel8260" role="doc-biblioref">Intel Corporation, 2026a</a>)</span>, da segunda geração Xeon Scalable (Cascade Lake). A <a href="#fig-cascade-lake" class="quarto-xref">Figura&nbsp;<span>5.10</span></a> mostra a organização de um nó Cascade Lake-SP de dois soquetes, no exemplo da NASA: cada soquete (<code>Physical id</code>) tem os seus núcleos, com dois identificadores lógicos por núcleo físico (hyper-threading, como <code>0/40</code>), os seus controladores de memória e a sua memória local; os soquetes se comunicam pelo UltraPath Interconnect. O nó da NASA tem 20 núcleos por soquete, e o Xeon Platinum 8260 tem 24, mas a organização é a mesma.</p>
+<p>O pipeline executa no servidor de processamento da instituição, um Dell PowerEdge MX740c com dois processadores Intel Xeon Platinum 8260 <span class="citation" data-cites="dellmx740c intel8260">(<a href="../apendices/referencias.html#ref-dellmx740c" role="doc-biblioref">Dell Technologies, 2026</a>; <a href="../apendices/referencias.html#ref-intel8260" role="doc-biblioref">Intel Corporation, 2026a</a>)</span>, da segunda geração Xeon Scalable (Cascade Lake). A <a href="#fig-cascade-lake" class="quarto-xref">Figura&nbsp;<span>5.11</span></a> mostra a organização de um nó Cascade Lake-SP de dois soquetes, no exemplo da NASA: cada soquete (<code>Physical id</code>) tem os seus núcleos, com dois identificadores lógicos por núcleo físico (hyper-threading, como <code>0/40</code>), os seus controladores de memória e a sua memória local; os soquetes se comunicam pelo UltraPath Interconnect. O nó da NASA tem 20 núcleos por soquete, e o Xeon Platinum 8260 tem 24, mas a organização é a mesma.</p>
+<p class="pf-badges" aria-label="Technologies">
+<a href="https://en.wikipedia.org/wiki/High-performance_computing" target="_blank" rel="noopener" title="HPC"><img src="../images/badges/tec-hpc.svg" alt="computing: HPC"></a>
+<a href="https://www.intel.com/content/www/us/en/architecture-and-technology/avx-512-overview.html" target="_blank" rel="noopener" title="AVX-512"><img src="../images/badges/tec-avx512.svg" alt="SIMD: AVX-512"></a>
+<a href="https://github.com/oneapi-src" target="_blank" rel="noopener" title="Intel oneAPI"><img src="../images/badges/tec-oneapi.svg" alt="toolkit: Intel oneAPI"></a>
+<a href="https://www.intel.com/content/www/us/en/developer/tools/oneapi/dpc-compiler.html" target="_blank" rel="noopener" title="Intel icx · icpx · ifx"><img src="../images/badges/tec-intel-compilers.svg" alt="compilers: Intel icx · icpx · ifx"></a>
+<a href="https://github.com/uxlfoundation/oneMath" target="_blank" rel="noopener" title="Intel oneMKL"><img src="../images/badges/tec-mkl.svg" alt="linear algebra: Intel oneMKL"></a>
+<a href="https://github.com/uxlfoundation/oneTBB" target="_blank" rel="noopener" title="Intel oneTBB"><img src="../images/badges/tec-tbb.svg" alt="parallelism: Intel oneTBB"></a>
+<a href="https://www.openmp.org/" target="_blank" rel="noopener" title="Intel OpenMP"><img src="../images/badges/tec-openmp.svg" alt="parallelism: Intel OpenMP"></a>
+<a href="https://github.com/microsoft/mimalloc" target="_blank" rel="noopener" title="mimalloc"><img src="../images/badges/tec-mimalloc.svg" alt="allocator: mimalloc"></a>
+<a href="https://github.com/jemalloc/jemalloc" target="_blank" rel="noopener" title="jemalloc"><img src="../images/badges/tec-jemalloc.svg" alt="allocator: jemalloc"></a>
+<a href="https://github.com/numactl/numactl" target="_blank" rel="noopener" title="numactl"><img src="../images/badges/tec-numactl.svg" alt="NUMA: numactl"></a>
+<a href="https://github.com/redhat-performance/tuned" target="_blank" rel="noopener" title="tuned"><img src="../images/badges/tec-tuned.svg" alt="system: tuned"></a>
+<a href="https://git.kernel.org/pub/scm/utils/tuna/tuna.git" target="_blank" rel="noopener" title="tuna"><img src="../images/badges/tec-tuna.svg" alt="system: tuna"></a>
+<a href="https://github.com/duckdb/duckdb" target="_blank" rel="noopener" title="DuckDB"><img src="../images/badges/tec-duckdb.svg" alt="analytics database: DuckDB"></a>
+<a href="https://www.oracle.com/database/" target="_blank" rel="noopener" title="Oracle Database"><img src="../images/badges/tec-oracle.svg" alt="database: Oracle Database"></a>
+<a href="https://github.com/dmlc/xgboost" target="_blank" rel="noopener" title="XGBoost"><img src="../images/badges/tec-xgboost.svg" alt="machine learning: XGBoost"></a>
+<a href="https://github.com/ropensci/targets" target="_blank" rel="noopener" title="targets"><img src="../images/badges/tec-targets.svg" alt="pipeline: targets"></a>
+<a href="https://github.com/ropensci/tarchetypes" target="_blank" rel="noopener" title="tarchetypes"><img src="../images/badges/tec-tarchetypes.svg" alt="pipeline: tarchetypes"></a>
+</p>
+<p>A <a href="#tbl-processador" class="quarto-xref">Tabela&nbsp;<span>5.10</span></a> resume a configuração do servidor e o significado de cada característica <span class="citation" data-cites="intel8260 dellmx740c">(<a href="../apendices/referencias.html#ref-dellmx740c" role="doc-biblioref">Dell Technologies, 2026</a>; <a href="../apendices/referencias.html#ref-intel8260" role="doc-biblioref">Intel Corporation, 2026a</a>)</span>.</p>
+<div id="tbl-processador" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,30,46]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-processador-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;5.10: Configuração do processador e do servidor
+</figcaption>
+<div aria-describedby="tbl-processador-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 30%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Característica</th>
+<th style="text-align: left;">Servidor</th>
+<th style="text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Processadores</td>
+<td style="text-align: left;">2 × Intel Xeon Platinum 8260 (Cascade Lake, 2019)</td>
+<td style="text-align: left;">Dois soquetes (dual socket) no Dell PowerEdge MX740c</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Núcleos e threads</td>
+<td style="text-align: left;">24 núcleos e 48 threads por processador; 48 e 96 no servidor</td>
+<td style="text-align: left;">Hyper-threading: duas threads lógicas por núcleo físico</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Frequência</td>
+<td style="text-align: left;">2,40 GHz base; 3,90 GHz turbo</td>
+<td style="text-align: left;">Frequência nominal e máxima de um núcleo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cache L3</td>
+<td style="text-align: left;">35,75 MB por processador</td>
+<td style="text-align: left;">Memória rápida compartilhada pelos núcleos do soquete</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Memória</td>
+<td style="text-align: left;">DDR4-2933, 6 canais por processador; cerca de 1,4 TB</td>
+<td style="text-align: left;">Memória local de cada soquete (NUMA)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Interconexão</td>
+<td style="text-align: left;">3 links UPI</td>
+<td style="text-align: left;">Comunicação entre os dois soquetes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Extensões do conjunto de instruções</strong></td>
+<td style="text-align: left;"><strong>SSE4.2, AVX, AVX2 e AVX-512</strong></td>
+<td style="text-align: left;">Instruções adicionais que aplicam a mesma operação a vários dados de uma vez (SIMD); o AVX-512 opera sobre vetores de 512 bits, ou oito números de precisão dupla</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Unidades FMA de AVX-512</strong></td>
+<td style="text-align: left;"><strong>2 por núcleo; 96 no servidor</strong></td>
+<td style="text-align: left;">Fused multiply-add: multiplicação e adição em uma única instrução, sobre vetores de 512 bits</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-xeon-2s" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagrama da Intel com dois processadores Xeon Scalable de segunda geração lado a lado, cada um com seis canais de memória DDR4, ligados entre si pelo Intel UPI; abaixo, as conexões DMI e PCI Express e o chipset Intel C620.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-xeon-2s-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../images/intel_xeon_2s_configuracao.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;5.10: Configuração típica de dois soquetes (2S) da segunda geração Intel Xeon Scalable: memória DDR4 local de cada processador, ligação entre os soquetes pelo Intel UPI e PCI Express. Fonte: Intel."><img src="../images/intel_xeon_2s_configuracao.png" class="img-fluid figure-img" style="width:80.0%" alt="Diagrama da Intel com dois processadores Xeon Scalable de segunda geração lado a lado, cada um com seis canais de memória DDR4, ligados entre si pelo Intel UPI; abaixo, as conexões DMI e PCI Express e o chipset Intel C620."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-xeon-2s-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5.10: Configuração típica de dois soquetes (2S) da segunda geração Intel Xeon Scalable: memória DDR4 local de cada processador, ligação entre os soquetes pelo Intel UPI e PCI Express. Fonte: Intel.
+</figcaption>
+</figure>
+</div>
+<p>Esses recursos ficam ociosos na maior parte das instalações. Programas distribuídos já compilados, como o R, os pacotes e as bibliotecas dos repositórios públicos, são gerados para o conjunto de instruções x86-64 comum a todos os processadores e não usam o AVX-512 nem as unidades FMA. Na Predictive Factory, a pilha de software é compilada para o Cascade Lake (<a href="#sec-compilacao" class="quarto-xref"><span>Seção 5.7.1</span></a>), de modo que o cálculo numérico usa os registradores de 512 bits e as duas unidades FMA de cada núcleo.</p>
 <div id="fig-cascade-lake" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Esquema da NASA de um nó com dois soquetes Cascade Lake-SP: em cada soquete, 20 núcleos numerados com o par físico e lógico, dois controladores de memória com 48 GB DDR4 cada e interface PCI Express; os soquetes ligados pelo UltraPath Interconnect a 62,4 GB/s.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cascade-lake-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../images/cascade_lake_processor_numbering.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;5.10: Configuração de um nó Cascade Lake-SP: numeração dos núcleos físicos e lógicos, controladores de memória e UltraPath Interconnect. Fonte: NASA Advanced Supercomputing Division [@nasacascadelake]."><img src="../images/cascade_lake_processor_numbering.jpg" class="img-fluid figure-img" style="width:75.0%" alt="Esquema da NASA de um nó com dois soquetes Cascade Lake-SP: em cada soquete, 20 núcleos numerados com o par físico e lógico, dois controladores de memória com 48 GB DDR4 cada e interface PCI Express; os soquetes ligados pelo UltraPath Interconnect a 62,4 GB/s."></a>
+<a href="../images/cascade_lake_processor_numbering.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figura&nbsp;5.11: Configuração de um nó Cascade Lake-SP: numeração dos núcleos físicos e lógicos, controladores de memória e UltraPath Interconnect. Fonte: NASA Advanced Supercomputing Division [@nasacascadelake]."><img src="../images/cascade_lake_processor_numbering.jpg" class="img-fluid figure-img" style="width:75.0%" alt="Esquema da NASA de um nó com dois soquetes Cascade Lake-SP: em cada soquete, 20 núcleos numerados com o par físico e lógico, dois controladores de memória com 48 GB DDR4 cada e interface PCI Express; os soquetes ligados pelo UltraPath Interconnect a 62,4 GB/s."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cascade-lake-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5.10: Configuração de um nó Cascade Lake-SP: numeração dos núcleos físicos e lógicos, controladores de memória e UltraPath Interconnect. Fonte: NASA Advanced Supercomputing Division <span class="citation" data-cites="nasacascadelake">(<a href="../apendices/referencias.html#ref-nasacascadelake" role="doc-biblioref">NASA Advanced Supercomputing Division, 2026a</a>)</span>.
+Figura&nbsp;5.11: Configuração de um nó Cascade Lake-SP: numeração dos núcleos físicos e lógicos, controladores de memória e UltraPath Interconnect. Fonte: NASA Advanced Supercomputing Division <span class="citation" data-cites="nasacascadelake">(<a href="../apendices/referencias.html#ref-nasacascadelake" role="doc-biblioref">NASA Advanced Supercomputing Division, 2026a</a>)</span>.
 </figcaption>
 </figure>
 </div>
 <p>Essa organização explica as escolhas de execução: o acesso à memória do outro soquete é mais lento que o acesso à memória local (NUMA). Por isso, <code>CreateNestedCluster()</code> lê a topologia com <code>lscpu</code>, agrupa os núcleos por nó NUMA e fixa cada worker do tuning em núcleos físicos exclusivos (<code>parallel::mcaffinity()</code>), e o <code>numactl</code> controla a política de memória por nó. A numeração dos núcleos lógicos indica quais identificadores compartilham o mesmo núcleo físico, o que orienta o limite de threads por processo.</p>
-<p>A pilha de software é compilada para essa microarquitetura (<a href="#tbl-pilha" class="quarto-xref">Tabela&nbsp;<span>5.10</span></a>). Os termos de High Performance Computing seguem o glossário do HECC da NASA <span class="citation" data-cites="nasahecc">(<a href="../apendices/referencias.html#ref-nasahecc" role="doc-biblioref">NASA Advanced Supercomputing Division, 2026b</a>)</span>.</p>
+<p>A pilha de software é compilada para essa microarquitetura (<a href="#tbl-pilha" class="quarto-xref">Tabela&nbsp;<span>5.11</span></a>). Os termos de High Performance Computing seguem o glossário do HECC da NASA <span class="citation" data-cites="nasahecc">(<a href="../apendices/referencias.html#ref-nasahecc" role="doc-biblioref">NASA Advanced Supercomputing Division, 2026b</a>)</span>.</p>
 <div id="tbl-pilha" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,72]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pilha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.10: Pilha de software do servidor
+Tabela&nbsp;5.11: Pilha de software do servidor
 </figcaption>
 <div aria-describedby="tbl-pilha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2403,7 +2503,120 @@ Tabela&nbsp;5.10: Pilha de software do servidor
 </div>
 </figure>
 </div>
-<p>As bibliotecas compiladas usam as opções <code>-O3 -march=cascadelake -mtune=cascadelake</code>, que habilitam as instruções AVX-512 do processador. A análise de desempenho usa o Intel VTune Profiler.</p>
+<section id="sec-compilacao" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="sec-compilacao"><span class="header-section-number">5.7.1</span> Compilação</h3>
+<p>Todas as aplicações e bibliotecas escritas em C, C++ e Fortran (o R, os pacotes com código nativo, o DuckDB, o XGBoost e a <code>sbyadanear</code>) foram compiladas com os compiladores Intel oneAPI, <code>icx</code>, <code>icpx</code> e <code>ifx</code> <span class="citation" data-cites="intelcompiler oneapi">(<a href="../apendices/referencias.html#ref-intelcompiler" role="doc-biblioref">Intel Corporation, 2026b</a>; <a href="../apendices/referencias.html#ref-oneapi" role="doc-biblioref">UXL Foundation, 2026</a>)</span>, configurados para o processador do servidor (<a href="#tbl-compilacao" class="quarto-xref">Tabela&nbsp;<span>5.12</span></a>). A análise de desempenho usa o Intel VTune Profiler.</p>
+<div id="tbl-compilacao" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,70]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-compilacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;5.12: Opções de compilação
+</figcaption>
+<div aria-describedby="tbl-compilacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Opção</th>
+<th style="text-align: left;">Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>-march=cascadelake</code></td>
+<td style="text-align: left;">Gera instruções específicas do Cascade Lake, inclusive AVX-512 e FMA; o binário só executa nesse processador ou em sucessores compatíveis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>-mtune=cascadelake</code></td>
+<td style="text-align: left;">Ordena e agenda as instruções para a microarquitetura Cascade Lake, aproveitando os recursos avançados de aceleração</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>-O3</code></td>
+<td style="text-align: left;">Nível máximo de otimização, com vetorização automática dos laços</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-tuned" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="sec-tuned"><span class="header-section-number">5.7.2</span> Perfil do sistema operacional</h3>
+<p>O servidor deixou o perfil de economia de energia (powersave) e passou ao perfil TuneD <code>hpc-ml-cascadelake</code>, criado para o projeto. Ele herda o perfil <code>throughput-performance</code> e o combina com ajustes próprios para cargas de HPC e Machine Learning <span class="citation" data-cites="oracletuned tunedgithub kernelsysctlvm">(<a href="../apendices/referencias.html#ref-oracletuned" role="doc-biblioref">Oracle Corporation, 2026c</a>; <a href="../apendices/referencias.html#ref-tunedgithub" role="doc-biblioref">Red Hat, 2026</a>; <a href="../apendices/referencias.html#ref-kernelsysctlvm" role="doc-biblioref">The Linux Kernel Documentation, 2021</a>)</span>, resumidos na <a href="#tbl-tuned" class="quarto-xref">Tabela&nbsp;<span>5.13</span></a>.</p>
+<div id="tbl-tuned" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,36,40]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tuned-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;5.13: Ajustes do perfil TuneD <code>hpc-ml-cascadelake</code>
+</figcaption>
+<div aria-describedby="tbl-tuned-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 36%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Subsistema</th>
+<th style="text-align: left;">Ajuste</th>
+<th style="text-align: left;">Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CPU</td>
+<td style="text-align: left;"><code>governor=performance</code>, <code>energy_perf_bias=performance</code>, <code>min_perf_pct=100</code></td>
+<td style="text-align: left;">Frequência máxima constante, sem latência de troca de estado</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Memória virtual</td>
+<td style="text-align: left;"><code>swappiness=1</code>, <code>vfs_cache_pressure=1</code>, <code>zone_reclaim_mode=0</code></td>
+<td style="text-align: left;">Manter dados e metadados em cache na memória</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Escrita em disco</td>
+<td style="text-align: left;"><code>dirty_ratio=30</code>, <code>dirty_background_ratio=15</code>, retenção de 60 s</td>
+<td style="text-align: left;">Usar a RAM como amortecedor de escrita, com continuidade de energia garantida</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Alocação</td>
+<td style="text-align: left;"><code>max_map_count=1048576</code>, <code>overcommit_memory=1</code></td>
+<td style="text-align: left;">Comportar reservas antecipadas de bibliotecas numéricas e arquivos mapeados</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NUMA</td>
+<td style="text-align: left;"><code>kernel.numa_balancing=0</code></td>
+<td style="text-align: left;">Não interferir na afinidade definida por <code>numactl</code> e <code>KMP_AFFINITY</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Escalonador</td>
+<td style="text-align: left;"><code>sched_migration_cost_ns=5000000</code> (5 ms)</td>
+<td style="text-align: left;">Reduzir a migração de threads e preservar os caches L1 e L2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rede</td>
+<td style="text-align: left;">buffers de 16 MiB, <code>busy_read</code> e <code>busy_poll</code> de 50 µs</td>
+<td style="text-align: left;">Ingestão do Oracle com menor latência, alinhada ao <code>sqlnet.ora</code> (buffers de 16 MiB e SDU de 2 MiB)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Huge pages</td>
+<td style="text-align: left;"><code>transparent_hugepages=madvise</code></td>
+<td style="text-align: left;">Páginas grandes apenas quando a aplicação pede</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Disco NVMe</td>
+<td style="text-align: left;"><code>readahead</code> de 16 MiB, <code>elevator=none</code></td>
+<td style="text-align: left;">Leitura sequencial de arquivos colunares e fila gerida pelo controlador</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>O isolamento de núcleos físicos não fica no perfil: é aplicado com o <code>tuna</code> durante o treinamento e desfeito ao final, para não reservar o servidor fora dessas janelas.</p>
+</section>
 </section>
 <section id="sec-execucao" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="sec-execucao"><span class="header-section-number">5.8</span> Execução</h2>
@@ -2418,7 +2631,7 @@ Tabela&nbsp;5.10: Pilha de software do servidor
 <div id="tbl-parametros-run" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,18,58]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-parametros-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.11: Parâmetros de <code>RunPipeline()</code>
+Tabela&nbsp;5.14: Parâmetros de <code>RunPipeline()</code>
 </figcaption>
 <div aria-describedby="tbl-parametros-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2468,11 +2681,11 @@ Tabela&nbsp;5.11: Parâmetros de <code>RunPipeline()</code>
 <p>O nome do target pode variar dentro da mesma learning task, para recortes do evento (por exemplo, <code>OF_INFLOW_AUTHORISED</code> e <code>OF_INFLOW_ALL</code>). Uma segunda chamada com os mesmos parâmetros não reprocessa o modelo: a existência do registro no Oracle interrompe a execução antes da geração dos dados. Se a execução for interrompida dentro do grafo, uma nova chamada retoma o pipeline: o <code>targets</code> executa apenas os nodes que não terminaram ou cujas dependências mudaram <span class="citation" data-cites="landau2021">(<a href="../apendices/referencias.html#ref-landau2021" role="doc-biblioref">Landau, 2021</a>)</span>.</p>
 <p>Somente uma learning task é executada por vez. No início, <code>RunPipeline()</code> cria o arquivo <code>predictive_factory.lock</code> na pasta <code>gpc.predictive.factory</code>, com o modelo, o PID e a hora de início, e o remove ao final, com sucesso ou com erro. Se o arquivo já existe, outra execução está em andamento e a nova chamada é interrompida com uma mensagem que mostra o conteúdo do lock. Se o processo do R for encerrado à força, o arquivo permanece e deve ser removido manualmente.</p>
 <p>A retomada depende do catálogo <code>im</code>, porque as publicações dos nodes já concluídos estão nele e não são refeitas. Antes do <code>tar_make()</code>, <code>CheckExecutionContext_IM()</code> lê a marca <code>im.RUN_CONTEXT</code>: se ela pertence ao mesmo modelo, <code>im</code> é preservado; se pertence a outro modelo ou não existe (por exemplo, quando o banco em memória foi reiniciado), as tabelas de <code>im</code> são removidas, a nova marca é gravada e o store do <code>targets</code> é invalidado, de modo que todos os nodes são refeitos e voltam a publicar em <code>im</code>.</p>
-<p>Em seguida, <code>SetOptions()</code> carrega as opções <code>predy_*</code> de <code>Sources/options.yaml</code> na tabela <code>im.ML_LIBRARY_OPTION</code>, de onde o processo principal e os workers as leem por <code>GetOption()</code>. As principais estão na <a href="#tbl-opcoes" class="quarto-xref">Tabela&nbsp;<span>5.12</span></a>; a lista completa, com as descrições, está no capítulo de opções (<a href="opcoes.html" class="quarto-xref"><span>Capítulo 8</span></a>). Para mudar um padrão, edita-se o arquivo YAML.</p>
+<p>Em seguida, <code>SetOptions()</code> carrega as opções <code>predy_*</code> de <code>Sources/options.yaml</code> na tabela <code>im.ML_LIBRARY_OPTION</code>, de onde o processo principal e os workers as leem por <code>GetOption()</code>. As principais estão na <a href="#tbl-opcoes" class="quarto-xref">Tabela&nbsp;<span>5.15</span></a>; a lista completa, com as descrições, está no capítulo de opções (<a href="opcoes.html" class="quarto-xref"><span>Capítulo 8</span></a>). Para mudar um padrão, edita-se o arquivo YAML.</p>
 <div id="tbl-opcoes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[40,16,44]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-opcoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.12: Principais opções da execução
+Tabela&nbsp;5.15: Principais opções da execução
 </figcaption>
 <div aria-describedby="tbl-opcoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2638,6 +2851,9 @@ SAITO, Takaya; REHMSMEIER, Marc. <a href="https://doi.org/10.1371/journal.pone.0
 </div>
 <div id="ref-snoek2012" class="csl-entry" role="listitem">
 SNOEK, Jasper; LAROCHELLE, Hugo; ADAMS, Ryan P. Practical <span>Bayesian</span> Optimization of Machine Learning Algorithms. <em>In</em>: 2012.
+</div>
+<div id="ref-kernelsysctlvm" class="csl-entry" role="listitem">
+THE LINUX KERNEL DOCUMENTATION. <strong><a href="https://www.kernel.org/doc/html/v5.14/admin-guide/sysctl/vm.html">Documentation for /proc/sys/vm/, versão 5.14</a></strong>. <em>[S.l.: S.n.]</em>.
 </div>
 <div id="ref-torvalds2007" class="csl-entry" role="listitem">
 TORVALDS, Linus. <strong>Re: [RFC] Convert builin-mailinfo.c to use The Better String Library</strong>. Lista de discussão git@vger.kernel.org, 2007. Disponível em: &lt;<a href="https://public-inbox.org/git/alpine.LFD.0.999.0709061839510.5626@evo.linux-foundation.org/">https://public-inbox.org/git/alpine.LFD.0.999.0709061839510.5626@evo.linux-foundation.org/</a>&gt;. Acesso em: 1 dez. 2026

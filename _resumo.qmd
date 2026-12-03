@@ -1,0 +1,24 @@
+<!-- Resumo do Technical Guide, incluido na capa (index.qmd) e no inicio do PDF. -->
+Modelos preditivos orientam decisões de relacionamento com clientes em instituições
+financeiras. Na prática corporativa, contudo, cada modelo tende a nascer como um projeto
+isolado, com features, código e critérios de qualidade próprios, o que dificulta a
+reprodução, a auditoria e a evolução dos modelos. Este Technical Guide apresenta a
+Predictive Factory, uma fábrica de modelos que generaliza os frameworks de @brito2024,
+para customer churn prediction em retail banking, e de @brito2025, para a predição do
+compartilhamento de dados no Open Banking, de modo que qualquer target possa ser modelado
+a partir das mesmas features. A geração das features é separada do modelo: 22 lineages
+auditadas compõem uma [feature store]{.gl} comum, e cada [learning task]{.gl} contribui
+apenas com a definição do seu target. A metodologia segue os artigos de origem, com
+janelas temporais, feature selection, imbalanced data treatment por ADASYN e NearMiss,
+XGBoost com Bayesian optimization e avaliação pela PR-AUC em holdout. A implementação
+minimiza a dependência da linguagem de alto nível: o processamento é delegado a
+implementações consideradas [padrão ouro]{.gl key="gold standard"} do mercado, como o
+Oracle Database, o DuckDB, o XGBoost e as bibliotecas Intel oneAPI compiladas para o
+processador do servidor, e dados, contratos e opções usam formatos abertos, o que
+favorece a portabilidade para outras linguagens. O alinhamento a normas internacionais,
+oficiais e atuais [@iso23053; @iso22989] e aos fatores de qualidade exigidos em auditorias
+de modelos de Machine Learning orienta a [lineage]{.gl}, a proveniência e o contrato de
+cada artefato. A versão atual trata a classificação binária; a arquitetura comporta a
+extensão para regressão, classificação multiclasse e explanatory model analysis. O guia
+reúne os fundamentos, a arquitetura, as features, a modelagem e a referência das funções,
+e constitui a especificação da implementação.

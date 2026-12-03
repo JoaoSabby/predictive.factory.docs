@@ -54,6 +54,11 @@
 #' variância em SQL, categorias fixadas no treino e projeção SQL como artefato), em
 #' estágio experimental.
 #'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(SelectFeatures, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "SelectFeatures_dependencias")`
+#'
 #' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
 #' @param thresholdFrequency Limiar da frequência relativa da moda (padrão: opção
 #'   `predy_features_modal_frequency_threshold`).
@@ -107,6 +112,7 @@ SelectFeatures <- function(
     ",
     params = list(splitSet)
   )
+  # Exclui as colunas-chave e as datas, que nao sao candidatas a feature
   colunas <- colunas[!(colunas$column_name %in% colunasChave) & toupper(colunas$data_type) != "DATE", ]
   # Texto e listas de valores (ENUM) viram indicadoras por categoria
   colunasTexto <- colunas$column_name[toupper(colunas$data_type) == "VARCHAR" | startsWith(toupper(colunas$data_type), "ENUM")]
@@ -188,6 +194,7 @@ SelectFeatures <- function(
     candidatas$expressao, " AS ", DBI::dbQuoteIdentifier(DuckdbConnection(), candidatas$nome),
     collapse = ",\n  "
   )
+  # Matriz de treino (TRAIN e VALID) com as candidatas remanescentes, para a correlacao
   dadosTreino <- FetchModelMatrix(
     tabela = splitSet,
     projectionSql = projecaoCandidatas,
@@ -200,6 +207,7 @@ SelectFeatures <- function(
     tidyselect::everything(),
     threshold = thresholdCorrelation
   ))
+  # Registra as removidas por correlacao e mantem as selecionadas
   removidasCorrelacao <- setdiff(candidatas$nome, mantidas)
   candidatas <- candidatas[candidatas$nome %in% mantidas, ]
 
@@ -221,6 +229,7 @@ SelectFeatures <- function(
     ),
     feature_count = nrow(candidatas)
   )
+  # Resumo no console
   cli::cli_alert_info("{nrow(candidatas)} coluna{?s} mantida{?s} na matriz do modelo")
 
   ## Retorno

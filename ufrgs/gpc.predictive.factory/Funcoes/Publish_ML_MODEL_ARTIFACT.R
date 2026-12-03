@@ -128,6 +128,8 @@ Publish_ML_MODEL_ARTIFACT <- function(
     id_ml_library_method = 2:6,
     metric_description = c("PR_AUC", "ROC_AUC", "SENSITIVITY", "SPECIFICITY", "ACCURACY")
   )
+  # Associa as metricas calculadas aos metodos de ML_LIBRARY_METHOD e monta o conteudo
+  # do artefato de desempenho
   metricasContrato <- merge(mapaMetricas, performanceMetrics, by = "METRIC")
   conteudoDesempenho <- list(
     threshold = GetOption("predy_positive_class_threshold"),

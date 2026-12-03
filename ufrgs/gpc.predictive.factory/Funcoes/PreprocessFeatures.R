@@ -32,6 +32,11 @@
 #' @section Efeitos Colaterais:
 #' - recria a tabela `im.DATA_MODEL`.
 #'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(PreprocessFeatures, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "PreprocessFeatures_dependencias")`
+#'
 #' @param historicalData Nome da tabela em `im` devolvido por
 #'   `ConsolidateHistoricalData()`.
 #'

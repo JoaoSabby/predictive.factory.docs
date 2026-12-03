@@ -13,6 +13,15 @@
 #' critério INMEMORY de \code{\link{DbDropMemoryTable}}. O caractere `_` no padrão
 #' `LIKE` corresponde a qualquer caractere.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbCleanTablesMemory, code = FALSE),
+#'   "DbCleanTablesMemory_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbCleanTablesMemory, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbCleanTablesMemory_dependencias")`
+#'
 #' @param prefixoTabelas Caractere com o prefixo das tabelas.
 #'
 #' @returns `TRUE`, invisível.

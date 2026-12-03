@@ -36,6 +36,11 @@
 #' @section Efeitos Colaterais:
 #' - recria a tabela `im.PREDICTION_DATA`.
 #'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(PredictModelData, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "PredictModelData_dependencias")`
+#'
 #' @param featureStore Resultado do node `featureStorePredicao`. Não é usado no corpo da
 #'   função: estabelece a dependência no grafo do `targets`.
 #' @param featureGeneration Inteiro com `ID_ML_FEATURE_GENERATION` da geração de

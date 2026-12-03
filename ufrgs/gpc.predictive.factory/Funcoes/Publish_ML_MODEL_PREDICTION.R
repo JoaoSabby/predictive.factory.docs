@@ -12,8 +12,7 @@
 #' `r lifecycle::badge("experimental")`
 #'
 #' Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com
-#' a
-#' faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
+#' a faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
 #'
 #' @details
 #' A faixa de risco usa o limiar \eqn{t} da opção `predy_positive_class_threshold` (padrão
@@ -48,8 +47,7 @@
 #' @param modelRegistry Inteiro com o identificador provisório do modelo.
 #' @param featureGeneration Inteiro com `ID_ML_FEATURE_GENERATION` da geração de predição.
 #' @param predictionResults Tibble produzida por `PredictModel()`, com
-#'   `SEQUENCIA_CLIENTE`,
-#'   `TARGET_PRED` e `TARGET_PROB`.
+#'   `SEQUENCIA_CLIENTE`, `TARGET_PRED` e `TARGET_PROB`.
 #' @param dataPredicao Data de referência das features de predição
 #'   (`dataPredictionFeatures`).
 #'
@@ -123,6 +121,7 @@ Publish_ML_MODEL_PREDICTION <- function(
     statement = "DELETE FROM im.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?",
     params = list(as.integer(modelRegistry))
   )
+  # Registra o data frame como tabela temporaria do DuckDB e grava as predicoes em im
   duckdb::duckdb_register(conn = DuckdbConnection(), name = "TMP_ML_MODEL_PREDICTION", df = registros)
   on.exit(duckdb::duckdb_unregister(conn = DuckdbConnection(), name = "TMP_ML_MODEL_PREDICTION"), add = TRUE)
   qtdRegistros <- DBI::dbExecute(

@@ -18,6 +18,15 @@
 #' Função introduzida na versão 0.2.0 do projeto, extraída de
 #' `TuneModelEvaluateXGBoostFolds()`, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(TuneModelEvaluateXGBoostFold, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "TuneModelEvaluateXGBoostFold_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(TuneModelEvaluateXGBoostFold, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "TuneModelEvaluateXGBoostFold_dependencias")`
+#'
 #' @param fold Inteiro com o número do fold.
 #' @param params Lista com os hiperparâmetros do candidato, `splits` e `innerThreads`.
 #'

@@ -28,6 +28,15 @@
 #' pelo `NLS_DATE_FORMAT` da sessão antes do `TO_DATE`; o formato da sessão deve ser
 #' compatível com `'YYYY-MM-DD'`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbCastSQL, code = FALSE),
+#'   "DbCastSQL_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbCastSQL, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbCastSQL_dependencias")`
+#'
 #' @param tipo Caractere: `"integer"`, `"double"`, `"float"`, `"character"`, `"date"`
 #'   ou `"logical"`.
 #' @param expressaoAlvo Caractere com a expressão SQL (ex.: `'"Cli"'` ou `"1"`). Se

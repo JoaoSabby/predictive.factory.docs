@@ -266,10 +266,9 @@ RunPipeline(
 
 
 Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se
-o
-modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
-ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
-final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
+o modelo preditivo já foi registrado para a combinação de parâmetros informada e,
+quando ainda não existe, gera a configuração de execução, dispara o pipeline `targets`
+e, ao final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
 
 ### Parâmetros
 
@@ -328,9 +327,8 @@ após o sucesso de todos os nodes.
 **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
 resultados. Por isso, quando o modelo é encontrado no Oracle ou em `dk`,
-`RunPipeline()`
-verifica se `im` ainda guarda esta execução (mesmo target, data de referência,
-horizonte e janelas) com identificadores definitivos e, nesse caso, chama
+`RunPipeline()` verifica se `im` ainda guarda esta execução (mesmo target, data de
+referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama
 `DeployDuckdb()` e `DeployOracle()`, que copiam apenas o que falta, e
 `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
 em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
@@ -1094,8 +1092,7 @@ chamada e a descrição do pipeline em construção.
 
 O nome da função construtora é obtido de `sys.call(-1)`, isto é, da chamada que invocou
 `ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da
-função
-construtora do pipeline, como em `BuildPipelineHistoricalData()`.
+função construtora do pipeline, como em `BuildPipelineHistoricalData()`.
 
 ### Ciclo de Vida
 
@@ -1168,9 +1165,9 @@ usuário, do processo, do servidor e da sessão R.
 
 Os dois nodes usam `tar_cue(mode = "always")` e, por isso, executam em toda chamada de
 `tar_make()`. `tablesInitialized` cria as tabelas da execução em `im`
-(`CreateMemoryTables()`)
-e é dependência de `CheckFeatureGenerationExists()`; assim, a cada execução as tabelas
-de `im` ausentes são criadas e a verificação da geração de features é refeita.
+(`CreateMemoryTables()`) e é dependência de `CheckFeatureGenerationExists()`; assim, a
+cada execução as tabelas de `im` ausentes são criadas e a verificação da geração de
+features é refeita.
 
 ### Nodes do Pipeline
 
@@ -1665,8 +1662,7 @@ A publicação dentro do grafo grava somente em `im`. A atribuição dos identif
 definitivos e a disponibilização no DuckDB nativo (`dk`) e no Oracle Database ocorrem
 uma única vez, após o término do `tar_make()`, em `RunPipeline()`
 (`AssignIdentifiers_ML_IM()`, `DeployDuckdb()` e `DeployOracle()`). Essa separação
-garante que o Oracle
-receba apenas execuções completas.
+garante que o Oracle receba apenas execuções completas.
 
 Os relatórios entram em `ML_MODEL_ARTIFACT` pelo `Publish_ML_MODEL_ARTIFACT()`: o
 model card em PDF (`VETIVER_MODEL_CARD`) e os relatórios do pointblank em HTML
@@ -2797,8 +2793,8 @@ removidas de `dk`. Uma geração só é recalculada quando o Oracle ainda não a
 (`CheckFeatureGenerationExists()`); se uma execução anterior a gravou em `dk` e falhou
 antes do Oracle, as features recalculadas substituem as de `dk`, e os dois destinos
 ficam com o mesmo snapshot. Gerações apenas reaproveitadas não têm linhas em `im` e
-não são alteradas. Em
-caso de erro, a transação é desfeita e as tabelas de `im` são preservadas.
+não são alteradas. Em caso de erro, a transação é desfeita e as tabelas de `im` são
+preservadas.
 
 ### Ciclo de Vida
 
@@ -2884,8 +2880,7 @@ tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador
 presente em `im` (geração de features ou modelo), a existência é verificada no Oracle
 pelo catálogo `ora`, com o identificador como bind variable, e a cópia
 (`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT <projeção> FROM im.<TABELA>`) ocorre
-apenas
-quando o Oracle ainda não tem linhas daquele identificador:
+apenas quando o Oracle ainda não tem linhas daquele identificador:
 
 | Tabela | Identificador verificado |
 |:---|:---|
@@ -3405,7 +3400,7 @@ GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -3449,14 +3444,14 @@ apenas os meses presentes em $M_c$. O desvio padrão é nulo quando o cliente te
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_BHL_MARGEM_CONTRIBUICAO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -3605,7 +3600,7 @@ GenerateFeatureLineage_IM_ML_CARTAO_CREDITO(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -3645,14 +3640,14 @@ no outro conjunto.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_CARTAO_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -3788,7 +3783,7 @@ GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -3820,14 +3815,14 @@ registro de `CARTEIRA_CLIENTE_META` no mês de `dataFeatures`.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_CARTEIRA_CLIENTE_META_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -3962,7 +3957,7 @@ GenerateFeatureLineage_IM_ML_CLIENTE(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -4001,14 +3996,14 @@ registros de `CLIENTE`. A restrição à população ocorre na junção à esque
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse
-nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+nome sem executar, pois a geração do contexto já foi publicada; caso contrário, executa
+cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -4148,7 +4143,7 @@ GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -4182,14 +4177,14 @@ selecionados os clientes distintos com essas contas em `MTB_EFETIVO_MENSAL`, com
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_COMPOSICAO_DIVIDA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -4327,7 +4322,7 @@ GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -4359,14 +4354,14 @@ Quando uma operação passa para crédito em liquidação, o sistema gestor pass
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_CREDITO_LIQUIDACAO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -4500,7 +4495,7 @@ GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -4537,14 +4532,14 @@ do registro $i$.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_DEBITO_AUTOMATICO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -4680,7 +4675,7 @@ GenerateFeatureLineage_IM_ML_FONTE_RENDA(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -4722,14 +4717,14 @@ removidos da tabela e recebem nulos na feature store, assim como os clientes sem
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_FONTE_RENDA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -4906,14 +4901,14 @@ indicadoras geradas pelo one-hot encoding na seleção de features.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_HISTORICO_AGENCIA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -5055,7 +5050,7 @@ GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -5086,14 +5081,14 @@ de categorias.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_HISTORICO_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -5231,7 +5226,7 @@ GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -5267,14 +5262,14 @@ sem limite positivo não entram no cálculo.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_LIMITE_CLI_MES_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -5408,10 +5403,10 @@ GenerateFeatureLineage_IM_ML_PERFIL_RISCO(
   dataFeatures,
   summaryWindow,
   landmarkWindow,
-  dataFeaturesSummary = data,
+  dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -5444,14 +5439,14 @@ END`, sem ramo `ELSE`.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_PERFIL_RISCO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -5585,7 +5580,7 @@ GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -5632,14 +5627,14 @@ entrada.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_PORTABILIDADE_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -5808,7 +5803,7 @@ GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -5852,14 +5847,14 @@ entrada. Não há corte de valores extremos.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_PORTABILIDADE_SALARIO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -6011,7 +6006,7 @@ GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -6042,14 +6037,14 @@ de valores.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_POS_KPI_CLIENTE_PF_MES_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -6191,7 +6186,8 @@ GenerateFeatureLineage_IM_ML_RFM(
   landmarkWindow = 36L,
   dataFeaturesSummary = "2025-12-01",
   dataFeaturesSnapshot = "2026-05-31",
-  dataFeaturesLandmark = "2023-06-01"
+  dataFeaturesLandmark = "2023-06-01",
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -6470,7 +6466,7 @@ GenerateFeatureLineage_IM_ML_RISCO_CLIENTE(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -6520,14 +6516,14 @@ valores iguais ou superiores a 1, o Oracle rejeita a conversão.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_RISCO_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -6681,7 +6677,8 @@ GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ(
   landmarkWindow = 36L,
   dataFeaturesSummary = "2025-08-01",
   dataFeaturesSnapshot = "2026-01-31",
-  dataFeaturesLandmark = "2023-02-01"
+  dataFeaturesLandmark = "2023-02-01",
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -6713,14 +6710,14 @@ texto de até 22 caracteres.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_SEGMENTO_PGC_BDQ_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -6860,7 +6857,8 @@ GenerateFeatureLineage_IM_ML_SHARE_WALLET(
   landmarkWindow = 36L,
   dataFeaturesSummary = ymd("2025-06-01"),
   dataFeaturesSnapshot = ymd("2025-11-01"),
-  dataFeaturesLandmark = ymd("2022-12-01")
+  dataFeaturesLandmark = ymd("2022-12-01"),
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -6917,14 +6915,14 @@ treino e predição.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_SHARE_WALLET_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -7089,7 +7087,7 @@ GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -7131,14 +7129,14 @@ O prefixo `VeqSaldo` é aplicado por `names_prefix` sobre valores que já começ
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_SLD_CONTA_CORR_POUP_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-retorna esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -7281,7 +7279,7 @@ GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -7329,14 +7327,14 @@ população válida; eles são descartados na junção à esquerda da feature st
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_TOMADOR_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -7490,7 +7488,7 @@ GenerateFeatureLineage_IM_ML_USO_DIGITAL(
   dataFeaturesSummary,
   dataFeaturesSnapshot,
   dataFeaturesLandmark,
-  dataFeaturesSnapshot
+  featureGenerationProcessed = FALSE
 )
 ```
 
@@ -7526,14 +7524,14 @@ $$\tilde{Q}_{c,t} = \mathrm{mediana}_{m} \sum_{i \in (c, m, t)} q_i$$
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
 `IM_ML_USO_DIGITAL_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-esse nome
-sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-`lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-para treino e uma vez para predição.
+esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+`DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+`Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+função é descoberta pelos pipelines de dados pelo prefixo
+`GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+predição.
 
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -7878,9 +7876,8 @@ WHERE f.ID_ML_FEATURE_GENERATION = <featureGeneration>
 ```
 
 O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1
-para
-o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre apenas
-na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
+para o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre
+apenas na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 
 ### Ciclo de Vida
 
@@ -11298,10 +11295,10 @@ preditivos. O objeto reúne o booster, o protótipo das features (nomes e
 tipos esperados na predição) e os metadados da execução: identificador do modelo,
 target, data de referência, janelas e métricas do holdout.
 
-O board é uma pasta (`pins::board_folder()`), em
-`Dados/<idModel>/vetiver_board`, dentro do store do `targets`; a remoção do store
-remove também o board. O modelo de referência continua sendo o JSON do XGBoost em
-`ML_MODEL_ARTIFACT` (`FIT_MODEL_XGBOOST_BINARY_LOGISTIC`); o objeto vetiver é a
+O board é uma pasta (`pins::board_folder()`), em `Dados/<idModel>/vetiver_board`,
+dentro do store do `targets`; a remoção do store remove também o board. O modelo de
+referência continua sendo o JSON do XGBoost em `ML_MODEL_ARTIFACT`
+(`FIT_MODEL_XGBOOST_BINARY_LOGISTIC`); o objeto vetiver é a
 camada de implantação e a base do model card (`PublishVetiverModelCard()`), e prepara
 a integração futura com o MLflow.
 
@@ -11549,10 +11546,9 @@ As regras vêm de `Sources/feature_store_rules.yaml`, gerado do DDL DuckDB de
 | demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
 
 Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a
-coluna.
-Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório mostra
-o resultado da geração de treino e o da geração de predição. Os valores ausentes passam
-nas regras de domínio (`na_pass = TRUE`), como no banco.
+coluna. Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório
+mostra o resultado da geração de treino e o da geração de predição. Os valores ausentes
+passam nas regras de domínio (`na_pass = TRUE`), como no banco.
 
 O agent não interrompe nem alerta o pipeline: o relatório é evidência de conformidade,
 pois o próprio banco já impõe as restrições. A verificação roda no DuckDB, sem trazer
@@ -11639,8 +11635,7 @@ PublishPointblankInformant(
 
 Monta, com um informant do pointblank, o dicionário das colunas de
 `ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório
-em
-HTML (artefato `POINTBLANK_INFO`).
+em HTML (artefato `POINTBLANK_INFO`).
 
 ### Parâmetros
 
@@ -11874,8 +11869,7 @@ ReadZipEntryRaw(fileZip)
 
 Extrai o primeiro arquivo de um `.zip` para a pasta temporária e devolve o seu conteúdo
 como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e
-não
-como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
+não como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
 
 ### Parâmetros
 
@@ -12277,8 +12271,7 @@ Publish_ML_MODEL_PREDICTION(
 
 
 Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com
-a
-faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
+a faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
 
 ### Parâmetros
 
@@ -12487,8 +12480,7 @@ Generate_TARGET(
 
 Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de deserção
 (`DESERCAO`): `TARGET` é verdadeiro para o cliente válido que ficou inativo no período
-do
-target.
+do target.
 
 ### Parâmetros
 
@@ -12509,8 +12501,7 @@ target.
 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
     própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro
-    dia
-    do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
+    dia do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
 1. grava `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA_TARGET`, `HORIZONTE_PREDITIVO`, `TARGET`
@@ -12588,8 +12579,7 @@ Generate_TARGET(
 
 Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de entrada
 de consentimento de Open Finance (`OF_INFLOW`): `TARGET` é verdadeiro para o cliente
-válido
-cujo primeiro consentimento de entrada ocorreu no período do target.
+válido cujo primeiro consentimento de entrada ocorreu no período do target.
 
 ### Parâmetros
 
@@ -12611,8 +12601,7 @@ cujo primeiro consentimento de entrada ocorreu no período do target.
 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
     própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro
-    dia
-    do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
+    dia do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
 1. grava `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA_TARGET`, `HORIZONTE_PREDITIVO`, `TARGET`
@@ -12684,8 +12673,8 @@ Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW(dataReferencia)
 
 Mantém no Oracle Database a tabela `OF_HIST_PRIMEIRO_CONSENT_INFLOW`, com a data do
 primeiro consentimento autorizado de Open Finance de entrada (consentimentos recebidos
-pelo Banrisul) de cada cliente. É a
-fonte do evento usada por `Generate_TARGET()` da learning task.
+pelo Banrisul) de cada cliente. É a fonte do evento usada por `Generate_TARGET()` da
+learning task.
 
 ### Parâmetros
 
@@ -12765,8 +12754,7 @@ Generate_TARGET(
 
 Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de saída de
 consentimento de Open Finance (`OF_OUTFLOW`): `TARGET` é verdadeiro para o cliente
-válido
-cujo primeiro consentimento de saída ocorreu no período do target.
+válido cujo primeiro consentimento de saída ocorreu no período do target.
 
 ### Parâmetros
 
@@ -12788,8 +12776,7 @@ cujo primeiro consentimento de saída ocorreu no período do target.
 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
     própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro
-    dia
-    do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
+    dia do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
 1. grava `SEQUENCIA_CLIENTE`, `DATA_REFERENCIA_TARGET`, `HORIZONTE_PREDITIVO`, `TARGET`
@@ -12861,8 +12848,8 @@ Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW(dataReferencia)
 
 Mantém no Oracle Database a tabela `OF_HIST_PRIMEIRO_CONSENT_OUTFLOW`, com a data do
 primeiro consentimento autorizado de Open Finance de saída (consentimentos transmitidos
-pelo Banrisul) de cada cliente. É a
-fonte do evento usada por `Generate_TARGET()` da learning task.
+pelo Banrisul) de cada cliente. É a fonte do evento usada por `Generate_TARGET()` da
+learning task.
 
 ### Parâmetros
 

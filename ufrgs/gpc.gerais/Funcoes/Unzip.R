@@ -1,61 +1,75 @@
-#' @title Descompactação Massiva de Arquivos ZIP com Barra de Progresso via progress
-#'
-#' @description
-#' Executa descompactação multi-thread em formato ZIP via binário 7zz com suporte
-#' AVX-512, sobrescrita forçada incondicional, monitoramento de progresso assíncrono
-#' via \pkg{progress} e retorno estruturado de metadados dos artefatos extraídos.
+#' @title Descompactar um Arquivo ZIP com o 7-Zip
 #'
 #' @usage
 #' Unzip(zipFile, exDir, files = NULL)
 #'
+#' @description
+#' Extrai o conteúdo, ou parte dele, de um arquivo ZIP com o executável `7zz` do
+#' ambiente HPC, exibe uma barra de progresso e retorna os caminhos, o tamanho do
+#' arquivo e a quantidade de arquivos extraídos.
+#'
 #' @details
-#' A extração exige explicitamente o diretório de destino (\code{exDir}) e utiliza
-#' o comando \code{x} do 7-Zip para preservar integralmente a hierarquia de
-#' subdiretórios armazenada no pacote, atuando como operação inversa à flag
-#' \code{-spf2} da compactação[cite: 2]. O escalonamento pleno de núcleos de CPU é
-#' garantido por \code{-mmt=on}, enquanto a sobrescrita incondicional e silenciosa
-#' de arquivos existentes é imposta explicitamente por \code{-aoa} combinada com
-#' \code{-y}[cite: 2]. Caso o parâmetro \code{files} seja informado, um manifesto
-#' temporário
-#' em disco (\code{@listFile}) restringe a descompactação exclusivamente aos caminhos
-#' solicitados[cite: 3, 4].
+#' A extração usa o comando `x`, que recria a hierarquia de pastas armazenada no ZIP
+#' (operação inversa de `-spf2` em \code{\link{Zip}}). A pasta de destino é criada,
+#' com as pastas intermediárias, quando não existe.
 #'
-#' @section Flow Chart:
-#' `r flow_embed(flow_view(Unzip, code = FALSE), "Unzip")`
+#' Parâmetros do `7zz`:
 #'
-#' @param zipFile Vetor de caracteres com o caminho absoluto ou relativo do arquivo
-#'   \code{.zip} de origem.
-#' @param exDir Vetor de caracteres obrigatório indicando o diretório de destino para
-#'   extração. Será criado recursivamente caso não exista.
-#' @param files Vetor de caracteres opcional contendo os caminhos internos específicos
-#'   a extrair. Se \code{NULL} (padrão), extrai todo o conteúdo do arquivo.
+#' | Parâmetro | Efeito |
+#' |---|---|
+#' | `-aoa` | sobrescreve, sem perguntar, os arquivos existentes no destino |
+#' | `-mmt=on` | uso de todas as threads disponíveis |
+#' | `-y` | confirma automaticamente as perguntas do executável |
+#' | `-bsp1`, `-bse2` | progresso na saída padrão e erros na saída de erro |
+#' | `-o<destino>` | pasta de destino |
 #'
-#' @return Retorna uma \code{list} contendo os metadados da operação de extração:
-#'   \code{full_path} (caminho canônico do arquivo compactado),
-#'   \code{extract_dir} (caminho canônico do diretório de destino),
-#'   \code{size_mb} (tamanho do pacote original em Megabytes) e
-#'   \code{extracted_files} (contagem inteira de arquivos processados).
+#' Com `files` informado, os caminhos internos são gravados em um arquivo temporário
+#' (`@lista`), e somente eles são extraídos e contados. O processo é executado em
+#' segundo plano com \pkg{processx}; a saída é lida a cada 50 ms para atualizar a barra
+#' do \pkg{progress}. Ao final, o conteúdo é listado (`7zz l -slt`) para contar os
+#' arquivos, sem as pastas.
 #'
-#' @seealso \code{\link[progress]{progress_bar}}, \code{\link[processx]{process}}[cite: 2]
+#' @section Fluxo Lógico:
+#' 1. Valida `exDir`, o executável `/opt/hpc/devtools/7z/latest/7zz` e o arquivo ZIP.
+#' 1. Cria a pasta de destino, quando necessário.
+#' 1. Executa a extração com acompanhamento do progresso.
+#' 1. Verifica o status de saída e interrompe com a saída de erro em caso de falha.
+#' 1. Conta os arquivos extraídos.
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(Unzip, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "Unzip_dependencias")`
+#'
+#' @param zipFile Caractere com o caminho do arquivo ZIP de origem.
+#' @param exDir Caractere com a pasta de destino; obrigatório.
+#' @param files Vetor de caracteres com os caminhos internos a extrair. Com `NULL`
+#'   (padrão), extrai todo o conteúdo.
+#'
+#' @returns Lista com `full_path` (caminho normalizado do ZIP), `extract_dir` (pasta de
+#'   destino normalizada), `size_mb` (tamanho do ZIP em MiB) e `extracted_files`
+#'   (quantidade de arquivos extraídos, sem pastas).
+#'
+#' @seealso \code{\link{Zip}}, \code{\link{Recovery}},
+#'   \code{\link[processx]{process}}, \code{\link[progress]{progress_bar}}
 #'
 #' @references
-#' Pavlov, I. (2024). 7-Zip Command Line Version User's Guide.[cite: 2]
-#' Disponível em: \url{https://www.7-zip.org/}.[cite: 2]
+#' Pavlov, I. 7-Zip: Command Line Version User's Guide.
+#' \url{https://7-zip.opensource.jp/chm/cmdline/}
 #'
 #' @examples
 #' \dontrun{
 #' infoUnzip <- Unzip("/tmp/modelo.zip", "/dados/extraidos")
-#' print(infoUnzip)
 #' }
 #'
 #' @importFrom glue glue
 #' @importFrom pacman p_load
 #' @importFrom processx process
 #' @importFrom progress progress_bar
-#'
 #' @export
 Unzip <- function(zipFile, exDir, files = NULL){
   
+  # Garante o pacote da barra de progresso
   pacman::p_load(progress)
   
   # Validacao obrigatoria da passagem do diretorio de destino
@@ -83,6 +97,7 @@ Unzip <- function(zipFile, exDir, files = NULL){
     # Criacao recursiva do diretorio de destino caso nao exista
     dir.create(exDir, recursive = TRUE, showWarnings = FALSE)
   }
+  # Caminho normalizado da pasta de destino
   outDir <- normalizePath(exDir, mustWork = TRUE)
   
   # Montagem base dos argumentos para extracao completa com sobrescrita forcada
@@ -176,6 +191,7 @@ Unzip <- function(zipFile, exDir, files = NULL){
     # Contagem restrita aos alvos extraidos caso seja extracao seletiva
     listArgs <- c(listArgs, files)
   }
+  # Lista o conteudo do ZIP em formato tecnico (uma propriedade por linha)
   listRes <- system2(
     command = bin7z,
     args = listArgs,
@@ -187,7 +203,7 @@ Unzip <- function(zipFile, exDir, files = NULL){
   attrLines <- listRes[grepl("^Attributes = ", listRes)]
   filesCount <- sum(!grepl("^Attributes = [A-Za-z0-9_]*D", attrLines))
   
-  # Coleta de metadados padrao via file.info do pacote original
+  # Coleta de metadados do arquivo ZIP via file.info
   fileMetadata <- file.info(inArchive)
   
   # Ajusta o retorno

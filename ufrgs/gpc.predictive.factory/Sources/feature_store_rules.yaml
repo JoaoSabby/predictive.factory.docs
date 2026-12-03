@@ -1,6 +1,25 @@
-# Gerado por scripts/features-catalogo.R a partir do DDL DuckDB de ML_FEATURE_STORE e
-# dos cabecalhos roxygen das lineages. Nao editar a mao.
-# Usado por PublishPointblankAgent() e PublishPointblankInformant().
+#' @title Regras das colunas de ML_FEATURE_STORE para os relatórios do pointblank
+#'
+#' @description
+#' Uma entrada por coluna de `ML_FEATURE_STORE`, com a lineage, o tipo no DuckDB, a
+#' obrigatoriedade, a descrição e a regra de domínio, usadas por
+#' `PublishPointblankAgent()` (validação) e `PublishPointblankInformant()` (informações).
+#'
+#' @details
+#' Arquivo gerado por `scripts/features-catalogo.R` a partir do DDL DuckDB de
+#' `ML_FEATURE_STORE` (tipos, `NOT NULL` e `CHECK`) e dos cabeçalhos roxygen das
+#' lineages (descrições); não deve ser editado manualmente. A regra (`rule`) é uma
+#' lista de valores (`in_set`), uma faixa (`between`), um mínimo (`gte`, `gt`), uma
+#' expressão SQL (`expr`) ou ausente, quando a coluna não tem restrição de domínio.
+#'
+#' @references
+#' Iannone, R.; Vargas, M. pointblank: Data Validation and Organization of Metadata.
+#' \url{https://rstudio.github.io/pointblank/}
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
 - column: ID_ML_FEATURE_GENERATION
   lineage: CHAVE
   data_type: INTEGER

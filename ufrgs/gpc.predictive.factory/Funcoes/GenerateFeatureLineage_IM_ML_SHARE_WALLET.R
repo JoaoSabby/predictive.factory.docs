@@ -9,7 +9,8 @@
 #'   landmarkWindow = 36L,
 #'   dataFeaturesSummary = ymd("2025-06-01"),
 #'   dataFeaturesSnapshot = ymd("2025-11-01"),
-#'   dataFeaturesLandmark = ymd("2022-12-01")
+#'   dataFeaturesLandmark = ymd("2022-12-01"),
+#'   featureGenerationProcessed = FALSE
 #' )
 #'
 #' @description
@@ -50,14 +51,14 @@
 #'
 #' A função segue o contrato comum das lineages: monta o nome da tabela de saída
 #' `IM_ML_SHARE_WALLET_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-#' esse nome
-#' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-#' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-#' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-#' `lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-#' em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-#' pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-#' para treino e uma vez para predição.
+#' esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+#' executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+#' `DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+#' auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+#' `Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+#' função é descoberta pelos pipelines de dados pelo prefixo
+#' `GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+#' predição.
 #'
 #' As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 #' variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -150,8 +151,7 @@
 #'   padrão de referência: `ymd("2025-11-01")`, sobrescrito pelos pipelines.
 #' @param summaryWindow Inteiro com o número de meses da summary window. Compõe
 #'   `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `6L`,
-#'   sobrescrito pelos
-#'   pipelines.
+#'   sobrescrito pelos pipelines.
 #' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe
 #'   `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência:
 #'   `36L`, sobrescrito pelos pipelines.
@@ -161,8 +161,7 @@
 #'   `ymd("2025-06-01")`, sobrescrito pelos pipelines.
 #' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.
 #'   Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de
-#'   referência: `ymd("2025-11-01")`,
-#'   sobrescrito pelos pipelines.
+#'   referência: `ymd("2025-11-01")`, sobrescrito pelos pipelines.
 #' @param dataFeaturesLandmark Data inicial da landmark window, no formato
 #'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor
 #'   padrão de referência:
@@ -250,6 +249,7 @@ GenerateFeatureLineage_IM_ML_SHARE_WALLET <- function(
     dataFeaturesSnapshot = dataFeaturesSnapshot,
     dataFeaturesLandmark = dataFeaturesLandmark
   )
+  # Nomes das tabelas temporarias: operacoes no SFN, operacoes no banco e share of wallet
   tabelaFeatureTmp_SFN <- str_c("IM_TMP_ML_SHARE_WALLET_", str_to_upper(sufixoTabela), "_SFN")
   tabelaFeatureTmp_BAN <- str_c("IM_TMP_ML_SHARE_WALLET_", str_to_upper(sufixoTabela), "_BAN")
   tabelaFeatureTmp_SHW <- str_c("IM_TMP_ML_SHARE_WALLET_", str_to_upper(sufixoTabela), "_SHW")

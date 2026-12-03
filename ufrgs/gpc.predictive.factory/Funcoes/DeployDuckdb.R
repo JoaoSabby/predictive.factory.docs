@@ -28,8 +28,8 @@
 #' (`CheckFeatureGenerationExists()`); se uma execução anterior a gravou em `dk` e falhou
 #' antes do Oracle, as features recalculadas substituem as de `dk`, e os dois destinos
 #' ficam com o mesmo snapshot. Gerações apenas reaproveitadas não têm linhas em `im` e
-#' não são alteradas. Em
-#' caso de erro, a transação é desfeita e as tabelas de `im` são preservadas.
+#' não são alteradas. Em caso de erro, a transação é desfeita e as tabelas de `im` são
+#' preservadas.
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(DeployDuckdb, prefix = "##", code = FALSE,

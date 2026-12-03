@@ -18,6 +18,15 @@
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (remoção do
 #' LightGBM), em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(FitModel, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "FitModel_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(FitModel, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "FitModel_dependencias")`
+#'
 #' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
 #' @param hyperParams Lista devolvida por `TuneModel()`.
@@ -48,6 +57,7 @@ FitModel <- function(splitSet, selectFeaturesFilter, hyperParams){
   if(engineModel != "xgboost"){
     stop(glue::glue("FitModel: algoritmo nao implementado {engineModel}"), call. = FALSE)
   }
+  # Ajuste do modelo pelo algoritmo configurado
   fileModel <- FitModelXGBoost(
     splitSet = splitSet,
     selectFeaturesFilter = selectFeaturesFilter,

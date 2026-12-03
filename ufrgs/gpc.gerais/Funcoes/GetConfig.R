@@ -12,6 +12,15 @@
 #' ordem, a opção do R, a variável de ambiente associada e o valor padrão declarado.
 #' Qualquer erro na consulta resulta no retorno de `default`; avisos são suprimidos.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(GetConfig, code = FALSE),
+#'   "GetConfig_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(GetConfig, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "GetConfig_dependencias")`
+#'
 #' @param configName Caractere com o nome da opção.
 #' @param default Valor retornado quando a opção não está definida. Padrão `NULL`.
 #'

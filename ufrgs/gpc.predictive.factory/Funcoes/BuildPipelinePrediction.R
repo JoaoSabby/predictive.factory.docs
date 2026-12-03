@@ -34,6 +34,10 @@
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BuildPipelinePrediction, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "BuildPipelinePrediction_fluxo")`
+#'
 #' @returns Lista invisível de objetos `tar_target`.
 #'
 #' @family Construção do Pipeline

@@ -13,6 +13,15 @@
 #' falhas por tarefa (`crashes_max`) e preservação de variáveis globais, opções e
 #' pacotes entre tarefas (`reset_* = FALSE`), sem coleta de lixo entre tarefas.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(CreateCrewController, code = FALSE),
+#'   "CreateCrewController_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(CreateCrewController, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "CreateCrewController_dependencias")`
+#'
 #' @param name Caractere com o nome do controlador, usado em `tar_resources()`.
 #' @param workers Inteiro com o número máximo de workers. Padrão `1L`.
 #' @param backup Controlador de reserva para tarefas que excedem `crashes_max`, ou

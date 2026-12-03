@@ -14,6 +14,15 @@
 #' tabela sem passar pela lixeira. Falhas do banco (ex.: tabela bloqueada) geram aviso
 #' no console, sem interromper a execução.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbDropMemoryTable, code = FALSE),
+#'   "DbDropMemoryTable_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbDropMemoryTable, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbDropMemoryTable_dependencias")`
+#'
 #' @param nomeTabela Caractere com o nome da tabela; é convertido para maiúsculas.
 #'
 #' @returns Lógico, invisível: `TRUE` quando a tabela foi excluída; `FALSE` quando não

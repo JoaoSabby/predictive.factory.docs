@@ -11,6 +11,15 @@
 #' A expressão é capturada sem avaliação e repassada a \code{\link{DbCastToInteger}}
 #' com `bquote()`, preservando o nome da coluna.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbCastTo_SEQUENCIA_CLIENTE, code = FALSE),
+#'   "DbCastTo_SEQUENCIA_CLIENTE_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbCastTo_SEQUENCIA_CLIENTE, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbCastTo_SEQUENCIA_CLIENTE_dependencias")`
+#'
 #' @param expressaoAlvo Nome da coluna, expressão ou `NULL`.
 #'
 #' @returns Objeto `sql` com a conversão ou lista de metadados (ver

@@ -7,10 +7,10 @@
 #'   dataFeatures,
 #'   summaryWindow,
 #'   landmarkWindow,
-#'   dataFeaturesSummary = data,
+#'   dataFeaturesSummary,
 #'   dataFeaturesSnapshot,
 #'   dataFeaturesLandmark,
-#'   dataFeaturesSnapshot
+#'   featureGenerationProcessed = FALSE
 #' )
 #'
 #' @description
@@ -27,14 +27,14 @@
 #'
 #' A função segue o contrato comum das lineages: monta o nome da tabela de saída
 #' `IM_ML_PERFIL_RISCO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
-#' esse nome
-#' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-#' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-#' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-#' `lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-#' em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-#' pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-#' para treino e uma vez para predição.
+#' esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário,
+#' executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+#' `DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+#' auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+#' `Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+#' função é descoberta pelos pipelines de dados pelo prefixo
+#' `GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+#' predição.
 #'
 #' As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 #' variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -106,8 +106,7 @@
 #'   `bindVariables`, declarada no bloco PL/SQL do CTAS.
 #' @param dataFeaturesSummary Data inicial da summary window, no formato
 #'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor
-#'   padrão de referência: `data`,
-#'   sobrescrito pelos pipelines.
+#'   padrão de referência: `data`, sobrescrito pelos pipelines.
 #' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.
 #'   Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
 #' @param dataFeaturesLandmark Data inicial da landmark window, no formato

@@ -180,6 +180,7 @@ LogNodeRun <- function(
     stop(e) # Lanca o erro de volta para o targets agir
   })
   
+  # Retorna o valor produzido pelo comando do target
   return(resultado)
 }
 ####

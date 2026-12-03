@@ -24,6 +24,15 @@
 #' @section Efeitos Colaterais:
 #' - remove as tabelas do catálogo `im`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DropTables_ML_IM, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "DropTables_ML_IM_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DropTables_ML_IM, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DropTables_ML_IM_dependencias")`
+#'
 #' @returns Vetor de caracteres, invisível, com as tabelas removidas.
 #'
 #' @family Fluxo de Dados

@@ -1,65 +1,69 @@
-#' @title Criação de Join Group In-Memory no Banco de Dados Oracle
+#' @title Criar um Join Group do Oracle Database In-Memory
 #'
-#' @usage DbCreateJoinGroup(tableName, tablesJoin, keyJoin)
+#' @usage
+#' DbCreateJoinGroup(tableName, tablesJoin, keyJoin)
 #'
 #' @description
-#' Função destinada à criação de um Join Group na arquitetura In-Memory do Oracle
-#' Database. Esta estrutura otimiza a execução de consultas baseadas em junções de
-#' tabelas ao armazenar arrays de dicionários de compressão comuns em memória.
+#' Recria um join group In-Memory com a mesma coluna de junção em várias tabelas e força
+#' a repopulação dessas tabelas no column store, para que passem a compartilhar o
+#' dicionário de compressão.
 #'
 #' @details
-#' A criação de Join Groups otimiza operações de junção ao compartilhar dicionários
-#' globais para as colunas especificadas. As operações de junção, representadas na
-#' álgebra relacional como $A \bowtie B$, tornam-se computacionalmente eficientes,
-#' minimizando o uso de CPU no desdobramento de dicionários durante os algoritmos de
-#' *hash joins* executados pelo otimizador de banco de dados. A complexidade do hash 
-#' join aproxima-se de $\mathcal{O}(N)$.
+#' Em um join group, as colunas de junção das tabelas usam um dicionário global comum.
+#' Na junção \eqn{A \bowtie B}, o hash join compara os códigos do dicionário em vez dos
+#' valores, o que dispensa a decodificação e reduz o uso de CPU.
 #'
-#' O comando gerado segue a sintaxe estruturada (DDL) do Oracle:
-#' \code{CREATE INMEMORY JOIN GROUP nome (tab_1(coluna), tab_2(coluna));}
+#' Etapas:
 #'
-#' É imperativo que a função externa \code{ConexaoDb()} já esteja disponível no
-#' escopo global para prover o objeto de conexão da biblioteca \pkg{DBI} integrada
-#' nativamente ao driver \pkg{ROracle}.
+#' 1. Remove o join group de mesmo nome, se existir (erros são ignorados).
+#' 1. Cria o join group com o comando
+#'     `CREATE INMEMORY JOIN GROUP nome (tabela_1(chave), tabela_2(chave), ...)`.
+#' 1. Executa `COMMIT`.
+#' 1. Força a repopulação de cada tabela com `DBMS_INMEMORY.REPOPULATE` no esquema
+#'     `BDQ`, pois o dicionário comum só é aplicado aos dados populados após a criação.
 #'
-#' @param tableName \code{character}. Nome do Join Group a ser criado no esquema.
-#' @param tablesJoin \code{character}. Vetor de strings contendo os nomes das
-#' tabelas físicas que farão parte do agrupamento In-Memory.
-#' @param keyJoin \code{character}. Nome da coluna chave utilizada para realizar a
-#' junção comum entre as tabelas parametrizadas.
+#' Uma falha na criação ou na repopulação interrompe a execução com o comando enviado e
+#' a mensagem do banco.
 #'
-#' @return Retorna de forma invisível o resultado da execução nativa da função
-#' \code{dbExecute}, que representa a quantidade de linhas afetadas (0 para DDL).
+#' @section Funções Chamadas:
+#' \code{\link{ConexaoDB}}, \code{\link[DBI]{dbExecute}}.
 #'
-#' @seealso \code{\link[DBI]{dbExecute}}, \code{\link[glue]{glue}}
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbCreateJoinGroup, code = FALSE),
+#'   "DbCreateJoinGroup_fluxo")`
+#'
+#' @param tableName Caractere com o nome do join group.
+#' @param tablesJoin Vetor de caracteres com os nomes físicos das tabelas, no esquema
+#'   `BDQ`.
+#' @param keyJoin Caractere com o nome da coluna de junção, comum a todas as tabelas.
+#'
+#' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.
+#'
+#' @seealso \code{\link{DbCreateTableMemoryFromQuery}}, \code{\link[DBI]{dbExecute}}
 #'
 #' @references
-#' Oracle Corporation. Oracle Database In-Memory Guide, 21c. Seção: In-Memory Join
-#' Groups. Disponível em: https://docs.oracle.com/en/database/oracle/oracle-database
+#' Oracle Database In-Memory Guide 19c: Optimizing Joins with Join Groups.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/optimizing-joins-with-join-groups.html}
+#'
+#' Oracle Database PL/SQL Packages and Types Reference 19c: DBMS_INMEMORY.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_INMEMORY.html}
 #'
 #' @examples
 #' \dontrun{
-#' # Definicao dos parametros exigidos para a criacao do Join Group
-#' nomeGrupo <- "JG_SEQUENCIA_CLIENTE"
-#' tabelas <- c("TABELA_01", "TABELA_02", "TABELA_03")
-#' chave <- "SEQUENCIA_CLIENTE"
-#'
-#' # Execucao da funcao geradora
 #' DbCreateJoinGroup(
-#'   tableName = nomeGrupo,
-#'   tablesJoin = tabelas,
-#'   keyJoin = chave
+#'   tableName = "JG_SEQUENCIA_CLIENTE",
+#'   tablesJoin = c("IM_ML_CLIENTE_TREINO", "IM_ML_RFM_TREINO"),
+#'   keyJoin = "SEQUENCIA_CLIENTE"
 #' )
 #' }
 #'
 #' @importFrom DBI dbExecute
 #' @importFrom glue glue
 #' @importFrom purrr walk
-#'
 #' @export
 DbCreateJoinGroup <- function(tableName, tablesJoin, keyJoin){
   
-  # Elimina join group se existir
+  # Elimina o join group de mesmo nome, se existir; o erro de grupo inexistente e ignorado
   try(DBI::dbExecute(ConexaoDB(), glue::glue("DROP INMEMORY JOIN GROUP {tableName}")), silent = TRUE)
   
   # Formata a string de cada elemento do vetor com a respectiva coluna de join
@@ -84,9 +88,11 @@ DbCreateJoinGroup <- function(tableName, tablesJoin, keyJoin){
     }
   )  
   
+  # Confirma a transacao
   dbExecute(ConexaoDB(), "COMMIT")
   
-  # Dispara a transferencia dos blocos do armazenamento fisico para a memoria
+  # Forca a repopulacao de cada tabela no column store, para que os dados passem a
+  # usar o dicionario comum do join group
   purrr::walk(tablesJoin, function(tableJoin){
     
     # Monta query para forcar populacao
@@ -100,7 +106,7 @@ DbCreateJoinGroup <- function(tableName, tablesJoin, keyJoin){
       END;
     ")
     
-    # O motor consolidara os dois objetos simultaneamente no dicionario comum
+    # Executa a repopulacao e interrompe com o comando e a mensagem do banco em caso de falha
     tryCatch(
       expr =  dbExecute(
         conn = ConexaoDB(), 
@@ -112,7 +118,7 @@ DbCreateJoinGroup <- function(tableName, tablesJoin, keyJoin){
     )
   })
   
-  # Funcao sem retorno
+  # Retorno invisivel (funcao chamada pelo efeito colateral)
   invisible()
 }
 ####

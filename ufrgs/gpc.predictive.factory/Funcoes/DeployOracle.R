@@ -17,8 +17,7 @@
 #' presente em `im` (geração de features ou modelo), a existência é verificada no Oracle
 #' pelo catálogo `ora`, com o identificador como bind variable, e a cópia
 #' (`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT <projeção> FROM im.<TABELA>`) ocorre
-#' apenas
-#' quando o Oracle ainda não tem linhas daquele identificador:
+#' apenas quando o Oracle ainda não tem linhas daquele identificador:
 #'
 #' | Tabela | Identificador verificado |
 #' |:---|:---|

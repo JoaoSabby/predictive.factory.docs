@@ -8,8 +8,7 @@
 #'
 #' Extrai o primeiro arquivo de um `.zip` para a pasta temporária e devolve o seu conteúdo
 #' como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e
-#' não
-#' como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
+#' não como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
 #'
 #' @details
 #' O contrato registra `raw_format = "json"` e o resumo SHA-256 dos bytes do JSON; a
@@ -18,6 +17,15 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(ReadZipEntryRaw, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "ReadZipEntryRaw_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(ReadZipEntryRaw, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "ReadZipEntryRaw_dependencias")`
 #'
 #' @param fileZip Caminho do arquivo `.zip`.
 #'

@@ -40,6 +40,11 @@
 #' @section Efeitos Colaterais:
 #' - grava `predictive_model.zip` na pasta de artefatos do modelo.
 #'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(FitModelXGBoost, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "FitModelXGBoost_dependencias")`
+#'
 #' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
 #' @param hyperParams Lista devolvida por `TuneModel()`.

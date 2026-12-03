@@ -18,6 +18,15 @@
 #' Função introduzida na versão 0.2.0 do projeto, extraída de `EvaluateModel()` e
 #' `PredictModel()`, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(LoadModelXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "LoadModelXGBoost_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(LoadModelXGBoost, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "LoadModelXGBoost_dependencias")`
+#'
 #' @param fileModel Caminho do arquivo `.zip` do modelo.
 #'
 #' @returns Objeto `xgb.Booster`.

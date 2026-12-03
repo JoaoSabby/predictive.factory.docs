@@ -15,7 +15,8 @@ GenerateFeatureLineage_IM_ML_RFM(
   landmarkWindow = 36L,
   dataFeaturesSummary = "2025-12-01",
   dataFeaturesSnapshot = "2026-05-31",
-  dataFeaturesLandmark = "2023-06-01"
+  dataFeaturesLandmark = "2023-06-01",
+  featureGenerationProcessed = FALSE
 )
 ```
 

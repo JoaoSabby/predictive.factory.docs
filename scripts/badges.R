@@ -1,13 +1,36 @@
-# Geracao offline dos shields (badges) em SVG no estilo flat do shields.io, com icone
-# Nao acessa a internet. Atualizar a tabela abaixo e executar:
-#   Rscript scripts/badges.R
-# Cada shield e um SVG independente, com o icone embutido (funciona offline) e link no _badges.qmd.
-# Coluna icone:
-#   si-<nome> ou bi-<nome>: SVG monocromatico em images/badges/icones/ (Simple Icons CC0, Bootstrap Icons MIT),
-#                           desenhado em branco;
-#   logo-<nome>: logotipo colorido em PNG em images/badges/logos/<nome>.png, embutido em base64.
-# Saida: images/badges/<arquivo>.svg, _badges.qmd (linguagens, no index) e
-#   _badges-tecnologias.qmd (tecnologias, na secao Infraestrutura)
+#' @title Gerar os Shields (Badges) do Livro em SVG, sem Acesso à Internet
+#'
+#' @description
+#' Gera, a partir da tabela definida no próprio script, os shields em SVG no estilo
+#' `flat` do shields.io, com ícone embutido, e as páginas que os exibem no livro.
+#'
+#' @details
+#' Execução, a partir da raiz do projeto: `Rscript scripts/badges.R`. O script não acessa
+#' a internet: para incluir ou alterar um shield, atualiza-se a tabela do script e
+#' executa-se novamente.
+#'
+#' Cada shield é um SVG independente, com o ícone embutido (funciona offline) e o link
+#' definido em `_badges.qmd`. A coluna `icone` aceita:
+#'
+#' - `si-<nome>` ou `bi-<nome>`: SVG monocromático em `images/badges/icones/` (Simple
+#'     Icons, licença CC0, e Bootstrap Icons, licença MIT), desenhado em branco;
+#' - `logo-<nome>`: logotipo colorido em PNG em `images/badges/logos/<nome>.png`,
+#'     embutido em base64.
+#'
+#' Saídas: `images/badges/<arquivo>.svg`, `_badges.qmd` (linguagens, incluído no index)
+#' e `_badges-tecnologias.qmd` (tecnologias, incluído na seção Infraestrutura).
+#'
+#' @references
+#' Shields.io: Concise, consistent, and legible badges. \url{https://shields.io/}
+#'
+#' Simple Icons. \url{https://simpleicons.org/}
+#'
+#' Bootstrap Icons. \url{https://icons.getbootstrap.com/}
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
 
 if(!isTRUE(l10n_info()[["UTF-8"]])){
   invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))

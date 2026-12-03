@@ -34,10 +34,9 @@
 #' | demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
 #'
 #' Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a
-#' coluna.
-#' Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório mostra
-#' o resultado da geração de treino e o da geração de predição. Os valores ausentes passam
-#' nas regras de domínio (`na_pass = TRUE`), como no banco.
+#' coluna. Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório
+#' mostra o resultado da geração de treino e o da geração de predição. Os valores ausentes
+#' passam nas regras de domínio (`na_pass = TRUE`), como no banco.
 #'
 #' O agent não interrompe nem alerta o pipeline: o relatório é evidência de conformidade,
 #' pois o próprio banco já impõe as restrições. A verificação roda no DuckDB, sem trazer
@@ -202,6 +201,7 @@ PublishPointblankAgent <- function(
     modelRunConfig$paths$reportsPath,
     paste0("POINTBLANK_VALID_I_", modelRunConfig$idModel, ".html")
   )
+  # Exporta o relatorio de validacao em HTML
   pointblank::export_report(agent, filename = arquivoAgent, quiet = TRUE)
 
   ## Retorno

@@ -12,6 +12,15 @@
 #' falhar, a lista é considerada vazia. Erros ao liberar resultados ou desconectar
 #' são ignorados, de modo que conexões já inválidas não interrompem a limpeza.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbDisconnectAll, code = FALSE),
+#'   "DbDisconnectAll_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbDisconnectAll, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbDisconnectAll_dependencias")`
+#'
 #' @returns `TRUE`, invisível.
 #'
 #' @seealso \code{\link{ConexaoDB}}, \code{\link[DBI]{dbDisconnect}}

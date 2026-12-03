@@ -12,6 +12,15 @@
 #' recursiva: a pasta do projeto deve existir. O sufixo `_Amostra` é acrescentado
 #' quando `amostra = TRUE`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(ArquivoRdata, code = FALSE),
+#'   "ArquivoRdata_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(ArquivoRdata, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "ArquivoRdata_dependencias")`
+#'
 #' @param projeto Caractere com o nome da pasta do projeto.
 #' @param arquivo Caractere com o nome do arquivo, sem extensão.
 #' @param amostra Lógico. Indica se o arquivo corresponde a dados de amostra.
@@ -37,6 +46,7 @@ ArquivoRdata <- function(projeto, arquivo, amostra = FALSE){
   if(missing("projeto")){
     ErroParametroNaoInformado("projeto")
   }
+  # Valida o nome do arquivo
   if(missing("arquivo")){
     ErroParametroNaoInformado("arquivo")
   }

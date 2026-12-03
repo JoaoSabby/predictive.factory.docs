@@ -27,6 +27,15 @@
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de
 #' `im.SPLIT_SET`), em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(FitModelDataXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "FitModelDataXGBoost_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(FitModelDataXGBoost, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "FitModelDataXGBoost_dependencias")`
+#'
 #' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
 #' @param nThreads Inteiro com o número de threads (padrão: opção

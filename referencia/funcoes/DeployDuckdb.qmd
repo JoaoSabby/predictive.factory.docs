@@ -37,8 +37,8 @@ removidas de `dk`. Uma geração só é recalculada quando o Oracle ainda não a
 (`CheckFeatureGenerationExists()`); se uma execução anterior a gravou em `dk` e falhou
 antes do Oracle, as features recalculadas substituem as de `dk`, e os dois destinos
 ficam com o mesmo snapshot. Gerações apenas reaproveitadas não têm linhas em `im` e
-não são alteradas. Em
-caso de erro, a transação é desfeita e as tabelas de `im` são preservadas.
+não são alteradas. Em caso de erro, a transação é desfeita e as tabelas de `im` são
+preservadas.
 
 ## Ciclo de Vida
 
@@ -89,4 +89,4 @@ DuckDB Foundation. Transaction Management.
 
 ---
 
-*Gerado a partir de `DeployDuckdb.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeployDuckdb.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

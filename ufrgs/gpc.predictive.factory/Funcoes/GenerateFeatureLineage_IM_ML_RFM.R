@@ -9,7 +9,8 @@
 #'   landmarkWindow = 36L,
 #'   dataFeaturesSummary = "2025-12-01",
 #'   dataFeaturesSnapshot = "2026-05-31",
-#'   dataFeaturesLandmark = "2023-06-01"
+#'   dataFeaturesLandmark = "2023-06-01",
+#'   featureGenerationProcessed = FALSE
 #' )
 #'
 #' @description
@@ -484,6 +485,7 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       bindVariables = bindVariables
     )
   
+  # Remove as tabelas temporarias ja consumidas pela etapa seguinte
   DbDropMemoryTable(tabelaFeatureTemp1)
   DbDropMemoryTable(tabelaFeatureTemp2)
   
@@ -537,8 +539,11 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       bindVariables = bindVariables
     )
   
+  # Remove a tabela temporaria ja consumida
   DbDropMemoryTable(tabelaFeatureTemp3)
   
+  # Frequencias mensais acumuladas por cliente (somas acumuladas na janela), a partir da
+  # tabela temporaria 4
   lineageSteps[[length(lineageSteps) + 1L]] <- Db(tabelaFeatureTemp4, hintsON = FALSE,
      hintsAdditional = glue::glue("
       PARALLEL({tabelaFeatureTemp4}, 8) BIND_AWARE
@@ -576,8 +581,10 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       bindVariables = bindVariables
     )
   
+  # Remove a tabela temporaria ja consumida
   DbDropMemoryTable(tabelaFeatureTemp4)
   
+  # Consolidacao final, com a conversao de tipos das features RFM, na tabela de saida
   lineageSteps[[length(lineageSteps) + 1L]] <- Db(tabelaFeatureTemp5, hintsON = FALSE,
      hintsAdditional = glue::glue("
       PARALLEL(8) BIND_AWARE INMEMORY({tabelaFeatureTemp5}) INMEMORY_PRUNE({tabelaFeatureTemp5}) 
@@ -652,6 +659,7 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       bindVariables = bindVariables
     )
   
+  # Remove a ultima tabela temporaria
   DbDropMemoryTable(tabelaFeatureTemp5)
   
   # Carrega resultado em cache

@@ -46,6 +46,15 @@
 #' @section Efeitos Colaterais:
 #' - substitui uma linha em `im.ML_MODEL_ARTIFACT`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(InsertModelArtifact, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "InsertModelArtifact_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(InsertModelArtifact, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "InsertModelArtifact_dependencias")`
+#'
 #' @param modelRegistry Inteiro com o identificador do modelo.
 #' @param artifactObject Nome do tipo de artefato em `ML_LIBRARY_ARTIFACT`.
 #' @param nodeName Nome do node do `targets`, em snake_case.
@@ -102,6 +111,7 @@ InsertModelArtifact <- function(
     ",
     params = list(artifactObject)
   )
+  # Interrompe quando o tipo de artefato nao esta cadastrado
   if(nrow(tipoArtefato) == 0L){
     stop(glue::glue("Artefato {artifactObject} nao cadastrado em ML_LIBRARY_ARTIFACT"), call. = FALSE)
   }
@@ -129,6 +139,7 @@ InsertModelArtifact <- function(
     statement = "DELETE FROM im.ML_MODEL_ARTIFACT WHERE ID_ML_MODEL_REGISTRY = ? AND ID_ML_LIBRARY_ARTIFACT = ?",
     params = list(as.integer(modelRegistry), as.integer(tipoArtefato$ID_ML_LIBRARY_ARTIFACT[1L]))
   )
+  # Grava o artefato com o conteudo e o metadado do contrato
   DBI::dbExecute(
     conn = DuckdbConnection(),
     statement = glue::glue("

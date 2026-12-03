@@ -12,9 +12,9 @@
 #' @details
 #' Os dois nodes usam `tar_cue(mode = "always")` e, por isso, executam em toda chamada de
 #' `tar_make()`. `tablesInitialized` cria as tabelas da execução em `im`
-#' (`CreateMemoryTables()`)
-#' e é dependência de `CheckFeatureGenerationExists()`; assim, a cada execução as tabelas
-#' de `im` ausentes são criadas e a verificação da geração de features é refeita.
+#' (`CreateMemoryTables()`) e é dependência de `CheckFeatureGenerationExists()`; assim, a
+#' cada execução as tabelas de `im` ausentes são criadas e a verificação da geração de
+#' features é refeita.
 #'
 #' @section Nodes do Pipeline:
 #' +-----------------+------------------------------------------------------------------+
@@ -44,6 +44,10 @@
 #' - escreve no console a etapa de progresso do pipeline
 #'   (`ShowPipelineBuildMessage()`);
 #' - na execução do target: executa o comando de sistema `lscpu`.
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BuildPipelineBegin, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "BuildPipelineBegin_fluxo")`
 #'
 #' @returns Lista com dois objetos `tar_target` (`pipelineBegin` e `tablesInitialized`).
 #'

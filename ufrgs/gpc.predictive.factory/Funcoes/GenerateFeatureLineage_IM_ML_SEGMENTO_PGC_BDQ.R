@@ -9,7 +9,8 @@
 #'   landmarkWindow = 36L,
 #'   dataFeaturesSummary = "2025-08-01",
 #'   dataFeaturesSnapshot = "2026-01-31",
-#'   dataFeaturesLandmark = "2023-02-01"
+#'   dataFeaturesLandmark = "2023-02-01",
+#'   featureGenerationProcessed = FALSE
 #' )
 #'
 #' @description
@@ -25,14 +26,14 @@
 #'
 #' A função segue o contrato comum das lineages: monta o nome da tabela de saída
 #' `IM_ML_SEGMENTO_PGC_BDQ_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
-#' retorna esse nome
-#' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
-#' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
-#' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
-#' `lineageSteps`, na ordem de execução, e gravadas por `Publish_ML_FEATURE_LINEAGE()`
-#' em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta pelos
-#' pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
-#' para treino e uma vez para predição.
+#' retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso
+#' contrário, executa cada etapa no Oracle por `dbplyr` e grava o resultado com
+#' `DbCreateTableMemoryFromQuery()`, que devolve a auditoria do CTAS (`DbAudit()`). As
+#' auditorias são acumuladas em `lineageSteps`, na ordem de execução, e gravadas por
+#' `Publish_ML_FEATURE_LINEAGE()` em `LINEAGE_CONTENT`; a tabela final é o último item. A
+#' função é descoberta pelos pipelines de dados pelo prefixo
+#' `GenerateFeatureLineage_IM_ML_` e executada uma vez para treino e uma vez para
+#' predição.
 #'
 #' As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 #' variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
@@ -108,8 +109,7 @@
 #'   padrão de referência: `"2026-01-01"`, sobrescrito pelos pipelines.
 #' @param summaryWindow Inteiro com o número de meses da summary window. Compõe
 #'   `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `6L`,
-#'   sobrescrito pelos
-#'   pipelines.
+#'   sobrescrito pelos pipelines.
 #' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe
 #'   `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência:
 #'   `36L`, sobrescrito pelos pipelines.
@@ -119,8 +119,7 @@
 #'   `"2025-08-01"`, sobrescrito pelos pipelines.
 #' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.
 #'   Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de
-#'   referência: `"2026-01-31"`,
-#'   sobrescrito pelos pipelines.
+#'   referência: `"2026-01-31"`, sobrescrito pelos pipelines.
 #' @param dataFeaturesLandmark Data inicial da landmark window, no formato
 #'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor
 #'   padrão de referência:

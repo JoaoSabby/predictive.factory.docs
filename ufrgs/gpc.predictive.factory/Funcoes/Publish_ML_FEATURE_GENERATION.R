@@ -136,6 +136,7 @@ Publish_ML_FEATURE_GENERATION <- function(
     statement = "DELETE FROM im.ML_FEATURE_GENERATION WHERE ID_ML_FEATURE_GENERATION = ?",
     params = list(idProvisorio)
   )
+  # Grava o registro provisorio da geracao
   DBI::dbExecute(
     conn = DuckdbConnection(),
     statement = "

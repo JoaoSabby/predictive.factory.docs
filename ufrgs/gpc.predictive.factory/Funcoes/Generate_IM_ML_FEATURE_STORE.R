@@ -127,8 +127,7 @@
 #' @param dataFeaturesSummary Data inicial da janela de agregação. Não utilizada no corpo
 #'   da função.
 #' @param dataFeaturesSnapshot Data final da janela de agregação. Não utilizada no corpo
-#'   da
-#'   função.
+#'   da função.
 #' @param dataFeaturesLandmark Data inicial da janela histórica. Não utilizada no corpo da
 #'   função.
 #' @param featureGenerationProcessed Lógico devolvido por

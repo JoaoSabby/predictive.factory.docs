@@ -23,15 +23,16 @@
 #' linha interna começa por `#'`. Comentários técnicos do template, como a lista
 #' de placeholders, são preservados.
 #'
-#' @section Flow Chart:
-#' `r flow_embed(flow_view(TemplateRead, code = FALSE), "TemplateRead")`
-#'
 #' @section Funções Chamadas:
 #' ```{mermaid}
 #' flowchart LR
 #'   TemplateRead --> readLines
 #'   TemplateRead --> sub
 #' ```
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(TemplateRead, code = FALSE),
+#'   "TemplateRead_fluxo")`
 #'
 #' @param fileTemplate Vetor de caracteres de comprimento 1 com o nome do
 #'   arquivo sem a extensão `.template` (ex.: `"query_execution_plan.sql"`).
@@ -44,7 +45,11 @@
 #' TemplateRead("ctas_create_table_inmemory_as_select.sql")
 #' }
 #'
-#' @seealso `TemplateRender()`, `DbExecuteTemplate()`
+#' @seealso \code{\link{TemplateRender}}, \code{\link{DbExecuteTemplate}}
+#'
+#' @references
+#' R Core Team. The R Base Package: readLines.
+#' \url{https://stat.ethz.ch/R-manual/R-devel/library/base/html/readLines.html}
 #'
 #' @importFrom glue glue
 #'

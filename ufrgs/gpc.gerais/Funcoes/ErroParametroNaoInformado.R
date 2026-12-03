@@ -12,6 +12,15 @@
 #' `missing()`. Quando o próprio argumento `parametro` não é informado, a função
 #' chama a si mesma para reportar a omissão.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(ErroParametroNaoInformado, code = FALSE),
+#'   "ErroParametroNaoInformado_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(ErroParametroNaoInformado, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "ErroParametroNaoInformado_dependencias")`
+#'
 #' @param parametro Caractere com o nome do parâmetro ausente.
 #'
 #' @returns Não retorna: sempre gera erro com \code{\link[base]{stop}}.

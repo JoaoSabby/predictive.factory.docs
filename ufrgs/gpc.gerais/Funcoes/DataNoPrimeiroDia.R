@@ -10,6 +10,15 @@
 #' A conversão usa \code{\link[lubridate]{ymd}}, que aceita objetos `Date` e textos no
 #' formato ano, mês e dia (ex.: `"2026-01-15"` ou `"20260115"`). A função é vetorizada.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DataNoPrimeiroDia, code = FALSE),
+#'   "DataNoPrimeiroDia_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DataNoPrimeiroDia, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DataNoPrimeiroDia_dependencias")`
+#'
 #' @param data Data ou vetor de datas.
 #'
 #' @returns Vetor `Date` com o primeiro dia do mês de cada elemento.

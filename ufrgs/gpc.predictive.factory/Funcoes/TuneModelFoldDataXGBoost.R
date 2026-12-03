@@ -36,6 +36,15 @@
 #' @section Efeitos Colaterais:
 #' - grava três arquivos binários em `dirDMatrix`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(TuneModelFoldDataXGBoost, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "TuneModelFoldDataXGBoost_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(TuneModelFoldDataXGBoost, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "TuneModelFoldDataXGBoost_dependencias")`
+#'
 #' @param fold Inteiro com o número do fold.
 #' @param splitSet Nome da tabela em `im` devolvido por `ResampleDataModel()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.

@@ -1,11 +1,26 @@
-# Gera a pagina de opcoes do livro a partir do arquivo options.yaml do projeto
-#
-# Uso, a partir da raiz deste projeto:
-#   Rscript scripts/opcoes.R ufrgs/gpc.predictive.factory
-#
-# Entrada: <projeto>/Sources/options.yaml (chave, value em JSON e description em Markdown).
-# Saida:   implementacao/opcoes.qmd, incluida no livro HTML e no ebook_pdf.qmd.
-# A pagina nao deve ser editada a mao: o conteudo vem do options.yaml.
+#' @title Gerar a Página de Opções do Livro a partir do options.yaml
+#'
+#' @description
+#' Gera `implementacao/opcoes.qmd`, incluída no livro HTML e no `ebook_pdf.qmd`, com uma
+#' seção por opção do arquivo `Sources/options.yaml` do projeto.
+#'
+#' @details
+#' Uso, a partir da raiz do projeto:
+#' `Rscript scripts/opcoes.R ufrgs/gpc.predictive.factory`
+#' (ou com a variável `PF_PROJETO`).
+#'
+#' Entrada: `<projeto>/Sources/options.yaml`, com a chave, o valor padrão (`value`, em
+#' JSON) e a descrição em Markdown (`description`) de cada opção. Cada seção da página
+#' traz o título, o valor padrão em JSON e a descrição. A página não deve ser editada
+#' manualmente: o conteúdo vem do `options.yaml`.
+#'
+#' @references
+#' YAML Ain't Markup Language (YAML) Version 1.2. \url{https://yaml.org/spec/1.2.2/}
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
 
 # Garante leitura e gravacao em UTF-8
 if(!isTRUE(l10n_info()[["UTF-8"]])){

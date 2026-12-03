@@ -13,6 +13,15 @@
 #' quebras de linha e aspas são removidas e os espaços são normalizados
 #' (\code{\link[stringr]{str_squish}}).
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbExecuteTemplate, code = FALSE),
+#'   "DbExecuteTemplate_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbExecuteTemplate, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbExecuteTemplate_dependencias")`
+#'
 #' @param fileTemplate Caractere com o nome do arquivo de template.
 #' @param tagsTemplate Lista nomeada com os valores das tags do template.
 #'

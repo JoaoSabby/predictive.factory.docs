@@ -65,6 +65,7 @@ tar_option_set(
       controller = "GenerateFeatureLineage"
     )
   ),
+  # Pacotes carregados pelos workers
   packages = c(
     "xgboost", "butcher",
     "tidymodels", "themis", "finetune",
@@ -79,6 +80,7 @@ tar_option_set(
     "targets", "tarchetypes", "cheapr",
     "data.table", "dtplyr", "mltools", "splitTools"
   ),
+  # Formato de armazenamento e recuperacao dos targets e semente aleatoria do pipeline
   storage = "main",
   retrieval = "auto",
   seed = 42L

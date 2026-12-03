@@ -12,6 +12,15 @@
 #' partir do 22º caractere (o trecho que identifica o projeto). A gravação usa
 #' \code{\link[data.table]{fwrite}} com `append = TRUE`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(LogExcecao, code = FALSE),
+#'   "LogExcecao_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(LogExcecao, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "LogExcecao_dependencias")`
+#'
 #' @param ... Partes da mensagem, concatenadas sem separador.
 #'
 #' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.

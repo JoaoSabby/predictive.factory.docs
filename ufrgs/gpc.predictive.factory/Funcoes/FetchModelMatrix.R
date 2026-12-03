@@ -37,6 +37,15 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(FetchModelMatrix, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "FetchModelMatrix_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(FetchModelMatrix, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "FetchModelMatrix_dependencias")`
+#'
 #' @param tabela Nome da tabela no catálogo `im`.
 #' @param projectionSql Lista de seleção das features, em geral o `projection_sql` do
 #'   artefato `SELECT_FEATURES_FILTER`.
@@ -86,6 +95,7 @@ FetchModelMatrix <- function(
     statement = "SELECT column_name FROM duckdb_columns() WHERE database_name = 'im' AND table_name = ?",
     params = list(tabela)
   )$column_name
+  # Mantem apenas as colunas-chave presentes na tabela
   colunasChave <- intersect(colunasChave, colunasTabela)
 
   ## Consulta com leitura por Arrow
@@ -99,6 +109,7 @@ FetchModelMatrix <- function(
     "),
     arrow = TRUE
   )
+  # Libera o resultado ao final e converte o lote Arrow em data frame
   on.exit(DBI::dbClearResult(resultado), add = TRUE)
   dados <- as.data.frame(duckdb::duckdb_fetch_arrow(resultado))
 

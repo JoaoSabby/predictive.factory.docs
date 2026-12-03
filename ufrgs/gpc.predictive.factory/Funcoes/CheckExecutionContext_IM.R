@@ -34,6 +34,15 @@
 #' @section Efeitos Colaterais:
 #' - pode remover as tabelas de `im`, criar `im.RUN_CONTEXT` e invalidar o store.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(CheckExecutionContext_IM, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "CheckExecutionContext_IM_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(CheckExecutionContext_IM, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "CheckExecutionContext_IM_dependencias")`
+#'
 #' @param idModel Identificador do modelo na execução (`modelRunConfig$idModel`).
 #' @param storePath Caminho do store do `targets` (`modelRunConfig$paths$modelPath`).
 #'
@@ -67,11 +76,13 @@ CheckExecutionContext_IM <- function(idModel, storePath){
     conn = DuckdbConnection(),
     statement = "SELECT table_name FROM duckdb_tables() WHERE database_name = 'im'"
   )$table_name
+  # Modelo registrado na marca de contexto de im, quando a marca existe
   modeloAtual <- if(existeMarca){
     DBI::dbGetQuery(conn = DuckdbConnection(), statement = "SELECT ID_MODEL FROM im.RUN_CONTEXT")$ID_MODEL
   } else {
     character(0L)
   }
+  # A execucao e uma retomada quando a marca pertence ao mesmo modelo
   retomada <- identical(as.character(modeloAtual), as.character(idModel))
 
   ## Nova execucao

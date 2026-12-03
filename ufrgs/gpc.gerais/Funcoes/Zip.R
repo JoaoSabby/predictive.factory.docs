@@ -1,51 +1,75 @@
-#' @title Compactação Massiva em ZIP com Barra de Progresso via progress
-#'
-#' @description
-#' Executa compactação multi-thread em formato ZIP via binário 7zz com suporte
-#' AVX-512, monitoramento de progresso assíncrono via \pkg{progress} e retorno
-#' estruturado de metadados estendidos de \code{file.info}.
+#' @title Compactar Arquivos em ZIP com o 7-Zip
 #'
 #' @usage
 #' Zip(zipFile, files)
 #'
+#' @description
+#' Compacta arquivos e pastas em um arquivo ZIP com o executável `7zz` do ambiente HPC,
+#' exibe uma barra de progresso e retorna o caminho, o tamanho e a quantidade de
+#' arquivos do resultado.
+#'
 #' @details
-#' Para máxima compatibilidade e taxa de compressão no padrão PKWARE ZIP via
-#' Deflate, são mantidos \code{-mx=9}, \code{-mfb=258}, \code{-mpass=15} e
-#' escalonamento pleno de threads com \code{-mmt=on}. Parâmetros de memória
-#' exclusivos do algoritmo LZMA/7z foram expurgados para evitar a exceção
-#' \code{E_INVALIDARG}. A preservação de subárvores é garantida com \code{-spf2}.
+#' Somente os caminhos de `files` que existem são incluídos; se nenhum existir, a
+#' execução é interrompida. A lista de caminhos é gravada em um arquivo temporário e
+#' passada ao `7zz` como `@lista`. O arquivo ZIP existente é atualizado (comando `a`).
 #'
-#' @section Flow Chart
-#' `r flow_embed(flow_view(Zip, code = FALSE), "Zip")`
+#' Parâmetros do `7zz`, compatíveis com o formato PKWARE ZIP (método Deflate):
 #'
-#' @param zipFile Vetor de caracteres com o caminho absoluto ou relativo do .zip de saída.
-#' @param files Vetor de caracteres contendo os caminhos de arquivos e diretórios a
-#'   incluir.
+#' | Parâmetro | Efeito |
+#' |---|---|
+#' | `-tzip` | formato ZIP |
+#' | `-mx=9` | nível máximo de compressão |
+#' | `-mfb=258` | maior comprimento de correspondência do Deflate |
+#' | `-mpass=15` | número máximo de passagens de compressão |
+#' | `-mmt=on` | uso de todas as threads disponíveis |
+#' | `-spf2` | preserva os caminhos informados, sem a letra de unidade |
+#' | `-bsp1`, `-bse2` | progresso na saída padrão e erros na saída de erro |
 #'
-#' @return Retorna um \code{data.frame} baseado em \code{file.info} com os campos
-#'   adicionais:
-#' \code{full_path}, \code{size_mb} e \code{files_count}.
+#' O processo é executado em segundo plano com \pkg{processx}; a saída é lida a cada
+#' 50 ms, e o último percentual informado pelo `7zz` atualiza a barra do \pkg{progress}.
+#' Ao final, o conteúdo é listado (`7zz l -slt`) para contar os arquivos, sem as
+#' pastas.
 #'
-#' @seealso \code{\link[progress]{progress_bar}}, \code{\link[processx]{process}}
+#' @section Fluxo Lógico:
+#' 1. Valida o executável `/opt/hpc/devtools/7z/latest/7zz` e os caminhos de entrada.
+#' 1. Executa a compactação com acompanhamento do progresso.
+#' 1. Verifica o status de saída e interrompe com a saída de erro em caso de falha.
+#' 1. Conta os arquivos do ZIP e obtém o tamanho do arquivo gerado.
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(Zip, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "Zip_dependencias")`
+#'
+#' @param zipFile Caractere com o caminho do arquivo ZIP de saída.
+#' @param files Vetor de caracteres com os caminhos de arquivos e pastas a incluir.
+#'
+#' @returns Lista com `full_path` (caminho normalizado do ZIP), `size_mb` (tamanho em
+#'   MiB) e `zipped_files` (quantidade de arquivos compactados, sem pastas).
+#'
+#' @seealso \code{\link{Unzip}}, \code{\link{Backup}},
+#'   \code{\link[processx]{process}}, \code{\link[progress]{progress_bar}}
 #'
 #' @references
-#' Pavlov, I. (2024). 7-Zip Command Line Version User's Guide.
-#' Disponível em: <https://www.7-zip.org/>.
+#' Pavlov, I. 7-Zip: Command Line Version User's Guide.
+#' \url{https://7-zip.opensource.jp/chm/cmdline/}
+#'
+#' PKWARE. APPNOTE.TXT: .ZIP File Format Specification.
+#' \url{https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT}
 #'
 #' @examples
 #' \dontrun{
 #' infoZip <- Zip("/tmp/modelo.zip", c("/dados/features.parquet", "/dados/modelos"))
-#' print(infoZip)
 #' }
 #'
 #' @importFrom glue glue
 #' @importFrom pacman p_load
 #' @importFrom processx process
 #' @importFrom progress progress_bar
-#'
 #' @export
 Zip <- function(zipFile, files){
   
+  # Garante o pacote da barra de progresso
   pacman::p_load(progress)
   
   # Validacao da existencia do binario 7-Zip otimizado
@@ -70,7 +94,8 @@ Zip <- function(zipFile, files){
   # Gravacao vetorial direta sem loops no sistema de arquivos
   writeLines(validFiles, con = listFile, useBytes = TRUE)
   
-  # Quantidade de threads
+  # Limite de threads do projeto; o 7zz usa -mmt=on, que ocupa todas as threads
+  # disponiveis, de modo que este valor nao e repassado ao executavel
   nThreads <- getOption("threads_limit", default = 4L)
   
   # Argumentos compativeis com container PKWARE ZIP:
@@ -78,7 +103,8 @@ Zip <- function(zipFile, files){
   # -mfb=258: maximo de correspondencia de bytes no algoritmo Deflate
   # -mpass=15: esforco de compressao maximo
   # -mmt=on: saturacao de threads de CPU
-  # -spf2: preservacao de diretorios relativos
+  # -spf2: preservacao dos caminhos informados, sem a letra de unidade
+  # -y: confirmacao automatica; -bsp1/-bse2: progresso em stdout e erros em stderr
   cmdArgs <- c(
     "a",
     "-tzip",
@@ -181,7 +207,7 @@ Zip <- function(zipFile, files){
     zipped_files = as.integer(filesCount)
   )
   
-  # Retorno do data.frame estendido
+  # Retorno da lista com caminho, tamanho e quantidade de arquivos
   return(result)
 }
 ####

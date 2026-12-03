@@ -38,6 +38,15 @@
 #' Função introduzida na versão 0.2.0 do projeto, extraída de
 #' `Publish_ML_MODEL_ARTIFACT()`, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BuildArtifactMetadata, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "BuildArtifactMetadata_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(BuildArtifactMetadata, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "BuildArtifactMetadata_dependencias")`
+#'
 #' @param artifactObject Nome do tipo de artefato em `ML_LIBRARY_ARTIFACT`
 #'   (ex.: `"SELECT_FEATURES_FILTER"`).
 #' @param nodeName Nome do node do `targets`, em snake_case.

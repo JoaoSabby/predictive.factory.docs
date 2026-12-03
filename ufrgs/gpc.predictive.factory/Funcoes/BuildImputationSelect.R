@@ -37,6 +37,15 @@
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BuildImputationSelect, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "BuildImputationSelect_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(BuildImputationSelect, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "BuildImputationSelect_dependencias")`
+#'
 #' @param tabela Nome da tabela no catálogo `im`.
 #' @param colunasPreservadas Vetor de caracteres com as colunas mantidas sem imputação.
 #'
@@ -74,6 +83,7 @@ BuildImputationSelect <- function(
     ",
     params = list(tabela)
   )
+  # Nomes das colunas protegidos para SQL e tipos em maiusculas, para a classificacao
   nomeSql <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunas$column_name))
   tipo <- toupper(colunas$data_type)
 

@@ -1,26 +1,48 @@
-# Gera e organiza a Referencia de funcoes (parte Implementacao do livro)
-#
-# Uso, a partir da raiz deste projeto:
-#   Rscript scripts/funcoes.R ufrgs/gpc.predictive.factory   # gera as paginas e atualiza os indices
-#   Rscript scripts/funcoes.R                                   # so atualiza os indices
-# No console R:
-#   Sys.setenv(PF_PROJETO = "ufrgs/gpc.predictive.factory")
-#   source("scripts/funcoes.R", encoding = "UTF-8")
-#
-# Entrada:
-#   - pasta do projeto predictive.factory (primeiro argumento ou variavel PF_PROJETO). Quando
-#     informada, a funcao RenderRoxygenToQuarto() do proprio projeto gera uma pagina .qmd por
-#     funcao em referencia/funcoes/. Sem a pasta, as paginas ja copiadas para referencia/funcoes/
-#     sao mantidas e apenas os indices sao refeitos;
-#   - referencia/ordem-pipeline.csv: etapa de cada funcao, na ordem do pipeline;
-#   - learning tasks: pastas gpc.predictive.* irmas do projeto (exceto a propria
-#     gpc.predictive.factory), cada uma com as funcoes proprias em Funcoes/.
-# Saida:
-#   referencia/funcoes/<Funcao>.qmd          paginas de ajuda (geradas pela RenderRoxygenToQuarto)
-#   referencia/learning-tasks/<task>/*.qmd   paginas das funcoes de cada learning task
-#   _quarto.yml                              lista de capitulos da Referencia de funcoes, entre os marcadores
-#   referencia/_indice-funcoes.qmd           tabelas por etapa, incluidas em referencia/index.qmd
-#   _referencia-pdf.qmd                      paginas das funcoes como secoes, para o ebook_pdf.qmd
+#' @title Gerar e Organizar a Referência de Funções do Livro
+#'
+#' @description
+#' Gera as páginas de ajuda das funções da Predictive Factory e das learning tasks e
+#' atualiza os índices da Referência de funções (parte Implementação do livro).
+#'
+#' @details
+#' Uso, a partir da raiz do projeto:
+#'
+#' - `Rscript scripts/funcoes.R ufrgs/gpc.predictive.factory`: gera as páginas e
+#'     atualiza os índices;
+#' - `Rscript scripts/funcoes.R`: apenas atualiza os índices;
+#' - no console R: `Sys.setenv(PF_PROJETO = "ufrgs/gpc.predictive.factory")` e
+#'     `source("scripts/funcoes.R", encoding = "UTF-8")`.
+#'
+#' Entradas:
+#'
+#' - pasta do projeto (primeiro argumento ou variável `PF_PROJETO`). Quando informada,
+#'     a função `RenderRoxygenToQuarto()`, em `Sources/` do projeto, gera uma página
+#'     `.qmd` por função em `referencia/funcoes/`. Sem a pasta, as páginas existentes são
+#'     mantidas e apenas os índices são refeitos;
+#' - `referencia/ordem-pipeline.csv`: etapa de cada função, na ordem do pipeline;
+#' - learning tasks: pastas `gpc.predictive.*` irmãs do projeto (exceto a própria
+#'     `gpc.predictive.factory`), cada uma com as funções próprias em `Funcoes/`.
+#'
+#' Saídas:
+#'
+#' | Arquivo | Conteúdo |
+#' |---|---|
+#' | `referencia/funcoes/<Funcao>.qmd` | páginas de ajuda das funções |
+#' | `referencia/learning-tasks/<task>/*.qmd` | páginas das funções de cada learning task |
+#' | `_quarto.yml` | capítulos da Referência de funções, entre os marcadores |
+#' | `referencia/_indice-funcoes.qmd` | tabelas por etapa, incluídas em `referencia/index.qmd` |
+#' | `_referencia-pdf.qmd` | páginas das funções como seções, para o `ebook_pdf.qmd` |
+#'
+#' @references
+#' Wickham, H. et al. roxygen2: In-Line Documentation for R.
+#' \url{https://roxygen2.r-lib.org/}
+#'
+#' Quarto. Books: Book Structure. \url{https://quarto.org/docs/books/book-structure.html}
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
 
 # Garante leitura e gravacao em UTF-8
 if(!isTRUE(l10n_info()[["UTF-8"]])){

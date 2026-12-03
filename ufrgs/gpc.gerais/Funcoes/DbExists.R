@@ -12,6 +12,15 @@
 #' `query_exists_record.sql`, executado por \code{\link{DbExecuteTemplate}}, que
 #' retorna a coluna `EXISTS_RECORD`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbExists, code = FALSE),
+#'   "DbExists_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbExists, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbExists_dependencias")`
+#'
 #' @param query_sql Consulta \pkg{dbplyr} (`tbl_lazy`) no Oracle.
 #'
 #' @returns Lógico de comprimento 1: `TRUE` quando há ao menos um registro.

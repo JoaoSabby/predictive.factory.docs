@@ -68,9 +68,6 @@
 #' plano exigem o hint `GATHER_PLAN_STATISTICS` no CTAS.
 #' :::
 #'
-#' @section Flow Chart:
-#' `r flow_embed(flow_view(DbAudit, code = FALSE), "DbAudit")`
-#'
 #' @section Funções Chamadas:
 #' ```{mermaid}
 #' flowchart LR
@@ -81,6 +78,10 @@
 #'   DbAudit --> fromJSON
 #'   DbAudit --> toJSON
 #' ```
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbAudit, code = FALSE),
+#'   "DbAudit_fluxo")`
 #'
 #' @param tagId Vetor de caracteres de comprimento 1 com o identificador da
 #'   execução inserido no hint `QB_NAME` do CTAS (ex.: `"CTAS_1A2B3C4D"`). Deve ser

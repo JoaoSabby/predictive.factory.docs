@@ -2964,7 +2964,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePublication.html#referências",
     "title": "BuildPipelinePublication",
     "section": "Referências",
-    "text": "Referências\nISO/IEC 5338:2023. Information technology: Artificial intelligence: AI system life cycle processes. https://www.iso.org/standard/81118.html\n\nGerado a partir de BuildPipelinePublication.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nISO/IEC 5338:2023. Information technology: Artificial intelligence: AI system life cycle processes. https://www.iso.org/standard/81118.html\n\nGerado a partir de BuildPipelinePublication.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePublication"
@@ -4504,7 +4504,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DeployDuckdb.html#referências",
     "title": "DeployDuckdb",
     "section": "Referências",
-    "text": "Referências\nDuckDB Foundation. INSERT Statement: INSERT INTO … BY NAME. https://duckdb.org/docs/sql/statements/insert\nDuckDB Foundation. Transaction Management. https://duckdb.org/docs/sql/statements/transactions\n\nGerado a partir de DeployDuckdb.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB Foundation. INSERT Statement: INSERT INTO … BY NAME. https://duckdb.org/docs/sql/statements/insert\nDuckDB Foundation. Transaction Management. https://duckdb.org/docs/sql/statements/transactions\n\nGerado a partir de DeployDuckdb.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "DeployDuckdb"
@@ -5186,7 +5186,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO"
@@ -5340,7 +5340,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO"
@@ -5494,7 +5494,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META"
@@ -5648,7 +5648,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_CLIENTE",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_CLIENTE(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_CLIENTE(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CLIENTE"
@@ -5802,7 +5802,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA(\n  tabelaClientesValidos,\n  sufixoTabela = \"TREINO\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA(\n  tabelaClientesValidos,\n  sufixoTabela = \"TREINO\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA"
@@ -5956,7 +5956,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO"
@@ -6110,7 +6110,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO"
@@ -6264,7 +6264,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_FONTE_RENDA",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_FONTE_RENDA(\n  tabelaClientesValidos,\n  sufixoTabela = \"TREINO\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_FONTE_RENDA(\n  tabelaClientesValidos,\n  sufixoTabela = \"TREINO\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_FONTE_RENDA"
@@ -6572,7 +6572,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE"
@@ -6726,7 +6726,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES"
@@ -6880,7 +6880,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_PERFIL_RISCO",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_PERFIL_RISCO(\n  tabelaClientesValidos = \"IM_ML_CLIENTES_VALIDOS_TREINO\",\n  sufixoTabela = \"TREINO\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary = data,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_PERFIL_RISCO(\n  tabelaClientesValidos = \"IM_ML_CLIENTES_VALIDOS_TREINO\",\n  sufixoTabela = \"TREINO\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PERFIL_RISCO"
@@ -7034,7 +7034,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO"
@@ -7188,7 +7188,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO"
@@ -7342,7 +7342,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES"
@@ -7496,7 +7496,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_RFM",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_RFM(\n  sufixoTabela = \"TREINO\",\n  tabelaClientesValidos = \"IM_ML_CLIENTES_VALIDOS_TREINO\",\n  dataFeatures = \"2026-05-01\",\n  summaryWindow = 6L,\n  landmarkWindow = 36L,\n  dataFeaturesSummary = \"2025-12-01\",\n  dataFeaturesSnapshot = \"2026-05-31\",\n  dataFeaturesLandmark = \"2023-06-01\"\n)",
+    "text": "GenerateFeatureLineage_IM_ML_RFM(\n  sufixoTabela = \"TREINO\",\n  tabelaClientesValidos = \"IM_ML_CLIENTES_VALIDOS_TREINO\",\n  dataFeatures = \"2026-05-01\",\n  summaryWindow = 6L,\n  landmarkWindow = 36L,\n  dataFeaturesSummary = \"2025-12-01\",\n  dataFeaturesSnapshot = \"2026-05-31\",\n  dataFeaturesLandmark = \"2023-06-01\",\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_RFM"
@@ -7650,7 +7650,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE(\n  tabelaClientesValidos,\n  sufixoTabela,\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE(\n  tabelaClientesValidos,\n  sufixoTabela,\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE"
@@ -7804,7 +7804,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ(\n  tabelaClientesValidos = \"IM_ML_CLIENTES_VALIDOS_TREINO\",\n  sufixoTabela = \"TREINO\",\n  dataFeatures = \"2026-01-01\",\n  summaryWindow = 6L,\n  landmarkWindow = 36L,\n  dataFeaturesSummary = \"2025-08-01\",\n  dataFeaturesSnapshot = \"2026-01-31\",\n  dataFeaturesLandmark = \"2023-02-01\"\n)",
+    "text": "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ(\n  tabelaClientesValidos = \"IM_ML_CLIENTES_VALIDOS_TREINO\",\n  sufixoTabela = \"TREINO\",\n  dataFeatures = \"2026-01-01\",\n  summaryWindow = 6L,\n  landmarkWindow = 36L,\n  dataFeaturesSummary = \"2025-08-01\",\n  dataFeaturesSnapshot = \"2026-01-31\",\n  dataFeaturesLandmark = \"2023-02-01\",\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ"
@@ -7958,7 +7958,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_SHARE_WALLET",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_SHARE_WALLET(\n  tabelaClientesValidos = \"IM_ML_CLIENTES_VALIDOS_TREINO\",\n  sufixoTabela = \"TREINO\",\n  dataFeatures = ymd(\"2025-11-01\"),\n  summaryWindow = 6L,\n  landmarkWindow = 36L,\n  dataFeaturesSummary = ymd(\"2025-06-01\"),\n  dataFeaturesSnapshot = ymd(\"2025-11-01\"),\n  dataFeaturesLandmark = ymd(\"2022-12-01\")\n)",
+    "text": "GenerateFeatureLineage_IM_ML_SHARE_WALLET(\n  tabelaClientesValidos = \"IM_ML_CLIENTES_VALIDOS_TREINO\",\n  sufixoTabela = \"TREINO\",\n  dataFeatures = ymd(\"2025-11-01\"),\n  summaryWindow = 6L,\n  landmarkWindow = 36L,\n  dataFeaturesSummary = ymd(\"2025-06-01\"),\n  dataFeaturesSnapshot = ymd(\"2025-11-01\"),\n  dataFeaturesLandmark = ymd(\"2022-12-01\"),\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SHARE_WALLET"
@@ -8112,7 +8112,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP"
@@ -8266,7 +8266,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO(\n  tabelaClientesValidos,\n  sufixoTabela = \"\",\n  dataFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO"
@@ -8420,7 +8420,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html#uso",
     "title": "GenerateFeatureLineage_IM_ML_USO_DIGITAL",
     "section": "",
-    "text": "GenerateFeatureLineage_IM_ML_USO_DIGITAL(\n  tabelaClientesValidos,\n  sufixoTabela = \"TREINO\",\n  dataFeatures = dataModelFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  dataFeaturesSnapshot\n)",
+    "text": "GenerateFeatureLineage_IM_ML_USO_DIGITAL(\n  tabelaClientesValidos,\n  sufixoTabela = \"TREINO\",\n  dataFeatures = dataModelFeatures,\n  summaryWindow,\n  landmarkWindow,\n  dataFeaturesSummary,\n  dataFeaturesSnapshot,\n  dataFeaturesLandmark,\n  featureGenerationProcessed = FALSE\n)",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_USO_DIGITAL"
@@ -13227,7 +13227,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PublishVetiverModel.html#referências",
     "title": "PublishVetiverModel",
     "section": "Referências",
-    "text": "Referências\nPosit. vetiver: Version, Share, Deploy, and Monitor Models. https://vetiver.posit.co/\nPosit. pins: Pin, Discover, and Share Resources. https://pins.rstudio.com/\n\nGerado a partir de PublishVetiverModel.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nPosit. vetiver: Version, Share, Deploy, and Monitor Models. https://vetiver.posit.co/\nPosit. pins: Pin, Discover, and Share Resources. https://pins.rstudio.com/\n\nGerado a partir de PublishVetiverModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PublishVetiverModel"

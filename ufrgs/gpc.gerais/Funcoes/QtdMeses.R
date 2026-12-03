@@ -13,6 +13,15 @@
 #' Quando uma das datas é `NA`, retorna `NA`; quando a data final é anterior à
 #' inicial, gera erro.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(QtdMeses, code = FALSE),
+#'   "QtdMeses_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(QtdMeses, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "QtdMeses_dependencias")`
+#'
 #' @param dataInicial Data inicial (`Date` ou texto aceito por
 #'   \code{\link[lubridate]{ymd}}), de comprimento 1.
 #' @param dataFinal Data final, no mesmo formato, de comprimento 1.
@@ -37,13 +46,16 @@ QtdMeses <- function(dataInicial, dataFinal){
   if(missing("dataInicial")){
     ErroParametroNaoInformado("dataInicial")
   }
+  # Valida a data final
   if(missing("dataFinal")){
     ErroParametroNaoInformado("dataFinal")
   }
+  # Uma data ausente resulta em NA
   if(is.na(dataInicial) || is.na(dataFinal)){
     # Retorno da funcao
     return(NA)
   }
+  # A data final nao pode ser anterior a inicial
   if(dataFinal < dataInicial){
     stop("Data final nao pode ser inferior a data inicial!")
   }

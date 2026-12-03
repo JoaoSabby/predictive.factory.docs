@@ -96,8 +96,7 @@
 #' +---------------------+-------------------------------------------------+
 #'
 #' @param featureGenerationProcessed Lógico de comprimento 1. Quando `TRUE`, indica que a
-#'   feature
-#'   store já existe e a tabela não é recriada (padrão: `FALSE`).
+#'   feature store já existe e a tabela não é recriada (padrão: `FALSE`).
 #' @param sufixoTabela Vetor de caracteres; o primeiro elemento, em maiúsculas, compõe o
 #'   nome da tabela, como `"TREINO"` ou `"PREDICAO"` (padrão: `"TREINO"`).
 #' @param dataReferencia Data de referência usada no filtro de `CONTA_BANRISUL` (valor de

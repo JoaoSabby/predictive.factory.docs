@@ -12,6 +12,15 @@
 #' cada chamada acrescenta uma linha ao arquivo do dia. O carimbo de tempo tem o
 #' formato `%Y-%m-%d %H:%M:%S:` e é anexado ao fim da mensagem.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(Log, code = FALSE),
+#'   "Log_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(Log, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "Log_dependencias")`
+#'
 #' @param ... Partes da mensagem, concatenadas sem separador.
 #'
 #' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.

@@ -120,6 +120,8 @@ AssignIdentifiers_ML_IM <- function(){
     conn = DuckdbConnection(),
     statement = "SELECT COUNT(*) AS N FROM im.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = 0"
   )$N > 0
+  # Identificador do modelo: proximo valor da sequencia quando o registro e provisorio (0);
+  # caso contrario, mantem o identificador ja gravado
   idModelo <- if(modeloProvisorio){
     as.integer(DBI::dbGetQuery(
       conn = DuckdbConnection(),
@@ -181,6 +183,7 @@ AssignIdentifiers_ML_IM <- function(){
     conn = DuckdbConnection(),
     statement = "SELECT DISTINCT ID_ML_FEATURE_GENERATION AS ID FROM im.ML_FEATURE_GENERATION"
   )$ID
+  # Retorna os identificadores definitivos do modelo e das geracoes de features
   return(list(modelRegistry = idModelo, featureGeneration = as.integer(geracoesDefinitivas)))
 }
 ####

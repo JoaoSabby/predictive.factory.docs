@@ -13,6 +13,15 @@
 #' combinado com esses metadados para gerar a instrução `CAST`, injetada no
 #' `mutate()` com `!!!`.
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(DbCast, code = FALSE),
+#'   "DbCast_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(DbCast, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "DbCast_dependencias")`
+#'
 #' @param .data Consulta \pkg{dbplyr} (`tbl_lazy`) no Oracle.
 #' @param ... Pares nomeados `coluna = DbCastTo*()`.
 #'

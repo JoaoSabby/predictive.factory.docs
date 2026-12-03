@@ -63,6 +63,10 @@
 #'   `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e
 #'   `summaryWindow`).
 #'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(BuildPipelineHistoricalData, prefix = "##", code = FALSE, narrow = TRUE),
+#'   "BuildPipelineHistoricalData_fluxo")`
+#'
 #' @returns Lista invisível de objetos `tar_target`, incluindo os nodes gerados por
 #'   `tar_map()`.
 #'

@@ -14,8 +14,7 @@
 #'
 #' Monta, com um informant do pointblank, o dicionário das colunas de
 #' `ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório
-#' em
-#' HTML (artefato `POINTBLANK_INFO`).
+#' em HTML (artefato `POINTBLANK_INFO`).
 #'
 #' @details
 #' Para cada coluna, o relatório traz a descrição, a lineage de origem, o tipo de dado, a
@@ -158,6 +157,7 @@ PublishPointblankInformant <- function(
     modelRunConfig$paths$reportsPath,
     paste0("POINTBLANK_INFO_", modelRunConfig$idModel, ".html")
   )
+  # Exporta o relatorio descritivo em HTML
   pointblank::export_report(informant, filename = arquivoInformant, quiet = TRUE)
 
   ## Retorno

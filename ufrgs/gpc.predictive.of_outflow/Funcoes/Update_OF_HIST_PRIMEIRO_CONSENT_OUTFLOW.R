@@ -8,8 +8,8 @@
 #'
 #' Mantém no Oracle Database a tabela `OF_HIST_PRIMEIRO_CONSENT_OUTFLOW`, com a data do
 #' primeiro consentimento autorizado de Open Finance de saída (consentimentos transmitidos
-#' pelo Banrisul) de cada cliente. É a
-#' fonte do evento usada por `Generate_TARGET()` da learning task.
+#' pelo Banrisul) de cada cliente. É a fonte do evento usada por `Generate_TARGET()` da
+#' learning task.
 #'
 #' @details
 #' 1. verifica se a tabela já possui consentimentos a partir de `dataReferencia`; nesse
@@ -28,6 +28,16 @@
 #'
 #' @section Efeitos Colaterais:
 #' - recria a tabela `OF_HIST_PRIMEIRO_CONSENT_OUTFLOW` no Oracle quando desatualizada.
+#'
+#' @section Fluxo Lógico:
+#' `r flow_embed(flow_view(Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW,
+#'   prefix = "##", code = FALSE, narrow = TRUE),
+#'   "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW_fluxo")`
+#'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW_dependencias")`
 #'
 #' @param dataReferencia Data a partir da qual a existência de consentimentos indica
 #'   que a tabela já está atualizada.

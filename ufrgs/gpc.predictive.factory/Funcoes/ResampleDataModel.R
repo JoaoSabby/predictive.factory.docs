@@ -57,6 +57,11 @@
 #' @section Efeitos Colaterais:
 #' - recria a tabela `im.SPLIT_SET`.
 #'
+#' @section Funções Chamadas:
+#' `r flow_embed(flow_view_deps(ResampleDataModel, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE),
+#'   "ResampleDataModel_dependencias")`
+#'
 #' @param dataModel Nome da tabela em `im` devolvido por `PreprocessFeatures()`.
 #' @param propHoldout Proporção do holdout em cada classe (padrão: complemento da opção
 #'   `predy_training_set_prop`, 0,10).

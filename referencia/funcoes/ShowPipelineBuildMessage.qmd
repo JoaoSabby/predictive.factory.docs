@@ -27,8 +27,7 @@ chamada e a descrição do pipeline em construção.
 
 O nome da função construtora é obtido de `sys.call(-1)`, isto é, da chamada que invocou
 `ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da
-função
-construtora do pipeline, como em `BuildPipelineHistoricalData()`.
+função construtora do pipeline, como em `BuildPipelineHistoricalData()`.
 
 ## Ciclo de Vida
 

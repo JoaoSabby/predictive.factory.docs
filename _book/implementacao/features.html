@@ -1336,7 +1336,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">02/12/2026</p>
+      <p class="date-modified">03/12/2026</p>
     </div>
   </div>
     
@@ -1348,7 +1348,7 @@ div.csl-indent {
 
 
 <!-- Sampling strategy, aggregation windows, lineages, estados das features e tabelas
-     ML_FEATURE_*. O catalogo de features e gerado por scripts/features-catalogo.py. -->
+     ML_FEATURE_*. O catalogo de features e gerado por scripts/features-catalogo.R. -->
 <p>Este capítulo descreve como as features são construídas: em que datas cada informação é observada, sobre quais janelas é agregada, como cada lineage é executada e auditada no Oracle Database e em que tabelas as features ficam.</p>
 <section id="sec-sampling-strategy" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="sec-sampling-strategy"><span class="header-section-number">6.1</span> Sampling strategy</h2>
@@ -1507,7 +1507,7 @@ Tabela&nbsp;6.2: Tipos de aggregation window
 <section id="catálogo-de-features" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="catálogo-de-features"><span class="header-section-number">6.2.1</span> Catálogo de features</h3>
 <p>As tabelas a seguir listam as features de cada lineage, com o domínio e a descrição. O domínio vem das restrições <code>CHECK</code> da tabela <code>ML_FEATURE_STORE</code> no Oracle; quando não há restrição, é o conjunto numérico do tipo da coluna. Para o conjunto de clientes válidos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒞</mi><mi>f</mi></msub><annotation encoding="application/x-tex">\mathcal{C}_f</annotation></semantics></math> na data <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>, a notação <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">x \in D</annotation></semantics></math> significa <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>c</mi><mo>∈</mo><msub><mi>𝒞</mi><mi>f</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>x</mi><mi>c</mi></msub><mo>∈</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\forall c \in \mathcal{C}_f,\ x_c \in D</annotation></semantics></math>; por exemplo, para o sexo do cadastro, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∀</mo><mi>c</mi><mo>∈</mo><msub><mi>𝒞</mi><mi>f</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mtext mathvariant="monospace">𝚂𝚎𝚡𝚘</mtext><mi>c</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mtext mathvariant="monospace">𝙵</mtext><mo>,</mo><mtext mathvariant="monospace">𝙼</mtext><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\forall c \in \mathcal{C}_f,\ \texttt{Sexo}_c \in \{\texttt{F}, \texttt{M}\}</annotation></semantics></math>. A coluna “Nome no estudo” indica o nome da feature no estudo de <span class="citation" data-cites="brito2025">Brito et al. (<a href="../apendices/referencias.html#ref-brito2025" role="doc-biblioref">2026</a>)</span>, quando ela foi usada.</p>
-<!-- Gerado por scripts/features-catalogo.py. Nao editar a mao. -->
+<!-- Gerado por scripts/features-catalogo.R. Nao editar a mao. -->
 <div id="tbl-lineages-resumo" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,50,16]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lineages-resumo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

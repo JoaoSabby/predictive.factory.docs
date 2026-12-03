@@ -37,7 +37,7 @@ de treino e de predição do modelo em `im.ML_FEATURE_STORE` e grava o relatóri
 ## Detalhes
 
 As regras vêm de `Sources/feature_store_rules.yaml`, gerado do DDL DuckDB de
-`ML_FEATURE_STORE` por `scripts/features-catalogo.py`. Para cada coluna:
+`ML_FEATURE_STORE` por `scripts/features-catalogo.R`. Para cada coluna:
 
 | No DDL | Passo do agent |
 |---|---|
@@ -114,4 +114,4 @@ Pointblank. Introduction to the Data Quality Reporting Workflow (VALID-I).
 
 ---
 
-*Gerado a partir de `PublishPointblankAgent.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PublishPointblankAgent.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

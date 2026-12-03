@@ -18,7 +18,7 @@
 #'
 #' @details
 #' As regras vêm de `Sources/feature_store_rules.yaml`, gerado do DDL DuckDB de
-#' `ML_FEATURE_STORE` por `scripts/features-catalogo.py`. Para cada coluna:
+#' `ML_FEATURE_STORE` por `scripts/features-catalogo.R`. Para cada coluna:
 #'
 #' | No DDL | Passo do agent |
 #' |---|---|

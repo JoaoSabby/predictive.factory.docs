@@ -1,7 +1,7 @@
 # Features {#sec-features}
 
 <!-- Sampling strategy, aggregation windows, lineages, estados das features e tabelas
-     ML_FEATURE_*. O catalogo de features e gerado por scripts/features-catalogo.py. -->
+     ML_FEATURE_*. O catalogo de features e gerado por scripts/features-catalogo.R. -->
 
 Este capítulo descreve como as features são construídas: em que datas cada informação é
 observada, sobre quais janelas é agregada, como cada lineage é executada e auditada no

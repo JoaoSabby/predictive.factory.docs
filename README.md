@@ -26,7 +26,7 @@ source("buildPdf.R", encoding = "UTF-8")           # PDF em ebook_pdf.pdf
 ```bash
 # Terminal
 Rscript scripts/funcoes.R ufrgs/gpc.predictive.factory
-python3 scripts/features-catalogo.py   # catálogo de features (implementacao/_features-catalogo.qmd)
+Rscript scripts/features-catalogo.R   # catálogo de features (implementacao/_features-catalogo.qmd)
 Rscript scripts/json-viewer.R          # visualizador de contratos (widgets/json_viewer.html)
 bash scripts/diagramas.sh              # diagramas Mermaid 12 em SVG (images/diagramas/)
 quarto render                      # livro em _book/
@@ -61,7 +61,7 @@ JavaScript do livro, para que a busca funcione em `file://`.
 | `ebook_pdf.qmd` | Ordem dos capítulos no PDF |
 | `estilo/` | Temas claro e escuro (SCSS) e estilos comuns (`pf.css`) |
 | `scripts/funcoes.R` | Gera as páginas de funções e os índices na ordem do pipeline |
-| `scripts/features-catalogo.py` | Gera o catálogo de features por lineage |
+| `scripts/features-catalogo.R` | Gera o catálogo de features por lineage |
 | `scripts/json-viewer.R` | Gera o visualizador de contratos a partir de `ufrgs/.../sources` |
 | `scripts/diagramas.sh` | Renderiza `diagramas/*.mmd` em SVG com o Mermaid CLI |
 | `scripts/busca-offline.R` | Habilita a busca em `file://` após a renderização |

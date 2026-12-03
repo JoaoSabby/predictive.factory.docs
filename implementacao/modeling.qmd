@@ -278,7 +278,7 @@ acaso.
 
 **Pointblank.** Os relatórios do pointblank [@pointblank] apresentam a feature store em
 formato próprio para auditoria. As regras vêm do DDL de `ML_FEATURE_STORE`: tipo de dado,
-colunas obrigatórias e restrições `CHECK`, extraídos por `scripts/features-catalogo.py`
+colunas obrigatórias e restrições `CHECK`, extraídos por `scripts/features-catalogo.R`
 para `Sources/feature_store_rules.yaml`. O agent (fluxo VALID-I do pacote) executa as
 regras no DuckDB e mostra o resultado por lineage e por geração; não interrompe o
 pipeline, pois o próprio banco já impõe as restrições. O informant monta o dicionário das

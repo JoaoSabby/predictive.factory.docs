@@ -93,7 +93,7 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 ---
 
-*Gerado a partir de `SetOptions.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SetOptions.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GetOption {#fn-GetOption .unnumbered}
 
@@ -170,7 +170,7 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 ---
 
-*Gerado a partir de `GetOption.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GetOption.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## SetOption {#fn-SetOption .unnumbered}
 
@@ -240,7 +240,7 @@ DuckDB. INSERT Statement: INSERT OR REPLACE.
 
 ---
 
-*Gerado a partir de `SetOption.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SetOption.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## RunPipeline {#fn-RunPipeline .unnumbered}
 
@@ -418,7 +418,7 @@ crew: A Distributed Worker Launcher Framework.
 
 ---
 
-*Gerado a partir de `RunPipeline.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RunPipeline.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CheckPredictiveModelExists {#fn-CheckPredictiveModelExists .unnumbered}
 
@@ -533,7 +533,7 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `CheckPredictiveModelExists.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckPredictiveModelExists.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ConfigurePredictiveModelRun {#fn-ConfigurePredictiveModelRun .unnumbered}
 
@@ -689,7 +689,7 @@ lubridate: Make Dealing with Dates a Little Easier.
 
 ---
 
-*Gerado a partir de `ConfigurePredictiveModelRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConfigurePredictiveModelRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LoadPredictiveModelRunConfig {#fn-LoadPredictiveModelRunConfig .unnumbered}
 
@@ -781,7 +781,7 @@ yaml: Methods to Convert R Data to YAML and Back.
 
 ---
 
-*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ShowStartupBanner {#fn-ShowStartupBanner .unnumbered}
 
@@ -865,7 +865,7 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowStartupBanner.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowStartupBanner.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CreateCrewControllerGroup {#fn-CreateCrewControllerGroup .unnumbered}
 
@@ -946,7 +946,7 @@ The targets R Package User Manual: Distributed computing.
 
 ---
 
-*Gerado a partir de `CreateCrewControllerGroup.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateCrewControllerGroup.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipeline {#fn-BuildPipeline .unnumbered}
 
@@ -1053,7 +1053,7 @@ tarchetypes: Target hooks.
 
 ---
 
-*Gerado a partir de `BuildPipeline.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipeline.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ShowPipelineBuildMessage {#fn-ShowPipelineBuildMessage .unnumbered}
 
@@ -1131,7 +1131,7 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowPipelineBuildMessage.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowPipelineBuildMessage.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelineBegin {#fn-BuildPipelineBegin .unnumbered}
 
@@ -1223,7 +1223,7 @@ sessioninfo: R Session Information.
 
 ---
 
-*Gerado a partir de `BuildPipelineBegin.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineBegin.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelineHistoricalData {#fn-BuildPipelineHistoricalData .unnumbered}
 
@@ -1340,7 +1340,7 @@ tarchetypes: Static branching with tar_map.
 
 ---
 
-*Gerado a partir de `BuildPipelineHistoricalData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineHistoricalData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelineModeling {#fn-BuildPipelineModeling .unnumbered}
 
@@ -1443,7 +1443,7 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 ---
 
-*Gerado a partir de `BuildPipelineModeling.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineModeling.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelinePredictionData {#fn-BuildPipelinePredictionData .unnumbered}
 
@@ -1536,7 +1536,7 @@ Source Software, 6(57), 2959.
 
 ---
 
-*Gerado a partir de `BuildPipelinePredictionData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePredictionData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelinePrediction {#fn-BuildPipelinePrediction .unnumbered}
 
@@ -1616,7 +1616,7 @@ Data, 6(4), 15.
 
 ---
 
-*Gerado a partir de `BuildPipelinePrediction.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePrediction.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelinePublication {#fn-BuildPipelinePublication .unnumbered}
 
@@ -1721,7 +1721,7 @@ cycle processes.
 
 ---
 
-*Gerado a partir de `BuildPipelinePublication.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePublication.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildPipelineFinish {#fn-BuildPipelineFinish .unnumbered}
 
@@ -1797,7 +1797,7 @@ The targets R Package User Manual.
 
 ---
 
-*Gerado a partir de `BuildPipelineFinish.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineFinish.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## InitializeNodeRun {#fn-InitializeNodeRun .unnumbered}
 
@@ -1870,7 +1870,7 @@ DBI: R Database Interface.
 
 ---
 
-*Gerado a partir de `InitializeNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `InitializeNodeRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LogNodeRun {#fn-LogNodeRun .unnumbered}
 
@@ -1989,7 +1989,7 @@ autometric: Background Resource Logging.
 
 ---
 
-*Gerado a partir de `LogNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LogNodeRunTraces {#fn-LogNodeRunTraces .unnumbered}
 
@@ -2070,7 +2070,7 @@ R Core Team. sink: Send R Output to a File.
 
 ---
 
-*Gerado a partir de `LogNodeRunTraces.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTraces.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LogNodeRunTelemetry {#fn-LogNodeRunTelemetry .unnumbered}
 
@@ -2149,7 +2149,7 @@ autometric: Background Resource Logging.
 
 ---
 
-*Gerado a partir de `LogNodeRunTelemetry.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTelemetry.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LogNodeRunAudit {#fn-LogNodeRunAudit .unnumbered}
 
@@ -2285,7 +2285,7 @@ como referência para arquivos delimitados.
 
 ---
 
-*Gerado a partir de `LogNodeRunAudit.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunAudit.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TerminateNodeRun {#fn-TerminateNodeRun .unnumbered}
 
@@ -2357,7 +2357,7 @@ DBI: R Database Interface.
 
 ---
 
-*Gerado a partir de `TerminateNodeRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TerminateNodeRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CreatePipelineLock {#fn-CreatePipelineLock .unnumbered}
 
@@ -2436,7 +2436,7 @@ R Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R ba
 
 ---
 
-*Gerado a partir de `CreatePipelineLock.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreatePipelineLock.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CheckExecutionContext_IM {#fn-CheckExecutionContext_IM .unnumbered}
 
@@ -2527,7 +2527,7 @@ Source Software, 6(57), 2959.
 
 ---
 
-*Gerado a partir de `CheckExecutionContext_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckExecutionContext_IM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CreateMemoryTables {#fn-CreateMemoryTables .unnumbered}
 
@@ -2622,7 +2622,7 @@ Source Software, 6(57), 2959. <https://doi.org/10.21105/joss.02959>
 
 ---
 
-*Gerado a partir de `CreateMemoryTables.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CreateMemoryTables.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## AssignIdentifiers_ML_IM {#fn-AssignIdentifiers_ML_IM .unnumbered}
 
@@ -2720,7 +2720,7 @@ DuckDB Foundation. Transaction Management.
 
 ---
 
-*Gerado a partir de `AssignIdentifiers_ML_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `AssignIdentifiers_ML_IM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DeployDuckdb {#fn-DeployDuckdb .unnumbered}
 
@@ -2810,7 +2810,7 @@ DuckDB Foundation. Transaction Management.
 
 ---
 
-*Gerado a partir de `DeployDuckdb.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeployDuckdb.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DeployOracle {#fn-DeployOracle .unnumbered}
 
@@ -2912,7 +2912,7 @@ INSERT).
 
 ---
 
-*Gerado a partir de `DeployOracle.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeployOracle.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DropTables_ML_IM {#fn-DropTables_ML_IM .unnumbered}
 
@@ -2982,7 +2982,7 @@ DuckDB. DROP Statement.
 
 ---
 
-*Gerado a partir de `DropTables_ML_IM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DropTables_ML_IM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DeleteModelRun {#fn-DeleteModelRun .unnumbered}
 
@@ -3090,7 +3090,7 @@ Oracle. Database SQL Language Reference 19c: DELETE.
 
 ---
 
-*Gerado a partir de `DeleteModelRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeleteModelRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## CheckFeatureGenerationExists {#fn-CheckFeatureGenerationExists .unnumbered}
 
@@ -3177,7 +3177,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `CheckFeatureGenerationExists.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckFeatureGenerationExists.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## DefineValidCustomers {#fn-DefineValidCustomers .unnumbered}
 
@@ -3332,7 +3332,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `DefineValidCustomers.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DefineValidCustomers.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO {#fn-GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO .unnumbered}
 
@@ -3530,7 +3530,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_CARTAO_CREDITO {#fn-GenerateFeatureLineage_IM_ML_CARTAO_CREDITO .unnumbered}
 
@@ -3711,7 +3711,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META {#fn-GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META .unnumbered}
 
@@ -3883,7 +3883,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_CLIENTE .unnumbered}
 
@@ -4067,7 +4067,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CLIENTE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CLIENTE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA {#fn-GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA .unnumbered}
 
@@ -4244,7 +4244,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO {#fn-GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO .unnumbered}
 
@@ -4415,7 +4415,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO {#fn-GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO .unnumbered}
 
@@ -4593,7 +4593,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_FONTE_RENDA {#fn-GenerateFeatureLineage_IM_ML_FONTE_RENDA .unnumbered}
 
@@ -4778,7 +4778,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_FONTE_RENDA.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_FONTE_RENDA.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA {#fn-GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA .unnumbered}
 
@@ -4958,7 +4958,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE .unnumbered}
 
@@ -5132,7 +5132,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES {#fn-GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES .unnumbered}
 
@@ -5310,7 +5310,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_PERFIL_RISCO {#fn-GenerateFeatureLineage_IM_ML_PERFIL_RISCO .unnumbered}
 
@@ -5482,7 +5482,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_PERFIL_RISCO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_PERFIL_RISCO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO {#fn-GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO .unnumbered}
 
@@ -5703,7 +5703,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO {#fn-GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO .unnumbered}
 
@@ -5904,7 +5904,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES {#fn-GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES .unnumbered}
 
@@ -6083,7 +6083,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_RFM {#fn-GenerateFeatureLineage_IM_ML_RFM .unnumbered}
 
@@ -6360,7 +6360,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_RFM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_RISCO_CLIENTE {#fn-GenerateFeatureLineage_IM_ML_RISCO_CLIENTE .unnumbered}
 
@@ -6570,7 +6570,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ {#fn-GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ .unnumbered}
 
@@ -6747,7 +6747,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_SHARE_WALLET {#fn-GenerateFeatureLineage_IM_ML_SHARE_WALLET .unnumbered}
 
@@ -6973,7 +6973,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_SHARE_WALLET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_SHARE_WALLET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP {#fn-GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP .unnumbered}
 
@@ -7163,7 +7163,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO {#fn-GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO .unnumbered}
 
@@ -7370,7 +7370,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateFeatureLineage_IM_ML_USO_DIGITAL {#fn-GenerateFeatureLineage_IM_ML_USO_DIGITAL .unnumbered}
 
@@ -7548,7 +7548,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_USO_DIGITAL.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_USO_DIGITAL.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Generate_IM_ML_FEATURE_STORE {#fn-Generate_IM_ML_FEATURE_STORE .unnumbered}
 
@@ -7731,7 +7731,7 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_IM_ML_FEATURE_STORE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ConsolidateHistoricalData {#fn-ConsolidateHistoricalData .unnumbered}
 
@@ -7830,7 +7830,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `ConsolidateHistoricalData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConsolidateHistoricalData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildImputationSelect {#fn-BuildImputationSelect .unnumbered}
 
@@ -7925,7 +7925,7 @@ Little, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data
 
 ---
 
-*Gerado a partir de `BuildImputationSelect.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildImputationSelect.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PreprocessFeatures {#fn-PreprocessFeatures .unnumbered}
 
@@ -8012,7 +8012,7 @@ Approach for Predictive Models. Chapman & Hall/CRC.
 
 ---
 
-*Gerado a partir de `PreprocessFeatures.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PreprocessFeatures.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ResampleDataModel {#fn-ResampleDataModel .unnumbered}
 
@@ -8134,7 +8134,7 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `ResampleDataModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ResampleDataModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## SelectFeatures {#fn-SelectFeatures .unnumbered}
 
@@ -8250,7 +8250,7 @@ Selection. Journal of Machine Learning Research, 3, 1157-1182.
 
 ---
 
-*Gerado a partir de `SelectFeatures.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `SelectFeatures.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## FetchModelMatrix {#fn-FetchModelMatrix .unnumbered}
 
@@ -8358,7 +8358,7 @@ DuckDB. R Client: Arrow integration.
 
 ---
 
-*Gerado a partir de `FetchModelMatrix.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FetchModelMatrix.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildDMatrixXGBoost {#fn-BuildDMatrixXGBoost .unnumbered}
 
@@ -8456,7 +8456,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BuildDMatrixXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildDMatrixXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModel {#fn-TuneModel .unnumbered}
 
@@ -8585,7 +8585,7 @@ rBayesianOptimization: Bayesian Optimization of Hyperparameters.
 
 ---
 
-*Gerado a partir de `TuneModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelInitialGrid {#fn-TuneModelInitialGrid .unnumbered}
 
@@ -8694,7 +8694,7 @@ Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
 
 ---
 
-*Gerado a partir de `TuneModelInitialGrid.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelInitialGrid.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelBoundsXGBoost {#fn-TuneModelBoundsXGBoost .unnumbered}
 
@@ -8784,7 +8784,7 @@ XGBoost Documentation: Parameters.
 
 ---
 
-*Gerado a partir de `TuneModelBoundsXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelBoundsXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelResampleFoldsXGBoost {#fn-TuneModelResampleFoldsXGBoost .unnumbered}
 
@@ -8865,7 +8865,7 @@ and model selection. Proceedings of IJCAI 1995, 1137-1143.
 
 ---
 
-*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelResampleFoldsXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelFoldDataXGBoost {#fn-TuneModelFoldDataXGBoost .unnumbered}
 
@@ -8960,7 +8960,7 @@ XGBoost. DMatrix binary format.
 
 ---
 
-*Gerado a partir de `TuneModelFoldDataXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelFoldDataXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BalanceClass {#fn-BalanceClass .unnumbered}
 
@@ -9044,7 +9044,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BalanceClass.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClass.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BalanceClassRandomUnder {#fn-BalanceClassRandomUnder .unnumbered}
 
@@ -9122,7 +9122,7 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BalanceClassRandomUnder.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClassRandomUnder.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BalanceClassAdanear {#fn-BalanceClassAdanear .unnumbered}
 
@@ -9218,7 +9218,7 @@ from Imbalanced Datasets.
 
 ---
 
-*Gerado a partir de `BalanceClassAdanear.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClassAdanear.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelEvaluateFoldsAdapter {#fn-TuneModelEvaluateFoldsAdapter .unnumbered}
 
@@ -9324,7 +9324,7 @@ Machine Learning Algorithms. Advances in Neural Information Processing Systems 2
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateFoldsAdapter.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelEvaluateXGBoostFolds {#fn-TuneModelEvaluateXGBoostFolds .unnumbered}
 
@@ -9410,7 +9410,7 @@ furrr: Apply Mapping Functions in Parallel using Futures.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFolds.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelEvaluateXGBoostFold {#fn-TuneModelEvaluateXGBoostFold .unnumbered}
 
@@ -9483,7 +9483,7 @@ curves. Proceedings of ICML 2006, 233-240.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoostFold.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoostFold.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## TuneModelEvaluateXGBoost {#fn-TuneModelEvaluateXGBoost .unnumbered}
 
@@ -9575,7 +9575,7 @@ Lecture Notes in Computer Science, 1524, 55-69.
 
 ---
 
-*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelEvaluateXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ConvertTuneHistoryXGBoost {#fn-ConvertTuneHistoryXGBoost .unnumbered}
 
@@ -9664,7 +9664,7 @@ XGBoost Parameters.
 
 ---
 
-*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## FitModel {#fn-FitModel .unnumbered}
 
@@ -9741,7 +9741,7 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `FitModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## FitModelXGBoost {#fn-FitModelXGBoost .unnumbered}
 
@@ -9840,7 +9840,7 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `FitModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## FitModelDataXGBoost {#fn-FitModelDataXGBoost .unnumbered}
 
@@ -9926,7 +9926,7 @@ Trade (2nd ed., pp. 53-67). Springer.
 
 ---
 
-*Gerado a partir de `FitModelDataXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelDataXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## LoadModelXGBoost {#fn-LoadModelXGBoost .unnumbered}
 
@@ -10001,7 +10001,7 @@ XGBoost. Introduction to Model IO.
 
 ---
 
-*Gerado a partir de `LoadModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## EvaluateModel {#fn-EvaluateModel .unnumbered}
 
@@ -10087,7 +10087,7 @@ than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLO
 
 ---
 
-*Gerado a partir de `EvaluateModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PredictModelXGBoost {#fn-PredictModelXGBoost .unnumbered}
 
@@ -10183,7 +10183,7 @@ Annals of Statistics, 29(5), 1189-1232.
 
 ---
 
-*Gerado a partir de `PredictModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## EvaluateModelBinary {#fn-EvaluateModelBinary .unnumbered}
 
@@ -10306,7 +10306,7 @@ yardstick: Tidy Characterizations of Model Performance.
 
 ---
 
-*Gerado a partir de `EvaluateModelBinary.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModelBinary.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## EvaluateModelFeatureImportanceXGBoost {#fn-EvaluateModelFeatureImportanceXGBoost .unnumbered}
 
@@ -10395,7 +10395,7 @@ XGBoost. Feature Importance (`xgb.importance`).
 
 ---
 
-*Gerado a partir de `EvaluateModelFeatureImportanceXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModelFeatureImportanceXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PredictModelData {#fn-PredictModelData .unnumbered}
 
@@ -10478,7 +10478,7 @@ Data, 6(4), 15.
 
 ---
 
-*Gerado a partir de `PredictModelData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PredictModel {#fn-PredictModel .unnumbered}
 
@@ -10551,7 +10551,7 @@ Proceedings of the 22nd ACM SIGKDD, 785-794.
 
 ---
 
-*Gerado a partir de `PredictModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_FEATURE_GENERATION {#fn-Publish_ML_FEATURE_GENERATION .unnumbered}
 
@@ -10663,7 +10663,7 @@ ISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_FEATURE_LINEAGE {#fn-Publish_ML_FEATURE_LINEAGE .unnumbered}
 
@@ -10783,7 +10783,7 @@ OpenLineage. Object Model and RunEvent specification 2.0.2.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_FEATURE_STORE {#fn-Publish_ML_FEATURE_STORE .unnumbered}
 
@@ -10895,7 +10895,7 @@ Apache Arrow. Columnar Format Specification.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_REGISTRY {#fn-Publish_ML_MODEL_REGISTRY .unnumbered}
 
@@ -11002,7 +11002,7 @@ Model Risk Management.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_TARGET {#fn-Publish_ML_MODEL_TARGET .unnumbered}
 
@@ -11112,7 +11112,7 @@ Kuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PublishVetiverModel {#fn-PublishVetiverModel .unnumbered}
 
@@ -11206,7 +11206,7 @@ Posit. pins: Pin, Discover, and Share Resources. <https://pins.rstudio.com/>
 
 ---
 
-*Gerado a partir de `PublishVetiverModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PublishVetiverModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PublishVetiverModelCard {#fn-PublishVetiverModelCard .unnumbered}
 
@@ -11340,7 +11340,7 @@ the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE
 
 ---
 
-*Gerado a partir de `PublishVetiverModelCard.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PublishVetiverModelCard.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PublishPointblankAgent {#fn-PublishPointblankAgent .unnumbered}
 
@@ -11378,7 +11378,7 @@ de treino e de predição do modelo em `im.ML_FEATURE_STORE` e grava o relatóri
 ### Detalhes
 
 As regras vêm de `Sources/feature_store_rules.yaml`, gerado do DDL DuckDB de
-`ML_FEATURE_STORE` por `scripts/features-catalogo.py`. Para cada coluna:
+`ML_FEATURE_STORE` por `scripts/features-catalogo.R`. Para cada coluna:
 
 | No DDL | Passo do agent |
 |---|---|
@@ -11455,7 +11455,7 @@ Pointblank. Introduction to the Data Quality Reporting Workflow (VALID-I).
 
 ---
 
-*Gerado a partir de `PublishPointblankAgent.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PublishPointblankAgent.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## PublishPointblankInformant {#fn-PublishPointblankInformant .unnumbered}
 
@@ -11557,7 +11557,7 @@ Pointblank. Intro to Information Management.
 
 ---
 
-*Gerado a partir de `PublishPointblankInformant.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PublishPointblankInformant.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_ARTIFACT {#fn-Publish_ML_MODEL_ARTIFACT .unnumbered}
 
@@ -11693,7 +11693,7 @@ Machine Learning (ML).
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## ReadZipEntryRaw {#fn-ReadZipEntryRaw .unnumbered}
 
@@ -11770,7 +11770,7 @@ XGBoost. Introduction to Model IO.
 
 ---
 
-*Gerado a partir de `ReadZipEntryRaw.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ReadZipEntryRaw.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## InsertModelArtifact {#fn-InsertModelArtifact .unnumbered}
 
@@ -11879,7 +11879,7 @@ NIST (2015). FIPS 180-4: Secure Hash Standard (SHS).
 
 ---
 
-*Gerado a partir de `InsertModelArtifact.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `InsertModelArtifact.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## BuildArtifactMetadata {#fn-BuildArtifactMetadata .unnumbered}
 
@@ -11995,7 +11995,7 @@ Ecma International (2024). ECMA-424: CycloneDX Bill of Materials Specification.
 
 ---
 
-*Gerado a partir de `BuildArtifactMetadata.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildArtifactMetadata.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## GenerateUUIDv7 {#fn-GenerateUUIDv7 .unnumbered}
 
@@ -12078,7 +12078,7 @@ IDentifiers (UUIDs). IETF.
 
 ---
 
-*Gerado a partir de `GenerateUUIDv7.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateUUIDv7.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_PREDICTION {#fn-Publish_ML_MODEL_PREDICTION .unnumbered}
 
@@ -12182,7 +12182,7 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_PREDICTION.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_PREDICTION.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Publish_ML_MODEL_ARTIFACT_LOG {#fn-Publish_ML_MODEL_ARTIFACT_LOG .unnumbered}
 
@@ -12282,7 +12282,7 @@ autometric: Background Resource Logging. R package.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## RenderRoxygenToQuarto {#fn-RenderRoxygenToQuarto .unnumbered}
 
@@ -12494,7 +12494,7 @@ Henry, L., & Wickham, H. lifecycle: Lifecycle stages.
 
 ---
 
-*Gerado a partir de `RenderRoxygenToQuarto.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RenderRoxygenToQuarto.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Generate_TARGET (desercao) {#fn-desercao-Generate_TARGET .unnumbered}
 
@@ -12592,7 +12592,7 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Generate_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Generate_TARGET (of_inflow) {#fn-of_inflow-Generate_TARGET .unnumbered}
 
@@ -12692,7 +12692,7 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Generate_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW (of_inflow) {#fn-of_inflow-Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW .unnumbered}
 
@@ -12763,7 +12763,7 @@ Banco Central do Brasil. Open Finance Brasil.
 
 ---
 
-*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Generate_TARGET (of_outflow) {#fn-of_outflow-Generate_TARGET .unnumbered}
 
@@ -12863,7 +12863,7 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Generate_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
 ## Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW (of_outflow) {#fn-of_outflow-Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW .unnumbered}
 
@@ -12934,4 +12934,4 @@ Banco Central do Brasil. Open Finance Brasil.
 
 ---
 
-*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

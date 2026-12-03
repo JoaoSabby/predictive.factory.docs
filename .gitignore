@@ -9,4 +9,5 @@
 ebook_pdf.tex
 ebook_pdf.log
 
+
 **/*.quarto_ipynb

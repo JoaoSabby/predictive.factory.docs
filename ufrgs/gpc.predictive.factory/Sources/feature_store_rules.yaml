@@ -1,4 +1,4 @@
-# Gerado por scripts/features-catalogo.py a partir do DDL DuckDB de ML_FEATURE_STORE e
+# Gerado por scripts/features-catalogo.R a partir do DDL DuckDB de ML_FEATURE_STORE e
 # dos cabecalhos roxygen das lineages. Nao editar a mao.
 # Usado por PublishPointblankAgent() e PublishPointblankInformant().
 - column: ID_ML_FEATURE_GENERATION
@@ -48,7 +48,8 @@
   lineage: TOMADOR_CREDITO
   data_type: DECIMAL(16,2)
   not_null: false
-  description: Mediana mensal do crédito no Banrisul, com zero para meses ausentes; decimal (12, 2)
+  description: Mediana mensal do crédito no Banrisul, com zero para meses ausentes;
+    decimal (12, 2)
   check_sql: '"CreditoTomadoBanrisul" >= 0'
   rule:
     type: gte
@@ -57,7 +58,8 @@
   lineage: TOMADOR_CREDITO
   data_type: DECIMAL(16,2)
   not_null: false
-  description: Mediana mensal do crédito no SFN, com imputação pelo valor do Banrisul; decimal (12, 2)
+  description: Mediana mensal do crédito no SFN, com imputação pelo valor do Banrisul;
+    decimal (12, 2)
   check_sql: '"CreditoTomadoSFN" >= 0'
   rule:
     type: gte
@@ -277,7 +279,8 @@
   lineage: TOMADOR_CREDITO
   data_type: DECIMAL(7,6)
   not_null: false
-  description: Mediana mensal da razão Banrisul sobre SFN, limitada a 1; decimal (7, 6)
+  description: Mediana mensal da razão Banrisul sobre SFN, limitada a 1; decimal (7,
+    6)
   check_sql: '"RazaoCreditoTomado" >= 0'
   rule:
     type: gte
@@ -286,8 +289,12 @@
   lineage: SEGMENTO_PGC_BDQ
   data_type: VARCHAR
   not_null: false
-  description: Descrição do segmento PGC com underline no lugar de espaços; texto de até 22 caracteres
-  check_sql: '"Segmento" IN ( ''AFI_Tomador_Superior'', ''AFI_Tomador'', ''AFI_Ambos'', ''AFI_Investidor'', ''AFI_Neutro'', ''PER_Tomador_Superior'', ''PER_Tomador'', ''PER_Ambos'', ''PER_Investidor'', ''PER_Neutro'', ''VAR_Tomador_Superior'', ''VAR_Tomador'', ''VAR_Ambos'', ''VAR_Investidor'', ''VAR_Neutro'' )'
+  description: Descrição do segmento PGC com underline no lugar de espaços; texto
+    de até 22 caracteres
+  check_sql: '"Segmento" IN ( ''AFI_Tomador_Superior'', ''AFI_Tomador'', ''AFI_Ambos'',
+    ''AFI_Investidor'', ''AFI_Neutro'', ''PER_Tomador_Superior'', ''PER_Tomador'',
+    ''PER_Ambos'', ''PER_Investidor'', ''PER_Neutro'', ''VAR_Tomador_Superior'', ''VAR_Tomador'',
+    ''VAR_Ambos'', ''VAR_Investidor'', ''VAR_Neutro'' )'
   rule:
     type: in_set
     set:
@@ -427,7 +434,8 @@
   lineage: CARTEIRA_CLIENTE_META
   data_type: INTEGER
   not_null: false
-  description: 'Lógico: `TRUE` quando há funcionário vinculado (`COD_FUNCIONARIO` não nulo)'
+  description: 'Lógico: `TRUE` quando há funcionário vinculado (`COD_FUNCIONARIO`
+    não nulo)'
   check_sql: '"Ve2FunciBanrisul" IN (0, 1)'
   rule:
     type: in_set
@@ -453,10 +461,12 @@
   data_type: INTEGER
   not_null: false
   description: Classificação de risco no mês de referência; texto de dois caracteres
-  check_sql: '"VegClassificacaoRisco" BETWEEN 1 AND 12 OR "VegClassificacaoRisco" = 99'
+  check_sql: '"VegClassificacaoRisco" BETWEEN 1 AND 12 OR "VegClassificacaoRisco"
+    = 99'
   rule:
     type: expr
-    sql: VegClassificacaoRisco IS NULL OR (VegClassificacaoRisco BETWEEN 1 AND 12 OR VegClassificacaoRisco = 99)
+    sql: VegClassificacaoRisco IS NULL OR (VegClassificacaoRisco BETWEEN 1 AND 12
+      OR VegClassificacaoRisco = 99)
 - column: VegFuncPublico
   lineage: RISCO_CLIENTE
   data_type: INTEGER
@@ -549,7 +559,8 @@
   lineage: TOMADOR_CREDITO
   data_type: DECIMAL(16,2)
   not_null: false
-  description: Mediana mensal do crédito tomado no Banrisul, sem imputação; decimal (12, 2)
+  description: Mediana mensal do crédito tomado no Banrisul, sem imputação; decimal
+    (12, 2)
   check_sql: '"VekCreditoTomadoBanrisul_Ori" >= 0'
   rule:
     type: gte
@@ -569,7 +580,8 @@
   lineage: TOMADOR_CREDITO
   data_type: DECIMAL(16,2)
   not_null: false
-  description: Mediana mensal do crédito tomado no SFN, sem imputação; decimal (12, 2)
+  description: Mediana mensal do crédito tomado no SFN, sem imputação; decimal (12,
+    2)
   check_sql: '"VelCreditoTomadoSFN_Ori" >= 0'
   rule:
     type: gte
@@ -616,7 +628,8 @@
   lineage: RFM
   data_type: DECIMAL(16,2)
   not_null: false
-  description: Mediana mensal do saldo de captação na summary window; decimal (14, 2)
+  description: Mediana mensal do saldo de captação na summary window; decimal (14,
+    2)
   check_sql: '"VeqCaptacaoSaldo" >= 0'
   rule:
     type: gte
@@ -654,7 +667,8 @@
   lineage: RFM
   data_type: DECIMAL(16,2)
   not_null: false
-  description: Mediana mensal do saldo de crédito na summary window; decimal (14, 2)
+  description: Mediana mensal do saldo de crédito na summary window; decimal (14,
+    2)
   check_sql: '"VeqCreditoSaldo" >= 0'
   rule:
     type: gte
@@ -757,7 +771,8 @@
   lineage: COMPOSICAO_DIVIDA
   data_type: INTEGER
   not_null: false
-  description: 'Lógico: `TRUE` para clientes com conta de composição de dívida na janela'
+  description: 'Lógico: `TRUE` para clientes com conta de composição de dívida na
+    janela'
   check_sql: '"VeqPossuiComposicaoDivida" IN (0, 1)'
   rule:
     type: in_set
@@ -786,7 +801,8 @@
   lineage: SLD_CONTA_CORR_POUP
   data_type: DECIMAL(16,2)
   not_null: false
-  description: Mediana mensal da soma dos saldos em depósito à vista; decimal (10, 2)
+  description: Mediana mensal da soma dos saldos em depósito à vista; decimal (10,
+    2)
   check_sql: '"VeqSaldoVeqSaldoContaCorrente" >= 0'
   rule:
     type: gte
@@ -831,7 +847,8 @@
   lineage: BHL_MARGEM_CONTRIBUICAO
   data_type: INTEGER
   not_null: false
-  description: Mediana mensal do número de produtos BACEN distintos (`COD_PRODUTO_BACEN`); inteiro
+  description: Mediana mensal do número de produtos BACEN distintos (`COD_PRODUTO_BACEN`);
+    inteiro
   check_sql: '"VerQtdProdutos" >= 0'
   rule:
     type: gte
@@ -863,7 +880,8 @@
   lineage: DEBITO_AUTOMATICO
   data_type: INTEGER
   not_null: false
-  description: Número de registros de contas de débito automático no mês; inteiro de dois dígitos
+  description: Número de registros de contas de débito automático no mês; inteiro
+    de dois dígitos
   check_sql: '"VewQtdDebitoAutomatico" >= 0'
   rule:
     type: gte
@@ -887,7 +905,8 @@
   lineage: HISTORICO_AGENCIA
   data_type: INTEGER
   not_null: false
-  description: Código da superintendência regional (`COD_SUREG`); texto de até quatro caracteres
+  description: Código da superintendência regional (`COD_SUREG`); texto de até quatro
+    caracteres
   check_sql: '"Vf4Sureg" >= 0'
   rule:
     type: gte
@@ -916,7 +935,8 @@
   lineage: USO_DIGITAL
   data_type: INTEGER
   not_null: false
-  description: Mediana mensal da quantidade de transações financeiras; inteiro de quatro dígitos
+  description: Mediana mensal da quantidade de transações financeiras; inteiro de
+    quatro dígitos
   check_sql: '"VfpQtdDigitalFinanceiro" >= 0'
   rule:
     type: gte

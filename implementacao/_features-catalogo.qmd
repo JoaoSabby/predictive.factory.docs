@@ -1,4 +1,4 @@
-<!-- Gerado por scripts/features-catalogo.py. Nao editar a mao. -->
+<!-- Gerado por scripts/features-catalogo.R. Nao editar a mao. -->
 
 : Lineages, aggregation windows e número de features (88 features; 69 com nome no estudo) {#tbl-lineages-resumo tbl-colwidths="[34,50,16]"}
 

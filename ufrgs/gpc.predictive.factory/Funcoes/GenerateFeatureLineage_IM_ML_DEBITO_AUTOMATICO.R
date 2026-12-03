@@ -144,6 +144,8 @@
 #' )
 #' }
 #'
+#' @importFrom dplyr count
+#'
 #' @export
 GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO <- function(
     tabelaClientesValidos,

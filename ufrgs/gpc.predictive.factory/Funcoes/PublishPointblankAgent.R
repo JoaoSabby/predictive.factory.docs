@@ -22,9 +22,13 @@
 #'
 #' | No DDL | Passo do agent |
 #' |---|---|
-#' | tipo `INTEGER`, `DECIMAL`, `VARCHAR`, `DATE` | `col_is_integer()`, `col_is_numeric()`, `col_is_character()`, `col_is_date()` |
+#' | tipo `INTEGER`, `UTINYINT`, `USMALLINT` | `col_is_integer()` |
+#' | tipo `UINTEGER`, `DECIMAL` | `col_is_numeric()` |
+#' | tipo `BOOLEAN` | `col_is_logical()` |
+#' | tipo `ENUM` | `col_is_factor()` |
+#' | tipo `VARCHAR`, `DATE` | `col_is_character()`, `col_is_date()` |
 #' | `NOT NULL` | `col_vals_not_null()` |
-#' | `CHECK (x IN (...))` | `col_vals_in_set()` |
+#' | lista do `ENUM` ou `CHECK (x IN (...))` | `col_vals_in_set()` |
 #' | `CHECK (x BETWEEN a AND b)` | `col_vals_between()` |
 #' | `CHECK (x >= v)` ou `CHECK (x > v)` | `col_vals_gte()` ou `col_vals_gt()` |
 #' | demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
@@ -86,9 +90,11 @@
 #' }
 #'
 #' @importFrom pointblank create_agent interrogate export_report col_is_integer
-#'   col_is_numeric col_is_character col_is_date col_vals_not_null col_vals_in_set
-#'   col_vals_between col_vals_gte col_vals_gt col_vals_expr vars
+#'   col_is_numeric col_is_logical col_is_factor col_is_character col_is_date
+#'   col_vals_not_null col_vals_in_set col_vals_between col_vals_gte col_vals_gt
+#'   col_vals_expr vars
 #' @importFrom dplyr tbl sql
+#' @importFrom rlang expr
 #' @importFrom yaml read_yaml
 #' @importFrom glue glue
 #'
@@ -135,10 +141,16 @@ PublishPointblankAgent <- function(
       rotulo <- paste0(regra$lineage, " · ", regra$column)
       coluna <- regra$column
       # Tipo de dado declarado no DDL
+      # (classe da coluna no R: UINTEGER chega como double e ENUM como fator)
       agenteAtual <- switch(
         sub("\\(.*$", "", regra$data_type),
-        INTEGER = pointblank::col_is_integer(agenteAtual, columns = coluna, label = rotulo),
+        INTEGER = ,
+        UTINYINT = ,
+        USMALLINT = pointblank::col_is_integer(agenteAtual, columns = coluna, label = rotulo),
+        UINTEGER = ,
         DECIMAL = pointblank::col_is_numeric(agenteAtual, columns = coluna, label = rotulo),
+        BOOLEAN = pointblank::col_is_logical(agenteAtual, columns = coluna, label = rotulo),
+        ENUM = pointblank::col_is_factor(agenteAtual, columns = coluna, label = rotulo),
         VARCHAR = pointblank::col_is_character(agenteAtual, columns = coluna, label = rotulo),
         DATE = pointblank::col_is_date(agenteAtual, columns = coluna, label = rotulo),
         agenteAtual

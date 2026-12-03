@@ -24,7 +24,9 @@
 #' restrição `CHECK` vira regra de lista (`in_set`), de faixa (`between`) ou de mínimo
 #' (`gte`, `gt`) somente quando representa o predicado inteiro; os demais predicados
 #' seguem como expressão SQL (`expr`), precedida de `IS NULL OR` nas colunas que aceitam
-#' nulo, como no próprio `CHECK`. Colunas desdobradas por grupo de produto herdam a
+#' nulo, como no próprio `CHECK`. As regras implícitas no tipo também entram: a lista de
+#' valores de uma coluna `ENUM` vira `in_set`, e um inteiro sem sinal sem outra restrição
+#' recebe o mínimo zero (`gte`). Colunas desdobradas por grupo de produto herdam a
 #' lineage da feature de mesma raiz.
 #'
 #' Uso, na raiz do projeto:
@@ -184,7 +186,7 @@ GerarRegras <- function(lineagePorFeature, descricaoPorFeature){
   texto <- LerTexto(ddlDuckdbPath)
   texto <- strsplit(texto, "CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_STORE (", fixed = TRUE)[[1L]][2L]
   texto <- strsplit(texto, "\n);", fixed = TRUE)[[1L]][1L]
-  colunas <- CapturarTodos(texto, "(?m)^\\s+\"?([A-Za-z]\\w*)\"?\\s+(INTEGER|DECIMAL\\(\\d+,\\d+\\)|VARCHAR|DATE)\\s*(NOT NULL)?")
+  colunas <- CapturarTodos(texto, "(?m)^\\s+\"?([A-Za-z]\\w*)\"?\\s+(INTEGER|UTINYINT|USMALLINT|UINTEGER|BOOLEAN|DECIMAL\\(\\d+,\\d+\\)|ENUM\\([^)]*\\)|VARCHAR|DATE)\\s*(NOT NULL)?")
   corpos <- CapturarTodos(texto, "(?m)CHECK \\( (.*?) \\),?$")[, 2L]
   nomesCheck <- vapply(Capturar(corpos, "^\"(\\w+)\""), function(m) if(is.null(m)) NA_character_ else m[2L], "")
   checks <- UltimoPorNome(stats::setNames(corpos[!is.na(nomesCheck)], nomesCheck[!is.na(nomesCheck)]))
@@ -204,7 +206,15 @@ GerarRegras <- function(lineagePorFeature, descricaoPorFeature){
         descricao <- sprintf("Desdobramento por grupo de produto de `%s`", raiz[1L])
       }
     }
-    regra <- list(column = nome, lineage = lineage, data_type = colunas[i, 3L], not_null = notNull, description = descricao)
+    tipo <- colunas[i, 3L]
+    regra <- list(column = nome, lineage = lineage, data_type = tipo, not_null = notNull, description = descricao)
+    # Regras implicitas no tipo: a lista do ENUM e o minimo zero dos inteiros sem sinal
+    if(startsWith(tipo, "ENUM")){
+      valores <- CapturarTodos(tipo, "'([^']*)'")[, 2L]
+      regra$rule <- list(type = "in_set", set = as.list(valores))
+    } else if(tipo %in% c("UTINYINT", "USMALLINT", "UINTEGER") && !(nome %in% names(checks))){
+      regra$rule <- list(type = "gte", value = 0)
+    }
     if(!(nome %in% names(checks))) return(regra)
     condicao <- checks[[nome]]
     regra$check_sql <- condicao

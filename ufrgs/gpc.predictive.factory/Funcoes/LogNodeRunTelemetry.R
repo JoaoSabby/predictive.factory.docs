@@ -57,6 +57,8 @@
 #' autometric::log_stop()
 #' }
 #'
+#' @importFrom autometric log_start
+#'
 #' @export
 LogNodeRunTelemetry <- function(
     logsTelemetryPath,
@@ -69,11 +71,11 @@ LogNodeRunTelemetry <- function(
   arquivoTelemetry <- file.path(logsTelemetryPath, paste0(targetName, "_", sufixoTempo, ".log"))
   
   ## Inicio do registro de recursos
-  # Verifica se o autometric está instalado antes de tentar iniciar
+  # Verifica se o autometric esta instalado antes de tentar iniciar
   if(requireNamespace("autometric", quietly = TRUE)){
     autometric::log_start(
       path = arquivoTelemetry, 
-      seconds = 1L, # Lê o hardware a cada 1 segundo (baixo impacto na performance)
+      seconds = 1L, # Le o hardware a cada 1 segundo (baixo impacto na performance)
       pids = c(worker = workerPid)
     )
   }

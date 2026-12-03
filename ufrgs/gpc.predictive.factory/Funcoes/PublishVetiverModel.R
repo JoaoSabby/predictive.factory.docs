@@ -61,8 +61,9 @@
 #' vetiverModel <- PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)
 #' }
 #'
-#' @importFrom vetiver vetiver_model vetiver_pin_write
 #' @importFrom pins board_folder pin_versions
+#' @importFrom stats setNames
+#' @importFrom vetiver vetiver_model vetiver_pin_write
 #'
 #' @export
 PublishVetiverModel <- function(fileModel, performanceMetrics, modelRunConfig){

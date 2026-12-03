@@ -83,8 +83,11 @@
 #' selectFeaturesFilter <- SelectFeatures(splitSet = "SPLIT_SET")
 #' }
 #'
+#' @importFrom cli cli_alert_info
 #' @importFrom DBI dbGetQuery dbQuoteIdentifier dbQuoteString
 #' @importFrom glue glue
+#' @importFrom sbyops sby_config sby_select_correlation
+#' @importFrom tidyselect everything
 #'
 #' @export
 SelectFeatures <- function(

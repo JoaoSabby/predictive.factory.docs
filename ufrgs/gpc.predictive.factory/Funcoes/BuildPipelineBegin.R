@@ -27,8 +27,8 @@
 #' +-----------------+------------------------------------------------------------------+
 #'
 #' A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
-#' `Theads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (saída de
-#' `lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
+#' `Threads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (tabela de campos
+#' e valores da saída de `lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(BuildPipelineBegin, max_depth = 2,
@@ -39,9 +39,9 @@
 #' `tablesInitialized`), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - escreve no console a etapa de progresso do pipeline e a encerra com
-#'   `cli_progress_done()`;
-#' - na execução do target: executa o comando de sistema `lscpu` duas vezes.
+#' - escreve no console a etapa de progresso do pipeline
+#'   (`ShowPipelineBuildMessage()`);
+#' - na execução do target: executa o comando de sistema `lscpu`.
 #'
 #' @returns Lista com dois objetos `tar_target` (`pipelineBegin` e `tablesInitialized`).
 #'
@@ -62,7 +62,11 @@
 #' listPipelineBegin <- BuildPipelineBegin()
 #' }
 #'
-#' @importFrom targets tar_target tar_cue
+#' @importFrom lobstr mem_used
+#' @importFrom ps ps_environ ps_pid ps_ppid ps_username
+#' @importFrom sessioninfo external_info platform_info session_info
+#' @importFrom targets tar_cue tar_target
+#' @importFrom tibble tibble
 #'
 #' @export
 BuildPipelineBegin <- function(){
@@ -79,12 +83,16 @@ BuildPipelineBegin <- function(){
         PID = ps::ps_pid(), 
         Inicio = Sys.time(),
         UsedRAM = lobstr::mem_used(),
-        Theads_limit = GetOption("predy_threads_limit"),
+        Threads_limit = GetOption("predy_threads_limit"),
         Environment = ps::ps_environ(),
-        Server = tibble(
-          Campo = names(class(system("lscpu", intern = TRUE))),
-          Valor = system("lscpu", intern = TRUE) 
-        ),
+        # Cada linha do lscpu tem a forma "Campo: Valor"
+        Server = local({
+          linhasLscpu <- system("lscpu", intern = TRUE)
+          tibble::tibble(
+            Campo = trimws(sub(":.*$", "", linhasLscpu)),
+            Valor = trimws(sub("^[^:]*:", "", linhasLscpu))
+          )
+        }),
         PlatformInfo = sessioninfo::platform_info(),
         ExternalInfo = sessioninfo::external_info(),
         SessionInfo  = sessioninfo::session_info()
@@ -107,12 +115,8 @@ BuildPipelineBegin <- function(){
   )
   
   ## Exibicao da etapa de progresso
-  # Processo atual
-  pipelineName <- "inicialização do processo de modelagem preditiva"
-  cli_progress_step(
-    msg = "{cli::style_bold(cli::col_cyan('BuildPipelineBegin'))}: {cli::col_cyan(pipelineName)}"
-  )
-  cli_progress_done()
+  # Mensagem padronizada
+  ShowPipelineBuildMessage("inicializacao do processo de modelagem preditiva")
   
   ## Retorno da lista de nodes
   # Retorna list do pipeline

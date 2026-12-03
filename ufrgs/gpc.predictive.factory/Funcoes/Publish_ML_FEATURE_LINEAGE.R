@@ -87,7 +87,9 @@
 #' )
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom blob as_blob
+#' @importFrom DBI dbExecute dbGetQuery
+#' @importFrom glue glue
 #' @importFrom jsonlite toJSON
 #' @importFrom lubridate floor_date
 #'

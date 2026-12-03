@@ -10,14 +10,18 @@
 #' final da execução do pipeline.
 #'
 #' @details
-#' O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
+#' O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`. Ele
+#' depende dos nodes finais da publicação (`publishTarget`, `publishArtifacts` e
+#' `publishPrediction`), de modo que o horário de término é registrado somente depois que
+#' todos os resultados da execução foram gravados em `im`.
 #'
 #' @section Nodes do Pipeline:
 #' +------------------+---------------------------------------------------------------+
 #' | Node             | Descrição, comando e dependências                             |
 #' +==================+===============================================================+
 #' | `pipelineFinish` | Final do pipeline preditivo. Comando: `list(Final, UsedRAM)`. |
-#' |                  | Depende de: nenhum.                                           |
+#' |                  | Depende de: `publishTarget`, `publishArtifacts`,              |
+#' |                  | `publishPrediction`.                                          |
 #' +------------------+---------------------------------------------------------------+
 #'
 #' @section Funções Chamadas:
@@ -47,7 +51,8 @@
 #' listPipelineFinish <- BuildPipelineFinish()
 #' }
 #'
-#' @importFrom targets tar_target tar_cue
+#' @importFrom lobstr mem_used
+#' @importFrom targets tar_cue tar_target
 #'
 #' @export
 BuildPipelineFinish <- function(){
@@ -58,10 +63,16 @@ BuildPipelineFinish <- function(){
     tar_target(
       description = "Final do pipeline preditivo",
       name = pipelineFinish,
-      command = list(
-        Final = Sys.time(),
-        UsedRAM = lobstr::mem_used()
-      ),
+      command = {
+        # Dependencias: o termino e registrado depois da publicacao
+        publishTarget
+        publishArtifacts
+        publishPrediction
+        list(
+          Final = Sys.time(),
+          UsedRAM = lobstr::mem_used()
+        )
+      },
       packages = character(),
       cue = tar_cue(
         mode = "always"
@@ -70,16 +81,13 @@ BuildPipelineFinish <- function(){
   )
   
   ## Exibicao da etapa de progresso
-  # Processo atual
-  pipelineName <- "finalização do processo de modelagem preditiva"  
-  cli_progress_step(
-    msg = "{cli::style_bold(cli::col_cyan('BuildPipelineFinish'))}: {cli::col_cyan(pipelineName)}"
-  )
+  # Mensagem padronizada
+  ShowPipelineBuildMessage("finalizacao do processo de modelagem preditiva")
   
   ## Retorno da lista de nodes
   # Retorna list pipeline
   return(listPipelineFinish)
 }
 ####
-##
+## Fim
 # 

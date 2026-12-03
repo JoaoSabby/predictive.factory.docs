@@ -64,8 +64,9 @@
 #' listPipelinePredictingData <- BuildPipelinePredictionData()
 #' }
 #'
-#' @importFrom targets tar_target tar_resources tar_resources_crew
+#' @importFrom rlang syms
 #' @importFrom tarchetypes tar_map
+#' @importFrom targets tar_resources tar_resources_crew tar_target
 #'
 #' @export
 BuildPipelinePredictionData <- function(){

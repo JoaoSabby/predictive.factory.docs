@@ -80,8 +80,10 @@
 #' BuildPipeline()
 #' }
 #'
-#' @importFrom tarchetypes tar_hook_before tar_hook_outer
 #' @importFrom purrr compact
+#' @importFrom tarchetypes tar_hook_before tar_hook_outer
+#' @importFrom targets tar_name
+#' @importFrom tidyselect everything
 #'
 #' @export
 BuildPipeline <- function(){
@@ -90,7 +92,7 @@ BuildPipeline <- function(){
   # Orquestrador do pipeline preditivo
   listPipeline <- c(
     
-    # Pipeline para inicialização do processo de modelagem preditiva
+    # Pipeline para inicializacao do processo de modelagem preditiva
     BuildPipelineBegin(),
     
     # Pipeline para feature engineering dos dados usados na modelagem

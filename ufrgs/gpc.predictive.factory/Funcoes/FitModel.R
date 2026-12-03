@@ -38,6 +38,8 @@
 #' fileModel <- FitModel("SPLIT_SET", selectFeaturesFilter, hyperParams)
 #' }
 #'
+#' @importFrom glue glue
+#'
 #' @export
 FitModel <- function(splitSet, selectFeaturesFilter, hyperParams){
   ## Despacho pelo algoritmo

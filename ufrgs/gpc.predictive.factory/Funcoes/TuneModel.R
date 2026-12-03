@@ -97,8 +97,12 @@
 #' hyperParams$results
 #' }
 #'
+#' @importFrom DBI dbGetQuery
+#' @importFrom future cluster plan sequential
+#' @importFrom glue glue
+#' @importFrom logger appender_file log_appender log_threshold TRACE
+#' @importFrom parallel mcaffinity stopCluster
 #' @importFrom rBayesianOptimization BayesianOptimization
-#' @importFrom future plan cluster sequential
 #'
 #' @export
 TuneModel <- function(splitSet, selectFeaturesFilter){

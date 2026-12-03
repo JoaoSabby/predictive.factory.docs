@@ -220,7 +220,7 @@ GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP <- function(
         ),
       by = c("COD_PRODUTO_GESTAO_BIB" = "COD_PRODUTO_GESTAO")
     ) |> 
-    # Codigos que podem estar em tabela de configuração também
+    # Codigos que podem estar em tabela de configuracao tambem
     # GRUPOS "DEPOSITO A VISTA" E "POUPANCA"
     DbCast(
       COD_CONTA = DbCastToInteger(8L),

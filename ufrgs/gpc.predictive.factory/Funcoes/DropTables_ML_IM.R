@@ -41,6 +41,7 @@
 #'
 #' @importFrom DBI dbGetQuery dbExecute
 #' @importFrom glue glue
+#' @importFrom purrr walk
 #'
 #' @export
 DropTables_ML_IM <- function(){
@@ -53,12 +54,12 @@ DropTables_ML_IM <- function(){
 
   ## Remocao
   # Remove cada tabela
-  for(tabela in tabelasIm){
+  purrr::walk(tabelasIm, function(tabela){
     DBI::dbExecute(
       conn = DuckdbConnection(),
       statement = glue::glue("DROP TABLE IF EXISTS im.{tabela}")
     )
-  }
+  })
 
   ## Retorno
   # Retorna as tabelas removidas

@@ -103,12 +103,14 @@
 #' )
 #' }
 #'
-#' @importFrom vetiver vetiver_pin_read
-#' @importFrom pins board_folder
-#' @importFrom rmarkdown render pdf_document
-#' @importFrom glue glue_data
-#' @importFrom yaml read_yaml
 #' @importFrom DBI dbGetQuery
+#' @importFrom glue glue glue_data
+#' @importFrom pins board_folder
+#' @importFrom rmarkdown pdf_document render
+#' @importFrom stats setNames
+#' @importFrom utils head
+#' @importFrom vetiver vetiver_pin_read
+#' @importFrom yaml read_yaml
 #'
 #' @export
 PublishVetiverModelCard <- function(

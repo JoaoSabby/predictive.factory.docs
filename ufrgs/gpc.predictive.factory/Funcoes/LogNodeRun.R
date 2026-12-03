@@ -99,6 +99,8 @@
 #' )
 #' }
 #'
+#' @importFrom autometric log_stop
+#'
 #' @export
 LogNodeRun <- function(
     targetCommand, 
@@ -121,7 +123,7 @@ LogNodeRun <- function(
   mensagemErro <- ""
   
   ## Ativacao de traces e telemetria
-  # Ativa os Módulos de Monitoramento Contínuo
+  # Ativa os Modulos de Monitoramento Continuo
   conexaoTrace <- LogNodeRunTraces(
     logsTracesPath = logsTracesPath, 
     targetName = targetName, 
@@ -138,7 +140,7 @@ LogNodeRun <- function(
   )
   
   ## Registro do encerramento e da auditoria
-  # Bloco de Encerramento (Executa aconteça o que acontecer, até em caso de falha)
+  # Bloco de Encerramento (Executa aconteca o que acontecer, ate em caso de falha)
   on.exit({
     horarioFim <- Sys.time()
     ramFinal <- tryCatch(system("free -m | awk '/^Mem:/ {print $7}'", intern = TRUE), error = function(e) "NA")
@@ -169,13 +171,13 @@ LogNodeRun <- function(
   }, add = TRUE)
   
   ## Execucao do comando do node
-  # Executa a tarefa do usuário interceptando falhas para popular o Registry
+  # Executa a tarefa do usuario interceptando falhas para popular o Registry
   resultado <- tryCatch({
     targetCommand
   }, error = function(e){
     statusExecucao <<- "error"
     mensagemErro <<- gsub("[\r\n|]", " ", as.character(e)) # Evita quebrar o delimitador pipe
-    stop(e) # Lança o erro de volta para o targets agir
+    stop(e) # Lanca o erro de volta para o targets agir
   })
   
   return(resultado)

@@ -191,7 +191,7 @@ DefineValidCustomers <- function(
       by = c("DATA_REFERENCIA", "SEQUENCIA_CLIENTE")
     ) |> 
     anti_join(
-      # Definir a subquery de Titular 2 (Simplificação dos distincts)
+      # Definir a subquery de Titular 2 (Simplificacao dos distincts)
       Db("CONTA_BANRISUL") |>
         filter(
           !is.na(SEQUENCIA_CLIENTE_TIT2),

@@ -207,7 +207,7 @@ GenerateFeatureLineage_IM_ML_CARTAO_CREDITO <- function(
       by = c('COD_PRODUTO_GESTAO_BIB' = 'COD_PRODUTO_GESTAO')
     )
   
-  # Codigos que podem estar em tabela de configuração também
+  # Codigos que podem estar em tabela de configuracao tambem
   # GRUPO    105  	CARTAO CREDITO (tem cartao de credito)
   contasBibPossuiCartaoCredito <- contasBibFiltro |> 
     filter(
@@ -244,7 +244,7 @@ GenerateFeatureLineage_IM_ML_CARTAO_CREDITO <- function(
   
   dadosCartaoUsa <- clientesFiltro |> 
     filter(
-      # Necessario filtrar valor > 0 pois existem registros com valor zero que não devem ser retornados
+      # Necessario filtrar valor > 0 pois existem registros com valor zero que nao devem ser retornados
       VALOR_PARCELA > 0
     ) |> 
     inner_join(

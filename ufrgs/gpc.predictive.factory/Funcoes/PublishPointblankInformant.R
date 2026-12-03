@@ -72,11 +72,12 @@
 #' )
 #' }
 #'
-#' @importFrom pointblank create_informant info_tabular info_columns info_section
-#'   incorporate export_report
-#' @importFrom dplyr tbl sql
-#' @importFrom yaml read_yaml
+#' @importFrom dplyr sql tbl
 #' @importFrom glue glue
+#' @importFrom pointblank create_informant export_report incorporate info_columns
+#'   info_section info_tabular
+#' @importFrom stats setNames
+#' @importFrom yaml read_yaml
 #'
 #' @export
 PublishPointblankInformant <- function(

@@ -109,10 +109,13 @@ TuneModelInitialGrid <- function(
   ## Candidatos dentro dos limites atuais
   # Descarta pontos fora do espaco de busca
   limites <- TuneModelBoundsXGBoost()
-  dentro <- rep(TRUE, nrow(candidatos))
-  for(parametro in names(limites)){
-    dentro <- dentro & candidatos[[parametro]] >= min(limites[[parametro]]) & candidatos[[parametro]] <= max(limites[[parametro]])
-  }
+  dentro <- Reduce(
+    f = `&`,
+    x = lapply(names(limites), function(parametro){
+      candidatos[[parametro]] >= min(limites[[parametro]]) & candidatos[[parametro]] <= max(limites[[parametro]])
+    }),
+    init = rep(TRUE, nrow(candidatos))
+  )
   candidatos <- candidatos[dentro, names(limites), drop = FALSE]
   if(nrow(candidatos) == 0L){
     return(NULL)

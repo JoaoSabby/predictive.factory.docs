@@ -104,6 +104,9 @@
 #' }
 #'
 #' @importFrom jsonlite toJSON
+#' @importFrom purrr walk
+#' @importFrom targets tar_meta
+#' @importFrom tidyselect all_of
 #'
 #' @export
 Publish_ML_MODEL_ARTIFACT <- function(
@@ -184,7 +187,7 @@ Publish_ML_MODEL_ARTIFACT <- function(
 
   ## Gravacao
   # Grava cada artefato com seus metadados
-  for(artefato in artefatos){
+  purrr::walk(artefatos, function(artefato){
     # Duracao do node nos metadados do targets
     duracao <- try(
       expr = targets::tar_meta(names = tidyselect::all_of(artefato$node), fields = "seconds")$seconds,
@@ -202,7 +205,7 @@ Publish_ML_MODEL_ARTIFACT <- function(
       pacotes = artefato$pacotes,
       durationSeconds = as.numeric(duracao[1L])
     )
-  }
+  })
 
   ## Retorno
   # Retorna os tipos de artefato gravados

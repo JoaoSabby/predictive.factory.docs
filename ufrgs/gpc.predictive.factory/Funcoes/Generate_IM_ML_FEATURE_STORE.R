@@ -170,6 +170,7 @@
 #' )
 #' }
 #'
+#' @importFrom glue glue
 #' @importFrom purrr map reduce
 #'
 #' @export

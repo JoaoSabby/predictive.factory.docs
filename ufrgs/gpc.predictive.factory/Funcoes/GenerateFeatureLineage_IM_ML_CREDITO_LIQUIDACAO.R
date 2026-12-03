@@ -183,7 +183,7 @@ GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO <- function(
   )
   
   ## Selecao dos clientes em credito em liquidacao
-  # Quando uma operação vai para CL (Credito Liquidacao), o sistema gestor passa a ser o BRW
+  # Quando uma operacao vai para CL (Credito Liquidacao), o sistema gestor passa a ser o BRW
   # Guarda a auditoria de cada CTAS (steps), para registro da lineage
   lineageSteps <- list()
   lineageSteps[[length(lineageSteps) + 1L]] <- Db("OPERACAO_BANRI") |> 

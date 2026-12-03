@@ -193,6 +193,7 @@
 #' }
 #'
 #' @importFrom roxygen2 parse_file
+#' @importFrom tools file_path_sans_ext
 #'
 #' @export
 RenderRoxygenToQuarto <- function(

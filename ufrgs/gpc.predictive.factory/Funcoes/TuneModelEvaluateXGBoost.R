@@ -64,7 +64,9 @@
 #' )
 #' }
 #'
-#' @importFrom xgboost xgb.train xgb.params getinfo
+#' @importFrom dplyr select
+#' @importFrom tibble add_column
+#' @importFrom xgboost getinfo xgb.params xgb.train
 #' @importFrom yardstick pr_auc_vec
 #'
 #' @export

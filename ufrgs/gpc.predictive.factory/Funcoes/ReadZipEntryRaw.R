@@ -35,6 +35,8 @@
 #' bytesModelo <- ReadZipEntryRaw(fileModel)
 #' }
 #'
+#' @importFrom zip unzip zip_list
+#'
 #' @export
 ReadZipEntryRaw <- function(fileZip){
   ## Extracao do primeiro arquivo

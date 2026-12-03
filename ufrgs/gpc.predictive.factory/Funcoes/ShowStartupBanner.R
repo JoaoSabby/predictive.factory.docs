@@ -59,7 +59,9 @@
 #' ShowStartupBanner(modelRunConfig)
 #' }
 #'
-#' @importFrom cli rule cli_text cli_h3 cli_bullets cli_alert_info
+#' @importFrom cli cli_alert_info cli_bullets cli_h3 cli_text col_blue col_br_white
+#'   col_white list_border_styles rule style_bold
+#' @importFrom stringr str_c
 #'
 #' @export
 ShowStartupBanner <- function(modelRunConfig){

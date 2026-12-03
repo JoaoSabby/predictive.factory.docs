@@ -246,6 +246,8 @@
 #' )
 #' }
 #'
+#' @importFrom glue glue
+#'
 #' @export
 GenerateFeatureLineage_IM_ML_RFM <- function(
     sufixoTabela = "TREINO",

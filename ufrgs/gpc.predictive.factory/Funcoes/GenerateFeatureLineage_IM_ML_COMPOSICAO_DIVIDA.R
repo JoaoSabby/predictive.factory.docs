@@ -206,7 +206,7 @@ GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA <- function(
         ),
       by = c("COD_PRODUTO_GESTAO_BIB" = "COD_PRODUTO_GESTAO")
     ) |> 
-    # Codigos que podem estar em tabela de configuração também
+    # Codigos que podem estar em tabela de configuracao tambem
     # SUBGRUPOS "COMPOSICAO DIVIDA-CONSIGNADA" E "COMPOSICAO DIVIDA-NAO CONSIG"
     filter(
       COD_SUBGRUPO_GESTAO %in% c(

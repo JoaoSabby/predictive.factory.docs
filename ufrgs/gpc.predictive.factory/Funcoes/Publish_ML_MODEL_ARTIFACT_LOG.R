@@ -66,7 +66,10 @@
 #' Publish_ML_MODEL_ARTIFACT_LOG(modelRunConfig = modelRunConfig)
 #' }
 #'
+#' @importFrom autometric log_read
 #' @importFrom jsonlite toJSON
+#' @importFrom purrr walk
+#' @importFrom targets tar_manifest tar_meta tar_progress tar_read
 #'
 #' @export
 Publish_ML_MODEL_ARTIFACT_LOG <- function(modelRunConfig, modelRegistry = 0L){
@@ -104,7 +107,7 @@ Publish_ML_MODEL_ARTIFACT_LOG <- function(modelRunConfig, modelRegistry = 0L){
 
   ## Gravacao
   # Grava cada log como documento JSON
-  for(artefato in artefatos){
+  purrr::walk(artefatos, function(artefato){
     InsertModelArtifact(
       modelRegistry = modelRegistry,
       artifactObject = artefato$objeto,
@@ -115,7 +118,7 @@ Publish_ML_MODEL_ARTIFACT_LOG <- function(modelRunConfig, modelRegistry = 0L){
       ),
       pacotes = c("targets", "autometric", "sessioninfo")
     )
-  }
+  })
 
   ## Retorno
   # Retorna os tipos de artefato gravados

@@ -55,7 +55,9 @@
 #' CheckExecutionContext_IM(modelRunConfig$idModel, modelRunConfig$paths$modelPath)
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom DBI dbExecute dbGetQuery
+#' @importFrom targets tar_invalidate
+#' @importFrom tidyselect everything
 #'
 #' @export
 CheckExecutionContext_IM <- function(idModel, storePath){

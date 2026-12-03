@@ -31,6 +31,12 @@ Pós-doutorando em Engenharia de Produção pela UFRGS e pesquisador afiliado ao
 ::: {.pf-autores}
 
 ::: {.pf-autor}
+#### Gláucio Muller {.unnumbered}
+[Gerente do projeto no Banrisul]{.pf-autor-papel}\
+[Banrisul · Gerência de Analytics · Unidade de Inteligência de Dados]{.pf-autor-filiacao}
+:::
+
+::: {.pf-autor}
 #### Cleo S. Silveira {.unnumbered}
 [Gerente do projeto na UFRGS]{.pf-autor-papel}\
 [UFRGS · Escola de Administração]{.pf-autor-filiacao}
@@ -48,12 +54,6 @@ customer equity.
 Professor Adjunto da UFRGS, mestre e doutor em Administração pela UFRGS. Atua em
 analytics, métodos quantitativos aplicados, pesquisa operacional e modelagem de
 marketing.
-:::
-
-::: {.pf-autor}
-#### Gláucio Muller {.unnumbered}
-[Gerente do projeto no Banrisul]{.pf-autor-papel}\
-[Banrisul · Gerência de Analytics · Unidade de Inteligência de Dados]{.pf-autor-filiacao}
 :::
 
 :::

@@ -96,7 +96,7 @@ Termos técnicos na denominação original, com definição em português.
 ## Execução sem internet
 
 O livro não depende de internet nem de servidor. Depois de `quarto render`, abra
-`_book/index.html` com dois cliques. A busca, as fórmulas, os ícones e os componentes
+`_technical_guide/index.html` com dois cliques. A busca, as fórmulas, os ícones e os componentes
 interativos funcionam direto do disco.
 :::
 

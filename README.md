@@ -8,7 +8,7 @@
 Technical Guide da Predictive Factory, em Quarto, com tema claro e escuro, busca, componentes
 interativos e exportação PDF. O guia é a especificação da implementação: o código descrito está em
 `ufrgs/`, com as pastas irmãs do servidor (`gpc.gerais`, `gpc.templates`,
-`gpc.predictive.factory` e as learning tasks `gpc.predictive.*`). Funciona **100% offline**: depois de renderizar, basta abrir `_book/index.html`
+`gpc.predictive.factory` e as learning tasks `gpc.predictive.*`). Funciona **100% offline**: depois de renderizar, basta abrir `_technical_guide/index.html`
 com dois cliques, sem servidor local e sem internet. d3, Observable Plot e Font Awesome ficam em
 `recursos/`; as fórmulas usam MathML, nativo do navegador.
 
@@ -19,7 +19,7 @@ Requisitos: Quarto CLI 1.5 ou posterior no PATH e R. Para o PDF: XeLaTeX, `fvext
 ```r
 # RStudio Server, na raiz deste projeto
 Sys.setenv(PF_PROJETO = "ufrgs/gpc.predictive.factory")  # pasta com Funcoes/*.R
-source("build.R", encoding = "UTF-8")              # funções + livro em _book/
+source("build.R", encoding = "UTF-8")              # funções + livro em _technical_guide/
 source("buildPdf.R", encoding = "UTF-8")           # PDF em ebook_pdf.pdf
 ```
 
@@ -29,7 +29,7 @@ Rscript scripts/funcoes.R ufrgs/gpc.predictive.factory
 Rscript scripts/features-catalogo.R   # catálogo de features (implementacao/_features-catalogo.qmd)
 Rscript scripts/json-viewer.R          # visualizador de contratos (widgets/json_viewer.html)
 bash scripts/diagramas.sh              # diagramas Mermaid 12 em SVG (images/diagramas/)
-quarto render                      # livro em _book/
+quarto render                      # livro em _technical_guide/
 quarto render ebook_pdf.qmd        # PDF
 ```
 
@@ -179,5 +179,5 @@ na página inicial, link para o site ou repositório oficial. Para editar, alter
 
 ## Publicação no GitLab Pages
 
-`.gitlab-ci.yml` renderiza o livro e publica `_book/` como `public/`. A imagem do runner precisa ter
+`.gitlab-ci.yml` renderiza o livro e publica `_technical_guide/` como `public/`. A imagem do runner precisa ter
 o Quarto CLI e R; faça commit da pasta `referencia/funcoes/` com as páginas geradas.

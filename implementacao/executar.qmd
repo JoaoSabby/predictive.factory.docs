@@ -62,8 +62,8 @@ A partir daí, o processo segue sozinho até o fim (@fig-executar).
 flowchart TD
   A["_Main.R<br/>RunPipeline()"] --> B{"Outra execução<br/>em andamento?"}
   B -- "sim" --> X["Interrompe<br/>(predictive_factory.lock)"]
-  B -- "não" --> C{"Modelo já existe<br/>no Oracle?"}
-  C -- "sim" --> Y["Encerra sem reprocessar"]
+  B -- "não" --> C{"Modelo já existe<br/>no Oracle ou em dk?"}
+  C -- "sim" --> Y["Completa o deploy pendente<br/>e encerra sem reprocessar"]
   C -- "não" --> D["Configuração, contexto de im<br/>e opções (SetOptions)"]
   D --> E["tar_make()<br/>features, modelagem, predição e publicação em im"]
   E --> F["Identificadores definitivos<br/>(AssignIdentifiers_ML_IM)"]

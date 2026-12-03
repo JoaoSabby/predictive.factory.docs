@@ -18,8 +18,8 @@
 #' cujo primeiro consentimento de saída ocorreu no período do target.
 #'
 #' @details
-#' 1. atualiza o histórico do primeiro consentimento de saída até
-#'     `dataTargetLimit`, por meio de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
+#' 1. atualiza o histórico do primeiro consentimento de saída até `dataReferencia`, por
+#'     meio de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
 #' 1. une os clientes válidos de treino aos clientes com `PRIMEIRO_CONSENT_OUTFLOW` entre
 #'     `dataTargetStart` e `dataTargetLimit`;
 #' 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
@@ -100,7 +100,7 @@ Generate_TARGET <- function(
 
   ## Atualizacao do historico de eventos
   # Primeiro consentimento de open finance outflow dos clientes
-  Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW(dataTargetLimit)
+  Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW(dataReferencia)
 
   ## Data de referencia como literal SQL
   # Data do evento dos negativos

@@ -237,6 +237,7 @@ stateDiagram-v2
 | `ML_FEATURE_LINEAGE` | `ID_ML_FEATURE_GENERATION`, `LINEAGE_NAME`, `DATA_REFERENCIA`, `LINEAGE_CONTRACT` (evento OpenLineage) e `LINEAGE_CONTENT` (`{"steps": [...]}`, `BLOB IS JSON`) |
 | `ML_FEATURE_STORE` | `ID_ML_FEATURE_GENERATION`, `DATA_REFERENCIA`, `SEQUENCIA_CLIENTE` e 109 colunas de features, com domínios declarados por `CHECK` |
 
-As restrições de chave, de domínio e de formato JSON são as mesmas no Oracle e no
-espelho `dk`. A tabela `ML_FEATURE_STORE` é particionada por mês de referência, o que
-permite ler uma geração sem varrer as demais.
+Os domínios são os mesmos no Oracle e no espelho `dk`; no DuckDB, parte deles é garantida
+pelo próprio tipo da coluna (@tbl-tipos-duckdb), e as demais restrições de chave, de
+domínio e de formato JSON são repetidas. No Oracle, a tabela `ML_FEATURE_STORE` é
+particionada por mês de referência, o que permite ler uma geração sem varrer as demais.

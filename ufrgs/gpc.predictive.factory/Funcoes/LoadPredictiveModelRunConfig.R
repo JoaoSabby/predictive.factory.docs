@@ -107,7 +107,7 @@ LoadPredictiveModelRunConfig <- function(){
   # Guarda em options
   options(modelRunConfig)
   
-  cli_alert_success(cli::col_br_white("Configurações inicias carregadas com sucesso"))
+  cli_alert_success(cli::col_br_white("Configurações iniciais carregadas com sucesso"))
 
   # Retorna configuracoes de execucao do modelo
   return(modelRunConfig)

@@ -21,6 +21,11 @@
 #' `roxygen2::parse_file()` com `env = NULL`, modo em que apenas os comentários `#'` são
 #' interpretados e nenhum código é avaliado.
 #'
+#' A função não é chamada pelo pipeline e, por isso, fica em `Sources/`, com as funções
+#' auxiliares de leitura, conversão e auditoria (`GetDefinition()`, `ReplaceRdMacro()`,
+#' `ConvertRdToMarkdown()` e outras) definidas no nível do arquivo, depois dela. O script
+#' `scripts/funcoes.R` do repositório do guia carrega o arquivo inteiro.
+#'
 #' ::: {.callout-note}
 #' <i class="fa-solid fa-shield-halved"></i> **Execução Segura:**
 #' Nenhuma função documentada é carregada ou executada. O nome e os argumentos de cada
@@ -184,7 +189,7 @@
 #' @examples
 #' \dontrun{
 #' # A partir da raiz do projeto predictive.factory
-#' source(file.path("Funcoes", "RenderRoxygenToQuarto.R"))
+#' source(file.path("Sources", "RenderRoxygenToQuarto.R"))
 #'
 #' qmdFiles <- RenderRoxygenToQuarto(
 #'   listFunctions = list.files("Funcoes", pattern = "\\.R$", full.names = TRUE),
@@ -230,191 +235,6 @@ RenderRoxygenToQuarto <- function(
   # Largura maxima das linhas do bloco roxygen2
   maxLineWidth <- 90L
 
-  ## Definicao das funcoes auxiliares de leitura, conversao e auditoria
-  # Le a definicao de primeiro nivel do arquivo, sem executar o codigo. Retorna o
-  # nome do objeto definido e, quando o objeto e uma funcao, os seus argumentos.
-  GetDefinition <- function(functionFile){
-    fileExpressions <- parse(functionFile, keep.source = FALSE, encoding = "UTF-8")
-    for(fileExpression in fileExpressions){
-      isAssignment <- is.call(fileExpression) &&
-        as.character(fileExpression[[1L]]) %in% c("<-", "=") &&
-        is.name(fileExpression[[2L]])
-      if(isAssignment){
-        objectValue <- fileExpression[[3L]]
-        isFunction <- is.call(objectValue) &&
-          identical(objectValue[[1L]], as.name("function"))
-        return(list(
-          name = as.character(fileExpression[[2L]]),
-          isFunction = isFunction,
-          arguments = if(isFunction) names(objectValue[[2L]]) else character(0L)
-        ))
-      }
-    }
-    return(NULL)
-  }
-
-  # Retorna os valores de todas as ocorrencias de uma ou mais tags
-  GetTagValues <- function(tags, tagName){
-    selectedTags <- Filter(function(tag) tag$tag %in% tagName, tags)
-    lapply(selectedTags, function(tag) tag$val)
-  }
-
-  # Localiza a chave que fecha a chave aberta em openPos, respeitando aninhamento
-  FindClosingBrace <- function(textChars, openPos){
-    braceDepth <- 0L
-    for(charPos in seq(openPos, length(textChars))){
-      if(textChars[charPos] == "{") braceDepth <- braceDepth + 1L
-      if(textChars[charPos] == "}") braceDepth <- braceDepth - 1L
-      if(braceDepth == 0L) return(charPos)
-    }
-    stop("Chave sem fechamento em marcação Rd")
-  }
-
-  # Substitui todas as ocorrencias de uma macro Rd pelo texto do formatador.
-  # O formatador recebe os argumentos entre chaves e a opcao entre colchetes.
-  ReplaceRdMacro <- function(text, macroName, nArgs, Formatter){
-    macroPattern <- paste0("\\\\", macroName, "(\\[[^]]*\\])?\\{")
-    repeat{
-      macroMatch <- regexpr(macroPattern, text)
-      if(macroMatch == -1L) break
-
-      # Opcao entre colchetes, como o pacote em link[pacote]
-      matchText <- regmatches(text, macroMatch)
-      macroOption <- sub("^[^[]*\\[?([^]]*)\\]?\\{$", "\\1", matchText)
-      if(!grepl("[", matchText, fixed = TRUE)) macroOption <- ""
-
-      # Le os argumentos entre chaves, um apos o outro
-      textChars <- strsplit(text, "")[[1L]]
-      openPos <- macroMatch + attr(macroMatch, "match.length") - 1L
-      macroArgs <- character(0L)
-      for(argIndex in seq_len(nArgs)){
-        closePos <- FindClosingBrace(textChars, openPos)
-        argChars <- textChars[seq_len(closePos - openPos - 1L) + openPos]
-        macroArgs <- c(macroArgs, paste(argChars, collapse = ""))
-        endPos <- closePos
-        openPos <- closePos + 1L
-      }
-
-      # Monta o texto com a macro substituida
-      text <- paste0(substr(text, 1L, macroMatch - 1L),
-                     Formatter(macroArgs, macroOption),
-                     substr(text, endPos + 1L, nchar(text)))
-    }
-    return(text)
-  }
-
-  # Converte `r lifecycle::badge("estagio")` em imagem com link para o estagio.
-  # O svg e copiado do pacote lifecycle para a subpasta figures da saida.
-  ConvertLifecycleBadge <- function(text){
-    badgePattern <- "`r\\s+(lifecycle::)?badge\\(\\s*[\"']([a-z-]+)[\"']\\s*\\)`"
-    repeat{
-      badgeMatch <- regexpr(badgePattern, text, perl = TRUE)
-      if(badgeMatch == -1L) break
-
-      # Estagio informado e nome exibido, como experimental e Experimental
-      badgeText <- regmatches(text, badgeMatch)
-      lifecycleStage <- sub(badgePattern, "\\2", badgeText, perl = TRUE)
-      stageLabel <- paste0(toupper(substr(lifecycleStage, 1L, 1L)),
-                           substr(lifecycleStage, 2L, nchar(lifecycleStage)))
-      badgeFile <- paste0("lifecycle-", lifecycleStage, ".svg")
-      badgeSource <- if(hasLifecycle){
-        system.file("help", "figures", badgeFile, package = "lifecycle")
-      } else ""
-
-      # Com o svg disponivel, gera imagem com link e texto alternativo; sem ele, texto em negrito.
-      # A legenda vazia evita que o Quarto transforme o selo em figura com legenda
-      if(badgeSource != ""){
-        dir.create(figuresDir, recursive = TRUE, showWarnings = FALSE)
-        file.copy(badgeSource, file.path(figuresDir, badgeFile), overwrite = TRUE)
-        badgeMarkdown <- paste0(
-          "[![](figures/", badgeFile, ")",
-          "{fig-alt=\"Ciclo de vida: ", stageLabel, "\"}]",
-          "(https://lifecycle.r-lib.org/articles/stages.html#", lifecycleStage, ")"
-        )
-      } else {
-        badgeMarkdown <- paste0("**[", stageLabel, "]**")
-      }
-
-      # Substitui somente a ocorrencia encontrada
-      regmatches(text, badgeMatch) <- badgeMarkdown
-    }
-    return(text)
-  }
-
-  # Converte as marcacoes Rd usadas nos cabecalhos para Markdown do Quarto
-  ConvertRdToMarkdown <- function(text){
-
-    # Selo de ciclo de vida, antes das demais conversoes
-    text <- ConvertLifecycleBadge(text)
-
-    # Link para funcao: do projeto vira link de pagina; de pacote vira pacote::funcao
-    text <- ReplaceRdMacro(text, "link", 1L, function(args, option){
-      packageName <- sub(":.*$", "", option)
-      if(packageName == "" && args[1L] %in% projectFunctions){
-        return(paste0("[", args[1L], "](", args[1L], ".qmd)"))
-      }
-      if(packageName == "") return(args[1L])
-      return(paste0(packageName, "::", args[1L]))
-    })
-
-    # Links externos
-    text <- ReplaceRdMacro(text, "href", 2L, function(args, option){
-      paste0("[", args[2L], "](", args[1L], ")")
-    })
-    text <- ReplaceRdMacro(text, "url", 1L, function(args, option){
-      paste0("<", args[1L], ">")
-    })
-
-    # Formulas; deqn antes de eqn para nao confundir as duas macros
-    text <- ReplaceRdMacro(text, "deqn", 1L, function(args, option){
-      paste0("\n$$", trimws(args[1L]), "$$\n")
-    })
-    text <- ReplaceRdMacro(text, "eqn", 1L, function(args, option){
-      paste0("$", trimws(args[1L]), "$")
-    })
-
-    # Codigo em linha; um link ja convertido nao recebe crases
-    text <- ReplaceRdMacro(text, "code", 1L, function(args, option){
-      if(startsWith(args[1L], "[")) return(args[1L])
-      paste0("`", args[1L], "`")
-    })
-
-    # Enfase
-    text <- ReplaceRdMacro(text, "emph", 1L, function(args, option){
-      paste0("*", args[1L], "*")
-    })
-    text <- ReplaceRdMacro(text, "strong", 1L, function(args, option){
-      paste0("**", args[1L], "**")
-    })
-
-    # Caractere de porcentagem escapado no Rd
-    text <- gsub("\\%", "%", text, fixed = TRUE)
-
-    return(trimws(text))
-  }
-
-  # Remove os involucros dontrun e donttest dos exemplos, mantendo o codigo
-  ConvertExamples <- function(text){
-    for(macroName in c("dontrun", "donttest")){
-      text <- ReplaceRdMacro(text, macroName, 1L, function(args, option){
-        gsub("^\n+|\n+$", "", args[1L])
-      })
-    }
-    text <- gsub("\\%", "%", text, fixed = TRUE)
-    return(trimws(text))
-  }
-
-  # Protege aspas duplas e barras invertidas em valores do cabecalho YAML
-  QuoteYaml <- function(text){
-    text <- gsub("\\", "\\\\", text, fixed = TRUE)
-    paste0("\"", gsub("\"", "\\\"", text, fixed = TRUE), "\"")
-  }
-
-  # Emite aviso de auditoria identificando a funcao
-  WarnHeader <- function(functionName, ...){
-    warning(functionName, ": ", ..., call. = FALSE)
-  }
-
   ## Leitura das definicoes e dos cabecalhos
   # Nome definido em cada arquivo; arquivos sem definicao usam o nome do arquivo
   definitions <- lapply(listFunctions, GetDefinition)
@@ -438,9 +258,10 @@ RenderRoxygenToQuarto <- function(
     if(length(familyValue) == 0L) NA_character_ else trimws(familyValue[1L])
   }, character(1L))
 
-  # Gera a pagina Quarto de um arquivo de funcao. Retorna NULL quando o arquivo
-  # nao tem cabecalho, ou uma lista com o caminho gravado, o titulo e a familia.
-  RenderFunctionFile <- function(fileIndex){
+  ## Geracao de uma pagina Quarto por funcao
+  # Gera a pagina de cada arquivo e descarta os arquivos sem cabecalho; retorna NULL
+  # quando o arquivo nao tem cabecalho, ou o caminho gravado, o titulo e a familia
+  renderedFiles <- lapply(seq_along(listFunctions), function(fileIndex){
 
     # Arquivo, nome da funcao, definicao e blocos roxygen2 ja lidos
     functionFile <- listFunctions[fileIndex]
@@ -512,7 +333,7 @@ RenderRoxygenToQuarto <- function(
     }
 
     # Cabecalho YAML do Quarto com o nome da funcao e o titulo do roxygen2
-    pageTitle <- if(length(tagTitle) > 0L) ConvertRdToMarkdown(tagTitle) else ""
+    pageTitle <- if(length(tagTitle) > 0L) ConvertRdToMarkdown(tagTitle, projectFunctions, figuresDir, hasLifecycle) else ""
     qmdLines <- c("---", paste0("title: ", QuoteYaml(functionName)))
     if(pageTitle != ""){
       qmdLines <- c(qmdLines, paste0("subtitle: ", QuoteYaml(pageTitle)))
@@ -527,44 +348,44 @@ RenderRoxygenToQuarto <- function(
     # Descricao geral da funcao
     if(length(tagDescription) > 0L){
       qmdLines <- c(qmdLines, "## Descrição", "",
-                    ConvertRdToMarkdown(tagDescription), "")
+                    ConvertRdToMarkdown(tagDescription, projectFunctions, figuresDir, hasLifecycle), "")
     }
 
     # Parametros em tabela; quebras de linha e barras sao ajustadas para a celula
     if(length(tagParams) > 0L){
       qmdLines <- c(qmdLines, "## Parâmetros", "",
                     "| Parâmetro | Descrição |", "|---|---|")
-      for(param in tagParams){
-        paramText <- ConvertRdToMarkdown(param$description)
+      paramLines <- vapply(tagParams, function(param){
+        paramText <- ConvertRdToMarkdown(param$description, projectFunctions, figuresDir, hasLifecycle)
         paramText <- gsub("\\s*\n\\s*", " ", paramText)
         paramText <- gsub("|", "\\|", paramText, fixed = TRUE)
-        qmdLines <- c(qmdLines, paste0("| `", param$name, "` | ", paramText, " |"))
-      }
-      qmdLines <- c(qmdLines, "")
+        paste0("| `", param$name, "` | ", paramText, " |")
+      }, character(1L))
+      qmdLines <- c(qmdLines, paramLines, "")
     }
 
     # Detalhes de funcionamento
     if(length(tagDetails) > 0L){
-      qmdLines <- c(qmdLines, "## Detalhes", "", ConvertRdToMarkdown(tagDetails), "")
+      qmdLines <- c(qmdLines, "## Detalhes", "", ConvertRdToMarkdown(tagDetails, projectFunctions, figuresDir, hasLifecycle), "")
     }
 
     # Secoes livres; a primeira linha e o titulo e o restante e o conteudo
-    for(tagSection in tagSections){
+    sectionLines <- unlist(lapply(tagSections, function(tagSection){
       sectionTitle <- sub(":?\\s*$", "", sub("\n.*$", "", tagSection))
       sectionText <- if(grepl("\n", tagSection)) sub("^[^\n]*\n", "", tagSection) else ""
-      sectionText <- trimws(ConvertLifecycleBadge(sectionText))
+      sectionText <- trimws(ConvertLifecycleBadge(sectionText, figuresDir, hasLifecycle))
 
       # Codigo R inline, como os diagramas do flow, so e avaliado na geracao de .Rd
       if(grepl("^`r ", sectionText) || sectionText == ""){
-        next
+        return(character(0L))
       }
-      qmdLines <- c(qmdLines, paste0("## ", sectionTitle), "",
-                    ConvertRdToMarkdown(sectionText), "")
-    }
+      c(paste0("## ", sectionTitle), "", ConvertRdToMarkdown(sectionText, projectFunctions, figuresDir, hasLifecycle), "")
+    }))
+    qmdLines <- c(qmdLines, sectionLines)
 
     # Objeto retornado; remove o recuo das linhas de continuacao da tag
     if(length(tagReturn) > 0L){
-      returnText <- gsub("\n[ \t]+", "\n", ConvertRdToMarkdown(tagReturn))
+      returnText <- gsub("\n[ \t]+", "\n", ConvertRdToMarkdown(tagReturn, projectFunctions, figuresDir, hasLifecycle))
       qmdLines <- c(qmdLines, "## Retorno", "", returnText, "")
     }
 
@@ -588,7 +409,7 @@ RenderRoxygenToQuarto <- function(
 
     # Ver tambem: um item por referencia; nomes simples do projeto viram links
     if(length(tagSeeAlso) > 0L){
-      seeAlsoItems <- ConvertRdToMarkdown(tagSeeAlso) |>
+      seeAlsoItems <- ConvertRdToMarkdown(tagSeeAlso, projectFunctions, figuresDir, hasLifecycle) |>
         strsplit("[,\n]") |>
         unlist() |>
         trimws()
@@ -606,7 +427,7 @@ RenderRoxygenToQuarto <- function(
     # Referencias bibliograficas, separadas por linha em branco no cabecalho
     if(length(tagReferences) > 0L){
       qmdLines <- c(qmdLines, "## Referências", "",
-                    ConvertRdToMarkdown(tagReferences), "")
+                    ConvertRdToMarkdown(tagReferences, projectFunctions, figuresDir, hasLifecycle), "")
     }
 
     # Rodape indicando a origem, para que a pagina nao seja editada a mao
@@ -624,11 +445,7 @@ RenderRoxygenToQuarto <- function(
     # Devolve o arquivo gravado e os dados usados no indice
     return(list(qmdFile = qmdFile, name = functionName, title = pageTitle,
                 family = functionFamily))
-  }
-
-  ## Geracao de uma pagina Quarto por funcao
-  # Gera a pagina de cada arquivo e descarta os arquivos sem cabecalho
-  renderedFiles <- lapply(seq_along(listFunctions), RenderFunctionFile) |>
+  }) |>
     Filter(f = Negate(is.null))
 
   ## Gravacao do indice e retorno dos caminhos
@@ -641,15 +458,15 @@ RenderRoxygenToQuarto <- function(
                    intersect("Sem família", indexFamilies))
   indexLines <- c("---", paste0("title: ", QuoteYaml("Funções do predictive.factory")),
                   "---", "")
-  for(familyName in familyOrder){
+  indexLines <- c(indexLines, unlist(lapply(familyOrder, function(familyName){
     familyRows <- renderedFiles[indexFamilies == familyName]
-    indexLines <- c(indexLines, paste0("## ", familyName), "",
-                    "| Função | Título |", "|---|---|",
-                    vapply(familyRows, function(rendered){
-                      paste0("| [", rendered$name, "](", rendered$name, ".qmd) | ",
-                             rendered$title, " |")
-                    }, character(1L)), "")
-  }
+    c(paste0("## ", familyName), "",
+      "| Função | Título |", "|---|---|",
+      vapply(familyRows, function(rendered){
+        paste0("| [", rendered$name, "](", rendered$name, ".qmd) | ",
+               rendered$title, " |")
+      }, character(1L)), "")
+  })))
 
   # Grava o indice da documentacao
   indexFile <- file.path(pathOutputQmd, "index.qmd")
@@ -658,6 +475,206 @@ RenderRoxygenToQuarto <- function(
 
   # Retorna os caminhos gerados sem imprimir no console
   return(invisible(c(qmdFiles, indexFile)))
+}
+
+#### Funcoes auxiliares ####
+# Funcoes de leitura, conversao e auditoria usadas por RenderRoxygenToQuarto(); ficam
+# no nivel do script para que nenhuma funcao nomeada seja definida dentro de outra
+
+# Le a definicao de primeiro nivel do arquivo, sem executar o codigo. Retorna o
+# nome do objeto definido e, quando o objeto e uma funcao, os seus argumentos.
+GetDefinition <- function(functionFile){
+  fileExpressions <- parse(functionFile, keep.source = FALSE, encoding = "UTF-8")
+  # Primeira atribuicao de primeiro nivel do arquivo
+  fileExpression <- Find(function(expressao){
+    is.call(expressao) &&
+      as.character(expressao[[1L]])[1L] %in% c("<-", "=") &&
+      is.name(expressao[[2L]])
+  }, as.list(fileExpressions))
+  if(is.null(fileExpression)) return(NULL)
+  objectValue <- fileExpression[[3L]]
+  isFunction <- is.call(objectValue) &&
+    identical(objectValue[[1L]], as.name("function"))
+  return(list(
+    name = as.character(fileExpression[[2L]]),
+    isFunction = isFunction,
+    arguments = if(isFunction) names(objectValue[[2L]]) else character(0L)
+  ))
+}
+
+# Retorna os valores de todas as ocorrencias de uma ou mais tags
+GetTagValues <- function(tags, tagName){
+  selectedTags <- Filter(function(tag) tag$tag %in% tagName, tags)
+  lapply(selectedTags, function(tag) tag$val)
+}
+
+# Localiza a chave que fecha a chave aberta em openPos, respeitando aninhamento
+FindClosingBrace <- function(textChars, openPos){
+  # Profundidade acumulada a partir da chave aberta; a primeira volta a zero fecha
+  trecho <- textChars[seq(openPos, length(textChars))]
+  braceDepth <- cumsum((trecho == "{") - (trecho == "}"))
+  fechamento <- which(braceDepth == 0L)[1L]
+  if(is.na(fechamento)) stop("Chave sem fechamento em marcação Rd")
+  return(openPos + fechamento - 1L)
+}
+
+# Substitui todas as ocorrencias de uma macro Rd pelo texto do formatador.
+# O formatador recebe os argumentos entre chaves e a opcao entre colchetes.
+ReplaceRdMacro <- function(text, macroName, nArgs, Formatter){
+  macroPattern <- paste0("\\\\", macroName, "(\\[[^]]*\\])?\\{")
+  repeat{
+    macroMatch <- regexpr(macroPattern, text)
+    if(macroMatch == -1L) break
+
+    # Opcao entre colchetes, como o pacote em link[pacote]
+    matchText <- regmatches(text, macroMatch)
+    macroOption <- sub("^[^[]*\\[?([^]]*)\\]?\\{$", "\\1", matchText)
+    if(!grepl("[", matchText, fixed = TRUE)) macroOption <- ""
+
+    # Le os argumentos entre chaves, um apos o outro
+    textChars <- strsplit(text, "")[[1L]]
+    leitura <- Reduce(
+      f = function(estado, argIndex){
+        closePos <- FindClosingBrace(textChars, estado$openPos)
+        argChars <- textChars[seq_len(closePos - estado$openPos - 1L) + estado$openPos]
+        list(
+          macroArgs = c(estado$macroArgs, paste(argChars, collapse = "")),
+          openPos = closePos + 1L,
+          endPos = closePos
+        )
+      },
+      x = seq_len(nArgs),
+      init = list(
+        macroArgs = character(0L),
+        openPos = macroMatch + attr(macroMatch, "match.length") - 1L,
+        endPos = NA_integer_
+      )
+    )
+    macroArgs <- leitura$macroArgs
+    endPos <- leitura$endPos
+
+    # Monta o texto com a macro substituida
+    text <- paste0(substr(text, 1L, macroMatch - 1L),
+                   Formatter(macroArgs, macroOption),
+                   substr(text, endPos + 1L, nchar(text)))
+  }
+  return(text)
+}
+
+# Converte `r lifecycle::badge("estagio")` em imagem com link para o estagio.
+# O svg e copiado do pacote lifecycle para a subpasta figures da saida.
+ConvertLifecycleBadge <- function(text, figuresDir, hasLifecycle){
+  badgePattern <- "`r\\s+(lifecycle::)?badge\\(\\s*[\"']([a-z-]+)[\"']\\s*\\)`"
+  repeat{
+    badgeMatch <- regexpr(badgePattern, text, perl = TRUE)
+    if(badgeMatch == -1L) break
+
+    # Estagio informado e nome exibido, como experimental e Experimental
+    badgeText <- regmatches(text, badgeMatch)
+    lifecycleStage <- sub(badgePattern, "\\2", badgeText, perl = TRUE)
+    stageLabel <- paste0(toupper(substr(lifecycleStage, 1L, 1L)),
+                         substr(lifecycleStage, 2L, nchar(lifecycleStage)))
+    badgeFile <- paste0("lifecycle-", lifecycleStage, ".svg")
+    badgeSource <- if(hasLifecycle){
+      system.file("help", "figures", badgeFile, package = "lifecycle")
+    } else ""
+
+    # Com o svg disponivel, gera imagem com link e texto alternativo; sem ele, texto em negrito.
+    # A legenda vazia evita que o Quarto transforme o selo em figura com legenda
+    if(badgeSource != ""){
+      dir.create(figuresDir, recursive = TRUE, showWarnings = FALSE)
+      file.copy(badgeSource, file.path(figuresDir, badgeFile), overwrite = TRUE)
+      badgeMarkdown <- paste0(
+        "[![](figures/", badgeFile, ")",
+        "{fig-alt=\"Ciclo de vida: ", stageLabel, "\"}]",
+        "(https://lifecycle.r-lib.org/articles/stages.html#", lifecycleStage, ")"
+      )
+    } else {
+      badgeMarkdown <- paste0("**[", stageLabel, "]**")
+    }
+
+    # Substitui somente a ocorrencia encontrada
+    regmatches(text, badgeMatch) <- badgeMarkdown
+  }
+  return(text)
+}
+
+# Converte as marcacoes Rd usadas nos cabecalhos para Markdown do Quarto
+ConvertRdToMarkdown <- function(text, projectFunctions, figuresDir, hasLifecycle){
+
+  # Selo de ciclo de vida, antes das demais conversoes
+  text <- ConvertLifecycleBadge(text, figuresDir, hasLifecycle)
+
+  # Link para funcao: do projeto vira link de pagina; de pacote vira pacote::funcao
+  text <- ReplaceRdMacro(text, "link", 1L, function(args, option){
+    packageName <- sub(":.*$", "", option)
+    if(packageName == "" && args[1L] %in% projectFunctions){
+      return(paste0("[", args[1L], "](", args[1L], ".qmd)"))
+    }
+    if(packageName == "") return(args[1L])
+    return(paste0(packageName, "::", args[1L]))
+  })
+
+  # Links externos
+  text <- ReplaceRdMacro(text, "href", 2L, function(args, option){
+    paste0("[", args[2L], "](", args[1L], ")")
+  })
+  text <- ReplaceRdMacro(text, "url", 1L, function(args, option){
+    paste0("<", args[1L], ">")
+  })
+
+  # Formulas; deqn antes de eqn para nao confundir as duas macros
+  text <- ReplaceRdMacro(text, "deqn", 1L, function(args, option){
+    paste0("\n$$", trimws(args[1L]), "$$\n")
+  })
+  text <- ReplaceRdMacro(text, "eqn", 1L, function(args, option){
+    paste0("$", trimws(args[1L]), "$")
+  })
+
+  # Codigo em linha; um link ja convertido nao recebe crases
+  text <- ReplaceRdMacro(text, "code", 1L, function(args, option){
+    if(startsWith(args[1L], "[")) return(args[1L])
+    paste0("`", args[1L], "`")
+  })
+
+  # Enfase
+  text <- ReplaceRdMacro(text, "emph", 1L, function(args, option){
+    paste0("*", args[1L], "*")
+  })
+  text <- ReplaceRdMacro(text, "strong", 1L, function(args, option){
+    paste0("**", args[1L], "**")
+  })
+
+  # Caractere de porcentagem escapado no Rd
+  text <- gsub("\\%", "%", text, fixed = TRUE)
+
+  return(trimws(text))
+}
+
+# Remove os involucros dontrun e donttest dos exemplos, mantendo o codigo
+ConvertExamples <- function(text){
+  text <- Reduce(
+    f = function(texto, macroName){
+      ReplaceRdMacro(texto, macroName, 1L, function(args, option){
+        gsub("^\n+|\n+$", "", args[1L])
+      })
+    },
+    x = c("dontrun", "donttest"),
+    init = text
+  )
+  text <- gsub("\\%", "%", text, fixed = TRUE)
+  return(trimws(text))
+}
+
+# Protege aspas duplas e barras invertidas em valores do cabecalho YAML
+QuoteYaml <- function(text){
+  text <- gsub("\\", "\\\\", text, fixed = TRUE)
+  paste0("\"", gsub("\"", "\\\"", text, fixed = TRUE), "\"")
+}
+
+# Emite aviso de auditoria identificando a funcao
+WarnHeader <- function(functionName, ...){
+  warning(functionName, ": ", ..., call. = FALSE)
 }
 ####
 ## Fim

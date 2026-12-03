@@ -1,7 +1,8 @@
 # Referência das funções {#referencia-de-funcoes}
 
 Uma página por função da Predictive Factory e das learning tasks, gerada pela
-`RenderRoxygenToQuarto()` a partir do cabeçalho roxygen2 de cada arquivo em `Funcoes/`. As
+`RenderRoxygenToQuarto()`, em `Sources/`, a partir do cabeçalho roxygen2 de cada arquivo em
+`Funcoes/`. As
 funções da Predictive Factory estão agrupadas pelas etapas do pipeline, na ordem em que são
 executadas; as que não são chamadas pelo pipeline ficam em **Fora do pipeline**. As funções
 de cada learning task estão na última seção.

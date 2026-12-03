@@ -23,17 +23,19 @@ refere ao modelo e à sua implementação.
 
 ## Organização {#sec-organizacao-guia}
 
-O guia tem duas partes e dois apêndices:
+O guia tem três partes e dois apêndices:
 
 - **Fundamentos:** os padrões, as normas e os conceitos que orientam o projeto
   (@sec-padroes-normas-conceitos) e os métodos de Machine Learning adaptados do artigo de
   referência, com componentes interativos (@sec-teoria-metodos).
-- **Implementação:** a arquitetura, com o fluxo completo, o fluxo de dados entre Oracle,
-  DuckDB, Arrow e R, o modelo de dados, os contratos, a qualidade e a infraestrutura
-  (@sec-arquitetura); as features, com a sampling strategy, as aggregation windows e as
-  lineages (@sec-features); a modelagem, da preparação em SQL ao encadeamento do tuning
-  (@sec-modeling); e as referências das funções da Predictive Factory e das learning
-  tasks, uma página por função.
+- **Implementação:** como executar uma learning task (@sec-executar); a arquitetura, com o
+  fluxo completo, o fluxo de dados entre Oracle, DuckDB, Arrow e R, o modelo de dados, os
+  contratos, a qualidade e a infraestrutura (@sec-arquitetura); as features, com a
+  sampling strategy, as aggregation windows e as lineages (@sec-features); a modelagem,
+  da preparação em SQL à publicação dos resultados (@sec-modeling); e as opções que
+  parametrizam a execução (@sec-opcoes).
+- **Referência das funções:** uma página por função da Predictive Factory e das learning
+  tasks, gerada dos cabeçalhos roxygen.
 - **Apêndices:** a bibliografia e o glossário.
 
 ## Convenções {#sec-convencoes-guia}

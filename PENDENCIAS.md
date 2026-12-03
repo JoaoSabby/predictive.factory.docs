@@ -58,7 +58,8 @@ Atualizado em 01/12/2026.
   está no repositório.
 - **`BayesianOptimization()`:** não há função própria com esse nome; é a função do pacote
   `rBayesianOptimization`, chamada por `TuneModel()`, e o pacote segue em `_targets.R`.
-- **`RenderRoxygenToQuarto()`:** a reescrever, sem prioridade.
+- **`RenderRoxygenToQuarto()`:** reescrita sem `for` e sem funções aninhadas; como não é
+  chamada pelo pipeline, passou para `Sources/`.
 - **Epígrafe:** citação da edição consultada (1965) com a data original da obra.
 - **Pacote `options`:** ainda usado em `gpc.gerais` (`GetConfig()`, `DuckdbConnection()`)
   e carregado em `_Setup.R` e `_targets.R`; a Predictive Factory não depende mais dele.

@@ -46,7 +46,7 @@ LerCampoYaml <- function(linhas, campo){
 
 # Gera as paginas a partir do projeto, quando a pasta e informada
 if(nzchar(projetoPath)){
-  renderPath <- file.path(projetoPath, "Funcoes", "RenderRoxygenToQuarto.R")
+  renderPath <- file.path(projetoPath, "Sources", "RenderRoxygenToQuarto.R")
   if(!file.exists(renderPath)){
     stop("RenderRoxygenToQuarto.R nao encontrado em ", renderPath)
   }

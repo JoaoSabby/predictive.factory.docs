@@ -32,21 +32,30 @@ metadados de instância.
 | `modelRegistry` | Inteiro com o identificador do modelo. |
 | `artifactObject` | Nome do tipo de artefato em `ML_LIBRARY_ARTIFACT`. |
 | `nodeName` | Nome do node do `targets`, em snake_case. |
-| `content` | Vetor `raw` (modelo serializado) ou texto JSON de comprimento 1. |
+| `content` | Vetor `raw` (modelo serializado ou PDF) ou texto (JSON ou HTML) de comprimento 1. |
 | `pacotes` | Vetor de caracteres com os pacotes R do BOM. |
 | `durationSeconds` | Duração do node, em segundos (padrão: `0`). |
 
 ## Detalhes
 
 O tipo de artefato é localizado em `dk.ML_LIBRARY_ARTIFACT` por `ARTIFACT_OBJECT`. A
-coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`: `CONTENT_JSON` para documentos e
-tabelas em JSON e `CONTENT_RAW_COMPRESS` para o modelo serializado. A restrição
-`CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo preenchida.
+coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`:
+
+| `ARTIFACT_STORAGE` | Coluna | Uso |
+|---|---|---|
+| `JSON` | `CONTENT_JSON` | documentos e tabelas em JSON |
+| `TEXT` | `CONTENT_TEXT` | relatórios em HTML |
+| `RAW` | `CONTENT_RAW` | arquivos binários sem compressão (ex.: PDF) |
+| `RAW_COMPRESS` | `CONTENT_RAW_COMPRESS` | modelo serializado e compactado |
+
+A restrição `CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo
+preenchida.
 
 Fluxo:
 
 1. Lê o identificador, o armazenamento e o contrato do tipo de artefato.
-1. Converte `content` em bytes: `raw` é mantido; texto JSON é codificado em UTF-8.
+1. Converte `content` em bytes: `raw` é mantido; texto (JSON ou HTML) é codificado
+   em UTF-8.
 1. Monta os metadados com `BuildArtifactMetadata()`.
 1. Substitui a instância anterior do mesmo modelo e tipo e insere a nova.
 
@@ -108,4 +117,4 @@ NIST (2015). FIPS 180-4: Secure Hash Standard (SHS).
 
 ---
 
-*Gerado a partir de `InsertModelArtifact.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `InsertModelArtifact.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

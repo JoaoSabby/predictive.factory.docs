@@ -26,7 +26,8 @@ chamada e a descrição do pipeline em construção.
 ## Detalhes
 
 O nome da função construtora é obtido de `sys.call(-1)`, isto é, da chamada que invocou
-`ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da função
+`ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da
+função
 construtora do pipeline, como em `BuildPipelineHistoricalData()`.
 
 ## Ciclo de Vida
@@ -77,4 +78,4 @@ cli: Helpers for Developing Command Line Interfaces.
 
 ---
 
-*Gerado a partir de `ShowPipelineBuildMessage.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ShowPipelineBuildMessage.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

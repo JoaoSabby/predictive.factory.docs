@@ -126,7 +126,8 @@
 #' @param landmarkWindow Inteiro gravado em `JANELA_HISTORICO`.
 #' @param dataFeaturesSummary Data inicial da janela de agregação. Não utilizada no corpo
 #'   da função.
-#' @param dataFeaturesSnapshot Data final da janela de agregação. Não utilizada no corpo da
+#' @param dataFeaturesSnapshot Data final da janela de agregação. Não utilizada no corpo
+#'   da
 #'   função.
 #' @param dataFeaturesLandmark Data inicial da janela histórica. Não utilizada no corpo da
 #'   função.
@@ -170,6 +171,7 @@
 #' )
 #' }
 #'
+#' @importFrom glue glue
 #' @importFrom purrr map reduce
 #'
 #' @export

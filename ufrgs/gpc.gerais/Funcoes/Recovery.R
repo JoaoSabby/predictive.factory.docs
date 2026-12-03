@@ -1,14 +1,43 @@
-#' Recupera backup
+#' @title Recuperar Arquivos de um Backup
 #'
-#' Recuperacao na pasta /dados/Projetos/Recovery/
+#' @usage
+#' Recovery(dataBackup, arquivo = NULL)
 #'
-#' @param data Data do backup para recuperar
-#' @param arquivo Arquivo para recuperar, se nao informado extrai tudo
+#' @description
+#' Descompacta o backup mais recente com data igual ou anterior a `dataBackup` na pasta
+#' `<parSys$DirProjetos>/Recovery/AAAAMMDD` e exibe um resumo no console.
 #'
-#' @return
-#' @export
+#' @details
+#' Os backups são procurados em `parSys$DirBackupProjetos`, com nomes
+#' `Backup_AAAAMMDD.zip` ou `Backup_AAAA-MM-DD.zip`. A pasta de recuperação é criada
+#' com permissão `775`. A descompactação é feita por \code{\link{Unzip}} e o resumo
+#' (data, dia da semana e informações retornadas pela descompactação) é exibido em
+#' uma caixa formatada com \code{\link[cli]{boxx}}.
+#'
+#' @param dataBackup Data alvo do backup (`Date` ou texto `"AAAA-MM-DD"` ou
+#'   `"AAAAMMDD"`).
+#' @param arquivo Reservado para a recuperação de um único arquivo; o valor não é
+#'   utilizado pela implementação atual, que extrai todo o conteúdo.
+#'
+#' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.
+#'
+#' @seealso \code{\link{Backup}}, \code{\link{Unzip}}
+#'
+#' @references
+#' Nenhuma referência verificável identificada.
 #'
 #' @examples
+#' \dontrun{
+#' Recovery("2026-11-30")
+#' }
+#'
+#' @importFrom cli boxx col_br_cyan col_cyan col_white style_bold
+#' @importFrom dplyr arrange desc filter mutate select slice_head
+#' @importFrom glue glue
+#' @importFrom lubridate wday ymd
+#' @importFrom stringr str_c str_extract str_remove_all
+#' @importFrom tibble tibble
+#' @export
 Recovery <- function(dataBackup, arquivo = NULL){
   
   #### Valida parametros ####

@@ -64,7 +64,7 @@ DuckdbCollect <- function(query){
     )
   )
   
-  # O DuckDB retorna apenas o SELECT ajustado ou NULL quando a coleta já pode seguir.
+  # O DuckDB retorna apenas o SELECT ajustado ou NULL quando a coleta ja pode seguir.
   adjustedSql <- dbGetQuery(
     conn = queryConnect, 
     statement = castTemplate, 

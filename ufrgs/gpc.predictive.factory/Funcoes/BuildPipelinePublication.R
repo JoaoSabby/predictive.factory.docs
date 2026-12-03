@@ -56,7 +56,8 @@
 #'
 #' @family Construção do Pipeline
 #'
-#' @seealso \code{\link{Publish_ML_MODEL_REGISTRY}}, \code{\link{Publish_ML_MODEL_TARGET}},
+#' @seealso \code{\link{Publish_ML_MODEL_REGISTRY}},
+#'   \code{\link{Publish_ML_MODEL_TARGET}},
 #'   \code{\link{Publish_ML_MODEL_ARTIFACT}}, \code{\link{Publish_ML_MODEL_PREDICTION}},
 #'   \code{\link{PublishVetiverModel}}, \code{\link{PublishVetiverModelCard}},
 #'   \code{\link{PublishPointblankAgent}}, \code{\link{PublishPointblankInformant}},

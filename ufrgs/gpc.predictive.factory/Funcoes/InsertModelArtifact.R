@@ -19,14 +19,23 @@
 #'
 #' @details
 #' O tipo de artefato é localizado em `dk.ML_LIBRARY_ARTIFACT` por `ARTIFACT_OBJECT`. A
-#' coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`: `CONTENT_JSON` para documentos e
-#' tabelas em JSON e `CONTENT_RAW_COMPRESS` para o modelo serializado. A restrição
-#' `CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo preenchida.
+#' coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`:
+#'
+#' | `ARTIFACT_STORAGE` | Coluna | Uso |
+#' |---|---|---|
+#' | `JSON` | `CONTENT_JSON` | documentos e tabelas em JSON |
+#' | `TEXT` | `CONTENT_TEXT` | relatórios em HTML |
+#' | `RAW` | `CONTENT_RAW` | arquivos binários sem compressão (ex.: PDF) |
+#' | `RAW_COMPRESS` | `CONTENT_RAW_COMPRESS` | modelo serializado e compactado |
+#'
+#' A restrição `CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo
+#' preenchida.
 #'
 #' Fluxo:
 #'
 #' 1. Lê o identificador, o armazenamento e o contrato do tipo de artefato.
-#' 1. Converte `content` em bytes: `raw` é mantido; texto JSON é codificado em UTF-8.
+#' 1. Converte `content` em bytes: `raw` é mantido; texto (JSON ou HTML) é codificado
+#'    em UTF-8.
 #' 1. Monta os metadados com `BuildArtifactMetadata()`.
 #' 1. Substitui a instância anterior do mesmo modelo e tipo e insere a nova.
 #'
@@ -40,7 +49,8 @@
 #' @param modelRegistry Inteiro com o identificador do modelo.
 #' @param artifactObject Nome do tipo de artefato em `ML_LIBRARY_ARTIFACT`.
 #' @param nodeName Nome do node do `targets`, em snake_case.
-#' @param content Vetor `raw` (modelo serializado) ou texto JSON de comprimento 1.
+#' @param content Vetor `raw` (modelo serializado ou PDF) ou texto (JSON ou HTML) de
+#'   comprimento 1.
 #' @param pacotes Vetor de caracteres com os pacotes R do BOM.
 #' @param durationSeconds Duração do node, em segundos (padrão: `0`).
 #'
@@ -66,6 +76,7 @@
 #' )
 #' }
 #'
+#' @importFrom blob as_blob
 #' @importFrom DBI dbGetQuery dbExecute
 #' @importFrom digest digest
 #' @importFrom glue glue
@@ -85,7 +96,8 @@ InsertModelArtifact <- function(
   tipoArtefato <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
     statement = "
-      SELECT ID_ML_LIBRARY_ARTIFACT, ARTIFACT_STORAGE, decode(ARTIFACT_CONTRACT) AS ARTIFACT_CONTRACT
+      SELECT ID_ML_LIBRARY_ARTIFACT, CAST(ARTIFACT_STORAGE AS VARCHAR) AS ARTIFACT_STORAGE,
+        decode(ARTIFACT_CONTRACT) AS ARTIFACT_CONTRACT
       FROM dk.ML_LIBRARY_ARTIFACT WHERE ARTIFACT_OBJECT = ?
     ",
     params = list(artifactObject)

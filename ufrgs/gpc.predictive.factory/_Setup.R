@@ -56,12 +56,12 @@
 Sys.setenv(R_LIBS_USER = "/opt/hpc/R/library-latest")
 Sys.setenv(R_LIBS_SITE = "/opt/hpc/R/library-latest")
 
-# Rastreia a versao do R para mapeamento de pasta
+# Biblioteca corporativa de pacotes no inicio do caminho de busca
 invisible(.libPaths(c(
   Sys.getenv("R_LIBS_USER"), Sys.getenv("R_LIBS_SITE")
 )))
 
-# Libera memória
+# Libera memoria
 invisible(gc(full = TRUE, reset = TRUE, verbose = FALSE))
 
 # Se esta no console do RStudio
@@ -156,9 +156,9 @@ p_load(
   autometric, logger, options, ps, sessioninfo,
   collapse, kit, cheapr, Rfast,
   RhpcBLASctl, Rcpp, RcppParallel, parallel, parallelly, future, furrr, mirai, crew, mori,
-  Rcpp, RcppParallel, stringr, dplyr, DBI, ROracle, dbplyr, blob, bit64,
+  DBI, ROracle, dbplyr, blob, bit64,
   data.table, dtplyr, tibble, tidyr, dplyr, purrr, pillar, hms, stringr, lubridate, magrittr,
-  jsonlite, DBI, ROracle, dbplyr, qs2, duckdb, duckplyr, arrow
+  jsonlite, qs2, duckdb, duckplyr, arrow
 )
 
 # Resolucao de conflitos entre nomes de funcoes
@@ -189,7 +189,7 @@ purrr::walk(
         keep.source = FALSE,
         keep.parse.data = FALSE
       ),
-      error = function(e) stop(glue::glue_col("{red Erro na carga da função do arquivo:\n{bold {functionFile}}}"))
+      error = function(e) stop(glue::glue_col("{red Erro na carga da função do arquivo:\n{bold {functionFile}}}\n{conditionMessage(e)}"), call. = FALSE)
     )
 
     # Se deve compilar as funcoes

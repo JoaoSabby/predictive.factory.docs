@@ -71,10 +71,10 @@ LogNodeRunTraces <- function(
   arquivoTrace <- file.path(logsTracesPath, paste0(targetName, "_", sufixoTempo, ".log"))
   
   ## Abertura da conexao e redirecionamento
-  # Abre a conexão em modo de escrita de texto
+  # Abre a conexao em modo de escrita de texto
   conexaoTrace <- file(arquivoTrace, open = "wt")
   
-  # Se for worker, o split=FALSE evita tráfego desnecessário na rede do Oracle Linux.
+  # Se for worker, o split=FALSE evita trafego desnecessario na rede do Oracle Linux.
   # Se for o processo principal, o split=TRUE mostra no seu RStudio ao mesmo tempo.
   sink(conexaoTrace, split = !isWorker)
   sink(conexaoTrace, type = "message")

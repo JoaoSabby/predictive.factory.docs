@@ -11,7 +11,8 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com a
+#' Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com
+#' a
 #' faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
 #'
 #' @details
@@ -34,7 +35,8 @@
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(Publish_ML_MODEL_PREDICTION, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "Publish_ML_MODEL_PREDICTION_dependencias")`
+#'   show_imports = "packages", lines = FALSE),
+#'   "Publish_ML_MODEL_PREDICTION_dependencias")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
@@ -45,7 +47,8 @@
 #'
 #' @param modelRegistry Inteiro com o identificador provisório do modelo.
 #' @param featureGeneration Inteiro com `ID_ML_FEATURE_GENERATION` da geração de predição.
-#' @param predictionResults Tibble produzida por `PredictModel()`, com `SEQUENCIA_CLIENTE`,
+#' @param predictionResults Tibble produzida por `PredictModel()`, com
+#'   `SEQUENCIA_CLIENTE`,
 #'   `TARGET_PRED` e `TARGET_PROB`.
 #' @param dataPredicao Data de referência das features de predição
 #'   (`dataPredictionFeatures`).

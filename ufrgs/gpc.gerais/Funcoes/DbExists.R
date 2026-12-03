@@ -1,14 +1,37 @@
-#' Verifica se existe registro para uma query
+#' @title Verificar se uma Consulta Retorna Registros
 #'
-#' @param tbl_lazy 
+#' @usage
+#' DbExists(query_sql)
 #'
-#' @returns TRUE existe registro, FALSE nao existe registro
-#' @export
+#' @description
+#' Verifica no Oracle se a consulta retorna ao menos um registro, sem transferir as
+#' linhas para o R.
+#'
+#' @details
+#' O SQL da consulta (\code{\link[dbplyr]{sql_render}}) é encapsulado pelo template
+#' `query_exists_record.sql`, executado por \code{\link{DbExecuteTemplate}}, que
+#' retorna a coluna `EXISTS_RECORD`.
+#'
+#' @param query_sql Consulta \pkg{dbplyr} (`tbl_lazy`) no Oracle.
+#'
+#' @returns Lógico de comprimento 1: `TRUE` quando há ao menos um registro.
+#'
+#' @seealso \code{\link{DbExecuteTemplate}}
+#'
+#' @references
+#' Oracle Database SQL Language Reference 19c: EXISTS Condition.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/EXISTS-Condition.html}
 #'
 #' @examples
+#' \dontrun{
+#' DbExists(Db("CLIENTE") |> dplyr::filter(SEQUENCIA_CLIENTE == 1L))
+#' }
+#'
+#' @importFrom dbplyr sql_render
+#' @export
 DbExists <- function(query_sql){
   
-  # encapsula a instrucao extraida no bloco de conversao escalar do oracle
+  # Encapsula o SQL da consulta no template de verificacao de existencia
   existsRecord <- DbExecuteTemplate(
     fileTemplate = "query_exists_record.sql",
     tagsTemplate = list(

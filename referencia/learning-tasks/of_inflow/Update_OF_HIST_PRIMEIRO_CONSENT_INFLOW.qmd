@@ -15,7 +15,8 @@ Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW(dataReferencia)
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Mantém no Oracle Database a tabela `OF_HIST_PRIMEIRO_CONSENT_INFLOW`, com a data do
-primeiro consentimento autorizado de Open Finance de entrada (consentimentos recebidos pelo Banrisul) de cada cliente. É a
+primeiro consentimento autorizado de Open Finance de entrada (consentimentos recebidos
+pelo Banrisul) de cada cliente. É a
 fonte do evento usada por `Generate_TARGET()` da learning task.
 
 ## Parâmetros
@@ -28,7 +29,8 @@ fonte do evento usada por `Generate_TARGET()` da learning task.
 
 1. verifica se a tabela já possui consentimentos a partir de `dataReferencia`; nesse
     caso, encerra sem reprocessar;
-1. lê `RECEPT_CONSENTIMENTO_CLI_BTO` com `COD_SITUACAO_CONSENTIMENTO = 1` (`AUTHORISED`);
+1. lê `RECEPT_CONSENTIMENTO_CLI_BTO` com `COD_SITUACAO_CONSENTIMENTO = 1`
+   (`AUTHORISED`);
 1. calcula, por `SEQUENCIA_CLIENTE`, a menor `DATA_REFERENCIA`
     (`PRIMEIRO_CONSENT_INFLOW`);
 1. recria a tabela por `DbCreateTableFromQuery()`.
@@ -70,4 +72,4 @@ Banco Central do Brasil. Open Finance Brasil.
 
 ---
 
-*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -68,7 +68,8 @@
 #' )
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbSendQuery dbClearResult
+#' @importFrom DBI dbClearResult dbGetQuery dbSendQuery
+#' @importFrom duckdb duckdb_fetch_arrow
 #' @importFrom glue glue
 #'
 #' @export

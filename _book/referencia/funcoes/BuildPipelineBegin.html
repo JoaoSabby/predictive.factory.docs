@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1375,7 +1369,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>A lista do comando contém: <code>Username</code>, <code>PPID</code>, <code>PID</code>, <code>Inicio</code>, <code>UsedRAM</code>, <code>Theads_limit</code> (opção <code>predy_threads_limit</code>), <code>Environment</code>, <code>Server</code> (saída de <code>lscpu</code>), <code>PlatformInfo</code>, <code>ExternalInfo</code> e <code>SessionInfo</code>.</p>
+<p>A lista do comando contém: <code>Username</code>, <code>PPID</code>, <code>PID</code>, <code>Inicio</code>, <code>UsedRAM</code>, <code>Threads_limit</code> (opção <code>predy_threads_limit</code>), <code>Environment</code>, <code>Server</code> (tabela de campos e valores da saída de <code>lscpu</code>), <code>PlatformInfo</code>, <code>ExternalInfo</code> e <code>SessionInfo</code>.</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
 <h2 class="anchored" data-anchor-id="ciclo-de-vida">Ciclo de Vida</h2>
@@ -1384,8 +1378,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="efeitos-colaterais" class="level2">
 <h2 class="anchored" data-anchor-id="efeitos-colaterais">Efeitos Colaterais</h2>
 <ul>
-<li>escreve no console a etapa de progresso do pipeline e a encerra com <code>cli_progress_done()</code>;</li>
-<li>na execução do target: executa o comando de sistema <code>lscpu</code> duas vezes.</li>
+<li>escreve no console a etapa de progresso do pipeline (<code>ShowPipelineBuildMessage()</code>);</li>
+<li>na execução do target: executa o comando de sistema <code>lscpu</code>.</li>
 </ul>
 </section>
 <section id="retorno" class="level2">
@@ -1424,7 +1418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The targets R Package User Manual. <a href="https://books.ropensci.org/targets/" class="uri">https://books.ropensci.org/targets/</a></p>
 <p>sessioninfo: R Session Information. <a href="https://sessioninfo.r-lib.org/" class="uri">https://sessioninfo.r-lib.org/</a></p>
 <hr>
-<p><em>Gerado a partir de <code>BuildPipelineBegin.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>BuildPipelineBegin.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

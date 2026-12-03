@@ -37,6 +37,7 @@
 #' }
 #'
 #' @importFrom xgboost xgb.load.raw
+#' @importFrom zip unzip zip_list
 #'
 #' @export
 LoadModelXGBoost <- function(fileModel){

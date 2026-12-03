@@ -60,7 +60,8 @@
 #' @section Efeitos Colaterais:
 #' - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`;
 #' - depende dos objetos globais de datas e janelas publicados por
-#'   `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e `summaryWindow`).
+#'   `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e
+#'   `summaryWindow`).
 #'
 #' @returns Lista invisível de objetos `tar_target`, incluindo os nodes gerados por
 #'   `tar_map()`.
@@ -87,8 +88,9 @@
 #' listPipelineTrainingData <- BuildPipelineHistoricalData()
 #' }
 #'
-#' @importFrom targets tar_target tar_resources tar_resources_crew
+#' @importFrom rlang syms
 #' @importFrom tarchetypes tar_map
+#' @importFrom targets tar_resources tar_resources_crew tar_target
 #'
 #' @export
 BuildPipelineHistoricalData <- function(){

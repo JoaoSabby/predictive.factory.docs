@@ -1,21 +1,34 @@
-#' Wrapper especifico para tipagem padrao de SEQUENCIA_CLIENTE
+#' @title Converter para o Tipo Padrão de SEQUENCIA_CLIENTE
 #'
-#' @param expressaoAlvo Nome da coluna ou valor (opcional)
+#' @usage
+#' DbCastTo_SEQUENCIA_CLIENTE(expressaoAlvo = NULL)
 #'
-#' @return Metadados em lista (para DbCast) ou instrucao sql (para mutate)
+#' @description
+#' Atalho para `DbCastToInteger(expressaoAlvo, tamanho = 9)`, o tipo padrão da chave
+#' de cliente (`NUMBER(9, 0)`).
+#'
+#' @details
+#' A expressão é capturada sem avaliação e repassada a \code{\link{DbCastToInteger}}
+#' com `bquote()`, preservando o nome da coluna.
+#'
+#' @param expressaoAlvo Nome da coluna, expressão ou `NULL`.
+#'
+#' @returns Objeto `sql` com a conversão ou lista de metadados (ver
+#'   \code{\link{DbCastSQL}}).
+#'
+#' @seealso \code{\link{DbCastToInteger}}, \code{\link{DbCast}}
+#'
+#' @references
+#' Oracle Database SQL Language Reference 19c: CAST.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CAST.html}
 #'
 #' @examples
 #' \dontrun{
-#' # Uso em lote omitindo o nome da coluna para tipar a chave primaria
-#' DbCast(
-#'   Cli = DbCastTo_SEQUENCIA_CLIENTE()
-#' )
-#' 
-#' # Uso inline padronizando chaves estrangeiras durante a criacao
-#' mutate(
-#'   Cli = !!DbCastTo_SEQUENCIA_CLIENTE(Cli)
-#' )
+#' DbCast(consulta, Cli = DbCastTo_SEQUENCIA_CLIENTE())
+#' mutate(consulta, Cli = !!DbCastTo_SEQUENCIA_CLIENTE(Cli))
 #' }
+#'
+#' @export
 DbCastTo_SEQUENCIA_CLIENTE <- function(expressaoAlvo = NULL){
   
   # Captura a expressao exatamente como foi digitada na tela

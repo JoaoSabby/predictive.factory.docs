@@ -18,10 +18,10 @@
 #'
 #' | Tipo DuckDB | Expressão |
 #' |---|---|
-#' | inteiros (`TINYINT` a `HUGEINT`) | `COALESCE(x, 0)` |
+#' | inteiros, com e sem sinal (`TINYINT` a `UBIGINT`) | `COALESCE(x, 0)` |
 #' | `DECIMAL`, `DOUBLE`, `FLOAT` | `ROUND(COALESCE(CAST(x AS DOUBLE), 0), 6)` |
 #' | `BOOLEAN` | `COALESCE(CAST(x AS INTEGER), 0)` |
-#' | `VARCHAR` | `COALESCE(x, 'NA')` |
+#' | `VARCHAR` e `ENUM` | `COALESCE(CAST(x AS VARCHAR), 'NA')` |
 #' | demais (ex.: `DATE`) | `x` |
 #'
 #' Formalmente, para uma feature numérica \eqn{x} e um cliente \eqn{c},
@@ -29,6 +29,8 @@
 #' e, para uma feature categórica com domínio \eqn{D}, o valor ausente passa a ser a
 #' categoria \eqn{\texttt{'NA'} \in D}. A ausência é, em geral, informativa no domínio
 #' bancário (ex.: cliente sem produto de crédito), o que justifica a imputação por zero.
+#' Como `'NA'` não pertence ao domínio de uma coluna `ENUM`, o valor é convertido em
+#' `VARCHAR` antes da imputação, e a coluna resultante passa a ser de texto.
 #'
 #' As colunas de `colunasPreservadas` são mantidas sem alteração.
 #'
@@ -88,8 +90,8 @@ BuildImputationSelect <- function(
   logico <- tipo == "BOOLEAN"
   selecao[logico] <- paste0("COALESCE(CAST(", nomeSql[logico], " AS INTEGER), 0) AS ", nomeSql[logico])
   # Texto
-  texto <- tipo == "VARCHAR"
-  selecao[texto] <- paste0("COALESCE(", nomeSql[texto], ", 'NA') AS ", nomeSql[texto])
+  texto <- tipo == "VARCHAR" | startsWith(tipo, "ENUM")
+  selecao[texto] <- paste0("COALESCE(CAST(", nomeSql[texto], " AS VARCHAR), 'NA') AS ", nomeSql[texto])
   # Colunas preservadas
   preservada <- colunas$column_name %in% colunasPreservadas
   selecao[preservada] <- nomeSql[preservada]

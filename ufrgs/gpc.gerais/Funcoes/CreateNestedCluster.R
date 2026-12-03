@@ -177,14 +177,15 @@ CreateNestedCluster <- function(outerWorkers){
   # Expande cada segmento para identificadores inteiros antes da validacao da
   # topologia. A implementacao aceita listas, intervalos ou ambos sem depender
   # de comandos externos adicionais durante a inicializacao do cluster.
-  linuxCpuSet <- integer()
-  for(cpuSetPart in cpuSetParts){
+  linuxCpuSet <- unique(unlist(lapply(cpuSetParts, function(cpuSetPart){
+    
+    # CPU individual
     if(grepl("^[0-9]+$", cpuSetPart)){
-      linuxCpuSet <- c(
-        linuxCpuSet,
-        as.integer(cpuSetPart)
-      )
-    } else if(grepl("^[0-9]+-[0-9]+$", cpuSetPart)){
+      return(as.integer(cpuSetPart))
+    }
+    
+    # Intervalo inclusivo inicio-fim
+    if(grepl("^[0-9]+-[0-9]+$", cpuSetPart)){
       
       # Extrai o range de cpu
       cpuRange <- as.integer(
@@ -197,17 +198,18 @@ CreateNestedCluster <- function(outerWorkers){
       }
       
       # Expande cpus validos
-      linuxCpuSet <- unique(c(linuxCpuSet, seq.int(cpuRange[[1L]], cpuRange[[2L]])))
-    } else {
-      stop(glue("O segmento '{cpuSetPart}' de R_HPC_CPUSET possui formato inválido!"), call. = FALSE)
+      return(seq.int(cpuRange[[1L]], cpuRange[[2L]]))
     }
-  }
+    
+    # Segmento fora dos formatos aceitos
+    stop(glue("O segmento '{cpuSetPart}' de R_HPC_CPUSET possui formato inválido!"), call. = FALSE)
+  })))
   
-  # Rejeita conjuntos vazios ou identificadores duplicados. A duplicidade pode
-  # ser produzida por listas repetidas ou por intervalos sobrepostos e causaria
-  # mascaras compartilhadas entre processos distintos.
+  # Rejeita conjuntos com menos de duas CPUs distintas. Valores repetidos e
+  # intervalos sobrepostos ja foram unificados na expansao, de modo que nenhuma
+  # CPU e compartilhada entre processos distintos.
   if(length(linuxCpuSet) < 2L){
-    stop("R_HPC_CPUSET deve representar pelo menos duas CPUs Linux distintas e não pode conter valores repetidos ou intervalos sobrepostos!", call. = FALSE)
+    stop("R_HPC_CPUSET deve representar pelo menos duas CPUs Linux distintas!", call. = FALSE)
   }
   
   # Solicita o formato parseable do lscpu. As linhas iniciadas por cerquilha
@@ -328,76 +330,65 @@ CreateNestedCluster <- function(outerWorkers){
     cpuTopology$node
   )
   
-  # Registra a proxima posicao livre de cada fila NUMA. O vetor e atualizado
-  # depois de cada atribuicao e constitui o estado central do algoritmo guloso
-  cpuPosition <- rep(1L, length(cpuByNuma))
-  cpuSets <- vector("list", outerWorkers)
-  
-  # Percorre os workers em ordem estavel para construir uma mascara por processo.
-  # O estado de cpuPosition assegura que cada iteracao considere somente CPUs
-  # ainda nao atribuidas e preserve a exclusividade entre os processos PSOCK
-  for(worker in seq_len(outerWorkers)){
-    
-    # Calcula a capacidade residual de cada node considerando o comprimento da
-    # fila e a primeira posicao ainda nao consumida por workers anteriores
-    availableByNuma <- lengths(cpuByNuma) - cpuPosition + 1L
-    
-    # Seleciona o node com maior capacidade residual. Em caso de empate,
-    # which.max preserva a ordem deterministica definida pelo identificador NUMA
-    targetNuma <- which.max(availableByNuma)
-    
-    # Mantem todo o time interno no mesmo node quando a capacidade residual
-    # comporta innerThreads. Essa condicao evita acessos remotos durante as
-    # regioes paralelas executadas por OpenMP, oneMKL e TBB
-    if (availableByNuma[targetNuma] >= innerThreads){
+  # Estado do algoritmo guloso: a proxima posicao livre de cada fila NUMA
+  # (cpuPosition) e a mascara de cada worker (cpuSets). O estado e atualizado a
+  # cada worker, em ordem estavel, o que assegura que cada passo considere somente
+  # CPUs ainda nao atribuidas e preserve a exclusividade entre os processos PSOCK
+  estadoAlocacao <- Reduce(
+    f = function(estado, worker){
       
-      # Constroi o intervalo contiguo da fila NUMA sem materializar ou testar
-      # novamente os elementos ja consumidos por workers anteriores
-      cpuIndex <- seq.int(
-        from = cpuPosition[targetNuma],
-        length.out = innerThreads
-      )
+      # Calcula a capacidade residual de cada node considerando o comprimento da
+      # fila e a primeira posicao ainda nao consumida por workers anteriores
+      availableByNuma <- lengths(cpuByNuma) - estado$cpuPosition + 1L
       
-      # Registra a mascara exclusiva do worker com exatamente innerThreads CPUs
-      # fisicas pertencentes ao node selecionado
-      cpuSets[[worker]] <- cpuByNuma[[targetNuma]][cpuIndex]
+      # Seleciona o node com maior capacidade residual. Em caso de empate,
+      # which.max preserva a ordem deterministica definida pelo identificador NUMA
+      targetNuma <- which.max(availableByNuma)
       
-      # Avanca o cursor pelo tamanho integral do time atribuido. Essa atualizacao
-      # impede reutilizacao das mesmas CPUs nas iteracoes seguintes
-      cpuPosition[targetNuma] <- cpuPosition[targetNuma] + innerThreads
-      
-    } else {
-      
-      # Inicializa a mascara do worker corrente quando nenhum node possui
-      # capacidade residual para receber todo o time interno. A mascara sera
-      # completada uma CPU por vez com recursos ainda nao consumidos
-      cpuSets[[worker]] <- integer()
-      
-      # Executa exatamente innerThreads iteracoes para manter o mesmo tamanho de
-      # mascara adotado pelos workers alocados integralmente em um unico node
-      for (thread in seq_len(innerThreads)){
+      # Mantem todo o time interno no mesmo node quando a capacidade residual
+      # comporta innerThreads. Essa condicao evita acessos remotos durante as
+      # regioes paralelas executadas por OpenMP, oneMKL e TBB
+      if(availableByNuma[targetNuma] >= innerThreads){
         
-        # Recalcula a capacidade depois de cada CPU atribuida, pois a escolha do
-        # proximo node depende do estado atualizado das filas NUMA
-        availableByNuma <- lengths(cpuByNuma) - cpuPosition + 1L
-        
-        # Seleciona a maior capacidade residual para completar o worker corrente
-        # sem concentrar desnecessariamente a pressao em um unico node
-        targetNuma <- which.max(availableByNuma)
-        
-        # Acrescenta a primeira CPU ainda livre do node selecionado. A operacao
-        # preserva a ordem topologica e mantem a mascara sem duplicidades
-        cpuSets[[worker]] <- c(
-          cpuSets[[worker]],
-          cpuByNuma[[targetNuma]][cpuPosition[targetNuma]]
+        # Registra o intervalo contiguo da fila NUMA como mascara exclusiva do
+        # worker e avanca o cursor pelo tamanho integral do time atribuido
+        cpuIndex <- seq.int(
+          from = estado$cpuPosition[targetNuma],
+          length.out = innerThreads
         )
+        estado$cpuSets[[worker]] <- cpuByNuma[[targetNuma]][cpuIndex]
+        estado$cpuPosition[targetNuma] <- estado$cpuPosition[targetNuma] + innerThreads
         
-        # Consome a CPU atribuida antes da proxima iteracao para assegurar que
-        # nenhum hardware thread seja selecionado duas vezes
-        cpuPosition[targetNuma] <- cpuPosition[targetNuma] + 1L
+      } else {
+        
+        # Sem node com capacidade para todo o time interno, a mascara e completada
+        # uma CPU por vez (innerThreads passos), sempre no node de maior capacidade
+        # residual, recalculada depois de cada CPU atribuida
+        alocacaoParcial <- Reduce(
+          f = function(parcial, thread){
+            disponivel <- lengths(cpuByNuma) - parcial$cpuPosition + 1L
+            alvo <- which.max(disponivel)
+            parcial$cpus <- c(parcial$cpus, cpuByNuma[[alvo]][parcial$cpuPosition[alvo]])
+            parcial$cpuPosition[alvo] <- parcial$cpuPosition[alvo] + 1L
+            parcial
+          },
+          x = seq_len(innerThreads),
+          init = list(cpuPosition = estado$cpuPosition, cpus = integer())
+        )
+        estado$cpuSets[[worker]] <- alocacaoParcial$cpus
+        estado$cpuPosition <- alocacaoParcial$cpuPosition
       }
-    }
-  }
+      
+      # Estado atualizado para o proximo worker
+      estado
+    },
+    x = seq_len(outerWorkers),
+    init = list(
+      cpuPosition = rep(1L, length(cpuByNuma)),
+      cpuSets = vector("list", outerWorkers)
+    )
+  )
+  cpuSets <- estadoAlocacao$cpuSets
   
   # Identifica nucleos residuais que nao formaram um grupo completo. Esses
   # nucleos permanecem intencionalmente fora das mascaras para manter todos os

@@ -1,13 +1,36 @@
-#' Monta nome do arquivo Rdata
+#' @title Montar o Caminho de Arquivo .Rdata de Cache
 #'
-#' @param projeto 
-#' @param arquivo 
-#' @param amostra 
+#' @usage
+#' ArquivoRdata(projeto, arquivo, amostra = FALSE)
 #'
-#' @return
-#' @export
+#' @description
+#' Monta o caminho `<DirDados>/<projeto>/Cache/<arquivo>[_Amostra].Rdata` e cria a pasta
+#' `Cache` do projeto, quando ainda não existe.
+#'
+#' @details
+#' A pasta base vem da variável de ambiente `DirDados`. A criação da pasta não é
+#' recursiva: a pasta do projeto deve existir. O sufixo `_Amostra` é acrescentado
+#' quando `amostra = TRUE`.
+#'
+#' @param projeto Caractere com o nome da pasta do projeto.
+#' @param arquivo Caractere com o nome do arquivo, sem extensão.
+#' @param amostra Lógico. Indica se o arquivo corresponde a dados de amostra.
+#'
+#' @returns Caractere com o caminho completo do arquivo `.Rdata`.
+#'
+#' @seealso \code{\link[base]{save}}, \code{\link[base]{load}}
+#'
+#' @references
+#' R Core Team. The R Base Package: save.
+#' \url{https://stat.ethz.ch/R-manual/R-devel/library/base/html/save.html}
 #'
 #' @examples
+#' \dontrun{
+#' save(dados, file = ArquivoRdata("gpc.predictive.factory", "dados"))
+#' }
+#'
+#' @importFrom stringr str_c
+#' @export
 ArquivoRdata <- function(projeto, arquivo, amostra = FALSE){
 
   #### Valida parametros ####

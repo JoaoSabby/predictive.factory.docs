@@ -41,7 +41,8 @@
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(Publish_ML_FEATURE_GENERATION, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "Publish_ML_FEATURE_GENERATION_dependencias")`
+#'   show_imports = "packages", lines = FALSE),
+#'   "Publish_ML_FEATURE_GENERATION_dependencias")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação
@@ -78,7 +79,9 @@
 #' )
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom blob as_blob
+#' @importFrom DBI dbExecute dbGetQuery
+#' @importFrom glue glue
 #' @importFrom jsonlite toJSON
 #' @importFrom lubridate floor_date
 #'

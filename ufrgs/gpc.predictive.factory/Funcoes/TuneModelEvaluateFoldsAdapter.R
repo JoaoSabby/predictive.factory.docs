@@ -67,6 +67,8 @@
 #' TuneModelEvaluateFoldsAdapter()
 #' }
 #'
+#' @importFrom logger log_debug
+#'
 #' @export
 TuneModelEvaluateFoldsAdapter <- function(
     colsample_bytree = 0.7285,

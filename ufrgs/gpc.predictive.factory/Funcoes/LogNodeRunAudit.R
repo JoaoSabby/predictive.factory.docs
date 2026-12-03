@@ -125,11 +125,11 @@ LogNodeRunAudit <- function(
 ){
   
   ## Definicao do arquivo diario
-  # Mantém um único ledger consolidado por dia
+  # Mantem um unico ledger consolidado por dia
   arquivoRegistry <- file.path(logsRegistryPath, paste0("execution_ledger_", format(Sys.Date(), "%Y%m%d"), ".txt"))
   
   ## Calculo da duracao
-  # Calcula a duração em minutos
+  # Calcula a duracao em minutos
   tempoExecucaoMin <- round(as.numeric(difftime(horarioFim, horarioInicio, units = "mins")), 3L)
   
   ## Montagem e gravacao da linha
@@ -143,7 +143,7 @@ LogNodeRunAudit <- function(
     sep = "|"
   )
   
-  # Escreve a linha de forma atômica no arquivo central
+  # Escreve a linha de forma atomica no arquivo central
   cat(linhaAudit, "\n", file = arquivoRegistry, append = TRUE)
   
   invisible()

@@ -1,52 +1,66 @@
-#' Modificar o data type de colunas na query Oracle SQL em lote
+#' @title Converter os Tipos de Várias Colunas de uma Consulta Oracle
 #'
-#' @param .data O objeto do dbplyr (tbl)
-#' @param ... Pares de nome da coluna = DbCastTo...()
+#' @usage
+#' DbCast(.data, ...)
 #'
-#' @return Objeto dbplyr com as colunas tipadas corretamente para o banco
+#' @description
+#' Aplica, em um único `mutate()`, as conversões de tipo SQL definidas por pares
+#' `coluna = DbCastTo*()` a uma consulta \pkg{dbplyr} no Oracle.
+#'
+#' @details
+#' Cada função `DbCastTo*()` chamada sem expressão retorna os metadados do tipo
+#' (\code{\link{DbCastSQL}}). Para cada coluna, o nome recebe aspas duplas e é
+#' combinado com esses metadados para gerar a instrução `CAST`, injetada no
+#' `mutate()` com `!!!`.
+#'
+#' @param .data Consulta \pkg{dbplyr} (`tbl_lazy`) no Oracle.
+#' @param ... Pares nomeados `coluna = DbCastTo*()`.
+#'
+#' @returns Consulta \pkg{dbplyr} com as colunas convertidas.
+#'
+#' @seealso \code{\link{DbCastSQL}}, \code{\link{DbCastToInteger}},
+#'   \code{\link{DbCastToDate}}, \code{\link{DbCastTo_SEQUENCIA_CLIENTE}}
+#'
+#' @references
+#' Oracle Database SQL Language Reference 19c: CAST.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CAST.html}
 #'
 #' @examples
 #' \dontrun{
-#' \dontrun{
-#' # Uso inline com o operador bang-bang (!!)
-#' query <- Db("CLIENTE") |>
-#'   mutate(
-#'     Flag = !!DbCastToLogical(1),
-#'     Ativo = !!DbCastToLogical(Ativo)
-#'   )
-#' 
-#' # Uso em lote no final do script (sem o !!)
-#' queryFinal <- query |>
+#' # Uso inline com o operador !!
+#' consulta <- Db("CLIENTE") |>
+#'   mutate(Ativo = !!DbCastToLogical(Ativo))
+#'
+#' # Uso em lote, sem o operador !!
+#' consultaFinal <- consulta |>
 #'   DbCast(
-#'     Cli = DbCastToInteger(9),
-#'     Valor = DbCastToDouble(15, 2)
+#'     Cli = DbCastTo_SEQUENCIA_CLIENTE(),
+#'     DATA_REFERENCIA = DbCastToDate()
 #'   )
 #' }
+#'
+#' @importFrom dplyr mutate
+#' @importFrom stats setNames
+#' @importFrom stringr str_c
+#' @export
 DbCast <- function(.data, ...){
   
   # Converte os argumentos dinamicos fornecidos em uma lista chamada regras
   regras <- list(...)
   
-  # Inicializa uma lista vazia chamada querySQL para guardar as conversoes formatadas
-  querySQL <- list()
-  
-  # Inicia um loop iterando sobre cada nome de coluna presente na lista regras
-  for (coluna in names(regras)){
-    
-    # Extrai a regra da coluna atual e armazena no objeto regraAtual
-    regraAtual <- regras[[coluna]]
-    
-    # Formata o nome da coluna com aspas duplas para o padrao SQL do Oracle
-    nomeColunaSQL <- str_c('"', coluna, '"')
-    
-    # Aciona o motor central DbCastSQL reutilizando os metadados e o nome formatado
-    querySQL[[coluna]] <- DbCastSQL(
-      tipo = regraAtual$tipo, 
-      expressaoAlvo = nomeColunaSQL, 
-      tamanho = regraAtual$tamanho, 
-      decimais = regraAtual$decimais
-    )
-  }
+  # Gera a conversao SQL de cada coluna: o nome recebe aspas duplas (padrao Oracle)
+  # e o motor central DbCastSQL reutiliza os metadados da regra
+  querySQL <- lapply(
+    X = stats::setNames(names(regras), names(regras)),
+    FUN = function(coluna){
+      DbCastSQL(
+        tipo = regras[[coluna]]$tipo,
+        expressaoAlvo = str_c('"', coluna, '"'),
+        tamanho = regras[[coluna]]$tamanho,
+        decimais = regras[[coluna]]$decimais
+      )
+    }
+  )
   
   # Aplica as instrucoes contidas na lista querySQL como um mutate na base original
   queryModificada <- .data |> 

@@ -207,7 +207,7 @@ Valor padrão:
 false
 ```
 
-Indica que deve gerar log de debug log/ufrgs/gpc.predictive.factory/TuneModel.log
+Indica que deve gerar o log de depuração do tuning em /soft/bdq/log/ufrgs/gpc.predictive.factory/debugger.log
 
 ### `predy_tune_threads_outer` {#opt-predy-tune-threads-outer .unnumbered}
 

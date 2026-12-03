@@ -47,7 +47,8 @@ As colunas são renomeadas e convertidas para tipos de tamanho fixo, sem recodif
 de valores.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_POS_KPI_CLIENTE_PF_MES_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_POS_KPI_CLIENTE_PF_MES_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -178,4 +179,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

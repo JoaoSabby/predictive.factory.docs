@@ -58,9 +58,8 @@
 #' Assim, os preditores de treino terminam no mês imediatamente anterior à janela do alvo
 #' de treino, o que evita vazamento temporal entre preditores e alvo.
 #'
-#' A lista retornada também fixa parâmetros operacionais: `nFoldsValidating = 10L`,
-#' `nFoldsTuning = 5L`, `nThreadsGenerateFeatureLineage = 4L`,
-#' `nThreadsTuneHyperparameters = 6L` e `nThreadsTuning = 5L`.
+#' Os parâmetros operacionais (número de folds e threads) não fazem parte da
+#' configuração: vêm das opções `predy_*` (`SetOptions()` e `GetOption()`).
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(ConfigurePredictiveModelRun, prefix = "##", code = FALSE,
@@ -131,6 +130,7 @@
 #' modelRunConfig$datas$dataModelFeatures
 #' }
 #'
+#' @importFrom glue glue
 #' @importFrom lubridate months
 #' @importFrom yaml write_yaml
 #'
@@ -165,7 +165,7 @@ ConfigurePredictiveModelRun <- function(
   edaPath <- file.path(modelPath, "eda") 
   dir.create(edaPath, recursive = TRUE, showWarnings = FALSE)
   
-  # Caminhos das pastas com resultados - xai 
+  # Caminhos das pastas com resultados - EMA
   # Exploratory Model Analysis
   emaPath <- file.path(modelPath, "ema") 
   dir.create(emaPath, recursive = TRUE, showWarnings = FALSE)
@@ -203,10 +203,10 @@ ConfigurePredictiveModelRun <- function(
   logsRegistryPath <- file.path(modelPath, "logs/registry")
   dir.create(logsRegistryPath, recursive = TRUE, showWarnings = FALSE)
   
-  # Penviron para performance/tuning
+  # Script do pipeline targets
   scriptPath <- file.path(Sys.getenv("DirProjetos"), "/gpc.predictive.factory/_targets.R")
   
-  # Penviron para performance/tuning
+  # Renviron para performance/tuning
   renvironPath <- file.path(Sys.getenv("DirProjetos"), "/gpc.predictive.factory/config/.Renviron")
   
   # Profile para performance/tuning
@@ -265,11 +265,7 @@ ConfigurePredictiveModelRun <- function(
       dataReferencia = as.character(dataReferencia),
       predictionHorizon = predictionHorizon,
       summaryWindow = summaryWindow,
-      landmarkWindow = landmarkWindow,
-      nFoldsTuning = 5L,
-      nThreadsGenerateFeatureLineage = 4L,
-      nThreadsTuneHyperparameters = 6L,
-      nThreadsTuning = 5L
+      landmarkWindow = landmarkWindow
     ),
     datas = list(
       dataReferencia                 = as.character(dataReferencia),

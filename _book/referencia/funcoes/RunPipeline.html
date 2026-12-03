@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1397,7 +1391,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>converte <code>targetModel</code> para maiúsculas e valida o formato pela expressão regular <code>^[a-zA-Z0-9]+(_[a-zA-Z0-9]+)*$</code>: apenas letras, números e underline, sem underline no início, no fim ou repetido;</li>
 <li>leva <code>dataReferencia</code> ao primeiro dia do mês (<code>lubridate::floor_date()</code>), para que a verificação, a configuração e a publicação usem a mesma chave;</li>
 <li>garante a execução exclusiva (<code>CreatePipelineLock()</code>): se o arquivo <code>predictive_factory.lock</code> existe na pasta <code>gpc.predictive.factory</code>, outra execução está em andamento e a função é interrompida; caso contrário, cria o arquivo com o modelo, o PID e o início, e o remove ao final, com sucesso ou com erro;</li>
-<li>consulta <code>ML_MODEL_REGISTRY</code> no Oracle por meio de <code>CheckPredictiveModelExists()</code>; se o modelo existir, encerra sem reprocessar;</li>
+<li>consulta <code>ML_MODEL_REGISTRY</code> no Oracle (<code>CheckPredictiveModelExists()</code>) e no DuckDB nativo (<code>dk</code>); se o modelo existir em um deles, completa o deploy pendente e encerra sem reprocessar;</li>
 <li>cria pastas, datas e o arquivo YAML de configuração por meio de <code>ConfigurePredictiveModelRun()</code>;</li>
 <li>garante, por <code>CheckExecutionContext_IM()</code>, que o catálogo <code>im</code> pertence a este modelo: se pertence (retomada), preserva as publicações dos nodes já concluídos; caso contrário, limpa <code>im</code> e invalida o store, para que todos os nodes sejam refeitos;</li>
 <li>carrega as opções <code>predy_*</code> de <code>Sources/options.yaml</code> em <code>im.ML_LIBRARY_OPTION</code> (<code>SetOptions()</code>), lidas pelos workers por <code>GetOption()</code>;</li>
@@ -1418,8 +1412,8 @@ Dica
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Falha no deploy:</strong> o Oracle não executa as cópias em uma única transação; uma falha depois da cópia de <code>ML_MODEL_REGISTRY</code> deixaria o modelo registrado sem todos os resultados. Por isso, quando <code>CheckPredictiveModelExists()</code> encontra o modelo no Oracle, <code>RunPipeline()</code> verifica se <code>im</code> ainda guarda esta execução (mesmo target, data de referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama <code>DeployDuckdb()</code> e <code>DeployOracle()</code>, que copiam apenas o que falta, e <code>DropTables_ML_IM()</code>. Se <code>im</code> já não guarda a execução (banco em memória reiniciado ou ocupado por outra execução), localiza o modelo em <code>dk</code>, que recebeu todos os resultados, e chama <code>DeployOracle(origem = "dk")</code>. Com o deploy completo, nenhuma linha é copiada.</p>
-<p>Quando a falha ocorre depois da atribuição dos identificadores e antes de o modelo chegar ao Oracle, a nova chamada refaz o <code>tar_make()</code> sem nodes pendentes e não publica de novo os artefatos de log, que já estão em <code>im</code> com o identificador definitivo.</p>
+<p><strong>Falha no deploy:</strong> o Oracle não executa as cópias em uma única transação; uma falha depois da cópia de <code>ML_MODEL_REGISTRY</code> deixaria o modelo registrado sem todos os resultados. Por isso, quando o modelo é encontrado no Oracle ou em <code>dk</code>, <code>RunPipeline()</code> verifica se <code>im</code> ainda guarda esta execução (mesmo target, data de referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama <code>DeployDuckdb()</code> e <code>DeployOracle()</code>, que copiam apenas o que falta, e <code>DropTables_ML_IM()</code>. Se <code>im</code> já não guarda a execução (banco em memória reiniciado ou ocupado por outra execução), localiza o modelo em <code>dk</code>, que recebeu todos os resultados, e chama <code>DeployOracle(origem = "dk")</code>. Com o deploy completo, nenhuma linha é copiada.</p>
+<p>A verificação em <code>dk</code> cobre a falha entre <code>DeployDuckdb()</code> e a cópia de <code>ML_MODEL_REGISTRY</code> no Oracle: sem ela, uma nova chamada com <code>im</code> reiniciado refaria o pipeline e registraria o mesmo contexto duas vezes em <code>dk</code>.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1499,7 +1493,7 @@ Nota
 <p>The targets R Package User Manual. <a href="https://books.ropensci.org/targets/" class="uri">https://books.ropensci.org/targets/</a></p>
 <p>crew: A Distributed Worker Launcher Framework. <a href="https://wlandau.github.io/crew/" class="uri">https://wlandau.github.io/crew/</a></p>
 <hr>
-<p><em>Gerado a partir de <code>RunPipeline.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>RunPipeline.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

@@ -16,7 +16,8 @@
 #' tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador
 #' presente em `im` (geração de features ou modelo), a existência é verificada no Oracle
 #' pelo catálogo `ora`, com o identificador como bind variable, e a cópia
-#' (`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT ... FROM im.<TABELA>`) ocorre apenas
+#' (`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT <projeção> FROM im.<TABELA>`) ocorre
+#' apenas
 #' quando o Oracle ainda não tem linhas daquele identificador:
 #'
 #' | Tabela | Identificador verificado |
@@ -27,6 +28,10 @@
 #' A verificação por identificador, com o filtro levado ao Oracle, evita varrer as
 #' tabelas grandes e torna a cópia idempotente: a retomada após uma falha copia apenas
 #' o que faltou.
+#'
+#' Os tipos refinados do DuckDB, que o Oracle não tem, são convertidos na projeção da
+#' cópia: `BOOLEAN` vira 0 ou 1, `ENUM` de códigos numéricos vira inteiro e `ENUM` de
+#' textos vira `VARCHAR`. Os inteiros sem sinal são convertidos implicitamente.
 #'
 #' Na execução normal, a origem é `im` e os identificadores são todos os presentes em
 #' `im`. Quando um deploy foi interrompido e `im` já não guarda a execução (banco em
@@ -76,7 +81,7 @@
 #' DeployOracle(origem = "dk", modelRegistry = 42L)
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom DBI dbExecute dbGetQuery dbQuoteIdentifier
 #' @importFrom glue glue
 #' @importFrom purrr imap map_lgl
 #'
@@ -132,6 +137,27 @@ DeployOracle <- function(origem = "im", modelRegistry = NULL){
           statement = glue::glue("SELECT DISTINCT {chave} AS ID FROM {origem}.{tabela}")
         )$ID
       }
+      # Projecao compativel com o Oracle: o BOOLEAN vira 0 ou 1, o ENUM de codigos
+      # numericos vira inteiro e o ENUM de textos vira VARCHAR
+      colunas <- DBI::dbGetQuery(
+        conn = DuckdbConnection(),
+        statement = "
+          SELECT column_name, data_type FROM duckdb_columns()
+          WHERE database_name = ? AND table_name = ?
+          ORDER BY column_index
+        ",
+        params = list(origem, tabela)
+      )
+      colunasSql <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunas$column_name))
+      projecao <- colunasSql
+      logico <- colunas$data_type == "BOOLEAN"
+      projecao[logico] <- paste0("CAST(", colunasSql[logico], " AS INTEGER) AS ", colunasSql[logico])
+      lista <- startsWith(colunas$data_type, "ENUM")
+      codigo <- lista & grepl("^ENUM\\(('[0-9]+'(, )?)+\\)$", colunas$data_type)
+      projecao[lista] <- paste0(
+        ifelse(codigo[lista], "CAST(CAST(", "CAST("), colunasSql[lista],
+        ifelse(codigo[lista], " AS VARCHAR) AS BIGINT)", " AS VARCHAR)"), " AS ", colunasSql[lista]
+      )
       # Copia cada identificador ausente no Oracle
       copiado <- purrr::map_lgl(
         .x = ids,
@@ -146,7 +172,7 @@ DeployOracle <- function(origem = "im", modelRegistry = NULL){
           }
           DBI::dbExecute(
             conn = DuckdbConnection(),
-            statement = glue::glue("INSERT INTO ora_bulk.{tabela} BY NAME SELECT * FROM {origem}.{tabela} WHERE {chave} = ?"),
+            statement = glue::glue("INSERT INTO ora_bulk.{tabela} BY NAME SELECT {paste(projecao, collapse = ', ')} FROM {origem}.{tabela} WHERE {chave} = ?"),
             params = list(as.integer(id))
           )
           TRUE

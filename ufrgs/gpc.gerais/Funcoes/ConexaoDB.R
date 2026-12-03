@@ -1,12 +1,46 @@
-#' Conexao com o banco de dados MySQL
+#' @title Obter a Conexão com o Oracle Database
 #'
-#' @return
-#' @export
+#' @usage
+#' ConexaoDB()
+#'
+#' @description
+#' Retorna a conexão global `conexaoDB` com o Oracle Database ou cria uma nova conexão,
+#' quando não existe conexão Oracle no ambiente global.
+#'
+#' @details
+#' A conexão existente é reutilizada quando é da classe `OraConnection` e
+#' `parSys$DB == "Oracle"`. Caso contrário, as conexões abertas são encerradas por
+#' \code{\link{DbDisconnectAll}} e uma nova conexão é criada com
+#' \code{\link[ROracle]{Oracle}}, usando `parSys$Dbname`, `parSys$Username` e
+#' `parSys$Password`, com leitura e escrita em lotes de 250.000 linhas.
+#'
+#' Fora do RStudio (execução em lote), a sessão é configurada pelo script SQL indicado
+#' na variável de ambiente `R_ORACLE_OLAP_SESSION`.
+#'
+#' A função não testa se a conexão reutilizada continua válida; essa recuperação é
+#' feita por \code{\link{Db}}, que descarta a conexão e tenta novamente em caso de erro.
+#'
+#' @returns Objeto `OraConnection`, também atribuído a `conexaoDB` no ambiente global.
+#'
+#' @seealso \code{\link{Db}}, \code{\link{DbDisconnectAll}}, \code{\link[DBI]{dbConnect}}
+#'
+#' @references
+#' Mukhin, D.; James, D. A.; Luciani, J. ROracle: OCI Based Oracle Database Interface.
+#' \url{https://cran.r-project.org/package=ROracle}
 #'
 #' @examples
+#' \dontrun{
+#' DBI::dbGetQuery(ConexaoDB(), "SELECT 1 FROM DUAL")
+#' }
+#'
+#' @importFrom DBI dbConnect dbGetQuery
+#' @importFrom glue glue
+#' @importFrom ROracle Oracle
+#' @importFrom rstudioapi isAvailable
+#' @export
 ConexaoDB <- function(){
   
-  # Retorna conexão existente
+  # Retorna a conexao existente quando ja e uma conexao Oracle valida no ambiente global
   if(exists("conexaoDB") && ((as.character(class(conexaoDB))) == 'OraConnection') && (parSys$DB == "Oracle")){
     # Retorna conexao
     return(conexaoDB)

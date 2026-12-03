@@ -203,7 +203,7 @@ relaciona a referência ao setor bancário.
 | Operação de modelos | [MLOps]{.gl key="MLOps"} [@kreuzberger2023; @eken2025] | adotado | Pipeline reprodutível, registro e telemetria das execuções | Validação e monitoramento contínuos [@sr262; @prass123] |
 | Operação de dados | [DataOps]{.gl key="DataOps"} [@munappy2020] | referência | Automação, validação e observabilidade dos fluxos de dados | Qualidade e tempestividade dos dados [@bcbs239] |
 | Operação de bancos de dados | [DBOps]{.gl key="DBOps"} [@doradb; @campbell2017] | referência | Versionamento e implantação de mudanças em esquemas e objetos | Controle de mudanças auditável |
-| Documentação de modelos | [Model Cards](https://doi.org/10.1145/3287560.3287596) [@mitchell2019] | referência | Relato padronizado do modelo publicado | Documentação de modelo exigida pela SR 26-2 e pela SS1/23 |
+| Documentação de modelos | [Model Cards](https://doi.org/10.1145/3287560.3287596) [@mitchell2019] | adotado | Model card de cada modelo publicado (`VETIVER_MODEL_CARD`) | Documentação de modelo exigida pela SR 26-2 e pela SS1/23 |
 | Bibliotecas de modelagem e de métricas | Documentação oficial de cada pacote R | adotado | Detalhadas no capítulo Teoria e métodos (@sec-teoria-metodos) | — |
 | Convenções internas | Convenções da Predictive Factory | adotado | Nomes de funções, variáveis, tabelas e artefatos | — |
 | Obras de referência | [Encyclopedia of Machine Learning and Data Science](https://doi.org/10.1007/978-1-4899-7502-7); [Encyclopedia of Machine Learning and Data Mining](https://doi.org/10.1007/978-1-4899-7687-1); [International Encyclopedia of Statistical Science](https://doi.org/10.1007/978-3-662-69359-9); [Encyclopedia of Big Data](https://doi.org/10.1007/978-3-319-32001-4); [Springer Series in the Data Sciences](https://link.springer.com/series/13852) (Springer) | referência | Definições de Machine Learning, Data Mining, estatística e Data Science | — |
@@ -461,7 +461,7 @@ termo de maior circulação internacional e facilita a consulta às normas e à 
 
 A taxonomia, do grego *táxis* ("ordem") e *nómos* ("lei"), organiza os conceitos do mais
 geral ao mais específico [@cunha2010]. As famílias declaradas nos cabeçalhos das funções
-(`@family`) formam uma taxonomia do código, com doze classes, entre elas Feature Lineage, [Feature Store]{.gl key="feature store"},
+(`@family`) formam uma taxonomia do código, com dezessete classes, entre elas Feature Lineage, [Feature Store]{.gl key="feature store"},
 Construção do Pipeline, Publicação do Modelo e Registro de Execução. A
 [ontologia]{.gl key="ontology"}, do grego *ón*, *óntos* ("ente") e *lógos* ("estudo"),
 explicita classes, relações e axiomas do domínio [@gruber1993]. A norma ISO/IEC 21838-2
@@ -559,5 +559,5 @@ consultável dos modelos, como exige a gestão de risco de modelo [@sr262]. Os
 [Model Cards]{.gl key="model card"} propõem um relato padronizado do modelo publicado,
 com uso pretendido, dados de avaliação e limitações [@mitchell2019]; análise de 32.111
 desses relatos mostrou que a documentação ainda é desigual entre seções [@liang2024]. No
-projeto, essas informações ficam no registro do modelo e nos contratos dos artefatos
-(@sec-contratos).
+projeto, cada execução gera o model card do modelo (@sec-model-card), e as demais
+informações ficam no registro do modelo e nos contratos dos artefatos (@sec-contratos).

@@ -34,7 +34,8 @@
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(LoadPredictiveModelRunConfig, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "LoadPredictiveModelRunConfig_dependencias")`
+#'   show_imports = "packages", lines = FALSE),
+#'   "LoadPredictiveModelRunConfig_dependencias")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
@@ -69,6 +70,8 @@
 #' modelRunConfig <- LoadPredictiveModelRunConfig()
 #' }
 #'
+#' @importFrom cli col_br_white
+#' @importFrom glue glue
 #' @importFrom yaml read_yaml
 #'
 #' @export
@@ -105,7 +108,7 @@ LoadPredictiveModelRunConfig <- function(){
   # Guarda em options
   options(modelRunConfig)
   
-  cli_alert_success(cli::col_br_white("Configurações inicias carregadas com sucesso"))
+  cli_alert_success(cli::col_br_white("Configurações iniciais carregadas com sucesso"))
 
   # Retorna configuracoes de execucao do modelo
   return(modelRunConfig)

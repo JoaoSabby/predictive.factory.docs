@@ -58,6 +58,8 @@
 #' TuneModelFoldDataXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L)
 #' }
 #'
+#' @importFrom glue glue
+#' @importFrom purrr walk
 #' @importFrom xgboost xgb.DMatrix.save
 #'
 #' @export
@@ -84,7 +86,7 @@ TuneModelFoldDataXGBoost <- function(
 
   ## Gravacao das matrizes
   # Balanceamento apenas na porcao de ajuste
-  for(parte in names(arquivos)){
+  purrr::walk(names(arquivos), function(parte){
     xgboost::xgb.DMatrix.save(
       dmatrix = BuildDMatrixXGBoost(
         modelMatrix = FetchModelMatrix(
@@ -97,7 +99,7 @@ TuneModelFoldDataXGBoost <- function(
       ),
       fname = arquivos[[parte]]
     )
-  }
+  })
 
   ## Retorno
   # Retorna os caminhos

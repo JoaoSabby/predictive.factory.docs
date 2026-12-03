@@ -45,7 +45,8 @@ A verificação de modelo já processado ocorre antes do `tar_make()`, em
 `CheckPredictiveModelExists()`, no Oracle Database.
 
 As versões dos pacotes usados não são gravadas no registro: elas ficam nos metadados de
-cada artefato, lidas na execução com `packageVersion()` (`Publish_ML_MODEL_ARTIFACT()`).
+cada artefato, lidas na execução com `packageVersion()`
+(`Publish_ML_MODEL_ARTIFACT()`).
 
 ## Ciclo de Vida
 
@@ -106,4 +107,4 @@ Model Risk Management.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

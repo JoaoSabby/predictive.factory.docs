@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1398,7 +1392,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
 <ol type="1">
-<li>atualiza o histórico do primeiro consentimento de saída até <code>dataTargetLimit</code>, por meio de <code>Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()</code>;</li>
+<li>atualiza o histórico do primeiro consentimento de saída até <code>dataReferencia</code>, por meio de <code>Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()</code>;</li>
 <li>une os clientes válidos de treino aos clientes com <code>PRIMEIRO_CONSENT_OUTFLOW</code> entre <code>dataTargetStart</code> e <code>dataTargetLimit</code>;</li>
 <li>atribui <code>TARGET = 1</code> a esses clientes e <code>0</code> aos demais;</li>
 <li>registra em <code>EVENT_DATE</code> o primeiro mês do evento na janela, para os positivos, e a própria <code>dataReferencia</code>, para os negativos; <code>EVENT_DATE</code> é truncada ao primeiro dia do mês, pois o evento ocorre uma única vez por cliente; como <code>TRUNC</code> já devolve <code>DATE</code>, <code>EVENT_DATE</code> não passa por <code>DbCastToDate()</code>, cujo <code>TO_DATE</code> converteria a data em texto pelo <code>NLS_DATE_FORMAT</code> da sessão antes de interpretá-la;</li>
@@ -1447,7 +1441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
 <p>Brito, J. B. G. et al.&nbsp;(2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. <a href="https://doi.org/10.1186/s40854-023-00558-3" class="uri">https://doi.org/10.1186/s40854-023-00558-3</a></p>
 <hr>
-<p><em>Gerado a partir de <code>Generate_TARGET.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>Generate_TARGET.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

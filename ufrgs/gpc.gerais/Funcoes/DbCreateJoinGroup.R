@@ -52,6 +52,10 @@
 #' )
 #' }
 #'
+#' @importFrom DBI dbExecute
+#' @importFrom glue glue
+#' @importFrom purrr walk
+#'
 #' @export
 DbCreateJoinGroup <- function(tableName, tablesJoin, keyJoin){
   
@@ -83,7 +87,7 @@ DbCreateJoinGroup <- function(tableName, tablesJoin, keyJoin){
   dbExecute(ConexaoDB(), "COMMIT")
   
   # Dispara a transferencia dos blocos do armazenamento fisico para a memoria
-  for(tableJoin in tablesJoin){
+  purrr::walk(tablesJoin, function(tableJoin){
     
     # Monta query para forcar populacao
     query <- glue::glue("
@@ -106,7 +110,7 @@ DbCreateJoinGroup <- function(tableName, tablesJoin, keyJoin){
         stop(glue::glue("ERRO FATAL ao popular INMEMORY {tableJoin}\n{query}\n\n{e$message}"))
       }
     )
-  }
+  })
   
   # Funcao sem retorno
   invisible()

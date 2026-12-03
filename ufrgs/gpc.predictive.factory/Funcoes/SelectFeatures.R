@@ -83,8 +83,11 @@
 #' selectFeaturesFilter <- SelectFeatures(splitSet = "SPLIT_SET")
 #' }
 #'
+#' @importFrom cli cli_alert_info
 #' @importFrom DBI dbGetQuery dbQuoteIdentifier dbQuoteString
 #' @importFrom glue glue
+#' @importFrom sbyops sby_config sby_select_correlation
+#' @importFrom tidyselect everything
 #'
 #' @export
 SelectFeatures <- function(
@@ -105,7 +108,8 @@ SelectFeatures <- function(
     params = list(splitSet)
   )
   colunas <- colunas[!(colunas$column_name %in% colunasChave) & toupper(colunas$data_type) != "DATE", ]
-  colunasTexto <- colunas$column_name[toupper(colunas$data_type) == "VARCHAR"]
+  # Texto e listas de valores (ENUM) viram indicadoras por categoria
+  colunasTexto <- colunas$column_name[toupper(colunas$data_type) == "VARCHAR" | startsWith(toupper(colunas$data_type), "ENUM")]
   colunasNumericas <- setdiff(colunas$column_name, colunasTexto)
   sqlNumericas <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunasNumericas))
   sqlTexto <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunasTexto))
@@ -144,7 +148,8 @@ SelectFeatures <- function(
       statement = glue::glue("
         WITH U AS (
           UNPIVOT (
-            SELECT {paste(sqlTexto, collapse = ', ')} FROM im.{splitSet} WHERE SPLIT_ROLE <> 'TEST'
+            SELECT {paste0('CAST(', sqlTexto, ' AS VARCHAR) AS ', sqlTexto, collapse = ', ')}
+            FROM im.{splitSet} WHERE SPLIT_ROLE <> 'TEST'
           ) ON COLUMNS(*) INTO NAME FEATURE VALUE CATEGORIA
         ),
         F AS (SELECT FEATURE, CATEGORIA, count(*) AS N FROM U GROUP BY ALL)

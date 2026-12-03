@@ -26,8 +26,8 @@ A preparação tem quatro passos, cada um com uma função e uma tabela no catá
 
 `BuildImputationSelect()` lê os tipos das colunas em `duckdb_columns()` e monta uma
 expressão por coluna: `COALESCE(x, 0)` para inteiros, `ROUND(COALESCE(x, 0), 6)` para
-decimais, `COALESCE(CAST(x AS INTEGER), 0)` para lógicos e `COALESCE(x, 'NA')` para
-texto. Na maioria das features, a ausência indica que não houve o evento, e o zero é o
+decimais, `COALESCE(CAST(x AS INTEGER), 0)` para lógicos e `COALESCE(CAST(x AS VARCHAR), 'NA')`
+para texto e listas de valores (`ENUM`), que passam a ser texto. Na maioria das features, a ausência indica que não houve o evento, e o zero é o
 valor de domínio correto; em uma feature categórica, a ausência vira a categoria `'NA'`,
 que passa pelos mesmos filtros que as demais. A mesma função é usada na predição
 (`PredictModelData()`).
@@ -96,8 +96,8 @@ gera a matriz do modelo:
 
 ```sql
 "TotalCreditValue" AS "TotalCreditValue",
-CASE WHEN "EstadoCivil" = 'CASADO' THEN 1 ELSE 0 END AS "EstadoCivil_CASADO",
-CASE WHEN "EstadoCivil" = 'SOLTEIRO' THEN 1 ELSE 0 END AS "EstadoCivil_SOLTEIRO"
+CASE WHEN "TipoCliente" = 'GC' THEN 1 ELSE 0 END AS "TipoCliente_GC",
+CASE WHEN "TipoCliente" = 'PL' THEN 1 ELSE 0 END AS "TipoCliente_PL"
 ```
 
 A mesma projeção é usada no tuning, no ajuste, na avaliação e na predição. Uma categoria
@@ -149,13 +149,26 @@ flowchart TD
   SF --> PA
   MR --> PP["publishPrediction"]
   PR --> PP
+  FM --> FI["featureImportance"]
+  FI --> PA
+  FM --> VM["vetiverModel"]
+  PM --> VM
+  VM --> MC["vetiverModelCard"]
+  FI --> MC
+  MC --> PA
+  FSP --> PB["pointblankAgent e\npointblankInformant"]
+  FST --> PB
+  PB --> PA
+  PT --> FIM["pipelineFinish"]
+  PA --> FIM
+  PP --> FIM
 
   classDef sql fill:#e6f6f3,stroke:#2c7a7b,color:#1d4044
   classDef r fill:#f3ecfb,stroke:#6b46c1,color:#322659
   classDef pub fill:#edf7ed,stroke:#2f855a,color:#1c4532
   class HD,DM,SS,PDA sql
-  class SF,HP,FM,PM,PR r
-  class MR,PT,PA,PP pub
+  class SF,HP,FM,PM,PR,FI r
+  class MR,PT,PA,PP,VM,MC,PB,FIM pub
 ```
 
 Em verde-água, os nodes executados em SQL no DuckDB; em lilás, os que usam o R e o
@@ -243,7 +256,7 @@ calcula a probabilidade de cada cliente.
 
 `Publish_ML_MODEL_PREDICTION()` grava a probabilidade, a classe e a faixa de risco em
 `PREDICTION_DETAILS`: verde abaixo do limiar, amarela entre o limiar e a mediana das
-probabilidades acima dele, e vermelha acima da mediana (@sec-faixas-risco).
+probabilidades acima dele, e vermelha a partir da mediana (@sec-faixas-risco).
 
 `EvaluateModelFeatureImportanceXGBoost()` calcula a importância de cada feature do modelo
 final pelas três medidas do XGBoost: gain, cover e frequency [@chen2016].

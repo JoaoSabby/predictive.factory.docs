@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1410,6 +1404,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>No caso de contexto novo, as colunas de <code>ML_FEATURE_STORE</code> são associadas por nome às colunas da tabela do Oracle: <code>ID_ML_FEATURE_GENERATION</code> recebe o identificador provisório, <code>DATA_REFERENCIA</code> é derivada de <code>DATA_REFERENCIA_FEATURE</code> e as colunas sem origem recebem <code>NULL</code>, com aviso. A tabela <code>IM_ML_FEATURE_STORE_&lt;SUFIXO&gt;</code> do Oracle é uma tabela In-Memory (<code>INMEMORY</code>) do schema, distinta do catálogo <code>im</code> do DuckDB.</p>
+<p>Os tipos do DuckDB são mais restritos que os do Oracle, e a conversão é explícita:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo em <code>im.ML_FEATURE_STORE</code></th>
+<th>Conversão</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BOOLEAN</code></td>
+<td>0 e 1 viram <code>FALSE</code> e <code>TRUE</code>; outro valor interrompe a carga</td>
+</tr>
+<tr class="even">
+<td><code>ENUM</code> de códigos numéricos</td>
+<td>o valor passa por inteiro, o que remove zeros à esquerda</td>
+</tr>
+<tr class="odd">
+<td><code>ENUM</code> de textos</td>
+<td>conversão direta; valor fora da lista interrompe a carga</td>
+</tr>
+<tr class="even">
+<td>inteiros sem sinal</td>
+<td>conversão implícita; valor negativo interrompe a carga</td>
+</tr>
+</tbody>
+</table>
 <p>A leitura usa o catálogo <code>ora_bulk</code> (extensão <code>oraduck</code>), que transfere o resultado em lotes de Arrow, adequado ao volume da feature store.</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
@@ -1465,10 +1490,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="referências" class="level2">
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
-<p>DuckDB. Arrow Integration. <a href="https://duckdb.org/docs/guides/python/sql_on_arrow" class="uri">https://duckdb.org/docs/guides/python/sql_on_arrow</a></p>
+<p>DuckDB. Enum Data Type. <a href="https://duckdb.org/docs/stable/sql/data_types/enum" class="uri">https://duckdb.org/docs/stable/sql/data_types/enum</a></p>
 <p>Apache Arrow. Columnar Format Specification. <a href="https://arrow.apache.org/docs/format/Columnar.html" class="uri">https://arrow.apache.org/docs/format/Columnar.html</a></p>
 <hr>
-<p><em>Gerado a partir de <code>Publish_ML_FEATURE_STORE.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>Publish_ML_FEATURE_STORE.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

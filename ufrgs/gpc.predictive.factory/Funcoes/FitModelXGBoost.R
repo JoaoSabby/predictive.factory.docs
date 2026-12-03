@@ -61,7 +61,9 @@
 #' fileModel <- FitModelXGBoost("SPLIT_SET", selectFeaturesFilter, hyperParams)
 #' }
 #'
-#' @importFrom xgboost xgb.train xgb.params xgb.save.raw
+#' @importFrom glue glue
+#' @importFrom xgboost xgb.params xgb.save.raw xgb.train
+#' @importFrom zip zipr
 #'
 #' @export
 FitModelXGBoost <- function(splitSet, selectFeaturesFilter, hyperParams){

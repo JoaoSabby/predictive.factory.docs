@@ -11,7 +11,8 @@
 #'
 #' @details
 #' O nome da função construtora é obtido de `sys.call(-1)`, isto é, da chamada que invocou
-#' `ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da função
+#' `ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da
+#' função
 #' construtora do pipeline, como em `BuildPipelineHistoricalData()`.
 #'
 #' @section Fluxo Lógico:

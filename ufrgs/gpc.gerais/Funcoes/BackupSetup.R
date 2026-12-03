@@ -1,9 +1,30 @@
-#' Faz backup no setup
+#' @title Executar o Backup Diário na Inicialização
 #'
-#' @return
-#' @export
+#' @usage
+#' BackupSetup()
+#'
+#' @description
+#' Executa \code{\link{Backup}} quando o arquivo de backup do dia ainda não existe.
+#'
+#' @details
+#' O arquivo verificado é `<parSys$DirDados>Backup/Backup_AAAAMMDD.zip`. Assim, a
+#' chamada na inicialização do projeto gera no máximo um backup por dia.
+#'
+#' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.
+#'
+#' @seealso \code{\link{Backup}}, \code{\link{Recovery}}
+#'
+#' @references
+#' Nenhuma referência verificável identificada.
 #'
 #' @examples
+#' \dontrun{
+#' BackupSetup()
+#' }
+#'
+#' @importFrom crayon blue
+#' @importFrom stringr str_c str_remove_all
+#' @export
 BackupSetup <- function(){
   
   # Se nao fez o backup do dia

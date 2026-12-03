@@ -1,11 +1,30 @@
-#' Posiciona data no primeiro dia do mes
+#' @title Posicionar Data no Primeiro Dia do Mês
 #'
-#' @param data 
+#' @usage
+#' DataNoPrimeiroDia(data)
 #'
-#' @return
-#' @export
+#' @description
+#' Converte a data para a classe `Date` e a posiciona no primeiro dia do respectivo mês.
+#'
+#' @details
+#' A conversão usa \code{\link[lubridate]{ymd}}, que aceita objetos `Date` e textos no
+#' formato ano, mês e dia (ex.: `"2026-01-15"` ou `"20260115"`). A função é vetorizada.
+#'
+#' @param data Data ou vetor de datas.
+#'
+#' @returns Vetor `Date` com o primeiro dia do mês de cada elemento.
+#'
+#' @seealso \code{\link{DataNoUltimoDia}}, \code{\link[lubridate]{floor_date}}
+#'
+#' @references
+#' Grolemund, G.; Wickham, H. (2011). Dates and Times Made Easy with lubridate.
+#' Journal of Statistical Software, 40(3). \url{https://doi.org/10.18637/jss.v040.i03}
 #'
 #' @examples
+#' DataNoPrimeiroDia("2026-01-15")
+#'
+#' @importFrom lubridate day<- ymd
+#' @export
 DataNoPrimeiroDia <- function(data){
   
   # Ajusta para formato de data

@@ -35,7 +35,8 @@
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(CheckFeatureGenerationExists, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "CheckFeatureGenerationExists_dependencias")`
+#'   show_imports = "packages", lines = FALSE),
+#'   "CheckFeatureGenerationExists_dependencias")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em substituição a

@@ -1,46 +1,73 @@
-#' Backup Essencial
+#' @title Gerar o Backup Essencial do Ambiente
 #'
-#' @return
-#' @export
+#' @usage
+#' Backup()
+#'
+#' @description
+#' Compacta em um arquivo zip os scripts, configurações e metadados do ambiente R e dos
+#' projetos e copia o arquivo para a pasta de backup dos projetos.
+#'
+#' @details
+#' A busca é recursiva em `/opt/hpc/scripts`, `/opt/hpc/oracle` e
+#' `/soft/bdq/link/ufrgs`, por arquivos cujos nomes atendem às expressões regulares
+#' de `arquivosBackup` (scripts R, SQL, shell, documentação, configurações e
+#' metadados), ignorando maiúsculas e minúsculas. São excluídos os caminhos com
+#' `Recovery`, `Share`, `Excluir`, `.Rproj.user` ou `deletar`.
+#'
+#' Também são incluídos, sem recursão, os executáveis e arquivos de configuração do R
+#' em `/opt/hpc/R`, `/opt/hpc/R/rstudio`, `/opt/hpc/R/latest/lib64/R/bin` e os
+#' arquivos `.RDS` e de metadados do cache de `gpc.gerais`.
+#'
+#' O arquivo `Backup_AAAAMMDD.zip` é gravado em `<parSys$DirDados>Backup/` por
+#' \code{\link{Zip}} e copiado para `parSys$DirBackupProjetos`, substituindo um
+#' arquivo de mesmo nome.
+#'
+#' @returns Valor retornado por \code{\link{Zip}}, invisível.
+#'
+#' @seealso \code{\link{BackupSetup}}, \code{\link{Recovery}}, \code{\link{Zip}}
+#'
+#' @references
+#' Nenhuma referência verificável identificada.
 #'
 #' @examples
+#' \dontrun{
+#' Backup()
+#' }
+#'
+#' @importFrom crayon blue
+#' @importFrom magrittr %>%
+#' @export
 Backup <- function(){
   
-  # Arquivos com coringas para busca de arquivos 
+  # Padroes dos arquivos incluidos no backup (expressoes regulares ancoradas no fim do nome;
+  # a busca ignora maiusculas e minusculas)
   arquivosBackup <- c(
-    "^\\.Renviron.*", # Definicoes de variaveis de ambiente para R
-    "^\\.Rprofile.*", # Definicoes para inicializacao do R
-    "^Makevars.*",    # Definicoes de compilacao em C e Fortran
-    ".*\\.R$",       # Scripts R
-    ".*\\.c$",       # Codigos em C nativo
-    ".*\\.md$",      # Markdown 
-    ".*\\.conf$",    # arquivos de configuracao
-    ".*\\.ora$",     # configuracoes oracle
-    ".*\\.Rmd$",     # R Markdown
-    ".*\\.Rd$" ,     # Markdown
-    ".*\\.rd$" ,     # Markdown
-    ".*\\.md$" ,     # Markdown
-    ".*\\.qmd$",     # Quarto
-    ".*\\.[Rr][Dd]", # Help (R) 
-    ".*\\.cpp$",     # Codigos Rcpp
-    ".*\\.(?:[Ff](?:or|[0-9]{2})?)", # Fortram
-    ".*\\.Rproj$",   # Projetos RStudio
-    ".*\\.pdf$",     # Arquivos pdf
-    ".*\\.ini$",     # Arquivos de inicializacao .ini
-    ".*\\.doc$",     # Documentos Word
-    ".*\\.docx$",    # Documentos Word
-    ".*\\.xls$",     # Documentos Excel
-    ".*\\.xlsx$",    # Documentos Excel
-    ".*\\.sh$",      # Schel Script
-    ".*\\.yml$",     # Arquivos yml  
-    ".*\\.yaml$",    # Arquivos yaml
-    ".*\\.json$",    # Arquivos json
-    ".*\\.conf$",    # Arquivos conf
-    ".*\\.sql$",     # scripts sql
-    "^hpc_intel_linkage.mk$",
-    "^DePara.*\\.csv$",  # Configuracao de depara em csv
-    "^MetadadosDatabase.RData$", # Metadados do banco de dados
-    "^VarPreditivas.RDS$"       # Variaveis preditivas da desercao
+    "^\\.Renviron.*",             # Variaveis de ambiente do R
+    "^\\.Rprofile.*",             # Inicializacao do R
+    "^Makevars.*",                # Compilacao de codigo C, C++ e Fortran
+    ".*\\.R$",                    # Scripts R
+    ".*\\.Rmd$",                  # R Markdown
+    ".*\\.Rd$",                   # Documentacao (help) do R
+    ".*\\.qmd$",                  # Quarto
+    ".*\\.md$",                   # Markdown
+    ".*\\.c$",                    # Codigo C
+    ".*\\.cpp$",                  # Codigo C++ (Rcpp)
+    ".*\\.(f|for|f[0-9]{2})$",    # Codigo Fortran
+    ".*\\.Rproj$",                # Projetos RStudio
+    ".*\\.pdf$",                  # Documentos PDF
+    ".*\\.ini$",                  # Arquivos de inicializacao
+    ".*\\.conf$",                 # Arquivos de configuracao
+    ".*\\.ora$",                  # Configuracoes do Oracle
+    ".*\\.docx?$",                # Documentos Word
+    ".*\\.xlsx?$",                # Planilhas Excel
+    ".*\\.sh$",                   # Shell scripts
+    ".*\\.ya?ml$",                # Arquivos YAML
+    ".*\\.json$",                 # Arquivos JSON
+    ".*\\.sql$",                  # Scripts SQL
+    "^hpc_intel_linkage\\.mk$",    # Ligacao com as bibliotecas Intel
+    "^DePara.*\\.csv$",           # Tabelas de-para em CSV
+    "^MetadadosDatabase\\.RData$", # Metadados do banco de dados
+    "^VarPreditivas\\.RDS$"        # Variaveis preditivas da desercao
   )
   
   # Diretorios para busca de arquivos de backup

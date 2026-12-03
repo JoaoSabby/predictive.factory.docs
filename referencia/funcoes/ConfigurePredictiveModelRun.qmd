@@ -77,9 +77,8 @@ meses. Sendo $\mathrm{fim}(x)$ o último dia do mês de $x$:
 Assim, os preditores de treino terminam no mês imediatamente anterior à janela do alvo
 de treino, o que evita vazamento temporal entre preditores e alvo.
 
-A lista retornada também fixa parâmetros operacionais: `nFoldsValidating = 10L`,
-`nFoldsTuning = 5L`, `nThreadsGenerateFeatureLineage = 4L`,
-`nThreadsTuneHyperparameters = 6L` e `nThreadsTuning = 5L`.
+Os parâmetros operacionais (número de folds e threads) não fazem parte da
+configuração: vêm das opções `predy_*` (`SetOptions()` e `GetOption()`).
 
 ## Ciclo de Vida
 
@@ -155,4 +154,4 @@ lubridate: Make Dealing with Dates a Little Easier.
 
 ---
 
-*Gerado a partir de `ConfigurePredictiveModelRun.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConfigurePredictiveModelRun.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

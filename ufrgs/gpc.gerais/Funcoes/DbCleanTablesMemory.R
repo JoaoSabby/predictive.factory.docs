@@ -1,13 +1,38 @@
-#' Função orquestradora para buscar e deletar tabelas INMEMORY por prefixo
+#' @title Excluir as Tabelas INMEMORY de um Prefixo
 #'
-#' @param prefixoTabelas Prefixo (string) das tabelas que devem ser deletadas.
-#' 
-#' @export
-#' 
+#' @usage
+#' DbCleanTablesMemory(prefixoTabelas)
+#'
+#' @description
+#' Localiza as tabelas habilitadas INMEMORY cujo nome começa com o prefixo informado e
+#' exclui cada uma com \code{\link{DbDropMemoryTable}}.
+#'
+#' @details
+#' O prefixo recebe `IM_` no início quando ainda não o possui (ex.: `"TMP"` resulta em
+#' `"IM_TMP"`). A busca considera `USER_TABLES` e `USER_PART_TABLES`, com o mesmo
+#' critério INMEMORY de \code{\link{DbDropMemoryTable}}. O caractere `_` no padrão
+#' `LIKE` corresponde a qualquer caractere.
+#'
+#' @param prefixoTabelas Caractere com o prefixo das tabelas.
+#'
+#' @returns `TRUE`, invisível.
+#'
+#' @seealso \code{\link{DbDropMemoryTable}}
+#'
+#' @references
+#' Oracle Database In-Memory Guide 19c.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/}
+#'
 #' @examples
-#' DbCleanTablesMemory(
-#'   prefixoTabelas = "IM_TMP"
-#' )
+#' \dontrun{
+#' DbCleanTablesMemory(prefixoTabelas = "IM_TMP")
+#' }
+#'
+#' @importFrom DBI dbGetQuery
+#' @importFrom glue glue
+#' @importFrom purrr walk
+#' @importFrom stringr str_c str_detect
+#' @export
 DbCleanTablesMemory <- function(prefixoTabelas){
   
   # Se nao informou prefixoTabelas
@@ -45,18 +70,11 @@ DbCleanTablesMemory <- function(prefixoTabelas){
     return(invisible(TRUE))
   }
   
-  # Itera sobre o vetor de tabelas encontradas
-  for(tabelaAtual in tabelas) {
-    
-    # Chama a funcao unitaria de delecao passando o nome da tabela
-    # Como a DbDropMemoryTable abre a propria conexao internamente, 
-    # enviamos apenas o nomeTabela.
-    DbDropMemoryTable(
-      nomeTabela = tabelaAtual
-    )
-  }
+  # Remove cada tabela encontrada; DbDropMemoryTable abre a propria conexao,
+  # de modo que apenas o nome da tabela e informado
+  purrr::walk(tabelas, function(tabelaAtual) DbDropMemoryTable(nomeTabela = tabelaAtual))
   
-  # Retorna sucesso invisiveL
+  # Retorna sucesso invisivel
   return(invisible(TRUE))
 }
 ####

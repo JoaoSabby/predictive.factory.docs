@@ -81,8 +81,10 @@
 #' )
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute
+#' @importFrom cli cli_alert_info cli_alert_warning
+#' @importFrom DBI dbCommit dbExecute dbGetQuery
 #' @importFrom glue glue
+#' @importFrom purrr walk
 #'
 #' @export
 DeleteModelRun <- function(
@@ -135,26 +137,26 @@ DeleteModelRun <- function(
 
   ## Destinos da exclusao
   # Oracle sem prefixo e DuckDB nativo com o catalogo dk
+  # (o ROracle nao confirma DML automaticamente; o DuckDB confirma cada comando)
   destinos <- list(
-    list(conexao = ConexaoDB(), prefixo = ""),
-    list(conexao = DuckdbConnection(), prefixo = "dk.")
+    list(conexao = ConexaoDB(), prefixo = "", confirmar = TRUE),
+    list(conexao = DuckdbConnection(), prefixo = "dk.", confirmar = FALSE)
   )
   # Tabelas do modelo na ordem inversa das chaves estrangeiras
   tabelasModelo <- c("ML_MODEL_PREDICTION", "ML_MODEL_ARTIFACT", "ML_MODEL_TARGET", "ML_MODEL_REGISTRY")
 
   ## Exclusao nos destinos
   # Modelo e geracoes sem outro uso
-  geracoesExcluidas <- integer(0L)
-  for(destino in destinos){
+  excluidasPorDestino <- lapply(destinos, function(destino){
     # Registros do modelo
-    for(tabela in tabelasModelo){
+    purrr::walk(tabelasModelo, function(tabela){
       DBI::dbExecute(
         conn = destino$conexao,
         statement = glue::glue("DELETE FROM {destino$prefixo}{tabela} WHERE ID_ML_MODEL_REGISTRY = {idModelo}")
       )
-    }
+    })
     # Geracoes sem outra referencia
-    for(idGeracao in idsGeracao){
+    excluida <- vapply(idsGeracao, function(idGeracao){
       emUso <- DBI::dbGetQuery(
         conn = destino$conexao,
         statement = glue::glue("
@@ -167,17 +169,22 @@ DeleteModelRun <- function(
           ) USO
         ")
       )[[1L]][1L]
-      if(as.numeric(emUso) == 0){
-        for(tabela in c("ML_FEATURE_LINEAGE", "ML_FEATURE_STORE", "ML_FEATURE_GENERATION")){
-          DBI::dbExecute(
-            conn = destino$conexao,
-            statement = glue::glue("DELETE FROM {destino$prefixo}{tabela} WHERE ID_ML_FEATURE_GENERATION = {idGeracao}")
-          )
-        }
-        geracoesExcluidas <- unique(c(geracoesExcluidas, as.integer(idGeracao)))
-      }
-    }
-  }
+      if(as.numeric(emUso) > 0) return(FALSE)
+      # Tabelas da geracao na ordem inversa das chaves estrangeiras
+      purrr::walk(c("ML_FEATURE_LINEAGE", "ML_FEATURE_STORE", "ML_FEATURE_GENERATION"), function(tabela){
+        DBI::dbExecute(
+          conn = destino$conexao,
+          statement = glue::glue("DELETE FROM {destino$prefixo}{tabela} WHERE ID_ML_FEATURE_GENERATION = {idGeracao}")
+        )
+      })
+      TRUE
+    }, logical(1L))
+    # Confirma as exclusoes no Oracle
+    if(destino$confirmar) DBI::dbCommit(destino$conexao)
+    as.integer(idsGeracao[excluida])
+  })
+  geracoesExcluidas <- unique(unlist(excluidasPorDestino))
+  if(is.null(geracoesExcluidas)) geracoesExcluidas <- integer(0L)
 
   ## Retorno
   # Retorna o modelo e as geracoes excluidas

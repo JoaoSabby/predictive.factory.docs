@@ -32,6 +32,15 @@
 #' Oracle é uma tabela In-Memory (`INMEMORY`) do schema, distinta do catálogo `im` do
 #' DuckDB.
 #'
+#' Os tipos do DuckDB são mais restritos que os do Oracle, e a conversão é explícita:
+#'
+#' | Tipo em `im.ML_FEATURE_STORE` | Conversão |
+#' |---|---|
+#' | `BOOLEAN` | 0 e 1 viram `FALSE` e `TRUE`; outro valor interrompe a carga |
+#' | `ENUM` de códigos numéricos | o valor passa por inteiro, o que remove zeros à esquerda |
+#' | `ENUM` de textos | conversão direta; valor fora da lista interrompe a carga |
+#' | inteiros sem sinal | conversão implícita; valor negativo interrompe a carga |
+#'
 #' A leitura usa o catálogo `ora_bulk` (extensão `oraduck`), que transfere o resultado em
 #' lotes de Arrow, adequado ao volume da feature store.
 #'
@@ -65,8 +74,8 @@
 #'   \code{\link{ConsolidateHistoricalData}}, \code{\link{PredictModelData}}
 #'
 #' @references
-#' DuckDB. Arrow Integration.
-#' \url{https://duckdb.org/docs/guides/python/sql_on_arrow}
+#' DuckDB. Enum Data Type.
+#' \url{https://duckdb.org/docs/stable/sql/data_types/enum}
 #'
 #' Apache Arrow. Columnar Format Specification.
 #' \url{https://arrow.apache.org/docs/format/Columnar.html}
@@ -80,7 +89,8 @@
 #' )
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute dbQuoteIdentifier
+#' @importFrom cli cli_alert_warning
+#' @importFrom DBI dbExecute dbGetQuery dbQuoteIdentifier
 #' @importFrom glue glue
 #'
 #' @export
@@ -112,15 +122,17 @@ Publish_ML_FEATURE_STORE <- function(
   }
 
   ## Colunas de origem e destino
-  # Colunas da tabela de destino
-  colunasDestino <- DBI::dbGetQuery(
+  # Colunas e tipos da tabela de destino
+  destino <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
     statement = "
-      SELECT column_name FROM duckdb_columns()
+      SELECT column_name, data_type FROM duckdb_columns()
       WHERE database_name = 'im' AND table_name = 'ML_FEATURE_STORE'
       ORDER BY column_index
     "
-  )$column_name
+  )
+  colunasDestino <- destino$column_name
+  tiposDestino <- destino$data_type
   # Colunas da feature store In-Memory do Oracle
   colunasOrigem <- colnames(DBI::dbGetQuery(
     conn = DuckdbConnection(),
@@ -134,6 +146,22 @@ Publish_ML_FEATURE_STORE <- function(
     test = colunasDestino %in% colunasOrigem,
     yes = colunasSql,
     no = paste0("NULL AS ", colunasSql)
+  )
+  # Indicadores: o Oracle grava 0 ou 1; outro valor interrompe a carga, como o CHECK
+  logico <- colunasDestino %in% colunasOrigem & tiposDestino == "BOOLEAN"
+  selecao[logico] <- paste0(
+    "CASE WHEN ", colunasSql[logico], " IS NULL THEN NULL",
+    " WHEN ", colunasSql[logico], " IN (0, 1) THEN ", colunasSql[logico], " = 1",
+    " ELSE error('Valor fora de (0, 1) em ", colunasDestino[logico], "') END AS ", colunasSql[logico]
+  )
+  # Listas de valores (ENUM): codigos numericos passam por inteiro, o que remove zeros
+  # a esquerda do texto da lineage; valor fora da lista interrompe a carga
+  lista <- colunasDestino %in% colunasOrigem & startsWith(tiposDestino, "ENUM")
+  codigo <- lista & grepl("^ENUM\\(('[0-9]+'(, )?)+\\)$", tiposDestino)
+  selecao[lista] <- ifelse(
+    test = codigo[lista],
+    yes = paste0("CAST(CAST(CAST(", colunasSql[lista], " AS BIGINT) AS VARCHAR) AS ", tiposDestino[lista], ") AS ", colunasSql[lista]),
+    no = paste0("CAST(", colunasSql[lista], " AS ", tiposDestino[lista], ") AS ", colunasSql[lista])
   )
   # Identificador provisorio e data de referencia
   selecao[colunasDestino == "ID_ML_FEATURE_GENERATION"] <- glue::glue(

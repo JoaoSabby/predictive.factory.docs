@@ -12,7 +12,8 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se o
+#' Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se
+#' o
 #' modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
 #' ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
 #' final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
@@ -31,8 +32,9 @@
 #'     execução está em andamento e a função é interrompida; caso contrário, cria o
 #'     arquivo com o modelo, o PID e o início, e o remove ao final, com sucesso ou com
 #'     erro;
-#' 1. consulta `ML_MODEL_REGISTRY` no Oracle por meio de `CheckPredictiveModelExists()`;
-#'     se o modelo existir, encerra sem reprocessar;
+#' 1. consulta `ML_MODEL_REGISTRY` no Oracle (`CheckPredictiveModelExists()`) e no DuckDB
+#'     nativo (`dk`); se o modelo existir em um deles, completa o deploy pendente e
+#'     encerra sem reprocessar;
 #' 1. cria pastas, datas e o arquivo YAML de configuração por meio de
 #'     `ConfigurePredictiveModelRun()`;
 #' 1. garante, por `CheckExecutionContext_IM()`, que o catálogo `im` pertence a este
@@ -61,18 +63,19 @@
 #' ::: {.callout-tip}
 #' **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 #' depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
-#' resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
-#' `RunPipeline()` verifica se `im` ainda guarda esta execução (mesmo target, data de
-#' referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
-#' apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
+#' resultados. Por isso, quando o modelo é encontrado no Oracle ou em `dk`,
+#' `RunPipeline()`
+#' verifica se `im` ainda guarda esta execução (mesmo target, data de referência,
+#' horizonte e janelas) com identificadores definitivos e, nesse caso, chama
+#' `DeployDuckdb()` e `DeployOracle()`, que copiam apenas o que falta, e
+#' `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
 #' em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
 #' recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
 #' completo, nenhuma linha é copiada.
 #'
-#' Quando a falha ocorre depois da atribuição dos identificadores e antes de o modelo
-#' chegar ao Oracle, a nova chamada refaz o `tar_make()` sem nodes pendentes e não
-#' publica de novo os artefatos de log, que já estão em `im` com o identificador
-#' definitivo.
+#' A verificação em `dk` cobre a falha entre `DeployDuckdb()` e a cópia de
+#' `ML_MODEL_REGISTRY` no Oracle: sem ela, uma nova chamada com `im` reiniciado refaria o
+#' pipeline e registraria o mesmo contexto duas vezes em `dk`.
 #' :::
 #'
 #' ::: {.callout-note}
@@ -128,7 +131,8 @@
 #' @seealso \code{\link{CheckPredictiveModelExists}},
 #'   \code{\link{ConfigurePredictiveModelRun}}, \code{\link{TerminateNodeRun}},
 #'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{DeployDuckdb}},
-#'   \code{\link{DeployOracle}}, \code{\link{CreatePipelineLock}}, \code{\link{SetOptions}},
+#'   \code{\link{DeployOracle}}, \code{\link{CreatePipelineLock}},
+#'   \code{\link{SetOptions}},
 #'   \code{\link[targets]{tar_make}}
 #'
 #' @references
@@ -155,8 +159,10 @@
 #' )
 #' }
 #'
-#' @importFrom targets tar_make
+#' @importFrom cli cli_alert_info
+#' @importFrom DBI dbGetQuery
 #' @importFrom lubridate floor_date
+#' @importFrom targets tar_make
 #'
 #' @export
 RunPipeline <- function(
@@ -201,8 +207,28 @@ RunPipeline <- function(
     landmarkWindow = landmarkWindow
   )
   
-  # Se o modelo existe no Oracle
-  if(existsPredictiveModel){
+  ## Verificacao do modelo no DuckDB nativo
+  # Um deploy interrompido antes do Oracle deixa o modelo somente em dk
+  idRegistro <- DBI::dbGetQuery(
+    conn = DuckdbConnection(),
+    statement = "
+      SELECT r.ID_ML_MODEL_REGISTRY
+      FROM dk.ML_MODEL_REGISTRY r
+      JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
+      WHERE r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
+        AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
+    ",
+    params = list(
+      targetModel, dataReferencia, as.integer(predictionHorizon),
+      as.integer(summaryWindow), as.integer(landmarkWindow)
+    )
+  )$ID_ML_MODEL_REGISTRY
+  if(!existsPredictiveModel && length(idRegistro) > 0L){
+    cli::cli_alert_info("Modelo {.val {idRegistro[1L]}} registrado no DuckDB nativo; completa a disponibilizacao no Oracle")
+  }
+
+  # Se o modelo existe no Oracle ou no DuckDB nativo
+  if(existsPredictiveModel || length(idRegistro) > 0L){
     # Completa um deploy interrompido a partir de im, quando im guarda esta execucao
     execucaoEmIm <- try(
       expr = DBI::dbGetQuery(
@@ -231,20 +257,6 @@ RunPipeline <- function(
       return(invisible(TRUE))
     }
     # Sem a execucao em im, completa o deploy a partir de dk, que ja recebeu os resultados
-    idRegistro <- DBI::dbGetQuery(
-      conn = DuckdbConnection(),
-      statement = "
-        SELECT r.ID_ML_MODEL_REGISTRY
-        FROM dk.ML_MODEL_REGISTRY r
-        JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
-        WHERE r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
-          AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
-      ",
-      params = list(
-        targetModel, dataReferencia, as.integer(predictionHorizon),
-        as.integer(summaryWindow), as.integer(landmarkWindow)
-      )
-    )$ID_ML_MODEL_REGISTRY
     if(length(idRegistro) == 1L){
       DeployOracle(origem = "dk", modelRegistry = idRegistro)
     }

@@ -39,7 +39,8 @@
 #' - imprime, ao final, a lista de estilos de borda de `cli::list_border_styles()`.
 #'
 #' @param modelRunConfig Lista de configuração do modelo, com a estrutura de
-#'   `LoadPredictiveModelRunConfig()`. São usados `configs$targetModel`, `configs$dataReferencia`,
+#'   `LoadPredictiveModelRunConfig()`. São usados `configs$targetModel`,
+#'   `configs$dataReferencia`,
 #'   `configs$predictionHorizon`, `configs$summaryWindow` e `configs$landmarkWindow`.
 #'
 #' @returns `NULL` invisível. A função é usada apenas pelos efeitos no console.
@@ -59,7 +60,9 @@
 #' ShowStartupBanner(modelRunConfig)
 #' }
 #'
-#' @importFrom cli rule cli_text cli_h3 cli_bullets cli_alert_info
+#' @importFrom cli cli_alert_info cli_bullets cli_h3 cli_text col_blue col_br_white
+#'   col_white list_border_styles rule style_bold
+#' @importFrom stringr str_c
 #'
 #' @export
 ShowStartupBanner <- function(modelRunConfig){

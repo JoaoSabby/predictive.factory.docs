@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1461,7 +1455,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Assim, os preditores de treino terminam no mês imediatamente anterior à janela do alvo de treino, o que evita vazamento temporal entre preditores e alvo.</p>
-<p>A lista retornada também fixa parâmetros operacionais: <code>nFoldsValidating = 10L</code>, <code>nFoldsTuning = 5L</code>, <code>nThreadsGenerateFeatureLineage = 4L</code>, <code>nThreadsTuneHyperparameters = 6L</code> e <code>nThreadsTuning = 5L</code>.</p>
+<p>Os parâmetros operacionais (número de folds e threads) não fazem parte da configuração: vêm das opções <code>predy_*</code> (<code>SetOptions()</code> e <code>GetOption()</code>).</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
 <h2 class="anchored" data-anchor-id="ciclo-de-vida">Ciclo de Vida</h2>
@@ -1521,7 +1515,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>YAML Ain’t Markup Language, versão 1.2. <a href="https://yaml.org/spec/1.2.2/" class="uri">https://yaml.org/spec/1.2.2/</a></p>
 <p>lubridate: Make Dealing with Dates a Little Easier. <a href="https://lubridate.tidyverse.org/" class="uri">https://lubridate.tidyverse.org/</a></p>
 <hr>
-<p><em>Gerado a partir de <code>ConfigurePredictiveModelRun.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>ConfigurePredictiveModelRun.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

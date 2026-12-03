@@ -34,10 +34,10 @@ Regras por tipo de coluna, lido em `duckdb_columns()`:
 
 | Tipo DuckDB | Expressão |
 |---|---|
-| inteiros (`TINYINT` a `HUGEINT`) | `COALESCE(x, 0)` |
+| inteiros, com e sem sinal (`TINYINT` a `UBIGINT`) | `COALESCE(x, 0)` |
 | `DECIMAL`, `DOUBLE`, `FLOAT` | `ROUND(COALESCE(CAST(x AS DOUBLE), 0), 6)` |
 | `BOOLEAN` | `COALESCE(CAST(x AS INTEGER), 0)` |
-| `VARCHAR` | `COALESCE(x, 'NA')` |
+| `VARCHAR` e `ENUM` | `COALESCE(CAST(x AS VARCHAR), 'NA')` |
 | demais (ex.: `DATE`) | `x` |
 
 Formalmente, para uma feature numérica $x$ e um cliente $c$,
@@ -47,6 +47,8 @@ $$\tilde{x}_c = \begin{cases} x_c, & x_c \neq \text{NULL} \\ 0, & x_c = \text{NU
 e, para uma feature categórica com domínio $D$, o valor ausente passa a ser a
 categoria $\texttt{'NA'} \in D$. A ausência é, em geral, informativa no domínio
 bancário (ex.: cliente sem produto de crédito), o que justifica a imputação por zero.
+Como `'NA'` não pertence ao domínio de uma coluna `ENUM`, o valor é convertido em
+`VARCHAR` antes da imputação, e a coluna resultante passa a ser de texto.
 
 As colunas de `colunasPreservadas` são mantidas sem alteração.
 
@@ -94,4 +96,4 @@ Little, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data
 
 ---
 
-*Gerado a partir de `BuildImputationSelect.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildImputationSelect.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

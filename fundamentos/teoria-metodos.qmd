@@ -227,8 +227,8 @@ Na implementação, `BalanceClass()` aplica o método definido na opção
 `predy_balance_class`: ADASYN com NearMiss, pela biblioteca `sbyadanear`, ou random
 undersampling, que é mais rápido e é o padrão atual. O imbalanced data treatment é aplicado somente na
 parte de treino de cada fold, nunca nos dados de validação ou de teste, que mantêm a
-proporção real de eventos. No ajuste final, os eventos recebem peso 10 e o modelo parte da
-proporção de eventos observada (base margin).
+proporção real de eventos. Depois do balanceamento, os eventos da parte de treino recebem
+peso 10, tanto nos folds do tuning quanto no ajuste final (`BuildDMatrixXGBoost()`).
 
 O ADASYN e o NearMiss procuram vizinhos mais próximos, operação cara com milhões de
 clientes. A biblioteca `sbyadanear` foi escrita para o servidor do projeto, com
@@ -261,9 +261,9 @@ features e limiares levaram à sua probabilidade.
 
 ## Hyperparameter tuning {#sec-tuning}
 
-Os hiperparâmetros do XGBoost (número de árvores, profundidade, taxa de aprendizado,
-amostragem de linhas e colunas, regularização) não são aprendidos no treino e precisam ser
-escolhidos. A Bayesian optimization trata o desempenho do modelo como uma função
+Os hiperparâmetros do XGBoost (profundidade, taxa de aprendizado, amostragem de linhas e
+colunas, regularização) não são aprendidos no treino e precisam ser escolhidos; o número
+de árvores é definido pelo early stopping. A Bayesian optimization trata o desempenho do modelo como uma função
 desconhecida dos hiperparâmetros: ajusta um modelo probabilístico (um processo
 gaussiano) aos resultados já obtidos e escolhe o próximo ponto pelo expected improvement,
 equilibrando exploração e aproveitamento [@snoek2012; @shahriari2016].

@@ -33,7 +33,8 @@
 #' no outro conjunto.
 #'
 #' A função segue o contrato comum das lineages: monta o nome da tabela de saída
-#' `IM_ML_CARTAO_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+#' `IM_ML_CARTAO_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+#' esse nome
 #' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 #' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 #' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -107,8 +108,10 @@
 #'   nome da tabela de saída, como `"TREINO"` ou `"PREDICAO"`. Valor padrão de referência:
 #'   `""`, sobrescrito pelos pipelines.
 #' @param dataFeatures Data de referência dos preditores, no formato `"AAAA-MM-DD"`.
-#' @param summaryWindow Inteiro com o número de meses da summary window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
-#' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
+#' @param summaryWindow Inteiro com o número de meses da summary window. Compõe
+#'   `bindVariables`, declarada no bloco PL/SQL do CTAS.
+#' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe
+#'   `bindVariables`, declarada no bloco PL/SQL do CTAS.
 #' @param dataFeaturesSummary Data inicial da summary window, no formato
 #'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
 #' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.
@@ -207,7 +210,7 @@ GenerateFeatureLineage_IM_ML_CARTAO_CREDITO <- function(
       by = c('COD_PRODUTO_GESTAO_BIB' = 'COD_PRODUTO_GESTAO')
     )
   
-  # Codigos que podem estar em tabela de configuração também
+  # Codigos que podem estar em tabela de configuracao tambem
   # GRUPO    105  	CARTAO CREDITO (tem cartao de credito)
   contasBibPossuiCartaoCredito <- contasBibFiltro |> 
     filter(
@@ -244,7 +247,7 @@ GenerateFeatureLineage_IM_ML_CARTAO_CREDITO <- function(
   
   dadosCartaoUsa <- clientesFiltro |> 
     filter(
-      # Necessario filtrar valor > 0 pois existem registros com valor zero que não devem ser retornados
+      # Necessario filtrar valor > 0 pois existem registros com valor zero que nao devem ser retornados
       VALOR_PARCELA > 0
     ) |> 
     inner_join(

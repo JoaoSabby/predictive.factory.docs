@@ -49,7 +49,8 @@
 #' :::
 #'
 #' A função segue o contrato comum das lineages: monta o nome da tabela de saída
-#' `IM_ML_SHARE_WALLET_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+#' `IM_ML_SHARE_WALLET_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+#' esse nome
 #' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 #' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 #' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -147,17 +148,24 @@
 #'   `"TREINO"`, sobrescrito pelos pipelines.
 #' @param dataFeatures Data de referência dos preditores, no formato `"AAAA-MM-DD"`. Valor
 #'   padrão de referência: `ymd("2025-11-01")`, sobrescrito pelos pipelines.
-#' @param summaryWindow Inteiro com o número de meses da summary window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `6L`, sobrescrito pelos
+#' @param summaryWindow Inteiro com o número de meses da summary window. Compõe
+#'   `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `6L`,
+#'   sobrescrito pelos
 #'   pipelines.
-#' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `36L`, sobrescrito pelos pipelines.
+#' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe
+#'   `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência:
+#'   `36L`, sobrescrito pelos pipelines.
 #' @param dataFeaturesSummary Data inicial da summary window, no formato
-#'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência:
+#'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor
+#'   padrão de referência:
 #'   `ymd("2025-06-01")`, sobrescrito pelos pipelines.
 #' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.
-#'   Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência: `ymd("2025-11-01")`,
+#'   Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de
+#'   referência: `ymd("2025-11-01")`,
 #'   sobrescrito pelos pipelines.
 #' @param dataFeaturesLandmark Data inicial da landmark window, no formato
-#'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor padrão de referência:
+#'   `"AAAA-MM-DD"`. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS. Valor
+#'   padrão de referência:
 #'   `ymd("2022-12-01")`, sobrescrito pelos pipelines.
 #'
 #' @param featureGenerationProcessed Valor lógico de comprimento 1. Quando `TRUE`, a

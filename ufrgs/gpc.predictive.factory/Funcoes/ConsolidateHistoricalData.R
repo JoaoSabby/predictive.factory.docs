@@ -23,7 +23,8 @@
 #' WHERE f.ID_ML_FEATURE_GENERATION = <featureGeneration>
 #' ```
 #'
-#' O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1 para
+#' O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1
+#' para
 #' o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre apenas
 #' na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 #'

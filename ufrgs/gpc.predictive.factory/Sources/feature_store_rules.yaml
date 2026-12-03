@@ -26,21 +26,14 @@
     value: 0.0
 - column: AgenciaDigital
   lineage: HISTORICO_AGENCIA
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: `TRUE` quando `COD_AGENCIA == 1800`'
-  check_sql: '"AgenciaDigital" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: CicloVida
   lineage: POS_KPI_CLIENTE_PF_MES
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Ciclo de vida do cliente (`CICLO_VIDA`); inteiro de dois dígitos
-  check_sql: '"CicloVida" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -66,17 +59,22 @@
     value: 0.0
 - column: EstadoCivil
   lineage: HISTORICO_CLIENTE
-  data_type: INTEGER
+  data_type: ENUM('1', '2', '3', '4', '5', '6', '7')
   not_null: false
   description: Estado civil (`ESTADO_CIVIL`); texto de um caractere
-  check_sql: '"EstadoCivil" BETWEEN 1 AND 7'
   rule:
-    type: between
-    left: 1.0
-    right: 7.0
+    type: in_set
+    set:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
 - column: Idade
   lineage: CLIENTE
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Idade em anos completos no fim do mês de referência; inteiro
   check_sql: '"Idade" BETWEEN 0 AND 140'
@@ -86,14 +84,16 @@
     right: 140.0
 - column: MaturidadeDigital
   lineage: POS_KPI_CLIENTE_PF_MES
-  data_type: INTEGER
+  data_type: ENUM('1', '2', '3', '4')
   not_null: false
   description: Maturidade digital (`MATURIDADE_DIGITAL`); texto de um caractere
-  check_sql: '"MaturidadeDigital" BETWEEN 1 AND 4'
   rule:
-    type: between
-    left: 1.0
-    right: 4.0
+    type: in_set
+    set:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
 - column: Montante_BAN
   lineage: SHARE_WALLET
   data_type: DECIMAL(16,2)
@@ -240,38 +240,64 @@
     value: 0.0
 - column: NivelEscolaridade
   lineage: HISTORICO_CLIENTE
-  data_type: INTEGER
+  data_type: ENUM('1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13',
+    '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26',
+    '27', '28', '29')
   not_null: false
   description: Nível de escolaridade (`COD_NIVEL_ESCOLARIDADE`); texto de dois caracteres
-  check_sql: '"NivelEscolaridade" BETWEEN 1 AND 29'
   rule:
-    type: between
-    left: 1.0
-    right: 29.0
+    type: in_set
+    set:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '12'
+    - '13'
+    - '14'
+    - '15'
+    - '16'
+    - '17'
+    - '18'
+    - '19'
+    - '20'
+    - '21'
+    - '22'
+    - '23'
+    - '24'
+    - '25'
+    - '26'
+    - '27'
+    - '28'
+    - '29'
 - column: QtdInstituicoesOUTRAS
   lineage: SHARE_WALLET
-  data_type: INTEGER
+  data_type: USMALLINT
   not_null: false
   description: $\max(\mathrm{QtdInstituicoesSFN} - 1, 0)$; inteiro de quatro dígitos
-  check_sql: '"QtdInstituicoesOUTRAS" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: QtdInstituicoesSFN
   lineage: SHARE_WALLET
-  data_type: INTEGER
+  data_type: USMALLINT
   not_null: false
   description: Quantidade de instituições financeiras no SFN; inteiro de quatro dígitos
-  check_sql: '"QtdInstituicoesSFN" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: QtdOperacoesSFN
   lineage: SHARE_WALLET
-  data_type: INTEGER
+  data_type: USMALLINT
   not_null: false
   description: Quantidade de operações no SFN; inteiro de quatro dígitos
-  check_sql: '"QtdOperacoesSFN" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -287,14 +313,13 @@
     value: 0.0
 - column: Segmento
   lineage: SEGMENTO_PGC_BDQ
-  data_type: VARCHAR
+  data_type: ENUM('AFI_Tomador_Superior', 'AFI_Tomador', 'AFI_Ambos', 'AFI_Investidor',
+    'AFI_Neutro', 'PER_Tomador_Superior', 'PER_Tomador', 'PER_Ambos', 'PER_Investidor',
+    'PER_Neutro', 'VAR_Tomador_Superior', 'VAR_Tomador', 'VAR_Ambos', 'VAR_Investidor',
+    'VAR_Neutro')
   not_null: false
   description: Descrição do segmento PGC com underline no lugar de espaços; texto
     de até 22 caracteres
-  check_sql: '"Segmento" IN ( ''AFI_Tomador_Superior'', ''AFI_Tomador'', ''AFI_Ambos'',
-    ''AFI_Investidor'', ''AFI_Neutro'', ''PER_Tomador_Superior'', ''PER_Tomador'',
-    ''PER_Ambos'', ''PER_Investidor'', ''PER_Neutro'', ''VAR_Tomador_Superior'', ''VAR_Tomador'',
-    ''VAR_Ambos'', ''VAR_Investidor'', ''VAR_Neutro'' )'
   rule:
     type: in_set
     set:
@@ -315,22 +340,20 @@
     - VAR_Neutro
 - column: SegmentoComercial
   lineage: POS_KPI_CLIENTE_PF_MES
-  data_type: INTEGER
+  data_type: ENUM('51', '53', '54')
   not_null: false
   description: Segmento comercial (`COD_SEGMENTO_COMERCIAL`); texto de dois caracteres
-  check_sql: '"SegmentoComercial" IN (51, 53, 54)'
   rule:
     type: in_set
     set:
-    - 51
-    - 53
-    - 54
+    - '51'
+    - '53'
+    - '54'
 - column: Sexo
   lineage: CLIENTE
-  data_type: VARCHAR
+  data_type: ENUM('F', 'M')
   not_null: false
   description: Sexo cadastral (`SEXO`); texto de um caractere
-  check_sql: '"Sexo" IN (''F'', ''M'')'
   rule:
     type: in_set
     set:
@@ -410,19 +433,17 @@
     value: 0.0
 - column: TempoCoorte
   lineage: POS_KPI_CLIENTE_PF_MES
-  data_type: INTEGER
+  data_type: USMALLINT
   not_null: false
   description: Tempo de coorte (`TEMPO_COORTE`); inteiro de três dígitos
-  check_sql: '"TempoCoorte" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: TipoCliente
   lineage: HISTORICO_CLIENTE
-  data_type: VARCHAR
+  data_type: ENUM('GC', 'ON', 'PL', 'OU')
   not_null: false
   description: Tipo de cliente (`TIPO_CLIENTE`); texto de dois caracteres
-  check_sql: '"TipoCliente" IN (''GC'', ''ON'', ''PL'', ''OU'')'
   rule:
     type: in_set
     set:
@@ -432,16 +453,10 @@
     - OU
 - column: Ve2FunciBanrisul
   lineage: CARTEIRA_CLIENTE_META
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: `TRUE` quando há funcionário vinculado (`COD_FUNCIONARIO`
     não nulo)'
-  check_sql: '"Ve2FunciBanrisul" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Ve6ValorFolhaPgto
   lineage: FONTE_RENDA
   data_type: DECIMAL(16,2)
@@ -458,26 +473,30 @@
   description: Soma de `VALOR_RENDIMENTO` no mês; decimal (12, 2)
 - column: VegClassificacaoRisco
   lineage: RISCO_CLIENTE
-  data_type: INTEGER
+  data_type: ENUM('1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '99')
   not_null: false
   description: Classificação de risco no mês de referência; texto de dois caracteres
-  check_sql: '"VegClassificacaoRisco" BETWEEN 1 AND 12 OR "VegClassificacaoRisco"
-    = 99'
-  rule:
-    type: expr
-    sql: VegClassificacaoRisco IS NULL OR (VegClassificacaoRisco BETWEEN 1 AND 12
-      OR VegClassificacaoRisco = 99)
-- column: VegFuncPublico
-  lineage: RISCO_CLIENTE
-  data_type: INTEGER
-  not_null: false
-  description: 'Lógico: perfil de funcionalismo público ou do Banrisul'
-  check_sql: '"VegFuncPublico" IN (0, 1)'
   rule:
     type: in_set
     set:
-    - 0
-    - 1
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '12'
+    - '99'
+- column: VegFuncPublico
+  lineage: RISCO_CLIENTE
+  data_type: BOOLEAN
+  not_null: false
+  description: 'Lógico: perfil de funcionalismo público ou do Banrisul'
 - column: VegLimiteCalculado
   lineage: RISCO_CLIENTE
   data_type: DECIMAL(16,2)
@@ -516,7 +535,7 @@
     value: 0.0
 - column: VegPerfilCliente
   lineage: RISCO_CLIENTE
-  data_type: INTEGER
+  data_type: USMALLINT
   not_null: false
   description: Código do perfil do cliente; texto de quatro caracteres
   check_sql: '"VegPerfilCliente" BETWEEN 1001 AND 2999'
@@ -526,15 +545,9 @@
     right: 2999.0
 - column: VegTemCredito
   lineage: RISCO_CLIENTE
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: `IND_TEM_CREDITO == "S"`; nulo quando o indicador é nulo'
-  check_sql: '"VegTemCredito" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VegTotScore
   lineage: RISCO_CLIENTE
   data_type: DECIMAL(2,2)
@@ -546,15 +559,9 @@
     value: 0.0
 - column: VeiIndFolhaBcoAtu
   lineage: PERFIL_RISCO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: `TRUE` quando o cliente recebe folha de pagamento no banco'
-  check_sql: '"VeiIndFolhaBcoAtu" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VekCreditoTomadoBanrisul_Ori
   lineage: TOMADOR_CREDITO
   data_type: DECIMAL(16,2)
@@ -567,15 +574,9 @@
     value: 0.0
 - column: VekPossuiCreditoLiquidacao
   lineage: CREDITO_LIQUIDACAO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: `TRUE` para clientes com operação em crédito em liquidação'
-  check_sql: '"VekPossuiCreditoLiquidacao" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VelCreditoTomadoSFN_Ori
   lineage: TOMADOR_CREDITO
   data_type: DECIMAL(16,2)
@@ -597,30 +598,22 @@
     value: 0.0
 - column: VeqCaptacaoIncidencia
   lineage: RFM
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: saldo de captação diferente de zero no mês de referência'
-  check_sql: '"VeqCaptacaoIncidencia" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VeqCaptacaoQtdReducao
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses consecutivos de redução do saldo de captação; inteiro
-  check_sql: '"VeqCaptacaoQtdReducao" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: VeqCaptacaoRecencia
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses desde a última incidência de captação; inteiro
-  check_sql: '"VeqCaptacaoRecencia" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -636,30 +629,22 @@
     value: 0.0
 - column: VeqCreditoIncidencia
   lineage: RFM
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: saldo de crédito diferente de zero no mês de referência'
-  check_sql: '"VeqCreditoIncidencia" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VeqCreditoQtdReducao
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses consecutivos de redução do saldo de crédito; inteiro
-  check_sql: '"VeqCreditoQtdReducao" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: VeqCreditoRecencia
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses desde a última incidência de crédito; inteiro
-  check_sql: '"VeqCreditoRecencia" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -675,30 +660,22 @@
     value: 0.0
 - column: VeqDebitoAutomatico
   lineage: DEBITO_AUTOMATICO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: `TRUE` para clientes com débito automático'
-  check_sql: '"VeqDebitoAutomatico" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VeqFreqMensalAcumulada
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses acumulados com movimento
-  check_sql: '"VeqFreqMensalAcumulada" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: VeqFreqMensalAcumuladaCaptacao
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses acumulados com incidência de captação
-  check_sql: '"VeqFreqMensalAcumuladaCaptacao" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -713,10 +690,9 @@
     value: 0.0
 - column: VeqFreqMensalAcumuladaCompraUso
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses acumulados com compra
-  check_sql: '"VeqFreqMensalAcumuladaCompraUso" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -731,10 +707,9 @@
     value: 0.0
 - column: VeqFreqMensalAcumuladaCredito
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses acumulados com incidência de crédito
-  check_sql: '"VeqFreqMensalAcumuladaCredito" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -758,42 +733,28 @@
     value: 0.0
 - column: VeqIncidenciaCompra
   lineage: RFM
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: movimento em `MTB_EFETIVO_MENSAL` no mês de referência'
-  check_sql: '"VeqIncidenciaCompra" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VeqPossuiComposicaoDivida
   lineage: COMPOSICAO_DIVIDA
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: `TRUE` para clientes com conta de composição de dívida na
     janela'
-  check_sql: '"VeqPossuiComposicaoDivida" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VeqQtdTransacoesMensaisUnica
   lineage: RFM
-  data_type: INTEGER
+  data_type: UINTEGER
   not_null: false
   description: Número de registros de movimento no mês de referência; inteiro
-  check_sql: '"VeqQtdTransacoesMensaisUnica" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: VeqRecenciaCompra
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses desde o último movimento; inteiro
-  check_sql: '"VeqRecenciaCompra" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -818,26 +779,14 @@
     value: 0.0
 - column: VeqTemCartaoCredito
   lineage: CARTAO_CREDITO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: cliente com saldo em conta do grupo de gestão 105'
-  check_sql: '"VeqTemCartaoCredito" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VeqUsaCartaoCredito
   lineage: CARTAO_CREDITO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: cliente com valor positivo no subgrupo 30107'
-  check_sql: '"VeqUsaCartaoCredito" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VeqVolumeTransacoesMensaisTotal
   lineage: RFM
   data_type: DECIMAL(16,2)
@@ -845,11 +794,10 @@
   description: Mediana mensal do volume total; decimal (14, 2)
 - column: VerQtdProdutos
   lineage: BHL_MARGEM_CONTRIBUICAO
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Mediana mensal do número de produtos BACEN distintos (`COD_PRODUTO_BACEN`);
     inteiro
-  check_sql: '"VerQtdProdutos" >= 0'
   rule:
     type: gte
     value: 0.0
@@ -878,20 +826,18 @@
   description: Mediana mensal da soma de `VLR_MC`; decimal (12, 2)
 - column: VewQtdDebitoAutomatico
   lineage: DEBITO_AUTOMATICO
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Número de registros de contas de débito automático no mês; inteiro
     de dois dígitos
-  check_sql: '"VewQtdDebitoAutomatico" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: Vf4Categoria
   lineage: HISTORICO_AGENCIA
-  data_type: VARCHAR
+  data_type: ENUM('A', 'B', 'C', 'D', 'E', 'F')
   not_null: false
   description: Categoria da agência (`CATEGORIA`); texto de um caractere
-  check_sql: '"Vf4Categoria" IN (''A'', ''B'', ''C'', ''D'', ''E'', ''F'')'
   rule:
     type: in_set
     set:
@@ -903,97 +849,63 @@
     - F
 - column: Vf4Sureg
   lineage: HISTORICO_AGENCIA
-  data_type: INTEGER
+  data_type: USMALLINT
   not_null: false
   description: Código da superintendência regional (`COD_SUREG`); texto de até quatro
     caracteres
-  check_sql: '"Vf4Sureg" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: VfpIncidenciaCompraUso
   lineage: RFM
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: compra em `TRANSACOES` no mês de referência'
-  check_sql: '"VfpIncidenciaCompraUso" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: VfpQtdDigitalConsulta
   lineage: USO_DIGITAL
-  data_type: INTEGER
+  data_type: USMALLINT
   not_null: false
   description: Mediana mensal da quantidade de consultas; inteiro de quatro dígitos
-  check_sql: '"VfpQtdDigitalConsulta" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: VfpQtdDigitalFinanceiro
   lineage: USO_DIGITAL
-  data_type: INTEGER
+  data_type: USMALLINT
   not_null: false
   description: Mediana mensal da quantidade de transações financeiras; inteiro de
     quatro dígitos
-  check_sql: '"VfpQtdDigitalFinanceiro" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: VfpRecenciaCompraUso
   lineage: RFM
-  data_type: INTEGER
+  data_type: UTINYINT
   not_null: false
   description: Meses desde a última compra; inteiro
-  check_sql: '"VfpRecenciaCompraUso" >= 0'
   rule:
     type: gte
     value: 0.0
 - column: Vh4PossuiPortabilidadeSalarioSaida
   lineage: PORTABILIDADE_SALARIO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: valor líquido de saída positivo'
-  check_sql: '"Vh4PossuiPortabilidadeSalarioSaida" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Vh4TipoPortabilidadeSalario_E
   lineage: PORTABILIDADE_SALARIO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: somente entrada'
-  check_sql: '"Vh4TipoPortabilidadeSalario_E" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Vh4TipoPortabilidadeSalario_ES
   lineage: PORTABILIDADE_SALARIO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: entrada e saída positivas'
-  check_sql: '"Vh4TipoPortabilidadeSalario_ES" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Vh4TipoPortabilidadeSalario_S
   lineage: PORTABILIDADE_SALARIO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: somente saída'
-  check_sql: '"Vh4TipoPortabilidadeSalario_S" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Vh4ValorLiquidoPortabilidadeSalarioSaida
   lineage: PORTABILIDADE_SALARIO
   data_type: DECIMAL(16,2)
@@ -1019,48 +931,24 @@
     value: 0.0
 - column: Vh5PossuiPortabilidadeCreditoSaida
   lineage: PORTABILIDADE_CREDITO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: valor líquido de saída positivo'
-  check_sql: '"Vh5PossuiPortabilidadeCreditoSaida" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Vh5TipoPortabilidadeCredito_E
   lineage: PORTABILIDADE_CREDITO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: somente entrada (entrada positiva e saída zero)'
-  check_sql: '"Vh5TipoPortabilidadeCredito_E" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Vh5TipoPortabilidadeCredito_ES
   lineage: PORTABILIDADE_CREDITO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: entrada e saída iguais a zero'
-  check_sql: '"Vh5TipoPortabilidadeCredito_ES" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Vh5TipoPortabilidadeCredito_S
   lineage: PORTABILIDADE_CREDITO
-  data_type: INTEGER
+  data_type: BOOLEAN
   not_null: false
   description: 'Lógico: somente saída (entrada zero e saída positiva)'
-  check_sql: '"Vh5TipoPortabilidadeCredito_S" IN (0, 1)'
-  rule:
-    type: in_set
-    set:
-    - 0
-    - 1
 - column: Vh5ValorLiquidoPortabilidadeCreditoSaida
   lineage: PORTABILIDADE_CREDITO
   data_type: DECIMAL(16,2)

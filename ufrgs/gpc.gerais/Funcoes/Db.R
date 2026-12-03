@@ -1,125 +1,115 @@
-#' @title Conexao e Abstracao Analitica de Tabelas com Injecao Dinamica de Diretivas Oracle
+#' @title Referenciar Tabela do Oracle com Hints do Otimizador
 #'
-#' @usage Db(
+#' @usage
+#' Db(
 #'   tabela,
 #'   useDataMax = FALSE,
-#'   percAmostra = 100,
-#'   exibir = "hints",
-#'   hintRESULT_CACHE = TRUE,
-#'   hintPARALLEL = FALSE,
+#'   percAmostra = 100L,
+#'   exibirTabela = TRUE,
+#'   exibirHints = TRUE,
+#'   hintsON = FALSE,
+#'   hintPARALLEL = 2L,
+#'   hintUSE_HASH = NA,
+#'   hintCACHE = NA,
 #'   hintFULL = FALSE,
+#'   hintRESULT_CACHE = NA,
+#'   hintMONITOR = NA,
+#'   hintDYNAMIC_SAMPLING = NA,
+#'   hintGATHER_PLAN_STATISTICS = NA,
 #'   hintNO_INDEX = FALSE,
-#'   hintMONITOR = FALSE,
-#'   hintDYNAMIC_SAMPLING = TRUE,
 #'   hintINDEX_FFS = FALSE,
-#'   hintGATHER_PLAN_STATISTICS = FALSE,
-#'   hintUSE_HASH = FALSE,
 #'   hintPQ_DISTRIBUTE = FALSE,
-#'   hintLEADING = FALSE
+#'   hintLEADING = FALSE,
+#'   hintsAdditional = FALSE
 #' )
 #'
-#' @description Abstrai a construcao de cursores virtuais remotos do pacote \pkg{dbplyr}
-#' conectados ao Oracle Database 19c. A funcao identifica metadados por padrao de prefixos,
-#' orquestra resiliencia de conexoes e viabiliza arquiteturas analiticas ao compilar
-#' instrucoes fisicas de otimizacao (\emph{hints}) diretamente no motor da arvore de
-#' execucao (Cost-Based Optimizer - CBO) via injecao de \emph{inline views}.
+#' @description
+#' Cria uma referência preguiçosa (`tbl` do \pkg{dbplyr}) para uma tabela do Oracle
+#' Database 19c. O nome pode ser informado como prefixo, nome lógico ou nome físico
+#' cadastrado em `metadadosDatabase$NomesTabelas`. Quando `hintsON = TRUE`, a tabela
+#' é encapsulada em uma subconsulta com o bloco de hints do otimizador (CBO).
 #'
-#' @param tabela Caractere. Nome fisico do segmento no banco de dados ou a string
-#' correspondente ao prefixo referencial cadastrado nos metadados da aplicacao.
-#' 
-#' @param useDataMax Logico. Filtra os recortes analiticos garantindo que os limites
-#' estatisticos recaiam estritamente sobre a particao de cronologia mais recente.
-#' 
-#' @param percAmostra Numerico. Traciona a parcela volumetrica percentual destinada para
-#' operacoes sistematicas de amostragem de dados, variando de 1 a 100.
-#' 
-#' @param exibir Controla a geracao de logs em terminal, permitindo a
-#' impressao visível do esquema e identificador qualificado do segmento lido.
-#' 
-#' @param hintsON Logico. Ativa o uso de hints. 
-#' 
-#' @param hintPARALLEL Logico ou Inteiro. Aloca multiplos processos escravos (Query Slaves)
-#' para leitura concorrente de particoes ou varredura de tabelas. Quando configurado como
-#' TRUE, delega ao Auto DOP (Automatic Degree of Parallelism) a definicao de threads. Se um
-#' inteiro for fornecido, fixa o grau de paralelismo. Acelera drasticamente a extracao de
-#' dados massivos contornando o gargalo monothread, mas pode saturar o barramento de I/O e
-#' exaurir os processos paralelos globais da instancia se configurado sem criterio.
-#' 
-#' @param hintFULL Logico. Instrui o Otimizador Baseado em Custos a ignorar a seletividade
-#' de indices e realizar varredura sequencial direta (Direct Path Read) em todos os blocos
-#' fisicos formatados da tabela. Reduz o trafego logico em buffer cache (SGA) e o I/O
-#' randomico de disco durante leituras analiticas massivas. Apresenta severa degradacao de
-#' tempo de resposta se aplicado em consultas onde a volumetria extraida for infima.
-#' 
-#' @param hintNO_INDEX Caractere. Recebe um vetor de identificadores de indices para
-#' ofuscamento fisico. Inibe agressivamente o motor de utilizar caminhos B-Tree, forcando a
-#' varredura completa ou a selecao rotas secundarias. Ferramenta de alta precisao para 
-#' quebrar falhas estruturais em tabelas fato, onde a tracao de um indice atrai o plano
-#' para lacos infinitos (Nested Loops). Anula completamente a eficiencia de estatisticas
-#' fisicas caso seja aplicado acidentalmente sobre chaves primarias de altissima cardinalidade.
-#' 
-#' @param hintINDEX_FFS Caractere. Determina o acesso por Fast Full Scan a um ou mais
-#' indices alocados em vetor. O banco executa a leitura multibloco isolada das folhas de 
-#' indice (Index Leaf Blocks) suprimindo inteiramente o custo mecanico de visitar a tabela 
-#' base por ponteiros de bloco. Garante maxima eficiencia de CPU ao mitigar compressoes 
-#' de nivel de linha, sendo porem estritamente restrito e ignorado pelo banco caso as 
-#' colunas selecionadas escapem da estrutura original de formacao do proprio indice invocado.
-#' 
-#' @param hintGATHER_PLAN_STATISTICS Logico. Ativa o rastreamento em tempo real do plano 
-#' de execucao pelo kernel do banco, mensurando o volume cirurgico de linhas processadas,
-#' transbordo temporario (TEMP) e pressao de RAM (PGA). Essencial para viabilizar auditorias 
-#' profundas via pacote DBMS_XPLAN. Adiciona latencia obrigatoria ao acoplar observabilidade 
-#' ao tempo de maquina original, sendo contraindicado em operacoes normais de producao.
-#' 
-#' @param hintRESULT_CACHE Logico. Quando FALSE, bloqueia a retencao e o consumo artificial 
-#' de blocos resultantes armazenados na Result Cache da Shared Pool. Forca a engine a recalcular 
-#' fisicamente os joins a cada ciclo, protegendo a arquitetura contra obsolescencia material.
-#' Evita estourar fragmentos de cache no Oracle SGA diante de extracoes sem repetibilidade.
-#' 
-#' @param hintMONITOR Lógico. Quando FALSE suprime a telemetria interna e o monitoramento de
-#' execução em tempo real (Real-Time SQL Monitoring) do banco de dados Oracle. Impede
-#' a gravação de métricas operacionais e da árvore de acesso na visão V$SQL_MONITOR.
-#' A desativação mitiga o consumo adicional de recursos de processamento (CPU e I/O)
-#' gerado pelo rastreamento sistêmico de paralelismo. É estritamente recomendado para
-#' estabilizar o desempenho relacional durante extrações analíticas massivas.
-#' 
-#' @param hintDYNAMIC_SAMPLING Lógico. Aciona o recurso de amostragem dinâmica
-#' automática na fase de compilação (Hard Parse). Autoriza o Otimizador Baseado em
-#' Custos (CBO) a suspender o uso exclusivo de métricas estáticas do dicionário e
-#' realizar varreduras recursivas diretamente nos blocos físicos em disco ou na RAM.
-#' Forja a árvore de execução amparado na volumetria exata dos dados no milissegundo
-#' da extração. Previne falhas catastróficas de roteamento em cruzamentos massivos,
-#' impondo apenas latência computacional inicial ínfima antes do processamento.
-#' 
-#' @param hintUSE_HASH Caractere ou logical. Vetor de alias de tabelas que instrui a execucao por meio 
-#' de tabela Hash alocada em memoria (Parallel Hash Join) em detrimento de metodos como
-#' Nested Loops ou Sort Merge. O motor constroi um mapa Hash (Build Table) com o menor 
-#' conjunto e investiga correspondencias cruzando a segunda estrutura (Probe Table). Otimiza
-#' drasticamente juncoes em massa sobre modelos de volumetrias assimetricas, contudo exige
-#' dimensionamento rigoroso da memoria de sessao, pois limitacoes de area PGA induzem o
-#' transbordo das operacoes de roteamento para o espaco temporario, exaurindo a tablespace.
-#' 
-#' @param hintPQ_DISTRIBUTE Caractere. Recebe instrucoes pre-formatadas sobre o metodo de
-#' distribuicao de processos inter-nos durante juncoes (exemplo: "TABELA NONE BROADCAST").
-#' Governa intrinsecamente o trafego de rede no cluster (IPC), forcando o espelhamento de
-#' dimensoes pequenas para todos os computadores (Broadcast) ou o particionamento matricial
-#' distribuido (Hash). Trata-se do recurso vital para liquidar a geracao de logs paralelos 
-#' em Temp Space, embora sua sintaxe mal calibrada e desproporcional paralise o cluster RAC.
-#' 
-#' @param hintLEADING Caractere. Vetor estruturado de identificadores de tabelas que dita
-#' de forma deterministica a ordem sequencial de juncao (Join Order) assumida pela instancia.
-#' A arvore de roteamento logico passa a respeitar rigorosamente a cadencia horizontal
-#' estipulada do vetor. Anula distorcoes comportamentais de acesso geradas por tabelas com
-#' Stale Stats ou fragmentacao critica de blocos. Em contrapartida, subjulga a autonomia
-#' telemetrica do banco em eleger rotas algoritmicas superiores ao longo da evolucao do tempo.
+#' @details
+#' A resolução do nome segue a ordem: prefixo (`Prefixo`), nome lógico (`Tabela`) e
+#' nome físico (`Nome`). Um nome não cadastrado é usado como recebido, com prefixo
+#' exibido como `???`. Com `percAmostra` diferente de 100, a origem passa a ser a
+#' tabela de amostra `AMOSTRA_<percAmostra>_<tabela>`.
 #'
-#' @return Objeto estrutural de interatividade abstrata classificado como \code{tbl_Oracle}.
+#' Os hints só são gerados com `hintsON = TRUE`. Para os hints binários, `TRUE` gera a
+#' forma positiva, `FALSE` a forma negativa (`NO_...`) e `NA` não gera hint:
+#'
+#' | Argumento                    | `TRUE`                 | `FALSE`                   |
+#' |------------------------------|------------------------|---------------------------|
+#' | `hintGATHER_PLAN_STATISTICS` | GATHER_PLAN_STATISTICS | NO_GATHER_PLAN_STATISTICS |
+#' | `hintRESULT_CACHE`           | RESULT_CACHE           | NO_RESULT_CACHE           |
+#' | `hintMONITOR`                | MONITOR                | NO_MONITOR                |
+#' | `hintCACHE`                  | CACHE                  | NO_CACHE                  |
+#' | `hintDYNAMIC_SAMPLING`       | DYNAMIC_SAMPLING(11)   | DYNAMIC_SAMPLING(0)       |
+#' | `hintPARALLEL`               | PARALLEL(tabela)       | NO_PARALLEL               |
+#' | `hintFULL`                   | FULL(tabela)           | nenhum                    |
+#'
+#' Os argumentos que recebem vetores de caracteres geram um hint por elemento
+#' (`NO_INDEX`, `INDEX_FFS`, `PQ_DISTRIBUTE`) ou um único hint com todos os elementos
+#' (`USE_HASH`, `LEADING`). `hintsAdditional` acrescenta hints literais ao bloco.
+#'
+#' Se a criação da referência falhar, a conexão global `conexaoDB` é descartada e a
+#' operação é repetida com uma nova conexão (\code{\link{ConexaoDB}}).
+#'
+#' @section Fluxo Lógico:
+#' 1. Resolve o nome físico e o prefixo da tabela.
+#' 1. Monta o vetor de hints conforme os argumentos.
+#' 1. Cria a referência `tbl`, com uma nova tentativa em caso de falha de conexão.
+#' 1. Exibe o nome e os hints no console e registra a consulta no log, se ativo.
+#'
+#' @section Funções Chamadas:
+#' \code{\link{ConexaoDB}}, \code{\link{Log}}.
+#'
+#' @param tabela Caractere. Prefixo, nome lógico ou nome físico da tabela.
+#' @param useDataMax Lógico. Reservado; o valor não é utilizado pela implementação atual.
+#' @param percAmostra Inteiro entre 1 e 100. Percentual da tabela de amostra a ser
+#'   referenciada; com 100, usa a tabela completa.
+#' @param exibirTabela Lógico. Exibe no console o nome da tabela e o prefixo.
+#' @param exibirHints Lógico. Exibe no console o bloco de hints, quando houver.
+#' @param hintsON Lógico. Ativa a geração de hints.
+#' @param hintPARALLEL Lógico ou inteiro. `TRUE` delega o grau ao Auto DOP; um inteiro
+#'   fixa o grau de paralelismo; `FALSE` gera `NO_PARALLEL`.
+#' @param hintUSE_HASH Caractere ou lógico. Vetor de tabelas para `USE_HASH`; com
+#'   `TRUE`, desativa nested loops, sort merge join e planos adaptativos via `OPT_PARAM`.
+#' @param hintCACHE Lógico ou `NA`. Mantém ou não os blocos lidos no buffer cache.
+#' @param hintFULL Lógico. Força a leitura completa da tabela (full table scan).
+#' @param hintRESULT_CACHE Lógico ou `NA`. Usa ou não o result cache.
+#' @param hintMONITOR Lógico ou `NA`. Ativa ou não o Real-Time SQL Monitoring.
+#' @param hintDYNAMIC_SAMPLING Lógico, inteiro ou `NA`. Nível de amostragem dinâmica;
+#'   `TRUE` equivale a 11 (automático) e `FALSE` a 0.
+#' @param hintGATHER_PLAN_STATISTICS Lógico ou `NA`. Coleta estatísticas de execução do
+#'   plano, consultáveis com `DBMS_XPLAN.DISPLAY_CURSOR`.
+#' @param hintNO_INDEX Caractere. Índices que o otimizador não deve usar.
+#' @param hintINDEX_FFS Caractere. Índices a serem lidos por fast full scan.
+#' @param hintPQ_DISTRIBUTE Caractere. Especificações completas de `PQ_DISTRIBUTE`
+#'   (ex.: `"TABELA NONE BROADCAST"`).
+#' @param hintLEADING Caractere. Ordem de junção das tabelas.
+#' @param hintsAdditional Caractere. Hints literais adicionais.
+#'
+#' @returns Objeto `tbl_Oracle` (\pkg{dbplyr}) com a referência preguiçosa à tabela.
+#'
+#' @seealso \code{\link{ConexaoDB}}, \code{\link[dplyr]{tbl}}
 #'
 #' @references
+#' Oracle Database SQL Language Reference 19c: Comments and Hints.
 #' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Comments.html}
-#' 
+#'
+#' Oracle Database SQL Tuning Guide 19c: Influencing the Optimizer.
 #' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/tgsql/influencing-the-optimizer.html}
 #'
+#' @examples
+#' \dontrun{
+#' clientes <- Db("CLIENTE", hintsON = TRUE, hintPARALLEL = 8L, hintFULL = TRUE)
+#' }
+#'
+#' @importFrom cli make_style style_italic style_underline
+#' @importFrom dplyr filter pull sql tbl
+#' @importFrom glue glue
+#' @importFrom stringr str_remove
 #' @export
 Db <- function(
     tabela,
@@ -178,39 +168,39 @@ Db <- function(
     prefixo <- "???"
   }   
   
-  # Configura nomenclatura do objeto fisico focado na parcela de amostragem volumetrica
+  # Usa a tabela de amostra (AMOSTRA_<perc>_<tabela>) quando o percentual e menor que 100
   if(percAmostra != 100){
     tabela <- glue::glue("AMOSTRA_{percAmostra}_{tabela}")
   }
   
-  # Inicializa lista primaria alocando memoria para formatacao de injecao do CBO
+  # Inicializa a lista de hints do otimizador (CBO)
   listaHints <- character(0L)
   
   # Se utiliza hints
   if(hintsON){
     
-    # Injeta a diretiva de monitoria de execucao voltada a diagnosticos com DBMS_XPLAN
+    # Coleta estatisticas de execucao do plano, consultaveis com DBMS_XPLAN
     if(isTRUE(hintGATHER_PLAN_STATISTICS)){
       listaHints <- c(listaHints, "GATHER_PLAN_STATISTICS")
     } else if(isFALSE(hintGATHER_PLAN_STATISTICS)){
       listaHints <- c(listaHints, "NO_GATHER_PLAN_STATISTICS")      
     } 
      
-    # Ativa a busca por blocos pre-formatados de memoria
+    # Reutiliza (ou nao) o resultado da consulta armazenado no result cache
     if(isTRUE(hintRESULT_CACHE)){
       listaHints <- c(listaHints, "RESULT_CACHE")
     } else if(isFALSE(hintRESULT_CACHE)){
       listaHints <- c(listaHints, "NO_RESULT_CACHE")
     }
     
-    # Ativa a gravacao de monitoramento e geracao de estatisticas de uso para ganho de desempenho
+    # Ativa (ou desativa) o SQL Monitor para a consulta
     if(isTRUE(hintMONITOR)){
       listaHints <- c(listaHints, "MONITOR")
     } else if(isFALSE(hintMONITOR)){
       listaHints <- c(listaHints, "NO_MONITOR")
     }
     
-    # Aciona o recurso de amostragem dinamica automatica na fase de compilacao (Hard Parse)
+    # Define o nivel de amostragem dinamica na compilacao (11 = automatico, 0 = desativado)
     if(isTRUE(hintDYNAMIC_SAMPLING)){
       listaHints <- c(listaHints, "DYNAMIC_SAMPLING(11)")
     } else if(isFALSE(hintDYNAMIC_SAMPLING)){
@@ -219,7 +209,7 @@ Db <- function(
       listaHints <- c(listaHints, glue::glue("DYNAMIC_SAMPLING({hintDYNAMIC_SAMPLING})"))
     } 
     
-    # Avalia ativacao multi-thread para alocacao passiva (AUTO) ou restritiva numerica
+    # Define o paralelismo: grau automatico (TRUE), grau fixo (numero) ou NO_PARALLEL (FALSE)
     if(!isFALSE(hintPARALLEL)){
       if(isTRUE(hintPARALLEL)){
         listaHints <- c(listaHints, glue::glue("PARALLEL({tabela})"))
@@ -230,33 +220,30 @@ Db <- function(
       listaHints <- c(listaHints, "NO_PARALLEL")
     }
     
-    # Estabelece varredura direta via Full Table Scan inutilizando blocos B-Tree nativos
+    # Forca a leitura completa da tabela (full table scan)
     if(isTRUE(hintFULL)){
       listaHints <- c(listaHints, glue::glue("FULL({tabela})"))
     }
     
-    # Aplica vetorizacao de mascaramento em chaves propensas a loop mecanico aleatorio
+    # Impede o uso dos indices informados (um hint NO_INDEX por indice)
     if(!isFALSE(hintNO_INDEX) && is.character(hintNO_INDEX)){
-      for(indiceAtual in hintNO_INDEX){
-        listaHints <- c(listaHints, glue::glue("NO_INDEX({tabela} {indiceAtual})"))
-      }
+      listaHints <- c(listaHints, glue::glue("NO_INDEX({tabela} {hintNO_INDEX})"))
     }
     
-    # Forca o escaneamento exclusivo sobre arborescencia colunar do bloco de indicacao
+    # Mantem (CACHE) ou nao (NO_CACHE) os blocos lidos no buffer cache
     if(isTRUE(hintCACHE)){
       listaHints <- c(listaHints, "CACHE")
     } else if(isFALSE(hintCACHE)){
       listaHints <- c(listaHints, "NO_CACHE")
     }
     
-    # Forca o escaneamento exclusivo sobre arborescencia colunar do bloco de indicacao
+    # Forca a varredura rapida completa (fast full scan) dos indices informados
     if(!isFALSE(hintINDEX_FFS) && is.character(hintINDEX_FFS)){
-      for(indiceFfsAtual in hintINDEX_FFS){
-        listaHints <- c(listaHints, glue::glue("INDEX_FFS({tabela} {indiceFfsAtual})"))
-      }
+      listaHints <- c(listaHints, glue::glue("INDEX_FFS({tabela} {hintINDEX_FFS})"))
     }
     
-    # Traciona as tabelas alvo vinculadas no vetor para operacao fisica de paralelismo hash
+    # Solicita hash join para as tabelas informadas; com TRUE, desativa nested loops,
+    # sort merge join e planos adaptativos por meio de OPT_PARAM
     if(!isFALSE(hintUSE_HASH)){
       if(is.character(hintUSE_HASH)){
         listaHints <- c(listaHints, glue::glue("USE_HASH({paste0(hintUSE_HASH, collapse = ",")})"))
@@ -267,14 +254,12 @@ Db <- function(
       }
     }
     
-    # Submete iteracao de rotas logicas para interconectividade de arquitetura de cluster
+    # Define a distribuicao das linhas entre os processos paralelos (um hint por valor)
     if(!isFALSE(hintPQ_DISTRIBUTE) && is.character(hintPQ_DISTRIBUTE)){
-      for(distribuicaoAtual in hintPQ_DISTRIBUTE){
-        listaHints <- c(listaHints, glue::glue("PQ_DISTRIBUTE({distribuicaoAtual})"))
-      }
+      listaHints <- c(listaHints, glue::glue("PQ_DISTRIBUTE({hintPQ_DISTRIBUTE})"))
     }
     
-    # Anula metodos telemetricos do banco de dados e determina forca direcional de joins
+    # Define a ordem de juncao das tabelas (LEADING)
     if(!isFALSE(hintLEADING) && is.character(hintLEADING)){
       tabelasLeading <- paste(hintLEADING, collapse = " ")
       listaHints <- c(listaHints, glue::glue("LEADING({tabelasLeading})"))
@@ -286,7 +271,7 @@ Db <- function(
     listaHints <- c(listaHints, hintsAdditional)
   }
   
-  # Executa aglutinacao e validacao das diretivas alocando sub-view para motor dbplyr
+  # Encapsula a tabela em subconsulta com o bloco de hints, quando houver hints
   if(length(listaHints) > 0){
     blocoHints <- paste(listaHints, collapse = " ")
     comandoOrigem <- dplyr::sql(as.character(glue::glue("(SELECT /*+ {blocoHints} */ * FROM {tabela})")))
@@ -295,13 +280,13 @@ Db <- function(
     comandoOrigem <- tabela
   }
   
-  # Compila estrutura do pipe abstrato e lanca cursor de captura remota contra Oracle 
+  # Cria a referencia preguicosa (dbplyr) para a origem no Oracle
   conexaoTabela <- try(
     expr = tbl(ConexaoDB(), comandoOrigem),
     silent = TRUE
   )
   
-  # Redireciona instabilidade da conexao primario via descarregamento de global env
+  # Em falha, descarta a conexao global e tenta novamente com uma nova conexao
   if(inherits(conexaoTabela, "try-error")){
     suppressWarnings(rm(conexaoDB, envir = .GlobalEnv))
     conexaoTabela <- dplyr::tbl(ConexaoDB(), comandoOrigem)
@@ -323,7 +308,7 @@ Db <- function(
     }
   }
   
-  # Trilha logs pre-configurados voltados para auditoria de acessos aos segmentos
+  # Registra no log a tabela consultada, quando o log estiver ativo
   if(parSys$DbLog){
     Log("Tabela consultada: ", tabela)
   }

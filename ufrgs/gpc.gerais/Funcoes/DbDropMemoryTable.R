@@ -1,10 +1,39 @@
-#' Deletar tabela Oracle INMEMORY
+#' @title Excluir uma Tabela INMEMORY do Oracle
 #'
-#' @param nomeTabela Nome da tabela INMEMORY para delecao
+#' @usage
+#' DbDropMemoryTable(nomeTabela)
 #'
-#' @export
+#' @description
+#' Exclui com `DROP TABLE ... PURGE` uma tabela do esquema do usuário que esteja
+#' habilitada para o Oracle Database In-Memory.
+#'
+#' @details
+#' A tabela só é excluída quando consta em `USER_TABLES` com `INMEMORY = 'ENABLED'`
+#' ou em `USER_PART_TABLES` com `DEF_INMEMORY = 'ENABLED'`, fora da lixeira (`BIN$`).
+#' Essa restrição impede a exclusão acidental de tabelas comuns. O `PURGE` remove a
+#' tabela sem passar pela lixeira. Falhas do banco (ex.: tabela bloqueada) geram aviso
+#' no console, sem interromper a execução.
+#'
+#' @param nomeTabela Caractere com o nome da tabela; é convertido para maiúsculas.
+#'
+#' @returns Lógico, invisível: `TRUE` quando a tabela foi excluída; `FALSE` quando não
+#'   existe, não está habilitada INMEMORY ou a exclusão falhou.
+#'
+#' @seealso \code{\link{DbCleanTablesMemory}}, \code{\link{DbCreateTableMemoryFromQuery}}
+#'
+#' @references
+#' Oracle Database In-Memory Guide 19c.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/}
 #'
 #' @examples
+#' \dontrun{
+#' DbDropMemoryTable("IM_TMP_FEATURES")
+#' }
+#'
+#' @importFrom cli cli_alert_success cli_alert_warning col_black
+#' @importFrom DBI dbExecute dbGetQuery
+#' @importFrom glue glue
+#' @export
 DbDropMemoryTable <- function(nomeTabela) {
   
   # Garante que o nome da tabela esteja em maiusculo para bater com o dicionario do Oracle
@@ -32,10 +61,8 @@ DbDropMemoryTable <- function(nomeTabela) {
     as.logical()
   
   
-  # Se a tabela existe
+  # Encerra sem acao quando a tabela nao existe ou nao esta habilitada INMEMORY
   if(!tabelaExiste){
-
-    # Retorno da tabela
     return(invisible(FALSE))
   }
   
@@ -48,14 +75,16 @@ DbDropMemoryTable <- function(nomeTabela) {
     silent = TRUE
   )
   
-  # Se deletou com sucesso
-  if(!Erro(resultadoDrop)){
-    
-    # Mensagem de tabela inexistente
-    cli::cli_alert_success(cli::col_black("Tabela {nomeTabela} deletada com sucesso!"))
+  # Em caso de falha, emite aviso com a mensagem do banco e retorna FALSE
+  if(Erro(resultadoDrop)){
+    cli::cli_alert_warning("Falha ao deletar a tabela {nomeTabela}: {conditionMessage(attr(resultadoDrop, 'condition'))}")
+    return(invisible(FALSE))
   }
+  
+  # Mensagem de sucesso
+  cli::cli_alert_success(cli::col_black("Tabela {nomeTabela} deletada com sucesso!"))
  
-  # Funcao sem retorno visivel
+  # Retorna sucesso invisivel
   return(invisible(TRUE))
 }
 ####

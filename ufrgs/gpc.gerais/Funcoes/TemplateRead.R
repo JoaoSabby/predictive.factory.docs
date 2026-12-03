@@ -46,6 +46,8 @@
 #'
 #' @seealso `TemplateRender()`, `DbExecuteTemplate()`
 #'
+#' @importFrom glue glue
+#'
 #' @export
 TemplateRead <- function(fileTemplate){
 

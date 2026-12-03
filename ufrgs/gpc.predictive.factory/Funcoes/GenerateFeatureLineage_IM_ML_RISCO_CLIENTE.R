@@ -43,7 +43,8 @@
 #' :::
 #'
 #' A função segue o contrato comum das lineages: monta o nome da tabela de saída
-#' `IM_ML_RISCO_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+#' `IM_ML_RISCO_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+#' esse nome
 #' sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 #' etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 #' que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -135,8 +136,10 @@
 #' @param sufixoTabela Vetor de caracteres; o primeiro elemento, em maiúsculas, compõe o
 #'   nome da tabela de saída, como `"TREINO"` ou `"PREDICAO"`.
 #' @param dataFeatures Data de referência dos preditores, no formato `"AAAA-MM-DD"`.
-#' @param summaryWindow Inteiro com o número de meses da summary window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
-#' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe `bindVariables`, declarada no bloco PL/SQL do CTAS.
+#' @param summaryWindow Inteiro com o número de meses da summary window. Compõe
+#'   `bindVariables`, declarada no bloco PL/SQL do CTAS.
+#' @param landmarkWindow Inteiro com o número de meses da landmark window. Compõe
+#'   `bindVariables`, declarada no bloco PL/SQL do CTAS.
 #' @param dataFeaturesSummary Data inicial da summary window, no formato
 #'   `"AAAA-MM-DD"`.
 #' @param dataFeaturesSnapshot Data final da summary window, no formato `"AAAA-MM-DD"`.

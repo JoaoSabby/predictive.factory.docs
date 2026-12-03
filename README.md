@@ -76,7 +76,7 @@ projeto predictive.factory. O caminho mais simples é:
 Rscript scripts/funcoes.R ufrgs/gpc.predictive.factory
 ```
 
-O script carrega `Funcoes/RenderRoxygenToQuarto.R` do projeto, gera um `.qmd` por função em
+O script carrega `Sources/RenderRoxygenToQuarto.R` do projeto, gera um `.qmd` por função em
 `referencia/funcoes/` e depois:
 
 - monta o índice da Referência de funções na ordem do pipeline, conforme `referencia/ordem-pipeline.csv`;

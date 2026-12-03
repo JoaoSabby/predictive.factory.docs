@@ -13,7 +13,8 @@
 #' `r lifecycle::badge("experimental")`
 #'
 #' Monta, com um informant do pointblank, o dicionário das colunas de
-#' `ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório em
+#' `ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório
+#' em
 #' HTML (artefato `POINTBLANK_INFO`).
 #'
 #' @details
@@ -32,7 +33,8 @@
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(PublishPointblankInformant, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "PublishPointblankInformant_dependencias")`
+#'   show_imports = "packages", lines = FALSE),
+#'   "PublishPointblankInformant_dependencias")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
@@ -72,11 +74,12 @@
 #' )
 #' }
 #'
-#' @importFrom pointblank create_informant info_tabular info_columns info_section
-#'   incorporate export_report
-#' @importFrom dplyr tbl sql
-#' @importFrom yaml read_yaml
+#' @importFrom dplyr sql tbl
 #' @importFrom glue glue
+#' @importFrom pointblank create_informant export_report incorporate info_columns
+#'   info_section info_tabular
+#' @importFrom stats setNames
+#' @importFrom yaml read_yaml
 #'
 #' @export
 PublishPointblankInformant <- function(

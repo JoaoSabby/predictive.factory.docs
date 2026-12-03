@@ -1,11 +1,36 @@
-#' Log de tratamento de excecoes
+#' @title Registrar Mensagem no Log de Exceções do Projeto
 #'
-#' @param mensagem 
+#' @usage
+#' LogExcecao(...)
 #'
-#' @return
-#' @export
+#' @description
+#' Concatena os argumentos e grava a mensagem como nova linha do arquivo
+#' `LogExcecao_AAAAMMDD.log`, na pasta de log do projeto em execução.
+#'
+#' @details
+#' A pasta é formada por `parSys$DirLog` seguido do caminho do diretório de trabalho a
+#' partir do 22º caractere (o trecho que identifica o projeto). A gravação usa
+#' \code{\link[data.table]{fwrite}} com `append = TRUE`.
+#'
+#' @param ... Partes da mensagem, concatenadas sem separador.
+#'
+#' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.
+#'
+#' @seealso \code{\link{Log}}, \code{\link{Msg}}
+#'
+#' @references
+#' Barrett, T. et al. data.table: Extension of data.frame. fwrite.
+#' \url{https://rdatatable.gitlab.io/data.table/reference/fwrite.html}
 #'
 #' @examples
+#' \dontrun{
+#' LogExcecao("Falha ao conectar: ", "ORA-12541")
+#' }
+#'
+#' @importFrom data.table fwrite
+#' @importFrom stringr str_c str_remove_all str_sub
+#' @importFrom tibble as_tibble
+#' @export
 LogExcecao <- function(...){
   
   argumentos <- list(...)

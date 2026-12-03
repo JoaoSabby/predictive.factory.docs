@@ -74,6 +74,10 @@
 #' )
 #' }
 #'
+#' @importFrom collapse allv fmatch ftransformv funique
+#' @importFrom dplyr mutate_if
+#' @importFrom sbyadanear sby_adanear_hpc
+#'
 #' @export
 BalanceClassAdanear <- function(database, balanceClassConfig, nThreads){
   

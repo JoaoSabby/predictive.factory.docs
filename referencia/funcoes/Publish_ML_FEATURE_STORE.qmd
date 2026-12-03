@@ -49,6 +49,15 @@ sem origem recebem `NULL`, com aviso. A tabela `IM_ML_FEATURE_STORE_<SUFIXO>` do
 Oracle é uma tabela In-Memory (`INMEMORY`) do schema, distinta do catálogo `im` do
 DuckDB.
 
+Os tipos do DuckDB são mais restritos que os do Oracle, e a conversão é explícita:
+
+| Tipo em `im.ML_FEATURE_STORE` | Conversão |
+|---|---|
+| `BOOLEAN` | 0 e 1 viram `FALSE` e `TRUE`; outro valor interrompe a carga |
+| `ENUM` de códigos numéricos | o valor passa por inteiro, o que remove zeros à esquerda |
+| `ENUM` de textos | conversão direta; valor fora da lista interrompe a carga |
+| inteiros sem sinal | conversão implícita; valor negativo interrompe a carga |
+
 A leitura usa o catálogo `ora_bulk` (extensão `oraduck`), que transfere o resultado em
 lotes de Arrow, adequado ao volume da feature store.
 
@@ -103,12 +112,12 @@ Publish_ML_FEATURE_STORE(
 
 ## Referências
 
-DuckDB. Arrow Integration.
-<https://duckdb.org/docs/guides/python/sql_on_arrow>
+DuckDB. Enum Data Type.
+<https://duckdb.org/docs/stable/sql/data_types/enum>
 
 Apache Arrow. Columnar Format Specification.
 <https://arrow.apache.org/docs/format/Columnar.html>
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_STORE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

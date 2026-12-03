@@ -27,7 +27,8 @@
 #' `CheckPredictiveModelExists()`, no Oracle Database.
 #'
 #' As versões dos pacotes usados não são gravadas no registro: elas ficam nos metadados de
-#' cada artefato, lidas na execução com `packageVersion()` (`Publish_ML_MODEL_ARTIFACT()`).
+#' cada artefato, lidas na execução com `packageVersion()`
+#' (`Publish_ML_MODEL_ARTIFACT()`).
 #'
 #' @section Fluxo Lógico:
 #' `r flow_embed(flow_view(Publish_ML_MODEL_REGISTRY, prefix = "##", code = FALSE,
@@ -45,7 +46,8 @@
 #' - substitui o registro provisório em `im.ML_MODEL_REGISTRY`.
 #'
 #' @param featureGeneration Inteiro com `ID_ML_FEATURE_GENERATION` da geração de treino.
-#' @param targetModel Nome do target, em maiúsculas (por exemplo, `"OF_INFLOW_AUTHORISED"`).
+#' @param targetModel Nome do target, em maiúsculas (por exemplo,
+#'   `"OF_INFLOW_AUTHORISED"`).
 #' @param dataReferencia Data de referência da execução, informada a `RunPipeline()`.
 #' @param predictionHorizon Inteiro com o horizonte preditivo, em meses.
 #'
@@ -53,7 +55,8 @@
 #'
 #' @family Publicação do Modelo
 #'
-#' @seealso \code{\link{CheckPredictiveModelExists}}, \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{Publish_ML_MODEL_ARTIFACT}},
+#' @seealso \code{\link{CheckPredictiveModelExists}},
+#'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{Publish_ML_MODEL_ARTIFACT}},
 #'   \code{\link{BuildPipelinePublication}}
 #'
 #' @references

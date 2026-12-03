@@ -11,7 +11,8 @@
 #'
 #' @details
 #' Os dois nodes usam `tar_cue(mode = "always")` e, por isso, executam em toda chamada de
-#' `tar_make()`. `tablesInitialized` cria as tabelas da execução em `im` (`CreateMemoryTables()`)
+#' `tar_make()`. `tablesInitialized` cria as tabelas da execução em `im`
+#' (`CreateMemoryTables()`)
 #' e é dependência de `CheckFeatureGenerationExists()`; assim, a cada execução as tabelas
 #' de `im` ausentes são criadas e a verificação da geração de features é refeita.
 #'
@@ -27,7 +28,8 @@
 #' +-----------------+------------------------------------------------------------------+
 #'
 #' A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
-#' `Threads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (tabela de campos
+#' `Threads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (tabela de
+#' campos
 #' e valores da saída de `lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
 #'
 #' @section Funções Chamadas:

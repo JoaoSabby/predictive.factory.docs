@@ -34,7 +34,8 @@
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(LoadPredictiveModelRunConfig, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "LoadPredictiveModelRunConfig_dependencias")`
+#'   show_imports = "packages", lines = FALSE),
+#'   "LoadPredictiveModelRunConfig_dependencias")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface

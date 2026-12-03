@@ -19,7 +19,10 @@ final da execução do pipeline.
 
 ## Detalhes
 
-O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
+O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`. Ele
+depende dos nodes finais da publicação (`publishTarget`, `publishArtifacts` e
+`publishPrediction`), de modo que o horário de término é registrado somente depois que
+todos os resultados da execução foram gravados em `im`.
 
 ## Nodes do Pipeline
 
@@ -27,7 +30,8 @@ O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
 | Node             | Descrição, comando e dependências                             |
 +==================+===============================================================+
 | `pipelineFinish` | Final do pipeline preditivo. Comando: `list(Final, UsedRAM)`. |
-|                  | Depende de: nenhum.                                           |
+|                  | Depende de: `publishTarget`, `publishArtifacts`,              |
+|                  | `publishPrediction`.                                          |
 +------------------+---------------------------------------------------------------+
 
 ## Ciclo de Vida
@@ -75,4 +79,4 @@ The targets R Package User Manual.
 
 ---
 
-*Gerado a partir de `BuildPipelineFinish.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineFinish.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

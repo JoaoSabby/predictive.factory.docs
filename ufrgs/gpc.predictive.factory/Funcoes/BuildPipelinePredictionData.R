@@ -50,7 +50,8 @@
 #'
 #' @family Construção do Pipeline
 #'
-#' @seealso \code{\link{BuildPipelineHistoricalData}}, \code{\link{BuildPipelinePrediction}},
+#' @seealso \code{\link{BuildPipelineHistoricalData}},
+#'   \code{\link{BuildPipelinePrediction}},
 #'   \code{\link{CheckFeatureGenerationExists}}, \code{\link{Publish_ML_FEATURE_STORE}}
 #'
 #' @references

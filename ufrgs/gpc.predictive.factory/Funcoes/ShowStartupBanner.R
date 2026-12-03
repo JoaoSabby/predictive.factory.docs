@@ -39,7 +39,8 @@
 #' - imprime, ao final, a lista de estilos de borda de `cli::list_border_styles()`.
 #'
 #' @param modelRunConfig Lista de configuração do modelo, com a estrutura de
-#'   `LoadPredictiveModelRunConfig()`. São usados `configs$targetModel`, `configs$dataReferencia`,
+#'   `LoadPredictiveModelRunConfig()`. São usados `configs$targetModel`,
+#'   `configs$dataReferencia`,
 #'   `configs$predictionHorizon`, `configs$summaryWindow` e `configs$landmarkWindow`.
 #'
 #' @returns `NULL` invisível. A função é usada apenas pelos efeitos no console.

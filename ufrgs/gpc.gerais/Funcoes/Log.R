@@ -1,11 +1,36 @@
-#' Log de tratamento de excecoes
+#' @title Registrar Mensagem no Log Diário
 #'
-#' @param mensagem 
+#' @usage
+#' Log(...)
 #'
-#' @return
-#' @export
+#' @description
+#' Concatena os argumentos e grava a mensagem, seguida da data e hora, como nova linha
+#' do arquivo `Log_AAAAMMDD.log` na pasta indicada pela variável de ambiente `DirLog`.
+#'
+#' @details
+#' A gravação usa \code{\link[data.table]{fwrite}} com `append = TRUE`, de modo que
+#' cada chamada acrescenta uma linha ao arquivo do dia. O carimbo de tempo tem o
+#' formato `%Y-%m-%d %H:%M:%S:` e é anexado ao fim da mensagem.
+#'
+#' @param ... Partes da mensagem, concatenadas sem separador.
+#'
+#' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.
+#'
+#' @seealso \code{\link{LogExcecao}}, \code{\link{Msg}}
+#'
+#' @references
+#' Barrett, T. et al. data.table: Extension of data.frame. fwrite.
+#' \url{https://rdatatable.gitlab.io/data.table/reference/fwrite.html}
 #'
 #' @examples
+#' \dontrun{
+#' Log("Tabela consultada: ", "CLIENTE")
+#' }
+#'
+#' @importFrom data.table fwrite
+#' @importFrom stringr str_c str_remove_all
+#' @importFrom tibble as_tibble
+#' @export
 Log <- function(...){
   
   argumentos <- list(...)

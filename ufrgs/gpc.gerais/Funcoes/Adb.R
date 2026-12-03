@@ -1,60 +1,37 @@
-#' Conexao com uma amostra de tabela
+#' @title Referenciar Tabela de Amostra do Oracle
 #'
-#' @param tabela Tabela do banco de dados
-#' @param perc Percentual do tamanho da amostra
+#' @usage
+#' Adb(tabela, perc = parSys$AdbPerc)
 #'
-#' @return
-#' @export
+#' @description
+#' Atalho para \code{\link{Db}} que referencia a tabela de amostra
+#' `AMOSTRA_<perc>_<tabela>` em vez da tabela completa.
+#'
+#' @details
+#' Equivale a `Db(tabela = tabela, percAmostra = perc)`. O percentual padrão vem de
+#' `parSys$AdbPerc`. A resolução do nome e a recuperação de falhas de conexão seguem
+#' \code{\link{Db}}.
+#'
+#' @param tabela Caractere. Prefixo, nome lógico ou nome físico da tabela.
+#' @param perc Inteiro entre 1 e 99. Percentual da amostra. Padrão `parSys$AdbPerc`.
+#'
+#' @returns Objeto `tbl_Oracle` (\pkg{dbplyr}) com a referência preguiçosa à amostra.
+#'
+#' @seealso \code{\link{Db}}, \code{\link{DbDataMax}}
+#'
+#' @references
+#' Wickham, H.; Girlich, M.; Ruiz, E. dbplyr: A dplyr Back End for Databases.
+#' \url{https://dbplyr.tidyverse.org/}
 #'
 #' @examples
+#' \dontrun{
+#' amostraClientes <- Adb("CLIENTE", perc = 10L)
+#' }
+#'
+#' @export
 Adb <- function(tabela, perc = parSys$AdbPerc){
-  
-  # # Monta prefixo da amostra
-  # prefixoAmostra <- str_c(
-  #   "GPC_AMOSTRA_",
-  #   perc,
-  #   "_"
-  # )
-  # 
-  # # Padroniza nome da tabela
-  # tabela <- str_c(
-  #   prefixoAmostra,
-  #   "BIG",
-  #   tabela |> 
-  #     toupper() |> 
-  #     str_remove_all("BIG") 
-  # )
-  # 
-  # # Conexao com banco de dados
-  # conexaoTabela <- try(
-  #   expr = {tbl(ConexaoDB(), tabela)},
-  #   silent = TRUE
-  # )
-  # 
-  # # Se houve falha na conexao
-  # if(class(conexaoTabela) == "try-error"){
-  #   rm(conexaoDB, envir = .GlobalEnv)
-  #   conexaoTabela <- tbl(ConexaoDB(), tabela)
-  # }
-  # 
-  # # Se houve erro faz conexao com tabela completa
-  # if(class(conexaoTabela) == "try-error"){
-  #   
-  #   # Ajusta nome da tabela para tabela completa
-  #   tabela <- str_remove_all(tabela, prefixoAmostra)
-  #   
-  #   # Cria conexao com a tabela
-  #   conexaoTabela <- tbl(ConexaoDB(), tabela) 
-  # }
-  # 
-  # # Grava log
-  # if(parSys$DbLog) {
-  #   Log("Tabela consultada: ", tabela)
-  # }
-  
-  # # Retorna conexao da tabela
-  # return(conexaoTabela)
-  
+
+  # Referencia a tabela de amostra por meio de Db
   conexaoTabela <- Db(tabela = tabela, percAmostra = perc)
   
   return(conexaoTabela)

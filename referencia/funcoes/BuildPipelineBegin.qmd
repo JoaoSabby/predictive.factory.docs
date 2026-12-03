@@ -20,7 +20,8 @@ usuário, do processo, do servidor e da sessão R.
 ## Detalhes
 
 Os dois nodes usam `tar_cue(mode = "always")` e, por isso, executam em toda chamada de
-`tar_make()`. `tablesInitialized` cria as tabelas da execução em `im` (`CreateMemoryTables()`)
+`tar_make()`. `tablesInitialized` cria as tabelas da execução em `im`
+(`CreateMemoryTables()`)
 e é dependência de `CheckFeatureGenerationExists()`; assim, a cada execução as tabelas
 de `im` ausentes são criadas e a verificação da geração de features é refeita.
 
@@ -37,8 +38,9 @@ de `im` ausentes são criadas e a verificação da geração de features é refe
 +-----------------+------------------------------------------------------------------+
 
 A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
-`Theads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (saída de
-`lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
+`Threads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (tabela de
+campos
+e valores da saída de `lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
 
 ## Ciclo de Vida
 
@@ -47,9 +49,9 @@ Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (nod
 
 ## Efeitos Colaterais
 
-- escreve no console a etapa de progresso do pipeline e a encerra com
-  `cli_progress_done()`;
-- na execução do target: executa o comando de sistema `lscpu` duas vezes.
+- escreve no console a etapa de progresso do pipeline
+  (`ShowPipelineBuildMessage()`);
+- na execução do target: executa o comando de sistema `lscpu`.
 
 ## Retorno
 
@@ -91,4 +93,4 @@ sessioninfo: R Session Information.
 
 ---
 
-*Gerado a partir de `BuildPipelineBegin.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelineBegin.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

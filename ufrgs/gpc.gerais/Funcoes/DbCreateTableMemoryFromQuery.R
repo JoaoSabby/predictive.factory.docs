@@ -115,8 +115,12 @@
 #' Oracle. Database VLDB and Partitioning Guide 19c: Partition-Wise Operations.
 #' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/vldbg/partition-wise-operations.html}
 #'
-#' @importFrom stringr str_c str_detect
+#' @importFrom cli cli_progress_done cli_progress_step col_black
+#' @importFrom dbplyr sql_render
 #' @importFrom digest digest
+#' @importFrom glue glue
+#' @importFrom stringr str_c str_detect
+#' @importFrom uuid UUIDgenerate
 #'
 #' @export
 DbCreateTableMemoryFromQuery <- function(

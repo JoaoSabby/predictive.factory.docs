@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1406,15 +1400,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>tipo <code>INTEGER</code>, <code>DECIMAL</code>, <code>VARCHAR</code>, <code>DATE</code></td>
-<td><code>col_is_integer()</code>, <code>col_is_numeric()</code>, <code>col_is_character()</code>, <code>col_is_date()</code></td>
+<td>tipo <code>INTEGER</code>, <code>UTINYINT</code>, <code>USMALLINT</code></td>
+<td><code>col_is_integer()</code></td>
+</tr>
+<tr class="even">
+<td>tipo <code>UINTEGER</code>, <code>DECIMAL</code></td>
+<td><code>col_is_numeric()</code></td>
+</tr>
+<tr class="odd">
+<td>tipo <code>BOOLEAN</code></td>
+<td><code>col_is_logical()</code></td>
+</tr>
+<tr class="even">
+<td>tipo <code>ENUM</code></td>
+<td><code>col_is_factor()</code></td>
+</tr>
+<tr class="odd">
+<td>tipo <code>VARCHAR</code>, <code>DATE</code></td>
+<td><code>col_is_character()</code>, <code>col_is_date()</code></td>
 </tr>
 <tr class="even">
 <td><code>NOT NULL</code></td>
 <td><code>col_vals_not_null()</code></td>
 </tr>
 <tr class="odd">
-<td><code>CHECK (x IN (...))</code></td>
+<td>lista do <code>ENUM</code> ou <code>CHECK (x IN (...))</code></td>
 <td><code>col_vals_in_set()</code></td>
 </tr>
 <tr class="even">

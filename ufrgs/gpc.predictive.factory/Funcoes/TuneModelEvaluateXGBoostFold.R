@@ -25,7 +25,8 @@
 #'
 #' @family Hyperparameter Tuning
 #'
-#' @seealso \code{\link{TuneModelEvaluateXGBoostFolds}}, \code{\link{TuneModelEvaluateXGBoost}}
+#' @seealso \code{\link{TuneModelEvaluateXGBoostFolds}},
+#'   \code{\link{TuneModelEvaluateXGBoost}}
 #'
 #' @references
 #' Davis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC

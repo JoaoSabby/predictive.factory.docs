@@ -41,14 +41,19 @@ As regras vêm de `Sources/feature_store_rules.yaml`, gerado do DDL DuckDB de
 
 | No DDL | Passo do agent |
 |---|---|
-| tipo `INTEGER`, `DECIMAL`, `VARCHAR`, `DATE` | `col_is_integer()`, `col_is_numeric()`, `col_is_character()`, `col_is_date()` |
+| tipo `INTEGER`, `UTINYINT`, `USMALLINT` | `col_is_integer()` |
+| tipo `UINTEGER`, `DECIMAL` | `col_is_numeric()` |
+| tipo `BOOLEAN` | `col_is_logical()` |
+| tipo `ENUM` | `col_is_factor()` |
+| tipo `VARCHAR`, `DATE` | `col_is_character()`, `col_is_date()` |
 | `NOT NULL` | `col_vals_not_null()` |
-| `CHECK (x IN (...))` | `col_vals_in_set()` |
+| lista do `ENUM` ou `CHECK (x IN (...))` | `col_vals_in_set()` |
 | `CHECK (x BETWEEN a AND b)` | `col_vals_between()` |
 | `CHECK (x >= v)` ou `CHECK (x > v)` | `col_vals_gte()` ou `col_vals_gt()` |
 | demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
 
-Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a coluna.
+Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a
+coluna.
 Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório mostra
 o resultado da geração de treino e o da geração de predição. Os valores ausentes passam
 nas regras de domínio (`na_pass = TRUE`), como no banco.

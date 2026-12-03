@@ -1,22 +1,38 @@
-#' Wrapper para tipagem de inteiros no banco
+#' @title Converter para Inteiro no Oracle
 #'
-#' @param expressaoAlvo Nome da coluna ou valor (opcional)
-#' @param tamanho Quantidade de digitos permitidos
+#' @usage
+#' DbCastToInteger(expressaoAlvo = NULL, tamanho = NULL)
 #'
-#' @return Metadados em lista (para DbCast) ou instrucao sql (para mutate)
+#' @description
+#' Gera a conversão `CAST(x AS NUMBER(tamanho, 0))` para uma coluna ou expressão, ou os
+#' metadados do tipo para \code{\link{DbCast}}.
+#'
+#' @details
+#' A expressão é capturada sem avaliação (`substitute()`): um nome simples de coluna
+#' recebe aspas duplas. Quando o primeiro argumento é numérico e `tamanho` é omitido,
+#' ele é interpretado como `tamanho` (ex.: `DbCastToInteger(9)`), e a função retorna os
+#' metadados.
+#'
+#' @param expressaoAlvo Nome da coluna, expressão ou `NULL`.
+#' @param tamanho Inteiro com a quantidade de dígitos.
+#'
+#' @returns Objeto `sql` com a conversão ou lista de metadados (ver
+#'   \code{\link{DbCastSQL}}).
+#'
+#' @seealso \code{\link{DbCastSQL}}, \code{\link{DbCast}}
+#'
+#' @references
+#' Oracle Database SQL Language Reference 19c: CAST.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CAST.html}
 #'
 #' @examples
 #' \dontrun{
-#' # Uso em lote no final do pipeline
-#' DbCast(
-#'   Cli = DbCastToInteger(9)
-#' )
-#' 
-#' # Uso inline cravando o tipo durante a criacao
-#' mutate(
-#'   rn = !!DbCastToInteger(Cli, 2)
-#' )
+#' DbCast(consulta, Cli = DbCastToInteger(9))
+#' mutate(consulta, rn = !!DbCastToInteger(Cli, 2))
 #' }
+#'
+#' @importFrom stringr str_c
+#' @export
 DbCastToInteger <- function(expressaoAlvo = NULL, tamanho = NULL){
   
   # Captura a expressao digitada antes do R tentar avaliar e gerar erro

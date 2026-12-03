@@ -1,21 +1,37 @@
-#' Wrapper para tipagem de datas puras
+#' @title Converter para Data no Oracle
 #'
-#' @param expressaoAlvo Nome da coluna ou valor (opcional)
+#' @usage
+#' DbCastToDate(expressaoAlvo = NULL)
 #'
-#' @return Metadados em lista (para DbCast) ou instrucao sql (para mutate)
+#' @description
+#' Gera a conversão `TO_DATE(x, 'YYYY-MM-DD')` para uma coluna ou expressão, ou os
+#' metadados do tipo para \code{\link{DbCast}}.
+#'
+#' @details
+#' A expressão é capturada sem avaliação (`substitute()`): um nome simples de coluna
+#' recebe aspas duplas. Quando `x` já é `DATE`, a conversão depende de o
+#' `NLS_DATE_FORMAT` da sessão ser compatível com `'YYYY-MM-DD'` (ver
+#' \code{\link{DbCastSQL}}).
+#'
+#' @param expressaoAlvo Nome da coluna, expressão ou `NULL`.
+#'
+#' @returns Objeto `sql` com a conversão ou lista de metadados (ver
+#'   \code{\link{DbCastSQL}}).
+#'
+#' @seealso \code{\link{DbCastSQL}}, \code{\link{DbCast}}
+#'
+#' @references
+#' Oracle Database SQL Language Reference 19c: TO_DATE.
+#' \url{https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/TO_DATE.html}
 #'
 #' @examples
 #' \dontrun{
-#' # Uso em lote para padronizar colunas de tempo
-#' DbCast(
-#'   Data = DbCastToDate()
-#' )
-#' 
-#' # Uso inline convertendo funcoes nativas do banco
-#' mutate(
-#'   Data = !!DbCastToDate(Data)
-#' )
+#' DbCast(consulta, DATA_REFERENCIA = DbCastToDate())
+#' mutate(consulta, Data = !!DbCastToDate(Data))
 #' }
+#'
+#' @importFrom stringr str_c
+#' @export
 DbCastToDate <- function(expressaoAlvo = NULL){
   
   # Captura a expressao digitada antes do R tentar avaliar e gerar erro

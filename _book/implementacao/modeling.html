@@ -1248,12 +1248,6 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1414,7 +1408,7 @@ Tabela&nbsp;7.1: Passos da preparação dos dados de modelagem
 </div>
 <section id="missing-values-imputation" class="level3" data-number="7.1.1">
 <h3 data-number="7.1.1" class="anchored" data-anchor-id="missing-values-imputation"><span class="header-section-number">7.1.1</span> Missing values imputation</h3>
-<p><code>BuildImputationSelect()</code> lê os tipos das colunas em <code>duckdb_columns()</code> e monta uma expressão por coluna: <code>COALESCE(x, 0)</code> para inteiros, <code>ROUND(COALESCE(x, 0), 6)</code> para decimais, <code>COALESCE(CAST(x AS INTEGER), 0)</code> para lógicos e <code>COALESCE(x, 'NA')</code> para texto. Na maioria das features, a ausência indica que não houve o evento, e o zero é o valor de domínio correto; em uma feature categórica, a ausência vira a categoria <code>'NA'</code>, que passa pelos mesmos filtros que as demais. A mesma função é usada na predição (<code>PredictModelData()</code>).</p>
+<p><code>BuildImputationSelect()</code> lê os tipos das colunas em <code>duckdb_columns()</code> e monta uma expressão por coluna: <code>COALESCE(x, 0)</code> para inteiros, <code>ROUND(COALESCE(x, 0), 6)</code> para decimais, <code>COALESCE(CAST(x AS INTEGER), 0)</code> para lógicos e <code>COALESCE(CAST(x AS VARCHAR), 'NA')</code> para texto e listas de valores (<code>ENUM</code>), que passam a ser texto. Na maioria das features, a ausência indica que não houve o evento, e o zero é o valor de domínio correto; em uma feature categórica, a ausência vira a categoria <code>'NA'</code>, que passa pelos mesmos filtros que as demais. A mesma função é usada na predição (<code>PredictModelData()</code>).</p>
 </section>
 <section id="sec-split" class="level3" data-number="7.1.2">
 <h3 data-number="7.1.2" class="anchored" data-anchor-id="sec-split"><span class="header-section-number">7.1.2</span> Divisão da amostra</h3>
@@ -1493,8 +1487,8 @@ Tabela&nbsp;7.2: Uso de cada porção
 </ol>
 <p>Os dois primeiros filtros usam <code>UNPIVOT</code> e contagem por valor no DuckDB, sem trazer dados ao R. O resultado é o artefato <code>SELECT_FEATURES_FILTER</code>, com as features numéricas, as categorias mantidas por feature, as colunas removidas por filtro e a projeção SQL que gera a matriz do modelo:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ot">"TotalCreditValue"</span> <span class="kw">AS</span> <span class="ot">"TotalCreditValue"</span>,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">CASE</span> <span class="cf">WHEN</span> <span class="ot">"EstadoCivil"</span> <span class="op">=</span> <span class="st">'CASADO'</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span> <span class="kw">AS</span> <span class="ot">"EstadoCivil_CASADO"</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">CASE</span> <span class="cf">WHEN</span> <span class="ot">"EstadoCivil"</span> <span class="op">=</span> <span class="st">'SOLTEIRO'</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span> <span class="kw">AS</span> <span class="ot">"EstadoCivil_SOLTEIRO"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">CASE</span> <span class="cf">WHEN</span> <span class="ot">"TipoCliente"</span> <span class="op">=</span> <span class="st">'GC'</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span> <span class="kw">AS</span> <span class="ot">"TipoCliente_GC"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">CASE</span> <span class="cf">WHEN</span> <span class="ot">"TipoCliente"</span> <span class="op">=</span> <span class="st">'PL'</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">ELSE</span> <span class="dv">0</span> <span class="cf">END</span> <span class="kw">AS</span> <span class="ot">"TipoCliente_PL"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A mesma projeção é usada no tuning, no ajuste, na avaliação e na predição. Uma categoria nova na predição resulta em zero em todas as indicadoras da feature; uma categoria do treino ausente na predição resulta em uma indicadora constante zero.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1548,13 +1542,26 @@ Nota
   SF --&gt; PA
   MR --&gt; PP["publishPrediction"]
   PR --&gt; PP
+  FM --&gt; FI["featureImportance"]
+  FI --&gt; PA
+  FM --&gt; VM["vetiverModel"]
+  PM --&gt; VM
+  VM --&gt; MC["vetiverModelCard"]
+  FI --&gt; MC
+  MC --&gt; PA
+  FSP --&gt; PB["pointblankAgent e\npointblankInformant"]
+  FST --&gt; PB
+  PB --&gt; PA
+  PT --&gt; FIM["pipelineFinish"]
+  PA --&gt; FIM
+  PP --&gt; FIM
 
   classDef sql fill:#e6f6f3,stroke:#2c7a7b,color:#1d4044
   classDef r fill:#f3ecfb,stroke:#6b46c1,color:#322659
   classDef pub fill:#edf7ed,stroke:#2f855a,color:#1c4532
   class HD,DM,SS,PDA sql
-  class SF,HP,FM,PM,PR r
-  class MR,PT,PA,PP pub
+  class SF,HP,FM,PM,PR,FI r
+  class MR,PT,PA,PP,VM,MC,PB,FIM pub
 </pre>
 </div>
 </div>
@@ -1711,7 +1718,7 @@ Figura&nbsp;7.3: Encadeamento mensal do tuning em um contexto de modelo e reproc
 <section id="sec-avaliacao-predicao" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="sec-avaliacao-predicao"><span class="header-section-number">7.5</span> Avaliação, predição e publicação</h2>
 <p><code>EvaluateModel()</code> aplica o modelo à porção <code>TEST</code> e calcula PR-AUC, ROC-AUC, sensibilidade, especificidade e acurácia, com <code>Sim</code> como classe positiva <span class="citation" data-cites="saito2015 fawcett2006">(<a href="../apendices/referencias.html#ref-fawcett2006" role="doc-biblioref">Fawcett, 2006</a>; <a href="../apendices/referencias.html#ref-saito2015" role="doc-biblioref">Saito; Rehmsmeier, 2015</a>)</span>. Na predição, <code>PredictModelData()</code> aplica à feature store de predição a mesma imputação e a mesma projeção do treino e grava a matriz em <code>im.PREDICTION_DATA</code>; <code>PredictModel()</code> confere o número de colunas com o artefato e calcula a probabilidade de cada cliente.</p>
-<p><code>Publish_ML_MODEL_PREDICTION()</code> grava a probabilidade, a classe e a faixa de risco em <code>PREDICTION_DETAILS</code>: verde abaixo do limiar, amarela entre o limiar e a mediana das probabilidades acima dele, e vermelha acima da mediana (<a href="../fundamentos/teoria-metodos.html#sec-faixas-risco" class="quarto-xref"><span>Seção 3.12</span></a>).</p>
+<p><code>Publish_ML_MODEL_PREDICTION()</code> grava a probabilidade, a classe e a faixa de risco em <code>PREDICTION_DETAILS</code>: verde abaixo do limiar, amarela entre o limiar e a mediana das probabilidades acima dele, e vermelha a partir da mediana (<a href="../fundamentos/teoria-metodos.html#sec-faixas-risco" class="quarto-xref"><span>Seção 3.12</span></a>).</p>
 <p><code>EvaluateModelFeatureImportanceXGBoost()</code> calcula a importância de cada feature do modelo final pelas três medidas do XGBoost: gain, cover e frequency <span class="citation" data-cites="chen2016">(<a href="../apendices/referencias.html#ref-chen2016" role="doc-biblioref">Chen; Guestrin, 2016</a>)</span>.</p>
 </section>
 <section id="sec-model-card" class="level2" data-number="7.6">

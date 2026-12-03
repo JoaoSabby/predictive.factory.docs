@@ -32,7 +32,8 @@ chamada por `RunPipeline()` depois de `DeployDuckdb()`, com a mesma origem (`im`
 tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador
 presente em `im` (geração de features ou modelo), a existência é verificada no Oracle
 pelo catálogo `ora`, com o identificador como bind variable, e a cópia
-(`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT ... FROM im.<TABELA>`) ocorre apenas
+(`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT <projeção> FROM im.<TABELA>`) ocorre
+apenas
 quando o Oracle ainda não tem linhas daquele identificador:
 
 | Tabela | Identificador verificado |
@@ -43,6 +44,10 @@ quando o Oracle ainda não tem linhas daquele identificador:
 A verificação por identificador, com o filtro levado ao Oracle, evita varrer as
 tabelas grandes e torna a cópia idempotente: a retomada após uma falha copia apenas
 o que faltou.
+
+Os tipos refinados do DuckDB, que o Oracle não tem, são convertidos na projeção da
+cópia: `BOOLEAN` vira 0 ou 1, `ENUM` de códigos numéricos vira inteiro e `ENUM` de
+textos vira `VARCHAR`. Os inteiros sem sinal são convertidos implicitamente.
 
 Na execução normal, a origem é `im` e os identificadores são todos os presentes em
 `im`. Quando um deploy foi interrompido e `im` já não guarda a execução (banco em
@@ -101,4 +106,4 @@ INSERT).
 
 ---
 
-*Gerado a partir de `DeployOracle.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DeployOracle.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

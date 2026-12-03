@@ -7,7 +7,8 @@
 #' `r lifecycle::badge("experimental")`
 #'
 #' Mantém no Oracle Database a tabela `OF_HIST_PRIMEIRO_CONSENT_OUTFLOW`, com a data do
-#' primeiro consentimento autorizado de Open Finance de saída (consentimentos transmitidos pelo Banrisul) de cada cliente. É a
+#' primeiro consentimento autorizado de Open Finance de saída (consentimentos transmitidos
+#' pelo Banrisul) de cada cliente. É a
 #' fonte do evento usada por `Generate_TARGET()` da learning task.
 #'
 #' @details

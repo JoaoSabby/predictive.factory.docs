@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1349,7 +1343,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
-<p>O node usa <code>tar_cue(mode = "always")</code> e executa em toda chamada de <code>tar_make()</code>.</p>
+<p>O node usa <code>tar_cue(mode = "always")</code> e executa em toda chamada de <code>tar_make()</code>. Ele depende dos nodes finais da publicação (<code>publishTarget</code>, <code>publishArtifacts</code> e <code>publishPrediction</code>), de modo que o horário de término é registrado somente depois que todos os resultados da execução foram gravados em <code>im</code>.</p>
 </section>
 <section id="nodes-do-pipeline" class="level2">
 <h2 class="anchored" data-anchor-id="nodes-do-pipeline">Nodes do Pipeline</h2>
@@ -1367,7 +1361,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>pipelineFinish</code></td>
-<td>Final do pipeline preditivo. Comando: <code>list(Final, UsedRAM)</code>. Depende de: nenhum.</td>
+<td>Final do pipeline preditivo. Comando: <code>list(Final, UsedRAM)</code>. Depende de: <code>publishTarget</code>, <code>publishArtifacts</code>, <code>publishPrediction</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1416,7 +1410,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
 <p>The targets R Package User Manual. <a href="https://books.ropensci.org/targets/" class="uri">https://books.ropensci.org/targets/</a></p>
 <hr>
-<p><em>Gerado a partir de <code>BuildPipelineFinish.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>BuildPipelineFinish.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

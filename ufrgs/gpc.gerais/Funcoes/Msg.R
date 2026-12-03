@@ -1,12 +1,32 @@
-#' Mensagem
+#' @title Exibir ou Registrar Mensagem
 #'
-#' @param ... 
-#' @param tipo 
+#' @usage
+#' Msg(..., tipo = "print")
 #'
-#' @return
-#' @export
+#' @description
+#' Concatena os argumentos em uma única mensagem, delimitada por quebras de linha, e
+#' a exibe no console ou a grava no log de exceções.
+#'
+#' @details
+#' Com `tipo = "print"`, a mensagem é exibida com \code{\link[base]{cat}}; com
+#' `tipo = "log"`, é gravada por \code{\link{LogExcecao}}. Outros valores não produzem
+#' efeito.
+#'
+#' @param ... Partes da mensagem, concatenadas sem separador.
+#' @param tipo Caractere: `"print"` (padrão) ou `"log"`.
+#'
+#' @returns `NULL`, invisível. A função é chamada pelo efeito colateral.
+#'
+#' @seealso \code{\link{LogExcecao}}, \code{\link{Log}}
+#'
+#' @references
+#' R Core Team. The R Base Package: cat.
+#' \url{https://stat.ethz.ch/R-manual/R-devel/library/base/html/cat.html}
 #'
 #' @examples
+#' Msg("Processamento concluido em ", 12, " segundos")
+#'
+#' @export
 Msg <- function(..., tipo = "print"){
   
   argumentos <- list(...)

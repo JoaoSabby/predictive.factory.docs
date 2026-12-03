@@ -15,7 +15,8 @@ ReadZipEntryRaw(fileZip)
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Extrai o primeiro arquivo de um `.zip` para a pasta temporária e devolve o seu conteúdo
-como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e não
+como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e
+não
 como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
 
 ## Parâmetros
@@ -76,4 +77,4 @@ XGBoost. Introduction to Model IO.
 
 ---
 
-*Gerado a partir de `ReadZipEntryRaw.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ReadZipEntryRaw.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

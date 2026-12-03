@@ -1,15 +1,40 @@
-#' Dados da tabela
+#' @title Consultar os Metadados de uma Tabela
 #'
-#' @param tabelas 
+#' @usage
+#' Tabela(tabela)
 #'
-#' @return
-#' @export
+#' @description
+#' Retorna o nome físico, os metadados da tabela e o dicionário de campos de uma
+#' tabela cadastrada em `metadadosDatabase`.
+#'
+#' @details
+#' O nome é padronizado como nome lógico em minúsculas com o prefixo `big` (ex.:
+#' `"CONTA"` ou `"bigconta"` resultam em `"bigconta"`). Quando não há correspondência
+#' pelo nome lógico, o argumento é tratado como nome físico, e a busca é refeita a
+#' partir do nome lógico associado; nesse caso, `NomeTabela` contém o nome lógico.
+#'
+#' @param tabela Caractere com o nome lógico ou físico da tabela.
+#'
+#' @returns Lista com:
+#' - `NomeTabela`: nome físico (ou lógico, na busca pelo nome físico);
+#' - `Tabela`: tibble com os metadados da tabela;
+#' - `Campos`: tibble com o dicionário de campos.
+#'
+#' @seealso \code{\link{Db}}
+#'
+#' @references
+#' Nenhuma referência verificável identificada.
 #'
 #' @examples
+#' \dontrun{
+#' Tabela("CONTA")$Campos
+#' }
+#'
+#' @importFrom dplyr arrange filter pull select
+#' @importFrom magrittr %<>%
+#' @importFrom stringr str_c str_remove str_remove_all
+#' @export
 Tabela <- function(tabela){
-  
-  # tabela <- 'TARIFA_CLIENTE'
-  # tabela <- 'veb'
   
   #### Valida parametros ####
   if(missing("tabela")){
@@ -17,6 +42,8 @@ Tabela <- function(tabela){
   }
   
   #### Processamento ####
+
+  # Padroniza o nome logico com o prefixo big
   tabela <- str_c(
     "big",
     tabela |> 
@@ -38,6 +65,7 @@ Tabela <- function(tabela){
       arrange(Tabela)
   ) 
   
+  # Sem correspondencia pelo nome logico: busca pelo nome fisico
   if(identical(dados$NomeTabela, character(0))){
     
     tabela %<>% 
@@ -52,10 +80,10 @@ Tabela <- function(tabela){
     dados <- list(
       NomeTabela = nomeTabela,
       Tabela = metadadosDatabase$Tabelas |> 
-        filter(Tabela %in% dados$NomeTabela) |> 
+        filter(Tabela %in% nomeTabela) |> 
         arrange(Tabela),
       Campos = metadadosDatabase$Campos |> 
-        filter(Tabela %in% dados$NomeTabela) |> 
+        filter(Tabela %in% nomeTabela) |> 
         arrange(Tabela)
     ) 
   }

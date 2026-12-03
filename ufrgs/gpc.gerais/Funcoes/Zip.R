@@ -19,9 +19,11 @@
 #' `r flow_embed(flow_view(Zip, code = FALSE), "Zip")`
 #'
 #' @param zipFile Vetor de caracteres com o caminho absoluto ou relativo do .zip de saída.
-#' @param files Vetor de caracteres contendo os caminhos de arquivos e diretórios a incluir.
+#' @param files Vetor de caracteres contendo os caminhos de arquivos e diretórios a
+#'   incluir.
 #'
-#' @return Retorna um \code{data.frame} baseado em \code{file.info} com os campos adicionais:
+#' @return Retorna um \code{data.frame} baseado em \code{file.info} com os campos
+#'   adicionais:
 #' \code{full_path}, \code{size_mb} e \code{files_count}.
 #'
 #' @seealso \code{\link[progress]{progress_bar}}, \code{\link[processx]{process}}
@@ -35,6 +37,11 @@
 #' infoZip <- Zip("/tmp/modelo.zip", c("/dados/features.parquet", "/dados/modelos"))
 #' print(infoZip)
 #' }
+#'
+#' @importFrom glue glue
+#' @importFrom pacman p_load
+#' @importFrom processx process
+#' @importFrom progress progress_bar
 #'
 #' @export
 Zip <- function(zipFile, files){

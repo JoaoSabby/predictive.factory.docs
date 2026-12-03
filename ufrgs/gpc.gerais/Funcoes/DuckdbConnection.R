@@ -8,7 +8,8 @@
 #' devolve a conexão já aberta.
 #'
 #' @details
-#' A conexão principal é aberta em memória (`:memory:`), local ao processo, com os diretórios de extensões,
+#' A conexão principal é aberta em memória (`:memory:`), local ao processo, com os
+#' diretórios de extensões,
 #' de secrets e de spill configurados, e carrega as extensões usadas pelo departamento. Em
 #' seguida, anexa os catálogos, cujos nomes são os prefixos oficiais das tabelas nas
 #' consultas:
@@ -24,7 +25,8 @@
 #' o banco nativo e outro para o banco em memória, de modo que todos os processos do
 #' pipeline (o principal e os workers `crew`) compartilham as mesmas tabelas. Os endereços
 #' completos, com a porta, vêm das variáveis de ambiente `QUACK_SERVER_ADDRESS_DK` e
-#' `QUACK_SERVER_ADDRESS_IM`, e o token, de `QUACK_SERVER_TOKEN`; nenhum token fica escrito
+#' `QUACK_SERVER_ADDRESS_IM`, e o token, de `QUACK_SERVER_TOKEN`; nenhum token fica
+#' escrito
 #' no código. As credenciais do Oracle vêm de `parSys`, definido pelo
 #' `.Rprofile` corporativo.
 #'
@@ -51,6 +53,10 @@
 #' }
 #'
 #' @importFrom DBI dbConnect dbExecute dbGetQuery dbIsValid dbQuoteString
+#' @importFrom duckdb duckdb
+#' @importFrom fs dir_create
+#' @importFrom glue glue glue_sql
+#' @importFrom options define_option
 #'
 #' @export
 DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){

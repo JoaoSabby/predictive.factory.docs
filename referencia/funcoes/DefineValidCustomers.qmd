@@ -69,7 +69,8 @@ Em SQL, a comparação `DATA_OBITO > dataFeaturesSnapshot` não é verdadeira qu
 se a coluna usar uma data sentinela no lugar de nulo.
 :::
 
-Quando `featureGenerationProcessed` é `TRUE`, a função retorna o nome da tabela sem executar a
+Quando `featureGenerationProcessed` é `TRUE`, a função retorna o nome da tabela sem
+executar a
 consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
 `dataFeaturesSnapshot` não são usados no corpo da função; os valores padrão são de
 referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
@@ -154,4 +155,4 @@ dbplyr: A dplyr back end for databases.
 
 ---
 
-*Gerado a partir de `DefineValidCustomers.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DefineValidCustomers.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

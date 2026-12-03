@@ -14,7 +14,8 @@
 #' `r lifecycle::badge("experimental")`
 #'
 #' Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de deserção
-#' (`DESERCAO`): `TARGET` é verdadeiro para o cliente válido que ficou inativo no período do
+#' (`DESERCAO`): `TARGET` é verdadeiro para o cliente válido que ficou inativo no período
+#' do
 #' target.
 #'
 #' @details
@@ -23,7 +24,8 @@
 #'     `dataTargetLimit`;
 #' 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 #' 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
-#'     própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro dia
+#'     própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro
+#'     dia
 #'     do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
 #'     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
 #'     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
@@ -61,7 +63,8 @@
 #'
 #' @family Geração do Target
 #'
-#' @seealso \code{\link{BuildPipelineHistoricalData}}, \code{\link{ConsolidateHistoricalData}}
+#' @seealso \code{\link{BuildPipelineHistoricalData}},
+#'   \code{\link{ConsolidateHistoricalData}}
 #'
 #' @references
 #' Brito, J. B. G. et al. (2024). A framework to improve churn prediction performance in

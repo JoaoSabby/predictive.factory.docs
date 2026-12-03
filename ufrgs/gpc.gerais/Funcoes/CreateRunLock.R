@@ -1,13 +1,34 @@
-#' Cria o arquivo RUNNING.lock na pasta da execucao 
+#' @title Criar o Arquivo de Bloqueio da Execução
 #'
-#' @param runPath Caminho da pasta da execucao do modelo
+#' @usage
+#' CreateRunLock(runPath)
+#'
+#' @description
+#' Cria o arquivo `_RUNNING.lock` na pasta da execução, indicando que o pipeline está
+#' em andamento.
 #'
 #' @details
-#' O arquivo indica que o pipeline esta em andamento e 
-#' registra informacoes basicas de auditoria, como horario 
-#' de inicio e usuario
+#' O arquivo registra, em linhas `chave=valor`, o status (`running`), a data e hora de
+#' início e o usuário do sistema (`USER`). Um arquivo existente é sobrescrito. O
+#' conteúdo também é exibido no console.
 #'
-#' @return Invisivel. Cria o arquivo RUNNING.lock
+#' @param runPath Caractere com o caminho da pasta da execução.
+#'
+#' @returns Caractere, invisível, com o conteúdo gravado.
+#'
+#' @seealso \code{\link[base]{writeLines}}
+#'
+#' @references
+#' Nenhuma referência verificável identificada.
+#'
+#' @examples
+#' \dontrun{
+#' CreateRunLock("/caminho/da/execucao")
+#' }
+#'
+#' @importFrom cli cli_alert_success
+#' @importFrom stringr str_c
+#' @export
 CreateRunLock <- function(runPath){
   
   # Define o caminho completo do arquivo de lock

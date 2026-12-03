@@ -1,11 +1,31 @@
-#' Posiciona data no ultimo dia do mes
+#' @title Posicionar Data no Último Dia do Mês
 #'
-#' @param data 
+#' @usage
+#' DataNoUltimoDia(data)
 #'
-#' @return
-#' @export
+#' @description
+#' Converte a data para a classe `Date` e a posiciona no último dia do respectivo mês.
+#'
+#' @details
+#' A data é levada primeiro ao dia 1 e, em seguida, ao número de dias do mês
+#' (\code{\link[lubridate]{days_in_month}}), o que considera anos bissextos. A
+#' conversão usa \code{\link[lubridate]{ymd}}. A função é vetorizada.
+#'
+#' @param data Data ou vetor de datas.
+#'
+#' @returns Vetor `Date` com o último dia do mês de cada elemento.
+#'
+#' @seealso \code{\link{DataNoPrimeiroDia}}, \code{\link[lubridate]{ceiling_date}}
+#'
+#' @references
+#' Grolemund, G.; Wickham, H. (2011). Dates and Times Made Easy with lubridate.
+#' Journal of Statistical Software, 40(3). \url{https://doi.org/10.18637/jss.v040.i03}
 #'
 #' @examples
+#' DataNoUltimoDia("2024-02-10")
+#'
+#' @importFrom lubridate day<- days_in_month ymd
+#' @export
 DataNoUltimoDia <- function(data){
   
   # Ajusta para formato de data

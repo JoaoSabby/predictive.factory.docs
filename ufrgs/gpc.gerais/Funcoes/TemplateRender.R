@@ -6,7 +6,8 @@
 #' .ctl, scripts SQL ou arquivos de configuração) e substitui marcadores delimitados
 #' por chaves, no formato \code{\{\{chave\}\}}, pelos respectivos valores informados.
 #' 
-#' @details A função processa a leitura integral do arquivo especificado em \code{fileTemplate}
+#' @details A função processa a leitura integral do arquivo especificado em
+#'   \code{fileTemplate}
 #' e itera sobre o vetor ou lista nomeada \code{tagsTemplate}. A operação de mapeamento e
 #' substituição textual pode ser formalizada matematicamente como uma composição de
 #' transformações sobre o domínio textual:
@@ -18,7 +19,8 @@
 #' 
 #' @param fileTemplate Vetor de caracteres (\code{character}) de comprimento 1 indicando o
 #' caminho completo ou relativo para o arquivo modelo.
-#' @param tagsTemplate Vetor de caracteres com elementos nomeados ou lista nomeada contendo
+#' @param tagsTemplate Vetor de caracteres com elementos nomeados ou lista nomeada
+#'   contendo
 #' os pares chave-valor a serem aplicados na substituição.
 #' 
 #' @return Vetor de caracteres (\code{character}) contendo o texto resultante após a
@@ -35,6 +37,8 @@
 #'   )
 #' )
 #' }
+#' @importFrom glue glue
+#'
 #' @export
 TemplateRender <- function(fileTemplate, tagsTemplate){
   

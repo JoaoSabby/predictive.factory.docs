@@ -153,12 +153,6 @@
 | [Publish_ML_MODEL_PREDICTION](funcoes/Publish_ML_MODEL_PREDICTION.qmd) | Publicar as Predições e as Faixas de Risco |
 | [Publish_ML_MODEL_ARTIFACT_LOG](funcoes/Publish_ML_MODEL_ARTIFACT_LOG.qmd) | Publicar os Artefatos de Log da Execução |
 
-## Fora do pipeline
-
-| Função | Descrição |
-|---|---|
-| [RenderRoxygenToQuarto](funcoes/RenderRoxygenToQuarto.qmd) | Renderizar Cabeçalhos roxygen2 em Páginas Quarto |
-
 ## Learning tasks
 
 | Learning task | Função | Descrição |

@@ -7,7 +7,8 @@
 #' `r lifecycle::badge("experimental")`
 #'
 #' Extrai o primeiro arquivo de um `.zip` para a pasta temporária e devolve o seu conteúdo
-#' como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e não
+#' como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e
+#' não
 #' como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
 #'
 #' @details

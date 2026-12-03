@@ -19,7 +19,8 @@ Publish_ML_MODEL_PREDICTION(
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com a
+Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com
+a
 faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
 
 ## Parâmetros
@@ -103,4 +104,4 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_PREDICTION.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_PREDICTION.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

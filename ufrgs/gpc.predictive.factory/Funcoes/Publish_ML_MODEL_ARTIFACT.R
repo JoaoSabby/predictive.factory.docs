@@ -70,7 +70,8 @@
 #'   `EvaluateModelFeatureImportanceXGBoost()`.
 #' @param vetiverModelCard Caminho do PDF devolvido por `PublishVetiverModelCard()`.
 #' @param pointblankAgent Caminho do HTML devolvido por `PublishPointblankAgent()`.
-#' @param pointblankInformant Caminho do HTML devolvido por `PublishPointblankInformant()`.
+#' @param pointblankInformant Caminho do HTML devolvido por
+#'   `PublishPointblankInformant()`.
 #'
 #' @returns Vetor de caracteres, invisível, com os tipos de artefato gravados.
 #'

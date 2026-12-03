@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1390,7 +1384,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>inteiros (<code>TINYINT</code> a <code>HUGEINT</code>)</td>
+<td>inteiros, com e sem sinal (<code>TINYINT</code> a <code>UBIGINT</code>)</td>
 <td><code>COALESCE(x, 0)</code></td>
 </tr>
 <tr class="even">
@@ -1402,8 +1396,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>COALESCE(CAST(x AS INTEGER), 0)</code></td>
 </tr>
 <tr class="even">
-<td><code>VARCHAR</code></td>
-<td><code>COALESCE(x, 'NA')</code></td>
+<td><code>VARCHAR</code> e <code>ENUM</code></td>
+<td><code>COALESCE(CAST(x AS VARCHAR), 'NA')</code></td>
 </tr>
 <tr class="odd">
 <td>demais (ex.: <code>DATE</code>)</td>
@@ -1413,7 +1407,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Formalmente, para uma feature numérica <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> e um cliente <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̃</mo></mover><mi>c</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mi>c</mi></msub><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mi>c</mi></msub><mo>≠</mo><mtext mathvariant="normal">NULL</mtext></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>x</mi><mi>c</mi></msub><mo>=</mo><mtext mathvariant="normal">NULL</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\tilde{x}_c = \begin{cases} x_c, &amp; x_c \neq \text{NULL} \\ 0, &amp; x_c = \text{NULL}\end{cases}</annotation></semantics></math></p>
-<p>e, para uma feature categórica com domínio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>, o valor ausente passa a ser a categoria <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">’𝙽𝙰’</mtext><mo>∈</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\texttt{'NA'} \in D</annotation></semantics></math>. A ausência é, em geral, informativa no domínio bancário (ex.: cliente sem produto de crédito), o que justifica a imputação por zero.</p>
+<p>e, para uma feature categórica com domínio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>, o valor ausente passa a ser a categoria <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="monospace">’𝙽𝙰’</mtext><mo>∈</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\texttt{'NA'} \in D</annotation></semantics></math>. A ausência é, em geral, informativa no domínio bancário (ex.: cliente sem produto de crédito), o que justifica a imputação por zero. Como <code>'NA'</code> não pertence ao domínio de uma coluna <code>ENUM</code>, o valor é convertido em <code>VARCHAR</code> antes da imputação, e a coluna resultante passa a ser de texto.</p>
 <p>As colunas de <code>colunasPreservadas</code> são mantidas sem alteração.</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
@@ -1457,7 +1451,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
 <p>Little, R. J. A., &amp; Rubin, D. B. (2019). Statistical Analysis with Missing Data (3rd ed.). Wiley. <a href="https://doi.org/10.1002/9781119482260" class="uri">https://doi.org/10.1002/9781119482260</a></p>
 <hr>
-<p><em>Gerado a partir de <code>BuildImputationSelect.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>BuildImputationSelect.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

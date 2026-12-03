@@ -33,7 +33,8 @@
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(Publish_ML_MODEL_ARTIFACT_LOG, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "Publish_ML_MODEL_ARTIFACT_LOG_dependencias")`
+#'   show_imports = "packages", lines = FALSE),
+#'   "Publish_ML_MODEL_ARTIFACT_LOG_dependencias")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em estágio experimental.

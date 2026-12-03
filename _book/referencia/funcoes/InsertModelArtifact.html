@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1382,7 +1376,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>content</code></td>
-<td>Vetor <code>raw</code> (modelo serializado) ou texto JSON de comprimento 1.</td>
+<td>Vetor <code>raw</code> (modelo serializado ou PDF) ou texto (JSON ou HTML) de comprimento 1.</td>
 </tr>
 <tr class="odd">
 <td><code>pacotes</code></td>
@@ -1397,11 +1391,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
-<p>O tipo de artefato é localizado em <code>dk.ML_LIBRARY_ARTIFACT</code> por <code>ARTIFACT_OBJECT</code>. A coluna de destino é <code>CONTENT_&lt;ARTIFACT_STORAGE&gt;</code>: <code>CONTENT_JSON</code> para documentos e tabelas em JSON e <code>CONTENT_RAW_COMPRESS</code> para o modelo serializado. A restrição <code>CK_ML_MODEL_ARTIFACT_CONTENT</code> exige exatamente uma coluna de conteúdo preenchida.</p>
+<p>O tipo de artefato é localizado em <code>dk.ML_LIBRARY_ARTIFACT</code> por <code>ARTIFACT_OBJECT</code>. A coluna de destino é <code>CONTENT_&lt;ARTIFACT_STORAGE&gt;</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>ARTIFACT_STORAGE</code></th>
+<th>Coluna</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>JSON</code></td>
+<td><code>CONTENT_JSON</code></td>
+<td>documentos e tabelas em JSON</td>
+</tr>
+<tr class="even">
+<td><code>TEXT</code></td>
+<td><code>CONTENT_TEXT</code></td>
+<td>relatórios em HTML</td>
+</tr>
+<tr class="odd">
+<td><code>RAW</code></td>
+<td><code>CONTENT_RAW</code></td>
+<td>arquivos binários sem compressão (ex.: PDF)</td>
+</tr>
+<tr class="even">
+<td><code>RAW_COMPRESS</code></td>
+<td><code>CONTENT_RAW_COMPRESS</code></td>
+<td>modelo serializado e compactado</td>
+</tr>
+</tbody>
+</table>
+<p>A restrição <code>CK_ML_MODEL_ARTIFACT_CONTENT</code> exige exatamente uma coluna de conteúdo preenchida.</p>
 <p>Fluxo:</p>
 <ol type="1">
 <li>Lê o identificador, o armazenamento e o contrato do tipo de artefato.</li>
-<li>Converte <code>content</code> em bytes: <code>raw</code> é mantido; texto JSON é codificado em UTF-8.</li>
+<li>Converte <code>content</code> em bytes: <code>raw</code> é mantido; texto (JSON ou HTML) é codificado em UTF-8.</li>
 <li>Monta os metadados com <code>BuildArtifactMetadata()</code>.</li>
 <li>Substitui a instância anterior do mesmo modelo e tipo e insere a nova.</li>
 </ol>
@@ -1463,7 +1494,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
 <p>NIST (2015). FIPS 180-4: Secure Hash Standard (SHS). <a href="https://doi.org/10.6028/NIST.FIPS.180-4" class="uri">https://doi.org/10.6028/NIST.FIPS.180-4</a></p>
 <hr>
-<p><em>Gerado a partir de <code>InsertModelArtifact.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>InsertModelArtifact.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

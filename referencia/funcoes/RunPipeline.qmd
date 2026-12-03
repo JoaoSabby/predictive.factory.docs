@@ -20,7 +20,8 @@ RunPipeline(
 
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
-Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se o
+Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se
+o
 modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
 ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
 final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
@@ -50,8 +51,9 @@ A identificação de uma execução é a combinação de `targetModel`, `dataRef
     execução está em andamento e a função é interrompida; caso contrário, cria o
     arquivo com o modelo, o PID e o início, e o remove ao final, com sucesso ou com
     erro;
-1. consulta `ML_MODEL_REGISTRY` no Oracle por meio de `CheckPredictiveModelExists()`;
-    se o modelo existir, encerra sem reprocessar;
+1. consulta `ML_MODEL_REGISTRY` no Oracle (`CheckPredictiveModelExists()`) e no DuckDB
+    nativo (`dk`); se o modelo existir em um deles, completa o deploy pendente e
+    encerra sem reprocessar;
 1. cria pastas, datas e o arquivo YAML de configuração por meio de
     `ConfigurePredictiveModelRun()`;
 1. garante, por `CheckExecutionContext_IM()`, que o catálogo `im` pertence a este
@@ -80,18 +82,19 @@ após o sucesso de todos os nodes.
 ::: {.callout-tip}
 **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
-resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
-`RunPipeline()` verifica se `im` ainda guarda esta execução (mesmo target, data de
-referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
-apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
+resultados. Por isso, quando o modelo é encontrado no Oracle ou em `dk`,
+`RunPipeline()`
+verifica se `im` ainda guarda esta execução (mesmo target, data de referência,
+horizonte e janelas) com identificadores definitivos e, nesse caso, chama
+`DeployDuckdb()` e `DeployOracle()`, que copiam apenas o que falta, e
+`DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
 em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
 recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
 completo, nenhuma linha é copiada.
 
-Quando a falha ocorre depois da atribuição dos identificadores e antes de o modelo
-chegar ao Oracle, a nova chamada refaz o `tar_make()` sem nodes pendentes e não
-publica de novo os artefatos de log, que já estão em `im` com o identificador
-definitivo.
+A verificação em `dk` cobre a falha entre `DeployDuckdb()` e a cópia de
+`ML_MODEL_REGISTRY` no Oracle: sem ela, uma nova chamada com `im` reiniciado refaria o
+pipeline e registraria o mesmo contexto duas vezes em `dk`.
 :::
 
 ::: {.callout-note}
@@ -177,4 +180,4 @@ crew: A Distributed Worker Launcher Framework.
 
 ---
 
-*Gerado a partir de `RunPipeline.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `RunPipeline.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

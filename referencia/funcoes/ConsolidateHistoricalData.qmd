@@ -40,7 +40,8 @@ JOIN ora_bulk.<table_TARGET> t ON t.SEQUENCIA_CLIENTE = f.SEQUENCIA_CLIENTE
 WHERE f.ID_ML_FEATURE_GENERATION = <featureGeneration>
 ```
 
-O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1 para
+O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1
+para
 o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre apenas
 na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 
@@ -98,4 +99,4 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `ConsolidateHistoricalData.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConsolidateHistoricalData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -1,11 +1,35 @@
-#' Busca maior data da data de referencia
+#' @title Obter a Maior Data de Referência de uma Tabela
 #'
-#' @param tabela 
+#' @usage
+#' DbDataMax(tabela = "HISTORICO_CLIENTE", amostra = FALSE)
 #'
-#' @return
-#' @export
+#' @description
+#' Retorna o maior valor de `DATA_REFERENCIA` da tabela, calculado no Oracle.
+#'
+#' @details
+#' A tabela é referenciada por \code{\link{Db}} ou, com `amostra = TRUE`, por
+#' \code{\link{Adb}}. O máximo é calculado no banco (`MAX`, ignorando nulos), coletado
+#' e convertido para `Date`.
+#'
+#' @param tabela Caractere com o nome da tabela. Padrão `"HISTORICO_CLIENTE"`.
+#' @param amostra Lógico. Usa a tabela de amostra.
+#'
+#' @returns `Date` de comprimento 1 com a maior data de referência.
+#'
+#' @seealso \code{\link{Db}}, \code{\link{Adb}}
+#'
+#' @references
+#' Wickham, H.; Girlich, M.; Ruiz, E. dbplyr: A dplyr Back End for Databases.
+#' \url{https://dbplyr.tidyverse.org/}
 #'
 #' @examples
+#' \dontrun{
+#' DbDataMax("HISTORICO_CLIENTE")
+#' }
+#'
+#' @importFrom dplyr pull summarise
+#' @importFrom lubridate ymd
+#' @export
 DbDataMax <- function(tabela = "HISTORICO_CLIENTE", amostra = FALSE){
 
   # Se esta processando amostra

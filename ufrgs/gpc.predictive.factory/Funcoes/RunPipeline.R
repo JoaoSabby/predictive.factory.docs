@@ -12,7 +12,8 @@
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se o
+#' Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se
+#' o
 #' modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
 #' ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
 #' final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
@@ -62,7 +63,8 @@
 #' ::: {.callout-tip}
 #' **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 #' depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
-#' resultados. Por isso, quando o modelo é encontrado no Oracle ou em `dk`, `RunPipeline()`
+#' resultados. Por isso, quando o modelo é encontrado no Oracle ou em `dk`,
+#' `RunPipeline()`
 #' verifica se `im` ainda guarda esta execução (mesmo target, data de referência,
 #' horizonte e janelas) com identificadores definitivos e, nesse caso, chama
 #' `DeployDuckdb()` e `DeployOracle()`, que copiam apenas o que falta, e
@@ -129,7 +131,8 @@
 #' @seealso \code{\link{CheckPredictiveModelExists}},
 #'   \code{\link{ConfigurePredictiveModelRun}}, \code{\link{TerminateNodeRun}},
 #'   \code{\link{AssignIdentifiers_ML_IM}}, \code{\link{DeployDuckdb}},
-#'   \code{\link{DeployOracle}}, \code{\link{CreatePipelineLock}}, \code{\link{SetOptions}},
+#'   \code{\link{DeployOracle}}, \code{\link{CreatePipelineLock}},
+#'   \code{\link{SetOptions}},
 #'   \code{\link[targets]{tar_make}}
 #'
 #' @references

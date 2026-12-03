@@ -33,7 +33,8 @@
 #' | `CHECK (x >= v)` ou `CHECK (x > v)` | `col_vals_gte()` ou `col_vals_gt()` |
 #' | demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
 #'
-#' Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a coluna.
+#' Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a
+#' coluna.
 #' Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório mostra
 #' o resultado da geração de treino e o da geração de predição. Os valores ausentes passam
 #' nas regras de domínio (`na_pass = TRUE`), como no banco.

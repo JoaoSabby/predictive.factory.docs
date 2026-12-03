@@ -1225,12 +1225,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1374,7 +1368,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
-<p>Deploy, no projeto, é tornar os resultados disponíveis aos usuários do Oracle. É chamada por <code>RunPipeline()</code> depois de <code>DeployDuckdb()</code>, com a mesma origem (<code>im</code>). As tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador presente em <code>im</code> (geração de features ou modelo), a existência é verificada no Oracle pelo catálogo <code>ora</code>, com o identificador como bind variable, e a cópia (<code>INSERT INTO ora_bulk.&lt;TABELA&gt; BY NAME SELECT ... FROM im.&lt;TABELA&gt;</code>) ocorre apenas quando o Oracle ainda não tem linhas daquele identificador:</p>
+<p>Deploy, no projeto, é tornar os resultados disponíveis aos usuários do Oracle. É chamada por <code>RunPipeline()</code> depois de <code>DeployDuckdb()</code>, com a mesma origem (<code>im</code>). As tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador presente em <code>im</code> (geração de features ou modelo), a existência é verificada no Oracle pelo catálogo <code>ora</code>, com o identificador como bind variable, e a cópia (<code>INSERT INTO ora_bulk.&lt;TABELA&gt; BY NAME SELECT &lt;projeção&gt; FROM im.&lt;TABELA&gt;</code>) ocorre apenas quando o Oracle ainda não tem linhas daquele identificador:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1398,6 +1392,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>A verificação por identificador, com o filtro levado ao Oracle, evita varrer as tabelas grandes e torna a cópia idempotente: a retomada após uma falha copia apenas o que faltou.</p>
+<p>Os tipos refinados do DuckDB, que o Oracle não tem, são convertidos na projeção da cópia: <code>BOOLEAN</code> vira 0 ou 1, <code>ENUM</code> de códigos numéricos vira inteiro e <code>ENUM</code> de textos vira <code>VARCHAR</code>. Os inteiros sem sinal são convertidos implicitamente.</p>
 <p>Na execução normal, a origem é <code>im</code> e os identificadores são todos os presentes em <code>im</code>. Quando um deploy foi interrompido e <code>im</code> já não guarda a execução (banco em memória reiniciado ou ocupado por outra execução), <code>RunPipeline()</code> completa o deploy a partir do banco nativo (<code>origem = "dk"</code>), restrito ao modelo informado em <code>modelRegistry</code> e às suas gerações de features (treino e predição), pois <code>dk</code> já recebeu todos os resultados em <code>DeployDuckdb()</code>.</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
@@ -1446,7 +1441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>DuckDB Foundation. INSERT Statement: INSERT INTO … BY NAME. <a href="https://duckdb.org/docs/sql/statements/insert" class="uri">https://duckdb.org/docs/sql/statements/insert</a></p>
 <p>Oracle. Oracle Database Administrator’s Guide 19c: Loading Tables (direct-path INSERT). <a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-tables.html" class="uri">https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-tables.html</a></p>
 <hr>
-<p><em>Gerado a partir de <code>DeployOracle.R</code> em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>DeployOracle.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

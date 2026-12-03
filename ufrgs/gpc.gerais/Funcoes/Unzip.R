@@ -15,7 +15,8 @@
 #' \code{-spf2} da compactação[cite: 2]. O escalonamento pleno de núcleos de CPU é
 #' garantido por \code{-mmt=on}, enquanto a sobrescrita incondicional e silenciosa
 #' de arquivos existentes é imposta explicitamente por \code{-aoa} combinada com
-#' \code{-y}[cite: 2]. Caso o parâmetro \code{files} seja informado, um manifesto temporário
+#' \code{-y}[cite: 2]. Caso o parâmetro \code{files} seja informado, um manifesto
+#' temporário
 #' em disco (\code{@listFile}) restringe a descompactação exclusivamente aos caminhos
 #' solicitados[cite: 3, 4].
 #'
@@ -46,6 +47,11 @@
 #' infoUnzip <- Unzip("/tmp/modelo.zip", "/dados/extraidos")
 #' print(infoUnzip)
 #' }
+#'
+#' @importFrom glue glue
+#' @importFrom pacman p_load
+#' @importFrom processx process
+#' @importFrom progress progress_bar
 #'
 #' @export
 Unzip <- function(zipFile, exDir, files = NULL){

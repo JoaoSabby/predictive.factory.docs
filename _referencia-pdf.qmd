@@ -261,7 +261,8 @@ RunPipeline(
 ### Descrição
 
 
-Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se o
+Ponto de entrada da Predictive Factory. Valida o nome do modelo preditivo, verifica se
+o
 modelo preditivo já foi registrado para a combinação de parâmetros informada e, quando
 ainda não existe, gera a configuração de execução, dispara o pipeline `targets` e, ao
 final, disponibiliza os resultados no DuckDB nativo e no Oracle Database.
@@ -291,8 +292,9 @@ A identificação de uma execução é a combinação de `targetModel`, `dataRef
     execução está em andamento e a função é interrompida; caso contrário, cria o
     arquivo com o modelo, o PID e o início, e o remove ao final, com sucesso ou com
     erro;
-1. consulta `ML_MODEL_REGISTRY` no Oracle por meio de `CheckPredictiveModelExists()`;
-    se o modelo existir, encerra sem reprocessar;
+1. consulta `ML_MODEL_REGISTRY` no Oracle (`CheckPredictiveModelExists()`) e no DuckDB
+    nativo (`dk`); se o modelo existir em um deles, completa o deploy pendente e
+    encerra sem reprocessar;
 1. cria pastas, datas e o arquivo YAML de configuração por meio de
     `ConfigurePredictiveModelRun()`;
 1. garante, por `CheckExecutionContext_IM()`, que o catálogo `im` pertence a este
@@ -321,18 +323,19 @@ após o sucesso de todos os nodes.
 ::: {.callout-tip}
 **Falha no deploy:** o Oracle não executa as cópias em uma única transação; uma falha
 depois da cópia de `ML_MODEL_REGISTRY` deixaria o modelo registrado sem todos os
-resultados. Por isso, quando `CheckPredictiveModelExists()` encontra o modelo no Oracle,
-`RunPipeline()` verifica se `im` ainda guarda esta execução (mesmo target, data de
-referência, horizonte e janelas) com identificadores definitivos e, nesse caso, chama `DeployDuckdb()` e `DeployOracle()`, que copiam
-apenas o que falta, e `DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
+resultados. Por isso, quando o modelo é encontrado no Oracle ou em `dk`,
+`RunPipeline()`
+verifica se `im` ainda guarda esta execução (mesmo target, data de referência,
+horizonte e janelas) com identificadores definitivos e, nesse caso, chama
+`DeployDuckdb()` e `DeployOracle()`, que copiam apenas o que falta, e
+`DropTables_ML_IM()`. Se `im` já não guarda a execução (banco
 em memória reiniciado ou ocupado por outra execução), localiza o modelo em `dk`, que
 recebeu todos os resultados, e chama `DeployOracle(origem = "dk")`. Com o deploy
 completo, nenhuma linha é copiada.
 
-Quando a falha ocorre depois da atribuição dos identificadores e antes de o modelo
-chegar ao Oracle, a nova chamada refaz o `tar_make()` sem nodes pendentes e não
-publica de novo os artefatos de log, que já estão em `im` com o identificador
-definitivo.
+A verificação em `dk` cobre a falha entre `DeployDuckdb()` e a cópia de
+`ML_MODEL_REGISTRY` no Oracle: sem ela, uma nova chamada com `im` reiniciado refaria o
+pipeline e registraria o mesmo contexto duas vezes em `dk`.
 :::
 
 ::: {.callout-note}
@@ -611,9 +614,8 @@ meses. Sendo $\mathrm{fim}(x)$ o último dia do mês de $x$:
 Assim, os preditores de treino terminam no mês imediatamente anterior à janela do alvo
 de treino, o que evita vazamento temporal entre preditores e alvo.
 
-A lista retornada também fixa parâmetros operacionais: `nFoldsValidating = 10L`,
-`nFoldsTuning = 5L`, `nThreadsGenerateFeatureLineage = 4L`,
-`nThreadsTuneHyperparameters = 6L` e `nThreadsTuning = 5L`.
+Os parâmetros operacionais (número de folds e threads) não fazem parte da
+configuração: vêm das opções `predy_*` (`SetOptions()` e `GetOption()`).
 
 ### Ciclo de Vida
 
@@ -1080,7 +1082,8 @@ chamada e a descrição do pipeline em construção.
 ### Detalhes
 
 O nome da função construtora é obtido de `sys.call(-1)`, isto é, da chamada que invocou
-`ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da função
+`ShowPipelineBuildMessage()`. Por isso, a função deve ser chamada diretamente dentro da
+função
 construtora do pipeline, como em `BuildPipelineHistoricalData()`.
 
 ### Ciclo de Vida
@@ -1152,7 +1155,8 @@ usuário, do processo, do servidor e da sessão R.
 ### Detalhes
 
 Os dois nodes usam `tar_cue(mode = "always")` e, por isso, executam em toda chamada de
-`tar_make()`. `tablesInitialized` cria as tabelas da execução em `im` (`CreateMemoryTables()`)
+`tar_make()`. `tablesInitialized` cria as tabelas da execução em `im`
+(`CreateMemoryTables()`)
 e é dependência de `CheckFeatureGenerationExists()`; assim, a cada execução as tabelas
 de `im` ausentes são criadas e a verificação da geração de features é refeita.
 
@@ -1169,8 +1173,9 @@ de `im` ausentes são criadas e a verificação da geração de features é refe
 +-----------------+------------------------------------------------------------------+
 
 A lista do comando contém: `Username`, `PPID`, `PID`, `Inicio`, `UsedRAM`,
-`Theads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (saída de
-`lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
+`Threads_limit` (opção `predy_threads_limit`), `Environment`, `Server` (tabela de
+campos
+e valores da saída de `lscpu`), `PlatformInfo`, `ExternalInfo` e `SessionInfo`.
 
 ### Ciclo de Vida
 
@@ -1179,9 +1184,9 @@ Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (nod
 
 ### Efeitos Colaterais
 
-- escreve no console a etapa de progresso do pipeline e a encerra com
-  `cli_progress_done()`;
-- na execução do target: executa o comando de sistema `lscpu` duas vezes.
+- escreve no console a etapa de progresso do pipeline
+  (`ShowPipelineBuildMessage()`);
+- na execução do target: executa o comando de sistema `lscpu`.
 
 ### Retorno
 
@@ -1291,7 +1296,8 @@ carga da feature store no DuckDB), em estágio experimental.
 
 - escreve no console a etapa de progresso por meio de `ShowPipelineBuildMessage()`;
 - depende dos objetos globais de datas e janelas publicados por
-  `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e `summaryWindow`).
+  `LoadPredictiveModelRunConfig()` (por exemplo, `dataModelFeatures` e
+  `summaryWindow`).
 
 ### Retorno
 
@@ -1741,7 +1747,10 @@ final da execução do pipeline.
 
 ### Detalhes
 
-O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
+O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`. Ele
+depende dos nodes finais da publicação (`publishTarget`, `publishArtifacts` e
+`publishPrediction`), de modo que o horário de término é registrado somente depois que
+todos os resultados da execução foram gravados em `im`.
 
 ### Nodes do Pipeline
 
@@ -1749,7 +1758,8 @@ O node usa `tar_cue(mode = "always")` e executa em toda chamada de `tar_make()`.
 | Node             | Descrição, comando e dependências                             |
 +==================+===============================================================+
 | `pipelineFinish` | Final do pipeline preditivo. Comando: `list(Final, UsedRAM)`. |
-|                  | Depende de: nenhum.                                           |
+|                  | Depende de: `publishTarget`, `publishArtifacts`,              |
+|                  | `publishPrediction`.                                          |
 +------------------+---------------------------------------------------------------+
 
 ### Ciclo de Vida
@@ -2843,7 +2853,8 @@ chamada por `RunPipeline()` depois de `DeployDuckdb()`, com a mesma origem (`im`
 tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador
 presente em `im` (geração de features ou modelo), a existência é verificada no Oracle
 pelo catálogo `ora`, com o identificador como bind variable, e a cópia
-(`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT ... FROM im.<TABELA>`) ocorre apenas
+(`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT <projeção> FROM im.<TABELA>`) ocorre
+apenas
 quando o Oracle ainda não tem linhas daquele identificador:
 
 | Tabela | Identificador verificado |
@@ -2854,6 +2865,10 @@ quando o Oracle ainda não tem linhas daquele identificador:
 A verificação por identificador, com o filtro levado ao Oracle, evita varrer as
 tabelas grandes e torna a cópia idempotente: a retomada após uma falha copia apenas
 o que faltou.
+
+Os tipos refinados do DuckDB, que o Oracle não tem, são convertidos na projeção da
+cópia: `BOOLEAN` vira 0 ou 1, `ENUM` de códigos numéricos vira inteiro e `ENUM` de
+textos vira `VARCHAR`. Os inteiros sem sinal são convertidos implicitamente.
 
 Na execução normal, a origem é `im` e os identificadores são todos os presentes em
 `im`. Quando um deploy foi interrompido e `im` já não guarda a execução (banco em
@@ -3247,7 +3262,8 @@ Em SQL, a comparação `DATA_OBITO > dataFeaturesSnapshot` não é verdadeira qu
 se a coluna usar uma data sentinela no lugar de nulo.
 :::
 
-Quando `featureGenerationProcessed` é `TRUE`, a função retorna o nome da tabela sem executar a
+Quando `featureGenerationProcessed` é `TRUE`, a função retorna o nome da tabela sem
+executar a
 consulta. Os argumentos `landmarkWindow`, `dataFeaturesLandmark` e
 `dataFeaturesSnapshot` não são usados no corpo da função; os valores padrão são de
 referência e são sobrescritos pelos nodes `tabelaClientesValidosTreino` e
@@ -3393,7 +3409,8 @@ apenas os meses presentes em $M_c$. O desvio padrão é nulo quando o cliente te
 :::
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_BHL_MARGEM_CONTRIBUICAO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_BHL_MARGEM_CONTRIBUICAO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -3587,7 +3604,8 @@ Os dois conjuntos são somados por cliente e unidos por `full_join()`. Cada indi
 no outro conjunto.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_CARTAO_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_CARTAO_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -3760,7 +3778,8 @@ caso contrário. Não há agregação por cliente: a tabela de saída tem uma li
 registro de `CARTEIRA_CLIENTE_META` no mês de `dataFeatures`.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_CARTEIRA_CLIENTE_META_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_CARTEIRA_CLIENTE_META_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -3939,7 +3958,8 @@ registros de `CLIENTE`. A restrição à população ocorre na junção à esque
 `Generate_IM_ML_FEATURE_STORE()`.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse
+nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -4118,7 +4138,8 @@ selecionados os clientes distintos com essas contas em `MTB_EFETIVO_MENSAL`, com
 `COD_CONTA_BIB` positivo, na summary window.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_COMPOSICAO_DIVIDA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_COMPOSICAO_DIVIDA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -4293,7 +4314,8 @@ Quando uma operação passa para crédito em liquidação, o sistema gestor pass
 `dataFeatures`.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_CREDITO_LIQUIDACAO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_CREDITO_LIQUIDACAO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -4469,7 +4491,8 @@ em que $Q_c$ é `VewQtdDebitoAutomatico` e $s_i$ é o `COD_SUBPRODUTO` da conta
 do registro $i$.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_DEBITO_AUTOMATICO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_DEBITO_AUTOMATICO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -4652,7 +4675,8 @@ removidos da tabela e recebem nulos na feature store, assim como os clientes sem
 :::
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_FONTE_RENDA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_FONTE_RENDA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -4829,7 +4853,8 @@ categoria vem de `HISTORICO_AGENCIA` no mesmo mês, por `left_join()` entre
 tradução de `ifelse()` em `CASE WHEN` sem ramo `ELSE`.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_HISTORICO_AGENCIA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_HISTORICO_AGENCIA_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -5006,7 +5031,8 @@ As colunas são renomeadas e convertidas para texto de tamanho fixo, sem recodif
 de categorias.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_HISTORICO_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_HISTORICO_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -5185,7 +5211,8 @@ em que $M_c$ é o conjunto de meses com limite positivo do cliente $c$. Meses
 sem limite positivo não entram no cálculo.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_LIMITE_CLI_MES_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_LIMITE_CLI_MES_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -5360,7 +5387,8 @@ pois o `dbplyr` traduz `ifelse()` para `CASE WHEN cond THEN ... WHEN NOT cond TH
 END`, sem ramo `ELSE`.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_PERFIL_RISCO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_PERFIL_RISCO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -5546,7 +5574,8 @@ em que $\tilde{S}_c$ e $\tilde{E}_c$ são as medianas mensais de saída e de
 entrada.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_PORTABILIDADE_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_PORTABILIDADE_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -5764,7 +5793,8 @@ em que $\tilde{S}_c$ e $\tilde{E}_c$ são as medianas mensais de saída e de
 entrada. Não há corte de valores extremos.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_PORTABILIDADE_SALARIO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_PORTABILIDADE_SALARIO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -5952,7 +5982,8 @@ As colunas são renomeadas e convertidas para tipos de tamanho fixo, sem recodif
 de valores.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_POS_KPI_CLIENTE_PF_MES_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_POS_KPI_CLIENTE_PF_MES_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -6427,7 +6458,8 @@ valores iguais ou superiores a 1, o Oracle rejeita a conversão.
 :::
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_RISCO_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_RISCO_CLIENTE_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -6618,7 +6650,8 @@ excluídos os registros com `COD_SEGMENTO_PGC == 999`. A descrição é converti
 texto de até 22 caracteres.
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_SEGMENTO_PGC_BDQ_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_SEGMENTO_PGC_BDQ_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -6820,7 +6853,8 @@ treino e predição.
 :::
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_SHARE_WALLET_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_SHARE_WALLET_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -7032,7 +7066,8 @@ O prefixo `VeqSaldo` é aplicado por `names_prefix` sobre valores que já começ
 :::
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_SLD_CONTA_CORR_POUP_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_SLD_CONTA_CORR_POUP_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`,
+retorna esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -7228,7 +7263,8 @@ população válida; eles são descartados na junção à esquerda da feature st
 :::
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_TOMADOR_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_TOMADOR_CREDITO_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -7423,7 +7459,8 @@ $$\tilde{Q}_{c,t} = \mathrm{mediana}_{m} \sum_{i \in (c, m, t)} q_i$$
 
 
 A função segue o contrato comum das lineages: monta o nome da tabela de saída
-`IM_ML_USO_DIGITAL_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna esse nome
+`IM_ML_USO_DIGITAL_{SUFIXO}`; quando `featureGenerationProcessed` é `TRUE`, retorna
+esse nome
 sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada
 etapa no Oracle por `dbplyr` e grava o resultado com `DbCreateTableMemoryFromQuery()`,
 que devolve a auditoria do CTAS (`DbAudit()`). As auditorias são acumuladas em
@@ -7772,7 +7809,8 @@ JOIN ora_bulk.<table_TARGET> t ON t.SEQUENCIA_CLIENTE = f.SEQUENCIA_CLIENTE
 WHERE f.ID_ML_FEATURE_GENERATION = <featureGeneration>
 ```
 
-O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1 para
+O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1
+para
 o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre apenas
 na publicação (`Publish_ML_MODEL_TARGET()`) e nas métricas.
 
@@ -7865,10 +7903,10 @@ Regras por tipo de coluna, lido em `duckdb_columns()`:
 
 | Tipo DuckDB | Expressão |
 |---|---|
-| inteiros (`TINYINT` a `HUGEINT`) | `COALESCE(x, 0)` |
+| inteiros, com e sem sinal (`TINYINT` a `UBIGINT`) | `COALESCE(x, 0)` |
 | `DECIMAL`, `DOUBLE`, `FLOAT` | `ROUND(COALESCE(CAST(x AS DOUBLE), 0), 6)` |
 | `BOOLEAN` | `COALESCE(CAST(x AS INTEGER), 0)` |
-| `VARCHAR` | `COALESCE(x, 'NA')` |
+| `VARCHAR` e `ENUM` | `COALESCE(CAST(x AS VARCHAR), 'NA')` |
 | demais (ex.: `DATE`) | `x` |
 
 Formalmente, para uma feature numérica $x$ e um cliente $c$,
@@ -7878,6 +7916,8 @@ $$\tilde{x}_c = \begin{cases} x_c, & x_c \neq \text{NULL} \\ 0, & x_c = \text{NU
 e, para uma feature categórica com domínio $D$, o valor ausente passa a ser a
 categoria $\texttt{'NA'} \in D$. A ausência é, em geral, informativa no domínio
 bancário (ex.: cliente sem produto de crédito), o que justifica a imputação por zero.
+Como `'NA'` não pertence ao domínio de uma coluna `ENUM`, o valor é convertido em
+`VARCHAR` antes da imputação, e a coluna resultante passa a ser de texto.
 
 As colunas de `colunasPreservadas` são mantidas sem alteração.
 
@@ -10833,6 +10873,15 @@ sem origem recebem `NULL`, com aviso. A tabela `IM_ML_FEATURE_STORE_<SUFIXO>` do
 Oracle é uma tabela In-Memory (`INMEMORY`) do schema, distinta do catálogo `im` do
 DuckDB.
 
+Os tipos do DuckDB são mais restritos que os do Oracle, e a conversão é explícita:
+
+| Tipo em `im.ML_FEATURE_STORE` | Conversão |
+|---|---|
+| `BOOLEAN` | 0 e 1 viram `FALSE` e `TRUE`; outro valor interrompe a carga |
+| `ENUM` de códigos numéricos | o valor passa por inteiro, o que remove zeros à esquerda |
+| `ENUM` de textos | conversão direta; valor fora da lista interrompe a carga |
+| inteiros sem sinal | conversão implícita; valor negativo interrompe a carga |
+
 A leitura usa o catálogo `ora_bulk` (extensão `oraduck`), que transfere o resultado em
 lotes de Arrow, adequado ao volume da feature store.
 
@@ -10887,8 +10936,8 @@ Publish_ML_FEATURE_STORE(
 
 ### Referências
 
-DuckDB. Arrow Integration.
-<https://duckdb.org/docs/guides/python/sql_on_arrow>
+DuckDB. Enum Data Type.
+<https://duckdb.org/docs/stable/sql/data_types/enum>
 
 Apache Arrow. Columnar Format Specification.
 <https://arrow.apache.org/docs/format/Columnar.html>
@@ -10941,7 +10990,8 @@ A verificação de modelo já processado ocorre antes do `tar_make()`, em
 `CheckPredictiveModelExists()`, no Oracle Database.
 
 As versões dos pacotes usados não são gravadas no registro: elas ficam nos metadados de
-cada artefato, lidas na execução com `packageVersion()` (`Publish_ML_MODEL_ARTIFACT()`).
+cada artefato, lidas na execução com `packageVersion()`
+(`Publish_ML_MODEL_ARTIFACT()`).
 
 ### Ciclo de Vida
 
@@ -11382,14 +11432,19 @@ As regras vêm de `Sources/feature_store_rules.yaml`, gerado do DDL DuckDB de
 
 | No DDL | Passo do agent |
 |---|---|
-| tipo `INTEGER`, `DECIMAL`, `VARCHAR`, `DATE` | `col_is_integer()`, `col_is_numeric()`, `col_is_character()`, `col_is_date()` |
+| tipo `INTEGER`, `UTINYINT`, `USMALLINT` | `col_is_integer()` |
+| tipo `UINTEGER`, `DECIMAL` | `col_is_numeric()` |
+| tipo `BOOLEAN` | `col_is_logical()` |
+| tipo `ENUM` | `col_is_factor()` |
+| tipo `VARCHAR`, `DATE` | `col_is_character()`, `col_is_date()` |
 | `NOT NULL` | `col_vals_not_null()` |
-| `CHECK (x IN (...))` | `col_vals_in_set()` |
+| lista do `ENUM` ou `CHECK (x IN (...))` | `col_vals_in_set()` |
 | `CHECK (x BETWEEN a AND b)` | `col_vals_between()` |
 | `CHECK (x >= v)` ou `CHECK (x > v)` | `col_vals_gte()` ou `col_vals_gt()` |
 | demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
 
-Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a coluna.
+Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a
+coluna.
 Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório mostra
 o resultado da geração de treino e o da geração de predição. Os valores ausentes passam
 nas regras de domínio (`na_pass = TRUE`), como no banco.
@@ -11477,7 +11532,8 @@ PublishPointblankInformant(
 
 
 Monta, com um informant do pointblank, o dicionário das colunas de
-`ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório em
+`ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório
+em
 HTML (artefato `POINTBLANK_INFO`).
 
 ### Parâmetros
@@ -11709,7 +11765,8 @@ ReadZipEntryRaw(fileZip)
 
 
 Extrai o primeiro arquivo de um `.zip` para a pasta temporária e devolve o seu conteúdo
-como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e não
+como vetor `raw`. É usada para publicar o modelo XGBoost como bytes UTF-8 do JSON, e
+não
 como o contêiner `.zip`, conforme o contrato `FIT_MODEL_XGBOOST_BINARY_LOGISTIC`.
 
 ### Parâmetros
@@ -11803,21 +11860,30 @@ metadados de instância.
 | `modelRegistry` | Inteiro com o identificador do modelo. |
 | `artifactObject` | Nome do tipo de artefato em `ML_LIBRARY_ARTIFACT`. |
 | `nodeName` | Nome do node do `targets`, em snake_case. |
-| `content` | Vetor `raw` (modelo serializado) ou texto JSON de comprimento 1. |
+| `content` | Vetor `raw` (modelo serializado ou PDF) ou texto (JSON ou HTML) de comprimento 1. |
 | `pacotes` | Vetor de caracteres com os pacotes R do BOM. |
 | `durationSeconds` | Duração do node, em segundos (padrão: `0`). |
 
 ### Detalhes
 
 O tipo de artefato é localizado em `dk.ML_LIBRARY_ARTIFACT` por `ARTIFACT_OBJECT`. A
-coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`: `CONTENT_JSON` para documentos e
-tabelas em JSON e `CONTENT_RAW_COMPRESS` para o modelo serializado. A restrição
-`CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo preenchida.
+coluna de destino é `CONTENT_<ARTIFACT_STORAGE>`:
+
+| `ARTIFACT_STORAGE` | Coluna | Uso |
+|---|---|---|
+| `JSON` | `CONTENT_JSON` | documentos e tabelas em JSON |
+| `TEXT` | `CONTENT_TEXT` | relatórios em HTML |
+| `RAW` | `CONTENT_RAW` | arquivos binários sem compressão (ex.: PDF) |
+| `RAW_COMPRESS` | `CONTENT_RAW_COMPRESS` | modelo serializado e compactado |
+
+A restrição `CK_ML_MODEL_ARTIFACT_CONTENT` exige exatamente uma coluna de conteúdo
+preenchida.
 
 Fluxo:
 
 1. Lê o identificador, o armazenamento e o contrato do tipo de artefato.
-1. Converte `content` em bytes: `raw` é mantido; texto JSON é codificado em UTF-8.
+1. Converte `content` em bytes: `raw` é mantido; texto (JSON ou HTML) é codificado
+   em UTF-8.
 1. Monta os metadados com `BuildArtifactMetadata()`.
 1. Substitui a instância anterior do mesmo modelo e tipo e insere a nova.
 
@@ -12098,7 +12164,8 @@ Publish_ML_MODEL_PREDICTION(
 ### Descrição
 
 
-Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com a
+Grava em `ML_MODEL_PREDICTION` a probabilidade e a classe preditas de cada cliente, com
+a
 faixa de risco (verde, amarela ou vermelha) em `PREDICTION_DETAILS`, no formato JSON.
 
 ### Parâmetros
@@ -12284,218 +12351,6 @@ autometric: Background Resource Logging. R package.
 
 *Gerado a partir de `Publish_ML_MODEL_ARTIFACT_LOG.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
 
-## RenderRoxygenToQuarto {#fn-RenderRoxygenToQuarto .unnumbered}
-
-*Renderizar Cabeçalhos roxygen2 em Páginas Quarto*
-
-### Uso
-
-```r
-RenderRoxygenToQuarto(
-  listFunctions = list.files("Funcoes", pattern = "\\.R$", full.names = TRUE),
-  pathOutputQmd = file.path("docs", "help_functions")
-)
-```
-
-### Descrição
-
-
-Lê o cabeçalho roxygen2 de cada arquivo de função informado, converte o conteúdo para
-Markdown do Quarto e grava uma página `.qmd` por função, com o nome da função definida
-no arquivo, além de um índice `index.qmd` agrupado por família. A função também audita
-os cabeçalhos e emite avisos quando encontra divergências entre a documentação e o
-código.
-
-### Parâmetros
-
-| Parâmetro | Descrição |
-|---|---|
-| `listFunctions` | Vetor de caracteres ou lista com os caminhos dos arquivos `.R` a documentar. Caminhos repetidos são considerados uma vez, e as páginas são geradas em ordem alfabética de caminho (padrão: todos os arquivos `.R` da pasta `Funcoes`). |
-| `pathOutputQmd` | Vetor de caracteres de comprimento 1 com a pasta de destino das páginas `.qmd`. A pasta é criada recursivamente quando não existe (padrão: `file.path("docs", "help_functions")`). |
-
-### Detalhes
-
-O projeto não é estruturado como pacote R. Por esse motivo, a função não utiliza
-`roxygen2::roxygenise()` nem gera arquivos `.Rd`. A leitura de cada arquivo é feita por
-`roxygen2::parse_file()` com `env = NULL`, modo em que apenas os comentários `#'` são
-interpretados e nenhum código é avaliado.
-
-::: {.callout-note}
-<i class="fa-solid fa-shield-halved"></i> **Execução Segura:**
-Nenhuma função documentada é carregada ou executada. O nome e os argumentos de cada
-função são obtidos por `parse()`, que apenas constrói a árvore sintática do arquivo.
-:::
-
-O processamento segue as etapas:
-
-#. leitura da primeira atribuição de primeiro nível de cada arquivo, que define o nome
-   da página; quando não há atribuição, é usado o nome do arquivo;
-#. leitura dos blocos roxygen2 e das famílias declaradas em `family`;
-#. auditoria e conversão do primeiro bloco de cada arquivo em página `.qmd`;
-#. gravação do índice `index.qmd`, com uma tabela por família.
-
-Cada página começa com um cabeçalho YAML, em que `title` é o nome da função e
-`subtitle` é a tag `title` do roxygen2. As tags são mapeadas para as seções:
-
-+-----------------------+----------------------------------------------------+
-| Tag roxygen2          | Seção da página                                    |
-+=======================+====================================================+
-| `usage`               | Uso, em bloco de código R                          |
-+-----------------------+----------------------------------------------------+
-| `description`         | Descrição                                          |
-+-----------------------+----------------------------------------------------+
-| `param`               | Parâmetros, em tabela                              |
-+-----------------------+----------------------------------------------------+
-| `details`             | Detalhes                                           |
-+-----------------------+----------------------------------------------------+
-| `section`             | Uma seção por ocorrência, com o título da tag      |
-+-----------------------+----------------------------------------------------+
-| `return` ou `returns` | Retorno                                            |
-+-----------------------+----------------------------------------------------+
-| `examples`            | Exemplos, em bloco de código R não executado       |
-+-----------------------+----------------------------------------------------+
-| `family`              | Família, com links para as demais funções do grupo |
-+-----------------------+----------------------------------------------------+
-| `seealso`             | Ver também, em lista com links                     |
-+-----------------------+----------------------------------------------------+
-| `references`          | Referências                                        |
-+-----------------------+----------------------------------------------------+
-
-As marcações Rd são convertidas com tratamento de chaves aninhadas:
-
-+------------------------+---------------------------------------------------------+
-| Marcação Rd            | Resultado no Quarto                                     |
-+========================+=========================================================+
-| `eqn`                  | Fórmula em linha, entre `$`                             |
-+------------------------+---------------------------------------------------------+
-| `deqn`                 | Fórmula em bloco, entre `$$`                            |
-+------------------------+---------------------------------------------------------+
-| `link` com pacote      | Referência no formato `pacote::funcao`                  |
-+------------------------+---------------------------------------------------------+
-| `link` sem pacote      | Link para a página `.qmd` da função, quando documentada |
-+------------------------+---------------------------------------------------------+
-| `code`                 | Código em linha                                         |
-+------------------------+---------------------------------------------------------+
-| `href` e `url`         | Link Markdown                                           |
-+------------------------+---------------------------------------------------------+
-| `emph` e `strong`      | Itálico e negrito                                       |
-+------------------------+---------------------------------------------------------+
-| `dontrun` e `donttest` | Removidas, preservando o código interno                 |
-+------------------------+---------------------------------------------------------+
-
-O selo `lifecycle::badge("estagio")` escrito como código R inline vira imagem com link
-para a descrição do estágio, com texto alternativo "Ciclo de vida: <Estágio>" para leitores
-de tela e sem legenda de figura; o `.svg` é copiado do pacote lifecycle para a subpasta
-`figures`. Sem o pacote, o selo vira o nome do estágio em negrito. Callouts, ícones,
-tabelas em grade, listas `#.` e fórmulas `$...$` já estão em sintaxe do Quarto e são
-copiados sem alteração.
-
-::: {.callout-warning}
-<i class="fa-solid fa-triangle-exclamation"></i> **Seções Omitidas:**
-As seções Fluxo Lógico e Funções Chamadas contêm código R inline, avaliado apenas na
-geração de arquivos `.Rd`, e são omitidas das páginas. As tags `export`, `importFrom` e
-`eval` também são ignoradas, pois dependem da compilação de um pacote.
-:::
-
-::: {.callout-important}
-<i class="fa-solid fa-circle-exclamation"></i> **Interrupções e Codificação:**
-A execução é interrompida com erro quando `listFunctions` está vazio, quando algum
-arquivo não existe, quando um arquivo tem erro de sintaxe R ou quando uma marcação Rd
-tem chave sem fechamento. A leitura e a gravação assumem UTF-8; em Linux, a sessão deve
-usar um locale UTF-8.
-:::
-
-### Ciclo de Vida
-
-Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
-pode mudar entre versões 0.x sem garantia de compatibilidade.
-
-### Auditoria dos Cabeçalhos
-
-A função emite um aviso (`warning`), sem interromper o processamento, quando:
-
-- faltam as tags `title`, `usage`, `description`, `details`, `return` ou `examples`;
-- alguma linha do bloco roxygen2 excede 90 caracteres;
-- o nome do arquivo difere do nome da função definida;
-- existe argumento da função sem `param` ou `param` sem argumento correspondente; a
-  verificação é omitida quando o objeto definido não é uma `function`;
-- o arquivo não contém cabeçalho roxygen2, caso em que nenhuma página é gerada.
-
-### Efeitos Colaterais
-
-- grava uma página `.qmd` por função e o índice `index.qmd` em `pathOutputQmd`,
-  sobrescrevendo arquivos existentes com o mesmo nome;
-- cria `pathOutputQmd` e a subpasta `figures` quando não existem;
-- copia os selos de ciclo de vida usados do pacote lifecycle para `figures`;
-- emite mensagens (`message`) e avisos (`warning`) no console.
-
-Nenhum arquivo de `listFunctions` é alterado, e nenhuma conexão externa é aberta.
-
-### Complexidade Computacional
-
-Sendo $n$ o número de arquivos, $L_i$ o número de caracteres do arquivo $i$
-e $k_i$ o número de marcações Rd do seu cabeçalho, o custo total é:
-
-$$T(n) = O\left(\sum_{i=1}^{n} L_i \, (1 + k_i)\right)$$
-
-O fator $k_i$ decorre da conversão das marcações, que percorre o texto da tag
-novamente a cada substituição.
-
-### Retorno
-
-Retorna invisivelmente (`invisible`) um vetor de caracteres com os caminhos
-dos arquivos gerados: uma página `.qmd` por arquivo com cabeçalho roxygen2, seguida
-do índice `index.qmd`, que é sempre gerado. Os arquivos `.svg` copiados não fazem
-parte do vetor retornado.
-
-### Exemplos
-
-```r
-# A partir da raiz do projeto predictive.factory
-source(file.path("Funcoes", "RenderRoxygenToQuarto.R"))
-
-qmdFiles <- RenderRoxygenToQuarto(
-  listFunctions = list.files("Funcoes", pattern = "\\\\.R$", full.names = TRUE),
-  pathOutputQmd = file.path("docs", "help_functions")
-)
-```
-
-### Família
-
-**Documentação**
-
-### Ver também
-
-- `roxygen2::parse_file`
-- `base::parse`
-- `lifecycle::badge`
-- `tools::file_path_sans_ext`
-
-### Referências
-
-Knuth, D. E. (1984). Literate Programming. The Computer Journal, 27(2), 97-111.
-<https://doi.org/10.1093/comjnl/27.2.97>
-
-Wickham, H., Danenberg, P., Csárdi, G., & Eugster, M. roxygen2: In-Line Documentation
-for R.
-<https://roxygen2.r-lib.org/>
-
-R Core Team. Writing R Extensions: Writing R documentation files.
-<https://cran.r-project.org/doc/manuals/r-release/R-exts.html>
-
-Quarto: Markdown Basics, Callout Blocks e Document Options.
-<https://quarto.org/docs/authoring/markdown-basics.html>
-
-Pandoc User's Guide: Tables e Ordered Lists.
-<https://pandoc.org/MANUAL.html>
-
-Henry, L., & Wickham, H. lifecycle: Lifecycle stages.
-<https://lifecycle.r-lib.org/articles/stages.html>
-
----
-
-*Gerado a partir de `RenderRoxygenToQuarto.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
-
 ## Generate_TARGET (desercao) {#fn-desercao-Generate_TARGET .unnumbered}
 
 *Gerar o Target DESERCAO*
@@ -12517,7 +12372,8 @@ Generate_TARGET(
 
 
 Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de deserção
-(`DESERCAO`): `TARGET` é verdadeiro para o cliente válido que ficou inativo no período do
+(`DESERCAO`): `TARGET` é verdadeiro para o cliente válido que ficou inativo no período
+do
 target.
 
 ### Parâmetros
@@ -12538,7 +12394,8 @@ target.
     `dataTargetLimit`;
 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
-    própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro dia
+    própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro
+    dia
     do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
@@ -12615,7 +12472,8 @@ Generate_TARGET(
 
 
 Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de entrada
-de consentimento de Open Finance (`OF_INFLOW`): `TARGET` é verdadeiro para o cliente válido
+de consentimento de Open Finance (`OF_INFLOW`): `TARGET` é verdadeiro para o cliente
+válido
 cujo primeiro consentimento de entrada ocorreu no período do target.
 
 ### Parâmetros
@@ -12637,7 +12495,8 @@ cujo primeiro consentimento de entrada ocorreu no período do target.
     `dataTargetStart` e `dataTargetLimit`;
 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
-    própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro dia
+    própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro
+    dia
     do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
@@ -12708,7 +12567,8 @@ Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW(dataReferencia)
 
 
 Mantém no Oracle Database a tabela `OF_HIST_PRIMEIRO_CONSENT_INFLOW`, com a data do
-primeiro consentimento autorizado de Open Finance de entrada (consentimentos recebidos pelo Banrisul) de cada cliente. É a
+primeiro consentimento autorizado de Open Finance de entrada (consentimentos recebidos
+pelo Banrisul) de cada cliente. É a
 fonte do evento usada por `Generate_TARGET()` da learning task.
 
 ### Parâmetros
@@ -12721,7 +12581,8 @@ fonte do evento usada por `Generate_TARGET()` da learning task.
 
 1. verifica se a tabela já possui consentimentos a partir de `dataReferencia`; nesse
     caso, encerra sem reprocessar;
-1. lê `RECEPT_CONSENTIMENTO_CLI_BTO` com `COD_SITUACAO_CONSENTIMENTO = 1` (`AUTHORISED`);
+1. lê `RECEPT_CONSENTIMENTO_CLI_BTO` com `COD_SITUACAO_CONSENTIMENTO = 1`
+   (`AUTHORISED`);
 1. calcula, por `SEQUENCIA_CLIENTE`, a menor `DATA_REFERENCIA`
     (`PRIMEIRO_CONSENT_INFLOW`);
 1. recria a tabela por `DbCreateTableFromQuery()`.
@@ -12786,7 +12647,8 @@ Generate_TARGET(
 
 
 Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de saída de
-consentimento de Open Finance (`OF_OUTFLOW`): `TARGET` é verdadeiro para o cliente válido
+consentimento de Open Finance (`OF_OUTFLOW`): `TARGET` é verdadeiro para o cliente
+válido
 cujo primeiro consentimento de saída ocorreu no período do target.
 
 ### Parâmetros
@@ -12802,13 +12664,14 @@ cujo primeiro consentimento de saída ocorreu no período do target.
 
 ### Detalhes
 
-1. atualiza o histórico do primeiro consentimento de saída até
-    `dataTargetLimit`, por meio de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
+1. atualiza o histórico do primeiro consentimento de saída até `dataReferencia`, por
+    meio de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
 1. une os clientes válidos de treino aos clientes com `PRIMEIRO_CONSENT_OUTFLOW` entre
     `dataTargetStart` e `dataTargetLimit`;
 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
-    própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro dia
+    própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro
+    dia
     do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
@@ -12879,7 +12742,8 @@ Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW(dataReferencia)
 
 
 Mantém no Oracle Database a tabela `OF_HIST_PRIMEIRO_CONSENT_OUTFLOW`, com a data do
-primeiro consentimento autorizado de Open Finance de saída (consentimentos transmitidos pelo Banrisul) de cada cliente. É a
+primeiro consentimento autorizado de Open Finance de saída (consentimentos transmitidos
+pelo Banrisul) de cada cliente. É a
 fonte do evento usada por `Generate_TARGET()` da learning task.
 
 ### Parâmetros

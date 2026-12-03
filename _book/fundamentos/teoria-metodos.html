@@ -1213,12 +1213,6 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1315,7 +1309,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">02/12/2026</p>
+      <p class="date-modified">03/12/2026</p>
     </div>
   </div>
     
@@ -1554,7 +1548,7 @@ Figura&nbsp;3.2: Janelas de treino e de predição para a data de referência 1�
 <p><strong>Como usar.</strong> Use <em>Prev</em>, <em>Play</em> e <em>Next</em> para avançar pelas etapas; o idioma muda em <em>EN</em> e <em>PT</em>. O plano, a tabela e o código em R andam juntos a cada etapa.</p>
 <p><strong>Como interpretar.</strong> O ADASYN cria eventos sintéticos onde a classe minoritária é mais difícil de aprender; o NearMiss mantém os não eventos mais próximos da classe minoritária e remove os mais distantes, redundantes para a fronteira. Observe como a fronteira entre as classes fica mais nítida sem alterar a distribuição das features.</p>
 </div>
-<p>Na implementação, <code>BalanceClass()</code> aplica o método definido na opção <code>predy_balance_class</code>: ADASYN com NearMiss, pela biblioteca <code>sbyadanear</code>, ou random undersampling, que é mais rápido e é o padrão atual. O imbalanced data treatment é aplicado somente na parte de treino de cada fold, nunca nos dados de validação ou de teste, que mantêm a proporção real de eventos. No ajuste final, os eventos recebem peso 10 e o modelo parte da proporção de eventos observada (base margin).</p>
+<p>Na implementação, <code>BalanceClass()</code> aplica o método definido na opção <code>predy_balance_class</code>: ADASYN com NearMiss, pela biblioteca <code>sbyadanear</code>, ou random undersampling, que é mais rápido e é o padrão atual. O imbalanced data treatment é aplicado somente na parte de treino de cada fold, nunca nos dados de validação ou de teste, que mantêm a proporção real de eventos. Depois do balanceamento, os eventos da parte de treino recebem peso 10, tanto nos folds do tuning quanto no ajuste final (<code>BuildDMatrixXGBoost()</code>).</p>
 <p>O ADASYN e o NearMiss procuram vizinhos mais próximos, operação cara com milhões de clientes. A biblioteca <code>sbyadanear</code> foi escrita para o servidor do projeto, com instruções vetoriais AVX-512 e a biblioteca oneMKL.</p>
 <iframe id="frame-sby-avx512" class="pf-frame" src="../widgets/sbyadanear_avx512.html" title="Motor numérico AVX-512 e oneMKL" loading="lazy" style="min-height:780px"></iframe>
 <div class="pf-guia-interativo">
@@ -1584,7 +1578,7 @@ Figura&nbsp;3.2: Janelas de treino e de predição para a data de referência 1�
 </section>
 <section id="sec-tuning" class="level2" data-number="3.10">
 <h2 data-number="3.10" class="anchored" data-anchor-id="sec-tuning"><span class="header-section-number">3.10</span> Hyperparameter tuning</h2>
-<p>Os hiperparâmetros do XGBoost (número de árvores, profundidade, taxa de aprendizado, amostragem de linhas e colunas, regularização) não são aprendidos no treino e precisam ser escolhidos. A Bayesian optimization trata o desempenho do modelo como uma função desconhecida dos hiperparâmetros: ajusta um modelo probabilístico (um processo gaussiano) aos resultados já obtidos e escolhe o próximo ponto pelo expected improvement, equilibrando exploração e aproveitamento <span class="citation" data-cites="snoek2012 shahriari2016">(<a href="../apendices/referencias.html#ref-shahriari2016" role="doc-biblioref">Shahriari et al., 2016</a>; <a href="../apendices/referencias.html#ref-snoek2012" role="doc-biblioref">Snoek; Larochelle; Adams, 2012</a>)</span>.</p>
+<p>Os hiperparâmetros do XGBoost (profundidade, taxa de aprendizado, amostragem de linhas e colunas, regularização) não são aprendidos no treino e precisam ser escolhidos; o número de árvores é definido pelo early stopping. A Bayesian optimization trata o desempenho do modelo como uma função desconhecida dos hiperparâmetros: ajusta um modelo probabilístico (um processo gaussiano) aos resultados já obtidos e escolhe o próximo ponto pelo expected improvement, equilibrando exploração e aproveitamento <span class="citation" data-cites="snoek2012 shahriari2016">(<a href="../apendices/referencias.html#ref-shahriari2016" role="doc-biblioref">Shahriari et al., 2016</a>; <a href="../apendices/referencias.html#ref-snoek2012" role="doc-biblioref">Snoek; Larochelle; Adams, 2012</a>)</span>.</p>
 <p>Cada ponto avaliado é medido por 5-fold cross-validation estratificada na base de treino. Em cada fold, 80% da parte de análise é balanceada e usada no treino e 20% servem para o early stopping; o fold de avaliação mede a PR-AUC. O tuning maximiza a PR-AUC média dos cinco folds, a mesma métrica do artigo <span class="citation" data-cites="kohavi1995">(<a href="../apendices/referencias.html#ref-kohavi1995" role="doc-biblioref">Kohavi, 1995</a>)</span>.</p>
 <iframe id="frame-validacao-cruzada" class="pf-frame" src="../widgets/validacao_cruzada.html" title="Validação cruzada K-fold" loading="lazy"></iframe>
 <div class="pf-guia-interativo">

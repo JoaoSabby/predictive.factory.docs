@@ -1228,12 +1228,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/RenderRoxygenToQuarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RenderRoxygenToQuarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../referencia/learning-tasks/desercao/Generate_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generate_TARGET · desercao</span></a>
   </div>
@@ -1322,7 +1316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">02/12/2026</p>
+      <p class="date-modified">03/12/2026</p>
     </div>
   </div>
     
@@ -1441,8 +1435,8 @@ Tabela&nbsp;4.1: Parâmetros de <code>RunPipeline()</code> ajustados no <code>_M
 <pre class="mermaid mermaid-js" data-label="fig-executar">flowchart TD
   A["_Main.R&lt;br/&gt;RunPipeline()"] --&gt; B{"Outra execução&lt;br/&gt;em andamento?"}
   B -- "sim" --&gt; X["Interrompe&lt;br/&gt;(predictive_factory.lock)"]
-  B -- "não" --&gt; C{"Modelo já existe&lt;br/&gt;no Oracle?"}
-  C -- "sim" --&gt; Y["Encerra sem reprocessar"]
+  B -- "não" --&gt; C{"Modelo já existe&lt;br/&gt;no Oracle ou em dk?"}
+  C -- "sim" --&gt; Y["Completa o deploy pendente&lt;br/&gt;e encerra sem reprocessar"]
   C -- "não" --&gt; D["Configuração, contexto de im&lt;br/&gt;e opções (SetOptions)"]
   D --&gt; E["tar_make()&lt;br/&gt;features, modelagem, predição e publicação em im"]
   E --&gt; F["Identificadores definitivos&lt;br/&gt;(AssignIdentifiers_ML_IM)"]

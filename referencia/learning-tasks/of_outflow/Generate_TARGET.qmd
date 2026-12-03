@@ -22,7 +22,8 @@ Generate_TARGET(
 [![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 
 Gera a tabela in-memory `IM_ML_TARGET_{targetModel}` com o target do modelo de saída de
-consentimento de Open Finance (`OF_OUTFLOW`): `TARGET` é verdadeiro para o cliente válido
+consentimento de Open Finance (`OF_OUTFLOW`): `TARGET` é verdadeiro para o cliente
+válido
 cujo primeiro consentimento de saída ocorreu no período do target.
 
 ## Parâmetros
@@ -38,13 +39,14 @@ cujo primeiro consentimento de saída ocorreu no período do target.
 
 ## Detalhes
 
-1. atualiza o histórico do primeiro consentimento de saída até
-    `dataTargetLimit`, por meio de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
+1. atualiza o histórico do primeiro consentimento de saída até `dataReferencia`, por
+    meio de `Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW()`;
 1. une os clientes válidos de treino aos clientes com `PRIMEIRO_CONSENT_OUTFLOW` entre
     `dataTargetStart` e `dataTargetLimit`;
 1. atribui `TARGET = 1` a esses clientes e `0` aos demais;
 1. registra em `EVENT_DATE` o primeiro mês do evento na janela, para os positivos, e a
-    própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro dia
+    própria `dataReferencia`, para os negativos; `EVENT_DATE` é truncada ao primeiro
+    dia
     do mês, pois o evento ocorre uma única vez por cliente; como `TRUNC` já devolve
     `DATE`, `EVENT_DATE` não passa por `DbCastToDate()`, cujo `TO_DATE` converteria a
     data em texto pelo `NLS_DATE_FORMAT` da sessão antes de interpretá-la;
@@ -99,4 +101,4 @@ retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `Generate_TARGET.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Generate_TARGET.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

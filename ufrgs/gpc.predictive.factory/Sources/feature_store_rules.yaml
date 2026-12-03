@@ -455,9 +455,8 @@
   description: Classificação de risco no mês de referência; texto de dois caracteres
   check_sql: '"VegClassificacaoRisco" BETWEEN 1 AND 12 OR "VegClassificacaoRisco" = 99'
   rule:
-    type: between
-    left: 1.0
-    right: 12.0
+    type: expr
+    sql: VegClassificacaoRisco IS NULL OR (VegClassificacaoRisco BETWEEN 1 AND 12 OR VegClassificacaoRisco = 99)
 - column: VegFuncPublico
   lineage: RISCO_CLIENTE
   data_type: INTEGER

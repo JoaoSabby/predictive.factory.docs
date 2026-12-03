@@ -167,8 +167,10 @@ def gerar_regras(lineagePorFeature, descricaoPorFeature):
         condicao = checks.get(nome)
         if condicao:
             regra["check_sql"] = condicao
-            lista = re.search(r"IN \((.*)\)", condicao)
-            faixa = re.search(r"BETWEEN (-?[\d.]+) AND (-?[\d.]+)", condicao)
+            # Regras simples somente quando representam o predicado inteiro; predicados
+            # compostos (ex.: faixa OR valor especial) seguem como expressao SQL completa
+            lista = re.fullmatch(r'"\w+" IN \((.*)\)', condicao)
+            faixa = re.fullmatch(r'"\w+" BETWEEN (-?[\d.]+) AND (-?[\d.]+)', condicao)
             minimo = re.fullmatch(r'"\w+" (>=|>) (-?[\d.]+)', condicao)
             if lista:
                 itens = [i.strip() for i in lista.group(1).split(",")]
@@ -179,7 +181,11 @@ def gerar_regras(lineagePorFeature, descricaoPorFeature):
             elif minimo:
                 regra["rule"] = {"type": "gte" if minimo.group(1) == ">=" else "gt", "value": float(minimo.group(2))}
             else:
-                regra["rule"] = {"type": "expr", "sql": condicao.replace('"', "")}
+                # O CHECK aceita NULL; a expressao repete essa semantica nas colunas opcionais
+                sqlRegra = condicao.replace('"', "")
+                if not notNull:
+                    sqlRegra = f"{nome} IS NULL OR ({sqlRegra})"
+                regra["rule"] = {"type": "expr", "sql": sqlRegra}
         regras.append(regra)
     cabecalho = ("# Gerado por scripts/features-catalogo.py a partir do DDL DuckDB de ML_FEATURE_STORE e\n"
                  "# dos cabecalhos roxygen das lineages. Nao editar a mao.\n"

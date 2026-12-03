@@ -9,11 +9,11 @@
 #' O script de busca do Quarto lê o índice `search.json` com `fetch()`, que o navegador
 #' bloqueia em `file://`, e exibe um alerta. Este script:
 #'
-#' 1. lê o `_book/search.json` gerado pelo Quarto;
+#' 1. lê o `_technical_guide/search.json` gerado pelo Quarto;
 #' 1. grava o índice como variável JavaScript no início do `quarto-search.js`;
 #' 1. troca a leitura via `fetch()` pelo uso dessa variável e remove o alerta.
 #'
-#' O arquivo alterado fica apenas em `_book/`; os arquivos do Quarto não mudam. Em uma
+#' O arquivo alterado fica apenas em `_technical_guide/`; os arquivos do Quarto não mudam. Em uma
 #' renderização parcial (um único arquivo), a busca pode não ser gerada, e o script
 #' encerra sem alterações.
 #'
@@ -29,8 +29,8 @@
 #' {{< include /docs/authors.qmd >}}
 
 ## Localizar os arquivos gerados pela renderizacao
-# Pasta de saida informada pelo Quarto (padrao: _book)
-pastaSaida <- Sys.getenv("QUARTO_PROJECT_OUTPUT_DIR", "_book")
+# Pasta de saida informada pelo Quarto (padrao: _technical_guide)
+pastaSaida <- Sys.getenv("QUARTO_PROJECT_OUTPUT_DIR", "_technical_guide")
 arquivoIndice <- file.path(pastaSaida, "search.json")
 arquivoBusca <- file.path(pastaSaida, "site_libs", "quarto-search", "quarto-search.js")
 

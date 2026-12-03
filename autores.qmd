@@ -80,6 +80,8 @@ Estatística pela USP e doutor pela Faculdade de Medicina da UFRGS. Desenvolvedo
 pacote R voice; pesquisa voz, jurimetria e ensino de Estatística.
 :::
 
+:::
+
 ## Pesquisadores Sêniors {.unnumbered}
 
 ::: {.pf-autores}

@@ -5,7 +5,7 @@ sem acesso à internet.
 
 | Item | Resultado |
 |---|---|
-| Livro | `quarto render --to html` sem avisos; 87 páginas em `_book/` |
+| Livro | `quarto render --to html` sem avisos; 87 páginas em `_technical_guide/` |
 | Execução sem internet | Todas as páginas abertas com as requisições externas bloqueadas, nos temas claro e escuro: nenhuma requisição externa, nenhum erro de JavaScript |
 | Estrutura | Prefácio, Introdução, Fundamentos, teoria e métodos, Implementação (Execução, Resultados, Referência de funções) e Apêndices (Referências, Glossário), no HTML e no PDF |
 | Glossário: marcação | Duas ocorrências no mesmo capítulo, uma em outro capítulo e uma em página de função: mesmo sublinhado pontilhado turquesa, cor do texto preservada, mesma dica |

@@ -8,7 +8,7 @@
 #' @details
 #' O Quarto copia para `site_libs/bootstrap/bootstrap-icons.css` a folha de estilos
 #' completa da biblioteca, com uma classe por ícone. O script lê esse arquivo na pasta de
-#' saída (variável `QUARTO_PROJECT_OUTPUT_DIR`, padrão `_book`), remove as regras cujo
+#' saída (variável `QUARTO_PROJECT_OUTPUT_DIR`, padrão `_technical_guide`), remove as regras cujo
 #' glifo está listado em `glifosRemovidos` (pontos de código da fonte de ícones) e grava o
 #' arquivo. Os arquivos do Quarto e das
 #' fontes do guia não são alterados; quando o arquivo não existe (renderização parcial),
@@ -27,8 +27,8 @@
 #' {{< include /docs/authors.qmd >}}
 
 ## Localizar a folha de estilos gerada
-# Pasta de saida informada pelo Quarto (padrao: _book)
-pastaSaida <- Sys.getenv("QUARTO_PROJECT_OUTPUT_DIR", "_book")
+# Pasta de saida informada pelo Quarto (padrao: _technical_guide)
+pastaSaida <- Sys.getenv("QUARTO_PROJECT_OUTPUT_DIR", "_technical_guide")
 arquivoIcones <- file.path(pastaSaida, "site_libs", "bootstrap", "bootstrap-icons.css")
 
 ## Remover as classes nao usadas

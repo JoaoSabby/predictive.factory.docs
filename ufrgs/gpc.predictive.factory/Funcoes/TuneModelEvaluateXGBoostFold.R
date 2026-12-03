@@ -12,7 +12,7 @@
 #' @details
 #' É a função aplicada a cada fold por `TuneModelEvaluateXGBoostFolds()` nos workers do
 #' plano `future` (`furrr::future_map()`). As matrizes são lidas dos arquivos gravados
-#' por `PrepareTuneModelFoldXGBoost()`, com `params$innerThreads` threads.
+#' por `TuneModelFoldDataXGBoost()`, com `params$innerThreads` threads.
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, extraída de

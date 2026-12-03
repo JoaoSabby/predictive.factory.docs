@@ -74,14 +74,14 @@ predictionData <- PredictModelXGBoost(
 
 **Avaliação do Modelo**
 
-- [EstimateBinaryPerformance](EstimateBinaryPerformance.qmd)
+- [EvaluateModelBinary](EvaluateModelBinary.qmd)
 
 ## Ver também
 
 - [PredictModel](PredictModel.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
 - [TuneModelEvaluateXGBoost](TuneModelEvaluateXGBoost.qmd)
-- [EstimateBinaryPerformance](EstimateBinaryPerformance.qmd)
+- [EvaluateModelBinary](EvaluateModelBinary.qmd)
 
 ## Referências
 

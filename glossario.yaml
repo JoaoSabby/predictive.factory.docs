@@ -150,7 +150,8 @@
 
 "model card": >-
   Documento padronizado que relata o uso pretendido, os dados de avaliação, as métricas
-  e as limitações de um modelo [@mitchell2019].
+  e as limitações de um modelo [@mitchell2019]. No projeto, é o artefato
+  `VETIVER_MODEL_CARD` (@sec-model-card).
 
 "node": >-
   Nó do grafo do pipeline: etapa com comando, dependências e resultado armazenado. No

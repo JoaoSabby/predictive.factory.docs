@@ -1,0 +1,1067 @@
+# Gerado por scripts/features-catalogo.py a partir do DDL DuckDB de ML_FEATURE_STORE e
+# dos cabecalhos roxygen das lineages. Nao editar a mao.
+# Usado por PublishPointblankAgent() e PublishPointblankInformant().
+- column: ID_ML_FEATURE_GENERATION
+  lineage: CHAVE
+  data_type: INTEGER
+  not_null: true
+  description: Identificador da geração de features (`ML_FEATURE_GENERATION`)
+- column: DATA_REFERENCIA
+  lineage: CHAVE
+  data_type: DATE
+  not_null: true
+  description: Data de referência da geração, sempre no dia 01 do mês
+  check_sql: '"DATA_REFERENCIA" = date_trunc(''month'', "DATA_REFERENCIA")::DATE'
+  rule:
+    type: expr
+    sql: DATA_REFERENCIA = date_trunc('month', DATA_REFERENCIA)::DATE
+- column: SEQUENCIA_CLIENTE
+  lineage: CHAVE
+  data_type: INTEGER
+  not_null: true
+  description: Identificador do cliente
+  check_sql: '"SEQUENCIA_CLIENTE" > 0'
+  rule:
+    type: gt
+    value: 0.0
+- column: AgenciaDigital
+  lineage: HISTORICO_AGENCIA
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: `TRUE` quando `COD_AGENCIA == 1800`'
+  check_sql: '"AgenciaDigital" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: CicloVida
+  lineage: POS_KPI_CLIENTE_PF_MES
+  data_type: INTEGER
+  not_null: false
+  description: Ciclo de vida do cliente (`CICLO_VIDA`); inteiro de dois dígitos
+  check_sql: '"CicloVida" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: CreditoTomadoBanrisul
+  lineage: TOMADOR_CREDITO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do crédito no Banrisul, com zero para meses ausentes; decimal (12, 2)
+  check_sql: '"CreditoTomadoBanrisul" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: CreditoTomadoSFN
+  lineage: TOMADOR_CREDITO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do crédito no SFN, com imputação pelo valor do Banrisul; decimal (12, 2)
+  check_sql: '"CreditoTomadoSFN" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: EstadoCivil
+  lineage: HISTORICO_CLIENTE
+  data_type: INTEGER
+  not_null: false
+  description: Estado civil (`ESTADO_CIVIL`); texto de um caractere
+  check_sql: '"EstadoCivil" BETWEEN 1 AND 7'
+  rule:
+    type: between
+    left: 1.0
+    right: 7.0
+- column: Idade
+  lineage: CLIENTE
+  data_type: INTEGER
+  not_null: false
+  description: Idade em anos completos no fim do mês de referência; inteiro
+  check_sql: '"Idade" BETWEEN 0 AND 140'
+  rule:
+    type: between
+    left: 0.0
+    right: 140.0
+- column: MaturidadeDigital
+  lineage: POS_KPI_CLIENTE_PF_MES
+  data_type: INTEGER
+  not_null: false
+  description: Maturidade digital (`MATURIDADE_DIGITAL`); texto de um caractere
+  check_sql: '"MaturidadeDigital" BETWEEN 1 AND 4'
+  rule:
+    type: between
+    left: 1.0
+    right: 4.0
+- column: Montante_BAN
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Soma dos montantes no Banrisul em todos os grupos
+  check_sql: '"Montante_BAN" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_BAN_CARTAO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_BAN_CARTAO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_BAN_CHEQUE_ESPECIAL
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_BAN_CHEQUE_ESPECIAL" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_BAN_EMPRESTIMO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_BAN_EMPRESTIMO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_BAN_FINANCIAMENTO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_BAN_FINANCIAMENTO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_BAN_IMOBILIARIO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_BAN_IMOBILIARIO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_BAN_LIMITE
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_BAN_LIMITE" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_BAN_OUTROS
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_BAN_OUTROS" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_SFN
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Soma dos montantes no SFN em todos os grupos
+  check_sql: '"Montante_SFN" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_SFN_CARTAO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_SFN_CARTAO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_SFN_CHEQUE_ESPECIAL
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_SFN_CHEQUE_ESPECIAL" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_SFN_EMPRESTIMO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_SFN_EMPRESTIMO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_SFN_FINANCIAMENTO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_SFN_FINANCIAMENTO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_SFN_IMOBILIARIO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_SFN_IMOBILIARIO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_SFN_LIMITE
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_SFN_LIMITE" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Montante_SFN_OUTROS
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desdobramento por grupo de produto de `Montante_BAN`
+  check_sql: '"Montante_SFN_OUTROS" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: NivelEscolaridade
+  lineage: HISTORICO_CLIENTE
+  data_type: INTEGER
+  not_null: false
+  description: Nível de escolaridade (`COD_NIVEL_ESCOLARIDADE`); texto de dois caracteres
+  check_sql: '"NivelEscolaridade" BETWEEN 1 AND 29'
+  rule:
+    type: between
+    left: 1.0
+    right: 29.0
+- column: QtdInstituicoesOUTRAS
+  lineage: SHARE_WALLET
+  data_type: INTEGER
+  not_null: false
+  description: $\max(\mathrm{QtdInstituicoesSFN} - 1, 0)$; inteiro de quatro dígitos
+  check_sql: '"QtdInstituicoesOUTRAS" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: QtdInstituicoesSFN
+  lineage: SHARE_WALLET
+  data_type: INTEGER
+  not_null: false
+  description: Quantidade de instituições financeiras no SFN; inteiro de quatro dígitos
+  check_sql: '"QtdInstituicoesSFN" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: QtdOperacoesSFN
+  lineage: SHARE_WALLET
+  data_type: INTEGER
+  not_null: false
+  description: Quantidade de operações no SFN; inteiro de quatro dígitos
+  check_sql: '"QtdOperacoesSFN" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: RazaoCreditoTomado
+  lineage: TOMADOR_CREDITO
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Mediana mensal da razão Banrisul sobre SFN, limitada a 1; decimal (7, 6)
+  check_sql: '"RazaoCreditoTomado" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Segmento
+  lineage: SEGMENTO_PGC_BDQ
+  data_type: VARCHAR
+  not_null: false
+  description: Descrição do segmento PGC com underline no lugar de espaços; texto de até 22 caracteres
+  check_sql: '"Segmento" IN ( ''AFI_Tomador_Superior'', ''AFI_Tomador'', ''AFI_Ambos'', ''AFI_Investidor'', ''AFI_Neutro'', ''PER_Tomador_Superior'', ''PER_Tomador'', ''PER_Ambos'', ''PER_Investidor'', ''PER_Neutro'', ''VAR_Tomador_Superior'', ''VAR_Tomador'', ''VAR_Ambos'', ''VAR_Investidor'', ''VAR_Neutro'' )'
+  rule:
+    type: in_set
+    set:
+    - AFI_Tomador_Superior
+    - AFI_Tomador
+    - AFI_Ambos
+    - AFI_Investidor
+    - AFI_Neutro
+    - PER_Tomador_Superior
+    - PER_Tomador
+    - PER_Ambos
+    - PER_Investidor
+    - PER_Neutro
+    - VAR_Tomador_Superior
+    - VAR_Tomador
+    - VAR_Ambos
+    - VAR_Investidor
+    - VAR_Neutro
+- column: SegmentoComercial
+  lineage: POS_KPI_CLIENTE_PF_MES
+  data_type: INTEGER
+  not_null: false
+  description: Segmento comercial (`COD_SEGMENTO_COMERCIAL`); texto de dois caracteres
+  check_sql: '"SegmentoComercial" IN (51, 53, 54)'
+  rule:
+    type: in_set
+    set:
+    - 51
+    - 53
+    - 54
+- column: Sexo
+  lineage: CLIENTE
+  data_type: VARCHAR
+  not_null: false
+  description: Sexo cadastral (`SEXO`); texto de um caractere
+  check_sql: '"Sexo" IN (''F'', ''M'')'
+  rule:
+    type: in_set
+    set:
+    - F
+    - M
+- column: ShareOfWallet_CARTAO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Desdobramento por grupo de produto de `ShareOfWallet_GERAL`
+  check_sql: '"ShareOfWallet_CARTAO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: ShareOfWallet_CHEQUE_ESPECIAL
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Desdobramento por grupo de produto de `ShareOfWallet_GERAL`
+  check_sql: '"ShareOfWallet_CHEQUE_ESPECIAL" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: ShareOfWallet_EMPRESTIMO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Desdobramento por grupo de produto de `ShareOfWallet_GERAL`
+  check_sql: '"ShareOfWallet_EMPRESTIMO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: ShareOfWallet_FINANCIAMENTO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Desdobramento por grupo de produto de `ShareOfWallet_GERAL`
+  check_sql: '"ShareOfWallet_FINANCIAMENTO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: ShareOfWallet_GERAL
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Participação geral do Banrisul, pela fórmula de detalhes
+  check_sql: '"ShareOfWallet_GERAL" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: ShareOfWallet_IMOBILIARIO
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Desdobramento por grupo de produto de `ShareOfWallet_GERAL`
+  check_sql: '"ShareOfWallet_IMOBILIARIO" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: ShareOfWallet_LIMITE
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Desdobramento por grupo de produto de `ShareOfWallet_GERAL`
+  check_sql: '"ShareOfWallet_LIMITE" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: ShareOfWallet_OUTROS
+  lineage: SHARE_WALLET
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Desdobramento por grupo de produto de `ShareOfWallet_GERAL`
+  check_sql: '"ShareOfWallet_OUTROS" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: TempoCoorte
+  lineage: POS_KPI_CLIENTE_PF_MES
+  data_type: INTEGER
+  not_null: false
+  description: Tempo de coorte (`TEMPO_COORTE`); inteiro de três dígitos
+  check_sql: '"TempoCoorte" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: TipoCliente
+  lineage: HISTORICO_CLIENTE
+  data_type: VARCHAR
+  not_null: false
+  description: Tipo de cliente (`TIPO_CLIENTE`); texto de dois caracteres
+  check_sql: '"TipoCliente" IN (''GC'', ''ON'', ''PL'', ''OU'')'
+  rule:
+    type: in_set
+    set:
+    - GC
+    - 'ON'
+    - PL
+    - OU
+- column: Ve2FunciBanrisul
+  lineage: CARTEIRA_CLIENTE_META
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: `TRUE` quando há funcionário vinculado (`COD_FUNCIONARIO` não nulo)'
+  check_sql: '"Ve2FunciBanrisul" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Ve6ValorFolhaPgto
+  lineage: FONTE_RENDA
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Soma de `VALOR_FOLHA_PGTO` no mês; decimal (12, 2)
+  check_sql: '"Ve6ValorFolhaPgto" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Ve6ValorRendimento
+  lineage: FONTE_RENDA
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Soma de `VALOR_RENDIMENTO` no mês; decimal (12, 2)
+- column: VegClassificacaoRisco
+  lineage: RISCO_CLIENTE
+  data_type: INTEGER
+  not_null: false
+  description: Classificação de risco no mês de referência; texto de dois caracteres
+  check_sql: '"VegClassificacaoRisco" BETWEEN 1 AND 12 OR "VegClassificacaoRisco" = 99'
+  rule:
+    type: between
+    left: 1.0
+    right: 12.0
+- column: VegFuncPublico
+  lineage: RISCO_CLIENTE
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: perfil de funcionalismo público ou do Banrisul'
+  check_sql: '"VegFuncPublico" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VegLimiteCalculado
+  lineage: RISCO_CLIENTE
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal de `LIMITE_CALCULADO`; decimal (12, 2)
+  check_sql: '"VegLimiteCalculado" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VegLimiteCartao
+  lineage: RISCO_CLIENTE
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal de `LIMITE_CARTAO`; decimal (12, 2)
+  check_sql: '"VegLimiteCartao" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VegLimiteFinal
+  lineage: RISCO_CLIENTE
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal de `LIMITE_FINAL`; decimal (12, 2)
+  check_sql: '"VegLimiteFinal" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VegLimiteMaximo
+  lineage: RISCO_CLIENTE
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal de `LIMITE_MAXIMO`; decimal (12, 2)
+  check_sql: '"VegLimiteMaximo" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VegPerfilCliente
+  lineage: RISCO_CLIENTE
+  data_type: INTEGER
+  not_null: false
+  description: Código do perfil do cliente; texto de quatro caracteres
+  check_sql: '"VegPerfilCliente" BETWEEN 1001 AND 2999'
+  rule:
+    type: between
+    left: 1001.0
+    right: 2999.0
+- column: VegTemCredito
+  lineage: RISCO_CLIENTE
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: `IND_TEM_CREDITO == "S"`; nulo quando o indicador é nulo'
+  check_sql: '"VegTemCredito" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VegTotScore
+  lineage: RISCO_CLIENTE
+  data_type: DECIMAL(2,2)
+  not_null: false
+  description: Score total do cliente no mês de referência; decimal (2, 2)
+  check_sql: '"VegTotScore" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeiIndFolhaBcoAtu
+  lineage: PERFIL_RISCO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: `TRUE` quando o cliente recebe folha de pagamento no banco'
+  check_sql: '"VeiIndFolhaBcoAtu" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VekCreditoTomadoBanrisul_Ori
+  lineage: TOMADOR_CREDITO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do crédito tomado no Banrisul, sem imputação; decimal (12, 2)
+  check_sql: '"VekCreditoTomadoBanrisul_Ori" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VekPossuiCreditoLiquidacao
+  lineage: CREDITO_LIQUIDACAO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: `TRUE` para clientes com operação em crédito em liquidação'
+  check_sql: '"VekPossuiCreditoLiquidacao" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VelCreditoTomadoSFN_Ori
+  lineage: TOMADOR_CREDITO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do crédito tomado no SFN, sem imputação; decimal (12, 2)
+  check_sql: '"VelCreditoTomadoSFN_Ori" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VepLimiteConta
+  lineage: LIMITE_CLI_MES
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal da soma de `LIMITE_CONTA` positivo; decimal (12, 2)
+  check_sql: '"VepLimiteConta" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqCaptacaoIncidencia
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: saldo de captação diferente de zero no mês de referência'
+  check_sql: '"VeqCaptacaoIncidencia" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VeqCaptacaoQtdReducao
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses consecutivos de redução do saldo de captação; inteiro
+  check_sql: '"VeqCaptacaoQtdReducao" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqCaptacaoRecencia
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses desde a última incidência de captação; inteiro
+  check_sql: '"VeqCaptacaoRecencia" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqCaptacaoSaldo
+  lineage: RFM
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do saldo de captação na summary window; decimal (14, 2)
+  check_sql: '"VeqCaptacaoSaldo" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqCreditoIncidencia
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: saldo de crédito diferente de zero no mês de referência'
+  check_sql: '"VeqCreditoIncidencia" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VeqCreditoQtdReducao
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses consecutivos de redução do saldo de crédito; inteiro
+  check_sql: '"VeqCreditoQtdReducao" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqCreditoRecencia
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses desde a última incidência de crédito; inteiro
+  check_sql: '"VeqCreditoRecencia" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqCreditoSaldo
+  lineage: RFM
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do saldo de crédito na summary window; decimal (14, 2)
+  check_sql: '"VeqCreditoSaldo" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqDebitoAutomatico
+  lineage: DEBITO_AUTOMATICO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: `TRUE` para clientes com débito automático'
+  check_sql: '"VeqDebitoAutomatico" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VeqFreqMensalAcumulada
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses acumulados com movimento
+  check_sql: '"VeqFreqMensalAcumulada" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqFreqMensalAcumuladaCaptacao
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses acumulados com incidência de captação
+  check_sql: '"VeqFreqMensalAcumuladaCaptacao" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqFreqMensalAcumuladaCaptacaoRelativa
+  lineage: RFM
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Fração dos meses com incidência de captação
+  check_sql: '"VeqFreqMensalAcumuladaCaptacaoRelativa" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqFreqMensalAcumuladaCompraUso
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses acumulados com compra
+  check_sql: '"VeqFreqMensalAcumuladaCompraUso" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqFreqMensalAcumuladaCompraUsoRelativa
+  lineage: RFM
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Fração dos meses com compra
+  check_sql: '"VeqFreqMensalAcumuladaCompraUsoRelativa" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqFreqMensalAcumuladaCredito
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses acumulados com incidência de crédito
+  check_sql: '"VeqFreqMensalAcumuladaCredito" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqFreqMensalAcumuladaCreditoRelativa
+  lineage: RFM
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Fração dos meses com incidência de crédito
+  check_sql: '"VeqFreqMensalAcumuladaCreditoRelativa" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqFreqMensalAcumuladaRelativa
+  lineage: RFM
+  data_type: DECIMAL(7,6)
+  not_null: false
+  description: Fração dos meses da série com movimento; decimal (7, 6)
+  check_sql: '"VeqFreqMensalAcumuladaRelativa" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqIncidenciaCompra
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: movimento em `MTB_EFETIVO_MENSAL` no mês de referência'
+  check_sql: '"VeqIncidenciaCompra" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VeqPossuiComposicaoDivida
+  lineage: COMPOSICAO_DIVIDA
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: `TRUE` para clientes com conta de composição de dívida na janela'
+  check_sql: '"VeqPossuiComposicaoDivida" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VeqQtdTransacoesMensaisUnica
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Número de registros de movimento no mês de referência; inteiro
+  check_sql: '"VeqQtdTransacoesMensaisUnica" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqRecenciaCompra
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses desde o último movimento; inteiro
+  check_sql: '"VeqRecenciaCompra" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqSaldoVeqSaldoContaCorrente
+  lineage: SLD_CONTA_CORR_POUP
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal da soma dos saldos em depósito à vista; decimal (10, 2)
+  check_sql: '"VeqSaldoVeqSaldoContaCorrente" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqSaldoVeqSaldoPoupanca
+  lineage: SLD_CONTA_CORR_POUP
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal da soma dos saldos em poupança; decimal (10, 2)
+  check_sql: '"VeqSaldoVeqSaldoPoupanca" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VeqTemCartaoCredito
+  lineage: CARTAO_CREDITO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: cliente com saldo em conta do grupo de gestão 105'
+  check_sql: '"VeqTemCartaoCredito" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VeqUsaCartaoCredito
+  lineage: CARTAO_CREDITO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: cliente com valor positivo no subgrupo 30107'
+  check_sql: '"VeqUsaCartaoCredito" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VeqVolumeTransacoesMensaisTotal
+  lineage: RFM
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do volume total; decimal (14, 2)
+- column: VerQtdProdutos
+  lineage: BHL_MARGEM_CONTRIBUICAO
+  data_type: INTEGER
+  not_null: false
+  description: Mediana mensal do número de produtos BACEN distintos (`COD_PRODUTO_BACEN`); inteiro
+  check_sql: '"VerQtdProdutos" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VerSdMensalVlrMc
+  lineage: BHL_MARGEM_CONTRIBUICAO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Desvio padrão amostral da soma mensal de `VLR_MC`; decimal (12, 4)
+  check_sql: '"VerSdMensalVlrMc" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VerTotalMensalVlrEfetivo
+  lineage: BHL_MARGEM_CONTRIBUICAO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal da soma de `VLR_EFETIVO`; decimal (12, 2)
+  check_sql: '"VerTotalMensalVlrEfetivo" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VerTotalMensalVlrMc
+  lineage: BHL_MARGEM_CONTRIBUICAO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal da soma de `VLR_MC`; decimal (12, 2)
+- column: VewQtdDebitoAutomatico
+  lineage: DEBITO_AUTOMATICO
+  data_type: INTEGER
+  not_null: false
+  description: Número de registros de contas de débito automático no mês; inteiro de dois dígitos
+  check_sql: '"VewQtdDebitoAutomatico" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Vf4Categoria
+  lineage: HISTORICO_AGENCIA
+  data_type: VARCHAR
+  not_null: false
+  description: Categoria da agência (`CATEGORIA`); texto de um caractere
+  check_sql: '"Vf4Categoria" IN (''A'', ''B'', ''C'', ''D'', ''E'', ''F'')'
+  rule:
+    type: in_set
+    set:
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+- column: Vf4Sureg
+  lineage: HISTORICO_AGENCIA
+  data_type: INTEGER
+  not_null: false
+  description: Código da superintendência regional (`COD_SUREG`); texto de até quatro caracteres
+  check_sql: '"Vf4Sureg" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VfpIncidenciaCompraUso
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: compra em `TRANSACOES` no mês de referência'
+  check_sql: '"VfpIncidenciaCompraUso" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: VfpQtdDigitalConsulta
+  lineage: USO_DIGITAL
+  data_type: INTEGER
+  not_null: false
+  description: Mediana mensal da quantidade de consultas; inteiro de quatro dígitos
+  check_sql: '"VfpQtdDigitalConsulta" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VfpQtdDigitalFinanceiro
+  lineage: USO_DIGITAL
+  data_type: INTEGER
+  not_null: false
+  description: Mediana mensal da quantidade de transações financeiras; inteiro de quatro dígitos
+  check_sql: '"VfpQtdDigitalFinanceiro" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: VfpRecenciaCompraUso
+  lineage: RFM
+  data_type: INTEGER
+  not_null: false
+  description: Meses desde a última compra; inteiro
+  check_sql: '"VfpRecenciaCompraUso" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Vh4PossuiPortabilidadeSalarioSaida
+  lineage: PORTABILIDADE_SALARIO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: valor líquido de saída positivo'
+  check_sql: '"Vh4PossuiPortabilidadeSalarioSaida" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Vh4TipoPortabilidadeSalario_E
+  lineage: PORTABILIDADE_SALARIO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: somente entrada'
+  check_sql: '"Vh4TipoPortabilidadeSalario_E" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Vh4TipoPortabilidadeSalario_ES
+  lineage: PORTABILIDADE_SALARIO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: entrada e saída positivas'
+  check_sql: '"Vh4TipoPortabilidadeSalario_ES" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Vh4TipoPortabilidadeSalario_S
+  lineage: PORTABILIDADE_SALARIO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: somente saída'
+  check_sql: '"Vh4TipoPortabilidadeSalario_S" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Vh4ValorLiquidoPortabilidadeSalarioSaida
+  lineage: PORTABILIDADE_SALARIO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Saída menos entrada; decimal (10, 2)
+- column: Vh4ValorPortabilidadeSalarioEntrada
+  lineage: PORTABILIDADE_SALARIO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do valor de entrada; decimal (10, 2)
+  check_sql: '"Vh4ValorPortabilidadeSalarioEntrada" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Vh4ValorPortabilidadeSalarioSaida
+  lineage: PORTABILIDADE_SALARIO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do valor de saída; decimal (10, 2)
+  check_sql: '"Vh4ValorPortabilidadeSalarioSaida" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Vh5PossuiPortabilidadeCreditoSaida
+  lineage: PORTABILIDADE_CREDITO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: valor líquido de saída positivo'
+  check_sql: '"Vh5PossuiPortabilidadeCreditoSaida" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Vh5TipoPortabilidadeCredito_E
+  lineage: PORTABILIDADE_CREDITO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: somente entrada (entrada positiva e saída zero)'
+  check_sql: '"Vh5TipoPortabilidadeCredito_E" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Vh5TipoPortabilidadeCredito_ES
+  lineage: PORTABILIDADE_CREDITO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: entrada e saída iguais a zero'
+  check_sql: '"Vh5TipoPortabilidadeCredito_ES" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Vh5TipoPortabilidadeCredito_S
+  lineage: PORTABILIDADE_CREDITO
+  data_type: INTEGER
+  not_null: false
+  description: 'Lógico: somente saída (entrada zero e saída positiva)'
+  check_sql: '"Vh5TipoPortabilidadeCredito_S" IN (0, 1)'
+  rule:
+    type: in_set
+    set:
+    - 0
+    - 1
+- column: Vh5ValorLiquidoPortabilidadeCreditoSaida
+  lineage: PORTABILIDADE_CREDITO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Saída menos entrada; decimal (10, 2)
+- column: Vh5ValorPortabilidadeCreditoEntrada
+  lineage: PORTABILIDADE_CREDITO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do valor de portabilidade de entrada; decimal (16, 2)
+  check_sql: '"Vh5ValorPortabilidadeCreditoEntrada" >= 0'
+  rule:
+    type: gte
+    value: 0.0
+- column: Vh5ValorPortabilidadeCreditoSaida
+  lineage: PORTABILIDADE_CREDITO
+  data_type: DECIMAL(16,2)
+  not_null: false
+  description: Mediana mensal do valor de portabilidade de saída; decimal (16, 2)
+  check_sql: '"Vh5ValorPortabilidadeCreditoSaida" >= 0'
+  rule:
+    type: gte
+    value: 0.0

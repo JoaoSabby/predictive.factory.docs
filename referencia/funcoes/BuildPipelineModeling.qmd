@@ -33,6 +33,7 @@ flowchart LR
   S & F -->|TuneModel| P[/hyperParams/]
   S & F & P -->|FitModel| X[/fileModel/]
   S & F & X -->|EvaluateModel| E[/performanceMetrics/]
+  X -->|EvaluateModelFeatureImportanceXGBoost| I[/featureImportance/]
 ```
 
 ## Nodes do Pipeline
@@ -45,6 +46,7 @@ flowchart LR
 | `hyperParams` | `TuneModel()` | melhores hiperparâmetros e histórico |
 | `fileModel` | `FitModel()` | arquivo do modelo (`format = "file"`) |
 | `performanceMetrics` | `EvaluateModel()` | métricas no holdout (`TEST`) |
+| `featureImportance` | `EvaluateModelFeatureImportanceXGBoost()` | importância das features (gain, cover e frequency) |
 
 ## Ciclo de Vida
 

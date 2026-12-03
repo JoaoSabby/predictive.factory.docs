@@ -973,8 +973,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1003,8 +1003,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1069,8 +1069,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1093,14 +1093,20 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1137,6 +1143,30 @@ div.csl-indent {
   <div class="sidebar-item-container"> 
   <a href="../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -2294,7 +2324,7 @@ Figura&nbsp;2.3: Camadas da organização do conhecimento na Predictive Factory.
 </section>
 <section id="publicação" class="level3" data-number="2.5.3">
 <h3 data-number="2.5.3" class="anchored" data-anchor-id="publicação"><span class="header-section-number">2.5.3</span> Publicação</h3>
-<p><a href="../apendices/glossario.html#gl-publish" class="termo-glossario" data-gl-def="Registro persistente do que o pipeline produziu, para consulta e reuso. No projeto, cabe às funções Publish_ML_*, que gravam features, target, registro do modelo, artefatos e predições nas tabelas ML_* do DuckDB. Do latim publicare, “tornar público” [@cunha2010].">Publicação</a>, do latim <em>publicare</em> (“tornar público”), designa no projeto o registro persistente do que o pipeline produziu. As funções <code>Publish_ML_*</code>, reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo, os artefatos e as predições nas tabelas <code>ML_*</code> do DuckDB, que são consolidadas no banco nativo do DuckDB (<code>dk</code>) e disponibilizadas no Oracle Database (<a href="../implementacao/arquitetura.html#sec-fluxo-dados" class="quarto-xref"><span>Seção 5.2</span></a>). O <a href="../apendices/glossario.html#gl-registry" class="termo-glossario" data-gl-def="Inventário consultável dos modelos e de seus metadados, exigido pela gestão de risco de modelo [@sr262]. No projeto, a tabela ML_MODEL_REGISTRY.">registro</a> é o inventário consultável dos modelos, como exige a gestão de risco de modelo <span class="citation" data-cites="sr262">(<a href="../apendices/referencias.html#ref-sr262" role="doc-biblioref">Board of Governors of the Federal Reserve System, 2026</a>)</span>. Os <a href="../apendices/glossario.html#gl-model-card" class="termo-glossario" data-gl-def="Documento padronizado que relata o uso pretendido, os dados de avaliação, as métricas e as limitações de um modelo [@mitchell2019].">Model Cards</a> propõem um relato padronizado do modelo publicado, com uso pretendido, dados de avaliação e limitações <span class="citation" data-cites="mitchell2019">(<a href="../apendices/referencias.html#ref-mitchell2019" role="doc-biblioref">Mitchell et al., 2019</a>)</span>; análise de 32.111 desses relatos mostrou que a documentação ainda é desigual entre seções <span class="citation" data-cites="liang2024">(<a href="../apendices/referencias.html#ref-liang2024" role="doc-biblioref">Liang et al., 2024</a>)</span>. No projeto, essas informações ficam no registro do modelo e nos contratos dos artefatos (<a href="../implementacao/arquitetura.html#sec-contratos" class="quarto-xref"><span>Seção 5.4</span></a>).</p>
+<p><a href="../apendices/glossario.html#gl-publish" class="termo-glossario" data-gl-def="Registro persistente do que o pipeline produziu, para consulta e reuso. No projeto, cabe às funções Publish_ML_*, que gravam features, target, registro do modelo, artefatos e predições nas tabelas ML_* do DuckDB. Do latim publicare, “tornar público” [@cunha2010].">Publicação</a>, do latim <em>publicare</em> (“tornar público”), designa no projeto o registro persistente do que o pipeline produziu. As funções <code>Publish_ML_*</code>, reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo, os artefatos e as predições nas tabelas <code>ML_*</code> do DuckDB, que são consolidadas no banco nativo do DuckDB (<code>dk</code>) e disponibilizadas no Oracle Database (<a href="../implementacao/arquitetura.html#sec-fluxo-dados" class="quarto-xref"><span>Seção 5.2</span></a>). O <a href="../apendices/glossario.html#gl-registry" class="termo-glossario" data-gl-def="Inventário consultável dos modelos e de seus metadados, exigido pela gestão de risco de modelo [@sr262]. No projeto, a tabela ML_MODEL_REGISTRY.">registro</a> é o inventário consultável dos modelos, como exige a gestão de risco de modelo <span class="citation" data-cites="sr262">(<a href="../apendices/referencias.html#ref-sr262" role="doc-biblioref">Board of Governors of the Federal Reserve System, 2026</a>)</span>. Os <a href="../apendices/glossario.html#gl-model-card" class="termo-glossario" data-gl-def="Documento padronizado que relata o uso pretendido, os dados de avaliação, as métricas e as limitações de um modelo [@mitchell2019]. No projeto, é o artefato VETIVER_MODEL_CARD (@sec-model-card).">Model Cards</a> propõem um relato padronizado do modelo publicado, com uso pretendido, dados de avaliação e limitações <span class="citation" data-cites="mitchell2019">(<a href="../apendices/referencias.html#ref-mitchell2019" role="doc-biblioref">Mitchell et al., 2019</a>)</span>; análise de 32.111 desses relatos mostrou que a documentação ainda é desigual entre seções <span class="citation" data-cites="liang2024">(<a href="../apendices/referencias.html#ref-liang2024" role="doc-biblioref">Liang et al., 2024</a>)</span>. No projeto, essas informações ficam no registro do modelo e nos contratos dos artefatos (<a href="../implementacao/arquitetura.html#sec-contratos" class="quarto-xref"><span>Seção 5.4</span></a>).</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list" style="display: none">
@@ -2476,7 +2506,7 @@ LIANG, Weixin <em>et al.</em> <a href="https://doi.org/10.1038/s42256-024-00857-
 MILES, Alistair; BECHHOFER, Sean. <strong>SKOS Simple Knowledge Organization System Reference</strong>. World Wide Web Consortium, 2009. Disponível em: &lt;<a href="https://www.w3.org/TR/skos-reference/">https://www.w3.org/TR/skos-reference/</a>&gt;
 </div>
 <div id="ref-mitchell2019" class="csl-entry" role="listitem">
-MITCHELL, Margaret <em>et al.</em> <a href="https://doi.org/10.1145/3287560.3287596">Model Cards for Model Reporting</a>. <em>In</em>: ACM, 2019.
+MITCHELL, Margaret <em>et al.</em> <a href="https://doi.org/10.1145/3287560.3287596">Model Cards for Model Reporting</a>. <em>In</em>: New York: ACM, 2019.
 </div>
 <div id="ref-munappy2020" class="csl-entry" role="listitem">
 MUNAPPY, Aiswarya Raj <em>et al.</em> <a href="https://doi.org/10.1145/3379177.3388909">From Ad-Hoc Data Analytics to <span>DataOps</span></a>. <em>In</em>: ACM, 2020.

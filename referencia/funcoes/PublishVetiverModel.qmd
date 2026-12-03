@@ -1,0 +1,96 @@
+---
+subtitle: "Publicar o Modelo como Objeto Vetiver"
+---
+
+# PublishVetiverModel {.unnumbered}
+
+## Uso
+
+```r
+PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Cria o objeto `vetiver_model` a partir do modelo XGBoost final e o grava, versionado,
+no board de pastas do vetiver, dentro da pasta do modelo (`vetiverPath`).
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `fileModel` | Caminho do arquivo do modelo, devolvido por `FitModel()`. |
+| `performanceMetrics` | Data frame com `METRIC` e `ESTIMATE`, devolvido por `EvaluateModel()`. |
+| `modelRunConfig` | Lista de configuração da execução (`LoadPredictiveModelRunConfig()`). |
+
+## Detalhes
+
+O vetiver padroniza o armazenamento, o versionamento e a implantação de modelos
+preditivos. O objeto reúne o booster, o protótipo das features (nomes e
+tipos esperados na predição) e os metadados da execução: identificador do modelo,
+target, data de referência, janelas e métricas do holdout.
+
+O board é uma pasta (`pins::board_folder()`), em
+`Dados/<idModel>/vetiver_board`, dentro do store do `targets`; a remoção do store
+remove também o board. O modelo de referência continua sendo o JSON do XGBoost em
+`ML_MODEL_ARTIFACT` (`FIT_MODEL_XGBOOST_BINARY_LOGISTIC`); o objeto vetiver é a
+camada de implantação e a base do model card (`PublishVetiverModelCard()`), e prepara
+a integração futura com o MLflow.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Efeitos Colaterais
+
+- grava uma nova versão do pin `<idModel>` em `modelRunConfig$paths$vetiverPath`.
+
+## Retorno
+
+Lista com `board` (pasta do board), `name` (nome do pin) e `version` (versão
+gravada).
+
+## Exemplos
+
+```r
+vetiverModel <- PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [GenerateUUIDv7](GenerateUUIDv7.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [PublishPointblankAgent](PublishPointblankAgent.qmd)
+- [PublishPointblankInformant](PublishPointblankInformant.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
+- [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
+
+## Ver também
+
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
+- [FitModel](FitModel.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+
+## Referências
+
+Posit. vetiver: Version, Share, Deploy, and Monitor Models.
+<https://vetiver.posit.co/>
+
+Posit. pins: Pin, Discover, and Share Resources. <https://pins.rstudio.com/>
+
+---
+
+*Gerado a partir de `PublishVetiverModel.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

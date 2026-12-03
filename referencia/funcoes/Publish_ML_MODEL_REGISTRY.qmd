@@ -85,6 +85,10 @@ Publish_ML_MODEL_REGISTRY(
 - [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 - [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [PublishPointblankAgent](PublishPointblankAgent.qmd)
+- [PublishPointblankInformant](PublishPointblankInformant.qmd)
+- [PublishVetiverModel](PublishVetiverModel.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
 - [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
 
 ## Ver também

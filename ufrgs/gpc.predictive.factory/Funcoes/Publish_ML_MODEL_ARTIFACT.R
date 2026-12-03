@@ -6,15 +6,20 @@
 #'   hyperParams,
 #'   fileModel,
 #'   performanceMetrics,
-#'   selectFeaturesFilter
+#'   selectFeaturesFilter,
+#'   featureImportance,
+#'   vetiverModelCard,
+#'   pointblankAgent,
+#'   pointblankInformant
 #' )
 #'
 #' @description
 #' `r lifecycle::badge("experimental")`
 #'
-#' Grava em `im.ML_MODEL_ARTIFACT` os quatro artefatos do modelo produzidos no
+#' Grava em `im.ML_MODEL_ARTIFACT` os oito artefatos do modelo produzidos no
 #' pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de
-#' desempenho no holdout e o filtro da feature selection.
+#' desempenho no holdout, o filtro da feature selection, a importância das features, o
+#' model card e os dois relatórios do pointblank.
 #'
 #' @details
 #' Cada artefato corresponde a um tipo cadastrado em `ML_LIBRARY_ARTIFACT`, com seu
@@ -26,11 +31,15 @@
 #' | `FIT_MODEL_XGBOOST_BINARY_LOGISTIC` | `fileModel` | bytes UTF-8 do modelo XGBoost em JSON, extraídos do `.zip`; a compressão fica com o SecureFile do Oracle | `CONTENT_RAW_COMPRESS` |
 #' | `EVALUATE_MODEL_PERFORMANCE_BINARY` | `performanceMetrics` | limiar e métricas com o método de `ML_LIBRARY_METHOD` | `CONTENT_JSON` |
 #' | `SELECT_FEATURES_FILTER` | `selectFeaturesFilter` | listas de features, filtros e SQL de projeção | `CONTENT_JSON` |
+#' | `EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST` | `featureImportance` | gain, cover e frequency de cada feature | `CONTENT_JSON` |
+#' | `VETIVER_MODEL_CARD` | `vetiverModelCard` | bytes do model card em PDF | `CONTENT_RAW` |
+#' | `POINTBLANK_VALID_I` | `pointblankAgent` | relatório de conformidade da feature store em HTML | `CONTENT_TEXT` |
+#' | `POINTBLANK_INFO` | `pointblankInformant` | dicionário da feature store em HTML | `CONTENT_TEXT` |
 #'
 #' O histórico do tuning é a fonte da view
 #' `VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC`, lida por
 #' `TuneModelInitialGrid()` nas execuções seguintes do mesmo contexto. O filtro da
-#' feature selection é reaplicado na predição por `PrepareDataPredict()`.
+#' feature selection é reaplicado na predição por `PredictModelData()`.
 #'
 #' A gravação de cada instância é feita por `InsertModelArtifact()`, que monta os
 #' metadados de integridade, linhagem e proveniência.
@@ -45,10 +54,11 @@
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em
-#' `im`, filtro da feature selection com SQL de projeção), em estágio experimental.
+#' `im`, filtro da feature selection com SQL de projeção, importância das features, model
+#' card e relatórios do pointblank), em estágio experimental.
 #'
 #' @section Efeitos Colaterais:
-#' - substitui quatro linhas em `im.ML_MODEL_ARTIFACT`.
+#' - substitui oito linhas em `im.ML_MODEL_ARTIFACT`.
 #'
 #' @param modelRegistry Inteiro com o identificador provisório do modelo.
 #' @param hyperParams Lista devolvida por `TuneModel()`, com `candidates` e `best`.
@@ -56,13 +66,18 @@
 #' @param performanceMetrics Data frame com `METRIC` e `ESTIMATE`, devolvido por
 #'   `EvaluateModel()`.
 #' @param selectFeaturesFilter Lista devolvida por `SelectFeatures()`.
+#' @param featureImportance Data frame devolvido por
+#'   `EvaluateModelFeatureImportanceXGBoost()`.
+#' @param vetiverModelCard Caminho do PDF devolvido por `PublishVetiverModelCard()`.
+#' @param pointblankAgent Caminho do HTML devolvido por `PublishPointblankAgent()`.
+#' @param pointblankInformant Caminho do HTML devolvido por `PublishPointblankInformant()`.
 #'
 #' @returns Vetor de caracteres, invisível, com os tipos de artefato gravados.
 #'
 #' @family Publicação do Modelo
 #'
 #' @seealso \code{\link{InsertModelArtifact}}, \code{\link{TuneModelInitialGrid}},
-#'   \code{\link{PrepareDataPredict}}
+#'   \code{\link{PredictModelData}}
 #'
 #' @references
 #' Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System.
@@ -80,7 +95,11 @@
 #'   hyperParams = hyperParams,
 #'   fileModel = fileModel,
 #'   performanceMetrics = performanceMetrics,
-#'   selectFeaturesFilter = selectFeaturesFilter
+#'   selectFeaturesFilter = selectFeaturesFilter,
+#'   featureImportance = featureImportance,
+#'   vetiverModelCard = vetiverModelCard,
+#'   pointblankAgent = pointblankAgent,
+#'   pointblankInformant = pointblankInformant
 #' )
 #' }
 #'
@@ -92,7 +111,11 @@ Publish_ML_MODEL_ARTIFACT <- function(
     hyperParams,
     fileModel,
     performanceMetrics,
-    selectFeaturesFilter
+    selectFeaturesFilter,
+    featureImportance,
+    vetiverModelCard,
+    pointblankAgent,
+    pointblankInformant
 ){
   ## Metricas de desempenho
   # Associacao das metricas aos metodos de ML_LIBRARY_METHOD
@@ -136,6 +159,26 @@ Publish_ML_MODEL_ARTIFACT <- function(
       objeto = "SELECT_FEATURES_FILTER", node = "selectFeaturesFilter",
       conteudo = jsonlite::toJSON(selectFeaturesFilter, auto_unbox = TRUE, digits = NA, na = "null"),
       pacotes = c("targets", "duckdb", "sbyops")
+    ),
+    list(
+      objeto = "EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST", node = "featureImportance",
+      conteudo = jsonlite::toJSON(featureImportance, digits = NA, dataframe = "rows"),
+      pacotes = c("targets", "xgboost")
+    ),
+    list(
+      objeto = "VETIVER_MODEL_CARD", node = "vetiverModelCard",
+      conteudo = readBin(con = vetiverModelCard, what = "raw", n = file.info(vetiverModelCard)$size),
+      pacotes = c("targets", "vetiver", "pins", "rmarkdown")
+    ),
+    list(
+      objeto = "POINTBLANK_VALID_I", node = "pointblankAgent",
+      conteudo = paste(readLines(pointblankAgent, encoding = "UTF-8", warn = FALSE), collapse = "\n"),
+      pacotes = c("targets", "pointblank", "duckdb")
+    ),
+    list(
+      objeto = "POINTBLANK_INFO", node = "pointblankInformant",
+      conteudo = paste(readLines(pointblankInformant, encoding = "UTF-8", warn = FALSE), collapse = "\n"),
+      pacotes = c("targets", "pointblank", "duckdb")
     )
   )
 

@@ -138,12 +138,12 @@ book:
         - referencia/funcoes/ResampleDataModel.qmd
         - referencia/funcoes/SelectFeatures.qmd
         - referencia/funcoes/FetchModelMatrix.qmd
-        - referencia/funcoes/BuildXGBoostDMatrix.qmd
+        - referencia/funcoes/BuildDMatrixXGBoost.qmd
         - referencia/funcoes/TuneModel.qmd
         - referencia/funcoes/TuneModelInitialGrid.qmd
         - referencia/funcoes/TuneModelBoundsXGBoost.qmd
         - referencia/funcoes/TuneModelResampleFoldsXGBoost.qmd
-        - referencia/funcoes/PrepareTuneModelFoldXGBoost.qmd
+        - referencia/funcoes/TuneModelFoldDataXGBoost.qmd
         - referencia/funcoes/BalanceClass.qmd
         - referencia/funcoes/BalanceClassRandomUnder.qmd
         - referencia/funcoes/BalanceClassAdanear.qmd
@@ -154,18 +154,23 @@ book:
         - referencia/funcoes/ConvertTuneHistoryXGBoost.qmd
         - referencia/funcoes/FitModel.qmd
         - referencia/funcoes/FitModelXGBoost.qmd
-        - referencia/funcoes/PrepareFitModelXGBoost.qmd
+        - referencia/funcoes/FitModelDataXGBoost.qmd
         - referencia/funcoes/LoadModelXGBoost.qmd
         - referencia/funcoes/EvaluateModel.qmd
         - referencia/funcoes/PredictModelXGBoost.qmd
-        - referencia/funcoes/EstimateBinaryPerformance.qmd
-        - referencia/funcoes/PrepareDataPredict.qmd
+        - referencia/funcoes/EvaluateModelBinary.qmd
+        - referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.qmd
+        - referencia/funcoes/PredictModelData.qmd
         - referencia/funcoes/PredictModel.qmd
         - referencia/funcoes/Publish_ML_FEATURE_GENERATION.qmd
         - referencia/funcoes/Publish_ML_FEATURE_LINEAGE.qmd
         - referencia/funcoes/Publish_ML_FEATURE_STORE.qmd
         - referencia/funcoes/Publish_ML_MODEL_REGISTRY.qmd
         - referencia/funcoes/Publish_ML_MODEL_TARGET.qmd
+        - referencia/funcoes/PublishVetiverModel.qmd
+        - referencia/funcoes/PublishVetiverModelCard.qmd
+        - referencia/funcoes/PublishPointblankAgent.qmd
+        - referencia/funcoes/PublishPointblankInformant.qmd
         - referencia/funcoes/Publish_ML_MODEL_ARTIFACT.qmd
         - referencia/funcoes/ReadZipEntryRaw.qmd
         - referencia/funcoes/InsertModelArtifact.qmd

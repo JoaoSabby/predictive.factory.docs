@@ -66,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" rel="next">
+<link href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" rel="next">
 <link href="../../referencia/funcoes/TuneModelBoundsXGBoost.html" rel="prev">
 <link href="../../images/favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -985,8 +985,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1015,8 +1015,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1081,8 +1081,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1105,14 +1105,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1149,6 +1155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1348,7 +1378,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
-<p>Os folds já estão definidos em <code>FOLD_ID</code> por <code>ResampleDataModel()</code>; esta função não sorteia nada. Cada fold é preparado por <code>PrepareTuneModelFoldXGBoost()</code>, em sequência, pois a leitura do DuckDB já é paralela e o custo dominante do tuning está no treino do XGBoost.</p>
+<p>Os folds já estão definidos em <code>FOLD_ID</code> por <code>ResampleDataModel()</code>; esta função não sorteia nada. Cada fold é preparado por <code>TuneModelFoldDataXGBoost()</code>, em sequência, pois a leitura do DuckDB já é paralela e o custo dominante do tuning está no treino do XGBoost.</p>
 <p>A pasta é <code>&lt;tempdir()&gt;/&lt;idModel&gt;</code>, recriada a cada execução.</p>
 </section>
 <section id="ciclo-de-vida" class="level2">
@@ -1374,13 +1404,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Hyperparameter Tuning</strong></p>
 <ul>
 <li><a href="../../referencia/funcoes/ConvertTuneHistoryXGBoost.html">ConvertTuneHistoryXGBoost</a></li>
-<li><a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html">PrepareTuneModelFoldXGBoost</a></li>
 <li><a href="../../referencia/funcoes/TuneModel.html">TuneModel</a></li>
 <li><a href="../../referencia/funcoes/TuneModelBoundsXGBoost.html">TuneModelBoundsXGBoost</a></li>
 <li><a href="../../referencia/funcoes/TuneModelEvaluateFoldsAdapter.html">TuneModelEvaluateFoldsAdapter</a></li>
 <li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoost.html">TuneModelEvaluateXGBoost</a></li>
 <li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoostFold.html">TuneModelEvaluateXGBoostFold</a></li>
 <li><a href="../../referencia/funcoes/TuneModelEvaluateXGBoostFolds.html">TuneModelEvaluateXGBoostFolds</a></li>
+<li><a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html">TuneModelFoldDataXGBoost</a></li>
 <li><a href="../../referencia/funcoes/TuneModelInitialGrid.html">TuneModelInitialGrid</a></li>
 </ul>
 </section>
@@ -1388,7 +1418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="ver-também">Ver também</h2>
 <ul>
 <li><a href="../../referencia/funcoes/TuneModel.html">TuneModel</a></li>
-<li><a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html">PrepareTuneModelFoldXGBoost</a></li>
+<li><a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html">TuneModelFoldDataXGBoost</a></li>
 </ul>
 </section>
 <section id="referências" class="level2">
@@ -1826,8 +1856,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="pagination-link" aria-label="PrepareTuneModelFoldXGBoost">
-        <span class="nav-page-text">PrepareTuneModelFoldXGBoost</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="pagination-link" aria-label="TuneModelFoldDataXGBoost">
+        <span class="nav-page-text">TuneModelFoldDataXGBoost</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

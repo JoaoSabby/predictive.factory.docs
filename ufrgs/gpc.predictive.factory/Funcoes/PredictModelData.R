@@ -1,7 +1,7 @@
 #' @title Preparar a Base de Predição com o Filtro de Features do Modelo
 #'
 #' @usage
-#' PrepareDataPredict(featureStore, featureGeneration, selectFeaturesFilter)
+#' PredictModelData(featureStore, featureGeneration, selectFeaturesFilter)
 #'
 #' @description
 #' `r lifecycle::badge("experimental")`
@@ -26,8 +26,8 @@
 #' reprodutível a partir do artefato.
 #'
 #' @section Fluxo Lógico:
-#' `r flow_embed(flow_view(PrepareDataPredict, prefix = "##", code = FALSE,
-#'   narrow = TRUE), "PrepareDataPredict_fluxo")`
+#' `r flow_embed(flow_view(PredictModelData, prefix = "##", code = FALSE,
+#'   narrow = TRUE), "PredictModelData_fluxo")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.2.0 do projeto, em substituição a
@@ -57,14 +57,14 @@
 #'
 #' @examples
 #' \dontrun{
-#' PrepareDataPredict(featureStorePredicao, -202610L, selectFeaturesFilter)
+#' PredictModelData(featureStorePredicao, -202610L, selectFeaturesFilter)
 #' }
 #'
 #' @importFrom DBI dbExecute
 #' @importFrom glue glue
 #'
 #' @export
-PrepareDataPredict <- function(featureStore, featureGeneration, selectFeaturesFilter){
+PredictModelData <- function(featureStore, featureGeneration, selectFeaturesFilter){
   ## Imputacao da feature store
   # Mesmas regras do treino
   selecao <- BuildImputationSelect(

@@ -1,0 +1,132 @@
+---
+title: "Model card · `r params$config$idModel`"
+subtitle: "Predictive Factory · `r params$card$model_details$learning_task_name`"
+date: "`r format(Sys.Date(), '%d/%m/%Y')`"
+lang: pt-BR
+geometry: "top=25mm, bottom=20mm, left=25mm, right=20mm"
+fontsize: 10pt
+params:
+  v: NULL
+  card: NULL
+  valores: NULL
+  metricas: NULL
+  importancia: NULL
+  divisao: NULL
+  config: NULL
+---
+
+<!--
+  Template do model card da Predictive Factory, renderizado por PublishVetiverModelCard()
+  em PDF (rmarkdown e XeLaTeX). Secoes segundo Mitchell et al. (2019), adotadas pelo
+  template de model card do vetiver. Os textos vem do model_card.yaml da learning task,
+  com os marcadores ja substituidos pelos valores da execucao.
+-->
+
+```{r configuracao, include = FALSE}
+# Opcoes de exibicao do documento
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+card <- params$card
+valores <- params$valores
+```
+
+# Detalhes do modelo
+
+```{r detalhes}
+# Identificacao do modelo, a partir do objeto vetiver e da configuracao
+knitr::kable(
+  data.frame(
+    Item = c("Modelo", "Descrição", "Algoritmo", "Target", "Data de referência",
+             "Prediction horizon (meses)", "Summary window (meses)", "Landmark window (meses)",
+             "Versão do pin vetiver", "Desenvolvido por", "Contato", "Licença"),
+    Valor = c(params$v$model_name, params$v$description, "XGBoost (classificação binária)",
+              valores$target, valores$data_referencia, valores$prediction_horizon,
+              valores$summary_window, valores$landmark_window,
+              ifelse(is.null(params$v$metadata$version), "-", params$v$metadata$version),
+              card$model_details$developed_by, card$model_details$contact,
+              card$model_details$license)
+  ),
+  col.names = c("Item", "Valor"),
+  booktabs = TRUE
+)
+```
+
+`r card$model_details$description`
+
+# Uso pretendido
+
+**Usos principais.** `r card$intended_use$primary_uses`
+
+**Usuários principais.** `r card$intended_use$primary_users`
+
+**Fora do escopo.** `r card$intended_use$out_of_scope`
+
+# Fatores relevantes
+
+`r card$factors`
+
+# Métricas
+
+```{r metricas}
+# Metricas calculadas no holdout por EvaluateModel()
+nomes <- c(pr_auc = "PR-AUC", roc_auc = "ROC-AUC", sens = "Sensitivity",
+           spec = "Specificity", accuracy = "Accuracy")
+metricas <- params$metricas[params$metricas$METRIC %in% names(nomes), , drop = FALSE]
+knitr::kable(
+  data.frame(Métrica = nomes[metricas$METRIC], Valor = round(metricas$ESTIMATE, 4)),
+  row.names = FALSE,
+  booktabs = TRUE
+)
+```
+
+`r card$metrics_interpretation`
+
+# Dados de treino e de avaliação
+
+```{r divisao}
+# Tamanho e proporcao de eventos de cada parte de im.SPLIT_SET
+papeis <- c(TRAIN = "Ajuste (TRAIN)", VALID = "Early stopping (VALID)", TEST = "Holdout (TEST)")
+divisao <- params$divisao[order(match(params$divisao$SPLIT_ROLE, names(papeis))), , drop = FALSE]
+knitr::kable(
+  data.frame(
+    Parte = papeis[divisao$SPLIT_ROLE],
+    Clientes = format(divisao$N, big.mark = "."),
+    `Proporção de eventos` = round(divisao$PREVALENCIA, 4),
+    check.names = FALSE
+  ),
+  row.names = FALSE,
+  booktabs = TRUE
+)
+```
+
+**Dados de treino.** `r card$training_data`
+
+**Dados de avaliação.** `r card$evaluation_data`
+
+# Análises quantitativas
+
+```{r importancia}
+# Quinze features de maior gain, calculadas por EvaluateModelFeatureImportanceXGBoost()
+importancia <- utils::head(params$importancia, 15L)
+knitr::kable(
+  data.frame(Feature = importancia$feature, Gain = round(importancia$gain, 4),
+             Cover = round(importancia$cover, 4), Frequency = round(importancia$frequency, 4)),
+  row.names = FALSE,
+  booktabs = TRUE
+)
+```
+
+`r card$quantitative_analyses`
+
+# Considerações éticas
+
+`r card$ethical_considerations`
+
+# Ressalvas e recomendações
+
+`r card$caveats_recommendations`
+
+\vspace{1em}
+\footnotesize
+Model card gerado automaticamente pela Predictive Factory. Estrutura segundo Mitchell, M. et
+al. Model Cards for Model Reporting. *Proceedings of the Conference on Fairness,
+Accountability, and Transparency*, 2019. DOI: 10.1145/3287560.3287596.

@@ -62,12 +62,12 @@ Preparação dos dados de modelagem,PreprocessFeatures
 Preparação dos dados de modelagem,ResampleDataModel
 Preparação dos dados de modelagem,SelectFeatures
 Preparação dos dados de modelagem,FetchModelMatrix
-Preparação dos dados de modelagem,BuildXGBoostDMatrix
+Preparação dos dados de modelagem,BuildDMatrixXGBoost
 Hyperparameter tuning,TuneModel
 Hyperparameter tuning,TuneModelInitialGrid
 Hyperparameter tuning,TuneModelBoundsXGBoost
 Hyperparameter tuning,TuneModelResampleFoldsXGBoost
-Hyperparameter tuning,PrepareTuneModelFoldXGBoost
+Hyperparameter tuning,TuneModelFoldDataXGBoost
 Hyperparameter tuning,BalanceClass
 Hyperparameter tuning,BalanceClassRandomUnder
 Hyperparameter tuning,BalanceClassAdanear
@@ -78,18 +78,23 @@ Hyperparameter tuning,TuneModelEvaluateXGBoost
 Hyperparameter tuning,ConvertTuneHistoryXGBoost
 Ajuste e avaliação,FitModel
 Ajuste e avaliação,FitModelXGBoost
-Ajuste e avaliação,PrepareFitModelXGBoost
+Ajuste e avaliação,FitModelDataXGBoost
 Ajuste e avaliação,LoadModelXGBoost
 Ajuste e avaliação,EvaluateModel
 Ajuste e avaliação,PredictModelXGBoost
-Ajuste e avaliação,EstimateBinaryPerformance
-Predição,PrepareDataPredict
+Ajuste e avaliação,EvaluateModelBinary
+Ajuste e avaliação,EvaluateModelFeatureImportanceXGBoost
+Predição,PredictModelData
 Predição,PredictModel
 Publicação,Publish_ML_FEATURE_GENERATION
 Publicação,Publish_ML_FEATURE_LINEAGE
 Publicação,Publish_ML_FEATURE_STORE
 Publicação,Publish_ML_MODEL_REGISTRY
 Publicação,Publish_ML_MODEL_TARGET
+Publicação,PublishVetiverModel
+Publicação,PublishVetiverModelCard
+Publicação,PublishPointblankAgent
+Publicação,PublishPointblankInformant
 Publicação,Publish_ML_MODEL_ARTIFACT
 Publicação,ReadZipEntryRaw
 Publicação,InsertModelArtifact

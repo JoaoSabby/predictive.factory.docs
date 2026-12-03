@@ -2,12 +2,12 @@
 subtitle: "Preparar as Matrizes XGBoost de um Fold do Tuning"
 ---
 
-# PrepareTuneModelFoldXGBoost {.unnumbered}
+# TuneModelFoldDataXGBoost {.unnumbered}
 
 ## Uso
 
 ```r
-PrepareTuneModelFoldXGBoost(
+TuneModelFoldDataXGBoost(
   fold,
   splitSet,
   selectFeaturesFilter,
@@ -64,7 +64,7 @@ Lista com os caminhos `Train`, `Valid` e `Test`.
 ## Exemplos
 
 ```r
-PrepareTuneModelFoldXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L)
+TuneModelFoldDataXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L)
 ```
 
 ## Família
@@ -85,7 +85,7 @@ PrepareTuneModelFoldXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L
 
 - [TuneModelResampleFoldsXGBoost](TuneModelResampleFoldsXGBoost.qmd)
 - [FetchModelMatrix](FetchModelMatrix.qmd)
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 
 ## Referências
 
@@ -94,4 +94,4 @@ XGBoost. DMatrix binary format.
 
 ---
 
-*Gerado a partir de `PrepareTuneModelFoldXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelFoldDataXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

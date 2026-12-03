@@ -1,7 +1,7 @@
 #' @title Preparar as Matrizes XGBoost de um Fold do Tuning
 #'
 #' @usage
-#' PrepareTuneModelFoldXGBoost(
+#' TuneModelFoldDataXGBoost(
 #'   fold,
 #'   splitSet,
 #'   selectFeaturesFilter,
@@ -47,7 +47,7 @@
 #' @family Hyperparameter Tuning
 #'
 #' @seealso \code{\link{TuneModelResampleFoldsXGBoost}}, \code{\link{FetchModelMatrix}},
-#'   \code{\link{BuildXGBoostDMatrix}}
+#'   \code{\link{BuildDMatrixXGBoost}}
 #'
 #' @references
 #' XGBoost. DMatrix binary format.
@@ -55,13 +55,13 @@
 #'
 #' @examples
 #' \dontrun{
-#' PrepareTuneModelFoldXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L)
+#' TuneModelFoldDataXGBoost(1L, "SPLIT_SET", selectFeaturesFilter, tempdir(), 4L)
 #' }
 #'
 #' @importFrom xgboost xgb.DMatrix.save
 #'
 #' @export
-PrepareTuneModelFoldXGBoost <- function(
+TuneModelFoldDataXGBoost <- function(
     fold,
     splitSet,
     selectFeaturesFilter,
@@ -86,7 +86,7 @@ PrepareTuneModelFoldXGBoost <- function(
   # Balanceamento apenas na porcao de ajuste
   for(parte in names(arquivos)){
     xgboost::xgb.DMatrix.save(
-      dmatrix = BuildXGBoostDMatrix(
+      dmatrix = BuildDMatrixXGBoost(
         modelMatrix = FetchModelMatrix(
           tabela = splitSet,
           projectionSql = selectFeaturesFilter$projection_sql,

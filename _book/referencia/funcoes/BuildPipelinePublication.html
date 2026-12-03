@@ -985,8 +985,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1015,8 +1015,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1081,8 +1081,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1105,14 +1105,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1149,6 +1155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1315,11 +1345,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="descrição" class="level2">
 <h2 class="anchored" data-anchor-id="descrição">Descrição</h2>
 <p><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental"><img src="figures/lifecycle-experimental.svg" class="img-fluid" alt="Ciclo de vida: Experimental"></a></p>
-<p>Cria os nodes que publicam o registro do modelo, o target, os artefatos e as predições nas tabelas <code>ML_*</code> do DuckDB em memória (<code>im</code>), com identificadores provisórios.</p>
+<p>Cria os nodes que publicam o registro do modelo, o target, os artefatos e as predições nas tabelas <code>ML_*</code> do DuckDB em memória (<code>im</code>), com identificadores provisórios, e os nodes que geram o objeto vetiver, o model card e os relatórios do pointblank.</p>
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
 <p>A publicação dentro do grafo grava somente em <code>im</code>. A atribuição dos identificadores definitivos e a disponibilização no DuckDB nativo (<code>dk</code>) e no Oracle Database ocorrem uma única vez, após o término do <code>tar_make()</code>, em <code>RunPipeline()</code> (<code>AssignIdentifiers_ML_IM()</code>, <code>DeployDuckdb()</code> e <code>DeployOracle()</code>). Essa separação garante que o Oracle receba apenas execuções completas.</p>
+<p>Os relatórios entram em <code>ML_MODEL_ARTIFACT</code> pelo <code>Publish_ML_MODEL_ARTIFACT()</code>: o model card em PDF (<code>VETIVER_MODEL_CARD</code>) e os relatórios do pointblank em HTML (<code>POINTBLANK_VALID_I</code> e <code>POINTBLANK_INFO</code>). O deploy não muda: <code>DeployDuckdb()</code> e <code>DeployOracle()</code> levam a tabela inteira para <code>dk</code> e para o Oracle.</p>
 <p>A geração de features e a feature store são publicadas pelos builders de dados (<code>BuildPipelineHistoricalData()</code> e <code>BuildPipelinePredictionData()</code>), pois as lineages dependem do registro da geração.</p>
 </section>
 <section id="nodes-do-pipeline" class="level2">
@@ -1347,6 +1378,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>publishTarget</code></td>
 <td><code>Publish_ML_MODEL_TARGET()</code></td>
 <td><code>im.ML_MODEL_TARGET</code></td>
+</tr>
+<tr class="odd">
+<td><code>vetiverModel</code></td>
+<td><code>PublishVetiverModel()</code></td>
+<td>pin no board <code>vetiverPath</code></td>
+</tr>
+<tr class="even">
+<td><code>vetiverModelCard</code></td>
+<td><code>PublishVetiverModelCard()</code></td>
+<td>PDF em <code>reportsPath</code> (<code>format = "file"</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>pointblankAgent</code></td>
+<td><code>PublishPointblankAgent()</code></td>
+<td>HTML em <code>reportsPath</code> (<code>format = "file"</code>)</td>
+</tr>
+<tr class="even">
+<td><code>pointblankInformant</code></td>
+<td><code>PublishPointblankInformant()</code></td>
+<td>HTML em <code>reportsPath</code> (<code>format = "file"</code>)</td>
 </tr>
 <tr class="odd">
 <td><code>publishArtifacts</code></td>
@@ -1400,6 +1451,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html">Publish_ML_MODEL_TARGET</a></li>
 <li><a href="../../referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html">Publish_ML_MODEL_ARTIFACT</a></li>
 <li><a href="../../referencia/funcoes/Publish_ML_MODEL_PREDICTION.html">Publish_ML_MODEL_PREDICTION</a></li>
+<li><a href="../../referencia/funcoes/PublishVetiverModel.html">PublishVetiverModel</a></li>
+<li><a href="../../referencia/funcoes/PublishVetiverModelCard.html">PublishVetiverModelCard</a></li>
+<li><a href="../../referencia/funcoes/PublishPointblankAgent.html">PublishPointblankAgent</a></li>
+<li><a href="../../referencia/funcoes/PublishPointblankInformant.html">PublishPointblankInformant</a></li>
 <li><a href="../../referencia/funcoes/AssignIdentifiers_ML_IM.html">AssignIdentifiers_ML_IM</a></li>
 <li><a href="../../referencia/funcoes/DeployDuckdb.html">DeployDuckdb</a></li>
 <li><a href="../../referencia/funcoes/DeployOracle.html">DeployOracle</a></li>

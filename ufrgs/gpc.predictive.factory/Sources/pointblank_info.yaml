@@ -1,0 +1,53 @@
+#' @title Textos gerais dos relatórios do pointblank
+#'
+#' @description
+#' Seções de texto incluídas pelo `PublishPointblankInformant()` no relatório de
+#' informações da feature store (`POINTBLANK_INFO`) e pelo `PublishPointblankAgent()` no
+#' rótulo do relatório de validação (`POINTBLANK_VALID_I`).
+#'
+#' @details
+#' Cada chave de `sections` vira uma seção do relatório, com o título em `title` e o texto
+#' em Markdown em `text`. O texto é geral e vale para todos os modelos.
+#'
+#' @references
+#' Iannone, R. pointblank: Data Validation and Organization of Metadata for
+#' Local and Remote Tables. https://rstudio.github.io/pointblank/
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+
+agent_label: >-
+  Conformidade da feature store com o DDL de ML_FEATURE_STORE: tipos de dado, colunas
+  obrigatórias e restrições CHECK, por lineage, nas gerações de treino e de predição.
+
+informant_description: >-
+  Dicionário das features da Predictive Factory: tipo de dado, obrigatoriedade, regra de
+  domínio derivada do DDL e lineage de origem de cada coluna de ML_FEATURE_STORE.
+
+sections:
+  normas:
+    title: "Normas e referências"
+    text: >-
+      A feature store segue normas internacionais e regulamentações oficiais:
+      ISO/IEC 22989:2022 (conceitos e terminologia de IA), ISO/IEC 23053:2022 (sistemas de
+      IA com Machine Learning), ISO/IEC 5338:2023 (ciclo de vida de sistemas de IA),
+      ISO/IEC 11179-3:2023 (registro de metadados), DAMA-DMBOK2 (gestão de dados),
+      OpenLineage 2.0.2 (lineage), SLSA 1.0 (proveniência) e ECMA-424 / CycloneDX 1.6
+      (inventário de software e de modelos), além da Resolução Conjunta nº 1/2020 do CMN e
+      do BACEN (Open Finance) e da LGPD.
+  regras:
+    title: "Origem das regras"
+    text: >-
+      As regras de cada coluna são derivadas automaticamente do DDL de ML_FEATURE_STORE: o
+      tipo de dado, a restrição NOT NULL e as restrições CHECK (domínio por lista, faixa ou
+      limite inferior). O mesmo DDL cria a tabela no Oracle Database e no DuckDB, de modo que
+      as regras do relatório e as do banco são sempre as mesmas.
+  observacoes:
+    title: "Observações"
+    text: >-
+      As features são geradas por 22 lineages auditadas, cada uma com os seus comandos CTAS
+      registrados em ML_FEATURE_LINEAGE. Os valores ausentes nas features são permitidos na
+      feature store e tratados na etapa de modelagem (missing values imputation). Os
+      relatórios cobrem as duas gerações usadas pelo modelo: a de treino e a de predição.

@@ -1,0 +1,91 @@
+---
+subtitle: "Calcular a Importância das Features do Modelo XGBoost"
+---
+
+# EvaluateModelFeatureImportanceXGBoost {.unnumbered}
+
+## Uso
+
+```r
+EvaluateModelFeatureImportanceXGBoost(fileModel)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Calcula a importância de cada feature do modelo final pelas três medidas do XGBoost
+(gain, cover e frequency) e devolve o conteúdo do artefato
+`EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST`.
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `fileModel` | Caminho do arquivo do modelo, devolvido por `FitModel()`. |
+
+## Detalhes
+
+A importância é lida das árvores do booster por `xgboost::xgb.importance()`:
+
+| Medida | Significado |
+|---|---|
+| `gain` | Contribuição média da feature para a redução da perda nas divisões em que aparece |
+| `cover` | Proporção média de observações afetadas pelas divisões da feature |
+| `frequency` | Proporção de divisões, entre todas as árvores, que usam a feature |
+
+As três medidas somam 1 sobre as features usadas pelo modelo; features que não aparecem
+em nenhuma divisão não constam do resultado. O resultado é ordenado pelo `gain`, em
+ordem decrescente, e alimenta o model card (`PublishVetiverModelCard()`).
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Retorno
+
+Data frame com as colunas `feature`, `gain`, `cover` e `frequency`, uma linha
+por feature usada pelo modelo.
+
+## Exemplos
+
+```r
+featureImportance <- EvaluateModelFeatureImportanceXGBoost(fileModel = fileModel)
+```
+
+## Família
+
+**Modelagem**
+
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
+- [BuildImputationSelect](BuildImputationSelect.qmd)
+- [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [EvaluateModel](EvaluateModel.qmd)
+- [FetchModelMatrix](FetchModelMatrix.qmd)
+- [FitModel](FitModel.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
+- [FitModelXGBoost](FitModelXGBoost.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+- [PreprocessFeatures](PreprocessFeatures.qmd)
+- [ResampleDataModel](ResampleDataModel.qmd)
+- [SelectFeatures](SelectFeatures.qmd)
+
+## Ver também
+
+- [EvaluateModel](EvaluateModel.qmd)
+- [LoadModelXGBoost](LoadModelXGBoost.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
+
+## Referências
+
+Chen, T.; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings
+of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining,
+785-794. <https://doi.org/10.1145/2939672.2939785>
+
+XGBoost. Feature Importance (`xgb.importance`).
+<https://xgboost.readthedocs.io/en/stable/R-package/>
+
+---
+
+*Gerado a partir de `EvaluateModelFeatureImportanceXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

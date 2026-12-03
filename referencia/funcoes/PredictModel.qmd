@@ -22,7 +22,7 @@ cliente, a probabilidade do evento e a classe predita.
 | Parâmetro | Descrição |
 |---|---|
 | `fileModel` | Caminho do arquivo do modelo, devolvido por `FitModel()`. |
-| `predictionData` | Nome da tabela em `im` devolvido por `PrepareDataPredict()`. |
+| `predictionData` | Nome da tabela em `im` devolvido por `PredictModelData()`. |
 | `selectFeaturesFilter` | Lista devolvida por `SelectFeatures()`. |
 
 ## Detalhes
@@ -56,11 +56,11 @@ predictionResults <- PredictModel(fileModel, "PREDICTION_DATA", selectFeaturesFi
 
 **Predição**
 
-- [PrepareDataPredict](PrepareDataPredict.qmd)
+- [PredictModelData](PredictModelData.qmd)
 
 ## Ver também
 
-- [PrepareDataPredict](PrepareDataPredict.qmd)
+- [PredictModelData](PredictModelData.qmd)
 - [LoadModelXGBoost](LoadModelXGBoost.qmd)
 - [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
 

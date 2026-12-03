@@ -85,22 +85,23 @@ selectFeaturesFilter <- SelectFeatures(splitSet = "SPLIT_SET")
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 - [BuildImputationSelect](BuildImputationSelect.qmd)
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
+- [EvaluateModelFeatureImportanceXGBoost](EvaluateModelFeatureImportanceXGBoost.qmd)
 - [FetchModelMatrix](FetchModelMatrix.qmd)
 - [FitModel](FitModel.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
 - [LoadModelXGBoost](LoadModelXGBoost.qmd)
-- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
 - [PreprocessFeatures](PreprocessFeatures.qmd)
 - [ResampleDataModel](ResampleDataModel.qmd)
 
 ## Ver também
 
 - [FetchModelMatrix](FetchModelMatrix.qmd)
-- [PrepareDataPredict](PrepareDataPredict.qmd)
+- [PredictModelData](PredictModelData.qmd)
 - [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 
 ## Referências

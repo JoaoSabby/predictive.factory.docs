@@ -2,12 +2,12 @@
 subtitle: "Preparar as Matrizes XGBoost do Modelo Final"
 ---
 
-# PrepareFitModelXGBoost {.unnumbered}
+# FitModelDataXGBoost {.unnumbered}
 
 ## Uso
 
 ```r
-PrepareFitModelXGBoost(
+FitModelDataXGBoost(
   splitSet,
   selectFeaturesFilter,
   nThreads = GetOption("predy_threads_limit")
@@ -52,17 +52,18 @@ Lista com `train` e `valid`, objetos `xgb.DMatrix` com rótulo.
 ## Exemplos
 
 ```r
-matrizes <- PrepareFitModelXGBoost("SPLIT_SET", selectFeaturesFilter)
+matrizes <- FitModelDataXGBoost("SPLIT_SET", selectFeaturesFilter)
 ```
 
 ## Família
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 - [BuildImputationSelect](BuildImputationSelect.qmd)
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
+- [EvaluateModelFeatureImportanceXGBoost](EvaluateModelFeatureImportanceXGBoost.qmd)
 - [FetchModelMatrix](FetchModelMatrix.qmd)
 - [FitModel](FitModel.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
@@ -74,7 +75,7 @@ matrizes <- PrepareFitModelXGBoost("SPLIT_SET", selectFeaturesFilter)
 ## Ver também
 
 - [FitModelXGBoost](FitModelXGBoost.qmd)
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 
 ## Referências
 
@@ -84,4 +85,4 @@ Trade (2nd ed., pp. 53-67). Springer.
 
 ---
 
-*Gerado a partir de `PrepareFitModelXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelDataXGBoost.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

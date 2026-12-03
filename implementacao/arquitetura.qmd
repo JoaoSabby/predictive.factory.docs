@@ -437,6 +437,9 @@ cada artefato registra as versões com que foi produzido.
 | 9 | `EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST` | EXPLAIN | Importância das features (gain, cover e frequency) |
 | 10 | `SELECT_FEATURES_FILTER` | MODEL | Features e categorias mantidas, filtros e projeção SQL |
 | 11 | `GENERATE_FEATURE_LINEAGE` | FEATURE | Auditoria dos CTAS de uma lineage (`steps`) |
+| 12 | `VETIVER_MODEL_CARD` | AUDIT | Model card do modelo em PDF |
+| 13 | `POINTBLANK_VALID_I` | AUDIT | Conformidade da feature store com o DDL, em HTML |
+| 14 | `POINTBLANK_INFO` | FEATURE | Dicionário da feature store, em HTML |
 
 : Métodos em `ML_LIBRARY_METHOD` {#tbl-metodos tbl-colwidths="[6,36,58]"}
 
@@ -475,7 +478,7 @@ As normas e os conceitos que fundamentam esses controles estão em
 | Dados | Separação temporal entre features e target | `ConfigurePredictiveModelRun()` (@sec-sampling-strategy) |
 | Dados | Auditoria de cada CTAS | `DbCreateTableMemoryFromQuery()` e `DbAudit()` (@sec-lineages) |
 | Método | Holdout fora da seleção e do tuning | `ResampleDataModel()`, `SelectFeatures()` (@sec-split) |
-| Método | Transformações fixadas no treino | projeção de `SELECT_FEATURES_FILTER` em `PrepareDataPredict()` |
+| Método | Transformações fixadas no treino | projeção de `SELECT_FEATURES_FILTER` em `PredictModelData()` |
 | Código | Uma função por arquivo, sem função aninhada, cabeçalho roxygen | `Funcoes/<Nome>.R`; esta referência é gerada dos cabeçalhos |
 | Código | SQL renderizado estável entre meses | [bind variables]{.gl key="bind variable"} em todas as lineages |
 | Governança | Contratos validados por JSON Schema | meta-contrato v2 e contratos em `Sources/` |

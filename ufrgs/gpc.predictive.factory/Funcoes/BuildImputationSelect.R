@@ -11,7 +11,7 @@
 #'
 #' Lê os tipos das colunas de uma tabela do catálogo `im` e devolve a lista de seleção
 #' SQL que aplica a missing values imputation da Predictive Factory, usada no treino
-#' (`PreprocessFeatures()`) e na predição (`PrepareDataPredict()`).
+#' (`PreprocessFeatures()`) e na predição (`PredictModelData()`).
 #'
 #' @details
 #' Regras por tipo de coluna, lido em `duckdb_columns()`:
@@ -42,7 +42,7 @@
 #'
 #' @family Modelagem
 #'
-#' @seealso \code{\link{PreprocessFeatures}}, \code{\link{PrepareDataPredict}}
+#' @seealso \code{\link{PreprocessFeatures}}, \code{\link{PredictModelData}}
 #'
 #' @references
 #' Little, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data

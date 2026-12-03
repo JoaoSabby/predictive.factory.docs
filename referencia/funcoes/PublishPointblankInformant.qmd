@@ -1,0 +1,104 @@
+---
+subtitle: "Publicar o Dicionário da Feature Store com o Pointblank"
+---
+
+# PublishPointblankInformant {.unnumbered}
+
+## Uso
+
+```r
+PublishPointblankInformant(
+  featureGenerationTreino,
+  featureGenerationPredicao,
+  featureStoreTreino,
+  featureStorePredicao,
+  modelRunConfig
+)
+```
+
+## Descrição
+
+[![](figures/lifecycle-experimental.svg){fig-alt="Ciclo de vida: Experimental"}](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+
+Monta, com um informant do pointblank, o dicionário das colunas de
+`ML_FEATURE_STORE` nas gerações de treino e de predição do modelo e grava o relatório em
+HTML (artefato `POINTBLANK_INFO`).
+
+## Parâmetros
+
+| Parâmetro | Descrição |
+|---|---|
+| `featureGenerationTreino` | Identificador da geração de treino, devolvido por `Publish_ML_FEATURE_GENERATION()`. |
+| `featureGenerationPredicao` | Identificador da geração de predição, devolvido por `Publish_ML_FEATURE_GENERATION()`. |
+| `featureStoreTreino` | Resultado de `Publish_ML_FEATURE_STORE()` da geração de treino; garante que a feature store está em `im`. |
+| `featureStorePredicao` | Resultado de `Publish_ML_FEATURE_STORE()` da geração de predição. |
+| `modelRunConfig` | Lista de configuração da execução (`LoadPredictiveModelRunConfig()`). |
+
+## Detalhes
+
+Para cada coluna, o relatório traz a descrição, a lineage de origem, o tipo de dado, a
+obrigatoriedade e a regra de domínio, lidos de `Sources/feature_store_rules.yaml`
+(gerado do DDL e dos cabeçalhos roxygen das lineages). As seções gerais, com as normas
+de referência, a origem das regras e as observações, vêm de
+`Sources/pointblank_info.yaml`.
+
+O informant lê da tabela apenas as dimensões (número de linhas e de colunas), em
+`incorporate()`; nenhum valor de cliente é incluído no relatório.
+
+## Ciclo de Vida
+
+Função introduzida na versão 0.2.0 do projeto, em estágio experimental.
+
+## Efeitos Colaterais
+
+- grava `POINTBLANK_INFO_<idModel>.html` em `modelRunConfig$paths$reportsPath`.
+
+## Retorno
+
+Caminho do arquivo HTML do relatório.
+
+## Exemplos
+
+```r
+arquivoInformant <- PublishPointblankInformant(
+  featureGenerationTreino, featureGenerationPredicao,
+  featureStoreTreino, featureStorePredicao, modelRunConfig
+)
+```
+
+## Família
+
+**Publicação do Modelo**
+
+- [BuildArtifactMetadata](BuildArtifactMetadata.qmd)
+- [GenerateUUIDv7](GenerateUUIDv7.qmd)
+- [InsertModelArtifact](InsertModelArtifact.qmd)
+- [Publish_ML_FEATURE_GENERATION](Publish_ML_FEATURE_GENERATION.qmd)
+- [Publish_ML_FEATURE_LINEAGE](Publish_ML_FEATURE_LINEAGE.qmd)
+- [Publish_ML_FEATURE_STORE](Publish_ML_FEATURE_STORE.qmd)
+- [Publish_ML_MODEL_ARTIFACT_LOG](Publish_ML_MODEL_ARTIFACT_LOG.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+- [Publish_ML_MODEL_PREDICTION](Publish_ML_MODEL_PREDICTION.qmd)
+- [Publish_ML_MODEL_REGISTRY](Publish_ML_MODEL_REGISTRY.qmd)
+- [Publish_ML_MODEL_TARGET](Publish_ML_MODEL_TARGET.qmd)
+- [PublishPointblankAgent](PublishPointblankAgent.qmd)
+- [PublishVetiverModel](PublishVetiverModel.qmd)
+- [PublishVetiverModelCard](PublishVetiverModelCard.qmd)
+- [ReadZipEntryRaw](ReadZipEntryRaw.qmd)
+
+## Ver também
+
+- [PublishPointblankAgent](PublishPointblankAgent.qmd)
+- [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
+
+## Referências
+
+Iannone, R. pointblank: Data Validation and Organization of Metadata for
+Local and Remote Tables. <https://rstudio.github.io/pointblank/>
+
+Pointblank. Intro to Information Management.
+<https://rstudio.github.io/pointblank/articles/INFO-1.html>
+
+---
+
+*Gerado a partir de `PublishPointblankInformant.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -50,14 +50,15 @@ fileModel <- FitModel("SPLIT_SET", selectFeaturesFilter, hyperParams)
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 - [BuildImputationSelect](BuildImputationSelect.qmd)
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
+- [EvaluateModelFeatureImportanceXGBoost](EvaluateModelFeatureImportanceXGBoost.qmd)
 - [FetchModelMatrix](FetchModelMatrix.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
 - [LoadModelXGBoost](LoadModelXGBoost.qmd)
-- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
 - [PreprocessFeatures](PreprocessFeatures.qmd)
 - [ResampleDataModel](ResampleDataModel.qmd)
 - [SelectFeatures](SelectFeatures.qmd)

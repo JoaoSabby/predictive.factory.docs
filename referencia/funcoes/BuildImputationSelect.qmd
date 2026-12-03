@@ -19,7 +19,7 @@ BuildImputationSelect(
 
 Lê os tipos das colunas de uma tabela do catálogo `im` e devolve a lista de seleção
 SQL que aplica a missing values imputation da Predictive Factory, usada no treino
-(`PreprocessFeatures()`) e na predição (`PrepareDataPredict()`).
+(`PreprocessFeatures()`) e na predição (`PredictModelData()`).
 
 ## Parâmetros
 
@@ -68,14 +68,15 @@ BuildImputationSelect("HISTORICAL_DATA")
 
 **Modelagem**
 
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
+- [EvaluateModelFeatureImportanceXGBoost](EvaluateModelFeatureImportanceXGBoost.qmd)
 - [FetchModelMatrix](FetchModelMatrix.qmd)
 - [FitModel](FitModel.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
 - [LoadModelXGBoost](LoadModelXGBoost.qmd)
-- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
 - [PreprocessFeatures](PreprocessFeatures.qmd)
 - [ResampleDataModel](ResampleDataModel.qmd)
 - [SelectFeatures](SelectFeatures.qmd)
@@ -83,7 +84,7 @@ BuildImputationSelect("HISTORICAL_DATA")
 ## Ver também
 
 - [PreprocessFeatures](PreprocessFeatures.qmd)
-- [PrepareDataPredict](PrepareDataPredict.qmd)
+- [PredictModelData](PredictModelData.qmd)
 
 ## Referências
 

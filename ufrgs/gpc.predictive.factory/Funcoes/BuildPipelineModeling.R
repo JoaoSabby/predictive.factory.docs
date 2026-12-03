@@ -22,6 +22,7 @@
 #'   S & F -->|TuneModel| P[/hyperParams/]
 #'   S & F & P -->|FitModel| X[/fileModel/]
 #'   S & F & X -->|EvaluateModel| E[/performanceMetrics/]
+#'   X -->|EvaluateModelFeatureImportanceXGBoost| I[/featureImportance/]
 #' ```
 #'
 #' @section Nodes do Pipeline:
@@ -33,6 +34,7 @@
 #' | `hyperParams` | `TuneModel()` | melhores hiperparâmetros e histórico |
 #' | `fileModel` | `FitModel()` | arquivo do modelo (`format = "file"`) |
 #' | `performanceMetrics` | `EvaluateModel()` | métricas no holdout (`TEST`) |
+#' | `featureImportance` | `EvaluateModelFeatureImportanceXGBoost()` | importância das features (gain, cover e frequency) |
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(BuildPipelineModeling,
@@ -126,6 +128,13 @@ BuildPipelineModeling <- function(){
         fileModel = fileModel,
         splitSet = splitSet,
         selectFeaturesFilter = selectFeaturesFilter
+      )
+    ),
+    tar_target(
+      description = "Calcula a importancia das features do modelo final",
+      name = featureImportance,
+      command = EvaluateModelFeatureImportanceXGBoost(
+        fileModel = fileModel
       )
     )
   )

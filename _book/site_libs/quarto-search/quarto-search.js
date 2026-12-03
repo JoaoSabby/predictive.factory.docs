@@ -160,7 +160,7 @@ window.__pfSearchData = [
     "href": "fundamentos/padroes-normas-conceitos.html#sec-conceitos-primarios",
     "title": "2  Padrões, normas e conceitos",
     "section": "2.5 Conceitos primários do processo preditivo",
-    "text": "2.5 Conceitos primários do processo preditivo\n\n2.5.1 Modelo, método, técnica e algoritmo\nA etimologia distingue termos frequentemente usados como sinônimos (Cunha, 2010):\n\nModelo, do italiano modello, derivado do latim modulus, diminutivo de modus (“medida”): representação simplificada de um fenômeno. Em Machine Learning, o modelo é a construção matemática que produz inferência ou predição a partir de dados de entrada (International Organization for Standardization, 2022b). Todo modelo é uma aproximação (Box, 1976).\nMétodo, do grego méthodos (metá, “através de”, e hodós, “caminho”): o procedimento ordenado para atingir um fim, como a cross-validation.\nTécnica, do grego tékhnē (“arte”, “ofício”): o modo prático de executar uma etapa do método, como o random undersampling.\nAlgoritmo, do nome do matemático persa al-Khwārizmī: a sequência finita e inequívoca de instruções que implementa uma técnica.\n\nNo projeto, o termo preferencial é modelo preditivo. Ele é identificado no registro pela combinação do alvo de predição informado a RunPipeline() (targetModel), da data de referência, do horizonte e das janelas (CheckPredictiveModelExists()). Dado, do latim datum (“o que é dado”), é a matéria-prima de todos esses elementos.\n\n\n2.5.2 Pipeline\nPipeline, do inglês pipe (“tubo”) e line (“linha”), designa a sequência de etapas em que a saída de uma alimenta a seguinte (Harper, 2026). Os sistemas que gerenciam pipelines distinguem-se pela unidade de trabalho, pela forma de declarar dependências e pelo ambiente de execução (Suter et al., 2025): há gerenciadores de dependência derivados do Make, orquestradores de fluxos agendados e plataformas de ciclo de vida de Machine Learning. O projeto adota o pacote R targets, que declara o pipeline como grafo de dependências e executa apenas as etapas desatualizadas (Landau, 2021). Cada etapa é um node, e cada execução de um node é um Run, registrado por LogNodeRun(). O pipeline completo está na seção Fluxo completo (Seção 5.1).\n\n\n2.5.3 Publicação\nPublicação, do latim publicare (“tornar público”), designa no projeto o registro persistente do que o pipeline produziu. As funções Publish_ML_*, reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo, os artefatos e as predições nas tabelas ML_* do DuckDB, que são consolidadas no banco nativo do DuckDB (dk) e disponibilizadas no Oracle Database (Seção 5.2). O registro é o inventário consultável dos modelos, como exige a gestão de risco de modelo (Board of Governors of the Federal Reserve System, 2026). Os Model Cards propõem um relato padronizado do modelo publicado, com uso pretendido, dados de avaliação e limitações (Mitchell et al., 2019); análise de 32.111 desses relatos mostrou que a documentação ainda é desigual entre seções (Liang et al., 2024). No projeto, essas informações ficam no registro do modelo e nos contratos dos artefatos (Seção 5.4).\n\n\n\n\nAGÊNCIA NACIONAL DE PROTEÇÃO DE DADOS. Agenda Regulatória para o biênio 2025-2026: Resolução CD/ANPD nº 23, de 9 de dezembro de 2024, alterada pela Resolução CD/ANPD nº 31, de 22 de dezembro de 2025. Brasília, 2025. Disponível em: &lt;https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1&gt;. Acesso em: 29 nov. 2026\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Hamilton: Functions, nodes & dataflow. [S.l.: S.n.].\n\n\nARP, Robert; SMITH, Barry; SPEAR, Andrew D. Building Ontologies with Basic Formal Ontology. Cambridge: MIT Press, 2015.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 10520: informação e documentação: citações em documentos: apresentação. Rio de JaneiroABNT, 2023.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023: informação e documentação: referências: elaboração. Rio de JaneiroABNT, 2025.\n\n\nBANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de maio de 2025: divulga a versão 7.0 do Manual de APIs do Open Finance. Brasília, 2025. Disponível em: &lt;https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf&gt;. Acesso em: 29 nov. 2026\n\n\nBASEL COMMITTEE ON BANKING SUPERVISION. Principles for Effective Risk Data Aggregation and Risk Reporting. [S.l.]: Bank for International Settlements, 2013. Disponível em: &lt;https://www.bis.org/publ/bcbs239.htm&gt;.\n\n\nBEIER, Sofie. Reading Letters: Designing for Legibility. Amsterdam: BIS Publishers, 2012.\n\n\nBEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. YAML Ain’t Markup Language (YAML) Version 1.2.2., 2021. Disponível em: &lt;https://yaml.org/spec/1.2.2/&gt;\n\n\nBIGELOW, Charles. Typeface features and legibility research. Vision Research, v. 165, p. 162–172, 2019.\n\n\nBOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM. SR 26-2: Revised Guidance on Model Risk Management., 2026. Disponível em: &lt;https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm&gt;. Acesso em: 29 nov. 2026\n\n\nBOX, George E. P. Science and Statistics. Journal of the American Statistical Association, v. 71, n. 356, p. 791–799, 1976.\n\n\nBRASIL. Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais., 2018. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm&gt;. Acesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.557, de 23 de fevereiro de 2017., 2017. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4557&tipo=Resolu%C3%A7%C3%A3o&gt;. Acesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.893, de 26 de fevereiro de 2021: política de segurança cibernética e requisitos para a contratação de serviços de processamento e armazenamento de dados e de computação em nuvem., 2021. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 5.274, de 18 de dezembro de 2025: altera a Resolução CMN nº 4.893, de 26 de fevereiro de 2021., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução Conjunta nº 18, de 28 de novembro de 2025: dispõe sobre a política de qualidade das informações prestadas na esfera de atuação do Banco Central do Brasil., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. PODER EXECUTIVO. Projeto de Lei nº 6.237, de 2025: institui o Sistema Nacional para Desenvolvimento, Regulação e Governança de Inteligência Artificial. Brasília, 2025. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2025/pl/pl-6237.htm&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. SENADO FEDERAL. Projeto de Lei nº 2.338, de 2023: dispõe sobre o uso da inteligência artificial., 2023. Disponível em: &lt;https://www25.senado.leg.br/web/atividade/materias/-/materia/157233&gt;. Acesso em: 29 nov. 2026\n\n\nBRAY, Tim. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format. Internet Engineering Task Force, 2017. Disponível em: &lt;https://www.rfc-editor.org/rfc/rfc8259&gt;\n\n\nBRINGHURST, Robert. The Elements of Typographic Style. 4. ed. Seattle: Hartley & Marks, 2012.\n\n\nBRITO, João B. G. et al. A Framework to Improve Churn Prediction Performance in Retail Banking. Financial Innovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and Explaining Customer Data Sharing in the Open Banking. In: : Communications em Computer e Information Science.Cham: Springer, 2026.\n\n\nCÂMARA DOS DEPUTADOS. Comissão aprova regra sobre uso de dados por inteligência artificial (PL nº 6.706/2025). Agência Câmara de Notícias, 2026. Disponível em: &lt;https://www.camara.leg.br/noticias/1297801-comissao-aprova-regra-sobre-uso-de-dados-por-inteligencia-artificial&gt;. Acesso em: 29 nov. 2026\n\n\nCAMPBELL, Laine; MAJORS, Charity. Database Reliability Engineering: Designing and Operating Resilient Database Systems. Sebastopol: O’Reilly Media, 2017.\n\n\nCOMPETITION AND MARKETS AUTHORITY. The Retail Banking Market Investigation Order 2017. London, 2017. Disponível em: &lt;https://www.gov.uk/government/publications/retail-banking-market-investigation-order-2017&gt;. Acesso em: 29 nov. 2026\n\n\nCONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução Conjunta nº 1, de 4 de maio de 2020: dispõe sobre a implementação do Sistema Financeiro Aberto (Open Banking). Brasília, 2020. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1&gt;. Acesso em: 29 nov. 2026\n\n\nCUNHA, Antônio Geraldo da. Dicionário Etimológico da Língua Portuguesa. 4. ed. Rio de Janeiro: Lexikon, 2010.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK: Data Management Body of Knowledge. 2. ed. Basking Ridge: Technics Publications, 2017.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK2 Revised Edition: FAQs. [S.l.: S.n.].\n\n\nDEMAREST ADVOGADOS. Inteligência artificial reacende debates na Câmara dos Deputados., 2026. Disponível em: &lt;https://www.demarest.com.br/inteligencia-artificial-reacende-debates-na-camara-dos-deputados/&gt;. Acesso em: 29 nov. 2026\n\n\nDORA. Capabilities: Database Change Management., 2026. Disponível em: &lt;https://dora.dev/capabilities/database-change-management/&gt;. Acesso em: 29 nov. 2026\n\n\nECMA INTERNATIONAL. ECMA-404: The JSON Data Interchange Syntax., 2017. Disponível em: &lt;https://ecma-international.org/publications-and-standards/standards/ecma-404/&gt;\n\n\nEKEN, Beyza et al. A Multivocal Review of MLOps Practices, Challenges and Open Issues. ACM Computing Surveys, v. 58, n. 2, p. 39, 2025.\n\n\nEROGLU, Hakan et al. Opening doors to open finance: evidence from the international experience. [S.l.]: Bank for International Settlements, 2026. Disponível em: &lt;https://www.bis.org/publ/bppdf/bispap168.htm&gt;. Acesso em: 29 nov. 2026.\n\n\nFUTURE OF PRIVACY FORUM. The AI Act Implementation Timeline: What Changes Under the AI Omnibus?, 2026. Disponível em: &lt;https://fpf.org/?p=250371&gt;. Acesso em: 29 nov. 2026\n\n\nGRUBER, Thomas R. A Translation Approach to Portable Ontology Specifications. Knowledge Acquisition, v. 5, n. 2, p. 199–220, 1993.\n\n\nHARPER, Douglas. Online Etymology Dictionary: pipeline., 2026. Disponível em: &lt;https://www.etymonline.com/word/pipeline&gt;. Acesso em: 29 nov. 2026\n\n\nHENRY, Lionel; WICKHAM, Hadley. lifecycle: Manage the Life Cycle of your Package Functions. [S.l.: S.n.].\n\n\nHJØRLAND, Birger. What is Knowledge Organization (KO)? Knowledge Organization, v. 35, n. 2-3, p. 86–101, 2008.\n\n\nIBM. IBM Plex: the package of IBM’s typeface., 2017. Disponível em: &lt;https://github.com/IBM/plex&gt;. Acesso em: 1 dez. 2026\n\n\nIBM. IBM Design Language: Typeface., a2026. Disponível em: &lt;https://www.ibm.com/design/language/typography/typeface/&gt;. Acesso em: 1 dez. 2026\n\n\nIBM. Carbon Design System: Typography overview., b2026. Disponível em: &lt;https://carbondesignsystem.com/elements/typography/overview/&gt;. Acesso em: 1 dez. 2026\n\n\nINSTITUTO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL. PL 2338/2023: onde está o projeto de lei de IA em outubro de 2026., 2026. Disponível em: &lt;https://institutobrasileiro.ia.br/artigos/pl-2338-2023-onde-esta-o-projeto-de-lei-de-ia/&gt;. Acesso em: 29 nov. 2026\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 14977:1996: Information technology: Syntactic metalanguage: Extended BNF. GenevaISO, 1996. Disponível em: &lt;https://www.iso.org/standard/26153.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 25964-1:2011: Information and Documentation: Thesauri and Interoperability with Other Vocabularies: Part 1: Thesauri for Information Retrieval., 2011. Disponível em: &lt;https://www.iso.org/standard/53657.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 11179-5:2015: Information technology: Metadata registries (MDR): Part 5: Naming principles. GenevaISO, 2015. Disponível em: &lt;https://www.iso.org/standard/60341.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 1087:2019: Terminology Work and Terminology Science: Vocabulary., 2019. Disponível em: &lt;https://www.iso.org/standard/62330.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 21838-2:2021: Information Technology: Top-Level Ontologies (TLO): Part 2: Basic Formal Ontology (BFO)., 2021. Disponível em: &lt;https://www.iso.org/standard/74572.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology., b2022. Disponível em: &lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 704:2022: Terminology Work: Principles and Methods., a2022. Disponível em: &lt;https://www.iso.org/standard/79077.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL ELECTROTECHNICAL COMMISSION. ISO/IEC Guide 2:2004: Standardization and Related Activities: General Vocabulary., 2004. Disponível em: &lt;https://www.iso.org/standard/39976.html&gt;\n\n\nISO 20022 REGISTRATION AUTHORITY. ISO 20022: Universal Financial Industry Message Scheme. [S.l.: S.n.].\n\n\nISO/IEC JTC 1. ISO/IEC JTC 1: Information Technology., 2026. Disponível em: &lt;https://jtc1info.org/&gt;. Acesso em: 29 nov. 2026\n\n\nJSON SCHEMA ORGANIZATION. JSON Schema Blog: publicação de 13 de janeiro de 2025 sobre a estabilidade da especificação., 2025. Disponível em: &lt;https://json-schema.org/blog/posts/stable-json-schema&gt;. Acesso em: 29 nov. 2026\n\n\nKREUZBERGER, Dominik; KÜHL, Niklas; HIRSCHL, Sebastian. Machine Learning Operations (MLOps): Overview, Definition, and Architecture. IEEE Access, v. 11, p. 31866–31879, 2023.\n\n\nLANDAU, William Michael. The targets R Package: a Dynamic Make-like Function-Oriented Pipeline Toolkit for Reproducibility and High-Performance Computing. Journal of Open Source Software, v. 6, n. 57, p. 2959, 2021.\n\n\nLIANG, Weixin et al. Systematic Analysis of 32,111 AI Model Cards Characterizes Documentation Practice in AI. Nature Machine Intelligence, v. 6, n. 7, p. 744–753, 2024.\n\n\nMILES, Alistair; BECHHOFER, Sean. SKOS Simple Knowledge Organization System Reference. World Wide Web Consortium, 2009. Disponível em: &lt;https://www.w3.org/TR/skos-reference/&gt;\n\n\nMITCHELL, Margaret et al. Model Cards for Model Reporting. In: ACM, 2019.\n\n\nMUNAPPY, Aiswarya Raj et al. From Ad-Hoc Data Analytics to DataOps. In: ACM, 2020.\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. HECC Knowledge Base: Glossary. High-End Computing Capability (HECC), NASA Ames Research Center, 2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb/glossary/&gt;. Acesso em: 30 nov. 2026\n\n\nONNX PROJECT. ONNX: Open Neural Network Exchange: Intermediate Representation. [S.l.: S.n.].\n\n\nOPEN BANKING LIMITED. Open Banking Standard: Security Profiles. [S.l.: S.n.].\n\n\nOPEN FINANCE BRASIL. Open Finance Brasil Financial-grade API Security Profile: versão 2.1.0. [S.l.: S.n.].\n\n\nOPENLINEAGE PROJECT. OpenLineage: Object Model. [S.l.: S.n.].\n\n\nPRESTON-WERNER, Tom. Semantic Versioning 2.0.0. [S.l.: S.n.].\n\n\nPRUDENTIAL REGULATION AUTHORITY. SS1/23: Model Risk Management Principles for Banks. Bank of England, 2023. Disponível em: &lt;https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss&gt;. Acesso em: 29 nov. 2026\n\n\nSUTER, Frédéric et al. A Terminology for Scientific Workflow Systems. Future Generation Computer Systems, v. 174, p. 107974, 2025.\n\n\nUNIÃO EUROPEIA. Diretiva (UE) 2015/2366 do Parlamento Europeu e do Conselho, de 25 de novembro de 2015, relativa aos serviços de pagamento no mercado interno (PSD2)., 2015. Disponível em: &lt;https://eur-lex.europa.eu/eli/dir/2015/2366/oj&gt;. Acesso em: 29 nov. 2026\n\n\nUNIÃO EUROPEIA. Regulamento (UE) 2024/1689 do Parlamento Europeu e do Conselho, de 13 de junho de 2024, que cria regras harmonizadas em matéria de inteligência artificial., 2024. Disponível em: &lt;https://eur-lex.europa.eu/eli/reg/2024/1689/oj&gt;. Acesso em: 29 nov. 2026\n\n\nWRIGHT, Austin et al. JSON Schema: A Media Type for Describing JSON Documents., 2022. Disponível em: &lt;https://json-schema.org/draft/2020-12/json-schema-core&gt;. Acesso em: 20 out. 2026",
+    "text": "2.5 Conceitos primários do processo preditivo\n\n2.5.1 Modelo, método, técnica e algoritmo\nA etimologia distingue termos frequentemente usados como sinônimos (Cunha, 2010):\n\nModelo, do italiano modello, derivado do latim modulus, diminutivo de modus (“medida”): representação simplificada de um fenômeno. Em Machine Learning, o modelo é a construção matemática que produz inferência ou predição a partir de dados de entrada (International Organization for Standardization, 2022b). Todo modelo é uma aproximação (Box, 1976).\nMétodo, do grego méthodos (metá, “através de”, e hodós, “caminho”): o procedimento ordenado para atingir um fim, como a cross-validation.\nTécnica, do grego tékhnē (“arte”, “ofício”): o modo prático de executar uma etapa do método, como o random undersampling.\nAlgoritmo, do nome do matemático persa al-Khwārizmī: a sequência finita e inequívoca de instruções que implementa uma técnica.\n\nNo projeto, o termo preferencial é modelo preditivo. Ele é identificado no registro pela combinação do alvo de predição informado a RunPipeline() (targetModel), da data de referência, do horizonte e das janelas (CheckPredictiveModelExists()). Dado, do latim datum (“o que é dado”), é a matéria-prima de todos esses elementos.\n\n\n2.5.2 Pipeline\nPipeline, do inglês pipe (“tubo”) e line (“linha”), designa a sequência de etapas em que a saída de uma alimenta a seguinte (Harper, 2026). Os sistemas que gerenciam pipelines distinguem-se pela unidade de trabalho, pela forma de declarar dependências e pelo ambiente de execução (Suter et al., 2025): há gerenciadores de dependência derivados do Make, orquestradores de fluxos agendados e plataformas de ciclo de vida de Machine Learning. O projeto adota o pacote R targets, que declara o pipeline como grafo de dependências e executa apenas as etapas desatualizadas (Landau, 2021). Cada etapa é um node, e cada execução de um node é um Run, registrado por LogNodeRun(). O pipeline completo está na seção Fluxo completo (Seção 5.1).\n\n\n2.5.3 Publicação\nPublicação, do latim publicare (“tornar público”), designa no projeto o registro persistente do que o pipeline produziu. As funções Publish_ML_*, reunidas nos builders do pipeline, gravam as features, o target, o registro do modelo, os artefatos e as predições nas tabelas ML_* do DuckDB, que são consolidadas no banco nativo do DuckDB (dk) e disponibilizadas no Oracle Database (Seção 5.2). O registro é o inventário consultável dos modelos, como exige a gestão de risco de modelo (Board of Governors of the Federal Reserve System, 2026). Os Model Cards propõem um relato padronizado do modelo publicado, com uso pretendido, dados de avaliação e limitações (Mitchell et al., 2019); análise de 32.111 desses relatos mostrou que a documentação ainda é desigual entre seções (Liang et al., 2024). No projeto, essas informações ficam no registro do modelo e nos contratos dos artefatos (Seção 5.4).\n\n\n\n\nAGÊNCIA NACIONAL DE PROTEÇÃO DE DADOS. Agenda Regulatória para o biênio 2025-2026: Resolução CD/ANPD nº 23, de 9 de dezembro de 2024, alterada pela Resolução CD/ANPD nº 31, de 22 de dezembro de 2025. Brasília, 2025. Disponível em: &lt;https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1&gt;. Acesso em: 29 nov. 2026\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Hamilton: Functions, nodes & dataflow. [S.l.: S.n.].\n\n\nARP, Robert; SMITH, Barry; SPEAR, Andrew D. Building Ontologies with Basic Formal Ontology. Cambridge: MIT Press, 2015.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 10520: informação e documentação: citações em documentos: apresentação. Rio de JaneiroABNT, 2023.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023: informação e documentação: referências: elaboração. Rio de JaneiroABNT, 2025.\n\n\nBANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de maio de 2025: divulga a versão 7.0 do Manual de APIs do Open Finance. Brasília, 2025. Disponível em: &lt;https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf&gt;. Acesso em: 29 nov. 2026\n\n\nBASEL COMMITTEE ON BANKING SUPERVISION. Principles for Effective Risk Data Aggregation and Risk Reporting. [S.l.]: Bank for International Settlements, 2013. Disponível em: &lt;https://www.bis.org/publ/bcbs239.htm&gt;.\n\n\nBEIER, Sofie. Reading Letters: Designing for Legibility. Amsterdam: BIS Publishers, 2012.\n\n\nBEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. YAML Ain’t Markup Language (YAML) Version 1.2.2., 2021. Disponível em: &lt;https://yaml.org/spec/1.2.2/&gt;\n\n\nBIGELOW, Charles. Typeface features and legibility research. Vision Research, v. 165, p. 162–172, 2019.\n\n\nBOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM. SR 26-2: Revised Guidance on Model Risk Management., 2026. Disponível em: &lt;https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm&gt;. Acesso em: 29 nov. 2026\n\n\nBOX, George E. P. Science and Statistics. Journal of the American Statistical Association, v. 71, n. 356, p. 791–799, 1976.\n\n\nBRASIL. Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de Proteção de Dados Pessoais., 2018. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm&gt;. Acesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.557, de 23 de fevereiro de 2017., 2017. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4557&tipo=Resolu%C3%A7%C3%A3o&gt;. Acesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.893, de 26 de fevereiro de 2021: política de segurança cibernética e requisitos para a contratação de serviços de processamento e armazenamento de dados e de computação em nuvem., 2021. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 5.274, de 18 de dezembro de 2025: altera a Resolução CMN nº 4.893, de 26 de fevereiro de 2021., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução Conjunta nº 18, de 28 de novembro de 2025: dispõe sobre a política de qualidade das informações prestadas na esfera de atuação do Banco Central do Brasil., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. PODER EXECUTIVO. Projeto de Lei nº 6.237, de 2025: institui o Sistema Nacional para Desenvolvimento, Regulação e Governança de Inteligência Artificial. Brasília, 2025. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2025/pl/pl-6237.htm&gt;. Acesso em: 29 nov. 2026\n\n\nBRASIL. SENADO FEDERAL. Projeto de Lei nº 2.338, de 2023: dispõe sobre o uso da inteligência artificial., 2023. Disponível em: &lt;https://www25.senado.leg.br/web/atividade/materias/-/materia/157233&gt;. Acesso em: 29 nov. 2026\n\n\nBRAY, Tim. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format. Internet Engineering Task Force, 2017. Disponível em: &lt;https://www.rfc-editor.org/rfc/rfc8259&gt;\n\n\nBRINGHURST, Robert. The Elements of Typographic Style. 4. ed. Seattle: Hartley & Marks, 2012.\n\n\nBRITO, João B. G. et al. A Framework to Improve Churn Prediction Performance in Retail Banking. Financial Innovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and Explaining Customer Data Sharing in the Open Banking. In: : Communications em Computer e Information Science.Cham: Springer, 2026.\n\n\nCÂMARA DOS DEPUTADOS. Comissão aprova regra sobre uso de dados por inteligência artificial (PL nº 6.706/2025). Agência Câmara de Notícias, 2026. Disponível em: &lt;https://www.camara.leg.br/noticias/1297801-comissao-aprova-regra-sobre-uso-de-dados-por-inteligencia-artificial&gt;. Acesso em: 29 nov. 2026\n\n\nCAMPBELL, Laine; MAJORS, Charity. Database Reliability Engineering: Designing and Operating Resilient Database Systems. Sebastopol: O’Reilly Media, 2017.\n\n\nCOMPETITION AND MARKETS AUTHORITY. The Retail Banking Market Investigation Order 2017. London, 2017. Disponível em: &lt;https://www.gov.uk/government/publications/retail-banking-market-investigation-order-2017&gt;. Acesso em: 29 nov. 2026\n\n\nCONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução Conjunta nº 1, de 4 de maio de 2020: dispõe sobre a implementação do Sistema Financeiro Aberto (Open Banking). Brasília, 2020. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1&gt;. Acesso em: 29 nov. 2026\n\n\nCUNHA, Antônio Geraldo da. Dicionário Etimológico da Língua Portuguesa. 4. ed. Rio de Janeiro: Lexikon, 2010.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK: Data Management Body of Knowledge. 2. ed. Basking Ridge: Technics Publications, 2017.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK2 Revised Edition: FAQs. [S.l.: S.n.].\n\n\nDEMAREST ADVOGADOS. Inteligência artificial reacende debates na Câmara dos Deputados., 2026. Disponível em: &lt;https://www.demarest.com.br/inteligencia-artificial-reacende-debates-na-camara-dos-deputados/&gt;. Acesso em: 29 nov. 2026\n\n\nDORA. Capabilities: Database Change Management., 2026. Disponível em: &lt;https://dora.dev/capabilities/database-change-management/&gt;. Acesso em: 29 nov. 2026\n\n\nECMA INTERNATIONAL. ECMA-404: The JSON Data Interchange Syntax., 2017. Disponível em: &lt;https://ecma-international.org/publications-and-standards/standards/ecma-404/&gt;\n\n\nEKEN, Beyza et al. A Multivocal Review of MLOps Practices, Challenges and Open Issues. ACM Computing Surveys, v. 58, n. 2, p. 39, 2025.\n\n\nEROGLU, Hakan et al. Opening doors to open finance: evidence from the international experience. [S.l.]: Bank for International Settlements, 2026. Disponível em: &lt;https://www.bis.org/publ/bppdf/bispap168.htm&gt;. Acesso em: 29 nov. 2026.\n\n\nFUTURE OF PRIVACY FORUM. The AI Act Implementation Timeline: What Changes Under the AI Omnibus?, 2026. Disponível em: &lt;https://fpf.org/?p=250371&gt;. Acesso em: 29 nov. 2026\n\n\nGRUBER, Thomas R. A Translation Approach to Portable Ontology Specifications. Knowledge Acquisition, v. 5, n. 2, p. 199–220, 1993.\n\n\nHARPER, Douglas. Online Etymology Dictionary: pipeline., 2026. Disponível em: &lt;https://www.etymonline.com/word/pipeline&gt;. Acesso em: 29 nov. 2026\n\n\nHENRY, Lionel; WICKHAM, Hadley. lifecycle: Manage the Life Cycle of your Package Functions. [S.l.: S.n.].\n\n\nHJØRLAND, Birger. What is Knowledge Organization (KO)? Knowledge Organization, v. 35, n. 2-3, p. 86–101, 2008.\n\n\nIBM. IBM Plex: the package of IBM’s typeface., 2017. Disponível em: &lt;https://github.com/IBM/plex&gt;. Acesso em: 1 dez. 2026\n\n\nIBM. IBM Design Language: Typeface., a2026. Disponível em: &lt;https://www.ibm.com/design/language/typography/typeface/&gt;. Acesso em: 1 dez. 2026\n\n\nIBM. Carbon Design System: Typography overview., b2026. Disponível em: &lt;https://carbondesignsystem.com/elements/typography/overview/&gt;. Acesso em: 1 dez. 2026\n\n\nINSTITUTO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL. PL 2338/2023: onde está o projeto de lei de IA em outubro de 2026., 2026. Disponível em: &lt;https://institutobrasileiro.ia.br/artigos/pl-2338-2023-onde-esta-o-projeto-de-lei-de-ia/&gt;. Acesso em: 29 nov. 2026\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 14977:1996: Information technology: Syntactic metalanguage: Extended BNF. GenevaISO, 1996. Disponível em: &lt;https://www.iso.org/standard/26153.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 25964-1:2011: Information and Documentation: Thesauri and Interoperability with Other Vocabularies: Part 1: Thesauri for Information Retrieval., 2011. Disponível em: &lt;https://www.iso.org/standard/53657.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 11179-5:2015: Information technology: Metadata registries (MDR): Part 5: Naming principles. GenevaISO, 2015. Disponível em: &lt;https://www.iso.org/standard/60341.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 1087:2019: Terminology Work and Terminology Science: Vocabulary., 2019. Disponível em: &lt;https://www.iso.org/standard/62330.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 21838-2:2021: Information Technology: Top-Level Ontologies (TLO): Part 2: Basic Formal Ontology (BFO)., 2021. Disponível em: &lt;https://www.iso.org/standard/74572.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology., b2022. Disponível em: &lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 704:2022: Terminology Work: Principles and Methods., a2022. Disponível em: &lt;https://www.iso.org/standard/79077.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL ELECTROTECHNICAL COMMISSION. ISO/IEC Guide 2:2004: Standardization and Related Activities: General Vocabulary., 2004. Disponível em: &lt;https://www.iso.org/standard/39976.html&gt;\n\n\nISO 20022 REGISTRATION AUTHORITY. ISO 20022: Universal Financial Industry Message Scheme. [S.l.: S.n.].\n\n\nISO/IEC JTC 1. ISO/IEC JTC 1: Information Technology., 2026. Disponível em: &lt;https://jtc1info.org/&gt;. Acesso em: 29 nov. 2026\n\n\nJSON SCHEMA ORGANIZATION. JSON Schema Blog: publicação de 13 de janeiro de 2025 sobre a estabilidade da especificação., 2025. Disponível em: &lt;https://json-schema.org/blog/posts/stable-json-schema&gt;. Acesso em: 29 nov. 2026\n\n\nKREUZBERGER, Dominik; KÜHL, Niklas; HIRSCHL, Sebastian. Machine Learning Operations (MLOps): Overview, Definition, and Architecture. IEEE Access, v. 11, p. 31866–31879, 2023.\n\n\nLANDAU, William Michael. The targets R Package: a Dynamic Make-like Function-Oriented Pipeline Toolkit for Reproducibility and High-Performance Computing. Journal of Open Source Software, v. 6, n. 57, p. 2959, 2021.\n\n\nLIANG, Weixin et al. Systematic Analysis of 32,111 AI Model Cards Characterizes Documentation Practice in AI. Nature Machine Intelligence, v. 6, n. 7, p. 744–753, 2024.\n\n\nMILES, Alistair; BECHHOFER, Sean. SKOS Simple Knowledge Organization System Reference. World Wide Web Consortium, 2009. Disponível em: &lt;https://www.w3.org/TR/skos-reference/&gt;\n\n\nMITCHELL, Margaret et al. Model Cards for Model Reporting. In: New York: ACM, 2019.\n\n\nMUNAPPY, Aiswarya Raj et al. From Ad-Hoc Data Analytics to DataOps. In: ACM, 2020.\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. HECC Knowledge Base: Glossary. High-End Computing Capability (HECC), NASA Ames Research Center, 2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb/glossary/&gt;. Acesso em: 30 nov. 2026\n\n\nONNX PROJECT. ONNX: Open Neural Network Exchange: Intermediate Representation. [S.l.: S.n.].\n\n\nOPEN BANKING LIMITED. Open Banking Standard: Security Profiles. [S.l.: S.n.].\n\n\nOPEN FINANCE BRASIL. Open Finance Brasil Financial-grade API Security Profile: versão 2.1.0. [S.l.: S.n.].\n\n\nOPENLINEAGE PROJECT. OpenLineage: Object Model. [S.l.: S.n.].\n\n\nPRESTON-WERNER, Tom. Semantic Versioning 2.0.0. [S.l.: S.n.].\n\n\nPRUDENTIAL REGULATION AUTHORITY. SS1/23: Model Risk Management Principles for Banks. Bank of England, 2023. Disponível em: &lt;https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss&gt;. Acesso em: 29 nov. 2026\n\n\nSUTER, Frédéric et al. A Terminology for Scientific Workflow Systems. Future Generation Computer Systems, v. 174, p. 107974, 2025.\n\n\nUNIÃO EUROPEIA. Diretiva (UE) 2015/2366 do Parlamento Europeu e do Conselho, de 25 de novembro de 2015, relativa aos serviços de pagamento no mercado interno (PSD2)., 2015. Disponível em: &lt;https://eur-lex.europa.eu/eli/dir/2015/2366/oj&gt;. Acesso em: 29 nov. 2026\n\n\nUNIÃO EUROPEIA. Regulamento (UE) 2024/1689 do Parlamento Europeu e do Conselho, de 13 de junho de 2024, que cria regras harmonizadas em matéria de inteligência artificial., 2024. Disponível em: &lt;https://eur-lex.europa.eu/eli/reg/2024/1689/oj&gt;. Acesso em: 29 nov. 2026\n\n\nWRIGHT, Austin et al. JSON Schema: A Media Type for Describing JSON Documents., 2022. Disponível em: &lt;https://json-schema.org/draft/2020-12/json-schema-core&gt;. Acesso em: 20 out. 2026",
     "crumbs": [
       "Fundamentos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Padrões, normas e conceitos</span>"
@@ -226,7 +226,7 @@ window.__pfSearchData = [
     "href": "fundamentos/teoria-metodos.html#sec-preprocessing",
     "title": "3  Teoria e métodos",
     "section": "3.5 Missing values imputation e encoding",
-    "text": "3.5 Missing values imputation e encoding\nAntes do treino, os dados são deixados em formato numérico e completo:\n\nMissing values imputation: valores ausentes são substituídos por zero nas features numéricas e pela categoria 'NA' nas categóricas (PreprocessFeatures()). Na maioria das features, a ausência indica que não houve o evento (sem transação, sem saldo), e o zero é o valor de domínio correto.\nOne-hot encoding: cada categoria de uma variável categórica vira uma coluna binária (Kuhn; Johnson, 2019). As categorias são fixadas na feature selection, sobre a porção de treino, e aplicadas por uma projeção SQL guardada no artefato SELECT_FEATURES_FILTER.\n\nNa predição, a mesma imputação e a mesma projeção são reaplicadas (PrepareDataPredict()): uma categoria do treino ausente na predição vira coluna de zeros e uma categoria nova é descartada. Assim, o modelo sempre recebe exatamente as colunas com que foi treinado.",
+    "text": "3.5 Missing values imputation e encoding\nAntes do treino, os dados são deixados em formato numérico e completo:\n\nMissing values imputation: valores ausentes são substituídos por zero nas features numéricas e pela categoria 'NA' nas categóricas (PreprocessFeatures()). Na maioria das features, a ausência indica que não houve o evento (sem transação, sem saldo), e o zero é o valor de domínio correto.\nOne-hot encoding: cada categoria de uma variável categórica vira uma coluna binária (Kuhn; Johnson, 2019). As categorias são fixadas na feature selection, sobre a porção de treino, e aplicadas por uma projeção SQL guardada no artefato SELECT_FEATURES_FILTER.\n\nNa predição, a mesma imputação e a mesma projeção são reaplicadas (PredictModelData()): uma categoria do treino ausente na predição vira coluna de zeros e uma categoria nova é descartada. Assim, o modelo sempre recebe exatamente as colunas com que foi treinado.",
     "crumbs": [
       "Fundamentos",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Teoria e métodos</span>"
@@ -292,7 +292,7 @@ window.__pfSearchData = [
     "href": "fundamentos/teoria-metodos.html#sec-metricas",
     "title": "3  Teoria e métodos",
     "section": "3.11 Métricas de desempenho",
-    "text": "3.11 Métricas de desempenho\nO modelo ajustado é avaliado no holdout, com a proporção real de eventos. A métrica principal é a área sob a curva de precisão e revocação (PR-AUC). Com classes raras, ela é mais informativa que a área sob a curva ROC (ROC-AUC), porque a ROC-AUC pode ser alta mesmo quando a maioria dos clientes apontados como evento não é evento (Davis; Goadrich, 2006; Saito; Rehmsmeier, 2015). As duas curvas estão abaixo; compare o comportamento delas quando a proporção de eventos diminui.\n\n\nComo usar. Mova a separação entre as classes (d), a prevalência e o limiar de decisão; Nova amostra sorteia outros dados.\nComo interpretar. A curva ROC quase não muda com a prevalência: por isso a ROC-AUC pode parecer boa mesmo quando a classe positiva é rara. O limiar escolhe um ponto da curva e define a matriz de confusão.\n\n\n\nComo usar. Use os mesmos controles do componente anterior: separação (d), prevalência e limiar.\nComo interpretar. Com d fixo, reduza a prevalência e veja a PR-AUC cair, enquanto a ROC-AUC fica estável. A PR-AUC mede o que interessa com eventos raros: a precisão entre os clientes apontados como evento.\n\nCom o limiar de 0,5 (opção predy_positive_class_threshold), EstimateBinaryPerformance() calcula também accuracy, sensitivity (recall), specificity e as demais métricas da matriz de confusão. A separação entre as distribuições de probabilidade das duas classes mostra, de forma visual, a capacidade de discriminação do modelo.\n\n\nComo usar. Ajuste a separação (d), a prevalência e o limiar de decisão.\nComo interpretar. Quanto menos os histogramas das duas classes se sobrepõem, melhor o modelo discrimina. O limiar divide os escores e define falsos positivos e falsos negativos na matriz de confusão.\n\nOs modelos de diferentes execuções e targets são comparados lado a lado pelas mesmas métricas.\n\n\nComo usar. Filtre os modelos por tier (Tier A, B ou C).\nComo interpretar. Cada linha é um modelo, com as métricas lado a lado e a formatação condicional destacando os melhores valores; o tier resume a qualidade para comparar execuções e targets.",
+    "text": "3.11 Métricas de desempenho\nO modelo ajustado é avaliado no holdout, com a proporção real de eventos. A métrica principal é a área sob a curva de precisão e revocação (PR-AUC). Com classes raras, ela é mais informativa que a área sob a curva ROC (ROC-AUC), porque a ROC-AUC pode ser alta mesmo quando a maioria dos clientes apontados como evento não é evento (Davis; Goadrich, 2006; Saito; Rehmsmeier, 2015). As duas curvas estão abaixo; compare o comportamento delas quando a proporção de eventos diminui.\n\n\nComo usar. Mova a separação entre as classes (d), a prevalência e o limiar de decisão; Nova amostra sorteia outros dados.\nComo interpretar. A curva ROC quase não muda com a prevalência: por isso a ROC-AUC pode parecer boa mesmo quando a classe positiva é rara. O limiar escolhe um ponto da curva e define a matriz de confusão.\n\n\n\nComo usar. Use os mesmos controles do componente anterior: separação (d), prevalência e limiar.\nComo interpretar. Com d fixo, reduza a prevalência e veja a PR-AUC cair, enquanto a ROC-AUC fica estável. A PR-AUC mede o que interessa com eventos raros: a precisão entre os clientes apontados como evento.\n\nCom o limiar de 0,5 (opção predy_positive_class_threshold), EvaluateModelBinary() calcula também accuracy, sensitivity (recall), specificity e as demais métricas da matriz de confusão. A separação entre as distribuições de probabilidade das duas classes mostra, de forma visual, a capacidade de discriminação do modelo.\n\n\nComo usar. Ajuste a separação (d), a prevalência e o limiar de decisão.\nComo interpretar. Quanto menos os histogramas das duas classes se sobrepõem, melhor o modelo discrimina. O limiar divide os escores e define falsos positivos e falsos negativos na matriz de confusão.\n\nOs modelos de diferentes execuções e targets são comparados lado a lado pelas mesmas métricas.\n\n\nComo usar. Filtre os modelos por tier (Tier A, B ou C).\nComo interpretar. Cada linha é um modelo, com as métricas lado a lado e a formatação condicional destacando os melhores valores; o tier resume a qualidade para comparar execuções e targets.",
     "crumbs": [
       "Fundamentos",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Teoria e métodos</span>"
@@ -413,7 +413,7 @@ window.__pfSearchData = [
     "href": "implementacao/arquitetura.html#sec-contratos",
     "title": "5  Arquitetura",
     "section": "5.4 Contratos",
-    "text": "5.4 Contratos\nCada artefato produzido pelo pipeline tem um contrato: um documento JSON que diz o que o artefato é, quem o produz, em que formato é gravado, a que normas se alinha e qual é a estrutura do seu conteúdo. O contrato permite que outro sistema, em outra linguagem, leia o artefato sem consultar o código que o gerou. São três níveis (Figura 5.7).\n\n\n\n\n\n\nflowchart LR\n  MC[\"Meta-contrato v2&lt;br/&gt;JSON Schema 2020-12&lt;br/&gt;Sources/\"] -- \"valida\" --&gt; CT[\"Contrato do tipo&lt;br/&gt;ML_LIBRARY_ARTIFACT.ARTIFACT_CONTRACT\"]\n  CT -- \"payload_schema valida\" --&gt; OB[\"Objeto&lt;br/&gt;ML_MODEL_ARTIFACT.CONTENT_*\"]\n  IM[\"Esquema de instância v1\"] -- \"valida\" --&gt; MD[\"Metadados da instância&lt;br/&gt;ML_MODEL_ARTIFACT.CONTENT_METADATA\"]\n  CT -- \"contract_ref\" --&gt; MD\n  MD --&gt; OL[\"OpenLineage\"]\n  MD --&gt; SL[\"SLSA\"]\n  MD --&gt; CX[\"CycloneDX\"]\n\n\n\n\nFigura 5.7: Meta-contrato, contrato e objeto\n\n\n\n\n\nO componente abaixo mostra os três níveis do artefato SELECT_FEATURES_FILTER: o meta-contrato, o contrato do tipo e um objeto de exemplo, que valida contra o payload_schema do contrato.\n\n\nComo usar. Expanda ou recolha os nós com Expandir tudo e Recolher tudo, ou clique em cada chave.\nComo interpretar. Leia de cima para baixo: o meta-contrato define a forma de todo contrato; o contrato do tipo define o payload_schema; o objeto de exemplo é validado por esse esquema.\n\nAs versões dos pacotes não ficam fixas no contrato: são lidas na execução, com packageVersion(), e gravadas nos metadados de cada instância, no inventário CycloneDX (BuildArtifactMetadata()). O contrato continua válido quando um pacote é atualizado, e cada artefato registra as versões com que foi produzido.\n\n\n\nTabela 5.5: Blocos do contrato de tipo\n\n\n\n\n\n\n\n\n\nBloco\nConteúdo\n\n\n\n\ncharset_and_language\nCodificação UTF-8, texto em português e termos técnicos em inglês\n\n\nnaming_convention\nChaves próprias em snake_case; chaves de padrões externos com a grafia original\n\n\nnormative_and_scientific_alignment\nNormas ISO/IEC e referências científicas a que o artefato se alinha\n\n\ncontract_identity\nIdentificadores UUIDv7, versões, tipo do artefato e distribuição DCAT\n\n\ngovernance_dama\nClassificação, responsáveis e políticas, conforme o DAMA-DMBOK (DAMA International, 2017)\n\n\ngenerating_tool\nPacote ou função que produz o artefato e citação em BibTeX\n\n\nml_library_method_references\nMétodos de ML_LIBRARY_METHOD usados pelo artefato\n\n\nartifact_payload_contract\nJSON Schema do conteúdo do artefato (payload_schema)\n\n\n\n\n\n\n\n\n\nTabela 5.6: Tipos de artefato em ML_LIBRARY_ARTIFACT\n\n\n\n\n\n\n\n\n\n\n\nID\nArtefato\nDomínio\nConteúdo\n\n\n\n\n1\nLOG_PIPELINE_ENVIRONMENT\nAUDIT\nAmbiente da execução: sessão R, pacotes, CPU e memória\n\n\n2\nLOG_PIPELINE_MANIFEST\nAUDIT\nManifesto dos nodes do pipeline\n\n\n3\nLOG_PIPELINE_METADATA\nAUDIT\nMetadados dos nodes ao fim da execução\n\n\n4\nLOG_PIPELINE_PROGRESS\nAUDIT\nSituação de cada node\n\n\n5\nLOG_NODE_RUN_TELEMETRY\nAUDIT\nTelemetria de hardware dos nodes\n\n\n6\nTUNE_MODEL_XGBOOST_BINARY_LOGISTIC\nMODEL\nCandidatos e melhor candidato da Bayesian optimization\n\n\n7\nFIT_MODEL_XGBOOST_BINARY_LOGISTIC\nMODEL\nModelo XGBoost em JSON, compactado\n\n\n8\nEVALUATE_MODEL_PERFORMANCE_BINARY\nMODEL\nMétricas no holdout\n\n\n9\nEVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST\nEXPLAIN\nImportância das features (gain, cover e frequency)\n\n\n10\nSELECT_FEATURES_FILTER\nMODEL\nFeatures e categorias mantidas, filtros e projeção SQL\n\n\n11\nGENERATE_FEATURE_LINEAGE\nFEATURE\nAuditoria dos CTAS de uma lineage (steps)\n\n\n\n\n\n\n\n\n\nTabela 5.7: Métodos em ML_LIBRARY_METHOD\n\n\n\n\n\n\n\n\n\n\nID\nMétodo\nUso no projeto\n\n\n\n\n1\nXGBOOST\nAlgoritmo de classificação (Chen; Guestrin, 2016)\n\n\n2\nPR_AUC\nMétrica principal do tuning e da avaliação (Saito; Rehmsmeier, 2015)\n\n\n3\nROC_AUC\nMétrica complementar (Fawcett, 2006)\n\n\n4\nSENSITIVITY\nProporção de eventos identificados\n\n\n5\nSPECIFICITY\nProporção de não eventos preservados\n\n\n6\nACCURACY\nProporção de classificações corretas\n\n\n7\nBAYESIAN_OPTIMIZATION\nHyperparameter tuning (Snoek; Larochelle; Adams, 2012)\n\n\n8\nZERO_VARIANCE_FILTER\nFeature selection: features constantes (Kuhn; Johnson, 2019)\n\n\n9\nNEAR_ZERO_VARIANCE_FILTER\nFeature selection: moda acima do limiar (Kuhn; Johnson, 2019)\n\n\n10\nCORRELATION_FILTER\nFeature selection: pares com correlação acima do limiar (Guyon; Elisseeff, 2003)\n\n\n\n\n\n\nO componente abaixo valida um contrato contra o meta-contrato e mostra o grafo do pipeline com o artefato produzido por cada node.\n\n\nComo usar. Escolha um cenário (válido, erro de tipo, campo obrigatório ausente ou campo extra) e observe o validador e o grafo.\nComo interpretar. O validador rejeita o contrato que viola o JSON Schema antes da execução; o grafo mostra que cada node só lê artefatos anteriores, o que impede o vazamento de dados (data leakage).",
+    "text": "5.4 Contratos\nCada artefato produzido pelo pipeline tem um contrato: um documento JSON que diz o que o artefato é, quem o produz, em que formato é gravado, a que normas se alinha e qual é a estrutura do seu conteúdo. O contrato permite que outro sistema, em outra linguagem, leia o artefato sem consultar o código que o gerou. São três níveis (Figura 5.7).\n\n\n\n\n\n\nflowchart LR\n  MC[\"Meta-contrato v2&lt;br/&gt;JSON Schema 2020-12&lt;br/&gt;Sources/\"] -- \"valida\" --&gt; CT[\"Contrato do tipo&lt;br/&gt;ML_LIBRARY_ARTIFACT.ARTIFACT_CONTRACT\"]\n  CT -- \"payload_schema valida\" --&gt; OB[\"Objeto&lt;br/&gt;ML_MODEL_ARTIFACT.CONTENT_*\"]\n  IM[\"Esquema de instância v1\"] -- \"valida\" --&gt; MD[\"Metadados da instância&lt;br/&gt;ML_MODEL_ARTIFACT.CONTENT_METADATA\"]\n  CT -- \"contract_ref\" --&gt; MD\n  MD --&gt; OL[\"OpenLineage\"]\n  MD --&gt; SL[\"SLSA\"]\n  MD --&gt; CX[\"CycloneDX\"]\n\n\n\n\nFigura 5.7: Meta-contrato, contrato e objeto\n\n\n\n\n\nO componente abaixo mostra os três níveis do artefato SELECT_FEATURES_FILTER: o meta-contrato, o contrato do tipo e um objeto de exemplo, que valida contra o payload_schema do contrato.\n\n\nComo usar. Expanda ou recolha os nós com Expandir tudo e Recolher tudo, ou clique em cada chave.\nComo interpretar. Leia de cima para baixo: o meta-contrato define a forma de todo contrato; o contrato do tipo define o payload_schema; o objeto de exemplo é validado por esse esquema.\n\nAs versões dos pacotes não ficam fixas no contrato: são lidas na execução, com packageVersion(), e gravadas nos metadados de cada instância, no inventário CycloneDX (BuildArtifactMetadata()). O contrato continua válido quando um pacote é atualizado, e cada artefato registra as versões com que foi produzido.\n\n\n\nTabela 5.5: Blocos do contrato de tipo\n\n\n\n\n\n\n\n\n\nBloco\nConteúdo\n\n\n\n\ncharset_and_language\nCodificação UTF-8, texto em português e termos técnicos em inglês\n\n\nnaming_convention\nChaves próprias em snake_case; chaves de padrões externos com a grafia original\n\n\nnormative_and_scientific_alignment\nNormas ISO/IEC e referências científicas a que o artefato se alinha\n\n\ncontract_identity\nIdentificadores UUIDv7, versões, tipo do artefato e distribuição DCAT\n\n\ngovernance_dama\nClassificação, responsáveis e políticas, conforme o DAMA-DMBOK (DAMA International, 2017)\n\n\ngenerating_tool\nPacote ou função que produz o artefato e citação em BibTeX\n\n\nml_library_method_references\nMétodos de ML_LIBRARY_METHOD usados pelo artefato\n\n\nartifact_payload_contract\nJSON Schema do conteúdo do artefato (payload_schema)\n\n\n\n\n\n\n\n\n\nTabela 5.6: Tipos de artefato em ML_LIBRARY_ARTIFACT\n\n\n\n\n\n\n\n\n\n\n\nID\nArtefato\nDomínio\nConteúdo\n\n\n\n\n1\nLOG_PIPELINE_ENVIRONMENT\nAUDIT\nAmbiente da execução: sessão R, pacotes, CPU e memória\n\n\n2\nLOG_PIPELINE_MANIFEST\nAUDIT\nManifesto dos nodes do pipeline\n\n\n3\nLOG_PIPELINE_METADATA\nAUDIT\nMetadados dos nodes ao fim da execução\n\n\n4\nLOG_PIPELINE_PROGRESS\nAUDIT\nSituação de cada node\n\n\n5\nLOG_NODE_RUN_TELEMETRY\nAUDIT\nTelemetria de hardware dos nodes\n\n\n6\nTUNE_MODEL_XGBOOST_BINARY_LOGISTIC\nMODEL\nCandidatos e melhor candidato da Bayesian optimization\n\n\n7\nFIT_MODEL_XGBOOST_BINARY_LOGISTIC\nMODEL\nModelo XGBoost em JSON, compactado\n\n\n8\nEVALUATE_MODEL_PERFORMANCE_BINARY\nMODEL\nMétricas no holdout\n\n\n9\nEVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST\nEXPLAIN\nImportância das features (gain, cover e frequency)\n\n\n10\nSELECT_FEATURES_FILTER\nMODEL\nFeatures e categorias mantidas, filtros e projeção SQL\n\n\n11\nGENERATE_FEATURE_LINEAGE\nFEATURE\nAuditoria dos CTAS de uma lineage (steps)\n\n\n12\nVETIVER_MODEL_CARD\nAUDIT\nModel card do modelo em PDF\n\n\n13\nPOINTBLANK_VALID_I\nAUDIT\nConformidade da feature store com o DDL, em HTML\n\n\n14\nPOINTBLANK_INFO\nFEATURE\nDicionário da feature store, em HTML\n\n\n\n\n\n\n\n\n\nTabela 5.7: Métodos em ML_LIBRARY_METHOD\n\n\n\n\n\n\n\n\n\n\nID\nMétodo\nUso no projeto\n\n\n\n\n1\nXGBOOST\nAlgoritmo de classificação (Chen; Guestrin, 2016)\n\n\n2\nPR_AUC\nMétrica principal do tuning e da avaliação (Saito; Rehmsmeier, 2015)\n\n\n3\nROC_AUC\nMétrica complementar (Fawcett, 2006)\n\n\n4\nSENSITIVITY\nProporção de eventos identificados\n\n\n5\nSPECIFICITY\nProporção de não eventos preservados\n\n\n6\nACCURACY\nProporção de classificações corretas\n\n\n7\nBAYESIAN_OPTIMIZATION\nHyperparameter tuning (Snoek; Larochelle; Adams, 2012)\n\n\n8\nZERO_VARIANCE_FILTER\nFeature selection: features constantes (Kuhn; Johnson, 2019)\n\n\n9\nNEAR_ZERO_VARIANCE_FILTER\nFeature selection: moda acima do limiar (Kuhn; Johnson, 2019)\n\n\n10\nCORRELATION_FILTER\nFeature selection: pares com correlação acima do limiar (Guyon; Elisseeff, 2003)\n\n\n\n\n\n\nO componente abaixo valida um contrato contra o meta-contrato e mostra o grafo do pipeline com o artefato produzido por cada node.\n\n\nComo usar. Escolha um cenário (válido, erro de tipo, campo obrigatório ausente ou campo extra) e observe o validador e o grafo.\nComo interpretar. O validador rejeita o contrato que viola o JSON Schema antes da execução; o grafo mostra que cada node só lê artefatos anteriores, o que impede o vazamento de dados (data leakage).",
     "crumbs": [
       "Implementação",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Arquitetura</span>"
@@ -424,7 +424,7 @@ window.__pfSearchData = [
     "href": "implementacao/arquitetura.html#sec-qualidade",
     "title": "5  Arquitetura",
     "section": "5.5 Qualidade e padrões",
-    "text": "5.5 Qualidade e padrões\nA confiabilidade de uma predição depende de controles em várias frentes, não apenas do algoritmo. A Figura 5.8 organiza os controles da Predictive Factory em um diagrama de Ishikawa: cada espinha é uma fonte possível de falha, e cada item é o controle adotado. As normas e os conceitos que fundamentam esses controles estão em Capítulo 2.\n\n\n\n\n\n\nFigura 5.8: Controles de qualidade da Predictive Factory, por fonte de falha\n\n\n\n\n\n\nTabela 5.8: Controles e onde estão implementados\n\n\n\n\n\n\n\n\n\n\nFrente\nControle\nImplementação\n\n\n\n\nDados\nSeparação temporal entre features e target\nConfigurePredictiveModelRun() (Seção 6.1)\n\n\nDados\nAuditoria de cada CTAS\nDbCreateTableMemoryFromQuery() e DbAudit() (Seção 6.3)\n\n\nMétodo\nHoldout fora da seleção e do tuning\nResampleDataModel(), SelectFeatures() (Seção 7.1.2)\n\n\nMétodo\nTransformações fixadas no treino\nprojeção de SELECT_FEATURES_FILTER em PrepareDataPredict()\n\n\nCódigo\nUma função por arquivo, sem função aninhada, cabeçalho roxygen\nFuncoes/&lt;Nome&gt;.R; esta referência é gerada dos cabeçalhos\n\n\nCódigo\nSQL renderizado estável entre meses\nbind variables em todas as lineages\n\n\nGovernança\nContratos validados por JSON Schema\nmeta-contrato v2 e contratos em Sources/\n\n\nGovernança\nOracle recebe só execuções completas\nDeployDuckdb() e DeployOracle() após o tar_make()\n\n\nMedição\nTelemetria e trilha de auditoria por node\nLogNodeRun() e Publish_ML_MODEL_ARTIFACT_LOG()\n\n\n\n\n\n\nOs padrões de codificação também são controles: comentários de código impessoais e sem acentos, documentação completa em roxygen e nomes que seguem a terminologia internacional de Machine Learning. Para consulta às normas citadas, a plataforma ISO Online Browsing Platform dá acesso gratuito às definições dos termos; para um panorama das ferramentas de MLOps, a lista awesome-mlops é um bom ponto de partida.",
+    "text": "5.5 Qualidade e padrões\nA confiabilidade de uma predição depende de controles em várias frentes, não apenas do algoritmo. A Figura 5.8 organiza os controles da Predictive Factory em um diagrama de Ishikawa: cada espinha é uma fonte possível de falha, e cada item é o controle adotado. As normas e os conceitos que fundamentam esses controles estão em Capítulo 2.\n\n\n\n\n\n\nFigura 5.8: Controles de qualidade da Predictive Factory, por fonte de falha\n\n\n\n\n\n\nTabela 5.8: Controles e onde estão implementados\n\n\n\n\n\n\n\n\n\n\nFrente\nControle\nImplementação\n\n\n\n\nDados\nSeparação temporal entre features e target\nConfigurePredictiveModelRun() (Seção 6.1)\n\n\nDados\nAuditoria de cada CTAS\nDbCreateTableMemoryFromQuery() e DbAudit() (Seção 6.3)\n\n\nMétodo\nHoldout fora da seleção e do tuning\nResampleDataModel(), SelectFeatures() (Seção 7.1.2)\n\n\nMétodo\nTransformações fixadas no treino\nprojeção de SELECT_FEATURES_FILTER em PredictModelData()\n\n\nCódigo\nUma função por arquivo, sem função aninhada, cabeçalho roxygen\nFuncoes/&lt;Nome&gt;.R; esta referência é gerada dos cabeçalhos\n\n\nCódigo\nSQL renderizado estável entre meses\nbind variables em todas as lineages\n\n\nGovernança\nContratos validados por JSON Schema\nmeta-contrato v2 e contratos em Sources/\n\n\nGovernança\nOracle recebe só execuções completas\nDeployDuckdb() e DeployOracle() após o tar_make()\n\n\nMedição\nTelemetria e trilha de auditoria por node\nLogNodeRun() e Publish_ML_MODEL_ARTIFACT_LOG()\n\n\n\n\n\n\nOs padrões de codificação também são controles: comentários de código impessoais e sem acentos, documentação completa em roxygen e nomes que seguem a terminologia internacional de Machine Learning. Para consulta às normas citadas, a plataforma ISO Online Browsing Platform dá acesso gratuito às definições dos termos; para um panorama das ferramentas de MLOps, a lista awesome-mlops é um bom ponto de partida.",
     "crumbs": [
       "Implementação",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Arquitetura</span>"
@@ -545,7 +545,7 @@ window.__pfSearchData = [
     "href": "implementacao/modeling.html#sec-preparacao-sql",
     "title": "7  Modeling",
     "section": "",
-    "text": "Tabela 7.1: Passos da preparação dos dados de modelagem\n\n\n\n\n\n\n\n\n\n\nFunção\nResultado\nO que faz\n\n\n\n\nConsolidateHistoricalData()\nim.HISTORICAL_DATA\nUne a feature store de treino ao target da learning task (ora_bulk)\n\n\nPreprocessFeatures()\nim.DATA_MODEL\nMissing values imputation, por tipo de coluna\n\n\nResampleDataModel()\nim.SPLIT_SET\nPapel na divisão (SPLIT_ROLE) e fold (FOLD_ID) de cada cliente\n\n\nSelectFeatures()\nartefato SELECT_FEATURES_FILTER\nFiltros de variância em SQL, correlação no R e projeção SQL com one-hot\n\n\n\n\n\n\n\n7.1.1 Missing values imputation\nBuildImputationSelect() lê os tipos das colunas em duckdb_columns() e monta uma expressão por coluna: COALESCE(x, 0) para inteiros, ROUND(COALESCE(x, 0), 6) para decimais, COALESCE(CAST(x AS INTEGER), 0) para lógicos e COALESCE(x, 'NA') para texto. Na maioria das features, a ausência indica que não houve o evento, e o zero é o valor de domínio correto; em uma feature categórica, a ausência vira a categoria 'NA', que passa pelos mesmos filtros que as demais. A mesma função é usada na predição (PrepareDataPredict()).\n\n\n7.1.2 Divisão da amostra\nResampleDataModel() atribui a cada cliente um papel e um fold de forma estratificada pelo TARGET e determinística: a ordem dentro de cada classe é dada por\nh(c)=md5(𝚂𝙴𝚀𝚄𝙴𝙽𝙲𝙸𝙰_𝙲𝙻𝙸𝙴𝙽𝚃𝙴c∥’|’∥42),\nh(c) = \\operatorname{md5}\\left(\\texttt{SEQUENCIA\\_CLIENTE}_c \\,\\|\\, \\texttt{'|'} \\,\\|\\, 42\\right),\n\ne não por um gerador de números pseudoaleatórios. O mesmo cliente recebe sempre o mesmo papel, em qualquer execução, servidor ou versão de pacote. Em cada classe, os primeiros 10% por hh formam o holdout (TEST); entre os demais, 20% formam a porção de early stopping (VALID) e o restante a porção de ajuste (TRAIN); FOLD_ID recebe ((r−1)mod5)+1((r - 1) \\bmod 5) + 1, em que rr é a posição entre os não holdout. A Figura 7.1 mostra a hierarquia da divisão. Os nomes holdoutSet, modelSet, trainSet e validSet designam os subconjuntos; na tabela, o papel de cada cliente é a coluna SPLIT_ROLE.\n\n\n\n\n\n\nflowchart TD\n  H[\"historicalData&lt;br/&gt;clientes da learning task · 100%\"] --&gt; HO[\"holdoutSet&lt;br/&gt;SPLIT_ROLE = TEST · 10%\"]\n  H --&gt; M[\"modelSet&lt;br/&gt;não holdout · 90%\"]\n  M --&gt; T[\"trainSet&lt;br/&gt;SPLIT_ROLE = TRAIN · 72%\"]\n  M --&gt; V[\"validSet&lt;br/&gt;SPLIT_ROLE = VALID · 18%\"]\n  T --&gt; F[\"FOLD_ID 1 a 5&lt;br/&gt;cíclico pela posição\"]\n  V --&gt; F\n\n\n\n\nFigura 7.1: Divisão da amostra em im.SPLIT_SET, da historicalData aos folds (proporções sobre o total)\n\n\n\n\n\n\n\n\nTabela 7.2: Uso de cada porção\n\n\n\n\n\n\n\n\n\nPapel\nUso\n\n\n\n\nTRAIN\nAjuste do XGBoost no tuning (folds diferentes do avaliado) e no modelo final; recebe o imbalanced data treatment\n\n\nVALID\nEarly stopping do XGBoost, no tuning e no modelo final, com a distribuição original das classes\n\n\nTEST\nAvaliação final; nunca participa da feature selection, do tuning nem do ajuste\n\n\n\n\n\n\nComo FOLD_ID é atribuído pela posição cíclica, cada fold recebe a mesma proporção de TRAIN, de VALID e de positivos. No fold jj do tuning, o ajuste usa TRAIN com FOLD_ID ≠j\\neq j, o early stopping usa VALID com FOLD_ID ≠j\\neq j e a avaliação usa os não holdout com FOLD_ID =j= j.\n\n\n7.1.3 Feature selection\nSelectFeatures() trata cada categoria de uma feature categórica como uma coluna indicadora e aplica três filtros na porção não holdout:\n\nZero variance, em SQL: remove colunas com um único valor.\nNear-zero variance, em SQL: remove colunas em que a frequência relativa da moda é de 99,5% ou mais; para uma indicadora com proporção pp de uns, a frequência da moda é max(p,1−p)\\max(p, 1 - p).\nCorrelation, no R: lê por Arrow apenas as colunas sobreviventes e, em cada par com |ρ|≥0,995|\\rho| \\ge 0{,}995, mantém uma (sbyops::sby_select_correlation()).\n\nOs dois primeiros filtros usam UNPIVOT e contagem por valor no DuckDB, sem trazer dados ao R. O resultado é o artefato SELECT_FEATURES_FILTER, com as features numéricas, as categorias mantidas por feature, as colunas removidas por filtro e a projeção SQL que gera a matriz do modelo:\n\"TotalCreditValue\" AS \"TotalCreditValue\",\nCASE WHEN \"EstadoCivil\" = 'CASADO' THEN 1 ELSE 0 END AS \"EstadoCivil_CASADO\",\nCASE WHEN \"EstadoCivil\" = 'SOLTEIRO' THEN 1 ELSE 0 END AS \"EstadoCivil_SOLTEIRO\"\nA mesma projeção é usada no tuning, no ajuste, na avaliação e na predição. Uma categoria nova na predição resulta em zero em todas as indicadoras da feature; uma categoria do treino ausente na predição resulta em uma indicadora constante zero.\n\n\n\n\n\n\nNota\n\n\n\nEstimativa levemente otimista no tuning: os filtros são aplicados uma vez sobre toda a porção não holdout, e não dentro de cada fold. As métricas dos folds podem ser ligeiramente otimistas; o holdout não participa da seleção e mantém a avaliação final isenta.",
+    "text": "Tabela 7.1: Passos da preparação dos dados de modelagem\n\n\n\n\n\n\n\n\n\n\nFunção\nResultado\nO que faz\n\n\n\n\nConsolidateHistoricalData()\nim.HISTORICAL_DATA\nUne a feature store de treino ao target da learning task (ora_bulk)\n\n\nPreprocessFeatures()\nim.DATA_MODEL\nMissing values imputation, por tipo de coluna\n\n\nResampleDataModel()\nim.SPLIT_SET\nPapel na divisão (SPLIT_ROLE) e fold (FOLD_ID) de cada cliente\n\n\nSelectFeatures()\nartefato SELECT_FEATURES_FILTER\nFiltros de variância em SQL, correlação no R e projeção SQL com one-hot\n\n\n\n\n\n\n\n7.1.1 Missing values imputation\nBuildImputationSelect() lê os tipos das colunas em duckdb_columns() e monta uma expressão por coluna: COALESCE(x, 0) para inteiros, ROUND(COALESCE(x, 0), 6) para decimais, COALESCE(CAST(x AS INTEGER), 0) para lógicos e COALESCE(x, 'NA') para texto. Na maioria das features, a ausência indica que não houve o evento, e o zero é o valor de domínio correto; em uma feature categórica, a ausência vira a categoria 'NA', que passa pelos mesmos filtros que as demais. A mesma função é usada na predição (PredictModelData()).\n\n\n7.1.2 Divisão da amostra\nResampleDataModel() atribui a cada cliente um papel e um fold de forma estratificada pelo TARGET e determinística: a ordem dentro de cada classe é dada por\nh(c)=md5(𝚂𝙴𝚀𝚄𝙴𝙽𝙲𝙸𝙰_𝙲𝙻𝙸𝙴𝙽𝚃𝙴c∥’|’∥42),\nh(c) = \\operatorname{md5}\\left(\\texttt{SEQUENCIA\\_CLIENTE}_c \\,\\|\\, \\texttt{'|'} \\,\\|\\, 42\\right),\n\ne não por um gerador de números pseudoaleatórios. O mesmo cliente recebe sempre o mesmo papel, em qualquer execução, servidor ou versão de pacote. Em cada classe, os primeiros 10% por hh formam o holdout (TEST); entre os demais, 20% formam a porção de early stopping (VALID) e o restante a porção de ajuste (TRAIN); FOLD_ID recebe ((r−1)mod5)+1((r - 1) \\bmod 5) + 1, em que rr é a posição entre os não holdout. A Figura 7.1 mostra a hierarquia da divisão. Os nomes holdoutSet, modelSet, trainSet e validSet designam os subconjuntos; na tabela, o papel de cada cliente é a coluna SPLIT_ROLE.\n\n\n\n\n\n\nflowchart TD\n  H[\"historicalData&lt;br/&gt;clientes da learning task · 100%\"] --&gt; HO[\"holdoutSet&lt;br/&gt;SPLIT_ROLE = TEST · 10%\"]\n  H --&gt; M[\"modelSet&lt;br/&gt;não holdout · 90%\"]\n  M --&gt; T[\"trainSet&lt;br/&gt;SPLIT_ROLE = TRAIN · 72%\"]\n  M --&gt; V[\"validSet&lt;br/&gt;SPLIT_ROLE = VALID · 18%\"]\n  T --&gt; F[\"FOLD_ID 1 a 5&lt;br/&gt;cíclico pela posição\"]\n  V --&gt; F\n\n\n\n\nFigura 7.1: Divisão da amostra em im.SPLIT_SET, da historicalData aos folds (proporções sobre o total)\n\n\n\n\n\n\n\n\nTabela 7.2: Uso de cada porção\n\n\n\n\n\n\n\n\n\nPapel\nUso\n\n\n\n\nTRAIN\nAjuste do XGBoost no tuning (folds diferentes do avaliado) e no modelo final; recebe o imbalanced data treatment\n\n\nVALID\nEarly stopping do XGBoost, no tuning e no modelo final, com a distribuição original das classes\n\n\nTEST\nAvaliação final; nunca participa da feature selection, do tuning nem do ajuste\n\n\n\n\n\n\nComo FOLD_ID é atribuído pela posição cíclica, cada fold recebe a mesma proporção de TRAIN, de VALID e de positivos. No fold jj do tuning, o ajuste usa TRAIN com FOLD_ID ≠j\\neq j, o early stopping usa VALID com FOLD_ID ≠j\\neq j e a avaliação usa os não holdout com FOLD_ID =j= j.\n\n\n7.1.3 Feature selection\nSelectFeatures() trata cada categoria de uma feature categórica como uma coluna indicadora e aplica três filtros na porção não holdout:\n\nZero variance, em SQL: remove colunas com um único valor.\nNear-zero variance, em SQL: remove colunas em que a frequência relativa da moda é de 99,5% ou mais; para uma indicadora com proporção pp de uns, a frequência da moda é max(p,1−p)\\max(p, 1 - p).\nCorrelation, no R: lê por Arrow apenas as colunas sobreviventes e, em cada par com |ρ|≥0,995|\\rho| \\ge 0{,}995, mantém uma (sbyops::sby_select_correlation()).\n\nOs dois primeiros filtros usam UNPIVOT e contagem por valor no DuckDB, sem trazer dados ao R. O resultado é o artefato SELECT_FEATURES_FILTER, com as features numéricas, as categorias mantidas por feature, as colunas removidas por filtro e a projeção SQL que gera a matriz do modelo:\n\"TotalCreditValue\" AS \"TotalCreditValue\",\nCASE WHEN \"EstadoCivil\" = 'CASADO' THEN 1 ELSE 0 END AS \"EstadoCivil_CASADO\",\nCASE WHEN \"EstadoCivil\" = 'SOLTEIRO' THEN 1 ELSE 0 END AS \"EstadoCivil_SOLTEIRO\"\nA mesma projeção é usada no tuning, no ajuste, na avaliação e na predição. Uma categoria nova na predição resulta em zero em todas as indicadoras da feature; uma categoria do treino ausente na predição resulta em uma indicadora constante zero.\n\n\n\n\n\n\nNota\n\n\n\nEstimativa levemente otimista no tuning: os filtros são aplicados uma vez sobre toda a porção não holdout, e não dentro de cada fold. As métricas dos folds podem ser ligeiramente otimistas; o holdout não participa da seleção e mantém a avaliação final isenta.",
     "crumbs": [
       "Implementação",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modeling</span>"
@@ -589,7 +589,18 @@ window.__pfSearchData = [
     "href": "implementacao/modeling.html#sec-avaliacao-predicao",
     "title": "7  Modeling",
     "section": "7.5 Avaliação, predição e publicação",
-    "text": "7.5 Avaliação, predição e publicação\nEvaluateModel() aplica o modelo à porção TEST e calcula PR-AUC, ROC-AUC, sensibilidade, especificidade e acurácia, com Sim como classe positiva (Fawcett, 2006; Saito; Rehmsmeier, 2015). Na predição, PrepareDataPredict() aplica à feature store de predição a mesma imputação e a mesma projeção do treino e grava a matriz em im.PREDICTION_DATA; PredictModel() confere o número de colunas com o artefato e calcula a probabilidade de cada cliente.\nPublish_ML_MODEL_PREDICTION() grava a probabilidade, a classe e a faixa de risco em PREDICTION_DETAILS: verde abaixo do limiar, amarela entre o limiar e a mediana das probabilidades acima dele, e vermelha acima da mediana (Seção 3.12).",
+    "text": "7.5 Avaliação, predição e publicação\nEvaluateModel() aplica o modelo à porção TEST e calcula PR-AUC, ROC-AUC, sensibilidade, especificidade e acurácia, com Sim como classe positiva (Fawcett, 2006; Saito; Rehmsmeier, 2015). Na predição, PredictModelData() aplica à feature store de predição a mesma imputação e a mesma projeção do treino e grava a matriz em im.PREDICTION_DATA; PredictModel() confere o número de colunas com o artefato e calcula a probabilidade de cada cliente.\nPublish_ML_MODEL_PREDICTION() grava a probabilidade, a classe e a faixa de risco em PREDICTION_DETAILS: verde abaixo do limiar, amarela entre o limiar e a mediana das probabilidades acima dele, e vermelha acima da mediana (Seção 3.12).\nEvaluateModelFeatureImportanceXGBoost() calcula a importância de cada feature do modelo final pelas três medidas do XGBoost: gain, cover e frequency (Chen; Guestrin, 2016).",
+    "crumbs": [
+      "Implementação",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modeling</span>"
+    ]
+  },
+  {
+    "objectID": "implementacao/modeling.html#sec-model-card",
+    "href": "implementacao/modeling.html#sec-model-card",
+    "title": "7  Modeling",
+    "section": "7.6 Model card e relatórios",
+    "text": "7.6 Model card e relatórios\nA publicação gera, além das tabelas, três documentos que tornam o modelo e os dados auditáveis por pessoas, gravados como artefatos em ML_MODEL_ARTIFACT (Tabela 7.5).\n\n\n\nTabela 7.5: Documentos gerados em cada execução\n\n\n\n\n\n\n\n\n\n\nArtefato\nFunção\nConteúdo\n\n\n\n\nVETIVER_MODEL_CARD (PDF)\nPublishVetiverModelCard()\nModel card do modelo, nas seções de Mitchell et al. (2019)\n\n\nPOINTBLANK_VALID_I (HTML)\nPublishPointblankAgent()\nConformidade da feature store com o DDL, por lineage, nas gerações de treino e de predição\n\n\nPOINTBLANK_INFO (HTML)\nPublishPointblankInformant()\nDicionário da feature store, com as normas de referência\n\n\n\n\n\n\nVetiver. PublishVetiverModel() grava o modelo como objeto do vetiver (Silge, 2026a), em um board de pastas do pins (Silge, 2026b) dentro da pasta do modelo (vetiver_board), com os metadados da execução. O JSON do XGBoost continua sendo o modelo de referência no Oracle; o objeto vetiver é a camada de implantação e prepara a integração futura com o MLflow.\nModel card. O model card documenta o que o modelo é, para que serve, como foi avaliado e quais são os seus limites (Mitchell et al., 2019). O texto de cada learning task fica no arquivo model_card.yaml da pasta do projeto e é escrito uma vez. As frases aceitam marcadores, como {pr_auc} e {prevalence_test}, preenchidos com os valores de cada execução. Uma das frases compara a PR-AUC do modelo com a de um classificador aleatório, que é igual à proporção de eventos (Saito; Rehmsmeier, 2015), e informa quantas vezes o modelo supera o acaso.\nPointblank. Os relatórios do pointblank (Iannone, 2026) apresentam a feature store em formato próprio para auditoria. As regras vêm do DDL de ML_FEATURE_STORE: tipo de dado, colunas obrigatórias e restrições CHECK, extraídos por scripts/features-catalogo.py para Sources/feature_store_rules.yaml. O agent (fluxo VALID-I do pacote) executa as regras no DuckDB e mostra o resultado por lineage e por geração; não interrompe o pipeline, pois o próprio banco já impõe as restrições. O informant monta o dicionário das colunas e as seções de normas, origem das regras e observações, sem valores de clientes. Os relatórios ficam em HTML em CONTENT_TEXT, que o Oracle Text pode indexar.",
     "crumbs": [
       "Implementação",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modeling</span>"
@@ -599,8 +610,8 @@ window.__pfSearchData = [
     "objectID": "implementacao/modeling.html#sec-tabelas-modelo",
     "href": "implementacao/modeling.html#sec-tabelas-modelo",
     "title": "7  Modeling",
-    "section": "7.6 Tabelas ML_MODEL_*",
-    "text": "7.6 Tabelas ML_MODEL_*\n\n\n\nTabela 7.5: Tabelas do modelo\n\n\n\n\n\n\n\n\n\nTabela\nColunas principais\n\n\n\n\nML_MODEL_REGISTRY\nID_ML_MODEL_REGISTRY (sequence de dk), DATA_REFERENCIA, ID_ML_FEATURE_GENERATION (treino), PREDICTION_HORIZON, TARGET_MODEL, ORCHESTRATOR, RUNTIME_LANGUAGE\n\n\nML_MODEL_TARGET\nSEQUENCIA_CLIENTE, EVENT_DATE, RESAMPLE_SPLIT (TRAIN, VALID, TEST), RESAMPLE_WEIGHT, TARGET_VALUE, TARGET_CLASS\n\n\nML_MODEL_ARTIFACT\nID_ML_LIBRARY_ARTIFACT, CONTENT_HASH256, CONTENT_METADATA e uma coluna de conteúdo (CONTENT_JSON ou CONTENT_RAW_COMPRESS)\n\n\nML_MODEL_PREDICTION\nID_ML_FEATURE_GENERATION (predição), SEQUENCIA_CLIENTE, PREDICTION_VALUE, PREDICTION_CLASS, PREDICTION_DETAILS (JSON)\n\n\n\n\n\n\nML_MODEL_TARGET guarda, para cada cliente, o papel na divisão da amostra; com ele e com o artefato SELECT_FEATURES_FILTER, qualquer etapa da modelagem pode ser reproduzida a partir das tabelas, sem o store do targets.\n\n\n\n\nFAWCETT, Tom. An Introduction to ROC Analysis. Pattern Recognition Letters, v. 27, n. 8, p. 861–874, 2006.\n\n\nFEURER, Matthias; SPRINGENBERG, Jost Tobias; HUTTER, Frank. Initializing Bayesian Hyperparameter Optimization via Meta-Learning. In: 2015.\n\n\nJONES, Donald R.; SCHONLAU, Matthias; WELCH, William J. Efficient Global Optimization of Expensive Black-Box Functions. Journal of Global Optimization, v. 13, n. 4, p. 455–492, 1998.\n\n\nSAITO, Takaya; REHMSMEIER, Marc. The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, v. 10, n. 3, p. e0118432, 2015.\n\n\nSNOEK, Jasper; LAROCHELLE, Hugo; ADAMS, Ryan P. Practical Bayesian Optimization of Machine Learning Algorithms. In: 2012.",
+    "section": "7.7 Tabelas ML_MODEL_*",
+    "text": "7.7 Tabelas ML_MODEL_*\n\n\n\nTabela 7.6: Tabelas do modelo\n\n\n\n\n\n\n\n\n\nTabela\nColunas principais\n\n\n\n\nML_MODEL_REGISTRY\nID_ML_MODEL_REGISTRY (sequence de dk), DATA_REFERENCIA, ID_ML_FEATURE_GENERATION (treino), PREDICTION_HORIZON, TARGET_MODEL, ORCHESTRATOR, RUNTIME_LANGUAGE\n\n\nML_MODEL_TARGET\nSEQUENCIA_CLIENTE, EVENT_DATE, RESAMPLE_SPLIT (TRAIN, VALID, TEST), RESAMPLE_WEIGHT, TARGET_VALUE, TARGET_CLASS\n\n\nML_MODEL_ARTIFACT\nID_ML_LIBRARY_ARTIFACT, CONTENT_HASH256, CONTENT_METADATA e uma coluna de conteúdo (CONTENT_JSON ou CONTENT_RAW_COMPRESS)\n\n\nML_MODEL_PREDICTION\nID_ML_FEATURE_GENERATION (predição), SEQUENCIA_CLIENTE, PREDICTION_VALUE, PREDICTION_CLASS, PREDICTION_DETAILS (JSON)\n\n\n\n\n\n\nML_MODEL_TARGET guarda, para cada cliente, o papel na divisão da amostra; com ele e com o artefato SELECT_FEATURES_FILTER, qualquer etapa da modelagem pode ser reproduzida a partir das tabelas, sem o store do targets.\n\n\n\n\nCHEN, Tianqi; GUESTRIN, Carlos. XGBoost: A Scalable Tree Boosting System. In: ACM, 2016. Disponível em: &lt;https://arxiv.org/abs/1603.02754&gt;\n\n\nFAWCETT, Tom. An Introduction to ROC Analysis. Pattern Recognition Letters, v. 27, n. 8, p. 861–874, 2006.\n\n\nFEURER, Matthias; SPRINGENBERG, Jost Tobias; HUTTER, Frank. Initializing Bayesian Hyperparameter Optimization via Meta-Learning. In: 2015.\n\n\nIANNONE, Richard. pointblank: Data Validation and Organization of Metadata for Local and Remote Tables. [S.l.: S.n.].\n\n\nJONES, Donald R.; SCHONLAU, Matthias; WELCH, William J. Efficient Global Optimization of Expensive Black-Box Functions. Journal of Global Optimization, v. 13, n. 4, p. 455–492, 1998.\n\n\nMITCHELL, Margaret et al. Model Cards for Model Reporting. In: New York: ACM, 2019.\n\n\nSAITO, Takaya; REHMSMEIER, Marc. The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, v. 10, n. 3, p. e0118432, 2015.\n\n\nSILGE, Julia. vetiver: Version, Share, Deploy, and Monitor Models. [S.l.: S.n.].\n\n\nSILGE, Julia. pins: Pin, Discover, and Share Resources. [S.l.: S.n.].\n\n\nSNOEK, Jasper; LAROCHELLE, Hugo; ADAMS, Ryan P. Practical Bayesian Optimization of Machine Learning Algorithms. In: 2012.",
     "crumbs": [
       "Implementação",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Modeling</span>"
@@ -715,7 +726,7 @@ window.__pfSearchData = [
     "href": "referencia/index.html#preparação-dos-dados-de-modelagem",
     "title": "Referência das funções",
     "section": "Preparação dos dados de modelagem",
-    "text": "Preparação dos dados de modelagem\n\n\n\nFunção\nDescrição\n\n\n\n\nConsolidateHistoricalData\nConsolidar Target e Features em Dados Históricos\n\n\nBuildImputationSelect\nMontar a Lista de Seleção com Missing Values Imputation\n\n\nPreprocessFeatures\nAplicar o Data Preprocessing aos Dados Históricos\n\n\nResampleDataModel\nDividir os Dados de Modelagem em Treino, Validação, Holdout e Folds\n\n\nSelectFeatures\nSelecionar Features por Filtros e Fixar a Projeção do Modelo\n\n\nFetchModelMatrix\nLer a Matriz do Modelo do DuckDB por Arrow\n\n\nBuildXGBoostDMatrix\nConstruir a Matriz XGBoost a partir da Matriz do Modelo",
+    "text": "Preparação dos dados de modelagem\n\n\n\nFunção\nDescrição\n\n\n\n\nConsolidateHistoricalData\nConsolidar Target e Features em Dados Históricos\n\n\nBuildImputationSelect\nMontar a Lista de Seleção com Missing Values Imputation\n\n\nPreprocessFeatures\nAplicar o Data Preprocessing aos Dados Históricos\n\n\nResampleDataModel\nDividir os Dados de Modelagem em Treino, Validação, Holdout e Folds\n\n\nSelectFeatures\nSelecionar Features por Filtros e Fixar a Projeção do Modelo\n\n\nFetchModelMatrix\nLer a Matriz do Modelo do DuckDB por Arrow\n\n\nBuildDMatrixXGBoost\nConstruir a Matriz XGBoost a partir da Matriz do Modelo",
     "crumbs": [
       "Referência das funções"
     ]
@@ -725,7 +736,7 @@ window.__pfSearchData = [
     "href": "referencia/index.html#hyperparameter-tuning",
     "title": "Referência das funções",
     "section": "Hyperparameter tuning",
-    "text": "Hyperparameter tuning\n\n\n\nFunção\nDescrição\n\n\n\n\nTuneModel\nOtimizar os Hiperparâmetros do Modelo Binário por Busca Bayesiana\n\n\nTuneModelInitialGrid\nRecuperar a Grade Inicial do Hyperparameter Tuning\n\n\nTuneModelBoundsXGBoost\nDefinir os Limites da Busca de Hiperparâmetros do XGBoost\n\n\nTuneModelResampleFoldsXGBoost\nPreparar os Folds do Hyperparameter Tuning\n\n\nPrepareTuneModelFoldXGBoost\nPreparar as Matrizes XGBoost de um Fold do Tuning\n\n\nBalanceClass\nBalancear as Classes da Base de Treino\n\n\nBalanceClassRandomUnder\nBalancear Classes por Undersampling Aleatória\n\n\nBalanceClassAdanear\nBalancear Classes com ADASYN e NearMiss\n\n\nTuneModelEvaluateFoldsAdapter\nAdaptar um Ponto da Busca Bayesiana à Avaliação nos Folds\n\n\nTuneModelEvaluateXGBoostFolds\nAvaliar um Candidato de Hiperparâmetros na Cross-Validation\n\n\nTuneModelEvaluateXGBoostFold\nAvaliar um Candidato de Hiperparâmetros em um Fold\n\n\nTuneModelEvaluateXGBoost\nAvaliar um Candidato de Hiperparâmetros em um Fold\n\n\nConvertTuneHistoryXGBoost\nConverter o Histórico da Busca Bayesiana para o Contrato de Tuning",
+    "text": "Hyperparameter tuning\n\n\n\nFunção\nDescrição\n\n\n\n\nTuneModel\nOtimizar os Hiperparâmetros do Modelo Binário por Busca Bayesiana\n\n\nTuneModelInitialGrid\nRecuperar a Grade Inicial do Hyperparameter Tuning\n\n\nTuneModelBoundsXGBoost\nDefinir os Limites da Busca de Hiperparâmetros do XGBoost\n\n\nTuneModelResampleFoldsXGBoost\nPreparar os Folds do Hyperparameter Tuning\n\n\nTuneModelFoldDataXGBoost\nPreparar as Matrizes XGBoost de um Fold do Tuning\n\n\nBalanceClass\nBalancear as Classes da Base de Treino\n\n\nBalanceClassRandomUnder\nBalancear Classes por Undersampling Aleatória\n\n\nBalanceClassAdanear\nBalancear Classes com ADASYN e NearMiss\n\n\nTuneModelEvaluateFoldsAdapter\nAdaptar um Ponto da Busca Bayesiana à Avaliação nos Folds\n\n\nTuneModelEvaluateXGBoostFolds\nAvaliar um Candidato de Hiperparâmetros na Cross-Validation\n\n\nTuneModelEvaluateXGBoostFold\nAvaliar um Candidato de Hiperparâmetros em um Fold\n\n\nTuneModelEvaluateXGBoost\nAvaliar um Candidato de Hiperparâmetros em um Fold\n\n\nConvertTuneHistoryXGBoost\nConverter o Histórico da Busca Bayesiana para o Contrato de Tuning",
     "crumbs": [
       "Referência das funções"
     ]
@@ -735,7 +746,7 @@ window.__pfSearchData = [
     "href": "referencia/index.html#ajuste-e-avaliação",
     "title": "Referência das funções",
     "section": "Ajuste e avaliação",
-    "text": "Ajuste e avaliação\n\n\n\nFunção\nDescrição\n\n\n\n\nFitModel\nAjustar o Modelo Preditivo Final\n\n\nFitModelXGBoost\nAjustar o Modelo Final com XGBoost\n\n\nPrepareFitModelXGBoost\nPreparar as Matrizes XGBoost do Modelo Final\n\n\nLoadModelXGBoost\nCarregar o Modelo XGBoost do Arquivo Compactado\n\n\nEvaluateModel\nAvaliar o Desempenho do Modelo no Holdout\n\n\nPredictModelXGBoost\nExecutar a Predição Binária com XGBoost\n\n\nEstimateBinaryPerformance\nEstimar o Desempenho de um Modelo Preditivo Binário",
+    "text": "Ajuste e avaliação\n\n\n\nFunção\nDescrição\n\n\n\n\nFitModel\nAjustar o Modelo Preditivo Final\n\n\nFitModelXGBoost\nAjustar o Modelo Final com XGBoost\n\n\nFitModelDataXGBoost\nPreparar as Matrizes XGBoost do Modelo Final\n\n\nLoadModelXGBoost\nCarregar o Modelo XGBoost do Arquivo Compactado\n\n\nEvaluateModel\nAvaliar o Desempenho do Modelo no Holdout\n\n\nPredictModelXGBoost\nExecutar a Predição Binária com XGBoost\n\n\nEvaluateModelBinary\nAvaliar o Desempenho de um Modelo Preditivo Binário\n\n\nEvaluateModelFeatureImportanceXGBoost\nCalcular a Importância das Features do Modelo XGBoost",
     "crumbs": [
       "Referência das funções"
     ]
@@ -745,7 +756,7 @@ window.__pfSearchData = [
     "href": "referencia/index.html#predição",
     "title": "Referência das funções",
     "section": "Predição",
-    "text": "Predição\n\n\n\nFunção\nDescrição\n\n\n\n\nPrepareDataPredict\nPreparar a Base de Predição com o Filtro de Features do Modelo\n\n\nPredictModel\nCalcular as Predições do Modelo",
+    "text": "Predição\n\n\n\nFunção\nDescrição\n\n\n\n\nPredictModelData\nPreparar a Base de Predição com o Filtro de Features do Modelo\n\n\nPredictModel\nCalcular as Predições do Modelo",
     "crumbs": [
       "Referência das funções"
     ]
@@ -755,7 +766,7 @@ window.__pfSearchData = [
     "href": "referencia/index.html#publicação",
     "title": "Referência das funções",
     "section": "Publicação",
-    "text": "Publicação\n\n\n\nFunção\nDescrição\n\n\n\n\nPublish_ML_FEATURE_GENERATION\nRegistrar a Geração de Features\n\n\nPublish_ML_FEATURE_LINEAGE\nRegistrar a Lineage de uma Feature Lineage\n\n\nPublish_ML_FEATURE_STORE\nPublicar a Feature Store da Geração no DuckDB em Memória\n\n\nPublish_ML_MODEL_REGISTRY\nRegistrar o Modelo Preditivo\n\n\nPublish_ML_MODEL_TARGET\nPublicar o Target e a Divisão da Amostra\n\n\nPublish_ML_MODEL_ARTIFACT\nPublicar os Artefatos do Modelo Preditivo\n\n\nReadZipEntryRaw\nLer os Bytes do Primeiro Arquivo de um Arquivo Compactado\n\n\nInsertModelArtifact\nGravar uma Instância de Artefato do Modelo\n\n\nBuildArtifactMetadata\nMontar os Metadados de Instância de um Artefato\n\n\nGenerateUUIDv7\nGerar um Identificador UUID Versão 7\n\n\nPublish_ML_MODEL_PREDICTION\nPublicar as Predições e as Faixas de Risco\n\n\nPublish_ML_MODEL_ARTIFACT_LOG\nPublicar os Artefatos de Log da Execução",
+    "text": "Publicação\n\n\n\nFunção\nDescrição\n\n\n\n\nPublish_ML_FEATURE_GENERATION\nRegistrar a Geração de Features\n\n\nPublish_ML_FEATURE_LINEAGE\nRegistrar a Lineage de uma Feature Lineage\n\n\nPublish_ML_FEATURE_STORE\nPublicar a Feature Store da Geração no DuckDB em Memória\n\n\nPublish_ML_MODEL_REGISTRY\nRegistrar o Modelo Preditivo\n\n\nPublish_ML_MODEL_TARGET\nPublicar o Target e a Divisão da Amostra\n\n\nPublishVetiverModel\nPublicar o Modelo como Objeto Vetiver\n\n\nPublishVetiverModelCard\nPublicar o Model Card do Modelo em PDF\n\n\nPublishPointblankAgent\nPublicar o Relatório de Conformidade da Feature Store com o Pointblank\n\n\nPublishPointblankInformant\nPublicar o Dicionário da Feature Store com o Pointblank\n\n\nPublish_ML_MODEL_ARTIFACT\nPublicar os Artefatos do Modelo Preditivo\n\n\nReadZipEntryRaw\nLer os Bytes do Primeiro Arquivo de um Arquivo Compactado\n\n\nInsertModelArtifact\nGravar uma Instância de Artefato do Modelo\n\n\nBuildArtifactMetadata\nMontar os Metadados de Instância de um Artefato\n\n\nGenerateUUIDv7\nGerar um Identificador UUID Versão 7\n\n\nPublish_ML_MODEL_PREDICTION\nPublicar as Predições e as Faixas de Risco\n\n\nPublish_ML_MODEL_ARTIFACT_LOG\nPublicar os Artefatos de Log da Execução",
     "crumbs": [
       "Referência das funções"
     ]
@@ -2479,7 +2490,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelineModeling.html#detalhes",
     "title": "BuildPipelineModeling",
     "section": "Detalhes",
-    "text": "Detalhes\nA preparação dos dados ocorre em SQL no DuckDB em memória (im), sem trazer a base ao R; o R recebe, por Arrow, apenas as matrizes de cada etapa do XGBoost. Os nomes seguem o padrão data* para tabelas sem divisão e *Set para tabelas com divisão.\n\n\n\n\n\nflowchart LR\n  H[(im.HISTORICAL_DATA)] --&gt;|PreprocessFeatures| M[(im.DATA_MODEL)]\n  M --&gt;|ResampleDataModel| S[(im.SPLIT_SET)]\n  S --&gt;|SelectFeatures| F[/selectFeaturesFilter/]\n  S & F --&gt;|TuneModel| P[/hyperParams/]\n  S & F & P --&gt;|FitModel| X[/fileModel/]\n  S & F & X --&gt;|EvaluateModel| E[/performanceMetrics/]",
+    "text": "Detalhes\nA preparação dos dados ocorre em SQL no DuckDB em memória (im), sem trazer a base ao R; o R recebe, por Arrow, apenas as matrizes de cada etapa do XGBoost. Os nomes seguem o padrão data* para tabelas sem divisão e *Set para tabelas com divisão.\n\n\n\n\n\nflowchart LR\n  H[(im.HISTORICAL_DATA)] --&gt;|PreprocessFeatures| M[(im.DATA_MODEL)]\n  M --&gt;|ResampleDataModel| S[(im.SPLIT_SET)]\n  S --&gt;|SelectFeatures| F[/selectFeaturesFilter/]\n  S & F --&gt;|TuneModel| P[/hyperParams/]\n  S & F & P --&gt;|FitModel| X[/fileModel/]\n  S & F & X --&gt;|EvaluateModel| E[/performanceMetrics/]\n  X --&gt;|EvaluateModelFeatureImportanceXGBoost| I[/featureImportance/]",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineModeling"
@@ -2490,7 +2501,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelineModeling.html#nodes-do-pipeline",
     "title": "BuildPipelineModeling",
     "section": "Nodes do Pipeline",
-    "text": "Nodes do Pipeline\n\n\n\n\n\n\n\n\nNode\nComando\nResultado\n\n\n\n\ndataModel\nPreprocessFeatures()\nim.DATA_MODEL: missing values imputation\n\n\nsplitSet\nResampleDataModel()\nim.SPLIT_SET: SPLIT_ROLE (TRAIN, VALID, TEST) e FOLD_ID\n\n\nselectFeaturesFilter\nSelectFeatures()\nartefato SELECT_FEATURES_FILTER\n\n\nhyperParams\nTuneModel()\nmelhores hiperparâmetros e histórico\n\n\nfileModel\nFitModel()\narquivo do modelo (format = \"file\")\n\n\nperformanceMetrics\nEvaluateModel()\nmétricas no holdout (TEST)",
+    "text": "Nodes do Pipeline\n\n\n\n\n\n\n\n\nNode\nComando\nResultado\n\n\n\n\ndataModel\nPreprocessFeatures()\nim.DATA_MODEL: missing values imputation\n\n\nsplitSet\nResampleDataModel()\nim.SPLIT_SET: SPLIT_ROLE (TRAIN, VALID, TEST) e FOLD_ID\n\n\nselectFeaturesFilter\nSelectFeatures()\nartefato SELECT_FEATURES_FILTER\n\n\nhyperParams\nTuneModel()\nmelhores hiperparâmetros e histórico\n\n\nfileModel\nFitModel()\narquivo do modelo (format = \"file\")\n\n\nperformanceMetrics\nEvaluateModel()\nmétricas no holdout (TEST)\n\n\nfeatureImportance\nEvaluateModelFeatureImportanceXGBoost()\nimportância das features (gain, cover e frequency)",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineModeling"
@@ -2743,7 +2754,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePrediction.html#detalhes",
     "title": "BuildPipelinePrediction",
     "section": "Detalhes",
-    "text": "Detalhes\nA base de predição é preparada por PrepareDataPredict(), que aplica a mesma imputação de PreprocessFeatures() e a mesma projeção SQL guardada no artefato SELECT_FEATURES_FILTER. Assim, as colunas e categorias vistas pelo modelo na predição são exatamente as do treino; categorias inexistentes no treino resultam em zero em todas as colunas one-hot da feature.",
+    "text": "Detalhes\nA base de predição é preparada por PredictModelData(), que aplica a mesma imputação de PreprocessFeatures() e a mesma projeção SQL guardada no artefato SELECT_FEATURES_FILTER. Assim, as colunas e categorias vistas pelo modelo na predição são exatamente as do treino; categorias inexistentes no treino resultam em zero em todas as colunas one-hot da feature.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePrediction"
@@ -2754,7 +2765,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePrediction.html#nodes-do-pipeline",
     "title": "BuildPipelinePrediction",
     "section": "Nodes do Pipeline",
-    "text": "Nodes do Pipeline\n\n\n\n\n\n\n\n\nNode\nComando\nDepende de\n\n\n\n\npredictionData\nPrepareDataPredict()\nfeatureStorePredicao, featureGenerationPredicao, selectFeaturesFilter\n\n\npredictionResults\nPredictModel()\nfileModel, predictionData, selectFeaturesFilter",
+    "text": "Nodes do Pipeline\n\n\n\n\n\n\n\n\nNode\nComando\nDepende de\n\n\n\n\npredictionData\nPredictModelData()\nfeatureStorePredicao, featureGenerationPredicao, selectFeaturesFilter\n\n\npredictionResults\nPredictModel()\nfileModel, predictionData, selectFeaturesFilter",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePrediction"
@@ -2765,7 +2776,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePrediction.html#ciclo-de-vida",
     "title": "BuildPipelinePrediction",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (PrepareDataPredict() com o filtro de features), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (PredictModelData() com o filtro de features), em estágio experimental.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePrediction"
@@ -2820,7 +2831,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePrediction.html#ver-também",
     "title": "BuildPipelinePrediction",
     "section": "Ver também",
-    "text": "Ver também\n\nPrepareDataPredict\nPredictModel\nSelectFeatures",
+    "text": "Ver também\n\nPredictModelData\nPredictModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePrediction"
@@ -2864,7 +2875,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePublication.html#descrição",
     "title": "BuildPipelinePublication",
     "section": "Descrição",
-    "text": "Descrição\n\nCria os nodes que publicam o registro do modelo, o target, os artefatos e as predições nas tabelas ML_* do DuckDB em memória (im), com identificadores provisórios.",
+    "text": "Descrição\n\nCria os nodes que publicam o registro do modelo, o target, os artefatos e as predições nas tabelas ML_* do DuckDB em memória (im), com identificadores provisórios, e os nodes que geram o objeto vetiver, o model card e os relatórios do pointblank.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePublication"
@@ -2875,7 +2886,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePublication.html#detalhes",
     "title": "BuildPipelinePublication",
     "section": "Detalhes",
-    "text": "Detalhes\nA publicação dentro do grafo grava somente em im. A atribuição dos identificadores definitivos e a disponibilização no DuckDB nativo (dk) e no Oracle Database ocorrem uma única vez, após o término do tar_make(), em RunPipeline() (AssignIdentifiers_ML_IM(), DeployDuckdb() e DeployOracle()). Essa separação garante que o Oracle receba apenas execuções completas.\nA geração de features e a feature store são publicadas pelos builders de dados (BuildPipelineHistoricalData() e BuildPipelinePredictionData()), pois as lineages dependem do registro da geração.",
+    "text": "Detalhes\nA publicação dentro do grafo grava somente em im. A atribuição dos identificadores definitivos e a disponibilização no DuckDB nativo (dk) e no Oracle Database ocorrem uma única vez, após o término do tar_make(), em RunPipeline() (AssignIdentifiers_ML_IM(), DeployDuckdb() e DeployOracle()). Essa separação garante que o Oracle receba apenas execuções completas.\nOs relatórios entram em ML_MODEL_ARTIFACT pelo Publish_ML_MODEL_ARTIFACT(): o model card em PDF (VETIVER_MODEL_CARD) e os relatórios do pointblank em HTML (POINTBLANK_VALID_I e POINTBLANK_INFO). O deploy não muda: DeployDuckdb() e DeployOracle() levam a tabela inteira para dk e para o Oracle.\nA geração de features e a feature store são publicadas pelos builders de dados (BuildPipelineHistoricalData() e BuildPipelinePredictionData()), pois as lineages dependem do registro da geração.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePublication"
@@ -2886,7 +2897,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePublication.html#nodes-do-pipeline",
     "title": "BuildPipelinePublication",
     "section": "Nodes do Pipeline",
-    "text": "Nodes do Pipeline\n\n\n\n\n\n\n\n\nNode\nComando\nTabela\n\n\n\n\nmodelRegistry\nPublish_ML_MODEL_REGISTRY()\nim.ML_MODEL_REGISTRY\n\n\npublishTarget\nPublish_ML_MODEL_TARGET()\nim.ML_MODEL_TARGET\n\n\npublishArtifacts\nPublish_ML_MODEL_ARTIFACT()\nim.ML_MODEL_ARTIFACT\n\n\npublishPrediction\nPublish_ML_MODEL_PREDICTION()\nim.ML_MODEL_PREDICTION",
+    "text": "Nodes do Pipeline\n\n\n\n\n\n\n\n\nNode\nComando\nTabela\n\n\n\n\nmodelRegistry\nPublish_ML_MODEL_REGISTRY()\nim.ML_MODEL_REGISTRY\n\n\npublishTarget\nPublish_ML_MODEL_TARGET()\nim.ML_MODEL_TARGET\n\n\nvetiverModel\nPublishVetiverModel()\npin no board vetiverPath\n\n\nvetiverModelCard\nPublishVetiverModelCard()\nPDF em reportsPath (format = \"file\")\n\n\npointblankAgent\nPublishPointblankAgent()\nHTML em reportsPath (format = \"file\")\n\n\npointblankInformant\nPublishPointblankInformant()\nHTML em reportsPath (format = \"file\")\n\n\npublishArtifacts\nPublish_ML_MODEL_ARTIFACT()\nim.ML_MODEL_ARTIFACT\n\n\npublishPrediction\nPublish_ML_MODEL_PREDICTION()\nim.ML_MODEL_PREDICTION",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePublication"
@@ -2952,7 +2963,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePublication.html#ver-também",
     "title": "BuildPipelinePublication",
     "section": "Ver também",
-    "text": "Ver também\n\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nAssignIdentifiers_ML_IM\nDeployDuckdb\nDeployOracle",
+    "text": "Ver também\n\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublishVetiverModel\nPublishVetiverModelCard\nPublishPointblankAgent\nPublishPointblankInformant\nAssignIdentifiers_ML_IM\nDeployDuckdb\nDeployOracle",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePublication"
@@ -8815,7 +8826,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ConsolidateHistoricalData.html#família",
     "title": "ConsolidateHistoricalData",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "ConsolidateHistoricalData"
@@ -8870,7 +8881,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildImputationSelect.html#descrição",
     "title": "BuildImputationSelect",
     "section": "Descrição",
-    "text": "Descrição\n\nLê os tipos das colunas de uma tabela do catálogo im e devolve a lista de seleção SQL que aplica a missing values imputation da Predictive Factory, usada no treino (PreprocessFeatures()) e na predição (PrepareDataPredict()).",
+    "text": "Descrição\n\nLê os tipos das colunas de uma tabela do catálogo im e devolve a lista de seleção SQL que aplica a missing values imputation da Predictive Factory, usada no treino (PreprocessFeatures()) e na predição (PredictModelData()).",
     "crumbs": [
       "Referência das funções",
       "BuildImputationSelect"
@@ -8936,7 +8947,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildImputationSelect.html#família",
     "title": "BuildImputationSelect",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "BuildImputationSelect"
@@ -8947,7 +8958,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildImputationSelect.html#ver-também",
     "title": "BuildImputationSelect",
     "section": "Ver também",
-    "text": "Ver também\n\nPreprocessFeatures\nPrepareDataPredict",
+    "text": "Ver também\n\nPreprocessFeatures\nPredictModelData",
     "crumbs": [
       "Referência das funções",
       "BuildImputationSelect"
@@ -9068,7 +9079,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PreprocessFeatures.html#família",
     "title": "PreprocessFeatures",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "PreprocessFeatures"
@@ -9200,7 +9211,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ResampleDataModel.html#família",
     "title": "ResampleDataModel",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "ResampleDataModel"
@@ -9321,7 +9332,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/SelectFeatures.html#família",
     "title": "SelectFeatures",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel",
     "crumbs": [
       "Referência das funções",
       "SelectFeatures"
@@ -9332,7 +9343,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/SelectFeatures.html#ver-também",
     "title": "SelectFeatures",
     "section": "Ver também",
-    "text": "Ver também\n\nFetchModelMatrix\nPrepareDataPredict\nPublish_ML_MODEL_ARTIFACT",
+    "text": "Ver também\n\nFetchModelMatrix\nPredictModelData\nPublish_ML_MODEL_ARTIFACT",
     "crumbs": [
       "Referência das funções",
       "SelectFeatures"
@@ -9442,7 +9453,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FetchModelMatrix.html#família",
     "title": "FetchModelMatrix",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "FetchModelMatrix"
@@ -9471,124 +9482,124 @@ window.__pfSearchData = [
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html",
+    "title": "BuildDMatrixXGBoost",
     "section": "",
     "text": "Uso",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#uso",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#uso",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#uso",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#uso",
+    "title": "BuildDMatrixXGBoost",
     "section": "",
-    "text": "BuildXGBoostDMatrix(\n  modelMatrix,\n  balancear = FALSE,\n  pesoPositivo = 10L,\n  nThreads = GetOption(\"predy_threads_limit\")\n)",
+    "text": "BuildDMatrixXGBoost(\n  modelMatrix,\n  balancear = FALSE,\n  pesoPositivo = 10L,\n  nThreads = GetOption(\"predy_threads_limit\")\n)",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#descrição",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#descrição",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#descrição",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#descrição",
+    "title": "BuildDMatrixXGBoost",
     "section": "Descrição",
     "text": "Descrição\n\nConverte a lista devolvida por FetchModelMatrix() em xgboost::xgb.DMatrix, com rótulo, e, quando solicitado, aplica o imbalanced data treatment e os pesos de classe.",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#parâmetros",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#parâmetros",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#parâmetros",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#parâmetros",
+    "title": "BuildDMatrixXGBoost",
     "section": "Parâmetros",
     "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nmodelMatrix\nLista devolvida por FetchModelMatrix().\n\n\nbalancear\nLógico: aplica BalanceClass() e pesos (padrão: FALSE).\n\n\npesoPositivo\nPeso dos positivos quando balancear = TRUE (padrão: 10L).\n\n\nnThreads\nInteiro com o número de threads (padrão: opção predy_threads_limit).",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#detalhes",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#detalhes",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#detalhes",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#detalhes",
+    "title": "BuildDMatrixXGBoost",
     "section": "Detalhes",
     "text": "Detalhes\nCom balancear = TRUE, as etapas são:\n\nmonta um data frame com as features e TARGET como fator de níveis c(\"Sim\", \"Nao\"), formato esperado por BalanceClass();\naplica BalanceClass() com a configuração da opção predy_balance_class;\natribui peso wiw_i = pesoPositivo aos positivos e 1 aos negativos.\n\nO balanceamento é aplicado somente à porção de ajuste (TRAIN de cada fold e do modelo final); as porções de early stopping (VALID), de avaliação dos folds e de holdout (TEST) mantêm a distribuição original, o que preserva a estimativa de desempenho.\nSem TARGET (predição), a matriz é criada sem rótulo.",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#ciclo-de-vida",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#ciclo-de-vida",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#ciclo-de-vida",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#ciclo-de-vida",
+    "title": "BuildDMatrixXGBoost",
     "section": "Ciclo de Vida",
     "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#retorno",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#retorno",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#retorno",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#retorno",
+    "title": "BuildDMatrixXGBoost",
     "section": "Retorno",
     "text": "Retorno\nObjeto xgb.DMatrix.",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#exemplos",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#exemplos",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#exemplos",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#exemplos",
+    "title": "BuildDMatrixXGBoost",
     "section": "Exemplos",
-    "text": "Exemplos\ndTrain &lt;- BuildXGBoostDMatrix(FetchModelMatrix(\"SPLIT_SET\", sql, \"SPLIT_ROLE = 'TRAIN'\"), balancear = TRUE)",
+    "text": "Exemplos\ndTrain &lt;- BuildDMatrixXGBoost(FetchModelMatrix(\"SPLIT_SET\", sql, \"SPLIT_ROLE = 'TRAIN'\"), balancear = TRUE)",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#família",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#família",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#família",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#família",
+    "title": "BuildDMatrixXGBoost",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#ver-também",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#ver-também",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#ver-também",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#ver-também",
+    "title": "BuildDMatrixXGBoost",
     "section": "Ver também",
     "text": "Ver também\n\nFetchModelMatrix\nBalanceClass\nxgboost::xgb.DMatrix",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/BuildXGBoostDMatrix.html#referências",
-    "href": "referencia/funcoes/BuildXGBoostDMatrix.html#referências",
-    "title": "BuildXGBoostDMatrix",
+    "objectID": "referencia/funcoes/BuildDMatrixXGBoost.html#referências",
+    "href": "referencia/funcoes/BuildDMatrixXGBoost.html#referências",
+    "title": "BuildDMatrixXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nHe, H., & Garcia, E. A. (2009). Learning from Imbalanced Data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BuildXGBoostDMatrix.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nHe, H., & Garcia, E. A. (2009). Learning from Imbalanced Data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BuildDMatrixXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
-      "BuildXGBoostDMatrix"
+      "BuildDMatrixXGBoost"
     ]
   },
   {
@@ -9706,7 +9717,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModel.html#família",
     "title": "TuneModel",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nPrepareTuneModelFoldXGBoost\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
+    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelFoldDataXGBoost\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
       "TuneModel"
@@ -9827,7 +9838,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelInitialGrid.html#família",
     "title": "TuneModelInitialGrid",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nPrepareTuneModelFoldXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelResampleFoldsXGBoost",
+    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelFoldDataXGBoost\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
       "TuneModelInitialGrid"
@@ -9937,7 +9948,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelBoundsXGBoost.html#família",
     "title": "TuneModelBoundsXGBoost",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nPrepareTuneModelFoldXGBoost\nTuneModel\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
+    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModel\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelFoldDataXGBoost\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
       "TuneModelBoundsXGBoost"
@@ -10014,7 +10025,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#detalhes",
     "title": "TuneModelResampleFoldsXGBoost",
     "section": "Detalhes",
-    "text": "Detalhes\nOs folds já estão definidos em FOLD_ID por ResampleDataModel(); esta função não sorteia nada. Cada fold é preparado por PrepareTuneModelFoldXGBoost(), em sequência, pois a leitura do DuckDB já é paralela e o custo dominante do tuning está no treino do XGBoost.\nA pasta é &lt;tempdir()&gt;/&lt;idModel&gt;, recriada a cada execução.",
+    "text": "Detalhes\nOs folds já estão definidos em FOLD_ID por ResampleDataModel(); esta função não sorteia nada. Cada fold é preparado por TuneModelFoldDataXGBoost(), em sequência, pois a leitura do DuckDB já é paralela e o custo dominante do tuning está no treino do XGBoost.\nA pasta é &lt;tempdir()&gt;/&lt;idModel&gt;, recriada a cada execução.",
     "crumbs": [
       "Referência das funções",
       "TuneModelResampleFoldsXGBoost"
@@ -10069,7 +10080,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#família",
     "title": "TuneModelResampleFoldsXGBoost",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nPrepareTuneModelFoldXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelInitialGrid",
+    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelFoldDataXGBoost\nTuneModelInitialGrid",
     "crumbs": [
       "Referência das funções",
       "TuneModelResampleFoldsXGBoost"
@@ -10080,7 +10091,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#ver-também",
     "title": "TuneModelResampleFoldsXGBoost",
     "section": "Ver também",
-    "text": "Ver também\n\nTuneModel\nPrepareTuneModelFoldXGBoost",
+    "text": "Ver também\n\nTuneModel\nTuneModelFoldDataXGBoost",
     "crumbs": [
       "Referência das funções",
       "TuneModelResampleFoldsXGBoost"
@@ -10098,135 +10109,135 @@ window.__pfSearchData = [
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "",
     "text": "Uso",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#uso",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#uso",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#uso",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#uso",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "",
-    "text": "PrepareTuneModelFoldXGBoost(\n  fold,\n  splitSet,\n  selectFeaturesFilter,\n  dirDMatrix,\n  nThreads\n)",
+    "text": "TuneModelFoldDataXGBoost(\n  fold,\n  splitSet,\n  selectFeaturesFilter,\n  dirDMatrix,\n  nThreads\n)",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#descrição",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#descrição",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#descrição",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#descrição",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Descrição",
     "text": "Descrição\n\nLê de im.SPLIT_SET as três porções de um fold da validação cruzada, aplica a projeção do filtro de features, balanceia a porção de ajuste e grava as três matrizes xgb.DMatrix em arquivos binários.",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#parâmetros",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#parâmetros",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#parâmetros",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#parâmetros",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Parâmetros",
     "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nfold\nInteiro com o número do fold.\n\n\nsplitSet\nNome da tabela em im devolvido por ResampleDataModel().\n\n\nselectFeaturesFilter\nLista devolvida por SelectFeatures().\n\n\ndirDMatrix\nPasta dos arquivos das matrizes.\n\n\nnThreads\nInteiro com o número de threads.",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#detalhes",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#detalhes",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#detalhes",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#detalhes",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Detalhes",
     "text": "Detalhes\nPara o fold jj:\n\n\n\n\n\n\n\n\n\nPorção\nCondição em im.SPLIT_SET\nTratamento\nArquivo\n\n\n\n\najuste\nSPLIT_ROLE = 'TRAIN' AND FOLD_ID &lt;&gt; j\nBalanceClass() e pesos\nxgb_dmatrix_fold_j_train.data\n\n\nearly stopping\nSPLIT_ROLE = 'VALID' AND FOLD_ID &lt;&gt; j\nnenhum\nxgb_dmatrix_fold_j_valid.data\n\n\navaliação\nSPLIT_ROLE &lt;&gt; 'TEST' AND FOLD_ID = j\nnenhum\nxgb_dmatrix_fold_j_test.data\n\n\n\nAs matrizes são gravadas uma vez, antes da Bayesian optimization, e relidas a cada avaliação de candidato por TuneModelEvaluateXGBoostFold(), o que evita repetir a leitura e o balanceamento.",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#ciclo-de-vida",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#ciclo-de-vida",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#ciclo-de-vida",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#ciclo-de-vida",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Ciclo de Vida",
     "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura do fold em SQL a partir de FOLD_ID), em estágio experimental.",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#efeitos-colaterais",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#efeitos-colaterais",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#efeitos-colaterais",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#efeitos-colaterais",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\ngrava três arquivos binários em dirDMatrix.",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#retorno",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#retorno",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#retorno",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#retorno",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Retorno",
     "text": "Retorno\nLista com os caminhos Train, Valid e Test.",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#exemplos",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#exemplos",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#exemplos",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#exemplos",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Exemplos",
-    "text": "Exemplos\nPrepareTuneModelFoldXGBoost(1L, \"SPLIT_SET\", selectFeaturesFilter, tempdir(), 4L)",
+    "text": "Exemplos\nTuneModelFoldDataXGBoost(1L, \"SPLIT_SET\", selectFeaturesFilter, tempdir(), 4L)",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#família",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#família",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#família",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#família",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Família",
     "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#ver-também",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#ver-também",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#ver-também",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#ver-também",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Ver também",
-    "text": "Ver também\n\nTuneModelResampleFoldsXGBoost\nFetchModelMatrix\nBuildXGBoostDMatrix",
+    "text": "Ver também\n\nTuneModelResampleFoldsXGBoost\nFetchModelMatrix\nBuildDMatrixXGBoost",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#referências",
-    "href": "referencia/funcoes/PrepareTuneModelFoldXGBoost.html#referências",
-    "title": "PrepareTuneModelFoldXGBoost",
+    "objectID": "referencia/funcoes/TuneModelFoldDataXGBoost.html#referências",
+    "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#referências",
+    "title": "TuneModelFoldDataXGBoost",
     "section": "Referências",
-    "text": "Referências\nXGBoost. DMatrix binary format. https://xgboost.readthedocs.io/en/stable/R-package/index.html\n\nGerado a partir de PrepareTuneModelFoldXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nXGBoost. DMatrix binary format. https://xgboost.readthedocs.io/en/stable/R-package/index.html\n\nGerado a partir de TuneModelFoldDataXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
-      "PrepareTuneModelFoldXGBoost"
+      "TuneModelFoldDataXGBoost"
     ]
   },
   {
@@ -10696,7 +10707,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateFoldsAdapter.html#família",
     "title": "TuneModelEvaluateFoldsAdapter",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nPrepareTuneModelFoldXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
+    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelFoldDataXGBoost\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateFoldsAdapter"
@@ -10817,7 +10828,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#família",
     "title": "TuneModelEvaluateXGBoostFolds",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nPrepareTuneModelFoldXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
+    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelFoldDataXGBoost\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFolds"
@@ -10894,7 +10905,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#detalhes",
     "title": "TuneModelEvaluateXGBoostFold",
     "section": "Detalhes",
-    "text": "Detalhes\nÉ a função aplicada a cada fold por TuneModelEvaluateXGBoostFolds() nos workers do plano future (furrr::future_map()). As matrizes são lidas dos arquivos gravados por PrepareTuneModelFoldXGBoost(), com params$innerThreads threads.",
+    "text": "Detalhes\nÉ a função aplicada a cada fold por TuneModelEvaluateXGBoostFolds() nos workers do plano future (furrr::future_map()). As matrizes são lidas dos arquivos gravados por TuneModelFoldDataXGBoost(), com params$innerThreads threads.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFold"
@@ -10938,7 +10949,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#família",
     "title": "TuneModelEvaluateXGBoostFold",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nPrepareTuneModelFoldXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFolds\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
+    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFolds\nTuneModelFoldDataXGBoost\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFold"
@@ -11059,7 +11070,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoost.html#família",
     "title": "TuneModelEvaluateXGBoost",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nPrepareTuneModelFoldXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
+    "text": "Família\nHyperparameter Tuning\n\nConvertTuneHistoryXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelFoldDataXGBoost\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoost"
@@ -11136,7 +11147,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#detalhes",
     "title": "ConvertTuneHistoryXGBoost",
     "section": "Detalhes",
-    "text": "Detalhes\n\n\n\nColuna do histórico\nCampo do contrato\nConversão\n\n\n\n\nRound\ncandidate_id\n\n\n\nlearning_rate_log10\neta\n10u10^u\n\n\nmax_depth\nmax_depth\narredondamento\n\n\nmin_child_weight_log2\nmin_child_weight\n2u2^u\n\n\nsubsample\nsubsample\n\n\n\ncolsample_bytree\ncolsample_bytree\n\n\n\nmin_split_loss_log1p\ngamma\neu−1e^u - 1\n\n\nreg_lambda_log2\nlambda\n2u2^u\n\n\nValue\nscore\nAUC-PR média dos folds\n\n\n\nalpha e max_delta_step são os valores fixos de params; scale_pos_weight é 1, pois o peso dos positivos é aplicado por observação (BuildXGBoostDMatrix()); nrounds é o limite de rodadas do tuning, com early stopping.\nO histórico convertido alimenta a view VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC, lida por TuneModelInitialGrid() nas execuções seguintes.",
+    "text": "Detalhes\n\n\n\nColuna do histórico\nCampo do contrato\nConversão\n\n\n\n\nRound\ncandidate_id\n\n\n\nlearning_rate_log10\neta\n10u10^u\n\n\nmax_depth\nmax_depth\narredondamento\n\n\nmin_child_weight_log2\nmin_child_weight\n2u2^u\n\n\nsubsample\nsubsample\n\n\n\ncolsample_bytree\ncolsample_bytree\n\n\n\nmin_split_loss_log1p\ngamma\neu−1e^u - 1\n\n\nreg_lambda_log2\nlambda\n2u2^u\n\n\nValue\nscore\nAUC-PR média dos folds\n\n\n\nalpha e max_delta_step são os valores fixos de params; scale_pos_weight é 1, pois o peso dos positivos é aplicado por observação (BuildDMatrixXGBoost()); nrounds é o limite de rodadas do tuning, com early stopping.\nO histórico convertido alimenta a view VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC, lida por TuneModelInitialGrid() nas execuções seguintes.",
     "crumbs": [
       "Referência das funções",
       "ConvertTuneHistoryXGBoost"
@@ -11180,7 +11191,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#família",
     "title": "ConvertTuneHistoryXGBoost",
     "section": "Família",
-    "text": "Família\nHyperparameter Tuning\n\nPrepareTuneModelFoldXGBoost\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
+    "text": "Família\nHyperparameter Tuning\n\nTuneModel\nTuneModelBoundsXGBoost\nTuneModelEvaluateFoldsAdapter\nTuneModelEvaluateXGBoost\nTuneModelEvaluateXGBoostFold\nTuneModelEvaluateXGBoostFolds\nTuneModelFoldDataXGBoost\nTuneModelInitialGrid\nTuneModelResampleFoldsXGBoost",
     "crumbs": [
       "Referência das funções",
       "ConvertTuneHistoryXGBoost"
@@ -11301,7 +11312,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModel.html#família",
     "title": "FitModel",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "FitModel"
@@ -11378,7 +11389,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModelXGBoost.html#detalhes",
     "title": "FitModelXGBoost",
     "section": "Detalhes",
-    "text": "Detalhes\nAs etapas são:\n\nmatrizes de ajuste (TRAIN, balanceada e ponderada) e de early stopping (VALID) por PrepareFitModelXGBoost();\ntreino por xgb.train() com até 6.000 rodadas e early_stopping_rounds = 50, árvores gbtree, método hist, max_bin = 1024, objetivo binary:logistic e métrica aucpr na porção VALID;\ngravação do modelo em JSON por xgb.save.raw(), compactação em predictive_model.zip e remoção do JSON temporário.\n\nA função de perda ponderada minimizada é\nℒ=∑iwiℓ(yi,ŷi)+∑kΩ(fk)\\mathcal{L} = \\sum_i w_i \\, \\ell(y_i, \\hat{y}_i) + \\sum_k \\Omega(f_k)\ncom wi=10w_i = 10 quando yi=1y_i = 1 e wi=1w_i = 1 quando yi=0y_i = 0.\nOs hiperparâmetros são lidos de hyperParams$results, na escala do XGBoost. A semente do XGBoost é 42.",
+    "text": "Detalhes\nAs etapas são:\n\nmatrizes de ajuste (TRAIN, balanceada e ponderada) e de early stopping (VALID) por FitModelDataXGBoost();\ntreino por xgb.train() com até 6.000 rodadas e early_stopping_rounds = 50, árvores gbtree, método hist, max_bin = 1024, objetivo binary:logistic e métrica aucpr na porção VALID;\ngravação do modelo em JSON por xgb.save.raw(), compactação em predictive_model.zip e remoção do JSON temporário.\n\nA função de perda ponderada minimizada é\nℒ=∑iwiℓ(yi,ŷi)+∑kΩ(fk)\\mathcal{L} = \\sum_i w_i \\, \\ell(y_i, \\hat{y}_i) + \\sum_k \\Omega(f_k)\ncom wi=10w_i = 10 quando yi=1y_i = 1 e wi=1w_i = 1 quando yi=0y_i = 0.\nOs hiperparâmetros são lidos de hyperParams$results, na escala do XGBoost. A semente do XGBoost é 42.",
     "crumbs": [
       "Referência das funções",
       "FitModelXGBoost"
@@ -11433,7 +11444,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModelXGBoost.html#família",
     "title": "FitModelXGBoost",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "FitModelXGBoost"
@@ -11444,7 +11455,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModelXGBoost.html#ver-também",
     "title": "FitModelXGBoost",
     "section": "Ver também",
-    "text": "Ver também\n\nFitModel\nPrepareFitModelXGBoost\nTuneModel",
+    "text": "Ver também\n\nFitModel\nFitModelDataXGBoost\nTuneModel",
     "crumbs": [
       "Referência das funções",
       "FitModelXGBoost"
@@ -11462,124 +11473,124 @@ window.__pfSearchData = [
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html",
+    "title": "FitModelDataXGBoost",
     "section": "",
     "text": "Uso",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#uso",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#uso",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#uso",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#uso",
+    "title": "FitModelDataXGBoost",
     "section": "",
-    "text": "PrepareFitModelXGBoost(\n  splitSet,\n  selectFeaturesFilter,\n  nThreads = GetOption(\"predy_threads_limit\")\n)",
+    "text": "FitModelDataXGBoost(\n  splitSet,\n  selectFeaturesFilter,\n  nThreads = GetOption(\"predy_threads_limit\")\n)",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#descrição",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#descrição",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#descrição",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#descrição",
+    "title": "FitModelDataXGBoost",
     "section": "Descrição",
     "text": "Descrição\n\nLê de im.SPLIT_SET as porções de ajuste (TRAIN) e de early stopping (VALID) de todos os folds, aplica a projeção do filtro de features e devolve as duas matrizes xgb.DMatrix do modelo final.",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#parâmetros",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#parâmetros",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#parâmetros",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#parâmetros",
+    "title": "FitModelDataXGBoost",
     "section": "Parâmetros",
     "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nsplitSet\nNome da tabela em im devolvido por ResampleDataModel().\n\n\nselectFeaturesFilter\nLista devolvida por SelectFeatures().\n\n\nnThreads\nInteiro com o número de threads (padrão: opção predy_threads_limit).",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#detalhes",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#detalhes",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#detalhes",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#detalhes",
+    "title": "FitModelDataXGBoost",
     "section": "Detalhes",
     "text": "Detalhes\n\n\n\n\n\n\n\n\nPorção\nCondição\nTratamento\n\n\n\n\najuste\nSPLIT_ROLE = 'TRAIN'\nBalanceClass() e peso 10 nos positivos\n\n\nearly stopping\nSPLIT_ROLE = 'VALID'\nnenhum\n\n\n\nA divisão é a mesma usada no tuning, agora sem excluir fold algum: o modelo final usa 90% da base (holdout excluído), na proporção 80/20 entre ajuste e early stopping.",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#ciclo-de-vida",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#ciclo-de-vida",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#ciclo-de-vida",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#ciclo-de-vida",
+    "title": "FitModelDataXGBoost",
     "section": "Ciclo de Vida",
     "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (leitura de im.SPLIT_SET), em estágio experimental.",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#retorno",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#retorno",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#retorno",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#retorno",
+    "title": "FitModelDataXGBoost",
     "section": "Retorno",
     "text": "Retorno\nLista com train e valid, objetos xgb.DMatrix com rótulo.",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#exemplos",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#exemplos",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#exemplos",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#exemplos",
+    "title": "FitModelDataXGBoost",
     "section": "Exemplos",
-    "text": "Exemplos\nmatrizes &lt;- PrepareFitModelXGBoost(\"SPLIT_SET\", selectFeaturesFilter)",
+    "text": "Exemplos\nmatrizes &lt;- FitModelDataXGBoost(\"SPLIT_SET\", selectFeaturesFilter)",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#família",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#família",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#família",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#família",
+    "title": "FitModelDataXGBoost",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#ver-também",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#ver-também",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#ver-também",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#ver-também",
+    "title": "FitModelDataXGBoost",
     "section": "Ver também",
-    "text": "Ver também\n\nFitModelXGBoost\nBuildXGBoostDMatrix",
+    "text": "Ver também\n\nFitModelXGBoost\nBuildDMatrixXGBoost",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareFitModelXGBoost.html#referências",
-    "href": "referencia/funcoes/PrepareFitModelXGBoost.html#referências",
-    "title": "PrepareFitModelXGBoost",
+    "objectID": "referencia/funcoes/FitModelDataXGBoost.html#referências",
+    "href": "referencia/funcoes/FitModelDataXGBoost.html#referências",
+    "title": "FitModelDataXGBoost",
     "section": "Referências",
-    "text": "Referências\nPrechelt, L. (2012). Early Stopping: But When? In Neural Networks: Tricks of the Trade (2nd ed., pp. 53-67). Springer. https://doi.org/10.1007/978-3-642-35289-8_5\n\nGerado a partir de PrepareFitModelXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nPrechelt, L. (2012). Early Stopping: But When? In Neural Networks: Tricks of the Trade (2nd ed., pp. 53-67). Springer. https://doi.org/10.1007/978-3-642-35289-8_5\n\nGerado a partir de FitModelDataXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
-      "PrepareFitModelXGBoost"
+      "FitModelDataXGBoost"
     ]
   },
   {
@@ -11675,7 +11686,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LoadModelXGBoost.html#família",
     "title": "LoadModelXGBoost",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "LoadModelXGBoost"
@@ -11730,7 +11741,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModel.html#descrição",
     "title": "EvaluateModel",
     "section": "Descrição",
-    "text": "Descrição\n\nCarrega o modelo XGBoost ajustado, aplica-o à porção de holdout (TEST) de im.SPLIT_SET e calcula as métricas de desempenho binário definidas em EstimateBinaryPerformance.",
+    "text": "Descrição\n\nCarrega o modelo XGBoost ajustado, aplica-o à porção de holdout (TEST) de im.SPLIT_SET e calcula as métricas de desempenho binário definidas em EvaluateModelBinary.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModel"
@@ -11796,7 +11807,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModel.html#família",
     "title": "EvaluateModel",
     "section": "Família",
-    "text": "Família\nModelagem\n\nBuildImputationSelect\nBuildXGBoostDMatrix\nConsolidateHistoricalData\nFetchModelMatrix\nFitModel\nFitModelXGBoost\nLoadModelXGBoost\nPrepareFitModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModelFeatureImportanceXGBoost\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
     "crumbs": [
       "Referência das funções",
       "EvaluateModel"
@@ -11807,7 +11818,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModel.html#ver-também",
     "title": "EvaluateModel",
     "section": "Ver também",
-    "text": "Ver também\n\nEstimateBinaryPerformance\nPredictModelXGBoost\nPublish_ML_MODEL_ARTIFACT",
+    "text": "Ver também\n\nEvaluateModelBinary\nPredictModelXGBoost\nPublish_ML_MODEL_ARTIFACT",
     "crumbs": [
       "Referência das funções",
       "EvaluateModel"
@@ -11917,7 +11928,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModelXGBoost.html#família",
     "title": "PredictModelXGBoost",
     "section": "Família",
-    "text": "Família\nAvaliação do Modelo\n\nEstimateBinaryPerformance",
+    "text": "Família\nAvaliação do Modelo\n\nEvaluateModelBinary",
     "crumbs": [
       "Referência das funções",
       "PredictModelXGBoost"
@@ -11928,7 +11939,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModelXGBoost.html#ver-também",
     "title": "PredictModelXGBoost",
     "section": "Ver também",
-    "text": "Ver também\n\nPredictModel\nEvaluateModel\nTuneModelEvaluateXGBoost\nEstimateBinaryPerformance",
+    "text": "Ver também\n\nPredictModel\nEvaluateModel\nTuneModelEvaluateXGBoost\nEvaluateModelBinary",
     "crumbs": [
       "Referência das funções",
       "PredictModelXGBoost"
@@ -11946,256 +11957,377 @@ window.__pfSearchData = [
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html",
+    "href": "referencia/funcoes/EvaluateModelBinary.html",
+    "title": "EvaluateModelBinary",
     "section": "",
     "text": "Uso",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#uso",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#uso",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#uso",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#uso",
+    "title": "EvaluateModelBinary",
     "section": "",
-    "text": "EstimateBinaryPerformance(\n  data,\n  truth,\n  ...,\n  estimate,\n  estimator = NULL,\n  na_rm = TRUE,\n  event_level = yardstick_event_level(),\n  case_weights = NULL\n)",
+    "text": "EvaluateModelBinary(\n  data,\n  truth,\n  ...,\n  estimate,\n  estimator = NULL,\n  na_rm = TRUE,\n  event_level = yardstick_event_level(),\n  case_weights = NULL\n)",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#descrição",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#descrição",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#descrição",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#descrição",
+    "title": "EvaluateModelBinary",
     "section": "Descrição",
     "text": "Descrição\n\nConjunto padronizado de métricas de classificação binária, criado por yardstick::metric_set(). Combina métricas baseadas em probabilidade e métricas dependentes do ponto de corte.",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#parâmetros",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#parâmetros",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#parâmetros",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#parâmetros",
+    "title": "EvaluateModelBinary",
     "section": "Parâmetros",
     "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\ndata\nData frame com as colunas de valor real, classe predita e probabilidade.\n\n\ntruth\nColuna do valor real (fator com dois níveis).\n\n\n...\nColuna da probabilidade da classe positiva, usada por pr_auc e roc_auc.\n\n\nestimate\nColuna da classe predita (fator com os mesmos níveis de truth).\n\n\nestimator\nTipo de estimador; NULL usa o padrão binário.\n\n\nna_rm\nLógico: remove valores ausentes antes do cálculo (padrão: TRUE).\n\n\nevent_level\n\"first\" ou \"second\": nível de truth tratado como evento.\n\n\ncase_weights\nColuna opcional de pesos por observação.",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#detalhes",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#detalhes",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#detalhes",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#detalhes",
+    "title": "EvaluateModelBinary",
     "section": "Detalhes",
-    "text": "Detalhes\nEstimateBinaryPerformance não é uma função escrita no projeto: é o objeto retornado por yardstick::metric_set(), avaliado na carga do arquivo. As métricas são:\n\n\n\n\n\n\n\n\nMétrica\nTipo\nDefinição\n\n\n\n\npr_auc\nprobabilidade\nÁrea sob a curva precisão-recall\n\n\nroc_auc\nprobabilidade\nÁrea sob a curva ROC\n\n\nsens\nclasse\nTP/(TP+FN)TP / (TP + FN) |\n\n\nspec\nclasse\nTN/(TN+FP)TN / (TN + FP) |\n\n\nrecall\nclasse\nTP/(TP+FN)TP / (TP + FN), igual à sensibilidade |\n\n\naccuracy\nclasse\n(TP+TN)/N(TP + TN) / N |\n\n\nbal_accuracy\nclasse\n(sens+spec)/2(sens + spec) / 2 |\n\n\n\nyardstick::precision está desativada por comentário. Em bases desbalanceadas, a pr_auc é mais informativa que a roc_auc, pois depende diretamente da precisão na classe positiva.",
+    "text": "Detalhes\nEvaluateModelBinary não é uma função escrita no projeto: é o objeto retornado por yardstick::metric_set(), avaliado na carga do arquivo. As métricas são:\n\n\n\n\n\n\n\n\nMétrica\nTipo\nDefinição\n\n\n\n\npr_auc\nprobabilidade\nÁrea sob a curva precisão-recall\n\n\nroc_auc\nprobabilidade\nÁrea sob a curva ROC\n\n\nsens\nclasse\nTP/(TP+FN)TP / (TP + FN) |\n\n\nspec\nclasse\nTN/(TN+FP)TN / (TN + FP) |\n\n\nrecall\nclasse\nTP/(TP+FN)TP / (TP + FN), igual à sensibilidade |\n\n\naccuracy\nclasse\n(TP+TN)/N(TP + TN) / N |\n\n\nbal_accuracy\nclasse\n(sens+spec)/2(sens + spec) / 2 |\n\n\n\nyardstick::precision está desativada por comentário. Em bases desbalanceadas, a pr_auc é mais informativa que a roc_auc, pois depende diretamente da precisão na classe positiva.",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#ciclo-de-vida",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#ciclo-de-vida",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#ciclo-de-vida",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#ciclo-de-vida",
+    "title": "EvaluateModelBinary",
     "section": "Ciclo de Vida",
     "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface pode mudar entre versões 0.x sem garantia de compatibilidade.",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#retorno",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#retorno",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#retorno",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#retorno",
+    "title": "EvaluateModelBinary",
     "section": "Retorno",
     "text": "Retorno\nTibble com as colunas .metric, .estimator e .estimate, uma linha por métrica.",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#exemplos",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#exemplos",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#exemplos",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#exemplos",
+    "title": "EvaluateModelBinary",
     "section": "Exemplos",
-    "text": "Exemplos\nEstimateBinaryPerformance(\n  data = performanceData,\n  truth = TARGET_REAL,\n  estimate = TARGET_PRED,\n  TARGET_PROB,\n  event_level = \"first\"\n)",
+    "text": "Exemplos\nEvaluateModelBinary(\n  data = performanceData,\n  truth = TARGET_REAL,\n  estimate = TARGET_PRED,\n  TARGET_PROB,\n  event_level = \"first\"\n)",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#família",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#família",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#família",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#família",
+    "title": "EvaluateModelBinary",
     "section": "Família",
     "text": "Família\nAvaliação do Modelo\n\nPredictModelXGBoost",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#ver-também",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#ver-também",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#ver-também",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#ver-também",
+    "title": "EvaluateModelBinary",
     "section": "Ver também",
     "text": "Ver também\n\nEvaluateModel\nyardstick::metric_set\nyardstick::pr_auc\nyardstick::roc_auc",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/EstimateBinaryPerformance.html#referências",
-    "href": "referencia/funcoes/EstimateBinaryPerformance.html#referências",
-    "title": "EstimateBinaryPerformance",
+    "objectID": "referencia/funcoes/EvaluateModelBinary.html#referências",
+    "href": "referencia/funcoes/EvaluateModelBinary.html#referências",
+    "title": "EvaluateModelBinary",
     "section": "Referências",
-    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nFawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874. https://doi.org/10.1016/j.patrec.2005.10.010\nSaito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\nyardstick: Tidy Characterizations of Model Performance. https://yardstick.tidymodels.org/\n\nGerado a partir de EstimateBinaryPerformance.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nFawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874. https://doi.org/10.1016/j.patrec.2005.10.010\nSaito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\nyardstick: Tidy Characterizations of Model Performance. https://yardstick.tidymodels.org/\n\nGerado a partir de EvaluateModelBinary.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
-      "EstimateBinaryPerformance"
+      "EvaluateModelBinary"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html",
-    "href": "referencia/funcoes/PrepareDataPredict.html",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
     "section": "",
     "text": "Uso",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "EvaluateModelFeatureImportanceXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#uso",
-    "href": "referencia/funcoes/PrepareDataPredict.html#uso",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#uso",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#uso",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
     "section": "",
-    "text": "PrepareDataPredict(featureStore, featureGeneration, selectFeaturesFilter)",
+    "text": "EvaluateModelFeatureImportanceXGBoost(fileModel)",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "EvaluateModelFeatureImportanceXGBoost"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#descrição",
-    "href": "referencia/funcoes/PrepareDataPredict.html#descrição",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#descrição",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#descrição",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Descrição",
+    "text": "Descrição\n\nCalcula a importância de cada feature do modelo final pelas três medidas do XGBoost (gain, cover e frequency) e devolve o conteúdo do artefato EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST.",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#parâmetros",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#parâmetros",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Parâmetros",
+    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nfileModel\nCaminho do arquivo do modelo, devolvido por FitModel().",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#detalhes",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#detalhes",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Detalhes",
+    "text": "Detalhes\nA importância é lida das árvores do booster por xgboost::xgb.importance():\n\n\n\n\n\n\n\nMedida\nSignificado\n\n\n\n\ngain\nContribuição média da feature para a redução da perda nas divisões em que aparece\n\n\ncover\nProporção média de observações afetadas pelas divisões da feature\n\n\nfrequency\nProporção de divisões, entre todas as árvores, que usam a feature\n\n\n\nAs três medidas somam 1 sobre as features usadas pelo modelo; features que não aparecem em nenhuma divisão não constam do resultado. O resultado é ordenado pelo gain, em ordem decrescente, e alimenta o model card (PublishVetiverModelCard()).",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#ciclo-de-vida",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#ciclo-de-vida",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Ciclo de Vida",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#retorno",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#retorno",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Retorno",
+    "text": "Retorno\nData frame com as colunas feature, gain, cover e frequency, uma linha por feature usada pelo modelo.",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#exemplos",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#exemplos",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Exemplos",
+    "text": "Exemplos\nfeatureImportance &lt;- EvaluateModelFeatureImportanceXGBoost(fileModel = fileModel)",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#família",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#família",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Família",
+    "text": "Família\nModelagem\n\nBuildDMatrixXGBoost\nBuildImputationSelect\nConsolidateHistoricalData\nEvaluateModel\nFetchModelMatrix\nFitModel\nFitModelDataXGBoost\nFitModelXGBoost\nLoadModelXGBoost\nPreprocessFeatures\nResampleDataModel\nSelectFeatures",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#ver-também",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#ver-também",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Ver também",
+    "text": "Ver também\n\nEvaluateModel\nLoadModelXGBoost\nPublish_ML_MODEL_ARTIFACT\nPublishVetiverModelCard",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#referências",
+    "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#referências",
+    "title": "EvaluateModelFeatureImportanceXGBoost",
+    "section": "Referências",
+    "text": "Referências\nChen, T.; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785-794. https://doi.org/10.1145/2939672.2939785\nXGBoost. Feature Importance (xgb.importance). https://xgboost.readthedocs.io/en/stable/R-package/\n\nGerado a partir de EvaluateModelFeatureImportanceXGBoost.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "crumbs": [
+      "Referência das funções",
+      "EvaluateModelFeatureImportanceXGBoost"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PredictModelData.html",
+    "href": "referencia/funcoes/PredictModelData.html",
+    "title": "PredictModelData",
+    "section": "",
+    "text": "Uso",
+    "crumbs": [
+      "Referência das funções",
+      "PredictModelData"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PredictModelData.html#uso",
+    "href": "referencia/funcoes/PredictModelData.html#uso",
+    "title": "PredictModelData",
+    "section": "",
+    "text": "PredictModelData(featureStore, featureGeneration, selectFeaturesFilter)",
+    "crumbs": [
+      "Referência das funções",
+      "PredictModelData"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PredictModelData.html#descrição",
+    "href": "referencia/funcoes/PredictModelData.html#descrição",
+    "title": "PredictModelData",
     "section": "Descrição",
     "text": "Descrição\n\nGrava em im.PREDICTION_DATA a matriz de predição: a feature store da geração de predição, com a mesma missing values imputation do treino e a mesma projeção SQL do artefato SELECT_FEATURES_FILTER.",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#parâmetros",
-    "href": "referencia/funcoes/PrepareDataPredict.html#parâmetros",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#parâmetros",
+    "href": "referencia/funcoes/PredictModelData.html#parâmetros",
+    "title": "PredictModelData",
     "section": "Parâmetros",
     "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nfeatureStore\nResultado do node featureStorePredicao. Não é usado no corpo da função: estabelece a dependência no grafo do targets.\n\n\nfeatureGeneration\nInteiro com ID_ML_FEATURE_GENERATION da geração de predição.\n\n\nselectFeaturesFilter\nLista devolvida por SelectFeatures().",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#detalhes",
-    "href": "referencia/funcoes/PrepareDataPredict.html#detalhes",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#detalhes",
+    "href": "referencia/funcoes/PredictModelData.html#detalhes",
+    "title": "PredictModelData",
     "section": "Detalhes",
     "text": "Detalhes\nCREATE OR REPLACE TABLE im.PREDICTION_DATA AS\nSELECT SEQUENCIA_CLIENTE, &lt;projection_sql&gt;\nFROM (SELECT &lt;imputação&gt; FROM im.ML_FEATURE_STORE\n      WHERE ID_ML_FEATURE_GENERATION = &lt;featureGeneration&gt;)\nReaplicar a projeção guardada garante que a matriz de predição tenha as mesmas colunas, na mesma ordem, que a matriz de treino. Uma categoria ausente no treino resulta em zero em todas as indicadoras da feature; uma categoria do treino ausente na predição resulta em uma indicadora constante zero. Nenhuma estatística é recalculada na base de predição, o que evita data leakage e mantém o modelo reprodutível a partir do artefato.",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#ciclo-de-vida",
-    "href": "referencia/funcoes/PrepareDataPredict.html#ciclo-de-vida",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#ciclo-de-vida",
+    "href": "referencia/funcoes/PredictModelData.html#ciclo-de-vida",
+    "title": "PredictModelData",
     "section": "Ciclo de Vida",
     "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em substituição a ConsolidatePredictionData(), em estágio experimental.",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#efeitos-colaterais",
-    "href": "referencia/funcoes/PrepareDataPredict.html#efeitos-colaterais",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#efeitos-colaterais",
+    "href": "referencia/funcoes/PredictModelData.html#efeitos-colaterais",
+    "title": "PredictModelData",
     "section": "Efeitos Colaterais",
     "text": "Efeitos Colaterais\n\nrecria a tabela im.PREDICTION_DATA.",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#retorno",
-    "href": "referencia/funcoes/PrepareDataPredict.html#retorno",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#retorno",
+    "href": "referencia/funcoes/PredictModelData.html#retorno",
+    "title": "PredictModelData",
     "section": "Retorno",
     "text": "Retorno\nVetor de caracteres \"PREDICTION_DATA\", nome da tabela em im.",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#exemplos",
-    "href": "referencia/funcoes/PrepareDataPredict.html#exemplos",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#exemplos",
+    "href": "referencia/funcoes/PredictModelData.html#exemplos",
+    "title": "PredictModelData",
     "section": "Exemplos",
-    "text": "Exemplos\nPrepareDataPredict(featureStorePredicao, -202610L, selectFeaturesFilter)",
+    "text": "Exemplos\nPredictModelData(featureStorePredicao, -202610L, selectFeaturesFilter)",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#família",
-    "href": "referencia/funcoes/PrepareDataPredict.html#família",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#família",
+    "href": "referencia/funcoes/PredictModelData.html#família",
+    "title": "PredictModelData",
     "section": "Família",
     "text": "Família\nPredição\n\nPredictModel",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#ver-também",
-    "href": "referencia/funcoes/PrepareDataPredict.html#ver-também",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#ver-também",
+    "href": "referencia/funcoes/PredictModelData.html#ver-também",
+    "title": "PredictModelData",
     "section": "Ver também",
     "text": "Ver também\n\nSelectFeatures\nBuildImputationSelect\nPredictModel",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
-    "objectID": "referencia/funcoes/PrepareDataPredict.html#referências",
-    "href": "referencia/funcoes/PrepareDataPredict.html#referências",
-    "title": "PrepareDataPredict",
+    "objectID": "referencia/funcoes/PredictModelData.html#referências",
+    "href": "referencia/funcoes/PredictModelData.html#referências",
+    "title": "PredictModelData",
     "section": "Referências",
-    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de PrepareDataPredict.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de PredictModelData.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
-      "PrepareDataPredict"
+      "PredictModelData"
     ]
   },
   {
@@ -12236,7 +12368,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModel.html#parâmetros",
     "title": "PredictModel",
     "section": "Parâmetros",
-    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nfileModel\nCaminho do arquivo do modelo, devolvido por FitModel().\n\n\npredictionData\nNome da tabela em im devolvido por PrepareDataPredict().\n\n\nselectFeaturesFilter\nLista devolvida por SelectFeatures().",
+    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nfileModel\nCaminho do arquivo do modelo, devolvido por FitModel().\n\n\npredictionData\nNome da tabela em im devolvido por PredictModelData().\n\n\nselectFeaturesFilter\nLista devolvida por SelectFeatures().",
     "crumbs": [
       "Referência das funções",
       "PredictModel"
@@ -12291,7 +12423,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModel.html#família",
     "title": "PredictModel",
     "section": "Família",
-    "text": "Família\nPredição\n\nPrepareDataPredict",
+    "text": "Família\nPredição\n\nPredictModelData",
     "crumbs": [
       "Referência das funções",
       "PredictModel"
@@ -12302,7 +12434,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModel.html#ver-também",
     "title": "PredictModel",
     "section": "Ver também",
-    "text": "Ver também\n\nPrepareDataPredict\nLoadModelXGBoost\nPublish_ML_MODEL_PREDICTION",
+    "text": "Ver também\n\nPredictModelData\nLoadModelXGBoost\nPublish_ML_MODEL_PREDICTION",
     "crumbs": [
       "Referência das funções",
       "PredictModel"
@@ -12423,7 +12555,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#família",
     "title": "Publish_ML_FEATURE_GENERATION",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_GENERATION"
@@ -12555,7 +12687,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#família",
     "title": "Publish_ML_FEATURE_LINEAGE",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_LINEAGE"
@@ -12632,7 +12764,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#detalhes",
     "title": "Publish_ML_FEATURE_STORE",
     "section": "Detalhes",
-    "text": "Detalhes\nA feature store é o primeiro dos três estados das features: está no nível do contexto (data de referência, summary window e landmark window) e não contém o TARGET. As etapas seguintes (ConsolidateHistoricalData() e PrepareDataPredict()) leem as features de im.ML_FEATURE_STORE.\n\n\n\n\n\n\n\n\nfeatureGenerationProcessed\nOrigem\nIdentificador gravado\n\n\n\n\nFALSE\nora_bulk.IM_ML_FEATURE_STORE_&lt;SUFIXO&gt; (Oracle, via oraduck)\nprovisório\n\n\nTRUE\ndk.ML_FEATURE_STORE\ndefinitivo\n\n\n\nNo caso de contexto novo, as colunas de ML_FEATURE_STORE são associadas por nome às colunas da tabela do Oracle: ID_ML_FEATURE_GENERATION recebe o identificador provisório, DATA_REFERENCIA é derivada de DATA_REFERENCIA_FEATURE e as colunas sem origem recebem NULL, com aviso. A tabela IM_ML_FEATURE_STORE_&lt;SUFIXO&gt; do Oracle é uma tabela In-Memory (INMEMORY) do schema, distinta do catálogo im do DuckDB.\nA leitura usa o catálogo ora_bulk (extensão oraduck), que transfere o resultado em lotes de Arrow, adequado ao volume da feature store.",
+    "text": "Detalhes\nA feature store é o primeiro dos três estados das features: está no nível do contexto (data de referência, summary window e landmark window) e não contém o TARGET. As etapas seguintes (ConsolidateHistoricalData() e PredictModelData()) leem as features de im.ML_FEATURE_STORE.\n\n\n\n\n\n\n\n\nfeatureGenerationProcessed\nOrigem\nIdentificador gravado\n\n\n\n\nFALSE\nora_bulk.IM_ML_FEATURE_STORE_&lt;SUFIXO&gt; (Oracle, via oraduck)\nprovisório\n\n\nTRUE\ndk.ML_FEATURE_STORE\ndefinitivo\n\n\n\nNo caso de contexto novo, as colunas de ML_FEATURE_STORE são associadas por nome às colunas da tabela do Oracle: ID_ML_FEATURE_GENERATION recebe o identificador provisório, DATA_REFERENCIA é derivada de DATA_REFERENCIA_FEATURE e as colunas sem origem recebem NULL, com aviso. A tabela IM_ML_FEATURE_STORE_&lt;SUFIXO&gt; do Oracle é uma tabela In-Memory (INMEMORY) do schema, distinta do catálogo im do DuckDB.\nA leitura usa o catálogo ora_bulk (extensão oraduck), que transfere o resultado em lotes de Arrow, adequado ao volume da feature store.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_STORE"
@@ -12687,7 +12819,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#família",
     "title": "Publish_ML_FEATURE_STORE",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_STORE"
@@ -12698,7 +12830,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#ver-também",
     "title": "Publish_ML_FEATURE_STORE",
     "section": "Ver também",
-    "text": "Ver também\n\nGenerate_IM_ML_FEATURE_STORE\nConsolidateHistoricalData\nPrepareDataPredict",
+    "text": "Ver também\n\nGenerate_IM_ML_FEATURE_STORE\nConsolidateHistoricalData\nPredictModelData",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_STORE"
@@ -12819,7 +12951,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_REGISTRY.html#família",
     "title": "Publish_ML_MODEL_REGISTRY",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_REGISTRY"
@@ -12951,7 +13083,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#família",
     "title": "Publish_ML_MODEL_TARGET",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_TARGET"
@@ -12980,6 +13112,534 @@ window.__pfSearchData = [
     ]
   },
   {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html",
+    "href": "referencia/funcoes/PublishVetiverModel.html",
+    "title": "PublishVetiverModel",
+    "section": "",
+    "text": "Uso",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#uso",
+    "href": "referencia/funcoes/PublishVetiverModel.html#uso",
+    "title": "PublishVetiverModel",
+    "section": "",
+    "text": "PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#descrição",
+    "href": "referencia/funcoes/PublishVetiverModel.html#descrição",
+    "title": "PublishVetiverModel",
+    "section": "Descrição",
+    "text": "Descrição\n\nCria o objeto vetiver_model a partir do modelo XGBoost final e o grava, versionado, no board de pastas do vetiver, dentro da pasta do modelo (vetiverPath).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#parâmetros",
+    "href": "referencia/funcoes/PublishVetiverModel.html#parâmetros",
+    "title": "PublishVetiverModel",
+    "section": "Parâmetros",
+    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nfileModel\nCaminho do arquivo do modelo, devolvido por FitModel().\n\n\nperformanceMetrics\nData frame com METRIC e ESTIMATE, devolvido por EvaluateModel().\n\n\nmodelRunConfig\nLista de configuração da execução (LoadPredictiveModelRunConfig()).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#detalhes",
+    "href": "referencia/funcoes/PublishVetiverModel.html#detalhes",
+    "title": "PublishVetiverModel",
+    "section": "Detalhes",
+    "text": "Detalhes\nO vetiver padroniza o armazenamento, o versionamento e a implantação de modelos preditivos. O objeto reúne o booster, o protótipo das features (nomes e tipos esperados na predição) e os metadados da execução: identificador do modelo, target, data de referência, janelas e métricas do holdout.\nO board é uma pasta (pins::board_folder()), em Dados/&lt;idModel&gt;/vetiver_board, dentro do store do targets; a remoção do store remove também o board. O modelo de referência continua sendo o JSON do XGBoost em ML_MODEL_ARTIFACT (FIT_MODEL_XGBOOST_BINARY_LOGISTIC); o objeto vetiver é a camada de implantação e a base do model card (PublishVetiverModelCard()), e prepara a integração futura com o MLflow.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#ciclo-de-vida",
+    "href": "referencia/funcoes/PublishVetiverModel.html#ciclo-de-vida",
+    "title": "PublishVetiverModel",
+    "section": "Ciclo de Vida",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#efeitos-colaterais",
+    "href": "referencia/funcoes/PublishVetiverModel.html#efeitos-colaterais",
+    "title": "PublishVetiverModel",
+    "section": "Efeitos Colaterais",
+    "text": "Efeitos Colaterais\n\ngrava uma nova versão do pin &lt;idModel&gt; em modelRunConfig$paths$vetiverPath.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#retorno",
+    "href": "referencia/funcoes/PublishVetiverModel.html#retorno",
+    "title": "PublishVetiverModel",
+    "section": "Retorno",
+    "text": "Retorno\nLista com board (pasta do board), name (nome do pin) e version (versão gravada).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#exemplos",
+    "href": "referencia/funcoes/PublishVetiverModel.html#exemplos",
+    "title": "PublishVetiverModel",
+    "section": "Exemplos",
+    "text": "Exemplos\nvetiverModel &lt;- PublishVetiverModel(fileModel, performanceMetrics, modelRunConfig)",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#família",
+    "href": "referencia/funcoes/PublishVetiverModel.html#família",
+    "title": "PublishVetiverModel",
+    "section": "Família",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModelCard\nReadZipEntryRaw",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#ver-também",
+    "href": "referencia/funcoes/PublishVetiverModel.html#ver-também",
+    "title": "PublishVetiverModel",
+    "section": "Ver também",
+    "text": "Ver também\n\nPublishVetiverModelCard\nFitModel\nLoadModelXGBoost",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModel.html#referências",
+    "href": "referencia/funcoes/PublishVetiverModel.html#referências",
+    "title": "PublishVetiverModel",
+    "section": "Referências",
+    "text": "Referências\nPosit. vetiver: Version, Share, Deploy, and Monitor Models. https://vetiver.posit.co/\nPosit. pins: Pin, Discover, and Share Resources. https://pins.rstudio.com/\n\nGerado a partir de PublishVetiverModel.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModel"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html",
+    "title": "PublishVetiverModelCard",
+    "section": "",
+    "text": "Uso",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#uso",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#uso",
+    "title": "PublishVetiverModelCard",
+    "section": "",
+    "text": "PublishVetiverModelCard(\n  vetiverModel,\n  performanceMetrics,\n  featureImportance,\n  splitSet,\n  modelRunConfig\n)",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#descrição",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#descrição",
+    "title": "PublishVetiverModelCard",
+    "section": "Descrição",
+    "text": "Descrição\n\nGera o model card do modelo em PDF, nas seções propostas por Mitchell et al. (2019), a partir do objeto vetiver, das métricas do holdout, da importância das features e do texto da learning task, e devolve o caminho do arquivo (artefato VETIVER_MODEL_CARD).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#parâmetros",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#parâmetros",
+    "title": "PublishVetiverModelCard",
+    "section": "Parâmetros",
+    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nvetiverModel\nLista devolvida por PublishVetiverModel().\n\n\nperformanceMetrics\nData frame com METRIC e ESTIMATE, devolvido por EvaluateModel().\n\n\nfeatureImportance\nData frame devolvido por EvaluateModelFeatureImportanceXGBoost().\n\n\nsplitSet\nNome da tabela em im devolvido por ResampleDataModel().\n\n\nmodelRunConfig\nLista de configuração da execução (LoadPredictiveModelRunConfig()).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#detalhes",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#detalhes",
+    "title": "PublishVetiverModelCard",
+    "section": "Detalhes",
+    "text": "Detalhes\nO model card documenta o que o modelo é, para que serve, como foi avaliado e quais são os seus limites. As seções seguem Mitchell et al. (2019), adotadas pelo template de model card do vetiver:\n\n\n\n\n\n\n\nSeção\nOrigem do conteúdo\n\n\n\n\nDetalhes do modelo\nobjeto vetiver e configuração da execução\n\n\nUso pretendido\nmodel_card.yaml da learning task\n\n\nFatores relevantes\nmodel_card.yaml da learning task\n\n\nMétricas\nholdout (EvaluateModel()), com frases-modelo do model_card.yaml\n\n\nDados de treino e de avaliação\nim.SPLIT_SET e model_card.yaml\n\n\nAnálises quantitativas\nimportância das features e frases-modelo\n\n\nConsiderações éticas\nmodel_card.yaml da learning task\n\n\nRessalvas e recomendações\nmodel_card.yaml da learning task\n\n\n\nO texto de cada learning task fica em model_card.yaml, na pasta do projeto da learning task, e é escrito uma única vez. Os textos aceitam marcadores entre chaves, preenchidos com os valores da execução por glue::glue_data():\n\n\n\n\n\n\n\nMarcador\nValor\n\n\n\n\n{pr_auc}, {roc_auc}, {sensitivity}, {specificity}, {accuracy}\nmétricas no holdout\n\n\n{threshold}\nlimiar da classe positiva\n\n\n{prevalence_train}, {prevalence_test}\nproporção de eventos no treino e no holdout\n\n\n{pr_auc_lift}\nrazão entre a PR-AUC e a PR-AUC de um classificador aleatório\n\n\n{n_train}, {n_test}\nclientes no treino e no holdout\n\n\n{n_features}, {top_features}\nfeatures usadas e as cinco de maior gain\n\n\n{target}, {data_referencia}, {prediction_horizon}\ndefinição do modelo\n\n\n{summary_window}, {landmark_window}\njanelas temporais\n\n\n\nA PR-AUC de um classificador aleatório é igual à prevalência do evento; a razão {pr_auc_lift} mede, de forma objetiva, quanto o modelo supera o acaso. O PDF é renderizado do template Sources/model_card_template.Rmd com o rmarkdown e o XeLaTeX.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#ciclo-de-vida",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#ciclo-de-vida",
+    "title": "PublishVetiverModelCard",
+    "section": "Ciclo de Vida",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#efeitos-colaterais",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#efeitos-colaterais",
+    "title": "PublishVetiverModelCard",
+    "section": "Efeitos Colaterais",
+    "text": "Efeitos Colaterais\n\ngrava VETIVER_MODEL_CARD_&lt;idModel&gt;.pdf em modelRunConfig$paths$reportsPath.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#retorno",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#retorno",
+    "title": "PublishVetiverModelCard",
+    "section": "Retorno",
+    "text": "Retorno\nCaminho do arquivo PDF do model card.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#exemplos",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#exemplos",
+    "title": "PublishVetiverModelCard",
+    "section": "Exemplos",
+    "text": "Exemplos\narquivoCard &lt;- PublishVetiverModelCard(\n  vetiverModel, performanceMetrics, featureImportance, splitSet, modelRunConfig\n)",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#família",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#família",
+    "title": "PublishVetiverModelCard",
+    "section": "Família",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nReadZipEntryRaw",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#ver-também",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#ver-também",
+    "title": "PublishVetiverModelCard",
+    "section": "Ver também",
+    "text": "Ver também\n\nPublishVetiverModel\nEvaluateModelFeatureImportanceXGBoost\nPublish_ML_MODEL_ARTIFACT",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishVetiverModelCard.html#referências",
+    "href": "referencia/funcoes/PublishVetiverModelCard.html#referências",
+    "title": "PublishVetiverModelCard",
+    "section": "Referências",
+    "text": "Referências\nMitchell, M.; Wu, S.; Zaldivar, A.; Barnes, P.; Vasserman, L.; Hutchinson, B.; Spitzer, E.; Raji, I. D.; Gebru, T. (2019). Model Cards for Model Reporting. Proceedings of the Conference on Fairness, Accountability, and Transparency, 220-229. https://doi.org/10.1145/3287560.3287596\nPosit. vetiver: Model Cards. https://vetiver.posit.co/learn-more/model-card.html\nSaito, T.; Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de PublishVetiverModelCard.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishVetiverModelCard"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html",
+    "href": "referencia/funcoes/PublishPointblankAgent.html",
+    "title": "PublishPointblankAgent",
+    "section": "",
+    "text": "Uso",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#uso",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#uso",
+    "title": "PublishPointblankAgent",
+    "section": "",
+    "text": "PublishPointblankAgent(\n  featureGenerationTreino,\n  featureGenerationPredicao,\n  featureStoreTreino,\n  featureStorePredicao,\n  modelRunConfig\n)",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#descrição",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#descrição",
+    "title": "PublishPointblankAgent",
+    "section": "Descrição",
+    "text": "Descrição\n\nAplica, com um agent do pointblank, as regras do DDL de ML_FEATURE_STORE às gerações de treino e de predição do modelo em im.ML_FEATURE_STORE e grava o relatório em HTML (artefato POINTBLANK_VALID_I, fluxo Data Quality Reporting do pointblank).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#parâmetros",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#parâmetros",
+    "title": "PublishPointblankAgent",
+    "section": "Parâmetros",
+    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nfeatureGenerationTreino\nIdentificador da geração de treino, devolvido por Publish_ML_FEATURE_GENERATION().\n\n\nfeatureGenerationPredicao\nIdentificador da geração de predição, devolvido por Publish_ML_FEATURE_GENERATION().\n\n\nfeatureStoreTreino\nResultado de Publish_ML_FEATURE_STORE() da geração de treino; garante que a feature store está em im antes da verificação.\n\n\nfeatureStorePredicao\nResultado de Publish_ML_FEATURE_STORE() da geração de predição.\n\n\nmodelRunConfig\nLista de configuração da execução (LoadPredictiveModelRunConfig()).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#detalhes",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#detalhes",
+    "title": "PublishPointblankAgent",
+    "section": "Detalhes",
+    "text": "Detalhes\nAs regras vêm de Sources/feature_store_rules.yaml, gerado do DDL DuckDB de ML_FEATURE_STORE por scripts/features-catalogo.py. Para cada coluna:\n\n\n\n\n\n\n\nNo DDL\nPasso do agent\n\n\n\n\ntipo INTEGER, DECIMAL, VARCHAR, DATE\ncol_is_integer(), col_is_numeric(), col_is_character(), col_is_date()\n\n\nNOT NULL\ncol_vals_not_null()\n\n\nCHECK (x IN (...))\ncol_vals_in_set()\n\n\nCHECK (x BETWEEN a AND b)\ncol_vals_between()\n\n\nCHECK (x &gt;= v) ou CHECK (x &gt; v)\ncol_vals_gte() ou col_vals_gt()\n\n\ndemais CHECK\ncol_vals_expr() com o SQL da restrição\n\n\n\nOs passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a coluna. Cada passo é segmentado por ID_ML_FEATURE_GENERATION, de modo que o relatório mostra o resultado da geração de treino e o da geração de predição. Os valores ausentes passam nas regras de domínio (na_pass = TRUE), como no banco.\nO agent não interrompe nem alerta o pipeline: o relatório é evidência de conformidade, pois o próprio banco já impõe as restrições. A verificação roda no DuckDB, sem trazer os dados ao R.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#ciclo-de-vida",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#ciclo-de-vida",
+    "title": "PublishPointblankAgent",
+    "section": "Ciclo de Vida",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#efeitos-colaterais",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#efeitos-colaterais",
+    "title": "PublishPointblankAgent",
+    "section": "Efeitos Colaterais",
+    "text": "Efeitos Colaterais\n\ngrava POINTBLANK_VALID_I_&lt;idModel&gt;.html em modelRunConfig$paths$reportsPath.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#retorno",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#retorno",
+    "title": "PublishPointblankAgent",
+    "section": "Retorno",
+    "text": "Retorno\nCaminho do arquivo HTML do relatório.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#exemplos",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#exemplos",
+    "title": "PublishPointblankAgent",
+    "section": "Exemplos",
+    "text": "Exemplos\narquivoAgent &lt;- PublishPointblankAgent(\n  featureGenerationTreino, featureGenerationPredicao,\n  featureStoreTreino, featureStorePredicao, modelRunConfig\n)",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#família",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#família",
+    "title": "PublishPointblankAgent",
+    "section": "Família",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#ver-também",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#ver-também",
+    "title": "PublishPointblankAgent",
+    "section": "Ver também",
+    "text": "Ver também\n\nPublishPointblankInformant\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankAgent.html#referências",
+    "href": "referencia/funcoes/PublishPointblankAgent.html#referências",
+    "title": "PublishPointblankAgent",
+    "section": "Referências",
+    "text": "Referências\nIannone, R. pointblank: Data Validation and Organization of Metadata for Local and Remote Tables. https://rstudio.github.io/pointblank/\nPointblank. Introduction to the Data Quality Reporting Workflow (VALID-I). https://rstudio.github.io/pointblank/articles/VALID-I.html\n\nGerado a partir de PublishPointblankAgent.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankAgent"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html",
+    "href": "referencia/funcoes/PublishPointblankInformant.html",
+    "title": "PublishPointblankInformant",
+    "section": "",
+    "text": "Uso",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#uso",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#uso",
+    "title": "PublishPointblankInformant",
+    "section": "",
+    "text": "PublishPointblankInformant(\n  featureGenerationTreino,\n  featureGenerationPredicao,\n  featureStoreTreino,\n  featureStorePredicao,\n  modelRunConfig\n)",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#descrição",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#descrição",
+    "title": "PublishPointblankInformant",
+    "section": "Descrição",
+    "text": "Descrição\n\nMonta, com um informant do pointblank, o dicionário das colunas de ML_FEATURE_STORE nas gerações de treino e de predição do modelo e grava o relatório em HTML (artefato POINTBLANK_INFO).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#parâmetros",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#parâmetros",
+    "title": "PublishPointblankInformant",
+    "section": "Parâmetros",
+    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nfeatureGenerationTreino\nIdentificador da geração de treino, devolvido por Publish_ML_FEATURE_GENERATION().\n\n\nfeatureGenerationPredicao\nIdentificador da geração de predição, devolvido por Publish_ML_FEATURE_GENERATION().\n\n\nfeatureStoreTreino\nResultado de Publish_ML_FEATURE_STORE() da geração de treino; garante que a feature store está em im.\n\n\nfeatureStorePredicao\nResultado de Publish_ML_FEATURE_STORE() da geração de predição.\n\n\nmodelRunConfig\nLista de configuração da execução (LoadPredictiveModelRunConfig()).",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#detalhes",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#detalhes",
+    "title": "PublishPointblankInformant",
+    "section": "Detalhes",
+    "text": "Detalhes\nPara cada coluna, o relatório traz a descrição, a lineage de origem, o tipo de dado, a obrigatoriedade e a regra de domínio, lidos de Sources/feature_store_rules.yaml (gerado do DDL e dos cabeçalhos roxygen das lineages). As seções gerais, com as normas de referência, a origem das regras e as observações, vêm de Sources/pointblank_info.yaml.\nO informant lê da tabela apenas as dimensões (número de linhas e de colunas), em incorporate(); nenhum valor de cliente é incluído no relatório.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#ciclo-de-vida",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#ciclo-de-vida",
+    "title": "PublishPointblankInformant",
+    "section": "Ciclo de Vida",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.2.0 do projeto, em estágio experimental.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#efeitos-colaterais",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#efeitos-colaterais",
+    "title": "PublishPointblankInformant",
+    "section": "Efeitos Colaterais",
+    "text": "Efeitos Colaterais\n\ngrava POINTBLANK_INFO_&lt;idModel&gt;.html em modelRunConfig$paths$reportsPath.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#retorno",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#retorno",
+    "title": "PublishPointblankInformant",
+    "section": "Retorno",
+    "text": "Retorno\nCaminho do arquivo HTML do relatório.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#exemplos",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#exemplos",
+    "title": "PublishPointblankInformant",
+    "section": "Exemplos",
+    "text": "Exemplos\narquivoInformant &lt;- PublishPointblankInformant(\n  featureGenerationTreino, featureGenerationPredicao,\n  featureStoreTreino, featureStorePredicao, modelRunConfig\n)",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#família",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#família",
+    "title": "PublishPointblankInformant",
+    "section": "Família",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#ver-também",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#ver-também",
+    "title": "PublishPointblankInformant",
+    "section": "Ver também",
+    "text": "Ver também\n\nPublishPointblankAgent\nPublish_ML_MODEL_ARTIFACT",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
+    "objectID": "referencia/funcoes/PublishPointblankInformant.html#referências",
+    "href": "referencia/funcoes/PublishPointblankInformant.html#referências",
+    "title": "PublishPointblankInformant",
+    "section": "Referências",
+    "text": "Referências\nIannone, R. pointblank: Data Validation and Organization of Metadata for Local and Remote Tables. https://rstudio.github.io/pointblank/\nPointblank. Intro to Information Management. https://rstudio.github.io/pointblank/articles/INFO-1.html\n\nGerado a partir de PublishPointblankInformant.R em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "crumbs": [
+      "Referência das funções",
+      "PublishPointblankInformant"
+    ]
+  },
+  {
     "objectID": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html",
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html",
     "title": "Publish_ML_MODEL_ARTIFACT",
@@ -12995,7 +13655,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#uso",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "",
-    "text": "Publish_ML_MODEL_ARTIFACT(\n  modelRegistry,\n  hyperParams,\n  fileModel,\n  performanceMetrics,\n  selectFeaturesFilter\n)",
+    "text": "Publish_ML_MODEL_ARTIFACT(\n  modelRegistry,\n  hyperParams,\n  fileModel,\n  performanceMetrics,\n  selectFeaturesFilter,\n  featureImportance,\n  vetiverModelCard,\n  pointblankAgent,\n  pointblankInformant\n)",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13006,7 +13666,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#descrição",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Descrição",
-    "text": "Descrição\n\nGrava em im.ML_MODEL_ARTIFACT os quatro artefatos do modelo produzidos no pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de desempenho no holdout e o filtro da feature selection.",
+    "text": "Descrição\n\nGrava em im.ML_MODEL_ARTIFACT os oito artefatos do modelo produzidos no pipeline: o histórico do hyperparameter tuning, o modelo ajustado, as métricas de desempenho no holdout, o filtro da feature selection, a importância das features, o model card e os dois relatórios do pointblank.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13017,7 +13677,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#parâmetros",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Parâmetros",
-    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nmodelRegistry\nInteiro com o identificador provisório do modelo.\n\n\nhyperParams\nLista devolvida por TuneModel(), com candidates e best.\n\n\nfileModel\nCaminho do arquivo compactado do modelo, devolvido por FitModel().\n\n\nperformanceMetrics\nData frame com METRIC e ESTIMATE, devolvido por EvaluateModel().\n\n\nselectFeaturesFilter\nLista devolvida por SelectFeatures().",
+    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nmodelRegistry\nInteiro com o identificador provisório do modelo.\n\n\nhyperParams\nLista devolvida por TuneModel(), com candidates e best.\n\n\nfileModel\nCaminho do arquivo compactado do modelo, devolvido por FitModel().\n\n\nperformanceMetrics\nData frame com METRIC e ESTIMATE, devolvido por EvaluateModel().\n\n\nselectFeaturesFilter\nLista devolvida por SelectFeatures().\n\n\nfeatureImportance\nData frame devolvido por EvaluateModelFeatureImportanceXGBoost().\n\n\nvetiverModelCard\nCaminho do PDF devolvido por PublishVetiverModelCard().\n\n\npointblankAgent\nCaminho do HTML devolvido por PublishPointblankAgent().\n\n\npointblankInformant\nCaminho do HTML devolvido por PublishPointblankInformant().",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13028,7 +13688,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#detalhes",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Detalhes",
-    "text": "Detalhes\nCada artefato corresponde a um tipo cadastrado em ML_LIBRARY_ARTIFACT, com seu contrato no meta-contrato da Predictive Factory:\n\n\n\n\n\n\n\n\n\nTipo de artefato\nNode de origem\nConteúdo\nColuna\n\n\n\n\nTUNE_MODEL_XGBOOST_BINARY_LOGISTIC\nhyperParams\ncandidatos avaliados e melhor candidato, na escala do XGBoost\nCONTENT_JSON\n\n\nFIT_MODEL_XGBOOST_BINARY_LOGISTIC\nfileModel\nbytes UTF-8 do modelo XGBoost em JSON, extraídos do .zip; a compressão fica com o SecureFile do Oracle\nCONTENT_RAW_COMPRESS\n\n\nEVALUATE_MODEL_PERFORMANCE_BINARY\nperformanceMetrics\nlimiar e métricas com o método de ML_LIBRARY_METHOD\nCONTENT_JSON\n\n\nSELECT_FEATURES_FILTER\nselectFeaturesFilter\nlistas de features, filtros e SQL de projeção\nCONTENT_JSON\n\n\n\nO histórico do tuning é a fonte da view VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC, lida por TuneModelInitialGrid() nas execuções seguintes do mesmo contexto. O filtro da feature selection é reaplicado na predição por PrepareDataPredict().\nA gravação de cada instância é feita por InsertModelArtifact(), que monta os metadados de integridade, linhagem e proveniência.",
+    "text": "Detalhes\nCada artefato corresponde a um tipo cadastrado em ML_LIBRARY_ARTIFACT, com seu contrato no meta-contrato da Predictive Factory:\n\n\n\n\n\n\n\n\n\nTipo de artefato\nNode de origem\nConteúdo\nColuna\n\n\n\n\nTUNE_MODEL_XGBOOST_BINARY_LOGISTIC\nhyperParams\ncandidatos avaliados e melhor candidato, na escala do XGBoost\nCONTENT_JSON\n\n\nFIT_MODEL_XGBOOST_BINARY_LOGISTIC\nfileModel\nbytes UTF-8 do modelo XGBoost em JSON, extraídos do .zip; a compressão fica com o SecureFile do Oracle\nCONTENT_RAW_COMPRESS\n\n\nEVALUATE_MODEL_PERFORMANCE_BINARY\nperformanceMetrics\nlimiar e métricas com o método de ML_LIBRARY_METHOD\nCONTENT_JSON\n\n\nSELECT_FEATURES_FILTER\nselectFeaturesFilter\nlistas de features, filtros e SQL de projeção\nCONTENT_JSON\n\n\nEVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST\nfeatureImportance\ngain, cover e frequency de cada feature\nCONTENT_JSON\n\n\nVETIVER_MODEL_CARD\nvetiverModelCard\nbytes do model card em PDF\nCONTENT_RAW\n\n\nPOINTBLANK_VALID_I\npointblankAgent\nrelatório de conformidade da feature store em HTML\nCONTENT_TEXT\n\n\nPOINTBLANK_INFO\npointblankInformant\ndicionário da feature store em HTML\nCONTENT_TEXT\n\n\n\nO histórico do tuning é a fonte da view VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC, lida por TuneModelInitialGrid() nas execuções seguintes do mesmo contexto. O filtro da feature selection é reaplicado na predição por PredictModelData().\nA gravação de cada instância é feita por InsertModelArtifact(), que monta os metadados de integridade, linhagem e proveniência.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13039,7 +13699,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#ciclo-de-vida",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Ciclo de Vida",
-    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im, filtro da feature selection com SQL de projeção), em estágio experimental.",
+    "text": "Ciclo de Vida\nFunção introduzida na versão 0.1.0 do projeto e revista na versão 0.2.0 (gravação em im, filtro da feature selection com SQL de projeção, importância das features, model card e relatórios do pointblank), em estágio experimental.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13050,7 +13710,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#efeitos-colaterais",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Efeitos Colaterais",
-    "text": "Efeitos Colaterais\n\nsubstitui quatro linhas em im.ML_MODEL_ARTIFACT.",
+    "text": "Efeitos Colaterais\n\nsubstitui oito linhas em im.ML_MODEL_ARTIFACT.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13072,7 +13732,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#exemplos",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Exemplos",
-    "text": "Exemplos\nPublish_ML_MODEL_ARTIFACT(\n  modelRegistry = 0L,\n  hyperParams = hyperParams,\n  fileModel = fileModel,\n  performanceMetrics = performanceMetrics,\n  selectFeaturesFilter = selectFeaturesFilter\n)",
+    "text": "Exemplos\nPublish_ML_MODEL_ARTIFACT(\n  modelRegistry = 0L,\n  hyperParams = hyperParams,\n  fileModel = fileModel,\n  performanceMetrics = performanceMetrics,\n  selectFeaturesFilter = selectFeaturesFilter,\n  featureImportance = featureImportance,\n  vetiverModelCard = vetiverModelCard,\n  pointblankAgent = pointblankAgent,\n  pointblankInformant = pointblankInformant\n)",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13083,7 +13743,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#família",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13094,7 +13754,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#ver-também",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Ver também",
-    "text": "Ver também\n\nInsertModelArtifact\nTuneModelInitialGrid\nPrepareDataPredict",
+    "text": "Ver também\n\nInsertModelArtifact\nTuneModelInitialGrid\nPredictModelData",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -13204,7 +13864,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ReadZipEntryRaw.html#família",
     "title": "ReadZipEntryRaw",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard",
     "crumbs": [
       "Referência das funções",
       "ReadZipEntryRaw"
@@ -13336,7 +13996,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/InsertModelArtifact.html#família",
     "title": "InsertModelArtifact",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "InsertModelArtifact"
@@ -13457,7 +14117,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildArtifactMetadata.html#família",
     "title": "BuildArtifactMetadata",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "BuildArtifactMetadata"
@@ -13567,7 +14227,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateUUIDv7.html#família",
     "title": "GenerateUUIDv7",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "GenerateUUIDv7"
@@ -13699,7 +14359,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_PREDICTION.html#família",
     "title": "Publish_ML_MODEL_PREDICTION",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT_LOG\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_PREDICTION"
@@ -13831,7 +14491,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#família",
     "title": "Publish_ML_MODEL_ARTIFACT_LOG",
     "section": "Família",
-    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nReadZipEntryRaw",
+    "text": "Família\nPublicação do Modelo\n\nBuildArtifactMetadata\nGenerateUUIDv7\nInsertModelArtifact\nPublish_ML_FEATURE_GENERATION\nPublish_ML_FEATURE_LINEAGE\nPublish_ML_FEATURE_STORE\nPublish_ML_MODEL_ARTIFACT\nPublish_ML_MODEL_PREDICTION\nPublish_ML_MODEL_REGISTRY\nPublish_ML_MODEL_TARGET\nPublishPointblankAgent\nPublishPointblankInformant\nPublishVetiverModel\nPublishVetiverModelCard\nReadZipEntryRaw",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT_LOG"
@@ -14678,7 +15338,7 @@ window.__pfSearchData = [
     "href": "apendices/referencias.html",
     "title": "Apêndice A — Bibliografia",
     "section": "",
-    "text": "AGÊNCIA NACIONAL DE PROTEÇÃO DE DADOS. Agenda Regulatória para o\nbiênio 2025-2026: Resolução CD/ANPD nº 23, de 9 de dezembro de 2024,\nalterada pela Resolução CD/ANPD nº 31, de 22 de dezembro de\n2025. Brasília, 2025. Disponível em: &lt;https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1&gt;.\nAcesso em: 29 nov. 2026\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Hamilton:\nFunctions, nodes & dataflow. [S.l.: S.n.].\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Arrow:\nColumnar Format. [S.l.: S.n.].\n\n\nARP, Robert; SMITH, Barry; SPEAR, Andrew D. Building Ontologies\nwith Basic Formal Ontology. Cambridge: MIT Press, 2015.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR\n10520: informação e documentação: citações em documentos:\napresentação. Rio de JaneiroABNT, 2023.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023:\ninformação e documentação: referências: elaboração. Rio de\nJaneiroABNT, 2025.\n\n\nBANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de\nmaio de 2025: divulga a versão 7.0 do Manual de APIs do Open\nFinance. Brasília, 2025. Disponível em: &lt;https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf&gt;.\nAcesso em: 29 nov. 2026\n\n\nBASEL COMMITTEE ON BANKING SUPERVISION. Principles for Effective\nRisk Data Aggregation and Risk Reporting. [S.l.]: Bank\nfor International Settlements, 2013. Disponível em: &lt;https://www.bis.org/publ/bcbs239.htm&gt;.\n\n\nBEIER, Sofie. Reading Letters: Designing for\nLegibility. Amsterdam: BIS Publishers, 2012.\n\n\nBEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. YAML Ain’t Markup\nLanguage (YAML) Version 1.2.2., 2021. Disponível em: &lt;https://yaml.org/spec/1.2.2/&gt;\n\n\nBIGELOW, Charles. Typeface features\nand legibility research. Vision Research, v. 165,\np. 162–172, 2019.\n\n\nBOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM. SR 26-2:\nRevised Guidance on Model Risk Management., 2026. Disponível\nem: &lt;https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm&gt;.\nAcesso em: 29 nov. 2026\n\n\nBOX, George E. P. Science and\nStatistics. Journal of the American Statistical\nAssociation, v. 71, n. 356, p. 791–799, 1976.\n\n\nBRASIL. Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de\nProteção de Dados Pessoais., 2018. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm&gt;.\nAcesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.557, de\n23 de fevereiro de 2017., 2017. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4557&tipo=Resolu%C3%A7%C3%A3o&gt;.\nAcesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.893, de\n26 de fevereiro de 2021: política de segurança cibernética e requisitos\npara a contratação de serviços de processamento e armazenamento de dados\ne de computação em nuvem., 2021. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 5.274, de\n18 de dezembro de 2025: altera a Resolução CMN nº 4.893, de 26 de\nfevereiro de 2021., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL.\nResolução Conjunta nº 18, de 28 de novembro de 2025: dispõe\nsobre a política de qualidade das informações prestadas na esfera de\natuação do Banco Central do Brasil., 2025. Disponível em:\n&lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. PODER EXECUTIVO. Projeto de Lei nº 6.237, de 2025:\ninstitui o Sistema Nacional para Desenvolvimento, Regulação e Governança\nde Inteligência Artificial. Brasília, 2025. Disponível em:\n&lt;https://www.planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2025/pl/pl-6237.htm&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. SENADO FEDERAL. Projeto de Lei nº 2.338, de 2023: dispõe\nsobre o uso da inteligência artificial., 2023. Disponível em:\n&lt;https://www25.senado.leg.br/web/atividade/materias/-/materia/157233&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRAY, Tim. RFC 8259: The JavaScript Object Notation (JSON) Data\nInterchange Format. Internet Engineering Task Force, 2017.\nDisponível em: &lt;https://www.rfc-editor.org/rfc/rfc8259&gt;\n\n\nBRINGHURST, Robert. The Elements of Typographic Style.\n4. ed. Seattle: Hartley & Marks, 2012.\n\n\nBRITO, João B. G. et al. A Framework to Improve\nChurn Prediction Performance in Retail Banking. Financial\nInnovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and\nExplaining Customer Data Sharing in the Open Banking. In: :\nCommunications em Computer e Information Science.Cham: Springer, 2026.\n\n\nCÂMARA DOS DEPUTADOS. Comissão aprova regra sobre uso de dados\npor inteligência artificial (PL nº 6.706/2025). Agência Câmara\nde Notícias, 2026. Disponível em: &lt;https://www.camara.leg.br/noticias/1297801-comissao-aprova-regra-sobre-uso-de-dados-por-inteligencia-artificial&gt;.\nAcesso em: 29 nov. 2026\n\n\nCAMPBELL, Laine; MAJORS, Charity. Database Reliability\nEngineering: Designing and Operating Resilient Database\nSystems. Sebastopol: O’Reilly Media, 2017.\n\n\nCHEN, Tianqi; GUESTRIN, Carlos. XGBoost: A Scalable Tree\nBoosting System. In: ACM, 2016. Disponível em: &lt;https://arxiv.org/abs/1603.02754&gt;\n\n\nCOMPETITION AND MARKETS AUTHORITY. The Retail Banking Market\nInvestigation Order 2017. London, 2017. Disponível em: &lt;https://www.gov.uk/government/publications/retail-banking-market-investigation-order-2017&gt;.\nAcesso em: 29 nov. 2026\n\n\nCONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução\nConjunta nº 1, de 4 de maio de 2020: dispõe sobre a implementação do\nSistema Financeiro Aberto (Open Banking). Brasília, 2020.\nDisponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1&gt;.\nAcesso em: 29 nov. 2026\n\n\nCUNHA, Antônio Geraldo da. Dicionário Etimológico da Língua\nPortuguesa. 4. ed. Rio de Janeiro: Lexikon, 2010.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK:\nData Management Body of Knowledge. 2. ed. Basking Ridge:\nTechnics Publications, 2017.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK2\nRevised Edition: FAQs. [S.l.: S.n.].\n\n\nDAVIS, Jesse; GOADRICH, Mark. The Relationship Between\nPrecision-Recall and ROC Curves. In: 2006.\n\n\nDELL TECHNOLOGIES. PowerEdge\nMX740c: Spec Sheet. [S.l.: S.n.].\n\n\nDEMAREST ADVOGADOS. Inteligência artificial reacende debates na\nCâmara dos Deputados., 2026. Disponível em: &lt;https://www.demarest.com.br/inteligencia-artificial-reacende-debates-na-camara-dos-deputados/&gt;.\nAcesso em: 29 nov. 2026\n\n\nDORA. Capabilities: Database Change Management., 2026.\nDisponível em: &lt;https://dora.dev/capabilities/database-change-management/&gt;.\nAcesso em: 29 nov. 2026\n\n\nDUCKDB FOUNDATION. DuckDB\nDocumentation: Attach and In-Memory Databases. [S.l.:\nS.n.].\n\n\nECMA INTERNATIONAL. ECMA-404: The JSON Data Interchange\nSyntax., 2017. Disponível em: &lt;https://ecma-international.org/publications-and-standards/standards/ecma-404/&gt;\n\n\nEKEN, Beyza et al. A\nMultivocal Review of MLOps Practices, Challenges and Open\nIssues. ACM Computing Surveys, v. 58, n. 2, p. 39,\n2025.\n\n\nEROGLU, Hakan et al. Opening doors to open finance:\nevidence from the international experience. [S.l.]:\nBank for International Settlements, 2026. Disponível em: &lt;https://www.bis.org/publ/bppdf/bispap168.htm&gt;.\nAcesso em: 29 nov. 2026.\n\n\nFADER, Peter S.; HARDIE, Bruce G. S.; LEE, Ka Lok. RFM and\nCLV: Using Iso-Value Curves for Customer Base Analysis.\nJournal of Marketing Research, v. 42, n. 4, p. 415–430,\n2005.\n\n\nFAWCETT, Tom. An\nIntroduction to ROC Analysis. Pattern\nRecognition Letters, v. 27, n. 8, p. 861–874, 2006.\n\n\nFEURER, Matthias; SPRINGENBERG, Jost Tobias; HUTTER, Frank. Initializing\nBayesian Hyperparameter Optimization via Meta-Learning.\nIn: 2015.\n\n\nFUTURE OF PRIVACY FORUM. The AI Act Implementation Timeline:\nWhat Changes Under the AI Omnibus?, 2026. Disponível em: &lt;https://fpf.org/?p=250371&gt;.\nAcesso em: 29 nov. 2026\n\n\nGARRY, Chris. Apollo-11: Original Apollo 11 Guidance Computer\n(AGC) Source Code for the Command and Lunar Modules.\nRepositório GitHub, 2016. Disponível em: &lt;https://github.com/chrislgarry/Apollo-11&gt;.\nAcesso em: 1 dez. 2026\n\n\nGRUBER, Thomas R. A\nTranslation Approach to Portable Ontology Specifications.\nKnowledge Acquisition, v. 5, n. 2, p. 199–220, 1993.\n\n\nGUYON, Isabelle; ELISSEEFF, André. An Introduction to\nVariable and Feature Selection. Journal of Machine Learning\nResearch, v. 3, p. 1157–1182, 2003.\n\n\nHARPER, Douglas. Online Etymology Dictionary:\npipeline., 2026. Disponível em: &lt;https://www.etymonline.com/word/pipeline&gt;.\nAcesso em: 29 nov. 2026\n\n\nHASTIE, Trevor; TIBSHIRANI, Robert; FRIEDMAN, Jerome. The Elements of\nStatistical Learning: Data Mining, Inference, and\nPrediction. 2. ed. New York: Springer, 2009.\n\n\nHE, Haibo et al. ADASYN:\nAdaptive Synthetic Sampling Approach for Imbalanced Learning.\nIn: 2008.\n\n\nHELDT, Rodrigo; SILVEIRA, Cleo Schmitt; LUCE, Fernando Bins. Predicting Customer\nValue per Product: From RFM to RFM/P.\nJournal of Business Research, v. 127, p. 444–453, 2021.\n\n\nHENRY, Lionel; WICKHAM, Hadley. lifecycle:\nManage the Life Cycle of your Package Functions. [S.l.:\nS.n.].\n\n\nHERMANN, Jeremy; DEL BALSO, Mike. Meet\nMichelangelo: Uber’s Machine Learning\nPlatform. Uber Engineering Blog, 2017. Disponível em: &lt;https://www.uber.com/blog/michelangelo-machine-learning-platform/&gt;\n\n\nHJØRLAND, Birger. What is Knowledge Organization (KO)?\nKnowledge Organization, v. 35, n. 2-3, p. 86–101, 2008.\n\n\nIBM. IBM Plex: the package of IBM’s\ntypeface., 2017. Disponível em: &lt;https://github.com/IBM/plex&gt;.\nAcesso em: 1 dez. 2026\n\n\nIBM. IBM Design Language: Typeface.,\nb2026. Disponível em: &lt;https://www.ibm.com/design/language/typography/typeface/&gt;.\nAcesso em: 1 dez. 2026\n\n\nIBM. Carbon Design System: Typography\noverview., a2026. Disponível em: &lt;https://carbondesignsystem.com/elements/typography/overview/&gt;.\nAcesso em: 1 dez. 2026\n\n\nINSTITUTO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL. PL 2338/2023:\nonde está o projeto de lei de IA em outubro de 2026., 2026.\nDisponível em: &lt;https://institutobrasileiro.ia.br/artigos/pl-2338-2023-onde-esta-o-projeto-de-lei-de-ia/&gt;.\nAcesso em: 29 nov. 2026\n\n\nINTEL CORPORATION. Intel\nXeon Platinum 8260 Processor: Specifications. [S.l.:\nS.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI DPC++/C++ Compiler Developer Guide and Reference.\n[S.l.: S.n.].\n\n\nINTEL CORPORATION. Compiling\nand Running an OpenMP Application. [S.l.: S.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI Math Kernel Library Developer Reference. [S.l.:\nS.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI Threading Building Blocks Developer Guide.\n[S.l.: S.n.].\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n14977:1996: Information technology: Syntactic metalanguage:\nExtended BNF. GenevaISO, 1996. Disponível em: &lt;https://www.iso.org/standard/26153.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO\n25964-1:2011: Information and Documentation: Thesauri and\nInteroperability with Other Vocabularies: Part 1: Thesauri for\nInformation Retrieval., 2011. Disponível em: &lt;https://www.iso.org/standard/53657.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n11179-5:2015: Information technology: Metadata registries (MDR):\nPart 5: Naming principles. GenevaISO, 2015. Disponível em:\n&lt;https://www.iso.org/standard/60341.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 1087:2019:\nTerminology Work and Terminology Science: Vocabulary., 2019.\nDisponível em: &lt;https://www.iso.org/standard/62330.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n21838-2:2021: Information Technology: Top-Level Ontologies (TLO): Part\n2: Basic Formal Ontology (BFO)., 2021. Disponível em: &lt;https://www.iso.org/standard/74572.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n22989:2022: Information Technology: Artificial Intelligence: Artificial\nIntelligence Concepts and Terminology., a2022. Disponível em:\n&lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n23053:2022: Framework for Artificial Intelligence Systems Using Machine\nLearning., b2022. Disponível em: &lt;https://www.iso.org/standard/74438.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 704:2022:\nTerminology Work: Principles and Methods., c2022. Disponível\nem: &lt;https://www.iso.org/standard/79077.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL\nELECTROTECHNICAL COMMISSION. ISO/IEC Guide 2:2004:\nStandardization and Related Activities: General Vocabulary.,\n2004. Disponível em: &lt;https://www.iso.org/standard/39976.html&gt;\n\n\nISO 20022 REGISTRATION AUTHORITY. ISO 20022: Universal Financial Industry\nMessage Scheme. [S.l.: S.n.].\n\n\nISO/IEC JTC 1. ISO/IEC JTC 1: Information Technology.,\n2026. Disponível em: &lt;https://jtc1info.org/&gt;. Acesso em:\n29 nov. 2026\n\n\nJONES, Donald R.; SCHONLAU, Matthias; WELCH, William J. Efficient Global\nOptimization of Expensive Black-Box Functions. Journal of\nGlobal Optimization, v. 13, n. 4, p. 455–492, 1998.\n\n\nJSON SCHEMA ORGANIZATION. JSON Schema Blog: publicação de 13 de\njaneiro de 2025 sobre a estabilidade da especificação., 2025.\nDisponível em: &lt;https://json-schema.org/blog/posts/stable-json-schema&gt;.\nAcesso em: 29 nov. 2026\n\n\nKAUFMAN, Shachar et al. Leakage in Data Mining:\nFormulation, Detection, and Avoidance. ACM Transactions on\nKnowledge Discovery from Data, v. 6, n. 4, p. 1–21, 2012.\n\n\nKLEEN, Andi et al. numactl: NUMA Policy\nControl. [S.l.: S.n.].\n\n\nKOHAVI, Ron. A Study of Cross-Validation and Bootstrap for Accuracy\nEstimation and Model Selection. In: 1995.\n\n\nKREUZBERGER, Dominik; KÜHL, Niklas; HIRSCHL, Sebastian. Machine Learning\nOperations (MLOps): Overview, Definition, and\nArchitecture. IEEE Access, v. 11, p. 31866–31879,\n2023.\n\n\nKUHN, Max; JOHNSON, Kjell. Feature Engineering and Selection:\nA Practical Approach for Predictive Models.\n[S.l.]: Chapman; Hall/CRC, 2019.\n\n\nLANDAU, William Michael. The targets R\nPackage: a Dynamic Make-like Function-Oriented Pipeline\nToolkit for Reproducibility and High-Performance Computing.\nJournal of Open Source Software, v. 6, n. 57, p. 2959,\n2021.\n\n\nLEIJEN, Daan; ZORN, Benjamin; MOURA, Leonardo de. Mimalloc: Free\nList Sharding in Action. [S.l.]: Microsoft Research,\n2019. Disponível em: &lt;https://www.microsoft.com/en-us/research/publication/mimalloc-free-list-sharding-in-action/&gt;.\n\n\nLIANG, Weixin et al. Systematic Analysis of\n32,111 AI Model Cards Characterizes Documentation Practice\nin AI. Nature Machine Intelligence, v.\n6, n. 7, p. 744–753, 2024.\n\n\nLINUX KERNEL ORGANIZATION. tuna: Thread\nand IRQ Affinity Tuning. [S.l.: S.n.].\n\n\nMANI, Inderjeet; ZHANG, Jianping. kNN Approach to\nUnbalanced Data Distributions: A Case Study Involving Information\nExtraction. In: 2003.\n\n\nMARS, Jason et al. The Jaseci Programming Paradigm and\nRuntime Stack: Building Scale-out Production Applications Easy and\nFast. arXiv:2305.09864, 2023. Disponível em: &lt;https://arxiv.org/abs/2305.09864&gt;\n\n\nMICROSOFT. mimalloc: Compact General\nPurpose Allocator. [S.l.: S.n.].\n\n\nMILES, Alistair; BECHHOFER, Sean. SKOS Simple Knowledge\nOrganization System Reference. World Wide Web Consortium, 2009.\nDisponível em: &lt;https://www.w3.org/TR/skos-reference/&gt;\n\n\nMITCHELL, Margaret et al. Model Cards for Model\nReporting. In: ACM, 2019.\n\n\nMONTAIGNE, Michel de. Les Essais. Paris: Presses\nuniversitaires de France, 1965.\n\n\nMUNAPPY, Aiswarya Raj et al. From Ad-Hoc Data\nAnalytics to DataOps. In: ACM, 2020.\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. HECC\nKnowledge Base: Glossary. High-End Computing Capability (HECC),\nNASA Ames Research Center, b2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb/glossary/&gt;.\nAcesso em: 30 nov. 2026\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. Cascade Lake Processor\nNumbering. HECC Knowledge Base, a2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb_upload/image/cascade_lake_processor_numbering.jpg&gt;.\nAcesso em: 1 dez. 2026\n\n\nONNX PROJECT. ONNX: Open Neural Network\nExchange: Intermediate Representation. [S.l.:\nS.n.].\n\n\nOPEN BANKING LIMITED. Open\nBanking Standard: Security Profiles. [S.l.: S.n.].\n\n\nOPEN FINANCE BRASIL. Open\nFinance Brasil Financial-grade API Security Profile: versão\n2.1.0. [S.l.: S.n.].\n\n\nOPENLINEAGE PROJECT. OpenLineage:\nObject Model. [S.l.: S.n.].\n\n\nOPENMP ARCHITECTURE REVIEW BOARD. OpenMP Application Programming\nInterface. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nLinux: Reviewing TuneD Profiles. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase Administrator’s Guide, 19c. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase In-Memory Guide, 19c: Optimizing Aggregation.\n[S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase JSON Developer’s Guide, 19c. [S.l.:\nS.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase SQL Language Reference, 19c. [S.l.:\nS.n.].\n\n\nPRECHELT, Lutz. Early\nStopping: But When? In: Neural Networks: Tricks of\nthe Trade. Lecture Notes em Computer Science. [S.l.]:\nSpringer, 1998. v. 1524 p. 55–69.\n\n\nPRESTON-WERNER, Tom. Semantic Versioning\n2.0.0. [S.l.: S.n.].\n\n\nPRUDENTIAL REGULATION AUTHORITY. SS1/23: Model Risk Management\nPrinciples for Banks. Bank of England, 2023. Disponível em:\n&lt;https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss&gt;.\nAcesso em: 29 nov. 2026\n\n\nRAASVELDT, Mark; MÜHLEISEN, Hannes. DuckDB: an\nEmbeddable Analytical Database. In: 2019.\n\n\nRED HAT. tuned: Tuning Profile\nDelivery Mechanism. [S.l.: S.n.].\n\n\nRITCHIE, Dennis M. The\nDevelopment of the C Language. ACM SIGPLAN\nNotices, v. 28, n. 3, p. 201–208, 1993.\n\n\nROGOZHNIKOV, Alex. Gradient Boosting Interactive\nPlayground., 2016. Disponível em: &lt;https://arogozhnikov.github.io/2016/07/05/gradient_boosting_playground.html&gt;.\nAcesso em: 2 dez. 2026\n\n\nSAITO, Takaya; REHMSMEIER, Marc. The Precision-Recall\nPlot Is More Informative than the ROC Plot When Evaluating\nBinary Classifiers on Imbalanced Datasets. PLOS\nONE, v. 10, n. 3, p. e0118432, 2015.\n\n\nSHAHRIARI, Bobak et al. Taking the Human Out\nof the Loop: A Review of Bayesian Optimization.\nProceedings of the IEEE, v. 104, n. 1, p. 148–175,\n2016.\n\n\nSNOEK, Jasper; LAROCHELLE, Hugo; ADAMS, Ryan P. Practical\nBayesian Optimization of Machine Learning Algorithms.\nIn: 2012.\n\n\nSUTER, Frédéric et al. A Terminology for\nScientific Workflow Systems. Future Generation Computer\nSystems, v. 174, p. 107974, 2025.\n\n\nTHE LINUX KERNEL DOCUMENTATION. Documentation\nfor /proc/sys/vm/, versão 5.14. [S.l.: S.n.].\n\n\nTORVALDS, Linus. Re: [RFC] Convert builin-mailinfo.c to use The\nBetter String Library. Lista de discussão git@vger.kernel.org,\n2007. Disponível em: &lt;https://public-inbox.org/git/alpine.LFD.0.999.0709061839510.5626@evo.linux-foundation.org/&gt;.\nAcesso em: 1 dez. 2026\n\n\nUNIÃO EUROPEIA. Diretiva (UE) 2015/2366 do Parlamento Europeu e\ndo Conselho, de 25 de novembro de 2015, relativa aos serviços de\npagamento no mercado interno (PSD2)., 2015. Disponível em:\n&lt;https://eur-lex.europa.eu/eli/dir/2015/2366/oj&gt;.\nAcesso em: 29 nov. 2026\n\n\nUNIÃO EUROPEIA. Regulamento (UE) 2024/1689 do Parlamento Europeu\ne do Conselho, de 13 de junho de 2024, que cria regras harmonizadas em\nmatéria de inteligência artificial., 2024. Disponível em:\n&lt;https://eur-lex.europa.eu/eli/reg/2024/1689/oj&gt;.\nAcesso em: 29 nov. 2026\n\n\nUXL FOUNDATION. oneAPI:\nOpen Source Projects. [S.l.: S.n.].\n\n\nWRIGHT, Austin et al. JSON Schema: A Media\nType for Describing JSON Documents., 2022. Disponível em:\n&lt;https://json-schema.org/draft/2020-12/json-schema-core&gt;.\nAcesso em: 20 out. 2026",
+    "text": "AGÊNCIA NACIONAL DE PROTEÇÃO DE DADOS. Agenda Regulatória para o\nbiênio 2025-2026: Resolução CD/ANPD nº 23, de 9 de dezembro de 2024,\nalterada pela Resolução CD/ANPD nº 31, de 22 de dezembro de\n2025. Brasília, 2025. Disponível em: &lt;https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1&gt;.\nAcesso em: 29 nov. 2026\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Hamilton:\nFunctions, nodes & dataflow. [S.l.: S.n.].\n\n\nAPACHE SOFTWARE FOUNDATION. Apache Arrow:\nColumnar Format. [S.l.: S.n.].\n\n\nARP, Robert; SMITH, Barry; SPEAR, Andrew D. Building Ontologies\nwith Basic Formal Ontology. Cambridge: MIT Press, 2015.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR\n10520: informação e documentação: citações em documentos:\napresentação. Rio de JaneiroABNT, 2023.\n\n\nASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023:\ninformação e documentação: referências: elaboração. Rio de\nJaneiroABNT, 2025.\n\n\nBANCO CENTRAL DO BRASIL. Instrução Normativa BCB nº 615, de 6 de\nmaio de 2025: divulga a versão 7.0 do Manual de APIs do Open\nFinance. Brasília, 2025. Disponível em: &lt;https://www.bcb.gov.br/content/estabilidadefinanceira/especialnor/IN615.pdf&gt;.\nAcesso em: 29 nov. 2026\n\n\nBASEL COMMITTEE ON BANKING SUPERVISION. Principles for Effective\nRisk Data Aggregation and Risk Reporting. [S.l.]: Bank\nfor International Settlements, 2013. Disponível em: &lt;https://www.bis.org/publ/bcbs239.htm&gt;.\n\n\nBEIER, Sofie. Reading Letters: Designing for\nLegibility. Amsterdam: BIS Publishers, 2012.\n\n\nBEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. YAML Ain’t Markup\nLanguage (YAML) Version 1.2.2., 2021. Disponível em: &lt;https://yaml.org/spec/1.2.2/&gt;\n\n\nBIGELOW, Charles. Typeface features\nand legibility research. Vision Research, v. 165,\np. 162–172, 2019.\n\n\nBOARD OF GOVERNORS OF THE FEDERAL RESERVE SYSTEM. SR 26-2:\nRevised Guidance on Model Risk Management., 2026. Disponível\nem: &lt;https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm&gt;.\nAcesso em: 29 nov. 2026\n\n\nBOX, George E. P. Science and\nStatistics. Journal of the American Statistical\nAssociation, v. 71, n. 356, p. 791–799, 1976.\n\n\nBRASIL. Lei nº 13.709, de 14 de agosto de 2018: Lei Geral de\nProteção de Dados Pessoais., 2018. Disponível em: &lt;https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm&gt;.\nAcesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.557, de\n23 de fevereiro de 2017., 2017. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=4557&tipo=Resolu%C3%A7%C3%A3o&gt;.\nAcesso em: 20 out. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 4.893, de\n26 de fevereiro de 2021: política de segurança cibernética e requisitos\npara a contratação de serviços de processamento e armazenamento de dados\ne de computação em nuvem., 2021. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL. Resolução CMN nº 5.274, de\n18 de dezembro de 2025: altera a Resolução CMN nº 4.893, de 26 de\nfevereiro de 2021., 2025. Disponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=5274&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. CONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL.\nResolução Conjunta nº 18, de 28 de novembro de 2025: dispõe\nsobre a política de qualidade das informações prestadas na esfera de\natuação do Banco Central do Brasil., 2025. Disponível em:\n&lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=18&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. PODER EXECUTIVO. Projeto de Lei nº 6.237, de 2025:\ninstitui o Sistema Nacional para Desenvolvimento, Regulação e Governança\nde Inteligência Artificial. Brasília, 2025. Disponível em:\n&lt;https://www.planalto.gov.br/ccivil_03/projetos/ato_2023_2026/2025/pl/pl-6237.htm&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRASIL. SENADO FEDERAL. Projeto de Lei nº 2.338, de 2023: dispõe\nsobre o uso da inteligência artificial., 2023. Disponível em:\n&lt;https://www25.senado.leg.br/web/atividade/materias/-/materia/157233&gt;.\nAcesso em: 29 nov. 2026\n\n\nBRAY, Tim. RFC 8259: The JavaScript Object Notation (JSON) Data\nInterchange Format. Internet Engineering Task Force, 2017.\nDisponível em: &lt;https://www.rfc-editor.org/rfc/rfc8259&gt;\n\n\nBRINGHURST, Robert. The Elements of Typographic Style.\n4. ed. Seattle: Hartley & Marks, 2012.\n\n\nBRITO, João B. G. et al. A Framework to Improve\nChurn Prediction Performance in Retail Banking. Financial\nInnovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and\nExplaining Customer Data Sharing in the Open Banking. In: :\nCommunications em Computer e Information Science.Cham: Springer, 2026.\n\n\nCÂMARA DOS DEPUTADOS. Comissão aprova regra sobre uso de dados\npor inteligência artificial (PL nº 6.706/2025). Agência Câmara\nde Notícias, 2026. Disponível em: &lt;https://www.camara.leg.br/noticias/1297801-comissao-aprova-regra-sobre-uso-de-dados-por-inteligencia-artificial&gt;.\nAcesso em: 29 nov. 2026\n\n\nCAMPBELL, Laine; MAJORS, Charity. Database Reliability\nEngineering: Designing and Operating Resilient Database\nSystems. Sebastopol: O’Reilly Media, 2017.\n\n\nCHEN, Tianqi; GUESTRIN, Carlos. XGBoost: A Scalable Tree\nBoosting System. In: ACM, 2016. Disponível em: &lt;https://arxiv.org/abs/1603.02754&gt;\n\n\nCOMPETITION AND MARKETS AUTHORITY. The Retail Banking Market\nInvestigation Order 2017. London, 2017. Disponível em: &lt;https://www.gov.uk/government/publications/retail-banking-market-investigation-order-2017&gt;.\nAcesso em: 29 nov. 2026\n\n\nCONSELHO MONETÁRIO NACIONAL; BANCO CENTRAL DO BRASIL. Resolução\nConjunta nº 1, de 4 de maio de 2020: dispõe sobre a implementação do\nSistema Financeiro Aberto (Open Banking). Brasília, 2020.\nDisponível em: &lt;https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20Conjunta&numero=1&gt;.\nAcesso em: 29 nov. 2026\n\n\nCUNHA, Antônio Geraldo da. Dicionário Etimológico da Língua\nPortuguesa. 4. ed. Rio de Janeiro: Lexikon, 2010.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK:\nData Management Body of Knowledge. 2. ed. Basking Ridge:\nTechnics Publications, 2017.\n\n\nDAMA INTERNATIONAL. DAMA-DMBOK2\nRevised Edition: FAQs. [S.l.: S.n.].\n\n\nDAVIS, Jesse; GOADRICH, Mark. The Relationship Between\nPrecision-Recall and ROC Curves. In: 2006.\n\n\nDELL TECHNOLOGIES. PowerEdge\nMX740c: Spec Sheet. [S.l.: S.n.].\n\n\nDEMAREST ADVOGADOS. Inteligência artificial reacende debates na\nCâmara dos Deputados., 2026. Disponível em: &lt;https://www.demarest.com.br/inteligencia-artificial-reacende-debates-na-camara-dos-deputados/&gt;.\nAcesso em: 29 nov. 2026\n\n\nDORA. Capabilities: Database Change Management., 2026.\nDisponível em: &lt;https://dora.dev/capabilities/database-change-management/&gt;.\nAcesso em: 29 nov. 2026\n\n\nDUCKDB FOUNDATION. DuckDB\nDocumentation: Attach and In-Memory Databases. [S.l.:\nS.n.].\n\n\nECMA INTERNATIONAL. ECMA-404: The JSON Data Interchange\nSyntax., 2017. Disponível em: &lt;https://ecma-international.org/publications-and-standards/standards/ecma-404/&gt;\n\n\nEKEN, Beyza et al. A\nMultivocal Review of MLOps Practices, Challenges and Open\nIssues. ACM Computing Surveys, v. 58, n. 2, p. 39,\n2025.\n\n\nEROGLU, Hakan et al. Opening doors to open finance:\nevidence from the international experience. [S.l.]:\nBank for International Settlements, 2026. Disponível em: &lt;https://www.bis.org/publ/bppdf/bispap168.htm&gt;.\nAcesso em: 29 nov. 2026.\n\n\nFADER, Peter S.; HARDIE, Bruce G. S.; LEE, Ka Lok. RFM and\nCLV: Using Iso-Value Curves for Customer Base Analysis.\nJournal of Marketing Research, v. 42, n. 4, p. 415–430,\n2005.\n\n\nFAWCETT, Tom. An\nIntroduction to ROC Analysis. Pattern\nRecognition Letters, v. 27, n. 8, p. 861–874, 2006.\n\n\nFEURER, Matthias; SPRINGENBERG, Jost Tobias; HUTTER, Frank. Initializing\nBayesian Hyperparameter Optimization via Meta-Learning.\nIn: 2015.\n\n\nFUTURE OF PRIVACY FORUM. The AI Act Implementation Timeline:\nWhat Changes Under the AI Omnibus?, 2026. Disponível em: &lt;https://fpf.org/?p=250371&gt;.\nAcesso em: 29 nov. 2026\n\n\nGARRY, Chris. Apollo-11: Original Apollo 11 Guidance Computer\n(AGC) Source Code for the Command and Lunar Modules.\nRepositório GitHub, 2016. Disponível em: &lt;https://github.com/chrislgarry/Apollo-11&gt;.\nAcesso em: 1 dez. 2026\n\n\nGRUBER, Thomas R. A\nTranslation Approach to Portable Ontology Specifications.\nKnowledge Acquisition, v. 5, n. 2, p. 199–220, 1993.\n\n\nGUYON, Isabelle; ELISSEEFF, André. An Introduction to\nVariable and Feature Selection. Journal of Machine Learning\nResearch, v. 3, p. 1157–1182, 2003.\n\n\nHARPER, Douglas. Online Etymology Dictionary:\npipeline., 2026. Disponível em: &lt;https://www.etymonline.com/word/pipeline&gt;.\nAcesso em: 29 nov. 2026\n\n\nHASTIE, Trevor; TIBSHIRANI, Robert; FRIEDMAN, Jerome. The Elements of\nStatistical Learning: Data Mining, Inference, and\nPrediction. 2. ed. New York: Springer, 2009.\n\n\nHE, Haibo et al. ADASYN:\nAdaptive Synthetic Sampling Approach for Imbalanced Learning.\nIn: 2008.\n\n\nHELDT, Rodrigo; SILVEIRA, Cleo Schmitt; LUCE, Fernando Bins. Predicting Customer\nValue per Product: From RFM to RFM/P.\nJournal of Business Research, v. 127, p. 444–453, 2021.\n\n\nHENRY, Lionel; WICKHAM, Hadley. lifecycle:\nManage the Life Cycle of your Package Functions. [S.l.:\nS.n.].\n\n\nHERMANN, Jeremy; DEL BALSO, Mike. Meet\nMichelangelo: Uber’s Machine Learning\nPlatform. Uber Engineering Blog, 2017. Disponível em: &lt;https://www.uber.com/blog/michelangelo-machine-learning-platform/&gt;\n\n\nHJØRLAND, Birger. What is Knowledge Organization (KO)?\nKnowledge Organization, v. 35, n. 2-3, p. 86–101, 2008.\n\n\nIANNONE, Richard. pointblank: Data Validation\nand Organization of Metadata for Local and Remote Tables.\n[S.l.: S.n.].\n\n\nIBM. IBM Plex: the package of IBM’s\ntypeface., 2017. Disponível em: &lt;https://github.com/IBM/plex&gt;.\nAcesso em: 1 dez. 2026\n\n\nIBM. IBM Design Language: Typeface.,\nb2026. Disponível em: &lt;https://www.ibm.com/design/language/typography/typeface/&gt;.\nAcesso em: 1 dez. 2026\n\n\nIBM. Carbon Design System: Typography\noverview., a2026. Disponível em: &lt;https://carbondesignsystem.com/elements/typography/overview/&gt;.\nAcesso em: 1 dez. 2026\n\n\nINSTITUTO BRASILEIRO DE INTELIGÊNCIA ARTIFICIAL. PL 2338/2023:\nonde está o projeto de lei de IA em outubro de 2026., 2026.\nDisponível em: &lt;https://institutobrasileiro.ia.br/artigos/pl-2338-2023-onde-esta-o-projeto-de-lei-de-ia/&gt;.\nAcesso em: 29 nov. 2026\n\n\nINTEL CORPORATION. Intel\nXeon Platinum 8260 Processor: Specifications. [S.l.:\nS.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI DPC++/C++ Compiler Developer Guide and Reference.\n[S.l.: S.n.].\n\n\nINTEL CORPORATION. Compiling\nand Running an OpenMP Application. [S.l.: S.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI Math Kernel Library Developer Reference. [S.l.:\nS.n.].\n\n\nINTEL CORPORATION. Intel\noneAPI Threading Building Blocks Developer Guide.\n[S.l.: S.n.].\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n14977:1996: Information technology: Syntactic metalanguage:\nExtended BNF. GenevaISO, 1996. Disponível em: &lt;https://www.iso.org/standard/26153.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO\n25964-1:2011: Information and Documentation: Thesauri and\nInteroperability with Other Vocabularies: Part 1: Thesauri for\nInformation Retrieval., 2011. Disponível em: &lt;https://www.iso.org/standard/53657.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n11179-5:2015: Information technology: Metadata registries (MDR):\nPart 5: Naming principles. GenevaISO, 2015. Disponível em:\n&lt;https://www.iso.org/standard/60341.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 1087:2019:\nTerminology Work and Terminology Science: Vocabulary., 2019.\nDisponível em: &lt;https://www.iso.org/standard/62330.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n21838-2:2021: Information Technology: Top-Level Ontologies (TLO): Part\n2: Basic Formal Ontology (BFO)., 2021. Disponível em: &lt;https://www.iso.org/standard/74572.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n22989:2022: Information Technology: Artificial Intelligence: Artificial\nIntelligence Concepts and Terminology., a2022. Disponível em:\n&lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC\n23053:2022: Framework for Artificial Intelligence Systems Using Machine\nLearning., b2022. Disponível em: &lt;https://www.iso.org/standard/74438.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO 704:2022:\nTerminology Work: Principles and Methods., c2022. Disponível\nem: &lt;https://www.iso.org/standard/79077.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION; INTERNATIONAL\nELECTROTECHNICAL COMMISSION. ISO/IEC Guide 2:2004:\nStandardization and Related Activities: General Vocabulary.,\n2004. Disponível em: &lt;https://www.iso.org/standard/39976.html&gt;\n\n\nISO 20022 REGISTRATION AUTHORITY. ISO 20022: Universal Financial Industry\nMessage Scheme. [S.l.: S.n.].\n\n\nISO/IEC JTC 1. ISO/IEC JTC 1: Information Technology.,\n2026. Disponível em: &lt;https://jtc1info.org/&gt;. Acesso em:\n29 nov. 2026\n\n\nJONES, Donald R.; SCHONLAU, Matthias; WELCH, William J. Efficient Global\nOptimization of Expensive Black-Box Functions. Journal of\nGlobal Optimization, v. 13, n. 4, p. 455–492, 1998.\n\n\nJSON SCHEMA ORGANIZATION. JSON Schema Blog: publicação de 13 de\njaneiro de 2025 sobre a estabilidade da especificação., 2025.\nDisponível em: &lt;https://json-schema.org/blog/posts/stable-json-schema&gt;.\nAcesso em: 29 nov. 2026\n\n\nKAUFMAN, Shachar et al. Leakage in Data Mining:\nFormulation, Detection, and Avoidance. ACM Transactions on\nKnowledge Discovery from Data, v. 6, n. 4, p. 1–21, 2012.\n\n\nKLEEN, Andi et al. numactl: NUMA Policy\nControl. [S.l.: S.n.].\n\n\nKOHAVI, Ron. A Study of Cross-Validation and Bootstrap for Accuracy\nEstimation and Model Selection. In: 1995.\n\n\nKREUZBERGER, Dominik; KÜHL, Niklas; HIRSCHL, Sebastian. Machine Learning\nOperations (MLOps): Overview, Definition, and\nArchitecture. IEEE Access, v. 11, p. 31866–31879,\n2023.\n\n\nKUHN, Max; JOHNSON, Kjell. Feature Engineering and Selection:\nA Practical Approach for Predictive Models.\n[S.l.]: Chapman; Hall/CRC, 2019.\n\n\nLANDAU, William Michael. The targets R\nPackage: a Dynamic Make-like Function-Oriented Pipeline\nToolkit for Reproducibility and High-Performance Computing.\nJournal of Open Source Software, v. 6, n. 57, p. 2959,\n2021.\n\n\nLEIJEN, Daan; ZORN, Benjamin; MOURA, Leonardo de. Mimalloc: Free\nList Sharding in Action. [S.l.]: Microsoft Research,\n2019. Disponível em: &lt;https://www.microsoft.com/en-us/research/publication/mimalloc-free-list-sharding-in-action/&gt;.\n\n\nLIANG, Weixin et al. Systematic Analysis of\n32,111 AI Model Cards Characterizes Documentation Practice\nin AI. Nature Machine Intelligence, v.\n6, n. 7, p. 744–753, 2024.\n\n\nLINUX KERNEL ORGANIZATION. tuna: Thread\nand IRQ Affinity Tuning. [S.l.: S.n.].\n\n\nMANI, Inderjeet; ZHANG, Jianping. kNN Approach to\nUnbalanced Data Distributions: A Case Study Involving Information\nExtraction. In: 2003.\n\n\nMARS, Jason et al. The Jaseci Programming Paradigm and\nRuntime Stack: Building Scale-out Production Applications Easy and\nFast. arXiv:2305.09864, 2023. Disponível em: &lt;https://arxiv.org/abs/2305.09864&gt;\n\n\nMICROSOFT. mimalloc: Compact General\nPurpose Allocator. [S.l.: S.n.].\n\n\nMILES, Alistair; BECHHOFER, Sean. SKOS Simple Knowledge\nOrganization System Reference. World Wide Web Consortium, 2009.\nDisponível em: &lt;https://www.w3.org/TR/skos-reference/&gt;\n\n\nMITCHELL, Margaret et al. Model Cards for Model\nReporting. In: New York: ACM, 2019.\n\n\nMONTAIGNE, Michel de. Les Essais. Paris: Presses\nuniversitaires de France, 1965.\n\n\nMUNAPPY, Aiswarya Raj et al. From Ad-Hoc Data\nAnalytics to DataOps. In: ACM, 2020.\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. HECC\nKnowledge Base: Glossary. High-End Computing Capability (HECC),\nNASA Ames Research Center, b2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb/glossary/&gt;.\nAcesso em: 30 nov. 2026\n\n\nNASA ADVANCED SUPERCOMPUTING DIVISION. Cascade Lake Processor\nNumbering. HECC Knowledge Base, a2026. Disponível em: &lt;https://www.nas.nasa.gov/hecc/support/kb_upload/image/cascade_lake_processor_numbering.jpg&gt;.\nAcesso em: 1 dez. 2026\n\n\nONNX PROJECT. ONNX: Open Neural Network\nExchange: Intermediate Representation. [S.l.:\nS.n.].\n\n\nOPEN BANKING LIMITED. Open\nBanking Standard: Security Profiles. [S.l.: S.n.].\n\n\nOPEN FINANCE BRASIL. Open\nFinance Brasil Financial-grade API Security Profile: versão\n2.1.0. [S.l.: S.n.].\n\n\nOPENLINEAGE PROJECT. OpenLineage:\nObject Model. [S.l.: S.n.].\n\n\nOPENMP ARCHITECTURE REVIEW BOARD. OpenMP Application Programming\nInterface. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nLinux: Reviewing TuneD Profiles. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase Administrator’s Guide, 19c. [S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase In-Memory Guide, 19c: Optimizing Aggregation.\n[S.l.: S.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase JSON Developer’s Guide, 19c. [S.l.:\nS.n.].\n\n\nORACLE CORPORATION. Oracle\nDatabase SQL Language Reference, 19c. [S.l.:\nS.n.].\n\n\nPRECHELT, Lutz. Early\nStopping: But When? In: Neural Networks: Tricks of\nthe Trade. Lecture Notes em Computer Science. [S.l.]:\nSpringer, 1998. v. 1524 p. 55–69.\n\n\nPRESTON-WERNER, Tom. Semantic Versioning\n2.0.0. [S.l.: S.n.].\n\n\nPRUDENTIAL REGULATION AUTHORITY. SS1/23: Model Risk Management\nPrinciples for Banks. Bank of England, 2023. Disponível em:\n&lt;https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss&gt;.\nAcesso em: 29 nov. 2026\n\n\nRAASVELDT, Mark; MÜHLEISEN, Hannes. DuckDB: an\nEmbeddable Analytical Database. In: 2019.\n\n\nRED HAT. tuned: Tuning Profile\nDelivery Mechanism. [S.l.: S.n.].\n\n\nRITCHIE, Dennis M. The\nDevelopment of the C Language. ACM SIGPLAN\nNotices, v. 28, n. 3, p. 201–208, 1993.\n\n\nROGOZHNIKOV, Alex. Gradient Boosting Interactive\nPlayground., 2016. Disponível em: &lt;https://arogozhnikov.github.io/2016/07/05/gradient_boosting_playground.html&gt;.\nAcesso em: 2 dez. 2026\n\n\nSAITO, Takaya; REHMSMEIER, Marc. The Precision-Recall\nPlot Is More Informative than the ROC Plot When Evaluating\nBinary Classifiers on Imbalanced Datasets. PLOS\nONE, v. 10, n. 3, p. e0118432, 2015.\n\n\nSHAHRIARI, Bobak et al. Taking the Human Out\nof the Loop: A Review of Bayesian Optimization.\nProceedings of the IEEE, v. 104, n. 1, p. 148–175,\n2016.\n\n\nSILGE, Julia. vetiver:\nVersion, Share, Deploy, and Monitor Models. [S.l.:\nS.n.].\n\n\nSILGE, Julia. pins: Pin,\nDiscover, and Share Resources. [S.l.: S.n.].\n\n\nSNOEK, Jasper; LAROCHELLE, Hugo; ADAMS, Ryan P. Practical\nBayesian Optimization of Machine Learning Algorithms.\nIn: 2012.\n\n\nSUTER, Frédéric et al. A Terminology for\nScientific Workflow Systems. Future Generation Computer\nSystems, v. 174, p. 107974, 2025.\n\n\nTHE LINUX KERNEL DOCUMENTATION. Documentation\nfor /proc/sys/vm/, versão 5.14. [S.l.: S.n.].\n\n\nTORVALDS, Linus. Re: [RFC] Convert builin-mailinfo.c to use The\nBetter String Library. Lista de discussão git@vger.kernel.org,\n2007. Disponível em: &lt;https://public-inbox.org/git/alpine.LFD.0.999.0709061839510.5626@evo.linux-foundation.org/&gt;.\nAcesso em: 1 dez. 2026\n\n\nUNIÃO EUROPEIA. Diretiva (UE) 2015/2366 do Parlamento Europeu e\ndo Conselho, de 25 de novembro de 2015, relativa aos serviços de\npagamento no mercado interno (PSD2)., 2015. Disponível em:\n&lt;https://eur-lex.europa.eu/eli/dir/2015/2366/oj&gt;.\nAcesso em: 29 nov. 2026\n\n\nUNIÃO EUROPEIA. Regulamento (UE) 2024/1689 do Parlamento Europeu\ne do Conselho, de 13 de junho de 2024, que cria regras harmonizadas em\nmatéria de inteligência artificial., 2024. Disponível em:\n&lt;https://eur-lex.europa.eu/eli/reg/2024/1689/oj&gt;.\nAcesso em: 29 nov. 2026\n\n\nUXL FOUNDATION. oneAPI:\nOpen Source Projects. [S.l.: S.n.].\n\n\nWRIGHT, Austin et al. JSON Schema: A Media\nType for Describing JSON Documents., 2022. Disponível em:\n&lt;https://json-schema.org/draft/2020-12/json-schema-core&gt;.\nAcesso em: 20 out. 2026",
     "crumbs": [
       "Apêndices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Bibliografia</span>"
@@ -15140,7 +15800,7 @@ window.__pfSearchData = [
     "href": "apendices/glossario.html#gl-model-card",
     "title": "Apêndice B — Glossário",
     "section": "model card",
-    "text": "model card\nDocumento padronizado que relata o uso pretendido, os dados de avaliação, as métricas e as limitações de um modelo (Mitchell et al., 2019).\n Voltar à leitura",
+    "text": "model card\nDocumento padronizado que relata o uso pretendido, os dados de avaliação, as métricas e as limitações de um modelo (Mitchell et al., 2019). No projeto, é o artefato VETIVER_MODEL_CARD (Seção 7.6).\n Voltar à leitura",
     "crumbs": [
       "Apêndices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Glossário</span>"

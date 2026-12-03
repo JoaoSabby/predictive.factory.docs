@@ -43,6 +43,8 @@ FUNCOES = "ufrgs/gpc.predictive.factory/Funcoes"
 DDL = "ufrgs/gpc.predictive.factory/Sources/oracle_predictive_factory_create_tables_ML.sql"
 ESTUDO = "dados/features-estudo.csv"
 SAIDA = "implementacao/_features-catalogo.qmd"
+DDL_DUCKDB = "ufrgs/gpc.predictive.factory/Sources/duckdb_predictive_factory_create_tables_ML.sql"
+REGRAS = "ufrgs/gpc.predictive.factory/Sources/feature_store_rules.yaml"
 
 # Rotulos das aggregation windows pelas datas usadas
 JANELAS = {
@@ -129,6 +131,63 @@ def ler_lineage(caminho):
     return titulo, features, datas
 
 
+def gerar_regras(lineagePorFeature, descricaoPorFeature):
+    """Gera o arquivo de regras da feature store para os relatorios do pointblank.
+
+    Le o DDL DuckDB de ML_FEATURE_STORE (tipo, NOT NULL e CHECK de cada coluna) e
+    associa cada coluna a sua lineage e descricao, a partir dos cabecalhos roxygen.
+    """
+    import yaml
+    texto = open(DDL_DUCKDB, encoding="utf-8").read()
+    texto = texto.split("CREATE TABLE IF NOT EXISTS dk.ML_FEATURE_STORE (", 1)[1].split("\n);", 1)[0]
+    colunas = re.findall(r'^\s+"?([A-Za-z]\w*)"?\s+(INTEGER|DECIMAL\(\d+,\d+\)|VARCHAR|DATE)\s*(NOT NULL)?', texto, flags=re.M)
+    checks = {}
+    for corpo in re.findall(r"CHECK \( (.*?) \),?$", texto, flags=re.M):
+        coluna = re.match(r'"(\w+)"', corpo)
+        if coluna:
+            checks[coluna.group(1)] = corpo
+    # Colunas de chave, que nao pertencem a nenhuma lineage
+    descricaoPorFeature.update({
+        "ID_ML_FEATURE_GENERATION": "Identificador da geração de features (`ML_FEATURE_GENERATION`)",
+        "DATA_REFERENCIA": "Data de referência da geração, sempre no dia 01 do mês",
+        "SEQUENCIA_CLIENTE": "Identificador do cliente",
+    })
+    regras = []
+    for nome, tipo, notNull in colunas:
+        # Colunas desdobradas por grupo (ex.: Montante_BAN_CARTAO) herdam a lineage da
+        # feature de mesma raiz documentada no cabecalho
+        if nome not in lineagePorFeature and nome not in ("ID_ML_FEATURE_GENERATION", "DATA_REFERENCIA", "SEQUENCIA_CLIENTE"):
+            raiz = [f for f in lineagePorFeature if f.split("_")[0] == nome.split("_")[0]]
+            if raiz:
+                lineagePorFeature[nome] = lineagePorFeature[raiz[0]]
+                descricaoPorFeature[nome] = f"Desdobramento por grupo de produto de `{raiz[0]}`"
+        regra = {"column": nome, "lineage": lineagePorFeature.get(nome, "CHAVE"),
+                 "data_type": tipo, "not_null": bool(notNull),
+                 "description": descricaoPorFeature.get(nome, "")}
+        condicao = checks.get(nome)
+        if condicao:
+            regra["check_sql"] = condicao
+            lista = re.search(r"IN \((.*)\)", condicao)
+            faixa = re.search(r"BETWEEN (-?[\d.]+) AND (-?[\d.]+)", condicao)
+            minimo = re.fullmatch(r'"\w+" (>=|>) (-?[\d.]+)', condicao)
+            if lista:
+                itens = [i.strip() for i in lista.group(1).split(",")]
+                regra["rule"] = {"type": "in_set",
+                                 "set": [i.strip("'") if i.startswith("'") else float(i) if "." in i else int(i) for i in itens]}
+            elif faixa:
+                regra["rule"] = {"type": "between", "left": float(faixa.group(1)), "right": float(faixa.group(2))}
+            elif minimo:
+                regra["rule"] = {"type": "gte" if minimo.group(1) == ">=" else "gt", "value": float(minimo.group(2))}
+            else:
+                regra["rule"] = {"type": "expr", "sql": condicao.replace('"', "")}
+        regras.append(regra)
+    cabecalho = ("# Gerado por scripts/features-catalogo.py a partir do DDL DuckDB de ML_FEATURE_STORE e\n"
+                 "# dos cabecalhos roxygen das lineages. Nao editar a mao.\n"
+                 "# Usado por PublishPointblankAgent() e PublishPointblankInformant().\n")
+    open(REGRAS, "w", encoding="utf-8").write(cabecalho + yaml.safe_dump(regras, allow_unicode=True, sort_keys=False, width=1000))
+    return len(regras)
+
+
 def main():
     """Monta o arquivo incluido no capitulo Features."""
     tipos, checks = ler_tipos_e_checks(DDL)
@@ -140,6 +199,7 @@ def main():
     resumo = ["| Lineage | Aggregation windows | Features |", "|:---|:---|:---:|"]
     blocos = []
     total, mapeadas = 0, 0
+    lineagePorFeature, descricaoPorFeature = {}, {}
     for caminho in sorted(glob.glob(os.path.join(FUNCOES, "GenerateFeatureLineage_IM_ML_*.R"))):
         nome = os.path.basename(caminho)[len("GenerateFeatureLineage_IM_ML_"):-2]
         titulo, features, datas = ler_lineage(caminho)
@@ -151,6 +211,8 @@ def main():
         features = [f for f in features if f[0] not in ("SEQUENCIA_CLIENTE", "DATA_REFERENCIA")]
         resumo[-1] = f"| [`{nome}`](#sec-lineage-{nome.lower().replace('_', '-')}) | {janelas} | {len(features)} |"
         for feature, descricao in features:
+            lineagePorFeature[feature] = nome
+            descricaoPorFeature[feature] = converter_eqn(descricao) if descricao else ""
             nomeEstudo = estudo.get(feature)
             if nomeEstudo is None:
                 prefixos = [v for k, v in estudo.items() if k.startswith(feature + "_")]
@@ -166,6 +228,7 @@ def main():
     os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
     open(SAIDA, "w", encoding="utf-8").write("\n".join(saida) + "\n")
     print(f"{total} features, {mapeadas} com nome no estudo")
+    print(f"{gerar_regras(lineagePorFeature, descricaoPorFeature)} colunas em {REGRAS}")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 #' @title Preparar as Matrizes XGBoost do Modelo Final
 #'
 #' @usage
-#' PrepareFitModelXGBoost(
+#' FitModelDataXGBoost(
 #'   splitSet,
 #'   selectFeaturesFilter,
 #'   nThreads = GetOption("predy_threads_limit")
@@ -36,7 +36,7 @@
 #'
 #' @family Modelagem
 #'
-#' @seealso \code{\link{FitModelXGBoost}}, \code{\link{BuildXGBoostDMatrix}}
+#' @seealso \code{\link{FitModelXGBoost}}, \code{\link{BuildDMatrixXGBoost}}
 #'
 #' @references
 #' Prechelt, L. (2012). Early Stopping: But When? In Neural Networks: Tricks of the
@@ -45,18 +45,18 @@
 #'
 #' @examples
 #' \dontrun{
-#' matrizes <- PrepareFitModelXGBoost("SPLIT_SET", selectFeaturesFilter)
+#' matrizes <- FitModelDataXGBoost("SPLIT_SET", selectFeaturesFilter)
 #' }
 #'
 #' @export
-PrepareFitModelXGBoost <- function(
+FitModelDataXGBoost <- function(
     splitSet,
     selectFeaturesFilter,
     nThreads = GetOption("predy_threads_limit")
 ){
   ## Porcao de ajuste
   # Balanceada e com pesos
-  xgbTrain <- BuildXGBoostDMatrix(
+  xgbTrain <- BuildDMatrixXGBoost(
     modelMatrix = FetchModelMatrix(splitSet, selectFeaturesFilter$projection_sql, "SPLIT_ROLE = 'TRAIN'"),
     balancear = TRUE,
     nThreads = nThreads
@@ -64,7 +64,7 @@ PrepareFitModelXGBoost <- function(
 
   ## Porcao de early stopping
   # Distribuicao original
-  xgbValid <- BuildXGBoostDMatrix(
+  xgbValid <- BuildDMatrixXGBoost(
     modelMatrix = FetchModelMatrix(splitSet, selectFeaturesFilter$projection_sql, "SPLIT_ROLE = 'VALID'"),
     balancear = FALSE,
     nThreads = nThreads

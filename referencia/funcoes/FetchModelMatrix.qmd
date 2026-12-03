@@ -77,14 +77,15 @@ treino <- FetchModelMatrix(
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 - [BuildImputationSelect](BuildImputationSelect.qmd)
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
 - [EvaluateModel](EvaluateModel.qmd)
+- [EvaluateModelFeatureImportanceXGBoost](EvaluateModelFeatureImportanceXGBoost.qmd)
 - [FitModel](FitModel.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
 - [LoadModelXGBoost](LoadModelXGBoost.qmd)
-- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
 - [PreprocessFeatures](PreprocessFeatures.qmd)
 - [ResampleDataModel](ResampleDataModel.qmd)
 - [SelectFeatures](SelectFeatures.qmd)

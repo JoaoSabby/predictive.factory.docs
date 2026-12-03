@@ -1,7 +1,7 @@
-#' @title Estimar o Desempenho de um Modelo Preditivo Binário
+#' @title Avaliar o Desempenho de um Modelo Preditivo Binário
 #'
 #' @usage
-#' EstimateBinaryPerformance(
+#' EvaluateModelBinary(
 #'   data,
 #'   truth,
 #'   ...,
@@ -20,7 +20,7 @@
 #' dependentes do ponto de corte.
 #'
 #' @details
-#' `EstimateBinaryPerformance` não é uma função escrita no projeto: é o objeto retornado
+#' `EvaluateModelBinary` não é uma função escrita no projeto: é o objeto retornado
 #' por `yardstick::metric_set()`, avaliado na carga do arquivo. As métricas são:
 #'
 #' +----------------+---------------+---------------------------------------------+
@@ -46,12 +46,12 @@
 #' classe positiva.
 #'
 #' @section Fluxo Lógico:
-#' `r flow_embed(flow_view(EstimateBinaryPerformance, prefix = "##", code = FALSE,
-#'   narrow = TRUE), "EstimateBinaryPerformance_fluxo")`
+#' `r flow_embed(flow_view(EvaluateModelBinary, prefix = "##", code = FALSE,
+#'   narrow = TRUE), "EvaluateModelBinary_fluxo")`
 #'
 #' @section Funções Chamadas:
-#' `r flow_embed(flow_view_deps(EstimateBinaryPerformance, max_depth = 2,
-#'   show_imports = "packages", lines = FALSE), "EstimateBinaryPerformance_dependencias")`
+#' `r flow_embed(flow_view_deps(EvaluateModelBinary, max_depth = 2,
+#'   show_imports = "packages", lines = FALSE), "EvaluateModelBinary_dependencias")`
 #'
 #' @section Ciclo de Vida:
 #' Função introduzida na versão 0.1.0 do projeto, em estágio experimental: a interface
@@ -93,7 +93,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' EstimateBinaryPerformance(
+#' EvaluateModelBinary(
 #'   data = performanceData,
 #'   truth = TARGET_REAL,
 #'   estimate = TARGET_PRED,
@@ -105,7 +105,7 @@
 #' @importFrom yardstick metric_set pr_auc roc_auc sens spec recall accuracy bal_accuracy
 #'
 #' @export
-EstimateBinaryPerformance <- yardstick::metric_set(
+EvaluateModelBinary <- yardstick::metric_set(
   yardstick::pr_auc,
   yardstick::roc_auc,
   yardstick::sens,

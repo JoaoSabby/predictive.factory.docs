@@ -1,13 +1,13 @@
 ---
-subtitle: "Estimar o Desempenho de um Modelo Preditivo Binário"
+subtitle: "Avaliar o Desempenho de um Modelo Preditivo Binário"
 ---
 
-# EstimateBinaryPerformance {.unnumbered}
+# EvaluateModelBinary {.unnumbered}
 
 ## Uso
 
 ```r
-EstimateBinaryPerformance(
+EvaluateModelBinary(
   data,
   truth,
   ...,
@@ -42,7 +42,7 @@ dependentes do ponto de corte.
 
 ## Detalhes
 
-`EstimateBinaryPerformance` não é uma função escrita no projeto: é o objeto retornado
+`EvaluateModelBinary` não é uma função escrita no projeto: é o objeto retornado
 por `yardstick::metric_set()`, avaliado na carga do arquivo. As métricas são:
 
 +----------------+---------------+---------------------------------------------+
@@ -80,7 +80,7 @@ métrica.
 ## Exemplos
 
 ```r
-EstimateBinaryPerformance(
+EvaluateModelBinary(
   data = performanceData,
   truth = TARGET_REAL,
   estimate = TARGET_PRED,
@@ -122,4 +122,4 @@ yardstick: Tidy Characterizations of Model Performance.
 
 ---
 
-*Gerado a partir de `EstimateBinaryPerformance.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModelBinary.R` em 02/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -16,7 +16,7 @@ EvaluateModel(fileModel, splitSet, selectFeaturesFilter)
 
 Carrega o modelo XGBoost ajustado, aplica-o à porção de holdout (`TEST`) de
 `im.SPLIT_SET` e calcula as métricas de desempenho binário definidas em
-`EstimateBinaryPerformance`.
+`EvaluateModelBinary`.
 
 ## Parâmetros
 
@@ -57,21 +57,22 @@ EvaluateModel(fileModel, "SPLIT_SET", selectFeaturesFilter)
 
 **Modelagem**
 
+- [BuildDMatrixXGBoost](BuildDMatrixXGBoost.qmd)
 - [BuildImputationSelect](BuildImputationSelect.qmd)
-- [BuildXGBoostDMatrix](BuildXGBoostDMatrix.qmd)
 - [ConsolidateHistoricalData](ConsolidateHistoricalData.qmd)
+- [EvaluateModelFeatureImportanceXGBoost](EvaluateModelFeatureImportanceXGBoost.qmd)
 - [FetchModelMatrix](FetchModelMatrix.qmd)
 - [FitModel](FitModel.qmd)
+- [FitModelDataXGBoost](FitModelDataXGBoost.qmd)
 - [FitModelXGBoost](FitModelXGBoost.qmd)
 - [LoadModelXGBoost](LoadModelXGBoost.qmd)
-- [PrepareFitModelXGBoost](PrepareFitModelXGBoost.qmd)
 - [PreprocessFeatures](PreprocessFeatures.qmd)
 - [ResampleDataModel](ResampleDataModel.qmd)
 - [SelectFeatures](SelectFeatures.qmd)
 
 ## Ver também
 
-- [EstimateBinaryPerformance](EstimateBinaryPerformance.qmd)
+- [EvaluateModelBinary](EvaluateModelBinary.qmd)
 - [PredictModelXGBoost](PredictModelXGBoost.qmd)
 - [Publish_ML_MODEL_ARTIFACT](Publish_ML_MODEL_ARTIFACT.qmd)
 

@@ -66,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../referencia/funcoes/PrepareFitModelXGBoost.html" rel="next">
+<link href="../../referencia/funcoes/FitModelDataXGBoost.html" rel="next">
 <link href="../../referencia/funcoes/FitModel.html" rel="prev">
 <link href="../../images/favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -985,8 +985,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1015,8 +1015,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1081,8 +1081,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1105,14 +1105,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1149,6 +1155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1350,7 +1380,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
 <p>As etapas são:</p>
 <ol type="1">
-<li>matrizes de ajuste (<code>TRAIN</code>, balanceada e ponderada) e de early stopping (<code>VALID</code>) por <code>PrepareFitModelXGBoost()</code>;</li>
+<li>matrizes de ajuste (<code>TRAIN</code>, balanceada e ponderada) e de early stopping (<code>VALID</code>) por <code>FitModelDataXGBoost()</code>;</li>
 <li>treino por <code>xgb.train()</code> com até 6.000 rodadas e <code>early_stopping_rounds = 50</code>, árvores <code>gbtree</code>, método <code>hist</code>, <code>max_bin = 1024</code>, objetivo <code>binary:logistic</code> e métrica <code>aucpr</code> na porção <code>VALID</code>;</li>
 <li>gravação do modelo em JSON por <code>xgb.save.raw()</code>, compactação em <code>predictive_model.zip</code> e remoção do JSON temporário.</li>
 </ol>
@@ -1381,14 +1411,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="família">Família</h2>
 <p><strong>Modelagem</strong></p>
 <ul>
+<li><a href="../../referencia/funcoes/BuildDMatrixXGBoost.html">BuildDMatrixXGBoost</a></li>
 <li><a href="../../referencia/funcoes/BuildImputationSelect.html">BuildImputationSelect</a></li>
-<li><a href="../../referencia/funcoes/BuildXGBoostDMatrix.html">BuildXGBoostDMatrix</a></li>
 <li><a href="../../referencia/funcoes/ConsolidateHistoricalData.html">ConsolidateHistoricalData</a></li>
 <li><a href="../../referencia/funcoes/EvaluateModel.html">EvaluateModel</a></li>
+<li><a href="../../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html">EvaluateModelFeatureImportanceXGBoost</a></li>
 <li><a href="../../referencia/funcoes/FetchModelMatrix.html">FetchModelMatrix</a></li>
 <li><a href="../../referencia/funcoes/FitModel.html">FitModel</a></li>
+<li><a href="../../referencia/funcoes/FitModelDataXGBoost.html">FitModelDataXGBoost</a></li>
 <li><a href="../../referencia/funcoes/LoadModelXGBoost.html">LoadModelXGBoost</a></li>
-<li><a href="../../referencia/funcoes/PrepareFitModelXGBoost.html">PrepareFitModelXGBoost</a></li>
 <li><a href="../../referencia/funcoes/PreprocessFeatures.html">PreprocessFeatures</a></li>
 <li><a href="../../referencia/funcoes/ResampleDataModel.html">ResampleDataModel</a></li>
 <li><a href="../../referencia/funcoes/SelectFeatures.html">SelectFeatures</a></li>
@@ -1398,7 +1429,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="ver-também">Ver também</h2>
 <ul>
 <li><a href="../../referencia/funcoes/FitModel.html">FitModel</a></li>
-<li><a href="../../referencia/funcoes/PrepareFitModelXGBoost.html">PrepareFitModelXGBoost</a></li>
+<li><a href="../../referencia/funcoes/FitModelDataXGBoost.html">FitModelDataXGBoost</a></li>
 <li><a href="../../referencia/funcoes/TuneModel.html">TuneModel</a></li>
 </ul>
 </section>
@@ -1837,8 +1868,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../referencia/funcoes/PrepareFitModelXGBoost.html" class="pagination-link" aria-label="PrepareFitModelXGBoost">
-        <span class="nav-page-text">PrepareFitModelXGBoost</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../referencia/funcoes/FitModelDataXGBoost.html" class="pagination-link" aria-label="FitModelDataXGBoost">
+        <span class="nav-page-text">FitModelDataXGBoost</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -973,8 +973,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/BuildXGBoostDMatrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">BuildXGBoostDMatrix</span></a>
+  <a href="../referencia/funcoes/BuildDMatrixXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">BuildDMatrixXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1003,8 +1003,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareTuneModelFoldXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareTuneModelFoldXGBoost</span></a>
+  <a href="../referencia/funcoes/TuneModelFoldDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TuneModelFoldDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1069,8 +1069,8 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareFitModelXGBoost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareFitModelXGBoost</span></a>
+  <a href="../referencia/funcoes/FitModelDataXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FitModelDataXGBoost</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1093,14 +1093,20 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/EstimateBinaryPerformance.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">EstimateBinaryPerformance</span></a>
+  <a href="../referencia/funcoes/EvaluateModelBinary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelBinary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../referencia/funcoes/PrepareDataPredict.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PrepareDataPredict</span></a>
+  <a href="../referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EvaluateModelFeatureImportanceXGBoost</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PredictModelData.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PredictModelData</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1137,6 +1143,30 @@ div.csl-indent {
   <div class="sidebar-item-container"> 
   <a href="../referencia/funcoes/Publish_ML_MODEL_TARGET.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Publish_ML_MODEL_TARGET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PublishVetiverModel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModel</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PublishVetiverModelCard.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishVetiverModelCard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PublishPointblankAgent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankAgent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../referencia/funcoes/PublishPointblankInformant.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PublishPointblankInformant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1285,7 +1315,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">01/12/2026</p>
+      <p class="date-modified">02/12/2026</p>
     </div>
   </div>
     
@@ -1490,7 +1520,7 @@ Figura&nbsp;3.2: Janelas de treino e de predição para a data de referência 1�
 <li><strong><a href="../apendices/glossario.html#gl-missing-values-imputation" class="termo-glossario" data-gl-def="Substituição de valores ausentes por valores estimados ou de domínio. No projeto, os ausentes recebem zero em PreprocessFeatures(), porque indicam ausência do evento [@kuhn2019]. Ver @sec-preprocessing.">Missing values imputation</a>:</strong> valores ausentes são substituídos por zero nas features numéricas e pela categoria <code>'NA'</code> nas categóricas (<code>PreprocessFeatures()</code>). Na maioria das features, a ausência indica que não houve o evento (sem transação, sem saldo), e o zero é o valor de domínio correto.</li>
 <li><strong>One-hot encoding:</strong> cada categoria de uma variável categórica vira uma coluna binária <span class="citation" data-cites="kuhn2019">(<a href="../apendices/referencias.html#ref-kuhn2019" role="doc-biblioref">Kuhn; Johnson, 2019</a>)</span>. As categorias são fixadas na feature selection, sobre a porção de treino, e aplicadas por uma projeção SQL guardada no artefato <code>SELECT_FEATURES_FILTER</code>.</li>
 </ul>
-<p>Na predição, a mesma imputação e a mesma projeção são reaplicadas (<code>PrepareDataPredict()</code>): uma categoria do treino ausente na predição vira coluna de zeros e uma categoria nova é descartada. Assim, o modelo sempre recebe exatamente as colunas com que foi treinado.</p>
+<p>Na predição, a mesma imputação e a mesma projeção são reaplicadas (<code>PredictModelData()</code>): uma categoria do treino ausente na predição vira coluna de zeros e uma categoria nova é descartada. Assim, o modelo sempre recebe exatamente as colunas com que foi treinado.</p>
 </section>
 <section id="sec-divisao" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="sec-divisao"><span class="header-section-number">3.6</span> Divisão treino e teste</h2>
@@ -1575,7 +1605,7 @@ Figura&nbsp;3.2: Janelas de treino e de predição para a data de referência 1�
 <p><strong>Como usar.</strong> Use os mesmos controles do componente anterior: separação (d), prevalência e limiar.</p>
 <p><strong>Como interpretar.</strong> Com d fixo, reduza a prevalência e veja a PR-AUC cair, enquanto a ROC-AUC fica estável. A PR-AUC mede o que interessa com eventos raros: a precisão entre os clientes apontados como evento.</p>
 </div>
-<p>Com o limiar de 0,5 (opção <code>predy_positive_class_threshold</code>), <code>EstimateBinaryPerformance()</code> calcula também accuracy, sensitivity (recall), specificity e as demais métricas da matriz de confusão. A separação entre as distribuições de probabilidade das duas classes mostra, de forma visual, a capacidade de discriminação do modelo.</p>
+<p>Com o limiar de 0,5 (opção <code>predy_positive_class_threshold</code>), <code>EvaluateModelBinary()</code> calcula também accuracy, sensitivity (recall), specificity e as demais métricas da matriz de confusão. A separação entre as distribuições de probabilidade das duas classes mostra, de forma visual, a capacidade de discriminação do modelo.</p>
 <iframe id="frame-plot-escores" class="pf-frame" src="../widgets/plot_distribuicao_scores.html" title="Distribuição dos escores por classe" loading="lazy" style="min-height:520px"></iframe>
 <div class="pf-guia-interativo">
 <p><strong>Como usar.</strong> Ajuste a separação (d), a prevalência e o limiar de decisão.</p>

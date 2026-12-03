@@ -179,5 +179,5 @@ na página inicial, link para o site ou repositório oficial. Para editar, alter
 
 ## Publicação no GitLab Pages
 
-`.gitlab-ci.yml` renderiza o livro e publica `_technical_guide/` como `public/`. A imagem do runner precisa ter
-o Quarto CLI e R; faça commit da pasta `referencia/funcoes/` com as páginas geradas.
+`.gitlab-ci.yml` publica a pasta `_technical_guide/`, já gerada no servidor, como `public/`, sem
+renderizar no runner. Antes do push, gere o site e o PDF (`build.R` e `buildPdf.R`) e faça commit da pasta.

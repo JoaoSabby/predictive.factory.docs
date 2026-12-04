@@ -1,0 +1,135 @@
+# Equipes {.unnumbered #equipes}
+
+A Predictive Factory é resultado da cooperação entre a Universidade Federal do Rio Grande
+do Sul ([UFRGS](https://www.ufrgs.br/)), por meio da
+[Escola de Administração](https://www.ufrgs.br/escoladeadministracao/), e o
+[Banrisul](https://www.banrisul.com.br/).
+
+## Concepção e implementação {.unnumbered}
+
+::: {.pf-autores}
+
+::: {.pf-autor}
+#### João Batista Gonçalves de Brito {.unnumbered}
+[Concepção, arquitetura e desenvolvimento]{.pf-autor-papel}\
+[UFRGS · Departamento de Engenharia de Produção / Gent · Department of Marketing, Innovation and Organisation]{.pf-autor-filiacao}
+
+Pós-doutorando em Engenharia de Produção na UFRGS e pesquisador afiliado ao Data Analytics Research Group da Ghent University (Bélgica). Doutor em Engenharia de Produção pela UFRGS (programa com conceito CAPES 7), com período sanduíche na Ghent University, mestre em Engenharia de Produção, especialista em Métodos Quantitativos e em Logística e Gestão da Cadeia de Suprimentos, e bacharel em Ciência da Computação. Atua desde 2001 em  desenvolvimento de software e é Oracle Certified Professional (DBA). Pesquisa Customer Lifetime Value, churn e Open Banking, com ênfase em Machine Learning, análise de algoritmos e modelos escaláveis para sistemas analíticos e preditivos.
+[joaobatista.goncalvesdebrito@ugent.be](mailto:joaobatista.goncalvesdebrito@ugent.be)
+:::
+
+:::
+
+## Equipe UFRGS {.unnumbered}
+
+::: {.pf-autores}
+
+::: {.pf-autor}
+#### Cleo Schmitt Silveira {.unnumbered}
+[Professora Adjunta UFRGS]{.pf-autor-filiacao}
+
+Doutorado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\
+Mestrado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\
+Graduação em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil
+:::
+
+::: {.pf-autor}
+#### Guilherme Brandelli Bucco {.unnumbered}
+[Professor Adjunto UFRGS]{.pf-autor-filiacao}
+
+Doutorado em Administração, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\
+Mestrado em Administração, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\
+Graduação em Administração, Universidade Federal do Rio Grande, FURG, Brasil\
+Graduação em Engenharia de Alimentos, Universidade Federal do Rio Grande, FURG, Brasil
+:::
+
+::: {.pf-autor}
+#### João Luiz Becker {.unnumbered}
+[Professor Titular Fundação Getulio Vargas (FGV)]{.pf-autor-filiacao}
+
+Pós-Doutorado, Université Pierre-Mendès-France - Grenoble II, UPMF, França\
+Doutorado em Management Science, University of California at Los Angeles, UCLA, Estados Unidos\
+Mestrado em Matemática Aplicada, Instituto Nacional de Matemática Pura e Aplicada, IMPA, Brasil\
+Graduação em Matemática, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil
+:::
+
+::: {.pf-autor}
+#### Fernando Luce Bins {.unnumbered}
+
+Doutorado em Business Administration, Michigan State University, MSU, Estados Unidos\
+Mestrado em Business Administration, Michigan State University, MSU, Estados Unidos\
+Graduação em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil
+:::
+
+::: {.pf-autor}
+#### Filipe Jaeger Zabala {.unnumbered}
+[Professor Adjunto UFRGS]{.pf-autor-filiacao}
+
+Doutorado em Psiquiatria e Ciências do Comportamento, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\
+Mestrado em Estatística, Universidade de São Paulo, USP, Brasil\
+Bacharelado em Estatística, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil
+:::
+
+::: {.pf-autor}
+#### Rodrigo Heldt {.unnumbered}
+[Professor Adjunto PUCRS]{.pf-autor-filiacao}
+
+Pós-Doutorado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\
+Doutorado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil, com doutorado sanduíche na Texas Christian University\
+Mestrado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\
+Graduação em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil
+:::
+
+:::
+
+## Equipe Banrisul {.unnumbered}
+
+::: {.pf-autores}
+
+::: {.pf-autor}
+#### Renan Peres {.unnumbered}
+[Banrisul · Gerência de Analytics · Unidade de Inteligência de Dados]{.pf-autor-filiacao}
+
+Doutor em Economia Regional pela Escola de Negócios da PUCRS, mestre em Economia pelo programa de Pós-Graduação em Organizações e Mercados da UFPel e graduado em Ciências Econômicas pelo Departamento de Economia da UFPel. Atua como Cientista de Dados na Unidade de Inteligência de Dados do Banrisul.
+[Renan_Peres@banrisul.com.br](mailto:Renan_Peres@banrisul.com.br)
+:::
+
+::: {.pf-autor}
+#### Gláucio Muller {.unnumbered}
+[Banrisul · Gerência de Analytics · Unidade de Inteligência de Dados]{.pf-autor-filiacao}
+
+Pós-graduado em Gestão Bancária pela UFRGS e em Gestão Empresarial pelo IBGEN, graduado em Análise de Sistemas pela UNIJUÍ. Atua como Gestor da área de Analytics na Unidade de Inteligência de Dados do Banrisul.
+[Glaucio_Muller@banrisul.com.br](mailto:Glaucio_Muller@banrisul.com.br)
+:::
+
+::: {.pf-autor}
+#### Geison Silva {.unnumbered}
+[Banrisul]{.pf-autor-filiacao}
+
+Atua como técnico bancário na Unidade de Inovação Financeira do Banrisul.
+[geison_silva@banrisul.com.br](mailto:geison_silva@banrisul.com.br)
+:::
+
+::: {.pf-autor}
+#### Marcos Leite {.unnumbered}
+[Banrisul]{.pf-autor-filiacao}
+
+Mestre em Engenharia de Software pela UFRGS, pós-graduado em Matemática pela IERGS/UNIASSELVI, graduado em Matemática pela UFRGS e em Engenharia Elétrica pela PUCRS. Atua como Analista de Sistemas na Unidade de Arquitetura Computacional do Banrisul.
+[Marco_Leite@banrisul.com.br](mailto:Marco_Leite@banrisul.com.br)
+:::
+
+::: {.pf-autor}
+#### Greice Molin {.unnumbered}
+[Banrisul]{.pf-autor-filiacao}
+
+MBA em Gestão de Banco de Dados pelo Centro Universitário de Araraquara, graduada em Matemática pela UFRGS e em Análise e Desenvolvimento de Sistemas pela Universidade do Tocantins. Atua como DBA na Unidade de Desenvolvimento de Sistemas do Banrisul.
+[Greice_Molin@banrisul.com.br](mailto:Greice_Molin@banrisul.com.br)
+:::
+
+:::
+
+::: {.pf-instituicoes}
+[![](images/logo-ea-ufrgs.jpg){fig-alt="Escola de Administração da UFRGS" width="72px"}](https://www.ufrgs.br/escoladeadministracao/)
+[Escola de Administração](https://www.ufrgs.br/escoladeadministracao/) ·
+[UFRGS](https://www.ufrgs.br/) · [Banrisul](https://www.banrisul.com.br/)
+:::

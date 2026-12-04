@@ -112,7 +112,7 @@ format:
 
 {{< include prefacio.qmd >}}
 
-{{< include autores.qmd >}}
+{{< include equipes.qmd >}}
 
 {{< include introducao/introducao.qmd >}}
 

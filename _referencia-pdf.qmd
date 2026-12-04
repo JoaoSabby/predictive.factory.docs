@@ -6570,6 +6570,9 @@ em `LINEAGE_CONTENT`; a tabela final é o último item. A função é descoberta
 pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
 para treino e uma vez para predição.
 
+Os hints do otimizador são hints de comando, aplicados por `DbHints()` ao final de
+cada etapa e levados ao bloco de hints do CTAS; o paralelismo é fixado em 8.
+
 As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
 data é referenciada por `DbBindVariables()`, de modo que o texto SQL renderizado pelo R
@@ -6598,8 +6601,6 @@ Função introduzida na versão 0.1.0 do projeto, em estágio homologado.
 - remove, se existir, e recria a tabela `IM_ML_RFM_{SUFIXO}` no Oracle.
 - cria e remove as tabelas temporárias `IM_TMP_ML_RFM_1_{SUFIXO}` a
   `IM_TMP_ML_RFM_5_{SUFIXO}`, por meio de `DbDropMemoryTable()`;
-- consulta a tabela final com `hintRESULT_CACHE = TRUE`, carregando o resultado no
-  cache de resultados do Oracle.
 - grava o SQL das tabelas geradas em `ML_FEATURE_LINEAGE`, por meio de
   `Publish_ML_FEATURE_LINEAGE()`.
 
@@ -8068,8 +8069,8 @@ A consolidação é executada no Oracle em uma única consulta:
 #. cria o join group `IM_JG_ML_FEATURE_STORE_{SUFIXO}` sobre `SEQUENCIA_CLIENTE` para
    as tabelas de `nomesTabelas`, por meio de `DbCreateJoinGroup()`, o que acelera as
    junções em tabelas in-memory;
-#. parte da tabela de clientes válidos, com os hints `FULL`, `USE_HASH` para as tabelas
-   de features e `PARALLEL 8`;
+#. parte da tabela de clientes válidos, sem hints: as junções ficam a cargo do
+   otimizador, com o join group e o perfil da sessão OLAP;
 #. aplica `left_join()` sucessivos com cada tabela de lineage, por meio de
    `purrr::reduce()`;
 #. acrescenta `DATA_REFERENCIA_FEATURE`, `JANELA_AGREGACAO` e `JANELA_HISTORICO` e

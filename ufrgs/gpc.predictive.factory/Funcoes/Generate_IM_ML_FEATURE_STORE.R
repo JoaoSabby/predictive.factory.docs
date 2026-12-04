@@ -39,8 +39,8 @@
 #' #. cria o join group `IM_JG_ML_FEATURE_STORE_{SUFIXO}` sobre `SEQUENCIA_CLIENTE` para
 #'    as tabelas de `nomesTabelas`, por meio de `DbCreateJoinGroup()`, o que acelera as
 #'    junções em tabelas in-memory;
-#' #. parte da tabela de clientes válidos, com os hints `FULL`, `USE_HASH` para as tabelas
-#'    de features e `PARALLEL 8`;
+#' #. parte da tabela de clientes válidos, sem hints: as junções ficam a cargo do
+#'    otimizador, com o join group e o perfil da sessão OLAP;
 #' #. aplica `left_join()` sucessivos com cada tabela de lineage, por meio de
 #'    `purrr::reduce()`;
 #' #. acrescenta `DATA_REFERENCIA_FEATURE`, `JANELA_AGREGACAO` e `JANELA_HISTORICO` e
@@ -232,7 +232,7 @@ Generate_IM_ML_FEATURE_STORE <- function(
   
   ## Montagem das referencias das tabelas
   # Transforma os textos puros nos ponteiros virtuais de banco de dados
-  listaPonteirosDbplyr <- map(nomesTabelas, Db, exibirTabela = FALSE, hintFULL = TRUE)
+  listaPonteirosDbplyr <- map(nomesTabelas, Db, exibirTabela = FALSE)
   
   ## Consolidacao e gravacao da feature store
   # Processa left_joins
@@ -245,10 +245,7 @@ Generate_IM_ML_FEATURE_STORE <- function(
     ),
     .init = Db(
       tabela = tabelaClientesValidos, 
-      exibirTabela = FALSE, 
-      hintFULL = TRUE,
-      hintUSE_HASH = unlist(nomesTabelas) ,
-      hintPARALLEL = 8L
+      exibirTabela = FALSE
     )
   ) |> 
     mutate(

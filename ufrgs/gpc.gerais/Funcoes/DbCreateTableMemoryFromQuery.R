@@ -35,6 +35,9 @@
 #' | nenhuma | sem particionamento |
 #'
 #' 1. Renderiza o SQL da query `dbplyr` sem executá-lo.
+#' 1. Se a query termina em \code{\link{DbHints}}, remove o bloco externo e transfere
+#'     os hints para o bloco de hints do CTAS; um `PARALLEL` (ou `NO_PARALLEL`) informado
+#'     substitui o grau `nThreadsInsert`.
 #' 1. Executa o template `ctas_create_table_inmemory_as_select.sql` por
 #'     `DbExecuteTemplate()`, com uma tag única de execução no hint `QB_NAME`.
 #' 1. Coleta a auditoria por `DbAudit()`, que inclui o nó `query` com o texto
@@ -83,7 +86,7 @@
 #' @param gatherStats Valor lógico; quando `TRUE`, coleta estatísticas da tabela
 #'   por `DbGatherStats()` (padrão: `FALSE`).
 #' @param nThreadsInsert Inteiro com o grau de paralelismo do `SELECT` do CTAS
-#'   (padrão: `4L`).
+#'   (padrão: `4L`), substituído por um `PARALLEL` vindo de \code{\link{DbHints}}.
 #' @param cleanTMP Valor lógico; quando `TRUE` e a tabela não é temporária, remove
 #'   da memória as tabelas com prefixo `IM_TMP` (padrão: `FALSE`).
 #'
@@ -213,6 +216,19 @@ DbCreateTableMemoryFromQuery <- function(
     queryConteudo <- as.character(dbplyr::sql_render(queryConteudo))
   }
 
+  # Hints de DbHints: o bloco externo e removido e os hints passam ao bloco do CTAS,
+  # o primeiro bloco do comando, ao lado de QB_NAME
+  padraoHints <- "^SELECT /\\*\\+ (.*?) \\*/ \\*\nFROM \\(\n([\\s\\S]*)\n\\)$"
+  hintsConsulta <- character(0L)
+  if(grepl(padraoHints, queryConteudo, perl = TRUE)){
+    hintsConsulta <- sub(padraoHints, "\\1", queryConteudo, perl = TRUE)
+    queryConteudo <- sub(padraoHints, "\\2", queryConteudo, perl = TRUE)
+  }
+  # O PARALLEL informado em DbHints substitui o grau nThreadsInsert
+  hintParalelo <- if(any(grepl("\\b(NO_)?PARALLEL\\b", hintsConsulta))) character(0L) else
+    paste0("PARALLEL(", nThreadsInsert, ")")
+  blocoHintsCtas <- paste(c(hintParalelo, hintsConsulta), collapse = " ")
+
   # Tag unica da execucao, inserida no hint QB_NAME do CTAS
   # A tag localiza em V$SQL o cursor desta execucao
   tagId <- stringr::str_c("CTAS_", toupper(substr(uuid::UUIDgenerate(), 1L, 8L)))
@@ -224,6 +240,7 @@ DbCreateTableMemoryFromQuery <- function(
     tag_query_content = queryConteudo,
     tag_bind_variables = bindVariablesDeclare,
     tag_parallel_degree = nThreadsInsert,
+    tag_hints = blocoHintsCtas,
     tag_partition_clause = clausulaParticao
   )
 
@@ -245,6 +262,7 @@ DbCreateTableMemoryFromQuery <- function(
       template_parameters = list(
         table_name = as.character(nomeTabela),
         parallel_degree = as.character(nThreadsInsert),
+        hints = blocoHintsCtas,
         partition_clause = as.character(clausulaParticao),
         bind_variables = bindVariablesDeclare
       )

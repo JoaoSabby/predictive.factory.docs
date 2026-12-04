@@ -163,6 +163,10 @@ Três mecanismos garantem rastreabilidade e reprodutibilidade:
   documentos em `lineageSteps`, e a tabela final é o último item.
 - **Reaproveitamento:** com `featureGenerationProcessed = TRUE`, a lineage retorna o nome
   da tabela sem executar, pois o contexto já foi publicado.
+- **Hints de comando:** `DbHints()`, aplicada ao final da consulta `dbplyr`, define os
+  hints do otimizador para o comando inteiro, como `PARALLEL(8)` e `NO_MONITOR`;
+  `DbCreateTableMemoryFromQuery()` os leva ao bloco de hints do CTAS, ao lado de
+  `QB_NAME`.
 
 : Conversão de valores R em literais Oracle por `DbDeclareBindVariable()` {#tbl-literais tbl-colwidths="[32,68]"}
 
@@ -194,7 +198,8 @@ segue o contrato `GENERATE_FEATURE_LINEAGE` (@sec-contratos).
 ::: {.callout-note}
 **Linhas e tempos reais do plano:** o template de CTAS não inclui o hint
 `GATHER_PLAN_STATISTICS`; por isso, `plan_operations` traz as estimativas do otimizador,
-e não as linhas e os tempos medidos na execução.
+e não as linhas e os tempos medidos na execução. Para medi-los, basta incluir
+`GATHER_PLAN_STATISTICS` nos hints de `DbHints()` da etapa.
 :::
 
 ## Três estados das features {#sec-estados-features}

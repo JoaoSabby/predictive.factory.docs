@@ -61,6 +61,9 @@
 #' pipelines de dados pelo prefixo `GenerateFeatureLineage_IM_ML_` e executada uma vez
 #' para treino e uma vez para predição.
 #'
+#' Os hints do otimizador são hints de comando, aplicados por `DbHints()` ao final de
+#' cada etapa e levados ao bloco de hints do CTAS; o paralelismo é fixado em 8.
+#'
 #' As datas e janelas do contexto formam a tibble `bindVariables`, declarada como
 #' variáveis do bloco PL/SQL de cada CTAS (`DbDeclareBindVariable()`). Na consulta, cada
 #' data é referenciada por `DbBindVariables()`, de modo que o texto SQL renderizado pelo R
@@ -88,8 +91,6 @@
 #' - remove, se existir, e recria a tabela `IM_ML_RFM_{SUFIXO}` no Oracle.
 #' - cria e remove as tabelas temporárias `IM_TMP_ML_RFM_1_{SUFIXO}` a
 #'   `IM_TMP_ML_RFM_5_{SUFIXO}`, por meio de `DbDropMemoryTable()`;
-#' - consulta a tabela final com `hintRESULT_CACHE = TRUE`, carregando o resultado no
-#'   cache de resultados do Oracle.
 #' - grava o SQL das tabelas geradas em `ML_FEATURE_LINEAGE`, por meio de
 #'   `Publish_ML_FEATURE_LINEAGE()`.
 #'
@@ -300,7 +301,7 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
   # Processamento das incidencias de creditos e captacao
   # Guarda a auditoria de cada CTAS (steps), para registro da lineage
   lineageSteps <- list()
-  lineageSteps[[length(lineageSteps) + 1L]] <- Db("MTB_EFETIVO_MENSAL", hintsON = FALSE) |>  
+  lineageSteps[[length(lineageSteps) + 1L]] <- Db("MTB_EFETIVO_MENSAL") |>  
     filter(
       (IND_VALOR_PARCELA == 1L),
       between(
@@ -374,13 +375,7 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
     )
   
   # Carrga incidencias de compras
-  lineageSteps[[length(lineageSteps) + 1L]] <- Db("TRANSACOES", hintsON = FALSE,
-     hintsAdditional = glue::glue("
-    PARALLEL(8) LEADING({tabelaClientesValidos} TRANSACOES) PQ_DISTRIBUTE(TRANSACOES, NONE, NONE) PX_JOIN_FILTER(TRANSACOES) 
-    USE_HASH(TRANSACOES) HASH_SJ USE_HASH_AGGREGATION INMEMORY_PRUNE({tabelaClientesValidos}) 
-    NO_GATHER_PLAN_STATISTICS NO_ADAPTIVE_PLAN DYNAMIC_SAMPLING(0) NO_MONITOR NO_CACHE NO_RESULT_CACHE 
-  ")
-  ) |>
+  lineageSteps[[length(lineageSteps) + 1L]] <- Db("TRANSACOES") |>
     filter(
       (IND_VALOR == 1L),
       between(
@@ -390,13 +385,19 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       )
     ) |>
     semi_join(
-      Db(tabelaClientesValidos, hintRESULT_CACHE = TRUE),
+      Db(tabelaClientesValidos),
       by = "SEQUENCIA_CLIENTE"
     ) |>
     distinct(DATA_REFERENCIA, SEQUENCIA_CLIENTE) |>
     mutate(
       VfpIncidenciaCompraUso = !!DbCastToLogical(TRUE)
     ) |>
+    # Hints de comando, levados ao bloco do CTAS por DbCreateTableMemoryFromQuery()
+    DbHints(c(
+      "PARALLEL(8)",
+      "NO_GATHER_PLAN_STATISTICS", "NO_ADAPTIVE_PLAN", "DYNAMIC_SAMPLING(0)",
+      "NO_MONITOR", "NO_RESULT_CACHE"
+    )) |>
     DbCreateTableMemoryFromQuery(
       nomeTabela = tabelaFeatureTemp2, 
       bindVariables = bindVariables
@@ -404,24 +405,10 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
   
   ## Grade mensal completa e defasagens
   # Apuracao do periodo historico
-  lineageSteps[[length(lineageSteps) + 1L]] <- Db("HISTORICO_CLIENTE", hintsON = FALSE,
-     hintsAdditional = glue::glue("
-       PARALLEL(8) BIND_AWARE 
-       LEADING({tabelaClientesValidos} HISTORICO_CLIENTE {tabelaFeatureTemp1} {tabelaFeatureTemp2}) 
-       PQ_DISTRIBUTE(HISTORICO_CLIENTE, NONE, NONE) PX_JOIN_FILTER(HISTORICO_CLIENTE) 
-       PQ_DISTRIBUTE({tabelaFeatureTemp2}, NONE, NONE) 
-       PQ_DISTRIBUTE({tabelaFeatureTemp1}, NONE, NONE) 
-       HASH_SJ USE_HASH(HISTORICO_CLIENTE) USE_HASH({tabelaFeatureTemp1}) USE_HASH({tabelaFeatureTemp2}) 
-       INMEMORY({tabelaClientesValidos}) INMEMORY_PRUNE({tabelaClientesValidos}) 
-       INMEMORY({tabelaFeatureTemp1}) INMEMORY_PRUNE({tabelaFeatureTemp1}) 
-       INMEMORY({tabelaFeatureTemp2}) INMEMORY_PRUNE({tabelaFeatureTemp2}) 
-       OPT_PARAM('pga_aggregate_target', '8G') OPT_PARAM('_pga_max_size', '2G')  OPT_PARAM('_smm_max_size', '1048576') 
-       NO_GATHER_PLAN_STATISTICS NO_ADAPTIVE_PLAN DYNAMIC_SAMPLING(0) NO_MONITOR NO_CACHE NO_RESULT_CACHE 
-    ")
-  ) |>
+  lineageSteps[[length(lineageSteps) + 1L]] <- Db("HISTORICO_CLIENTE") |>
     select(DATA_REFERENCIA, SEQUENCIA_CLIENTE) |>
     semi_join(
-      Db(tabelaClientesValidos, hintRESULT_CACHE = TRUE),
+      Db(tabelaClientesValidos),
       by = "SEQUENCIA_CLIENTE"
     ) |>
     filter(
@@ -432,11 +419,11 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       )
     ) |>
     left_join(
-      Db(tabelaFeatureTemp1, hintRESULT_CACHE = TRUE),
+      Db(tabelaFeatureTemp1),
       by = c("DATA_REFERENCIA", "SEQUENCIA_CLIENTE")
     ) |>  
     left_join(
-      Db(tabelaFeatureTemp2, hintRESULT_CACHE = TRUE),
+      Db(tabelaFeatureTemp2),
       by = c("DATA_REFERENCIA", "SEQUENCIA_CLIENTE")
     ) |>
     mutate(
@@ -479,6 +466,14 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       VeqCaptacaoIncidencia = DbCastToLogical(),
       VeqQtdTransacoesMensaisUnica = DbCastToInteger(6L)
     ) |>
+    # Hints de comando, levados ao bloco do CTAS por DbCreateTableMemoryFromQuery()
+    DbHints(c(
+      "PARALLEL(8)", "BIND_AWARE",
+      "OPT_PARAM('pga_aggregate_target', '8G')", "OPT_PARAM('_pga_max_size', '2G')",
+      "OPT_PARAM('_smm_max_size', '1048576')",
+      "NO_GATHER_PLAN_STATISTICS", "NO_ADAPTIVE_PLAN", "DYNAMIC_SAMPLING(0)",
+      "NO_MONITOR", "NO_RESULT_CACHE"
+    )) |>
     DbCreateTableMemoryFromQuery(
       nomeTabela = tabelaFeatureTemp3, 
       bindVariables = bindVariables
@@ -490,15 +485,7 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
   
   ## Recencias, frequencias e consolidacao
   # Calcula recencias e frequencias
-  lineageSteps[[length(lineageSteps) + 1L]] <- Db(tabelaFeatureTemp3, hintsON = FALSE,
-     hintsAdditional = glue::glue("
-      PARALLEL({tabelaFeatureTemp3}, 8) 
-      PQ_DISTRIBUTE(TABELAFEATURETEMP3, HASH) 
-      INMEMORY({tabelaFeatureTemp3}) INMEMORY_PRUNE({tabelaFeatureTemp3}) VECTOR_TRANSFORM 
-      OPT_PARAM('pga_aggregate_target', '8G') OPT_PARAM('_pga_max_size', '2G') 
-      NO_GATHER_PLAN_STATISTICS NO_ADAPTIVE_PLAN DYNAMIC_SAMPLING(0) NO_MONITOR NO_CACHE NO_RESULT_CACHE 
-    ")   
-  ) |>   
+  lineageSteps[[length(lineageSteps) + 1L]] <- Db(tabelaFeatureTemp3) |>
     group_by(SEQUENCIA_CLIENTE) |>
     window_order(DATA_REFERENCIA) |>
     mutate(
@@ -533,6 +520,13 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
         ~ sql(paste0('CAST("', cur_column(), '" AS NUMBER(2))'))
       )
     ) |>
+    # Hints de comando, levados ao bloco do CTAS por DbCreateTableMemoryFromQuery()
+    DbHints(c(
+      "PARALLEL(8)",
+      "OPT_PARAM('pga_aggregate_target', '8G')", "OPT_PARAM('_pga_max_size', '2G')",
+      "NO_GATHER_PLAN_STATISTICS", "NO_ADAPTIVE_PLAN", "DYNAMIC_SAMPLING(0)",
+      "NO_MONITOR", "NO_RESULT_CACHE"
+    )) |>
     DbCreateTableMemoryFromQuery(
       nomeTabela = tabelaFeatureTemp4,
       bindVariables = bindVariables
@@ -543,15 +537,7 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
   
   # Frequencias mensais acumuladas por cliente (somas acumuladas na janela), a partir da
   # tabela temporaria 4
-  lineageSteps[[length(lineageSteps) + 1L]] <- Db(tabelaFeatureTemp4, hintsON = FALSE,
-     hintsAdditional = glue::glue("
-      PARALLEL({tabelaFeatureTemp4}, 8) BIND_AWARE
-      INMEMORY({tabelaFeatureTemp4}) INMEMORY_PRUNE({tabelaFeatureTemp4})
-      PQ_DISTRIBUTE({tabelaFeatureTemp4}, NONE, NONE) VECTOR_TRANSFORM
-      OPT_PARAM('pga_aggregate_target', '8G') OPT_PARAM('_pga_max_size', '2G') OPT_PARAM('_smm_max_size', '1048576') 
-      NO_GATHER_PLAN_STATISTICS NO_ADAPTIVE_PLAN DYNAMIC_SAMPLING(0) NO_MONITOR NO_CACHE NO_RESULT_CACHE 
-    ")   
-  ) |>
+  lineageSteps[[length(lineageSteps) + 1L]] <- Db(tabelaFeatureTemp4) |>
     group_by(SEQUENCIA_CLIENTE) |> 
     window_order(DATA_REFERENCIA) |>
     mutate(
@@ -575,6 +561,14 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
         !!DbBindVariables("dataFeaturesSnapshot")
       )
     ) |>
+    # Hints de comando, levados ao bloco do CTAS por DbCreateTableMemoryFromQuery()
+    DbHints(c(
+      "PARALLEL(8)", "BIND_AWARE",
+      "OPT_PARAM('pga_aggregate_target', '8G')", "OPT_PARAM('_pga_max_size', '2G')",
+      "OPT_PARAM('_smm_max_size', '1048576')",
+      "NO_GATHER_PLAN_STATISTICS", "NO_ADAPTIVE_PLAN", "DYNAMIC_SAMPLING(0)",
+      "NO_MONITOR", "NO_RESULT_CACHE"
+    )) |>
     DbCreateTableMemoryFromQuery(
       nomeTabela = tabelaFeatureTemp5,
       bindVariables = bindVariables
@@ -584,16 +578,7 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
   DbDropMemoryTable(tabelaFeatureTemp4)
   
   # Consolidacao final, com a conversao de tipos das features RFM, na tabela de saida
-  lineageSteps[[length(lineageSteps) + 1L]] <- Db(tabelaFeatureTemp5, hintsON = FALSE,
-     hintsAdditional = glue::glue("
-      PARALLEL(8) BIND_AWARE INMEMORY({tabelaFeatureTemp5}) INMEMORY_PRUNE({tabelaFeatureTemp5}) 
-      USE_HASH_AGGREGATION 
-      OPT_PARAM('approx_for_aggregation', 'true')
-      OPT_PARAM('pga_aggregate_target', '8G') 
-      OPT_PARAM('_pga_max_size', '2G') OPT_PARAM('_smm_max_size', '1048576') 
-      NO_GATHER_PLAN_STATISTICS NO_ADAPTIVE_PLAN DYNAMIC_SAMPLING(0) NO_MONITOR NO_CACHE NO_RESULT_CACHE 
-    ")   
-  ) |>
+  lineageSteps[[length(lineageSteps) + 1L]] <- Db(tabelaFeatureTemp5) |>
     group_by(SEQUENCIA_CLIENTE) |> 
     summarise(
       VeqCreditoSaldo = APPROX_MEDIAN(VeqCreditoSaldo), 
@@ -602,11 +587,7 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       .groups = "drop"
     ) |> 
     left_join(
-      Db(tabelaFeatureTemp5, hintsON = FALSE,
-        hintsAdditional = glue::glue("
-          INMEMORY({tabelaFeatureTemp5}) INMEMORY_PRUNE({tabelaFeatureTemp5}) 
-        ")   
-      ) |>
+      Db(tabelaFeatureTemp5) |>
         filter(
           (DATA_REFERENCIA == !!DbBindVariables("dataFeatures"))
         ) |> 
@@ -653,6 +634,15 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
       VeqFreqMensalAcumuladaCompraUso = DbCastToInteger(3L),
       VeqFreqMensalAcumuladaCompraUsoRelativa = DbCastToDouble(7L, 6L)
     ) |> 
+    # Hints de comando, levados ao bloco do CTAS por DbCreateTableMemoryFromQuery()
+    DbHints(c(
+      "PARALLEL(8)", "BIND_AWARE",
+      "OPT_PARAM('approx_for_aggregation', 'true')",
+      "OPT_PARAM('pga_aggregate_target', '8G')", "OPT_PARAM('_pga_max_size', '2G')",
+      "OPT_PARAM('_smm_max_size', '1048576')",
+      "NO_GATHER_PLAN_STATISTICS", "NO_ADAPTIVE_PLAN", "DYNAMIC_SAMPLING(0)",
+      "NO_MONITOR", "NO_RESULT_CACHE"
+    )) |>
     DbCreateTableMemoryFromQuery(
       nomeTabela = tabelaFeature,
       bindVariables = bindVariables
@@ -660,9 +650,6 @@ GenerateFeatureLineage_IM_ML_RFM <- function(
   
   # Remove a ultima tabela temporaria
   DbDropMemoryTable(tabelaFeatureTemp5)
-  
-  # Carrega resultado em cache
-  invisible(Db(tabelaFeature, exibirTabela = FALSE, hintRESULT_CACHE = TRUE))
   
   ## Registro da lineage
   # Grava as etapas de auditoria em im.ML_FEATURE_LINEAGE

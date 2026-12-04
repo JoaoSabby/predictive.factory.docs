@@ -1440,6 +1440,7 @@ Nota
 </div>
 </div>
 <p>A função segue o contrato comum das lineages: monta o nome da tabela de saída <code>IM_ML_RFM_{SUFIXO}</code>; quando <code>featureGenerationProcessed</code> é <code>TRUE</code>, retorna esse nome sem executar, pois a geração do contexto já foi publicada; caso contrário, executa cada etapa no Oracle por <code>dbplyr</code> e grava o resultado com <code>DbCreateTableMemoryFromQuery()</code>, que devolve a auditoria do CTAS (<code>DbAudit()</code>). As auditorias são acumuladas em <code>lineageSteps</code>, na ordem de execução, e gravadas por <code>Publish_ML_FEATURE_LINEAGE()</code> em <code>LINEAGE_CONTENT</code>; a tabela final é o último item. A função é descoberta pelos pipelines de dados pelo prefixo <code>GenerateFeatureLineage_IM_ML_</code> e executada uma vez para treino e uma vez para predição.</p>
+<p>Os hints do otimizador são hints de comando, aplicados por <code>DbHints()</code> ao final de cada etapa e levados ao bloco de hints do CTAS; o paralelismo é fixado em 8.</p>
 <p>As datas e janelas do contexto formam a tibble <code>bindVariables</code>, declarada como variáveis do bloco PL/SQL de cada CTAS (<code>DbDeclareBindVariable()</code>). Na consulta, cada data é referenciada por <code>DbBindVariables()</code>, de modo que o texto SQL renderizado pelo R (e o seu <code>query_sha256</code>) é o mesmo em todos os meses; apenas os valores declarados mudam.</p>
 <p>Clientes ausentes da tabela recebem valor nulo nas colunas deste grupo após a junção em <code>Generate_IM_ML_FEATURE_STORE()</code>.</p>
 </section>
@@ -1461,7 +1462,6 @@ Nota
 <li>fecha as conexões de banco de dados ao final, inclusive em caso de erro, por meio de <code>on.exit(TerminateNodeRun())</code>;</li>
 <li>remove, se existir, e recria a tabela <code>IM_ML_RFM_{SUFIXO}</code> no Oracle.</li>
 <li>cria e remove as tabelas temporárias <code>IM_TMP_ML_RFM_1_{SUFIXO}</code> a <code>IM_TMP_ML_RFM_5_{SUFIXO}</code>, por meio de <code>DbDropMemoryTable()</code>;</li>
-<li>consulta a tabela final com <code>hintRESULT_CACHE = TRUE</code>, carregando o resultado no cache de resultados do Oracle.</li>
 <li>grava o SQL das tabelas geradas em <code>ML_FEATURE_LINEAGE</code>, por meio de <code>Publish_ML_FEATURE_LINEAGE()</code>.</li>
 </ul>
 </section>

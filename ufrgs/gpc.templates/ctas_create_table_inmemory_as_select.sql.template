@@ -15,7 +15,8 @@
 #' | `{{tag_table_name}}` | nome da tabela, com prefixo `IM_` |
 #' | `{{tag_query_content}}` | SQL renderizado da query |
 #' | `{{tag_bind_variables}}` | declarações das variáveis do bloco PL/SQL |
-#' | `{{tag_parallel_degree}}` | grau de paralelismo do `SELECT` |
+#' | `{{tag_parallel_degree}}` | grau `nThreadsInsert`, registrado no comentário do bloco |
+#' | `{{tag_hints}}` | hints do `SELECT`: `PARALLEL` e os hints de `DbHints()` |
 #' | `{{tag_partition_clause}}` | cláusula de particionamento |
 #'
 #' Etapas: remoção da tabela, ignorando o erro ORA-00942 (tabela inexistente);
@@ -45,6 +46,7 @@
   {{tag_query_content}}
   {{tag_bind_variables}}
   {{tag_parallel_degree}}
+  {{tag_hints}}
   {{tag_partition_clause}}
 */
 DECLARE
@@ -92,7 +94,7 @@ BEGIN
       NO FLASHBACK ARCHIVE
     AS
     SELECT
-      /*+ QB_NAME({{tag_id}}) PARALLEL({{tag_parallel_degree}}) */ *
+      /*+ QB_NAME({{tag_id}}) {{tag_hints}} */ *
     FROM (
       {{tag_query_content}}
     )

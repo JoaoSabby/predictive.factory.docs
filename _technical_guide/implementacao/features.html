@@ -2692,6 +2692,7 @@ Figura&nbsp;6.1: Execução de uma lineage: CTAS auditados, tabela final e compo
 </ol></li>
 <li><strong>Auditoria por CTAS:</strong> <code>DbCreateTableMemoryFromQuery()</code> insere no hint <code>QB_NAME</code> uma tag <code>CTAS_</code> com oito caracteres de um UUID, executa o CTAS e devolve o documento de <code>DbAudit()</code>, com oito nós de diagnóstico (<a href="#tbl-nos-auditoria" class="quarto-xref">Tabela&nbsp;<span>6.5</span></a>). A lineage acumula esses documentos em <code>lineageSteps</code>, e a tabela final é o último item.</li>
 <li><strong>Reaproveitamento:</strong> com <code>featureGenerationProcessed = TRUE</code>, a lineage retorna o nome da tabela sem executar, pois o contexto já foi publicado.</li>
+<li><strong>Hints de comando:</strong> <code>DbHints()</code>, aplicada ao final da consulta <code>dbplyr</code>, define os hints do otimizador para o comando inteiro, como <code>PARALLEL(8)</code> e <code>NO_MONITOR</code>; <code>DbCreateTableMemoryFromQuery()</code> os leva ao bloco de hints do CTAS, ao lado de <code>QB_NAME</code>.</li>
 </ul>
 <div id="tbl-literais" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[32,68]">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -2812,7 +2813,7 @@ Nota
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Linhas e tempos reais do plano:</strong> o template de CTAS não inclui o hint <code>GATHER_PLAN_STATISTICS</code>; por isso, <code>plan_operations</code> traz as estimativas do otimizador, e não as linhas e os tempos medidos na execução.</p>
+<p><strong>Linhas e tempos reais do plano:</strong> o template de CTAS não inclui o hint <code>GATHER_PLAN_STATISTICS</code>; por isso, <code>plan_operations</code> traz as estimativas do otimizador, e não as linhas e os tempos medidos na execução. Para medi-los, basta incluir <code>GATHER_PLAN_STATISTICS</code> nos hints de <code>DbHints()</code> da etapa.</p>
 </div>
 </div>
 </section>

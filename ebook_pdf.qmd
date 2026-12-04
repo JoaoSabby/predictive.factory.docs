@@ -10,7 +10,6 @@ author:
   - "HELDT, Rodrigo (UFRGS)"
   - "BECKER, João L. (FGV EAESP)"
   - "LUCE, Fernando B. (UFRGS)"
-  - "ANZANELLO, Michel J. (UFRGS)"
   - "ZABALA, Filipe J. (UFRGS)"
 date: today
 lang: pt-BR

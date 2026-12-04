@@ -1300,12 +1300,6 @@ div.csl-indent {
 
     
   
-    <div>
-    <div class="quarto-title-meta-heading">Data de Modificação</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date-modified">03/12/2026</p>
-    </div>
-  </div>
     
   </div>
   
@@ -1314,11 +1308,24 @@ div.csl-indent {
 </header>
 
 
-<p>A <a href="../apendices/glossario.html#gl-predictive-factory" class="termo-glossario" data-gl-def="Engine de modelagem preditiva do projeto: o conjunto de funções R em gpc.predictive.factory que gera features, treina, avalia, prediz e publica os resultados de qualquer learning task. Ver @sec-arquitetura.">Predictive Factory</a> é a engine de modelagem preditiva desenvolvida no projeto da Universidade Federal do Rio Grande do Sul (UFRGS) com o Banco do Estado do Rio Grande do Sul (Banrisul). Ela leva para a operação mensal do banco o método de customer churn prediction publicado por <span class="citation" data-cites="brito2024">Brito et al. (<a href="../apendices/referencias.html#ref-brito2024" role="doc-biblioref">2024</a>)</span>: gera as features a partir dos dados do Oracle Database, treina e avalia um modelo de Machine Learning para cada target e publica as predições com rastreabilidade de ponta a ponta.</p>
-<p>A mesma Predictive Factory atende a três <a href="../apendices/glossario.html#gl-learning-task" class="termo-glossario" data-gl-def="Problema de aprendizado definido por um evento a prever (target) sobre uma população, com período e horizonte próprios. No projeto, cada learning task é uma pasta gpc.predictive.<task> com o seu _Main.R e a sua Generate_TARGET(); a Predictive Factory executa o restante do pipeline. Ver @sec-arquitetura.">learning tasks</a>: a deserção de clientes (<code>DESERCAO</code>) e a entrada e a saída de consentimentos de Open Finance (<code>OF_INFLOW_AUTHORISED</code> e <code>OF_OUTFLOW</code>). Cada learning task define apenas o seu evento; a geração das features, a modelagem, a predição e a publicação são comuns.</p>
+<p>A <a href="../apendices/glossario.html#gl-predictive-factory" class="termo-glossario" data-gl-def="Engine de modelagem preditiva do projeto: o conjunto de funções R em gpc.predictive.factory que gera features, treina, avalia, prediz e publica os resultados de qualquer learning task.">Predictive Factory</a> é a engine de modelagem preditiva desenvolvida no projeto da Universidade Federal do Rio Grande do Sul (UFRGS) com o Banco do Estado do Rio Grande do Sul (Banrisul). Ela leva para a operação mensal do banco o método de customer churn prediction publicado por <span class="citation" data-cites="brito2024">Brito et al. (<a href="../apendices/referencias.html#ref-brito2024" role="doc-biblioref">2024</a>)</span>: gera as features a partir dos dados do Oracle Database, treina e avalia um modelo de Machine Learning para cada target e publica as predições com rastreabilidade de ponta a ponta.</p>
+<p>A mesma Predictive Factory atende a três <a href="../apendices/glossario.html#gl-learning-task" class="termo-glossario" data-gl-def="Problema de aprendizado definido por um evento a prever (target) sobre uma população, com período e horizonte próprios. No projeto, cada learning task é uma pasta gpc.predictive.<task> com o seu _Main.R e a sua Generate_TARGET(); a Predictive Factory executa o restante do pipeline.">learning tasks</a>: a deserção de clientes (<code>DESERCAO</code>) e a entrada e a saída de consentimentos de Open Finance (<code>OF_INFLOW_AUTHORISED</code> e <code>OF_OUTFLOW</code>). Cada learning task define apenas o seu evento; a geração das features, a modelagem, a predição e a publicação são comuns.</p>
 <section id="sec-objetivo-guia" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="sec-objetivo-guia"><span class="header-section-number">1.1</span> Objetivo deste guia</h2>
 <p>Este Technical Guide documenta o método, a arquitetura e o código da Predictive Factory, para que as equipes de Data Science, de dados e de negócio possam entender, operar e evoluir o projeto. O guia é também a especificação da implementação: o código descrito está na pasta <code>ufrgs/</code> do repositório, e a referência das funções é gerada dos seus cabeçalhos roxygen. Ele substitui os relatórios técnicos dos entregáveis anteriores no que se refere ao modelo e à sua implementação.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Escopo.</strong> As otimizações de banco de dados, de sistema operacional e de compilação descritas neste guia estavam fora do escopo do projeto, mas foram fundamentais para viabilizar o tempo de processamento das learning tasks (<a href="../implementacao/arquitetura.html#sec-escopo-otimizacoes" class="quarto-xref"><span>Seção 5.7.1</span></a>).</p>
+</div>
+</div>
 </section>
 <section id="sec-organizacao-guia" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="sec-organizacao-guia"><span class="header-section-number">1.2</span> Organização</h2>

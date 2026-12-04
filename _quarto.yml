@@ -16,27 +16,6 @@ project:
 book:
   title: "Predictive Factory"
   subtitle: "Technical Guide"
-  author:
-    - name: "BRITO, João B. G."
-      affiliation: "UFRGS"
-    - name: "PERES, Renan"
-      affiliation: "Banrisul"
-    - name: "SILVEIRA, Cleo S."
-      affiliation: "UFRGS"
-    - name: "BUCCO, Guilherme B."
-      affiliation: "UFRGS"
-    - name: "MULLER, Gláucio"
-      affiliation: "Banrisul"
-    - name: "HELDT, Rodrigo"
-      affiliation: "UFRGS"
-    - name: "BECKER, João L."
-      affiliation: "FGV EAESP"
-    - name: "LUCE, Fernando B."
-      affiliation: "UFRGS"
-    - name: "ANZANELLO, Michel J."
-      affiliation: "UFRGS"
-    - name: "ZABALA, Filipe J."
-      affiliation: "UFRGS"
   description: "Technical Guide da Predictive Factory: fundamentos, arquitetura, features, modeling e referência das funções."
   favicon: images/favicon.png
   search:
@@ -217,7 +196,6 @@ format:
     lightbox: auto
     link-external-newwindow: true
     link-external-icon: true
-    date-modified: last-modified
     include-in-header:
       - file: recursos/acessibilidade.html
     include-after-body:

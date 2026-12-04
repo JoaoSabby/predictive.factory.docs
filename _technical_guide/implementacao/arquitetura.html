@@ -1325,24 +1325,29 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#ciclo-de-vida-das-tabelas" id="toc-ciclo-de-vida-das-tabelas" class="nav-link" data-scroll-target="#ciclo-de-vida-das-tabelas"><span class="header-section-number">5.2.1</span> Ciclo de vida das tabelas</a></li>
   <li><a href="#identificadores" id="toc-identificadores" class="nav-link" data-scroll-target="#identificadores"><span class="header-section-number">5.2.2</span> Identificadores</a></li>
-  <li><a href="#reaproveitamento-das-features" id="toc-reaproveitamento-das-features" class="nav-link" data-scroll-target="#reaproveitamento-das-features"><span class="header-section-number">5.2.3</span> Reaproveitamento das features</a></li>
+  <li><a href="#sec-reaproveitamento-features" id="toc-sec-reaproveitamento-features" class="nav-link" data-scroll-target="#sec-reaproveitamento-features"><span class="header-section-number">5.2.3</span> Reaproveitamento das features</a></li>
   </ul></li>
   <li><a href="#sec-modelo-er" id="toc-sec-modelo-er" class="nav-link" data-scroll-target="#sec-modelo-er"><span class="header-section-number">5.3</span> Modelo entidade-relacionamento</a>
   <ul class="collapse">
   <li><a href="#implementação-no-oracle-database" id="toc-implementação-no-oracle-database" class="nav-link" data-scroll-target="#implementação-no-oracle-database"><span class="header-section-number">5.3.1</span> Implementação no Oracle Database</a></li>
-  <li><a href="#espelho-no-duckdb" id="toc-espelho-no-duckdb" class="nav-link" data-scroll-target="#espelho-no-duckdb"><span class="header-section-number">5.3.2</span> Espelho no DuckDB</a></li>
+  <li><a href="#sec-projeto-fisico-oracle" id="toc-sec-projeto-fisico-oracle" class="nav-link" data-scroll-target="#sec-projeto-fisico-oracle"><span class="header-section-number">5.3.2</span> Projeto físico no Oracle Database</a></li>
+  <li><a href="#espelho-no-duckdb" id="toc-espelho-no-duckdb" class="nav-link" data-scroll-target="#espelho-no-duckdb"><span class="header-section-number">5.3.3</span> Espelho no DuckDB</a></li>
   </ul></li>
   <li><a href="#sec-contratos" id="toc-sec-contratos" class="nav-link" data-scroll-target="#sec-contratos"><span class="header-section-number">5.4</span> Contratos</a></li>
-  <li><a href="#sec-qualidade" id="toc-sec-qualidade" class="nav-link" data-scroll-target="#sec-qualidade"><span class="header-section-number">5.5</span> Qualidade e padrões</a></li>
+  <li><a href="#sec-qualidade" id="toc-sec-qualidade" class="nav-link" data-scroll-target="#sec-qualidade"><span class="header-section-number">5.5</span> Qualidade e padrões</a>
+  <ul class="collapse">
+  <li><a href="#sec-atributos-qualidade" id="toc-sec-atributos-qualidade" class="nav-link" data-scroll-target="#sec-atributos-qualidade"><span class="header-section-number">5.5.1</span> Atributos de qualidade auditados</a></li>
+  </ul></li>
   <li><a href="#sec-independencia-linguagem" id="toc-sec-independencia-linguagem" class="nav-link" data-scroll-target="#sec-independencia-linguagem"><span class="header-section-number">5.6</span> Independência de linguagem</a>
   <ul class="collapse">
   <li><a href="#sec-requisito-independencia" id="toc-sec-requisito-independencia" class="nav-link" data-scroll-target="#sec-requisito-independencia"><span class="header-section-number">5.6.1</span> Requisito</a></li>
   </ul></li>
   <li><a href="#sec-infraestrutura" id="toc-sec-infraestrutura" class="nav-link" data-scroll-target="#sec-infraestrutura"><span class="header-section-number">5.7</span> Infraestrutura</a>
   <ul class="collapse">
-  <li><a href="#sec-nucleos-fisicos" id="toc-sec-nucleos-fisicos" class="nav-link" data-scroll-target="#sec-nucleos-fisicos"><span class="header-section-number">5.7.1</span> Uso dos núcleos físicos</a></li>
-  <li><a href="#sec-compilacao" id="toc-sec-compilacao" class="nav-link" data-scroll-target="#sec-compilacao"><span class="header-section-number">5.7.2</span> Compilação</a></li>
-  <li><a href="#sec-tuned" id="toc-sec-tuned" class="nav-link" data-scroll-target="#sec-tuned"><span class="header-section-number">5.7.3</span> Perfil do sistema operacional</a></li>
+  <li><a href="#sec-escopo-otimizacoes" id="toc-sec-escopo-otimizacoes" class="nav-link" data-scroll-target="#sec-escopo-otimizacoes"><span class="header-section-number">5.7.1</span> Escopo das otimizações de ambiente</a></li>
+  <li><a href="#sec-nucleos-fisicos" id="toc-sec-nucleos-fisicos" class="nav-link" data-scroll-target="#sec-nucleos-fisicos"><span class="header-section-number">5.7.2</span> Uso dos núcleos físicos</a></li>
+  <li><a href="#sec-compilacao" id="toc-sec-compilacao" class="nav-link" data-scroll-target="#sec-compilacao"><span class="header-section-number">5.7.3</span> Compilação</a></li>
+  <li><a href="#sec-tuned" id="toc-sec-tuned" class="nav-link" data-scroll-target="#sec-tuned"><span class="header-section-number">5.7.4</span> Perfil do sistema operacional</a></li>
   </ul></li>
   <li><a href="#sec-execucao" id="toc-sec-execucao" class="nav-link" data-scroll-target="#sec-execucao"><span class="header-section-number">5.8</span> Execução</a></li>
   </ul>
@@ -1363,12 +1368,6 @@ div.csl-indent {
 
     
   
-    <div>
-    <div class="quarto-title-meta-heading">Data de Modificação</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date-modified">03/12/2026</p>
-    </div>
-  </div>
     
   </div>
   
@@ -1379,7 +1378,7 @@ div.csl-indent {
 
 <!-- Arquitetura da Predictive Factory: fluxo completo, fluxo de dados, modelo
      entidade-relacionamento, contratos, qualidade e infraestrutura. -->
-<p>A <a href="../apendices/glossario.html#gl-predictive-factory" class="termo-glossario" data-gl-def="Engine de modelagem preditiva do projeto: o conjunto de funções R em gpc.predictive.factory que gera features, treina, avalia, prediz e publica os resultados de qualquer learning task. Ver @sec-arquitetura.">Predictive Factory</a> é a engine de modelagem preditiva do projeto: o conjunto de funções R, em <code>gpc.predictive.factory</code>, que gera as features, treina, avalia, prediz e publica os resultados de qualquer <a href="../apendices/glossario.html#gl-learning-task" class="termo-glossario" data-gl-def="Problema de aprendizado definido por um evento a prever (target) sobre uma população, com período e horizonte próprios. No projeto, cada learning task é uma pasta gpc.predictive.<task> com o seu _Main.R e a sua Generate_TARGET(); a Predictive Factory executa o restante do pipeline. Ver @sec-arquitetura.">learning task</a>. Cada learning task é uma pasta <code>gpc.predictive.&lt;task&gt;</code> com o seu <code>_Main.R</code> e a sua <code>Generate_TARGET()</code>, que definem o evento a prever; todo o restante é comum. Três learning tasks usam a Predictive Factory: deserção de clientes (<code>DESERCAO</code>) e entrada e saída de consentimentos de Open Finance (<code>OF_INFLOW_AUTHORISED</code> e <code>OF_OUTFLOW</code>).</p>
+<p>A <a href="../apendices/glossario.html#gl-predictive-factory" class="termo-glossario" data-gl-def="Engine de modelagem preditiva do projeto: o conjunto de funções R em gpc.predictive.factory que gera features, treina, avalia, prediz e publica os resultados de qualquer learning task.">Predictive Factory</a> é a engine de modelagem preditiva do projeto: o conjunto de funções R, em <code>gpc.predictive.factory</code>, que gera as features, treina, avalia, prediz e publica os resultados de qualquer <a href="../apendices/glossario.html#gl-learning-task" class="termo-glossario" data-gl-def="Problema de aprendizado definido por um evento a prever (target) sobre uma população, com período e horizonte próprios. No projeto, cada learning task é uma pasta gpc.predictive.<task> com o seu _Main.R e a sua Generate_TARGET(); a Predictive Factory executa o restante do pipeline.">learning task</a>. Cada learning task é uma pasta <code>gpc.predictive.&lt;task&gt;</code> com o seu <code>_Main.R</code> e a sua <code>Generate_TARGET()</code>, que definem o evento a prever; todo o restante é comum. Três learning tasks usam a Predictive Factory: deserção de clientes (<code>DESERCAO</code>) e entrada e saída de consentimentos de Open Finance (<code>OF_INFLOW_AUTHORISED</code> e <code>OF_OUTFLOW</code>).</p>
 <p>A <a href="#fig-ufrgs" class="quarto-xref">Figura&nbsp;<span>5.1</span></a> mostra a organização do código. As pastas são irmãs no servidor (<code>/soft/bdq/link/ufrgs/</code>) e estão reproduzidas na pasta <code>ufrgs/</code> do repositório deste guia, que é a especificação da implementação.</p>
 <div id="fig-ufrgs" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Árvore de pastas de ufrgs: gpc.gerais, gpc.templates, gpc.predictive.factory e as três learning tasks, com os arquivos principais de cada uma.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1398,7 +1397,7 @@ Figura&nbsp;5.1: Organização do código em pastas irmãs: funções corporativ
 <li><code>_Main.R</code> define a pasta da learning task e carrega o ambiente corporativo por <code>source("../gpc.predictive.factory/_Setup.R")</code>;</li>
 <li><code>SourceFuncoesProjeto("gpc.predictive.factory")</code> carrega as funções da Predictive Factory, uma por arquivo;</li>
 <li><code>RunPipeline()</code> verifica se o modelo já existe no Oracle ou no DuckDB nativo (nesse caso, completa o deploy pendente e encerra sem reprocessar), calcula as datas e chama <code>targets::tar_make()</code> com o script <code>_targets.R</code>, que monta o grafo por <code>BuildPipeline()</code>;</li>
-<li>após o <code>tar_make()</code>, <code>RunPipeline()</code> publica os logs, consolida os resultados no DuckDB nativo, faz o <a href="../apendices/glossario.html#gl-deploy" class="termo-glossario" data-gl-def="Na Predictive Factory, disponibilização dos resultados de uma execução a partir do banco em memória (im): no banco nativo do DuckDB, por DeployDuckdb(), e no Oracle Database, por DeployOracle(), que os torna disponíveis aos usuários do Oracle. Ver @sec-fluxo-dados.">deploy</a> no Oracle e libera a memória.</li>
+<li>após o <code>tar_make()</code>, <code>RunPipeline()</code> publica os logs, consolida os resultados no DuckDB nativo, faz o <a href="../apendices/glossario.html#gl-deploy" class="termo-glossario" data-gl-def="Na Predictive Factory, disponibilização dos resultados de uma execução a partir do banco em memória (im): no banco nativo do DuckDB, por DeployDuckdb(), e no Oracle Database, por DeployOracle(), que os torna disponíveis aos usuários do Oracle.">deploy</a> no Oracle e libera a memória.</li>
 </ol>
 <div class="cell" data-eval="true" data-layout-align="default">
 <div class="cell-output-display">
@@ -1690,8 +1689,8 @@ Tabela&nbsp;5.3: Identificadores provisórios e definitivos
 </div>
 <p>Com os identificadores definitivos em <code>im</code>, o banco em memória é a única origem dos dois deploys: <code>DeployDuckdb()</code> copia para <code>dk</code> e <code>DeployOracle()</code> copia para o Oracle, pelo catálogo <code>ora_bulk</code>. Duas propriedades do DuckDB orientam essa ordem. Uma transação grava em um único banco anexado; por isso, <code>AssignIdentifiers_ML_IM()</code> chama <code>nextval()</code> fora da transação que atualiza <code>im</code>, e cada deploy grava em um só destino. E a sequence avança mesmo quando a operação falha; uma falha deixa uma lacuna na numeração, sem efeito sobre a integridade referencial <span class="citation" data-cites="duckdbquack">(<a href="../apendices/referencias.html#ref-duckdbquack" role="doc-biblioref">DuckDB Foundation, 2026</a>)</span>. Os dois deploys copiam apenas as linhas cujo identificador ainda não está no destino, o que os torna idempotentes. Duas regras completam o desenho: a lineage e a feature store de uma geração recalculada substituem as de <code>dk</code>, para que os dois destinos tenham o mesmo snapshot; e, depois do deploy a partir de <code>im</code>, <code>DeployOracle(origem = "dk")</code> copia para o Oracle as linhas das gerações reaproveitadas que ainda faltam lá.</p>
 </section>
-<section id="reaproveitamento-das-features" class="level3" data-number="5.2.3">
-<h3 data-number="5.2.3" class="anchored" data-anchor-id="reaproveitamento-das-features"><span class="header-section-number">5.2.3</span> Reaproveitamento das features</h3>
+<section id="sec-reaproveitamento-features" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="sec-reaproveitamento-features"><span class="header-section-number">5.2.3</span> Reaproveitamento das features</h3>
 <p>A geração de features depende só do contexto (data de referência das features, summary window e landmark window), e não da learning task. <code>CheckFeatureGenerationExists()</code> consulta <code>ora.ML_FEATURE_GENERATION</code>; quando o contexto já foi publicado, as lineages e a composição da feature store retornam sem executar, e <code>Publish_ML_FEATURE_STORE()</code> lê a feature store de <code>dk</code>. É o caso comum quando várias learning tasks rodam sobre a mesma data de referência: a primeira gera as features e as seguintes as reaproveitam.</p>
 </section>
 </section>
@@ -1886,14 +1885,93 @@ Figura&nbsp;5.6: Modelo entidade-relacionamento: registro do modelo e resultados
 <li><strong>Padrões do cliente:</strong> todas as cláusulas declaradas, inclusive as de valor padrão (<code>STORAGE</code>, <code>INITRANS</code>, <code>SEGMENT CREATION</code>, <code>LOGGING</code>).</li>
 </ul>
 </section>
-<section id="espelho-no-duckdb" class="level3" data-number="5.3.2">
-<h3 data-number="5.3.2" class="anchored" data-anchor-id="espelho-no-duckdb"><span class="header-section-number">5.3.2</span> Espelho no DuckDB</h3>
+<section id="sec-projeto-fisico-oracle" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="sec-projeto-fisico-oracle"><span class="header-section-number">5.3.2</span> Projeto físico no Oracle Database</h3>
+<p>As tabelas corporativas lidas pelas lineages, acessadas por <code>Db("&lt;TABELA&gt;")</code>, e as tabelas <code>ML_*</code> seguem um padrão físico único, voltado ao processamento analítico (OLAP) de alto volume <span class="citation" data-cites="oraclevldb19 oracleadmin19">(<a href="../apendices/referencias.html#ref-oraclevldb19" role="doc-biblioref">Oracle Corporation, 2019</a>, <a href="../apendices/referencias.html#ref-oracleadmin19" role="doc-biblioref">2026a</a>)</span>. Esse padrão integra as otimizações de ambiente realizadas além do escopo do projeto (<a href="#sec-escopo-otimizacoes" class="quarto-xref"><span>Seção 5.7.1</span></a>); por isso, o DDL das tabelas corporativas não faz parte desta entrega e esta seção descreve o padrão adotado. Todas as tabelas foram recarregadas do zero por carga direta (direct path), condição para que a compressão e a ordenação física se apliquem a todos os blocos. O particionamento e o Advanced Compression são opções licenciadas do Oracle Database Enterprise Edition, adquiridas pela instituição.</p>
+<p><strong>Colunas de particionamento.</strong> Toda tabela longitudinal tem <code>DATA_REFERENCIA DATE NOT NULL</code>, sempre no primeiro dia do mês (<code>YYYY-MM-01</code>), e <code>SEQUENCIA_CLIENTE NUMBER(9) NOT NULL</code>. A obrigatoriedade de <code>DATA_REFERENCIA</code> não é apenas de modelagem: a chave de uma partição por intervalo não aceita nulo.</p>
+<p><strong>Particionamento composto.</strong> As tabelas longitudinais são particionadas por intervalo mensal em <code>DATA_REFERENCIA</code> (<code>INTERVAL (NUMTOYMINTERVAL(1, 'MONTH'))</code>) e subparticionadas por hash em <code>SEQUENCIA_CLIENTE</code>, com 16 subpartições. A tabela <code>CLIENTE</code>, sem <code>DATA_REFERENCIA</code>, é particionada apenas por hash em <code>SEQUENCIA_CLIENTE</code>, também com 16 partições. A quantidade é uma potência de 2, condição para que o hash distribua as linhas de forma equilibrada, e é a mesma em todas as tabelas: assim, a junção por <code>SEQUENCIA_CLIENTE</code> ocorre partição a partição (full partition-wise join), e a consulta de um mês lê apenas a partição desse mês (partition pruning).</p>
+<p><strong>Selagem das partições (seal).</strong> Uma partição mensal encerrada passa a ser somente leitura (<code>READ ONLY</code>) e é renomeada de acordo com o mês a que se refere, no formato <code>P_&lt;TABELA&gt;_DATA_REFERENCIA_YYYYMM01</code>. O nome substitui o nome gerado pelo sistema na criação da partição por intervalo e identifica o mês sem consulta ao dicionário; o estado somente leitura impede alteração do histórico já usado em treinos e predições.</p>
+<p><strong>Ordenação física.</strong> <code>CLUSTERING BY LINEAR ORDER</code> alinha a ordem dos dados no disco ao acesso mais frequente das sumarizações, de modo que as linhas de um mesmo cliente fiquem em blocos contíguos. A ordenação é aplicada na carga direta e na movimentação de dados (<code>YES ON LOAD YES ON DATA MOVEMENT</code>). A ordem linear atende ao acesso pela chave inicial; a ordem intercalada (<code>INTERLEAVED</code>) atende a filtros em várias colunas independentes, com maior ganho quando há zone maps.</p>
+<p><strong>Armazenamento.</strong> As tabelas usam <code>ROW STORE COMPRESS ADVANCED</code> e os índices, <code>COMPRESS ADVANCED HIGH</code>, ambos do Advanced Compression. As vantagens para o pipeline são:</p>
+<ul>
+<li><strong>Menos leitura de disco:</strong> a mesma quantidade de linhas ocupa menos blocos, o que reduz o volume lido nas varreduras completas típicas das sumarizações.</li>
+<li><strong>Mais dados em memória:</strong> os blocos permanecem comprimidos no buffer cache, que passa a conter mais linhas no mesmo espaço.</li>
+<li><strong>Compressão mantida em DML convencional:</strong> ao contrário da compressão básica, que só comprime em carga direta, a compressão avançada também comprime as linhas inseridas por DML convencional.</li>
+<li><strong>Menor armazenamento:</strong> segmentos e backups menores, inclusive dos índices, cuja compressão avançada dispensa a escolha manual do prefixo comprimido.</li>
+</ul>
+<p>Como as tabelas recebem apenas inserções, <code>PCTFREE 0</code> dispensa o espaço reservado a atualizações e <code>INITRANS 1</code> reduz o espaço de transações por bloco; uma tabela que passe a receber <code>UPDATE</code> deve voltar a ter <code>PCTFREE</code> maior que zero.</p>
+<p><strong>Tipos, restrições e índices.</strong> Cada coluna tem tipo de dado com a precisão exata do domínio, e as colunas obrigatórias são declaradas <code>NOT NULL</code>, o que informa o otimizador e evita conversões implícitas nas junções. Os índices de tabelas particionadas são locais (<code>LOCAL</code>), um segmento por partição; os índices bitmap, também locais, atendem colunas de baixa cardinalidade e a star transformation. Colunas virtuais expõem expressões derivadas sem ocupar armazenamento e podem receber estatísticas e índices; por não poderem ser criadas por CTAS, exigem <code>CREATE TABLE</code> seguido de <code>INSERT /*+ APPEND */</code>.</p>
+<p><strong>Identificação no banco.</strong> As tabelas são identificadas por <code>ANNOTATIONS</code> (atualização 19.28 ou posterior), pares de nome e valor gravados no dicionário de dados, como a origem (<code>TABLE_ORIGIN</code>), o papel (<code>TABLE_ROLE</code>) e o ciclo de vida (<code>TABLE_LIFECYCLE</code>) da tabela, consultáveis sem documentação externa.</p>
+<p><strong>Sessão OLAP.</strong> Na execução em lote (fora do RStudio), cada conexão aberta por <code>ConexaoDB()</code> executa o script de configuração da sessão, <code>gpc.predictive.factory/Sources/CONFIGURAR_SESSAO_OLAP.sql</code>, cujo caminho é indicado pela variável de ambiente <code>R_ORACLE_OLAP_SESSION</code> (<a href="#tbl-sessao-olap" class="quarto-xref">Tabela&nbsp;<span>5.5</span></a>). O perfil prioriza throughput e preserva resultados exatos. A In-Memory Column Store é usada nos recursos disponíveis na licença do Enterprise Edition 19.32 <span class="citation" data-cites="oracleinmemory19">(<a href="../apendices/referencias.html#ref-oracleinmemory19" role="doc-biblioref">Oracle Corporation, 2026c</a>)</span>; parâmetros que dependem de <code>ALTER SYSTEM</code>, de licenças adicionais ou de hardware Exadata ficam fora do script, sob administração do DBA.</p>
+<div id="tbl-sessao-olap" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,40,36]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sessao-olap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;5.5: Configuração da sessão OLAP
+</figcaption>
+<div aria-describedby="tbl-sessao-olap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 40%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frente</th>
+<th style="text-align: left;">Parâmetros</th>
+<th style="text-align: left;">Efeito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Paralelismo</td>
+<td style="text-align: left;"><code>ENABLE PARALLEL DML</code>, <code>DDL</code> e <code>QUERY</code>; <code>PARALLEL_DEGREE_POLICY = AUTO</code>; <code>PARALLEL_DEGREE_LIMIT = CPU</code></td>
+<td style="text-align: left;">Auto DOP limitado à CPU, com statement queuing e In-Memory Parallel Execution</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Otimizador</td>
+<td style="text-align: left;"><code>OPTIMIZER_MODE = ALL_ROWS</code>; planos adaptativos; <code>OPTIMIZER_DYNAMIC_SAMPLING = 4</code>; custos de índice neutros</td>
+<td style="text-align: left;">Plano de menor custo total para varreduras, junções e agregações extensas</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">In-Memory</td>
+<td style="text-align: left;"><code>INMEMORY_QUERY = ENABLE</code>; <code>OPTIMIZER_INMEMORY_AWARE = TRUE</code></td>
+<td style="text-align: left;">Uso da In-Memory Column Store com o modelo de custo correspondente</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transformações</td>
+<td style="text-align: left;"><code>STAR_TRANSFORMATION_ENABLED = TRUE</code>; <code>QUERY_REWRITE_ENABLED = TRUE</code>; <code>QUERY_REWRITE_INTEGRITY = TRUSTED</code></td>
+<td style="text-align: left;">Star transformation e query rewrite apoiados nas restrições <code>RELY</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resultados exatos</td>
+<td style="text-align: left;"><code>APPROX_FOR_AGGREGATION = FALSE</code>; <code>APPROX_FOR_COUNT_DISTINCT = FALSE</code>; <code>APPROX_FOR_PERCENTILE = NONE</code></td>
+<td style="text-align: left;">Nenhuma agregação é substituída por aproximação</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Planos e cache</td>
+<td style="text-align: left;">Baselines existentes usados e não capturados; <code>RESULT_CACHE_MODE = MANUAL</code>; <code>CURSOR_SHARING = EXACT</code></td>
+<td style="text-align: left;">Estabilidade de planos sem crescimento do SQL Management Base</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Formatos</td>
+<td style="text-align: left;"><code>NLS_DATE_FORMAT = 'YYYY-MM-DD HH24:MI:SS'</code>; <code>NLS_NUMERIC_CHARACTERS = '.,'</code></td>
+<td style="text-align: left;">Conversões de data e número independentes da configuração do cliente</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="espelho-no-duckdb" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="espelho-no-duckdb"><span class="header-section-number">5.3.3</span> Espelho no DuckDB</h3>
 <p>As mesmas tabelas existem no banco nativo do DuckDB (<code>dk</code>), criadas uma única vez por <code>gpc.predictive.factory/Sources/duckdb_predictive_factory_create_tables_ML.sql</code>, que também carrega do Oracle as tabelas de biblioteca; não há cópia de histórico do Oracle para o DuckDB. A cada execução, <code>CreateMemoryTables()</code> executa <code>duckdb_predictive_factory_create_tables_dk_im.sql</code>, que gera um <code>CREATE TABLE IF NOT EXISTS im.&lt;TABELA&gt; AS SELECT * FROM dk.&lt;TABELA&gt; WHERE 0 = 1</code> por tabela <code>dk.ML_*</code>; o laço é feito em R, pois o SQL do DuckDB não tem laço procedural. As restrições do Oracle entram no próprio <code>CREATE TABLE</code>, já que o DuckDB não aceita incluí-las depois, e as funções do Oracle são traduzidas (<code>TRUNC</code> para <code>date_trunc</code>, <code>REGEXP_LIKE</code> para <code>regexp_matches</code>, <code>IS JSON</code> para <code>json_valid</code>).</p>
-<p>Os tipos são mais precisos que os do Oracle, que não tem tipo lógico, sem sinal nem de lista de valores e, por isso, guarda esses domínios como <code>NUMBER</code> ou <code>VARCHAR2</code> com uma restrição <code>CHECK</code>. No DuckDB, o tipo é refinado pelo tipo da coluna na lineage e pela regra da store (<a href="#tbl-tipos-duckdb" class="quarto-xref">Tabela&nbsp;<span>5.5</span></a>); a restrição que o tipo já garante não é repetida.</p>
+<p>Os tipos são mais precisos que os do Oracle, que não tem tipo lógico, sem sinal nem de lista de valores e, por isso, guarda esses domínios como <code>NUMBER</code> ou <code>VARCHAR2</code> com uma restrição <code>CHECK</code>. No DuckDB, o tipo é refinado pelo tipo da coluna na lineage e pela regra da store (<a href="#tbl-tipos-duckdb" class="quarto-xref">Tabela&nbsp;<span>5.6</span></a>); a restrição que o tipo já garante não é repetida.</p>
 <div id="tbl-tipos-duckdb" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[42,28,30]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tipos-duckdb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.5: Refinamento dos tipos no DuckDB
+Tabela&nbsp;5.6: Refinamento dos tipos no DuckDB
 </figcaption>
 <div aria-describedby="tbl-tipos-duckdb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1936,7 +2014,7 @@ Tabela&nbsp;5.5: Refinamento dos tipos no DuckDB
 </section>
 <section id="sec-contratos" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="sec-contratos"><span class="header-section-number">5.4</span> Contratos</h2>
-<p>Cada <a href="../apendices/glossario.html#gl-artifact" class="termo-glossario" data-gl-def="Objeto produzido e persistido por uma etapa do pipeline, como um modelo ajustado, uma base de dados ou um relatório, identificado e reutilizável pelas etapas seguintes. No projeto, é gravado no store do targets e publicado em ML_MODEL_ARTIFACT [@landau2021].">artefato</a> produzido pelo pipeline tem um contrato: um documento JSON que diz o que o artefato é, quem o produz, em que formato é gravado, a que normas se alinha e qual é a estrutura do seu conteúdo. O contrato permite que outro sistema, em outra linguagem, leia o artefato sem consultar o código que o gerou. São três níveis (<a href="#fig-contrato-niveis" class="quarto-xref">Figura&nbsp;<span>5.7</span></a>).</p>
+<p>Cada <a href="../apendices/glossario.html#gl-artifact" class="termo-glossario" data-gl-def="Objeto produzido e persistido por uma etapa do pipeline, como um modelo ajustado, uma base de dados ou um relatório, identificado e reutilizável pelas etapas seguintes. No projeto, é gravado no store do targets e publicado em ML_MODEL_ARTIFACT.">artefato</a> produzido pelo pipeline tem um contrato: um documento JSON que diz o que o artefato é, quem o produz, em que formato é gravado, a que normas se alinha e qual é a estrutura do seu conteúdo. O contrato permite que outro sistema, em outra linguagem, leia o artefato sem consultar o código que o gerou. São três níveis (<a href="#fig-contrato-niveis" class="quarto-xref">Figura&nbsp;<span>5.7</span></a>).</p>
 <div class="cell" data-eval="true" data-layout-align="default">
 <div class="cell-output-display">
 <div id="fig-contrato-niveis" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1971,7 +2049,7 @@ Figura&nbsp;5.7: Meta-contrato, contrato e objeto
 <div id="tbl-contrato-blocos" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[34,66]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-contrato-blocos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.6: Blocos do contrato de tipo
+Tabela&nbsp;5.7: Blocos do contrato de tipo
 </figcaption>
 <div aria-describedby="tbl-contrato-blocos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2026,7 +2104,7 @@ Tabela&nbsp;5.6: Blocos do contrato de tipo
 <div id="tbl-artefatos" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[6,44,12,38]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-artefatos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.7: Tipos de artefato em <code>ML_LIBRARY_ARTIFACT</code>
+Tabela&nbsp;5.8: Tipos de artefato em <code>ML_LIBRARY_ARTIFACT</code>
 </figcaption>
 <div aria-describedby="tbl-artefatos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2137,7 +2215,7 @@ Tabela&nbsp;5.7: Tipos de artefato em <code>ML_LIBRARY_ARTIFACT</code>
 <div id="tbl-metodos" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[6,36,58]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metodos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.8: Métodos em <code>ML_LIBRARY_METHOD</code>
+Tabela&nbsp;5.9: Métodos em <code>ML_LIBRARY_METHOD</code>
 </figcaption>
 <div aria-describedby="tbl-metodos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2232,7 +2310,7 @@ Figura&nbsp;5.8: Controles de qualidade da Predictive Factory, por fonte de falh
 <div id="tbl-controles" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[22,40,38]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-controles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.9: Controles e onde estão implementados
+Tabela&nbsp;5.10: Controles e onde estão implementados
 </figcaption>
 <div aria-describedby="tbl-controles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2282,7 +2360,7 @@ Tabela&nbsp;5.9: Controles e onde estão implementados
 <tr class="odd">
 <td style="text-align: left;">Código</td>
 <td style="text-align: left;">SQL renderizado estável entre meses</td>
-<td style="text-align: left;"><a href="../apendices/glossario.html#gl-bind-variable" class="termo-glossario" data-gl-def="Variável declarada no bloco PL/SQL do CTAS e referenciada no texto SQL, em vez de um valor literal escrito pelo R. Mantém constante o SQL renderizado (e o seu SHA-256) entre meses; o valor de cada mês fica apenas na declaração. Ver @sec-lineages.">bind variables</a> em todas as lineages</td>
+<td style="text-align: left;"><a href="../apendices/glossario.html#gl-bind-variable" class="termo-glossario" data-gl-def="Variável declarada no bloco PL/SQL do CTAS e referenciada no texto SQL, em vez de um valor literal escrito pelo R. Mantém constante o SQL renderizado (e o seu SHA-256) entre meses; o valor de cada mês fica apenas na declaração.">bind variables</a> em todas as lineages</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Governança</td>
@@ -2305,6 +2383,92 @@ Tabela&nbsp;5.9: Controles e onde estão implementados
 </figure>
 </div>
 <p>Os padrões de codificação também são controles: comentários de código impessoais e sem acentos, documentação completa em roxygen e nomes que seguem a terminologia internacional de Machine Learning. Para consulta às normas citadas, a plataforma <a href="https://www.iso.org/obp/ui/">ISO Online Browsing Platform</a> dá acesso gratuito às definições dos termos; para um panorama das ferramentas de MLOps, a lista <a href="https://github.com/visenger/awesome-mlops">awesome-mlops</a> é um bom ponto de partida.</p>
+<section id="sec-atributos-qualidade" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="sec-atributos-qualidade"><span class="header-section-number">5.5.1</span> Atributos de qualidade auditados</h3>
+<p>Os controles da <a href="#tbl-controles" class="quarto-xref">Tabela&nbsp;<span>5.10</span></a> garantem atributos de qualidade definidos nas normas da série SQuaRE para dados <span class="citation" data-cites="iso25012 iso5259p2">(<a href="../apendices/referencias.html#ref-iso25012" role="doc-biblioref">International Organization for Standardization, 2008</a>, <a href="../apendices/referencias.html#ref-iso5259p2" role="doc-biblioref">2024</a>)</span>, para software <span class="citation" data-cites="iso25010">(<a href="../apendices/referencias.html#ref-iso25010" role="doc-biblioref">International Organization for Standardization, 2023a</a>)</span> e para sistemas de IA <span class="citation" data-cites="iso25059">(<a href="../apendices/referencias.html#ref-iso25059" role="doc-biblioref">International Organization for Standardization, 2023b</a>)</span>, na terminologia de IA <span class="citation" data-cites="iso22989">(<a href="../apendices/referencias.html#ref-iso22989" role="doc-biblioref">International Organization for Standardization, 2022</a>)</span> e na literatura sobre reprodutibilidade <span class="citation" data-cites="nasem2019">(<a href="../apendices/referencias.html#ref-nasem2019" role="doc-biblioref">National Academies of Sciences, Engineering, and Medicine, 2019</a>)</span>. A auditoria percorre todas as etapas do pipeline, e cada atributo tem uma implementação verificável no projeto (<a href="#tbl-atributos-qualidade" class="quarto-xref">Tabela&nbsp;<span>5.11</span></a>).</p>
+<div id="tbl-atributos-qualidade" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[18,26,36,20]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-atributos-qualidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;5.11: Atributos de qualidade, implementação no projeto e fonte
+</figcaption>
+<div aria-describedby="tbl-atributos-qualidade-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 26%">
+<col style="width: 36%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Atributo</th>
+<th style="text-align: left;">O que garante</th>
+<th style="text-align: left;">Implementação no projeto</th>
+<th style="text-align: left;">Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rastreabilidade</td>
+<td style="text-align: left;">Seguir cada resultado até a sua origem</td>
+<td style="text-align: left;">Auditoria de cada CTAS (<code>GENERATE_FEATURE_LINEAGE</code>); cadeia <code>ML_FEATURE_GENERATION</code>, <code>ML_FEATURE_LINEAGE</code>, <code>ML_FEATURE_STORE</code> e <code>ML_MODEL_*</code>; eventos OpenLineage</td>
+<td style="text-align: left;"><span class="citation" data-cites="iso25012">International Organization for Standardization (<a href="../apendices/referencias.html#ref-iso25012" role="doc-biblioref">2008</a>)</span>; <span class="citation" data-cites="iso5259p2">International Organization for Standardization (<a href="../apendices/referencias.html#ref-iso5259p2" role="doc-biblioref">2024</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proveniência</td>
+<td style="text-align: left;">Saber quem produziu cada artefato, como e com quais versões</td>
+<td style="text-align: left;">Metadados SLSA e inventário CycloneDX de cada instância, com as versões dos pacotes lidas na execução</td>
+<td style="text-align: left;"><span class="citation" data-cites="w3cprov">World Wide Web Consortium (<a href="../apendices/referencias.html#ref-w3cprov" role="doc-biblioref">2013</a>)</span>; <span class="citation" data-cites="slsa">Open Source Security Foundation (<a href="../apendices/referencias.html#ref-slsa" role="doc-biblioref">2023</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reprodutibilidade</td>
+<td style="text-align: left;">Mesmos dados e mesmo código produzem o mesmo resultado</td>
+<td style="text-align: left;">Divisão da amostra por md5, sem gerador pseudoaleatório; bind variables; registro do ambiente (<code>LOG_PIPELINE_ENVIRONMENT</code>)</td>
+<td style="text-align: left;"><span class="citation" data-cites="nasem2019">National Academies of Sciences, Engineering, and Medicine (<a href="../apendices/referencias.html#ref-nasem2019" role="doc-biblioref">2019</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Conformidade</td>
+<td style="text-align: left;">Dados dentro do domínio definido</td>
+<td style="text-align: left;">Restrições do DDL e relatório <code>POINTBLANK_VALID_I</code> por lineage e por geração</td>
+<td style="text-align: left;"><span class="citation" data-cites="iso25012">International Organization for Standardization (<a href="../apendices/referencias.html#ref-iso25012" role="doc-biblioref">2008</a>)</span>; <span class="citation" data-cites="iso5259p2">International Organization for Standardization (<a href="../apendices/referencias.html#ref-iso5259p2" role="doc-biblioref">2024</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Integridade</td>
+<td style="text-align: left;">Nada parcial ou corrompido chega à produção</td>
+<td style="text-align: left;">O Oracle Database recebe somente execuções completas (<code>DeployOracle()</code>); contratos validados por JSON Schema</td>
+<td style="text-align: left;"><span class="citation" data-cites="iso25010">International Organization for Standardization (<a href="../apendices/referencias.html#ref-iso25010" role="doc-biblioref">2023a</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transparência</td>
+<td style="text-align: left;">O modelo pode ser compreendido por pessoas</td>
+<td style="text-align: left;">Model card (<code>VETIVER_MODEL_CARD</code>) e dicionário da feature store (<code>POINTBLANK_INFO</code>)</td>
+<td style="text-align: left;"><span class="citation" data-cites="iso25059">International Organization for Standardization (<a href="../apendices/referencias.html#ref-iso25059" role="doc-biblioref">2023b</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Explicabilidade</td>
+<td style="text-align: left;">Saber o que pesa na decisão do modelo</td>
+<td style="text-align: left;">Importância das features, no domínio <code>EXPLAIN</code> (<code>EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST</code>)</td>
+<td style="text-align: left;"><span class="citation" data-cites="iso22989">International Organization for Standardization (<a href="../apendices/referencias.html#ref-iso22989" role="doc-biblioref">2022</a>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Interoperabilidade</td>
+<td style="text-align: left;">Outro sistema, em outra linguagem, lê os artefatos</td>
+<td style="text-align: left;">Contratos JSON e independência de linguagem (<a href="#sec-independencia-linguagem" class="quarto-xref"><span>Seção 5.6</span></a>)</td>
+<td style="text-align: left;"><span class="citation" data-cites="iso25010">International Organization for Standardization (<a href="../apendices/referencias.html#ref-iso25010" role="doc-biblioref">2023a</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Observabilidade</td>
+<td style="text-align: left;">Medir a execução de cada etapa</td>
+<td style="text-align: left;">Telemetria por node (<code>LOG_NODE_RUN_TELEMETRY</code>) e situação do pipeline (<code>LOG_PIPELINE_PROGRESS</code>)</td>
+<td style="text-align: left;">Prática de engenharia de operações; não é termo normativo</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A replicabilidade, isto é, a obtenção de resultados consistentes com dados novos <span class="citation" data-cites="nasem2019">(<a href="../apendices/referencias.html#ref-nasem2019" role="doc-biblioref">National Academies of Sciences, Engineering, and Medicine, 2019</a>)</span>, é permitida pela estrutura: o mesmo pipeline é executado a cada mês, o tuning é encadeado e o histórico permanece em <code>ML_MODEL_REGISTRY</code> e <code>ML_MODEL_TARGET</code>. A comparação automática entre execuções, contudo, ainda não é realizada; por isso a replicabilidade não consta entre os atributos verificados.</p>
+</section>
 </section>
 <section id="sec-independencia-linguagem" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="sec-independencia-linguagem"><span class="header-section-number">5.6</span> Independência de linguagem</h2>
@@ -2366,11 +2530,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>O código do Apollo Guidance Computer pode ser lido no GitHub <span class="citation" data-cites="apollo11agc">(<a href="../apendices/referencias.html#ref-apollo11agc" role="doc-biblioref">Garry, 2016</a>)</span>, e a proposta do Jac está descrita por <span class="citation" data-cites="mars2023jaseci">Mars et al. (<a href="../apendices/referencias.html#ref-mars2023jaseci" role="doc-biblioref">2023</a>)</span>.</p>
 <section id="sec-requisito-independencia" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="sec-requisito-independencia"><span class="header-section-number">5.6.1</span> Requisito</h3>
-<p>A arquitetura da Predictive Factory minimiza a dependência da linguagem de alto nível. O R orquestra, mas o trabalho pesado e o conhecimento ficam em frameworks, formatos e bibliotecas que não dependem dele (<a href="#tbl-independencia" class="quarto-xref">Tabela&nbsp;<span>5.10</span></a>). Uma migração para Python ou Julia reescreve a orquestração e mantém dados, SQL, contratos, opções e modelos: a estrutura do pipeline, com os mesmos nodes, nomes e ordem (<code>referencia/ordem-pipeline.csv</code>), pode ser espelhada em qualquer linguagem.</p>
+<p>A arquitetura da Predictive Factory minimiza a dependência da linguagem de alto nível. O R orquestra, mas o trabalho pesado e o conhecimento ficam em frameworks, formatos e bibliotecas que não dependem dele (<a href="#tbl-independencia" class="quarto-xref">Tabela&nbsp;<span>5.12</span></a>). Uma migração para Python ou Julia reescreve a orquestração e mantém dados, SQL, contratos, opções e modelos: a estrutura do pipeline, com os mesmos nodes, nomes e ordem (<code>referencia/ordem-pipeline.csv</code>), pode ser espelhada em qualquer linguagem.</p>
 <div id="tbl-independencia" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[22,38,40]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-independencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.10: Camadas da Predictive Factory e dependência da linguagem
+Tabela&nbsp;5.12: Camadas da Predictive Factory e dependência da linguagem
 </figcaption>
 <div aria-describedby="tbl-independencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2467,11 +2631,11 @@ Figura&nbsp;5.10: Configuração de um nó Cascade Lake-SP: numeração dos núc
 <a href="https://github.com/ropensci/targets" target="_blank" rel="noopener" title="targets"><img src="../images/badges/tec-targets.svg" alt="pipeline: targets"></a>
 <a href="https://github.com/ropensci/tarchetypes" target="_blank" rel="noopener" title="tarchetypes"><img src="../images/badges/tec-tarchetypes.svg" alt="pipeline: tarchetypes"></a>
 </p>
-<p>A <a href="#tbl-processador" class="quarto-xref">Tabela&nbsp;<span>5.11</span></a> resume a configuração do servidor e o significado de cada característica <span class="citation" data-cites="intel8260 dellmx740c">(<a href="../apendices/referencias.html#ref-dellmx740c" role="doc-biblioref">Dell Technologies, 2026</a>; <a href="../apendices/referencias.html#ref-intel8260" role="doc-biblioref">Intel Corporation, 2026a</a>)</span>.</p>
+<p>A <a href="#tbl-processador" class="quarto-xref">Tabela&nbsp;<span>5.13</span></a> resume a configuração do servidor e o significado de cada característica <span class="citation" data-cites="intel8260 dellmx740c">(<a href="../apendices/referencias.html#ref-dellmx740c" role="doc-biblioref">Dell Technologies, 2026</a>; <a href="../apendices/referencias.html#ref-intel8260" role="doc-biblioref">Intel Corporation, 2026a</a>)</span>.</p>
 <div id="tbl-processador" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,30,46]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-processador-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.11: Configuração do processador e do servidor
+Tabela&nbsp;5.13: Configuração do processador e do servidor
 </figcaption>
 <div aria-describedby="tbl-processador-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2543,13 +2707,13 @@ Figura&nbsp;5.11: Configuração típica de dois soquetes (2S) da segunda geraç
 </figcaption>
 </figure>
 </div>
-<p>Esses recursos ficam ociosos na maior parte das instalações. Programas distribuídos já compilados, como o R, os pacotes e as bibliotecas dos repositórios públicos, são gerados para o conjunto de instruções x86-64 comum a todos os processadores e não usam o AVX-512 nem as unidades FMA. Na Predictive Factory, a pilha de software é compilada para o Cascade Lake (<a href="#sec-compilacao" class="quarto-xref"><span>Seção 5.7.2</span></a>), de modo que o cálculo numérico usa os registradores de 512 bits e as duas unidades FMA de cada núcleo.</p>
+<p>Esses recursos ficam ociosos na maior parte das instalações. Programas distribuídos já compilados, como o R, os pacotes e as bibliotecas dos repositórios públicos, são gerados para o conjunto de instruções x86-64 comum a todos os processadores e não usam o AVX-512 nem as unidades FMA. Na Predictive Factory, a pilha de software é compilada para o Cascade Lake (<a href="#sec-compilacao" class="quarto-xref"><span>Seção 5.7.3</span></a>), de modo que o cálculo numérico usa os registradores de 512 bits e as duas unidades FMA de cada núcleo.</p>
 <p>Os cálculos mais pesados do pipeline usam esses recursos: as distâncias entre vizinhos do ADASYN e do NearMiss, calculadas na <code>sbyadanear</code> como produto de matrizes pela oneMKL (DGEMM) com instruções AVX-512 (<a href="../fundamentos/teoria-metodos.html#sec-imbalanced" class="quarto-xref"><span>Seção 3.8</span></a>); o treinamento do XGBoost, com a construção dos histogramas e a busca das divisões das árvores em paralelo; a álgebra linear das bibliotecas numéricas; e as consultas vetorizadas do DuckDB na preparação dos dados.</p>
-<p>A pilha de software é compilada para essa microarquitetura (<a href="#tbl-pilha" class="quarto-xref">Tabela&nbsp;<span>5.12</span></a>). Os termos de High Performance Computing seguem o glossário do HECC da NASA <span class="citation" data-cites="nasahecc">(<a href="../apendices/referencias.html#ref-nasahecc" role="doc-biblioref">NASA Advanced Supercomputing Division, 2026b</a>)</span>.</p>
+<p>A pilha de software é compilada para essa microarquitetura (<a href="#tbl-pilha" class="quarto-xref">Tabela&nbsp;<span>5.14</span></a>). Os termos de High Performance Computing seguem o glossário do HECC da NASA <span class="citation" data-cites="nasahecc">(<a href="../apendices/referencias.html#ref-nasahecc" role="doc-biblioref">NASA Advanced Supercomputing Division, 2026b</a>)</span>.</p>
 <div id="tbl-pilha" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,72]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pilha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.12: Pilha de software do servidor
+Tabela&nbsp;5.14: Pilha de software do servidor
 </figcaption>
 <div aria-describedby="tbl-pilha-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2582,7 +2746,7 @@ Tabela&nbsp;5.12: Pilha de software do servidor
 </tr>
 <tr class="odd">
 <td style="text-align: left;">numactl, tuned e tuna</td>
-<td style="text-align: left;">Afinidade de memória e CPU por nó NUMA e perfis de desempenho do sistema <span class="citation" data-cites="numactl oracletuned tunedgithub tuna">(<a href="../apendices/referencias.html#ref-numactl" role="doc-biblioref">Kleen et al., 2026</a>; <a href="../apendices/referencias.html#ref-tuna" role="doc-biblioref">Linux Kernel Organization, 2026</a>; <a href="../apendices/referencias.html#ref-oracletuned" role="doc-biblioref">Oracle Corporation, 2026c</a>; <a href="../apendices/referencias.html#ref-tunedgithub" role="doc-biblioref">Red Hat, 2026</a>)</span></td>
+<td style="text-align: left;">Afinidade de memória e CPU por nó NUMA e perfis de desempenho do sistema <span class="citation" data-cites="numactl oracletuned tunedgithub tuna">(<a href="../apendices/referencias.html#ref-numactl" role="doc-biblioref">Kleen et al., 2026</a>; <a href="../apendices/referencias.html#ref-tuna" role="doc-biblioref">Linux Kernel Organization, 2026</a>; <a href="../apendices/referencias.html#ref-oracletuned" role="doc-biblioref">Oracle Corporation, 2026d</a>; <a href="../apendices/referencias.html#ref-tunedgithub" role="doc-biblioref">Red Hat, 2026</a>)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">DuckDB</td>
@@ -2594,21 +2758,39 @@ Tabela&nbsp;5.12: Pilha de software do servidor
 </tr>
 <tr class="even">
 <td style="text-align: left;">Oracle Database 19c EE</td>
-<td style="text-align: left;">Origem dos dados e destino dos resultados <span class="citation" data-cites="oracleinmemory19">(<a href="../apendices/referencias.html#ref-oracleinmemory19" role="doc-biblioref">Oracle Corporation, 2026d</a>)</span></td>
+<td style="text-align: left;">Origem dos dados e destino dos resultados <span class="citation" data-cites="oracleinmemory19">(<a href="../apendices/referencias.html#ref-oracleinmemory19" role="doc-biblioref">Oracle Corporation, 2026c</a>)</span></td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<section id="sec-nucleos-fisicos" class="level3" data-number="5.7.1">
-<h3 data-number="5.7.1" class="anchored" data-anchor-id="sec-nucleos-fisicos"><span class="header-section-number">5.7.1</span> Uso dos núcleos físicos</h3>
+<section id="sec-escopo-otimizacoes" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="sec-escopo-otimizacoes"><span class="header-section-number">5.7.1</span> Escopo das otimizações de ambiente</h3>
+<p>As otimizações de banco de dados (<a href="#sec-projeto-fisico-oracle" class="quarto-xref"><span>Seção 5.3.2</span></a>), de sistema operacional (tuned, tuna e numactl, <a href="#sec-tuned" class="quarto-xref"><span>Seção 5.7.4</span></a>), de compilação (Intel oneAPI e mimalloc, <a href="#sec-compilacao" class="quarto-xref"><span>Seção 5.7.3</span></a>) e as demais otimizações de ambiente descritas nesta seção estavam fora do escopo do projeto. Elas se tornaram, contudo, fundamentais para viabilizar um tempo de processamento que estimule a criação de novas learning tasks.</p>
+<p>A separação entre a geração de features e o modelo amplia esse efeito (<a href="#sec-reaproveitamento-features" class="quarto-xref"><span>Seção 5.2.3</span></a>): a primeira learning task de um contexto processa a geração de features, e as learning tasks seguintes com o mesmo contexto reaproveitam essa geração e seguem diretamente para a modelagem.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Desempenho.</strong> Não é papel deste documento apresentar comparativos de desempenho, de redução do uso de recursos ou de indicadores semelhantes. Há planos para esses testes, em comparação com o ambiente de produção, que se encontra no estágio anterior às otimizações.</p>
+</div>
+</div>
+</section>
+<section id="sec-nucleos-fisicos" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="sec-nucleos-fisicos"><span class="header-section-number">5.7.2</span> Uso dos núcleos físicos</h3>
 <p>As unidades FMA pertencem ao núcleo físico: o hyperthreading duplica as threads, mas não as unidades de cálculo. As 96 threads lógicas do servidor dividem as mesmas 96 unidades FMA dos 48 núcleos físicos, e duas threads de cálculo vetorial no mesmo núcleo disputam as mesmas unidades, os mesmos registradores e os mesmos caches L1 e L2. Por isso, o processamento numérico usa apenas os núcleos físicos: cada worker do tuning é fixado em núcleos físicos exclusivos, e o limite de threads segue o número de núcleos físicos, não o de threads lógicas.</p>
-<p>A configuração também distribui a carga de forma equilibrada entre os dois soquetes e entre os núcleos de cada soquete. A frequência que um núcleo sustenta depende da margem de potência e de temperatura do processador; uma carga concentrada em poucos núcleos ou em um só soquete aquece esses pontos e reduz a frequência, enquanto a carga equilibrada distribui o calor e preserva a margem para manter o clock alto durante todo o treinamento. O perfil do sistema operacional (<a href="#sec-tuned" class="quarto-xref"><span>Seção 5.7.3</span></a>) completa o ajuste, com a frequência fixada no máximo e sem migração desnecessária de threads entre núcleos.</p>
+<p>A configuração também distribui a carga de forma equilibrada entre os dois soquetes e entre os núcleos de cada soquete. A frequência que um núcleo sustenta depende da margem de potência e de temperatura do processador; uma carga concentrada em poucos núcleos ou em um só soquete aquece esses pontos e reduz a frequência, enquanto a carga equilibrada distribui o calor e preserva a margem para manter o clock alto durante todo o treinamento. O perfil do sistema operacional (<a href="#sec-tuned" class="quarto-xref"><span>Seção 5.7.4</span></a>) completa o ajuste, com a frequência fixada no máximo e sem migração desnecessária de threads entre núcleos.</p>
 <div id="tbl-beneficios-servidor" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,70]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-beneficios-servidor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.13: Benefícios da configuração do servidor
+Tabela&nbsp;5.15: Benefícios da configuração do servidor
 </figcaption>
 <div aria-describedby="tbl-beneficios-servidor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2650,13 +2832,13 @@ Tabela&nbsp;5.13: Benefícios da configuração do servidor
 </div>
 <p>A compilação para o Cascade Lake, o perfil TuneD e as bibliotecas Intel oneAPI estão disponíveis para todo o servidor, e não apenas para a Predictive Factory: qualquer aplicação em R, Python, Julia, C, C++ ou Fortran executada no ambiente HPC se beneficia da mesma configuração.</p>
 </section>
-<section id="sec-compilacao" class="level3" data-number="5.7.2">
-<h3 data-number="5.7.2" class="anchored" data-anchor-id="sec-compilacao"><span class="header-section-number">5.7.2</span> Compilação</h3>
-<p>Todas as aplicações e bibliotecas escritas em C, C++ e Fortran (o R, os pacotes com código nativo, o DuckDB, o XGBoost e a <code>sbyadanear</code>) foram compiladas com os compiladores Intel oneAPI, <code>icx</code>, <code>icpx</code> e <code>ifx</code> <span class="citation" data-cites="intelcompiler oneapi">(<a href="../apendices/referencias.html#ref-intelcompiler" role="doc-biblioref">Intel Corporation, 2026b</a>; <a href="../apendices/referencias.html#ref-oneapi" role="doc-biblioref">UXL Foundation, 2026</a>)</span>, configurados para o processador do servidor (<a href="#tbl-compilacao" class="quarto-xref">Tabela&nbsp;<span>5.14</span></a>). A análise de desempenho usa o Intel VTune Profiler.</p>
+<section id="sec-compilacao" class="level3" data-number="5.7.3">
+<h3 data-number="5.7.3" class="anchored" data-anchor-id="sec-compilacao"><span class="header-section-number">5.7.3</span> Compilação</h3>
+<p>Todas as aplicações e bibliotecas escritas em C, C++ e Fortran (o R, os pacotes com código nativo, o DuckDB, o XGBoost e a <code>sbyadanear</code>) foram compiladas com os compiladores Intel oneAPI, <code>icx</code>, <code>icpx</code> e <code>ifx</code> <span class="citation" data-cites="intelcompiler oneapi">(<a href="../apendices/referencias.html#ref-intelcompiler" role="doc-biblioref">Intel Corporation, 2026b</a>; <a href="../apendices/referencias.html#ref-oneapi" role="doc-biblioref">UXL Foundation, 2026</a>)</span>, configurados para o processador do servidor (<a href="#tbl-compilacao" class="quarto-xref">Tabela&nbsp;<span>5.16</span></a>). A análise de desempenho usa o Intel VTune Profiler.</p>
 <div id="tbl-compilacao" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,70]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-compilacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.14: Opções de compilação
+Tabela&nbsp;5.16: Opções de compilação
 </figcaption>
 <div aria-describedby="tbl-compilacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2689,13 +2871,13 @@ Tabela&nbsp;5.14: Opções de compilação
 </figure>
 </div>
 </section>
-<section id="sec-tuned" class="level3" data-number="5.7.3">
-<h3 data-number="5.7.3" class="anchored" data-anchor-id="sec-tuned"><span class="header-section-number">5.7.3</span> Perfil do sistema operacional</h3>
-<p>O servidor deixou o perfil de economia de energia (powersave) e passou ao perfil TuneD <code>hpc-ml-cascadelake</code>, criado para o projeto. Ele herda o perfil <code>throughput-performance</code> e o combina com ajustes próprios para cargas de HPC e Machine Learning <span class="citation" data-cites="oracletuned tunedgithub kernelsysctlvm">(<a href="../apendices/referencias.html#ref-oracletuned" role="doc-biblioref">Oracle Corporation, 2026c</a>; <a href="../apendices/referencias.html#ref-tunedgithub" role="doc-biblioref">Red Hat, 2026</a>; <a href="../apendices/referencias.html#ref-kernelsysctlvm" role="doc-biblioref">The Linux Kernel Documentation, 2021</a>)</span>, resumidos na <a href="#tbl-tuned" class="quarto-xref">Tabela&nbsp;<span>5.15</span></a>.</p>
+<section id="sec-tuned" class="level3" data-number="5.7.4">
+<h3 data-number="5.7.4" class="anchored" data-anchor-id="sec-tuned"><span class="header-section-number">5.7.4</span> Perfil do sistema operacional</h3>
+<p>O servidor deixou o perfil de economia de energia (powersave) e passou ao perfil TuneD <code>hpc-ml-cascadelake</code>, criado para o projeto. Ele herda o perfil <code>throughput-performance</code> e o combina com ajustes próprios para cargas de HPC e Machine Learning <span class="citation" data-cites="oracletuned tunedgithub kernelsysctlvm">(<a href="../apendices/referencias.html#ref-oracletuned" role="doc-biblioref">Oracle Corporation, 2026d</a>; <a href="../apendices/referencias.html#ref-tunedgithub" role="doc-biblioref">Red Hat, 2026</a>; <a href="../apendices/referencias.html#ref-kernelsysctlvm" role="doc-biblioref">The Linux Kernel Documentation, 2021</a>)</span>, resumidos na <a href="#tbl-tuned" class="quarto-xref">Tabela&nbsp;<span>5.17</span></a>.</p>
 <div id="tbl-tuned" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,36,40]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tuned-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.15: Ajustes do perfil TuneD <code>hpc-ml-cascadelake</code>
+Tabela&nbsp;5.17: Ajustes do perfil TuneD <code>hpc-ml-cascadelake</code>
 </figcaption>
 <div aria-describedby="tbl-tuned-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2778,7 +2960,7 @@ Tabela&nbsp;5.15: Ajustes do perfil TuneD <code>hpc-ml-cascadelake</code>
 <div id="tbl-parametros-run" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,18,58]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-parametros-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.16: Parâmetros de <code>RunPipeline()</code>
+Tabela&nbsp;5.18: Parâmetros de <code>RunPipeline()</code>
 </figcaption>
 <div aria-describedby="tbl-parametros-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2808,17 +2990,17 @@ Tabela&nbsp;5.16: Parâmetros de <code>RunPipeline()</code>
 <tr class="odd">
 <td style="text-align: left;"><code>predictionHorizon</code></td>
 <td style="text-align: left;"><code>3L</code></td>
-<td style="text-align: left;"><a href="../apendices/glossario.html#gl-prediction-horizon" class="termo-glossario" data-gl-def="Número de meses, a partir do mês seguinte à data de referência, em que o evento é observado: com horizonte 3, prevê-se se o evento ocorre até o terceiro mês seguinte, e não exatamente no terceiro. Parâmetro predictionHorizon, gravado em ML_MODEL_REGISTRY.PREDICTION_HORIZON. Ver @sec-sampling-strategy.">Prediction horizon</a>, em meses</td>
+<td style="text-align: left;"><a href="../apendices/glossario.html#gl-prediction-horizon" class="termo-glossario" data-gl-def="Número de meses, a partir do mês seguinte à data de referência, em que o evento é observado: com horizonte 3, prevê-se se o evento ocorre até o terceiro mês seguinte, e não exatamente no terceiro. Parâmetro predictionHorizon, gravado em ML_MODEL_REGISTRY.PREDICTION_HORIZON.">Prediction horizon</a>, em meses</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>summaryWindow</code></td>
 <td style="text-align: left;"><code>6L</code></td>
-<td style="text-align: left;"><a href="../apendices/glossario.html#gl-summary-window" class="termo-glossario" data-gl-def="Aggregation window que resume, em estatísticas como média, mínimo, máximo e mediana, os últimos meses até o mês de referência das features. Parâmetro summaryWindow, gravado em ML_FEATURE_GENERATION.SUMMARY_WINDOW. Ver @sec-aggregation-windows.">Summary window</a>, em meses</td>
+<td style="text-align: left;"><a href="../apendices/glossario.html#gl-summary-window" class="termo-glossario" data-gl-def="Aggregation window que resume, em estatísticas como média, mínimo, máximo e mediana, os últimos meses até o mês de referência das features. Parâmetro summaryWindow, gravado em ML_FEATURE_GENERATION.SUMMARY_WINDOW.">Summary window</a>, em meses</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>landmarkWindow</code></td>
 <td style="text-align: left;"><code>36L</code></td>
-<td style="text-align: left;"><a href="../apendices/glossario.html#gl-landmark-window" class="termo-glossario" data-gl-def="Aggregation window longa, ancorada em um marco (landmark) no passado, usada para recência, frequência e eventos raros, como portabilidades e liquidações. Parâmetro landmarkWindow, gravado em ML_FEATURE_GENERATION.LANDMARK_WINDOW. Ver @sec-aggregation-windows.">Landmark window</a>, em meses</td>
+<td style="text-align: left;"><a href="../apendices/glossario.html#gl-landmark-window" class="termo-glossario" data-gl-def="Aggregation window longa, ancorada em um marco (landmark) no passado, usada para recência, frequência e eventos raros, como portabilidades e liquidações. Parâmetro landmarkWindow, gravado em ML_FEATURE_GENERATION.LANDMARK_WINDOW.">Landmark window</a>, em meses</td>
 </tr>
 </tbody>
 </table>
@@ -2828,11 +3010,11 @@ Tabela&nbsp;5.16: Parâmetros de <code>RunPipeline()</code>
 <p>O nome do target pode variar dentro da mesma learning task, para recortes do evento (por exemplo, <code>OF_INFLOW_AUTHORISED</code> e <code>OF_INFLOW_ALL</code>). Uma segunda chamada com os mesmos parâmetros não reprocessa o modelo: a existência do registro no Oracle ou no DuckDB nativo interrompe a execução antes da geração dos dados, depois de completar um deploy pendente. Se a execução for interrompida dentro do grafo, uma nova chamada retoma o pipeline: o <code>targets</code> executa apenas os nodes que não terminaram ou cujas dependências mudaram <span class="citation" data-cites="landau2021">(<a href="../apendices/referencias.html#ref-landau2021" role="doc-biblioref">Landau, 2021</a>)</span>.</p>
 <p>Somente uma learning task é executada por vez. No início, <code>RunPipeline()</code> cria o arquivo <code>predictive_factory.lock</code> na pasta <code>gpc.predictive.factory</code>, com o modelo, o PID e a hora de início, e o remove ao final, com sucesso ou com erro. Se o arquivo já existe, outra execução está em andamento e a nova chamada é interrompida com uma mensagem que mostra o conteúdo do lock. Se o processo do R for encerrado à força, o arquivo permanece e deve ser removido manualmente.</p>
 <p>A retomada depende do catálogo <code>im</code>, porque as publicações dos nodes já concluídos estão nele e não são refeitas. Antes do <code>tar_make()</code>, <code>CheckExecutionContext_IM()</code> lê a marca <code>im.RUN_CONTEXT</code>: se ela pertence ao mesmo modelo, <code>im</code> é preservado; se pertence a outro modelo ou não existe (por exemplo, quando o banco em memória foi reiniciado), as tabelas de <code>im</code> são removidas, a nova marca é gravada e o store do <code>targets</code> é invalidado, de modo que todos os nodes são refeitos e voltam a publicar em <code>im</code>.</p>
-<p>Em seguida, <code>SetOptions()</code> carrega as opções <code>predy_*</code> de <code>Sources/options.yaml</code> na tabela <code>im.ML_LIBRARY_OPTION</code>, de onde o processo principal e os workers as leem por <code>GetOption()</code>. As principais estão na <a href="#tbl-opcoes" class="quarto-xref">Tabela&nbsp;<span>5.17</span></a>; a lista completa, com as descrições, está no capítulo de opções (<a href="opcoes.html" class="quarto-xref"><span>Capítulo 8</span></a>). Para mudar um padrão, edita-se o arquivo YAML.</p>
+<p>Em seguida, <code>SetOptions()</code> carrega as opções <code>predy_*</code> de <code>Sources/options.yaml</code> na tabela <code>im.ML_LIBRARY_OPTION</code>, de onde o processo principal e os workers as leem por <code>GetOption()</code>. As principais estão na <a href="#tbl-opcoes" class="quarto-xref">Tabela&nbsp;<span>5.19</span></a>; a lista completa, com as descrições, está no capítulo de opções (<a href="opcoes.html" class="quarto-xref"><span>Capítulo 8</span></a>). Para mudar um padrão, edita-se o arquivo YAML.</p>
 <div id="tbl-opcoes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[40,16,44]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-opcoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabela&nbsp;5.17: Principais opções da execução
+Tabela&nbsp;5.19: Principais opções da execução
 </figcaption>
 <div aria-describedby="tbl-opcoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2942,6 +3124,21 @@ INTEL CORPORATION. <strong><a href="https://www.intel.com/content/www/us/en/docs
 <div id="ref-inteltbb" class="csl-entry" role="listitem">
 INTEL CORPORATION. <strong><a href="https://www.intel.com/content/www/us/en/docs/onetbb/developer-guide-api-reference/2022-0/overview.html">Intel oneAPI Threading Building Blocks Developer Guide</a></strong>. <em>[S.l.: S.n.]</em>.
 </div>
+<div id="ref-iso25012" class="csl-entry" role="listitem">
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO/IEC 25012:2008: Software Engineering: Software Product Quality Requirements and Evaluation (SQuaRE): Data Quality Model</strong>., 2008. Disponível em: &lt;<a href="https://www.iso.org/standard/35736.html">https://www.iso.org/standard/35736.html</a>&gt;
+</div>
+<div id="ref-iso22989" class="csl-entry" role="listitem">
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology</strong>., 2022. Disponível em: &lt;<a href="https://www.iso.org/standard/74296.html">https://www.iso.org/standard/74296.html</a>&gt;
+</div>
+<div id="ref-iso25010" class="csl-entry" role="listitem">
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO/IEC 25010:2023: Systems and Software Engineering: SQuaRE: Product Quality Model</strong>., a2023. Disponível em: &lt;<a href="https://www.iso.org/standard/78176.html">https://www.iso.org/standard/78176.html</a>&gt;
+</div>
+<div id="ref-iso25059" class="csl-entry" role="listitem">
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO/IEC 25059:2023: Software Engineering: Systems and Software Quality Requirements and Evaluation (SQuaRE): Quality Model for AI Systems</strong>., b2023. Disponível em: &lt;<a href="https://www.iso.org/standard/80655.html">https://www.iso.org/standard/80655.html</a>&gt;
+</div>
+<div id="ref-iso5259p2" class="csl-entry" role="listitem">
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. <strong>ISO/IEC 5259-2:2024: Artificial Intelligence: Data Quality for Analytics and Machine Learning (ML): Part 2: Data Quality Measures</strong>., 2024. Disponível em: &lt;<a href="https://www.iso.org/standard/81860.html">https://www.iso.org/standard/81860.html</a>&gt;
+</div>
 <div id="ref-numactl" class="csl-entry" role="listitem">
 KLEEN, Andi <em>et al.</em> <strong><a href="https://github.com/numactl/numactl">numactl: NUMA Policy Control</a></strong>. <em>[S.l.: S.n.]</em>.
 </div>
@@ -2969,8 +3166,17 @@ NASA ADVANCED SUPERCOMPUTING DIVISION. <strong><span>HECC</span> Knowledge Base:
 <div id="ref-nasacascadelake" class="csl-entry" role="listitem">
 NASA ADVANCED SUPERCOMPUTING DIVISION. <strong>Cascade Lake Processor Numbering</strong>. HECC Knowledge Base, a2026. Disponível em: &lt;<a href="https://www.nas.nasa.gov/hecc/support/kb_upload/image/cascade_lake_processor_numbering.jpg">https://www.nas.nasa.gov/hecc/support/kb_upload/image/cascade_lake_processor_numbering.jpg</a>&gt;. Acesso em: 1 dez. 2026
 </div>
+<div id="ref-nasem2019" class="csl-entry" role="listitem">
+NATIONAL ACADEMIES OF SCIENCES, ENGINEERING, AND MEDICINE. <strong><a href="https://doi.org/10.17226/25303">Reproducibility and Replicability in Science</a></strong>. Washington, DC: The National Academies Press, 2019.
+</div>
+<div id="ref-slsa" class="csl-entry" role="listitem">
+OPEN SOURCE SECURITY FOUNDATION. <strong><a href="https://slsa.dev/spec/v1.0/">Supply-chain Levels for Software Artifacts (SLSA): Specification v1.0</a></strong>. <em>[S.l.: S.n.]</em>.
+</div>
 <div id="ref-openmp" class="csl-entry" role="listitem">
 OPENMP ARCHITECTURE REVIEW BOARD. <strong><a href="https://www.openmp.org/">OpenMP Application Programming Interface</a></strong>. <em>[S.l.: S.n.]</em>.
+</div>
+<div id="ref-oraclevldb19" class="csl-entry" role="listitem">
+ORACLE CORPORATION. <strong><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/vldbg/">Oracle Database 19c: VLDB and Partitioning Guide</a></strong>. <em>[S.l.: S.n.]</em>.
 </div>
 <div id="ref-oracletuned" class="csl-entry" role="listitem">
 ORACLE CORPORATION. <strong><a href="https://docs.oracle.com/en-us/iaas/oracle-linux/tuned/tuned-reviewing-tuned-profiles.htm">Oracle Linux: Reviewing TuneD Profiles</a></strong>. <em>[S.l.: S.n.]</em>.
@@ -3007,6 +3213,9 @@ TORVALDS, Linus. <strong>Re: [RFC] Convert builin-mailinfo.c to use The Better S
 </div>
 <div id="ref-oneapi" class="csl-entry" role="listitem">
 UXL FOUNDATION. <strong><a href="https://github.com/oneapi-src">oneAPI: Open Source Projects</a></strong>. <em>[S.l.: S.n.]</em>.
+</div>
+<div id="ref-w3cprov" class="csl-entry" role="listitem">
+WORLD WIDE WEB CONSORTIUM. <strong>PROV-O: The PROV Ontology</strong>., 2013. Disponível em: &lt;<a href="https://www.w3.org/TR/prov-o/">https://www.w3.org/TR/prov-o/</a>&gt;
 </div>
 </div>
 </section>

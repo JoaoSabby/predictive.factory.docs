@@ -94,7 +94,7 @@ td, th { vertical-align: top; }
 .pf-capa { margin: 1.5rem 0 2.5rem; padding-top: 10px; }
 .pf-capa-etapas {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 .pf-capa-etapas li { position: relative; display: flex; justify-content: center; }
 /* trilho entre etapas */
@@ -165,6 +165,44 @@ td, th { vertical-align: top; }
 @media (prefers-reduced-motion: reduce) {
   .pf-capa *, .pf-capa *::before, .pf-capa *::after { animation: none !important; transition: none !important; }
 }
+
+/* Arvore Audit: a chave abaixo das oito etapas indica que a auditoria e transversal ao
+   pipeline; a raiz Audit abre um no por atributo de qualidade, no mesmo nivel, no estilo
+   das arvores do SuperTree. Em telas estreitas, a arvore da lugar a etiquetas */
+.pf-capa-audit { position: relative; margin: 1.6rem 1% 0; padding-top: .6rem; }
+.pf-capa-audit::before {
+  content: ""; position: absolute; left: 4%; right: 4%; top: -.95rem; height: .6rem;
+  border: 2px solid rgba(127,127,127,.45); border-top: 0; border-radius: 0 0 .5rem .5rem;
+}
+.pf-arvore { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.pf-arvore .pf-ramo { fill: none; stroke: rgba(127,127,127,.55); stroke-width: 1.6; transition: stroke .25s ease, stroke-width .25s ease; }
+.pf-arvore .pf-ramo.ativo { stroke: #0094FF; stroke-width: 3; }
+.pf-arvore .pf-raiz rect { fill: #000050; }
+.pf-arvore .pf-raiz text { fill: #fff; font-weight: 600; font-size: 18px; }
+.pf-arvore .pf-no { cursor: pointer; outline: none; }
+.pf-arvore .pf-no rect { fill: var(--bs-body-bg, #fff); stroke: #1CD8CA; stroke-width: 1.6; transition: fill .25s ease; }
+.pf-arvore .pf-no text { fill: var(--bs-body-color, #1d2033); font-size: 15px; }
+.pf-arvore .pf-no:hover rect, .pf-arvore .pf-no.ativo rect { fill: #1CD8CA; }
+.pf-arvore .pf-no:hover text, .pf-arvore .pf-no.ativo text { fill: #000050; }
+.pf-arvore .pf-no:focus-visible rect { stroke: #0094FF; stroke-width: 3; }
+body.quarto-dark .pf-arvore .pf-raiz rect { fill: #141a3d; stroke: #59B9FF; stroke-width: 1.5; }
+.pf-capa-atributos { display: none; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.pf-capa-audit-rotulo { font-weight: 600; margin-right: .3rem; }
+.pf-atributo {
+  all: unset; cursor: pointer; font-size: .8rem; line-height: 1.2;
+  padding: .25rem .6rem; border-radius: 999px; border: 1px solid #1CD8CA;
+}
+.pf-atributo:hover, .pf-atributo.ativo { background: #1CD8CA; color: #000050; }
+.pf-atributo:focus-visible { outline: 2px solid #0094FF; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .pf-arvore { display: none; }
+  .pf-capa-atributos { display: flex; }
+  .pf-capa-audit::before { display: none; }
+}
+
+/* Rodape da pagina inicial: verificacao das licencas e data de atualizacao */
+.pf-atualizacao { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--bs-border-color, #d0d7de); font-size: .9rem; opacity: .85; }
+.pf-atualizacao p { margin-bottom: .4rem; }
 
 /* Epigrafe da capa */
 .pf-epigrafe {
@@ -344,3 +382,16 @@ main.content ul:not([class]) > li::before {
 .pf-cartao-escuro ul.pf-ex-lista > li::before { background: #1CD8CA; }
 .pf-ex-callouts { display: flex; gap: .5rem; flex-wrap: wrap; }
 .pf-ex-callouts span { border-left: 4px solid var(--c); padding: .15rem .6rem; border-radius: .25rem; background: color-mix(in srgb, var(--c) 14%, transparent); font-size: .85rem; }
+
+/* Dica dos verbetes do glossario: fundo amarelo claro, distinto do fundo da pagina, com
+   borda no Azul da marca; o texto mantem contraste alto nos dois temas */
+.tippy-box[data-theme~="pf-glossario"] {
+  background: #FFF8DC; color: #1d2033; border: 1px solid #0094FF; border-left-width: 4px;
+  border-radius: 0 .35rem .35rem 0; box-shadow: 0 4px 14px rgba(0,0,80,.12);
+}
+.tippy-box[data-theme~="pf-glossario"] .tippy-arrow { color: #0094FF; }
+body.quarto-dark .tippy-box[data-theme~="pf-glossario"] { background: #2b2614; color: #f1ead2; border-color: #59B9FF; }
+
+/* Pagina inicial: o titulo ja aparece no bloco de titulo do livro; o H1 do arquivo fica
+   oculto para nao repetir o nome, mas continua definindo a pagina como nao numerada */
+#pf-inicio > h1 { display: none; }

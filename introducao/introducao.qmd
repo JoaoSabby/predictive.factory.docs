@@ -21,6 +21,12 @@ está na pasta `ufrgs/` do repositório, e a referência das funções é gerada
 cabeçalhos roxygen. Ele substitui os relatórios técnicos dos entregáveis anteriores no que se
 refere ao modelo e à sua implementação.
 
+::: {.callout-note}
+**Escopo.** As otimizações de banco de dados, de sistema operacional e de compilação
+descritas neste guia estavam fora do escopo do projeto, mas foram fundamentais para
+viabilizar o tempo de processamento das learning tasks (@sec-escopo-otimizacoes).
+:::
+
 ## Organização {#sec-organizacao-guia}
 
 O guia tem três partes e dois apêndices:

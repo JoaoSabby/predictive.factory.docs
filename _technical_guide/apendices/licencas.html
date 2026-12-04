@@ -1313,8 +1313,9 @@ div.csl-indent {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#sec-licencas-pacotes" id="toc-sec-licencas-pacotes" class="nav-link active" data-scroll-target="#sec-licencas-pacotes"><span class="header-section-number">C.1</span> Pacotes R</a></li>
-  <li><a href="#sec-licencas-aplicacoes" id="toc-sec-licencas-aplicacoes" class="nav-link" data-scroll-target="#sec-licencas-aplicacoes"><span class="header-section-number">C.2</span> Aplicações e recursos</a></li>
+  <li><a href="#sec-licencas-resumo" id="toc-sec-licencas-resumo" class="nav-link active" data-scroll-target="#sec-licencas-resumo"><span class="header-section-number">C.1</span> Resumo</a></li>
+  <li><a href="#sec-licencas-pacotes" id="toc-sec-licencas-pacotes" class="nav-link" data-scroll-target="#sec-licencas-pacotes"><span class="header-section-number">C.2</span> Pacotes R</a></li>
+  <li><a href="#sec-licencas-aplicacoes" id="toc-sec-licencas-aplicacoes" class="nav-link" data-scroll-target="#sec-licencas-aplicacoes"><span class="header-section-number">C.3</span> Aplicações e recursos</a></li>
   </ul>
 </nav>
     </div>
@@ -1333,12 +1334,6 @@ div.csl-indent {
 
     
   
-    <div>
-    <div class="quarto-title-meta-heading">Data de Modificação</div>
-    <div class="quarto-title-meta-contents">
-      <p class="date-modified">03/12/2026</p>
-    </div>
-  </div>
     
   </div>
   
@@ -1348,8 +1343,20 @@ div.csl-indent {
 
 
 <p>Este apêndice relaciona as licenças dos pacotes R e das aplicações usados pela Predictive Factory e por este livro. As licenças foram levantadas do campo <code>License</code> do arquivo <code>DESCRIPTION</code> de cada pacote e da documentação oficial de cada aplicação. A relação tem caráter informativo e não substitui o texto integral de cada licença, que prevalece em caso de divergência.</p>
-<section id="sec-licencas-pacotes" class="level2" data-number="C.1">
-<h2 data-number="C.1" class="anchored" data-anchor-id="sec-licencas-pacotes"><span class="header-section-number">C.1</span> Pacotes R</h2>
+<section id="sec-licencas-resumo" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="sec-licencas-resumo"><span class="header-section-number">C.1</span> Resumo</h2>
+<p>As licenças de todos os pacotes e aplicações utilizados foram verificadas e permitem o desenvolvimento e o uso do projeto no ambiente da instituição:</p>
+<ul>
+<li><strong>Licenças permissivas:</strong> 180 dos 254 pacotes R (MIT, Apache, BSD, MPL, BSL, Unlimited e a licença própria do <code>stringi</code>), além do DuckDB, do XGBoost, do mimalloc, do Quarto e dos recursos do livro, permitem uso, modificação e uso comercial sem restrição.</li>
+<li><strong>Licenças GPL e LGPL:</strong> os pacotes R com essas licenças, o próprio R, o Pandoc, o <code>tuned</code>, o <code>tuna</code> e o <code>numactl</code> permitem uso interno e comercial. As obrigações de copyleft surgem apenas na distribuição do software a terceiros, o que não ocorre no projeto.</li>
+<li><strong>AGPL:</strong> o RStudio Server e o pacote <code>RhpcBLASctl</code> criam obrigação somente se forem modificados e oferecidos a usuários externos pela rede, o que também não ocorre.</li>
+<li><strong>Licenças comerciais e proprietárias:</strong> o Oracle Database Enterprise Edition (19.32) é licenciado pela instituição, com as opções Partitioning e Advanced Compression, adquiridas e usadas no projeto físico (<a href="../implementacao/arquitetura.html#sec-projeto-fisico-oracle" class="quarto-xref"><span>Seção 5.3.2</span></a>); os recursos In-Memory usados são os disponíveis na licença do Enterprise Edition 19.32. O Intel oneAPI, a oneMKL e o Intel VTune Profiler, este usado apenas nas avaliações de desempenho, são gratuitos, inclusive para uso comercial <span class="citation" data-cites="inteleula intelonemkl">(<a href="referencias.html#ref-inteleula" role="doc-biblioref">Intel Corporation, 2024</a>, <a href="referencias.html#ref-intelonemkl" role="doc-biblioref">2026</a>)</span>.</li>
+<li><strong>Atribuição:</strong> o Font Awesome Free exige atribuição, cumprida por este apêndice.</li>
+</ul>
+<p>Os pacotes que não são publicados no CRAN são verificados quando a tabela é gerada no servidor (callout abaixo). A verificação tem caráter técnico e não substitui parecer jurídico.</p>
+</section>
+<section id="sec-licencas-pacotes" class="level2" data-number="C.2">
+<h2 data-number="C.2" class="anchored" data-anchor-id="sec-licencas-pacotes"><span class="header-section-number">C.2</span> Pacotes R</h2>
 <p>A <a href="#tbl-licencas-pacotes" class="quarto-xref">Tabela&nbsp;<span>C.1</span></a> agrupa os pacotes carregados pelo projeto e as dependências obrigatórias (<code>Depends</code>, <code>Imports</code> e <code>LinkingTo</code>) pela licença declarada, com a versão de cada pacote. A grafia do campo <code>License</code> varia entre pacotes para a mesma licença: <code>MIT</code> e <code>MIT + file LICENSE</code>, por exemplo, ou <code>GPL (&gt;= 2)</code> e <code>GPL-2 | GPL-3</code>. Por isso, as grafias foram normalizadas para os identificadores da lista SPDX <span class="citation" data-cites="spdx">(<a href="referencias.html#ref-spdx" role="doc-biblioref">Linux Foundation, 2026</a>)</span>, e a referência ao arquivo <code>LICENSE</code>, que registra o titular dos direitos, foi omitida. Os pacotes da distribuição base do R (<code>stats</code>, <code>utils</code>, <code>parallel</code> e outros) seguem a licença do próprio R e não constam da tabela.</p>
 <!-- Gerado por scripts/licencas.R a partir de apendices/licencas-pacotes.csv. -->
 <div id="tbl-licencas-pacotes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[22,8,70]">
@@ -1476,8 +1483,8 @@ Nota
 </div>
 </div>
 </section>
-<section id="sec-licencas-aplicacoes" class="level2" data-number="C.2">
-<h2 data-number="C.2" class="anchored" data-anchor-id="sec-licencas-aplicacoes"><span class="header-section-number">C.2</span> Aplicações e recursos</h2>
+<section id="sec-licencas-aplicacoes" class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="sec-licencas-aplicacoes"><span class="header-section-number">C.3</span> Aplicações e recursos</h2>
 <div id="tbl-licencas-aplicacoes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,35,35]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-licencas-aplicacoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1516,7 +1523,7 @@ Tabela&nbsp;C.2: Licenças das aplicações e dos recursos do projeto e do livro
 <tr class="even">
 <td style="text-align: left;">Oracle Database 19c Enterprise Edition</td>
 <td style="text-align: left;">Banco de dados corporativo</td>
-<td style="text-align: left;">Licença comercial da Oracle</td>
+<td style="text-align: left;">Licença comercial da Oracle, com as opções Partitioning e Advanced Compression</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">DuckDB</td>
@@ -1544,51 +1551,76 @@ Tabela&nbsp;C.2: Licenças das aplicações e dos recursos do projeto e do livro
 <td style="text-align: left;"><a href="https://spdx.org/licenses/LGPL-2.1-only.html">LGPL-2.1-only</a>, com a restrição de unRAR</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">tuned</td>
+<td style="text-align: left;">Perfil de desempenho do sistema operacional</td>
+<td style="text-align: left;"><a href="https://spdx.org/licenses/GPL-2.0-or-later.html">GPL-2.0-or-later</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tuna</td>
+<td style="text-align: left;">Afinidade de threads e interrupções aos núcleos</td>
+<td style="text-align: left;"><a href="https://spdx.org/licenses/GPL-2.0-only.html">GPL-2.0-only</a> e <a href="https://spdx.org/licenses/LGPL-2.1-only.html">LGPL-2.1-only</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">numactl</td>
+<td style="text-align: left;">Política de memória por nó NUMA</td>
+<td style="text-align: left;"><a href="https://spdx.org/licenses/GPL-2.0-only.html">GPL-2.0-only</a> (programa) e <a href="https://spdx.org/licenses/LGPL-2.1-only.html">LGPL-2.1-only</a> (libnuma)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mimalloc</td>
+<td style="text-align: left;">Alocador de memória</td>
+<td style="text-align: left;"><a href="https://spdx.org/licenses/MIT.html">MIT</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Intel VTune Profiler</td>
+<td style="text-align: left;">Avaliação de desempenho, fora da execução do pipeline</td>
+<td style="text-align: left;">Gratuito, inclusive para uso comercial, nos termos do Intel End User License Agreement for Developer Tools <span class="citation" data-cites="inteleula">(<a href="referencias.html#ref-inteleula" role="doc-biblioref">Intel Corporation, 2024</a>)</span></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Quarto</td>
 <td style="text-align: left;">Publicação do livro</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/MIT.html">MIT</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Pandoc</td>
 <td style="text-align: left;">Conversão de documentos</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/GPL-2.0-or-later.html">GPL-2.0-or-later</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">TeX Live (XeLaTeX)</td>
 <td style="text-align: left;">Geração do PDF</td>
 <td style="text-align: left;">Licenças livres dos componentes, como a <a href="https://spdx.org/licenses/LPPL-1.3c.html">LPPL-1.3c</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Chromium</td>
 <td style="text-align: left;">Geração de imagens e PDF</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/BSD-3-Clause.html">BSD-3-Clause</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Mermaid</td>
 <td style="text-align: left;">Diagramas do livro</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/MIT.html">MIT</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Bootstrap e GLightbox</td>
 <td style="text-align: left;">Tema e ampliação de imagens do livro</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/MIT.html">MIT</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">IBM Plex</td>
 <td style="text-align: left;">Tipografia</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/OFL-1.1.html">OFL-1.1</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Font Awesome Free</td>
 <td style="text-align: left;">Ícones</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/CC-BY-4.0.html">CC-BY-4.0</a> (ícones), <a href="https://spdx.org/licenses/OFL-1.1.html">OFL-1.1</a> (fontes) e <a href="https://spdx.org/licenses/MIT.html">MIT</a> (código)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Bootstrap Icons</td>
 <td style="text-align: left;">Ícones dos shields</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/MIT.html">MIT</a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Simple Icons</td>
 <td style="text-align: left;">Ícones dos shields</td>
 <td style="text-align: left;"><a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a></td>

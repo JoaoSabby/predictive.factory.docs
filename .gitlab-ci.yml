@@ -1,8 +1,36 @@
+#' @title Publicação do guia técnico no GitLab Pages
+#'
+#' @description
+#' Publica no GitLab Pages o site já gerado na pasta `_technical_guide`, sem renderizar o
+#' livro no runner.
+#'
+#' @details
+#' A renderização depende do R com os pacotes do projeto, do Quarto, do Chromium e do
+#' TeX Live, disponíveis no servidor do projeto e ausentes nas imagens padrão do GitLab.
+#' Por isso, o site e o PDF são gerados no servidor (`build.R` e `buildPdf.R`) e a pasta
+#' `_technical_guide` é versionada no repositório. O job `pages`:
+#'
+#' 1. usa a imagem `alpine`, que contém apenas o necessário para copiar arquivos;
+#' 1. copia `_technical_guide` para `public`, pasta exigida pelo GitLab Pages;
+#' 1. publica `public` como artefato, somente nos commits dos branches `main` e `master`.
+#'
+#' @references
+#' GitLab Pages: \url{https://docs.gitlab.com/user/project/pages/}
+#'
+#' Referência do arquivo `.gitlab-ci.yml`: \url{https://docs.gitlab.com/ci/yaml/}
+#'
+#' @md
+#'
+#' @author
+#' {{< include /docs/authors.qmd >}}
+
 pages:
   stage: deploy
+  # Imagem minima: o job apenas copia o site ja gerado
+  image: alpine:latest
   script:
-    - quarto render
-    - mv _technical_guide public
+    # O GitLab Pages publica o conteudo da pasta public
+    - cp -r _technical_guide public
   artifacts:
     paths:
       - public

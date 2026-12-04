@@ -1,13 +1,10 @@
 ---
+engine: knitr
 toc: false
 number-sections: false
 ---
+# Predictive Factory {.unnumbered #pf-inicio}
 
-# Predictive Factory {.unnumbered}
-
-::: {.pf-autores-capa}
-[Ver autores e participantes](autores.qmd)
-:::
 
 ::: {.pf-epigrafe}
 “Comme quelqu’vn pourroit dire de moy : que i’ay seulement faict icy vn amas de fleurs
@@ -104,4 +101,11 @@ interativos funcionam direto do disco.
 [![](images/logo-ea-ufrgs.jpg){fig-alt="Escola de Administração da UFRGS" width="64px"}](https://www.ufrgs.br/escoladeadministracao/)
 [Escola de Administração](https://www.ufrgs.br/escoladeadministracao/) ·
 [UFRGS](https://www.ufrgs.br/) · [Banrisul](https://www.banrisul.com.br/)
+:::
+
+::: {.pf-atualizacao}
+As licenças de todos os pacotes e aplicações utilizados foram verificadas e permitem o
+desenvolvimento e o uso do projeto no ambiente da instituição ([Apêndice Licenças](apendices/licencas.qmd)).
+
+Atualizado em `r format(Sys.Date(), "%d/%m/%Y")`.
 :::

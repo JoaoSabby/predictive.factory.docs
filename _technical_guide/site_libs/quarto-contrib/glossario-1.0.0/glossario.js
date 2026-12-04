@@ -16,13 +16,13 @@
 
   var paginaAtual = semAncora(location.href);
 
-  // 1. Dicas: mesma biblioteca e mesmo visual das notas e citações do Quarto.
-  //    Aparecem com o mouse e com o foco do teclado; Esc fecha.
+  // 1. Dicas: mesma biblioteca das notas e citacoes do Quarto, com tema proprio
+  //    (pf-glossario, em estilo/pf.css). Aparecem com o mouse e com o foco do teclado; Esc fecha.
   var termos = document.querySelectorAll("a.termo-glossario[data-gl-def]");
   if(window.tippy && termos.length){
     var dicas = window.tippy(termos, {
       content: function(el){ return el.getAttribute("data-gl-def"); },
-      theme: "quarto",
+      theme: "pf-glossario",
       placement: "bottom-start",
       maxWidth: 420,
       delay: [100, 0],

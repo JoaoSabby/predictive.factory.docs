@@ -42,6 +42,20 @@ local paginaGlossario = "apendices/glossario.qmd"
 -- Arquivo de registro dos termos marcados sem cadastro
 local arquivoLog = "glossario.log"
 
+-- Texto da dica: a definicao sem citacoes nem referencias cruzadas, que na dica
+-- apareceriam como texto cru (ex.: [@openlineage] ou @sec-...); a definicao completa,
+-- com as citacoes, permanece no glossario. Remove tambem o "Ver" que ficaria sem destino
+local function textoDica(definicao)
+  local semCitacao = pandoc.Blocks(definicao):walk({ Cite = function() return {} end })
+  local texto = pandoc.utils.stringify(semCitacao)
+  texto = texto:gsub("%s*%(?%s*Ver%s*%)?%s*%.", ".")
+  texto = texto:gsub("%s*%[%s*;?%s*%]", "")
+  texto = texto:gsub("%s+([%.,;:])", "%1")
+  texto = texto:gsub("%.%.", ".")
+  texto = texto:gsub("%s%s+", " ")
+  return texto
+end
+
 -- Verbetes lidos do YAML: chave em minúsculas -> {termo, ancora, definicao, dica}
 local verbetes = {}
 
@@ -115,7 +129,7 @@ local function carregarVerbetes()
       termo = termo,
       ancora = id,
       definicao = definicao,
-      dica = pandoc.utils.stringify(definicao)
+      dica = textoDica(definicao)
     }
     table.insert(ordemTermos, termo)
   end

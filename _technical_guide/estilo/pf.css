@@ -308,6 +308,14 @@ body.pf-expandido #quarto-margin-sidebar { display: none !important; }
 .pf-autores-apoio .pf-autor { border-top-color: var(--bs-border-color); }
 .pf-instituicoes { text-align: center; font-size: .85rem; color: var(--bs-secondary-color, #6c757d); margin: 2.5rem 0 1rem; }
 .pf-instituicoes img { display: block; margin: 0 auto .5rem; opacity: .9; }
+/* Notas das instituicoes da pagina Equipes, no estilo de nota de rodape */
+.pf-instituicoes-notas { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid var(--bs-border-color); font-size: .8rem; color: var(--bs-secondary-color, #6c757d); }
+.pf-instituicoes-notas ol { padding-left: 1.6rem; margin-bottom: 0; }
+.pf-instituicoes-notas li { margin-bottom: .15rem; }
+.pf-instituicoes-notas li:has(:target) { background: var(--bs-warning-bg-subtle, #fff3cd); }
+.pf-autor sup a { text-decoration: none; }
+/* Icone que antecede o link do Curriculo Lattes */
+.pf-lattes { margin-right: .3rem; color: var(--bs-primary); }
 
 /* Guia sob cada componente interativo: como usar e como interpretar */
 .pf-guia-interativo {

@@ -1882,6 +1882,7 @@ Figura&nbsp;5.6: Modelo entidade-relacionamento: registro do modelo e resultados
 <li><strong>Documentação no banco:</strong> tabelas e colunas descritas por <code>ANNOTATIONS</code> (atualização 19.28 ou posterior).</li>
 <li><strong>JSON:</strong> contratos, metadados e auditorias em <code>BLOB</code> com a restrição <code>IS JSON</code> <span class="citation" data-cites="oraclejson19">(<a href="../apendices/referencias.html#ref-oraclejson19" role="doc-biblioref">Oracle Corporation, 2026b</a>)</span>.</li>
 <li><strong>Identificadores:</strong> sem identity; os valores vêm das sequences do banco nativo do DuckDB.</li>
+<li><strong>Acesso:</strong> <code>Db()</code> referencia as tabelas pelo <code>ROracle</code> (<code>ConexaoDB()</code>), por padrão, ou pelo DuckDB (<code>DuckdbConnection()</code>, catálogo <code>ora</code>), com <code>options(oracle_r = "duckdb_oracle")</code>; o acesso pelo DuckDB independe da linguagem de orquestração. Os hints do otimizador são aplicados ao comando por <code>DbHints()</code>.</li>
 <li><strong>Padrões do cliente:</strong> todas as cláusulas declaradas, inclusive as de valor padrão (<code>STORAGE</code>, <code>INITRANS</code>, <code>SEGMENT CREATION</code>, <code>LOGGING</code>).</li>
 </ul>
 </section>

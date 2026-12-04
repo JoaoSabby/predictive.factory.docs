@@ -357,6 +357,10 @@ na ordem das dependências, com o cabeçalho de documentação de cada tabela:
 - **JSON:** contratos, metadados e auditorias em `BLOB` com a restrição `IS JSON`
   [@oraclejson19].
 - **Identificadores:** sem identity; os valores vêm das sequences do banco nativo do DuckDB.
+- **Acesso:** `Db()` referencia as tabelas pelo `ROracle` (`ConexaoDB()`), por padrão,
+  ou pelo DuckDB (`DuckdbConnection()`, catálogo `ora`), com
+  `options(oracle_r = "duckdb_oracle")`; o acesso pelo DuckDB independe da linguagem de
+  orquestração. Os hints do otimizador são aplicados ao comando por `DbHints()`.
 - **Padrões do cliente:** todas as cláusulas declaradas, inclusive as de valor padrão
   (`STORAGE`, `INITRANS`, `SEGMENT CREATION`, `LOGGING`).
 

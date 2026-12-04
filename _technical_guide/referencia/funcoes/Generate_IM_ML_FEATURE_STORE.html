@@ -1433,7 +1433,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>A consolidação é executada no Oracle em uma única consulta:</p>
 <ol>
 <li>cria o join group <code>IM_JG_ML_FEATURE_STORE_{SUFIXO}</code> sobre <code>SEQUENCIA_CLIENTE</code> para as tabelas de <code>nomesTabelas</code>, por meio de <code>DbCreateJoinGroup()</code>, o que acelera as junções em tabelas in-memory;</li>
-<li>parte da tabela de clientes válidos, com os hints <code>FULL</code>, <code>USE_HASH</code> para as tabelas de features e <code>PARALLEL 8</code>;</li>
+<li>parte da tabela de clientes válidos, sem hints: as junções ficam a cargo do otimizador, com o join group e o perfil da sessão OLAP;</li>
 <li>aplica <code>left_join()</code> sucessivos com cada tabela de lineage, por meio de <code>purrr::reduce()</code>;</li>
 <li>acrescenta <code>DATA_REFERENCIA_FEATURE</code>, <code>JANELA_AGREGACAO</code> e <code>JANELA_HISTORICO</code> e converte os tipos com <code>DbCast()</code>;</li>
 <li>grava o resultado com <code>DbCreateTableMemoryFromQuery()</code>, com quatro threads de inserção.</li>

@@ -166,26 +166,36 @@ td, th { vertical-align: top; }
   .pf-capa *, .pf-capa *::before, .pf-capa *::after { animation: none !important; transition: none !important; }
 }
 
-/* Arvore Audit: a chave abaixo das oito etapas indica que a auditoria e transversal ao
-   pipeline; a raiz Audit abre um no por atributo de qualidade, no mesmo nivel, no estilo
-   das arvores do SuperTree. Em telas estreitas, a arvore da lugar a etiquetas */
-.pf-capa-audit { position: relative; margin: 1.6rem 1% 0; padding-top: .6rem; }
-.pf-capa-audit::before {
-  content: ""; position: absolute; left: 4%; right: 4%; top: -.95rem; height: .6rem;
-  border: 2px solid rgba(127,127,127,.45); border-top: 0; border-radius: 0 0 .5rem .5rem;
+/* Arvore Audit: a chave sob as oito etapas desce do centro ate a raiz Audit, que abre um
+   no por atributo de qualidade, no mesmo nivel, no estilo das arvores do SuperTree. O SVG
+   tem a largura da fileira de etapas. Em telas estreitas, a arvore da lugar a etiquetas */
+.pf-capa-audit { margin: .6rem 0 0; }
+.pf-arvore { display: block; width: 100%; height: auto; overflow: visible; }
+.pf-arvore .pf-chave { fill: none; stroke: rgba(127,127,127,.55); stroke-width: 1.6; }
+.pf-arvore .pf-ramo {
+  fill: none; stroke: rgba(127,127,127,.55); stroke-width: 1.6;
+  transition: stroke .25s ease, stroke-width .25s ease;
 }
-.pf-arvore { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
-.pf-arvore .pf-ramo { fill: none; stroke: rgba(127,127,127,.55); stroke-width: 1.6; transition: stroke .25s ease, stroke-width .25s ease; }
 .pf-arvore .pf-ramo.ativo { stroke: #0094FF; stroke-width: 3; }
 .pf-arvore .pf-raiz rect { fill: #000050; }
-.pf-arvore .pf-raiz text { fill: #fff; font-weight: 600; font-size: 18px; }
+.pf-arvore .pf-raiz text { fill: #fff; font-weight: 600; font-size: 17px; }
 .pf-arvore .pf-no { cursor: pointer; outline: none; }
-.pf-arvore .pf-no rect { fill: var(--bs-body-bg, #fff); stroke: #1CD8CA; stroke-width: 1.6; transition: fill .25s ease; }
-.pf-arvore .pf-no text { fill: var(--bs-body-color, #1d2033); font-size: 15px; }
+.pf-arvore .pf-no rect {
+  fill: var(--bs-body-bg, #fff); stroke: #1CD8CA; stroke-width: 1.6; transition: fill .25s ease;
+}
+.pf-arvore .pf-no text { fill: var(--bs-body-color, #1d2033); font-size: 14px; }
 .pf-arvore .pf-no:hover rect, .pf-arvore .pf-no.ativo rect { fill: #1CD8CA; }
 .pf-arvore .pf-no:hover text, .pf-arvore .pf-no.ativo text { fill: #000050; }
 .pf-arvore .pf-no:focus-visible rect { stroke: #0094FF; stroke-width: 3; }
 body.quarto-dark .pf-arvore .pf-raiz rect { fill: #141a3d; stroke: #59B9FF; stroke-width: 1.5; }
+/* Entrada: os ramos se desenham do Audit ate os atributos quando a arvore aparece */
+@media (prefers-reduced-motion: no-preference) {
+  .pf-arvore .pf-ramo { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .pf-arvore.visivel .pf-ramo {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset .8s ease-out, stroke .25s ease, stroke-width .25s ease;
+  }
+}
 .pf-capa-atributos { display: none; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .pf-capa-audit-rotulo { font-weight: 600; margin-right: .3rem; }
 .pf-atributo {
@@ -197,7 +207,6 @@ body.quarto-dark .pf-arvore .pf-raiz rect { fill: #141a3d; stroke: #59B9FF; stro
 @media (max-width: 760px) {
   .pf-arvore { display: none; }
   .pf-capa-atributos { display: flex; }
-  .pf-capa-audit::before { display: none; }
 }
 
 /* Rodape da pagina inicial: verificacao das licencas e data de atualizacao */

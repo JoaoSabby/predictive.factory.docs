@@ -57,55 +57,58 @@
   </ol>
 
   <div class="pf-capa-audit" role="group" aria-label="Audit: atributos de qualidade em todas as etapas">
-    <svg class="pf-arvore" viewBox="0 0 760 360" aria-hidden="false">
-      <path class="pf-ramo" data-i="0" d="M190 180 C 330 180, 330 27, 470 27"/>
-      <path class="pf-ramo" data-i="1" d="M190 180 C 330 180, 330 65, 470 65"/>
-      <path class="pf-ramo" data-i="2" d="M190 180 C 330 180, 330 103, 470 103"/>
-      <path class="pf-ramo" data-i="3" d="M190 180 C 330 180, 330 141, 470 141"/>
-      <path class="pf-ramo" data-i="4" d="M190 180 C 330 180, 330 179, 470 179"/>
-      <path class="pf-ramo" data-i="5" d="M190 180 C 330 180, 330 217, 470 217"/>
-      <path class="pf-ramo" data-i="6" d="M190 180 C 330 180, 330 255, 470 255"/>
-      <path class="pf-ramo" data-i="7" d="M190 180 C 330 180, 330 293, 470 293"/>
-      <path class="pf-ramo" data-i="8" d="M190 180 C 330 180, 330 331, 470 331"/>
+    <svg class="pf-arvore" viewBox="0 0 900 250" role="group" aria-label="Árvore Audit">
+      <!-- Chave sob as oito etapas e ligacao do seu centro ao no Audit -->
+      <path class="pf-chave" d="M56 0 V8 Q56 14 62 14 H838 Q844 14 844 8 V0 M450 14 V56"/>
+      <!-- Ramos do no Audit ate cada atributo -->
+      <path class="pf-ramo" data-i="0" pathLength="1" d="M450 96 C 450 152, 50 136, 50 192"/>
+      <path class="pf-ramo" data-i="1" pathLength="1" d="M450 96 C 450 152, 150 136, 150 192"/>
+      <path class="pf-ramo" data-i="2" pathLength="1" d="M450 96 C 450 152, 250 136, 250 192"/>
+      <path class="pf-ramo" data-i="3" pathLength="1" d="M450 96 C 450 152, 350 136, 350 192"/>
+      <path class="pf-ramo" data-i="4" pathLength="1" d="M450 96 C 450 152, 450 136, 450 192"/>
+      <path class="pf-ramo" data-i="5" pathLength="1" d="M450 96 C 450 152, 550 136, 550 192"/>
+      <path class="pf-ramo" data-i="6" pathLength="1" d="M450 96 C 450 152, 650 136, 650 192"/>
+      <path class="pf-ramo" data-i="7" pathLength="1" d="M450 96 C 450 152, 750 136, 750 192"/>
+      <path class="pf-ramo" data-i="8" pathLength="1" d="M450 96 C 450 152, 850 136, 850 192"/>
       <g class="pf-raiz">
-        <rect x="40" y="158" width="150" height="44" rx="8"/>
-        <text x="115" y="186" text-anchor="middle">Audit</text>
+        <rect x="375" y="56" width="150" height="40" rx="8"/>
+        <text x="450" y="82" text-anchor="middle">Audit</text>
       </g>
-      <g class="pf-no" data-i="0" tabindex="0" role="button" data-titulo="Rastreabilidade" data-texto="Auditoria de cada CTAS e cadeia ML_FEATURE_GENERATION, ML_FEATURE_LINEAGE, ML_FEATURE_STORE e ML_MODEL_*, com eventos OpenLineage.">
-        <rect x="470" y="12" width="240" height="30" rx="6"/>
-        <text x="590" y="32" text-anchor="middle">Rastreabilidade</text>
+      <g class="pf-no" data-i="0" tabindex="0" role="button" aria-label="Rastreabilidade" data-titulo="Rastreabilidade" data-texto="Auditoria de cada CTAS e cadeia ML_FEATURE_GENERATION, ML_FEATURE_LINEAGE, ML_FEATURE_STORE e ML_MODEL_*, com eventos OpenLineage.">
+        <rect x="4" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="50" y="214">Rastrea-</tspan><tspan x="50" y="231">bilidade</tspan></text>
       </g>
-      <g class="pf-no" data-i="1" tabindex="0" role="button" data-titulo="Proveniência" data-texto="Metadados SLSA e inventário CycloneDX de cada artefato, com as versões dos pacotes lidas na execução.">
-        <rect x="470" y="50" width="240" height="30" rx="6"/>
-        <text x="590" y="70" text-anchor="middle">Proveniência</text>
+      <g class="pf-no" data-i="1" tabindex="0" role="button" aria-label="Proveniência" data-titulo="Proveniência" data-texto="Metadados SLSA e inventário CycloneDX de cada artefato, com as versões dos pacotes lidas na execução.">
+        <rect x="104" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="150" y="223">Proveniência</tspan></text>
       </g>
-      <g class="pf-no" data-i="2" tabindex="0" role="button" data-titulo="Reprodutibilidade" data-texto="Divisão da amostra por md5, sem gerador pseudoaleatório, bind variables e registro do ambiente de cada execução.">
-        <rect x="470" y="88" width="240" height="30" rx="6"/>
-        <text x="590" y="108" text-anchor="middle">Reprodutibilidade</text>
+      <g class="pf-no" data-i="2" tabindex="0" role="button" aria-label="Reprodutibilidade" data-titulo="Reprodutibilidade" data-texto="Divisão da amostra por md5, sem gerador pseudoaleatório, bind variables e registro do ambiente de cada execução.">
+        <rect x="204" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="250" y="214">Reprodu-</tspan><tspan x="250" y="231">tibilidade</tspan></text>
       </g>
-      <g class="pf-no" data-i="3" tabindex="0" role="button" data-titulo="Conformidade" data-texto="Restrições do DDL e relatório POINTBLANK_VALID_I por lineage e por geração.">
-        <rect x="470" y="126" width="240" height="30" rx="6"/>
-        <text x="590" y="146" text-anchor="middle">Conformidade</text>
+      <g class="pf-no" data-i="3" tabindex="0" role="button" aria-label="Conformidade" data-titulo="Conformidade" data-texto="Restrições do DDL e relatório POINTBLANK_VALID_I por lineage e por geração.">
+        <rect x="304" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="350" y="214">Confor-</tspan><tspan x="350" y="231">midade</tspan></text>
       </g>
-      <g class="pf-no" data-i="4" tabindex="0" role="button" data-titulo="Integridade" data-texto="O Oracle Database recebe somente execuções completas, e os contratos são validados por JSON Schema.">
-        <rect x="470" y="164" width="240" height="30" rx="6"/>
-        <text x="590" y="184" text-anchor="middle">Integridade</text>
+      <g class="pf-no" data-i="4" tabindex="0" role="button" aria-label="Integridade" data-titulo="Integridade" data-texto="O Oracle Database recebe somente execuções completas, e os contratos são validados por JSON Schema.">
+        <rect x="404" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="450" y="223">Integridade</tspan></text>
       </g>
-      <g class="pf-no" data-i="5" tabindex="0" role="button" data-titulo="Transparência" data-texto="Model card do modelo e dicionário da feature store, legíveis por pessoas.">
-        <rect x="470" y="202" width="240" height="30" rx="6"/>
-        <text x="590" y="222" text-anchor="middle">Transparência</text>
+      <g class="pf-no" data-i="5" tabindex="0" role="button" aria-label="Transparência" data-titulo="Transparência" data-texto="Model card do modelo e dicionário da feature store, legíveis por pessoas.">
+        <rect x="504" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="550" y="214">Transpa-</tspan><tspan x="550" y="231">rência</tspan></text>
       </g>
-      <g class="pf-no" data-i="6" tabindex="0" role="button" data-titulo="Explicabilidade" data-texto="Importância das features do modelo final, no domínio EXPLAIN.">
-        <rect x="470" y="240" width="240" height="30" rx="6"/>
-        <text x="590" y="260" text-anchor="middle">Explicabilidade</text>
+      <g class="pf-no" data-i="6" tabindex="0" role="button" aria-label="Explicabilidade" data-titulo="Explicabilidade" data-texto="Importância das features do modelo final, no domínio EXPLAIN.">
+        <rect x="604" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="650" y="214">Explica-</tspan><tspan x="650" y="231">bilidade</tspan></text>
       </g>
-      <g class="pf-no" data-i="7" tabindex="0" role="button" data-titulo="Interoperabilidade" data-texto="Contratos JSON permitem que outro sistema, em outra linguagem, leia os artefatos.">
-        <rect x="470" y="278" width="240" height="30" rx="6"/>
-        <text x="590" y="298" text-anchor="middle">Interoperabilidade</text>
+      <g class="pf-no" data-i="7" tabindex="0" role="button" aria-label="Interoperabilidade" data-titulo="Interoperabilidade" data-texto="Contratos JSON permitem que outro sistema, em outra linguagem, leia os artefatos.">
+        <rect x="704" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="750" y="214">Interope-</tspan><tspan x="750" y="231">rabilidade</tspan></text>
       </g>
-      <g class="pf-no" data-i="8" tabindex="0" role="button" data-titulo="Observabilidade" data-texto="Telemetria de hardware e situação de cada node do pipeline.">
-        <rect x="470" y="316" width="240" height="30" rx="6"/>
-        <text x="590" y="336" text-anchor="middle">Observabilidade</text>
+      <g class="pf-no" data-i="8" tabindex="0" role="button" aria-label="Observabilidade" data-titulo="Observabilidade" data-texto="Telemetria de hardware e situação de cada node do pipeline.">
+        <rect x="804" y="192" width="92" height="52" rx="6"/>
+        <text text-anchor="middle"><tspan x="850" y="214">Observa-</tspan><tspan x="850" y="231">bilidade</tspan></text>
       </g>
     </svg>
     <div class="pf-capa-atributos">
@@ -208,6 +211,21 @@
       if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); parar(); mostrarAtributo(a); }
     });
   });
+
+  /* Desenha os ramos da arvore Audit quando ela aparece na tela; sem suporte a
+     IntersectionObserver, a arvore e exibida pronta */
+  const arvore = capa.querySelector(".pf-arvore");
+  if(arvore && "IntersectionObserver" in window){
+    const observador = new IntersectionObserver(function(entradas){
+      if(entradas.some(function(e){ return e.isIntersecting; })){
+        arvore.classList.add("visivel");
+        observador.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observador.observe(arvore);
+  } else if(arvore){
+    arvore.classList.add("visivel");
+  }
 
   ativar(0);
   if(!calmo){

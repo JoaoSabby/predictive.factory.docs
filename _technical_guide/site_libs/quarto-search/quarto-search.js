@@ -25,17 +25,7 @@ window.__pfSearchData = [
     "href": "equipes.html",
     "title": "Equipes",
     "section": "",
-    "text": "Concepção e implementação\nA Predictive Factory é resultado da cooperação entre a Universidade Federal do Rio Grande do Sul (UFRGS), por meio da Escola de Administração, e o Banrisul.",
-    "crumbs": [
-      "Equipes"
-    ]
-  },
-  {
-    "objectID": "equipes.html#concepção-e-implementação",
-    "href": "equipes.html#concepção-e-implementação",
-    "title": "Equipes",
-    "section": "",
-    "text": "João Batista Gonçalves de Brito\nConcepção, arquitetura e desenvolvimento\nUFRGS · Departamento de Engenharia de Produção / Gent · Department of Marketing, Innovation and Organisation\nPós-doutorando em Engenharia de Produção na UFRGS e pesquisador afiliado ao Data Analytics Research Group da Ghent University (Bélgica). Doutor em Engenharia de Produção pela UFRGS (programa com conceito CAPES 7), com período sanduíche na Ghent University, mestre em Engenharia de Produção, especialista em Métodos Quantitativos e em Logística e Gestão da Cadeia de Suprimentos, e bacharel em Ciência da Computação. Atua desde 2001 em desenvolvimento de software e é Oracle Certified Professional (DBA). Pesquisa Customer Lifetime Value, churn e Open Banking, com ênfase em Machine Learning, análise de algoritmos e modelos escaláveis para sistemas analíticos e preditivos. joaobatista.goncalvesdebrito@ugent.be",
+    "text": "Equipe UFRGS\nA Predictive Factory é resultado da cooperação entre a Universidade Federal do Rio Grande do Sul (UFRGS), por meio da Escola de Administração, e o Banrisul.",
     "crumbs": [
       "Equipes"
     ]
@@ -44,8 +34,8 @@ window.__pfSearchData = [
     "objectID": "equipes.html#equipe-ufrgs",
     "href": "equipes.html#equipe-ufrgs",
     "title": "Equipes",
-    "section": "Equipe UFRGS",
-    "text": "Equipe UFRGS\n\n\nCleo Schmitt Silveira\nProfessora Adjunta UFRGS\nDoutorado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\nMestrado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\nGraduação em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\n\n\nGuilherme Brandelli Bucco\nProfessor Adjunto UFRGS\nDoutorado em Administração, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\nMestrado em Administração, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\nGraduação em Administração, Universidade Federal do Rio Grande, FURG, Brasil\nGraduação em Engenharia de Alimentos, Universidade Federal do Rio Grande, FURG, Brasil\n\n\nJoão Luiz Becker\nProfessor Titular Fundação Getulio Vargas (FGV)\nPós-Doutorado, Université Pierre-Mendès-France - Grenoble II, UPMF, França\nDoutorado em Management Science, University of California at Los Angeles, UCLA, Estados Unidos\nMestrado em Matemática Aplicada, Instituto Nacional de Matemática Pura e Aplicada, IMPA, Brasil\nGraduação em Matemática, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\n\n\nFernando Luce Bins\nDoutorado em Business Administration, Michigan State University, MSU, Estados Unidos\nMestrado em Business Administration, Michigan State University, MSU, Estados Unidos\nGraduação em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\n\n\nFilipe Jaeger Zabala\nProfessor Adjunto UFRGS\nDoutorado em Psiquiatria e Ciências do Comportamento, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\nMestrado em Estatística, Universidade de São Paulo, USP, Brasil\nBacharelado em Estatística, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\n\n\nRodrigo Heldt\nProfessor Adjunto PUCRS\nPós-Doutorado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\nDoutorado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil, com doutorado sanduíche na Texas Christian University\nMestrado em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil\nGraduação em Administração de Empresas, Universidade Federal do Rio Grande do Sul, UFRGS, Brasil",
+    "section": "",
+    "text": "João Batista Gonçalves de Brito\nPesquisador UFRGS1/Ghent University\nPós-doutorando em Engenharia de Produção na UFRGS e pesquisador afiliado ao Data Analytics Research Group da Ghent University (Bélgica). Doutor em Engenharia de Produção pela UFRGS (programa com conceito CAPES 7), com período sanduíche na Ghent University, mestre em Engenharia de Produção, especialista em Métodos Quantitativos e em Logística e Gestão da Cadeia de Suprimentos, e graduado em Ciência da Computação.\n\n\nCleo Schmitt Silveira\nProfessora Adjunta UFRGS\nDoutorado em Administração de Empresas, UFRGS\nMestrado em Administração de Empresas, UFRGS\nGraduação em Administração de Empresas, UFRGS\n\n\nGuilherme Brandelli Bucco\nProfessor Adjunto UFRGS\nDoutorado em Administração, UFRGS\nMestrado em Administração, UFRGS\nGraduação em Administração, Universidade Federal do Rio Grande, FURG, Brasil\nGraduação em Engenharia de Alimentos, Universidade Federal do Rio Grande, FURG, Brasil\n\n\nJoão Luiz Becker\nProfessor Titular FGV2\nPós-Doutorado, Université Pierre-Mendès-France - Grenoble II, UPMF, França\nDoutorado em Management Science, University of California at Los Angeles, UCLA, Estados Unidos\nMestrado em Matemática Aplicada, Instituto Nacional de Matemática Pura e Aplicada, IMPA, Brasil\nGraduação em Matemática, UFRGS\n\n\nFernando Luce Bins\nPesquisador Sênior UFRGS\nDoutorado em Business Administration, Michigan State University, MSU, Estados Unidos\nMestrado em Business Administration, Michigan State University, MSU, Estados Unidos\nGraduação em Administração de Empresas, UFRGS\n\n\nFilipe Jaeger Zabala\nProfessor Adjunto UFRGS\nDoutorado em Psiquiatria e Ciências do Comportamento, UFRGS\nMestrado em Estatística, Universidade de São Paulo, USP, Brasil\nBacharelado em Estatística, UFRGS\n\n\nRodrigo Heldt\nProfessor Adjunto PUCRS\nPós-Doutorado em Administração de Empresas, UFRGS\nDoutorado em Administração de Empresas, UFRGS, com doutorado sanduíche na Texas Christian University\nMestrado em Administração de Empresas, UFRGS\nGraduação em Administração de Empresas, UFRGS",
     "crumbs": [
       "Equipes"
     ]
@@ -56,6 +46,16 @@ window.__pfSearchData = [
     "title": "Equipes",
     "section": "Equipe Banrisul",
     "text": "Equipe Banrisul\n\n\nRenan Peres\nBanrisul · Gerência de Analytics · Unidade de Inteligência de Dados\nDoutor em Economia Regional pela Escola de Negócios da PUCRS, mestre em Economia pelo programa de Pós-Graduação em Organizações e Mercados da UFPel e graduado em Ciências Econômicas pelo Departamento de Economia da UFPel. Atua como Cientista de Dados na Unidade de Inteligência de Dados do Banrisul. Renan_Peres@banrisul.com.br\n\n\nGláucio Muller\nBanrisul · Gerência de Analytics · Unidade de Inteligência de Dados\nPós-graduado em Gestão Bancária pela UFRGS e em Gestão Empresarial pelo IBGEN, graduado em Análise de Sistemas pela UNIJUÍ. Atua como Gestor da área de Analytics na Unidade de Inteligência de Dados do Banrisul. Glaucio_Muller@banrisul.com.br\n\n\nGeison Silva\nBanrisul\nAtua como técnico bancário na Unidade de Inovação Financeira do Banrisul. geison_silva@banrisul.com.br\n\n\nMarcos Leite\nBanrisul\nMestre em Engenharia de Software pela UFRGS, pós-graduado em Matemática pela IERGS/UNIASSELVI, graduado em Matemática pela UFRGS e em Engenharia Elétrica pela PUCRS. Atua como Analista de Sistemas na Unidade de Arquitetura Computacional do Banrisul. Marco_Leite@banrisul.com.br\n\n\nGreice Molin\nBanrisul\nMBA em Gestão de Banco de Dados pelo Centro Universitário de Araraquara, graduada em Matemática pela UFRGS e em Análise e Desenvolvimento de Sistemas pela Universidade do Tocantins. Atua como DBA na Unidade de Desenvolvimento de Sistemas do Banrisul. Greice_Molin@banrisul.com.br\n\n\n\n Escola de Administração · UFRGS · Banrisul",
+    "crumbs": [
+      "Equipes"
+    ]
+  },
+  {
+    "objectID": "equipes.html#footnotes",
+    "href": "equipes.html#footnotes",
+    "title": "Equipes",
+    "section": "",
+    "text": "Universidade Federal do Rio Grande do Sul, Porto Alegre, Brasil.↩︎\nFundação Getulio Vargas, Brasil.↩︎",
     "crumbs": [
       "Equipes"
     ]

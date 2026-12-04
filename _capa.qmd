@@ -1,5 +1,6 @@
 <!-- Capa interativa do pipeline. Para editar: textos em data-titulo, data-texto e
-     data-link de cada etapa. Cores e espaçamentos em estilo/pf.css (seção "Capa"). -->
+     data-link de cada etapa e de cada atributo da faixa Audit. Cores e espaçamentos em
+     estilo/pf.css (seção "Capa"). -->
 
 ::: {.column-body-outset-right}
 ```{=html}
@@ -7,13 +8,13 @@
   <ol class="pf-capa-etapas">
     <li><button type="button" class="pf-etapa"
         data-titulo="Feature lineage"
-        data-texto="22 lineages geram as features no Oracle Database, com a auditoria de cada CTAS registrada."
+        data-texto="Cada geração começa em ML_FEATURE_GENERATION; 22 lineages produzem as features no Oracle Database e registram a auditoria de cada CTAS em ML_FEATURE_LINEAGE."
         data-link="implementacao/features.html#sec-lineages">
       <span class="pf-etapa-icone"><i class="bi bi-diagram-2"></i></span>
       <span class="pf-etapa-nome">Lineage</span></button></li>
     <li><button type="button" class="pf-etapa"
         data-titulo="Feature store e target"
-        data-texto="Carrega a feature store no DuckDB em memória e a une ao target da learning task."
+        data-texto="As features da geração são consolidadas em ML_FEATURE_STORE, carregadas no DuckDB em memória e unidas ao target da learning task."
         data-link="implementacao/features.html#sec-estados-features">
       <span class="pf-etapa-icone"><i class="bi bi-database"></i></span>
       <span class="pf-etapa-nome">Feature store</span></button></li>
@@ -36,12 +37,90 @@
       <span class="pf-etapa-icone"><i class="bi bi-cpu"></i></span>
       <span class="pf-etapa-nome">Modelagem</span></button></li>
     <li><button type="button" class="pf-etapa"
-        data-titulo="Avaliação e publicação"
-        data-texto="PR-AUC no holdout, predições com faixa de risco, consolidação no DuckDB e deploy no Oracle."
-        data-link="implementacao/arquitetura.html#sec-fluxo-dados">
-      <span class="pf-etapa-icone"><i class="bi bi-trophy"></i></span>
-      <span class="pf-etapa-nome">Publicação</span></button></li>
+        data-titulo="Avaliação e explicação"
+        data-texto="Avaliação no holdout e explicação do modelo (domínio EXPLAIN: importância das features)."
+        data-link="implementacao/modeling.html#sec-avaliacao-predicao">
+      <span class="pf-etapa-icone"><i class="bi bi-clipboard-data"></i></span>
+      <span class="pf-etapa-nome">Avaliação</span></button></li>
+    <li><button type="button" class="pf-etapa"
+        data-titulo="Deploy"
+        data-texto="O modelo é registrado no Oracle Database: ML_MODEL_REGISTRY (mestre), ML_MODEL_TARGET (histórico do alvo) e ML_MODEL_ARTIFACT (artefatos do modelo)."
+        data-link="implementacao/modeling.html#sec-tabelas-modelo">
+      <span class="pf-etapa-icone"><i class="bi bi-rocket-takeoff"></i></span>
+      <span class="pf-etapa-nome">Deploy</span></button></li>
+    <li><button type="button" class="pf-etapa"
+        data-titulo="Predição"
+        data-texto="Probabilidade, classe e faixa de risco de cada cliente, gravadas em ML_MODEL_PREDICTION."
+        data-link="implementacao/modeling.html#sec-avaliacao-predicao">
+      <span class="pf-etapa-icone"><i class="bi bi-bullseye"></i></span>
+      <span class="pf-etapa-nome">Predição</span></button></li>
   </ol>
+
+  <div class="pf-capa-audit" role="group" aria-label="Audit: atributos de qualidade em todas as etapas">
+    <svg class="pf-arvore" viewBox="0 0 760 360" aria-hidden="false">
+      <path class="pf-ramo" data-i="0" d="M190 180 C 330 180, 330 27, 470 27"/>
+      <path class="pf-ramo" data-i="1" d="M190 180 C 330 180, 330 65, 470 65"/>
+      <path class="pf-ramo" data-i="2" d="M190 180 C 330 180, 330 103, 470 103"/>
+      <path class="pf-ramo" data-i="3" d="M190 180 C 330 180, 330 141, 470 141"/>
+      <path class="pf-ramo" data-i="4" d="M190 180 C 330 180, 330 179, 470 179"/>
+      <path class="pf-ramo" data-i="5" d="M190 180 C 330 180, 330 217, 470 217"/>
+      <path class="pf-ramo" data-i="6" d="M190 180 C 330 180, 330 255, 470 255"/>
+      <path class="pf-ramo" data-i="7" d="M190 180 C 330 180, 330 293, 470 293"/>
+      <path class="pf-ramo" data-i="8" d="M190 180 C 330 180, 330 331, 470 331"/>
+      <g class="pf-raiz">
+        <rect x="40" y="158" width="150" height="44" rx="8"/>
+        <text x="115" y="186" text-anchor="middle">Audit</text>
+      </g>
+      <g class="pf-no" data-i="0" tabindex="0" role="button" data-titulo="Rastreabilidade" data-texto="Auditoria de cada CTAS e cadeia ML_FEATURE_GENERATION, ML_FEATURE_LINEAGE, ML_FEATURE_STORE e ML_MODEL_*, com eventos OpenLineage.">
+        <rect x="470" y="12" width="240" height="30" rx="6"/>
+        <text x="590" y="32" text-anchor="middle">Rastreabilidade</text>
+      </g>
+      <g class="pf-no" data-i="1" tabindex="0" role="button" data-titulo="Proveniência" data-texto="Metadados SLSA e inventário CycloneDX de cada artefato, com as versões dos pacotes lidas na execução.">
+        <rect x="470" y="50" width="240" height="30" rx="6"/>
+        <text x="590" y="70" text-anchor="middle">Proveniência</text>
+      </g>
+      <g class="pf-no" data-i="2" tabindex="0" role="button" data-titulo="Reprodutibilidade" data-texto="Divisão da amostra por md5, sem gerador pseudoaleatório, bind variables e registro do ambiente de cada execução.">
+        <rect x="470" y="88" width="240" height="30" rx="6"/>
+        <text x="590" y="108" text-anchor="middle">Reprodutibilidade</text>
+      </g>
+      <g class="pf-no" data-i="3" tabindex="0" role="button" data-titulo="Conformidade" data-texto="Restrições do DDL e relatório POINTBLANK_VALID_I por lineage e por geração.">
+        <rect x="470" y="126" width="240" height="30" rx="6"/>
+        <text x="590" y="146" text-anchor="middle">Conformidade</text>
+      </g>
+      <g class="pf-no" data-i="4" tabindex="0" role="button" data-titulo="Integridade" data-texto="O Oracle Database recebe somente execuções completas, e os contratos são validados por JSON Schema.">
+        <rect x="470" y="164" width="240" height="30" rx="6"/>
+        <text x="590" y="184" text-anchor="middle">Integridade</text>
+      </g>
+      <g class="pf-no" data-i="5" tabindex="0" role="button" data-titulo="Transparência" data-texto="Model card do modelo e dicionário da feature store, legíveis por pessoas.">
+        <rect x="470" y="202" width="240" height="30" rx="6"/>
+        <text x="590" y="222" text-anchor="middle">Transparência</text>
+      </g>
+      <g class="pf-no" data-i="6" tabindex="0" role="button" data-titulo="Explicabilidade" data-texto="Importância das features do modelo final, no domínio EXPLAIN.">
+        <rect x="470" y="240" width="240" height="30" rx="6"/>
+        <text x="590" y="260" text-anchor="middle">Explicabilidade</text>
+      </g>
+      <g class="pf-no" data-i="7" tabindex="0" role="button" data-titulo="Interoperabilidade" data-texto="Contratos JSON permitem que outro sistema, em outra linguagem, leia os artefatos.">
+        <rect x="470" y="278" width="240" height="30" rx="6"/>
+        <text x="590" y="298" text-anchor="middle">Interoperabilidade</text>
+      </g>
+      <g class="pf-no" data-i="8" tabindex="0" role="button" data-titulo="Observabilidade" data-texto="Telemetria de hardware e situação de cada node do pipeline.">
+        <rect x="470" y="316" width="240" height="30" rx="6"/>
+        <text x="590" y="336" text-anchor="middle">Observabilidade</text>
+      </g>
+    </svg>
+    <div class="pf-capa-atributos">
+      <span class="pf-capa-audit-rotulo"><i class="bi bi-shield-check"></i> Audit</span>
+      <button type="button" class="pf-atributo" data-i="0">Rastreabilidade</button>
+      <button type="button" class="pf-atributo" data-i="1">Proveniência</button>
+      <button type="button" class="pf-atributo" data-i="2">Reprodutibilidade</button>
+      <button type="button" class="pf-atributo" data-i="3">Conformidade</button>
+      <button type="button" class="pf-atributo" data-i="4">Integridade</button>
+      <button type="button" class="pf-atributo" data-i="5">Transparência</button>
+      <button type="button" class="pf-atributo" data-i="6">Explicabilidade</button>
+      <button type="button" class="pf-atributo" data-i="7">Interoperabilidade</button>
+      <button type="button" class="pf-atributo" data-i="8">Observabilidade</button>
+    </div>
+  </div>
 
   <div class="pf-capa-detalhe" aria-live="polite">
     <span class="pf-capa-passo"></span>
@@ -56,15 +135,30 @@
   const capa = document.querySelector(".pf-capa");
   if(!capa) return;
   const etapas = Array.from(capa.querySelectorAll(".pf-etapa"));
+  const nos = Array.from(capa.querySelectorAll(".pf-no"));
+  const ramos = Array.from(capa.querySelectorAll(".pf-ramo"));
+  /* Nos da arvore (desktop) e etiquetas (telas estreitas) compartilham o indice data-i */
+  const atributos = Array.from(capa.querySelectorAll(".pf-no, .pf-atributo"));
+  const detalhe = capa.querySelector(".pf-capa-detalhe");
   const passo = capa.querySelector(".pf-capa-passo");
   const titulo = capa.querySelector(".pf-capa-titulo");
   const texto = capa.querySelector(".pf-capa-texto");
   const link = capa.querySelector(".pf-capa-link");
+  const linkAudit = "implementacao/arquitetura.html#sec-atributos-qualidade";
   const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let atual = 0, timer = null;
 
+  /* Reinicia a animacao de entrada do painel de detalhe */
+  function animar(){
+    detalhe.classList.remove("entra");
+    void capa.offsetWidth;
+    detalhe.classList.add("entra");
+  }
+
+  /* Ativa a etapa i e mostra o seu texto no painel */
   function ativar(i){
     atual = i;
+    atributos.concat(ramos).forEach(function(a){ a.classList.remove("ativo"); });
     etapas.forEach(function(e, k){
       e.parentElement.classList.toggle("ativa", k === i);
       e.parentElement.classList.toggle("feita", k < i);
@@ -75,16 +169,44 @@
     titulo.textContent = e.dataset.titulo;
     texto.textContent = e.dataset.texto;
     link.href = e.dataset.link;
-    capa.querySelector(".pf-capa-detalhe").classList.remove("entra");
-    void capa.offsetWidth;
-    capa.querySelector(".pf-capa-detalhe").classList.add("entra");
+    link.firstChild.textContent = "Abrir capítulo ";
+    animar();
   }
+
+  /* Mostra um atributo da arvore Audit: destaca o no e o ramo de mesmo indice, marca todas
+     as etapas como cobertas e mostra no painel como o projeto atende o atributo */
+  function mostrarAtributo(a){
+    const i = a.dataset.i;
+    const no = nos.find(function(n){ return n.dataset.i === i; });
+    atributos.concat(ramos).forEach(function(b){ b.classList.toggle("ativo", b.dataset.i === i); });
+    etapas.forEach(function(e){
+      e.parentElement.classList.remove("ativa");
+      e.parentElement.classList.add("feita");
+      e.setAttribute("aria-current", "false");
+    });
+    passo.textContent = "Audit · atributo de qualidade em todas as etapas";
+    titulo.textContent = no.dataset.titulo;
+    texto.textContent = no.dataset.texto;
+    link.href = linkAudit;
+    link.firstChild.textContent = "Ver atributos de qualidade ";
+    animar();
+  }
+
   function parar(){ if(timer){ clearInterval(timer); timer = null; } }
 
   etapas.forEach(function(e, i){
-    e.addEventListener("mouseenter", function(){ parar(); ativar(i); });
-    e.addEventListener("focus", function(){ parar(); ativar(i); });
-    e.addEventListener("click", function(){ parar(); ativar(i); });
+    ["mouseenter", "focus", "click"].forEach(function(ev){
+      e.addEventListener(ev, function(){ parar(); ativar(i); });
+    });
+  });
+  atributos.forEach(function(a){
+    ["mouseenter", "focus", "click"].forEach(function(ev){
+      a.addEventListener(ev, function(){ parar(); mostrarAtributo(a); });
+    });
+    /* Teclado: Enter e espaco acionam os nos da arvore, que nao sao botoes nativos */
+    a.addEventListener("keydown", function(ev){
+      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); parar(); mostrarAtributo(a); }
+    });
   });
 
   ativar(0);

@@ -219,7 +219,7 @@ substituem as de `dk`, para que os dois destinos tenham o mesmo snapshot; e, dep
 deploy a partir de `im`, `DeployOracle(origem = "dk")` copia para o Oracle as linhas das
 gerações reaproveitadas que ainda faltam lá.
 
-### Reaproveitamento das features
+### Reaproveitamento das features {#sec-reaproveitamento-features}
 
 A geração de features depende só do contexto (data de referência das features, summary
 window e landmark window), e não da learning task. `CheckFeatureGenerationExists()`
@@ -359,6 +359,97 @@ na ordem das dependências, com o cabeçalho de documentação de cada tabela:
 - **Identificadores:** sem identity; os valores vêm das sequences do banco nativo do DuckDB.
 - **Padrões do cliente:** todas as cláusulas declaradas, inclusive as de valor padrão
   (`STORAGE`, `INITRANS`, `SEGMENT CREATION`, `LOGGING`).
+
+### Projeto físico no Oracle Database {#sec-projeto-fisico-oracle}
+
+As tabelas corporativas lidas pelas lineages, acessadas por `Db("<TABELA>")`, e as
+tabelas `ML_*` seguem um padrão físico único, voltado ao processamento analítico (OLAP)
+de alto volume [@oraclevldb19; @oracleadmin19]. Esse padrão integra as otimizações de
+ambiente realizadas além do escopo do projeto (@sec-escopo-otimizacoes); por isso, o
+DDL das tabelas corporativas não faz parte desta entrega e esta seção descreve o padrão
+adotado. Todas as tabelas foram recarregadas do zero por carga direta (direct path),
+condição para que a compressão e a ordenação física se apliquem a todos os blocos. O
+particionamento e o Advanced Compression são opções licenciadas do Oracle Database
+Enterprise Edition, adquiridas pela instituição.
+
+**Colunas de particionamento.** Toda tabela longitudinal tem `DATA_REFERENCIA DATE NOT
+NULL`, sempre no primeiro dia do mês (`YYYY-MM-01`), e `SEQUENCIA_CLIENTE NUMBER(9) NOT
+NULL`. A obrigatoriedade de `DATA_REFERENCIA` não é apenas de modelagem: a chave de uma
+partição por intervalo não aceita nulo.
+
+**Particionamento composto.** As tabelas longitudinais são particionadas por intervalo
+mensal em `DATA_REFERENCIA` (`INTERVAL (NUMTOYMINTERVAL(1, 'MONTH'))`) e subparticionadas
+por hash em `SEQUENCIA_CLIENTE`, com 16 subpartições. A tabela `CLIENTE`, sem
+`DATA_REFERENCIA`, é particionada apenas por hash em `SEQUENCIA_CLIENTE`, também com 16
+partições. A quantidade é uma potência de 2, condição para que o hash distribua as linhas
+de forma equilibrada, e é a mesma em todas as tabelas: assim, a junção por
+`SEQUENCIA_CLIENTE` ocorre partição a partição (full partition-wise join), e a consulta
+de um mês lê apenas a partição desse mês (partition pruning).
+
+**Selagem das partições (seal).** Uma partição mensal encerrada passa a ser somente
+leitura (`READ ONLY`) e é renomeada de acordo com o mês a que se refere, no formato
+`P_<TABELA>_DATA_REFERENCIA_YYYYMM01`. O nome substitui o nome gerado pelo sistema na
+criação da partição por intervalo e identifica o mês sem consulta ao dicionário; o
+estado somente leitura impede alteração do histórico já usado em treinos e predições.
+
+**Ordenação física.** `CLUSTERING BY LINEAR ORDER` alinha a ordem dos dados no disco ao
+acesso mais frequente das sumarizações, de modo que as linhas de um mesmo cliente fiquem
+em blocos contíguos. A ordenação é aplicada na carga direta e na movimentação de dados
+(`YES ON LOAD YES ON DATA MOVEMENT`). A ordem linear atende ao acesso pela chave inicial;
+a ordem intercalada (`INTERLEAVED`) atende a filtros em várias colunas independentes, com
+maior ganho quando há zone maps.
+
+**Armazenamento.** As tabelas usam `ROW STORE COMPRESS ADVANCED` e os índices,
+`COMPRESS ADVANCED HIGH`, ambos do Advanced Compression. As vantagens para o pipeline
+são:
+
+- **Menos leitura de disco:** a mesma quantidade de linhas ocupa menos blocos, o que
+  reduz o volume lido nas varreduras completas típicas das sumarizações.
+- **Mais dados em memória:** os blocos permanecem comprimidos no buffer cache, que passa
+  a conter mais linhas no mesmo espaço.
+- **Compressão mantida em DML convencional:** ao contrário da compressão básica, que só
+  comprime em carga direta, a compressão avançada também comprime as linhas inseridas por
+  DML convencional.
+- **Menor armazenamento:** segmentos e backups menores, inclusive dos índices, cuja
+  compressão avançada dispensa a escolha manual do prefixo comprimido.
+
+Como as tabelas recebem apenas inserções, `PCTFREE 0` dispensa o espaço reservado a
+atualizações e `INITRANS 1` reduz o espaço de transações por bloco; uma tabela que passe
+a receber `UPDATE` deve voltar a ter `PCTFREE` maior que zero.
+
+**Tipos, restrições e índices.** Cada coluna tem tipo de dado com a precisão exata do
+domínio, e as colunas obrigatórias são declaradas `NOT NULL`, o que informa o otimizador e
+evita conversões implícitas nas junções. Os índices de tabelas particionadas são locais
+(`LOCAL`), um segmento por partição; os índices bitmap, também locais, atendem colunas de
+baixa cardinalidade e a star transformation. Colunas virtuais expõem expressões derivadas
+sem ocupar armazenamento e podem receber estatísticas e índices; por não poderem ser
+criadas por CTAS, exigem `CREATE TABLE` seguido de `INSERT /*+ APPEND */`.
+
+**Identificação no banco.** As tabelas são identificadas por `ANNOTATIONS`
+(atualização 19.28 ou posterior), pares de nome e valor gravados no dicionário de dados,
+como a origem (`TABLE_ORIGIN`), o papel (`TABLE_ROLE`) e o ciclo de vida
+(`TABLE_LIFECYCLE`) da tabela, consultáveis sem documentação externa.
+
+**Sessão OLAP.** Na execução em lote (fora do RStudio), cada conexão aberta por
+`ConexaoDB()` executa o script de configuração da sessão,
+`gpc.predictive.factory/Sources/CONFIGURAR_SESSAO_OLAP.sql`, cujo caminho é indicado pela
+variável de ambiente `R_ORACLE_OLAP_SESSION` (@tbl-sessao-olap). O perfil prioriza
+throughput e preserva resultados exatos. A In-Memory Column Store é usada nos recursos
+disponíveis na licença do Enterprise Edition 19.32 [@oracleinmemory19]; parâmetros que
+dependem de `ALTER SYSTEM`, de licenças adicionais ou de hardware Exadata ficam fora do
+script, sob administração do DBA.
+
+: Configuração da sessão OLAP {#tbl-sessao-olap tbl-colwidths="[24,40,36]"}
+
+| Frente | Parâmetros | Efeito |
+|:---|:---|:---|
+| Paralelismo | `ENABLE PARALLEL DML`, `DDL` e `QUERY`; `PARALLEL_DEGREE_POLICY = AUTO`; `PARALLEL_DEGREE_LIMIT = CPU` | Auto DOP limitado à CPU, com statement queuing e In-Memory Parallel Execution |
+| Otimizador | `OPTIMIZER_MODE = ALL_ROWS`; planos adaptativos; `OPTIMIZER_DYNAMIC_SAMPLING = 4`; custos de índice neutros | Plano de menor custo total para varreduras, junções e agregações extensas |
+| In-Memory | `INMEMORY_QUERY = ENABLE`; `OPTIMIZER_INMEMORY_AWARE = TRUE` | Uso da In-Memory Column Store com o modelo de custo correspondente |
+| Transformações | `STAR_TRANSFORMATION_ENABLED = TRUE`; `QUERY_REWRITE_ENABLED = TRUE`; `QUERY_REWRITE_INTEGRITY = TRUSTED` | Star transformation e query rewrite apoiados nas restrições `RELY` |
+| Resultados exatos | `APPROX_FOR_AGGREGATION = FALSE`; `APPROX_FOR_COUNT_DISTINCT = FALSE`; `APPROX_FOR_PERCENTILE = NONE` | Nenhuma agregação é substituída por aproximação |
+| Planos e cache | Baselines existentes usados e não capturados; `RESULT_CACHE_MODE = MANUAL`; `CURSOR_SHARING = EXACT` | Estabilidade de planos sem crescimento do SQL Management Base |
+| Formatos | `NLS_DATE_FORMAT = 'YYYY-MM-DD HH24:MI:SS'`; `NLS_NUMERIC_CHARACTERS = '.,'` | Conversões de data e número independentes da configuração do cliente |
 
 ### Espelho no DuckDB
 
@@ -514,6 +605,34 @@ internacional de Machine Learning. Para consulta às normas citadas, a plataform
 [ISO Online Browsing Platform](https://www.iso.org/obp/ui/) dá acesso gratuito às
 definições dos termos; para um panorama das ferramentas de MLOps, a lista
 [awesome-mlops](https://github.com/visenger/awesome-mlops) é um bom ponto de partida.
+
+### Atributos de qualidade auditados {#sec-atributos-qualidade}
+
+Os controles da @tbl-controles garantem atributos de qualidade definidos nas normas da
+série SQuaRE para dados [@iso25012; @iso5259p2], para software [@iso25010] e para
+sistemas de IA [@iso25059], na terminologia de IA [@iso22989] e na literatura sobre
+reprodutibilidade [@nasem2019]. A auditoria percorre todas as etapas do pipeline, e cada
+atributo tem uma implementação verificável no projeto (@tbl-atributos-qualidade).
+
+: Atributos de qualidade, implementação no projeto e fonte {#tbl-atributos-qualidade tbl-colwidths="[18,26,36,20]"}
+
+| Atributo | O que garante | Implementação no projeto | Fonte |
+|:---|:---|:---|:---|
+| Rastreabilidade | Seguir cada resultado até a sua origem | Auditoria de cada CTAS (`GENERATE_FEATURE_LINEAGE`); cadeia `ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE`, `ML_FEATURE_STORE` e `ML_MODEL_*`; eventos OpenLineage | @iso25012; @iso5259p2 |
+| Proveniência | Saber quem produziu cada artefato, como e com quais versões | Metadados SLSA e inventário CycloneDX de cada instância, com as versões dos pacotes lidas na execução | @w3cprov; @slsa |
+| Reprodutibilidade | Mesmos dados e mesmo código produzem o mesmo resultado | Divisão da amostra por md5, sem gerador pseudoaleatório; bind variables; registro do ambiente (`LOG_PIPELINE_ENVIRONMENT`) | @nasem2019 |
+| Conformidade | Dados dentro do domínio definido | Restrições do DDL e relatório `POINTBLANK_VALID_I` por lineage e por geração | @iso25012; @iso5259p2 |
+| Integridade | Nada parcial ou corrompido chega à produção | O Oracle Database recebe somente execuções completas (`DeployOracle()`); contratos validados por JSON Schema | @iso25010 |
+| Transparência | O modelo pode ser compreendido por pessoas | Model card (`VETIVER_MODEL_CARD`) e dicionário da feature store (`POINTBLANK_INFO`) | @iso25059 |
+| Explicabilidade | Saber o que pesa na decisão do modelo | Importância das features, no domínio `EXPLAIN` (`EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST`) | @iso22989 |
+| Interoperabilidade | Outro sistema, em outra linguagem, lê os artefatos | Contratos JSON e independência de linguagem (@sec-independencia-linguagem) | @iso25010 |
+| Observabilidade | Medir a execução de cada etapa | Telemetria por node (`LOG_NODE_RUN_TELEMETRY`) e situação do pipeline (`LOG_PIPELINE_PROGRESS`) | Prática de engenharia de operações; não é termo normativo |
+
+A replicabilidade, isto é, a obtenção de resultados consistentes com dados novos
+[@nasem2019], é permitida pela estrutura: o mesmo pipeline é executado a cada mês, o
+tuning é encadeado e o histórico permanece em `ML_MODEL_REGISTRY` e `ML_MODEL_TARGET`. A
+comparação automática entre execuções, contudo, ainda não é realizada; por isso a
+replicabilidade não consta entre os atributos verificados.
 
 ## Independência de linguagem {#sec-independencia-linguagem}
 
@@ -704,6 +823,26 @@ High Performance Computing seguem o glossário do HECC da NASA [@nasahecc].
 | DuckDB | Banco analítico em memória e em disco [@raasveldt2019] |
 | Apache Arrow | Formato colunar de troca com o R [@apachearrow] |
 | Oracle Database 19c EE | Origem dos dados e destino dos resultados [@oracleinmemory19] |
+
+### Escopo das otimizações de ambiente {#sec-escopo-otimizacoes}
+
+As otimizações de banco de dados (@sec-projeto-fisico-oracle), de sistema operacional
+(tuned, tuna e numactl, @sec-tuned), de compilação (Intel oneAPI e mimalloc,
+@sec-compilacao) e as demais otimizações de ambiente descritas nesta seção estavam fora
+do escopo do projeto. Elas se tornaram, contudo, fundamentais para viabilizar um tempo de
+processamento que estimule a criação de novas learning tasks.
+
+A separação entre a geração de features e o modelo amplia esse efeito
+(@sec-reaproveitamento-features): a primeira learning task de um contexto processa a
+geração de features, e as learning tasks seguintes com o mesmo contexto reaproveitam essa
+geração e seguem diretamente para a modelagem.
+
+::: {.callout-note}
+**Desempenho.** Não é papel deste documento apresentar comparativos de desempenho, de
+redução do uso de recursos ou de indicadores semelhantes. Há planos para esses testes, em
+comparação com o ambiente de produção, que se encontra no estágio anterior às
+otimizações.
+:::
 
 ### Uso dos núcleos físicos {#sec-nucleos-fisicos}
 

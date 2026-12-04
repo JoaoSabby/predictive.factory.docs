@@ -6,6 +6,31 @@ Factory e por este livro. As licenças foram levantadas do campo `License` do ar
 caráter informativo e não substitui o texto integral de cada licença, que prevalece em
 caso de divergência.
 
+## Resumo {#sec-licencas-resumo}
+
+As licenças de todos os pacotes e aplicações utilizados foram verificadas e permitem o
+desenvolvimento e o uso do projeto no ambiente da instituição:
+
+- **Licenças permissivas:** 180 dos 254 pacotes R (MIT, Apache, BSD, MPL, BSL, Unlimited
+  e a licença própria do `stringi`), além do DuckDB, do XGBoost, do mimalloc, do Quarto e dos recursos
+  do livro, permitem uso, modificação e uso comercial sem restrição.
+- **Licenças GPL e LGPL:** os pacotes R com essas licenças, o próprio R, o Pandoc, o
+  `tuned`, o `tuna` e o `numactl` permitem uso interno e comercial. As obrigações de copyleft
+  surgem apenas na distribuição do software a terceiros, o que não ocorre no projeto.
+- **AGPL:** o RStudio Server e o pacote `RhpcBLASctl` criam obrigação somente se forem
+  modificados e oferecidos a usuários externos pela rede, o que também não ocorre.
+- **Licenças comerciais e proprietárias:** o Oracle Database Enterprise Edition (19.32)
+  é licenciado pela instituição, com as opções Partitioning e Advanced Compression,
+  adquiridas e usadas no projeto físico (@sec-projeto-fisico-oracle); os recursos
+  In-Memory usados são os disponíveis na licença do Enterprise Edition 19.32. O Intel
+  oneAPI, a oneMKL e o Intel VTune Profiler, este usado apenas nas avaliações de
+  desempenho, são gratuitos, inclusive para uso comercial [@inteleula; @intelonemkl].
+- **Atribuição:** o Font Awesome Free exige atribuição, cumprida por este apêndice.
+
+Os pacotes que não são publicados no CRAN são verificados quando a tabela é gerada no
+servidor (callout abaixo). A verificação tem caráter técnico e não substitui parecer
+jurídico.
+
 ## Pacotes R {#sec-licencas-pacotes}
 
 A @tbl-licencas-pacotes agrupa os pacotes carregados pelo projeto e as dependências
@@ -47,12 +72,17 @@ levantadas do repositório CRAN.
 | R | Linguagem e ambiente de execução | [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html) \| [GPL-3.0-only](https://spdx.org/licenses/GPL-3.0-only.html) |
 | RStudio Server (edição aberta) | Ambiente de desenvolvimento | [AGPL-3.0](https://spdx.org/licenses/AGPL-3.0-only.html) |
 | Oracle Linux | Sistema operacional do servidor | [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html) (núcleo) e licenças dos componentes |
-| Oracle Database 19c Enterprise Edition | Banco de dados corporativo | Licença comercial da Oracle |
+| Oracle Database 19c Enterprise Edition | Banco de dados corporativo | Licença comercial da Oracle, com as opções Partitioning e Advanced Compression |
 | DuckDB | Banco de dados analítico em processo | [MIT](https://spdx.org/licenses/MIT.html) |
 | XGBoost | Algoritmo de gradient boosting | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Intel oneAPI Base e HPC Toolkits | Compiladores da compilação do ambiente | Intel End User License Agreement for Developer Tools [@inteleula] |
 | Intel oneAPI Math Kernel Library (oneMKL) | Álgebra linear otimizada | Intel Simplified Software License [@intelonemkl] |
 | 7-Zip | Compactação dos backups | [LGPL-2.1-only](https://spdx.org/licenses/LGPL-2.1-only.html), com a restrição de unRAR |
+| tuned | Perfil de desempenho do sistema operacional | [GPL-2.0-or-later](https://spdx.org/licenses/GPL-2.0-or-later.html) |
+| tuna | Afinidade de threads e interrupções aos núcleos | [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html) e [LGPL-2.1-only](https://spdx.org/licenses/LGPL-2.1-only.html) |
+| numactl | Política de memória por nó NUMA | [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html) (programa) e [LGPL-2.1-only](https://spdx.org/licenses/LGPL-2.1-only.html) (libnuma) |
+| mimalloc | Alocador de memória | [MIT](https://spdx.org/licenses/MIT.html) |
+| Intel VTune Profiler | Avaliação de desempenho, fora da execução do pipeline | Gratuito, inclusive para uso comercial, nos termos do Intel End User License Agreement for Developer Tools [@inteleula] |
 | Quarto | Publicação do livro | [MIT](https://spdx.org/licenses/MIT.html) |
 | Pandoc | Conversão de documentos | [GPL-2.0-or-later](https://spdx.org/licenses/GPL-2.0-or-later.html) |
 | TeX Live (XeLaTeX) | Geração do PDF | Licenças livres dos componentes, como a [LPPL-1.3c](https://spdx.org/licenses/LPPL-1.3c.html) |

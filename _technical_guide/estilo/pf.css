@@ -255,6 +255,12 @@ body.quarto-dark .pf-arvore .pf-raiz rect { fill: #141a3d; stroke: #59B9FF; stro
 .pf-tl .cartao strong { font-size: 1.02rem; }
 .pf-tl .cartao .tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--pf-cor); margin-left: .5rem; }
 .pf-tl .cartao p { margin: .25rem 0 0; font-size: .9rem; }
+/* Legado: contribuicao de cada linguagem para a geracao seguinte */
+.pf-tl .cartao p.legado { font-size: .84rem; opacity: .85; margin-top: .35rem; }
+/* Destaque: linguagens de maior contribuicao, com barra e titulo mais fortes */
+.pf-tl li.destaque .cartao { border-left-width: 7px; background: color-mix(in srgb, var(--pf-cor) 6%, transparent); }
+.pf-tl li.destaque .cartao strong { font-size: 1.15rem; }
+.pf-tl li.destaque::before { width: .95rem; height: .95rem; left: 4.2rem; top: .9rem; }
 .pf-tl [data-cat="sistemas"] { --pf-cor: #0094FF; }
 .pf-tl [data-cat="dados"] { --pf-cor: #13978D; }
 .pf-tl [data-cat="aplicacoes"] { --pf-cor: #000050; }

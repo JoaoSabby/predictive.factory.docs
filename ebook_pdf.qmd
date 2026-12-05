@@ -110,8 +110,6 @@ format:
 
 {{< include _resumo.qmd >}}
 
-{{< include prefacio.qmd >}}
-
 {{< include equipes.qmd >}}
 
 {{< include introducao/introducao.qmd >}}

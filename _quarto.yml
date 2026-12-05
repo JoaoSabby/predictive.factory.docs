@@ -39,7 +39,6 @@ book:
     right: "Construído com Quarto · funciona sem internet e sem servidor"
   chapters:
     - index.qmd
-    - prefacio.qmd
     - equipes.qmd
     - introducao/introducao.qmd
     - part: "Fundamentos"

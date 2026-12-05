@@ -23,7 +23,9 @@ sanduíche na Ghent University^[2](#inst-ugent)^, mestre em Engenharia de
 Produção, especialista em Métodos Quantitativos e em Logística e Gestão da
 Cadeia de Suprimentos, e graduado em Ciência da Computação.
 
-[joaobatista.goncalvesdebrito@ugent.be](mailto:joaobatista.goncalvesdebrito@ugent.be)
+[joaobatista.goncalvesdebrito@ugent.be](mailto:joaobatista.goncalvesdebrito@ugent.be)\
+[]{.bi .bi-person-vcard .pf-lattes aria-hidden="true"}
+[Currículo Lattes](http://lattes.cnpq.br/9295920412729605)
 
 :::
 
@@ -41,7 +43,9 @@ Atua em marketing estratégico, gestão de clientes, métricas de marketing, bra
 equity e customer equity, com artigos publicados em periódicos como ReMark,
 Journal of Business Research e Marketing Intelligence & Planning.
 
-[cleo.ssilveira@gmail.com](mailto:cleo.ssilveira@gmail.com)
+[cleo.ssilveira@gmail.com](mailto:cleo.ssilveira@gmail.com)\
+[]{.bi .bi-person-vcard .pf-lattes aria-hidden="true"}
+[Currículo Lattes](http://lattes.cnpq.br/7600924352169389)
 
 :::
 
@@ -56,7 +60,9 @@ Mestrado em Administração, UFRGS^[1](#inst-ufrgs)^\
 Graduação em Administração, FURG^[3](#inst-furg)^\
 Graduação em Engenharia de Alimentos, FURG^[3](#inst-furg)^
 
-[gbbucco@gmail.com](mailto:gbbucco@gmail.com)
+[gbbucco@gmail.com](mailto:gbbucco@gmail.com)\
+[]{.bi .bi-person-vcard .pf-lattes aria-hidden="true"}
+[Currículo Lattes](http://lattes.cnpq.br/7244331983707350)
 
 :::
 
@@ -71,13 +77,15 @@ Doutorado em Management Science, UCLA^[6](#inst-ucla)^\
 Mestrado em Matemática Aplicada, IMPA^[7](#inst-impa)^\
 Graduação em Matemática, UFRGS^[1](#inst-ufrgs)^
 
-[beckerjoaoluiz@gmail.com](mailto:beckerjoaoluiz@gmail.com)
+[beckerjoaoluiz@gmail.com](mailto:beckerjoaoluiz@gmail.com)\
+[]{.bi .bi-person-vcard .pf-lattes aria-hidden="true"}
+[Currículo Lattes](http://lattes.cnpq.br/4851172736404835)
 
 :::
 
 ::: {.pf-autor}
 
-#### Fernando Luce Bins {.unnumbered}
+#### Fernando Bins Luce {.unnumbered}
 
 [Pesquisador Sênior UFRGS^[1](#inst-ufrgs)^]{.pf-autor-filiacao}
 
@@ -87,7 +95,7 @@ Graduação em Administração de Empresas, UFRGS^[1](#inst-ufrgs)^
 
 [fbluce@gmail.com](mailto:fbluce@gmail.com)\
 []{.bi .bi-person-vcard .pf-lattes aria-hidden="true"}
-[Currículo Lattes](https://busca-cv-lattes.cnpq.br/curriculo/7597928710439425)
+[Currículo Lattes](http://lattes.cnpq.br/7597928710439425)
 
 :::
 
@@ -101,7 +109,9 @@ Doutorado em Psiquiatria e Ciências do Comportamento, UFRGS^[1](#inst-ufrgs)^\
 Mestrado em Estatística, USP^[9](#inst-usp)^\
 Bacharelado em Estatística, UFRGS^[1](#inst-ufrgs)^
 
-[filipezabala@gmail.com](mailto:filipezabala@gmail.com)
+[filipezabala@gmail.com](mailto:filipezabala@gmail.com)\
+[]{.bi .bi-person-vcard .pf-lattes aria-hidden="true"}
+[Currículo Lattes](http://lattes.cnpq.br/4868582123450756)
 
 :::
 
@@ -117,7 +127,9 @@ sanduíche na TCU^[11](#inst-tcu)^\
 Mestrado em Administração de Empresas, UFRGS^[1](#inst-ufrgs)^\
 Graduação em Administração de Empresas, UFRGS^[1](#inst-ufrgs)^
 
-[rodrigoheldt@gmail.com](mailto:rodrigoheldt@gmail.com)
+[rodrigoheldt@gmail.com](mailto:rodrigoheldt@gmail.com)\
+[]{.bi .bi-person-vcard .pf-lattes aria-hidden="true"}
+[Currículo Lattes](http://lattes.cnpq.br/6077222285979602)
 
 :::
 

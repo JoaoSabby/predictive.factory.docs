@@ -1343,6 +1343,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="parâmetros" class="level2">
 <h2 class="anchored" data-anchor-id="parâmetros">Parâmetros</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Parâmetro</th>
@@ -1356,7 +1360,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>targetName</code></td>
-<td>Nome do node, usado no nome do arquivo.</td>
+<td>Nome do node, usado no nome do arquivo e como rótulo do processo.</td>
 </tr>
 <tr class="odd">
 <td><code>sufixoTempo</code></td>
@@ -1371,7 +1375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="detalhes" class="level2">
 <h2 class="anchored" data-anchor-id="detalhes">Detalhes</h2>
-<p>O registro usa <code>autometric::log_start()</code>, que grava em segundo plano as métricas do processo identificado por <code>workerPid</code>. O encerramento é feito por <code>autometric::log_stop()</code> no <code>on.exit()</code> de <code>LogNodeRun()</code>. Quando o pacote autometric não está instalado, a função não executa nenhuma ação.</p>
+<p>O registro usa <code>autometric::log_start()</code>, que grava em segundo plano as métricas do processo identificado por <code>workerPid</code>. O processo é rotulado com o nome do node (<code>pids = setNames(workerPid, targetName)</code>), de modo que a coluna <code>name</code> de <code>autometric::log_read()</code> identifica o node quando os arquivos de todos os nodes são empilhados. Como o autometric mantém um único registro por processo, a função encerra antes qualquer registro ainda ativo com <code>autometric::log_stop()</code>. O encerramento normal é feito por <code>autometric::log_stop()</code> no <code>on.exit()</code> de <code>LogNodeRun()</code>. Quando o pacote autometric não está instalado, a função não executa nenhuma ação.</p>
 </section>
 <section id="estrutura-da-função" class="level2">
 <h2 class="anchored" data-anchor-id="estrutura-da-função">Estrutura da Função</h2>
@@ -1425,7 +1429,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
 <p>autometric: Background Resource Logging. <a href="https://wlandau.github.io/autometric/" class="uri">https://wlandau.github.io/autometric/</a></p>
 <hr>
-<p><em>Gerado a partir de <code>LogNodeRunTelemetry.R</code> em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
+<p><em>Gerado a partir de <code>LogNodeRunTelemetry.R</code> em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.</em></p>
 
 
 </section>

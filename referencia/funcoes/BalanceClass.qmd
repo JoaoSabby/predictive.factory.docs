@@ -90,4 +90,4 @@ Knowledge and Data Engineering, 21(9), 1263-1284.
 
 ---
 
-*Gerado a partir de `BalanceClass.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BalanceClass.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

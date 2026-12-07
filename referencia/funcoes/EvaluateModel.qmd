@@ -93,4 +93,4 @@ than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLO
 
 ---
 
-*Gerado a partir de `EvaluateModel.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModel.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

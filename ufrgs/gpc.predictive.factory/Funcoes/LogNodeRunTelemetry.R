@@ -11,9 +11,14 @@
 #'
 #' @details
 #' O registro usa `autometric::log_start()`, que grava em segundo plano as métricas do
-#' processo identificado por `workerPid`. O encerramento é feito por
-#' `autometric::log_stop()` no `on.exit()` de `LogNodeRun()`. Quando o pacote
-#' autometric não está instalado, a função não executa nenhuma ação.
+#' processo identificado por `workerPid`. O processo é rotulado com o nome do node
+#' (`pids = setNames(workerPid, targetName)`), de modo que a coluna `name` de
+#' `autometric::log_read()` identifica o node quando os arquivos de todos os nodes são
+#' empilhados. Como o autometric mantém um único registro por processo, a função
+#' encerra antes qualquer registro ainda ativo com `autometric::log_stop()`. O
+#' encerramento normal é feito por `autometric::log_stop()` no `on.exit()` de
+#' `LogNodeRun()`. Quando o pacote autometric não está instalado, a função não executa
+#' nenhuma ação.
 #'
 #' @section Estrutura da Função:
 #' `r flow_embed(flow_view(LogNodeRunTelemetry, prefix = "##", code = FALSE,
@@ -31,7 +36,7 @@
 #' - inicia um processo de registro em segundo plano e cria o arquivo de telemetria.
 #'
 #' @param logsTelemetryPath Caminho da pasta de telemetria.
-#' @param targetName Nome do node, usado no nome do arquivo.
+#' @param targetName Nome do node, usado no nome do arquivo e como rótulo do processo.
 #' @param sufixoTempo Texto `AAAAMMDD_HHMMSS` que identifica a execução.
 #' @param workerPid PID do processo monitorado.
 #'
@@ -56,7 +61,7 @@
 #' autometric::log_stop()
 #' }
 #'
-#' @importFrom autometric log_start
+#' @importFrom autometric log_start log_stop
 #'
 #' @export
 LogNodeRunTelemetry <- function(
@@ -72,10 +77,13 @@ LogNodeRunTelemetry <- function(
   ## Inicio do registro de recursos
   # Verifica se o autometric esta instalado antes de tentar iniciar
   if(requireNamespace("autometric", quietly = TRUE)){
+    # Encerra um registro anterior ainda ativo (o autometric admite um por processo)
+    autometric::log_stop()
+    # Rotula o processo com o nome do node para identifica-lo na leitura dos logs
     autometric::log_start(
       path = arquivoTelemetry, 
       seconds = 1L, # Le o hardware a cada 1 segundo (baixo impacto na performance)
-      pids = c(worker = workerPid)
+      pids = stats::setNames(workerPid, targetName)
     )
   }
   

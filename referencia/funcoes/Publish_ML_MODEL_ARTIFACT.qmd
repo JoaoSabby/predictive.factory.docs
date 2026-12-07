@@ -143,4 +143,4 @@ Machine Learning (ML).
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_ARTIFACT.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

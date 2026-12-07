@@ -127,4 +127,4 @@ OpenLineage. Object Model and RunEvent specification 2.0.2.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_LINEAGE.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

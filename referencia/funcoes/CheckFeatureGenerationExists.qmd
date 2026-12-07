@@ -94,4 +94,4 @@ in retail banking. Financial Innovation, 10, 17.
 
 ---
 
-*Gerado a partir de `CheckFeatureGenerationExists.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `CheckFeatureGenerationExists.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

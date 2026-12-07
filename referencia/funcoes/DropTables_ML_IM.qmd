@@ -77,4 +77,4 @@ DuckDB. DROP Statement.
 
 ---
 
-*Gerado a partir de `DropTables_ML_IM.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `DropTables_ML_IM.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

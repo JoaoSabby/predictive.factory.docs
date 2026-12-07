@@ -116,4 +116,4 @@ Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015.
 
 ---
 
-*Gerado a partir de `TuneModelInitialGrid.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `TuneModelInitialGrid.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

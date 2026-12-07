@@ -100,4 +100,4 @@ Source Software, 6(57), 2959.
 
 ---
 
-*Gerado a partir de `BuildPipelinePredictionData.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipelinePredictionData.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

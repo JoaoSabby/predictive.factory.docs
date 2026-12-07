@@ -115,4 +115,4 @@ Model Risk Management.
 
 ---
 
-*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_MODEL_REGISTRY.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -2,6 +2,7 @@ project:
   type: book
   output-dir: _technical_guide
   resources:
+    - robots.txt
     - widgets/
     - images/
     - recursos/
@@ -197,6 +198,8 @@ format:
     link-external-icon: true
     include-in-header:
       - file: recursos/acessibilidade.html
+      # Impede a indexacao das paginas por buscadores e coletores automatizados
+      - text: <meta name="robots" content="noindex, nofollow">
     include-after-body:
       - file: recursos/ajuste-iframes.html
       - file: recursos/expandir-conteudo.html

@@ -113,4 +113,4 @@ tarchetypes: Target hooks.
 
 ---
 
-*Gerado a partir de `BuildPipeline.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildPipeline.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

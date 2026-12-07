@@ -15,7 +15,7 @@ window.__pfSearchData = [
     "href": "index.html#estrutura-do-documento",
     "title": "Predictive Factory",
     "section": "Estrutura do documento",
-    "text": "Estrutura do documento\n\n\n\n\nIntrodução\nContexto, objetivos e organização do documento.\n\n\n\n\n\nFundamentos\nPadrões, normas e conceitos, e os métodos de Machine Learning com componentes interativos.\n\n\n\n\n\nArquitetura\nFluxo completo, fluxo de dados entre Oracle, DuckDB, Arrow e R, modelo de dados, contratos, qualidade e infraestrutura.\n\n\n\n\n\nFeatures\nSampling strategy, aggregation windows, catálogo de features e lineages auditadas.\n\n\n\n\n\nModeling\nPreparação em SQL, divisão determinística, hiperparâmetros e encadeamento do tuning.\n\n\n\n\n\nReferências\nUma página por função da Predictive Factory e das learning tasks, gerada dos cabeçalhos roxygen.\n\n\n\n\n\nGlossário\nTermos técnicos na denominação original, com definição em português.\n\n\n\n\n\n\n\n\n\nNotaExecução sem internet\n\n\n\nO livro não depende de internet nem de servidor. Depois de quarto render, abra _technical_guide/index.html com dois cliques. A busca, as fórmulas, os ícones e os componentes interativos funcionam direto do disco.\n\n\n\n Escola de Administração · UFRGS · Banrisul\n\n\nAs licenças de todos os pacotes e aplicações utilizados foram verificadas e permitem o desenvolvimento e o uso do projeto no ambiente da instituição (Apêndice Licenças).\nAtualizado em 05/12/2026.\n\n\n\n\n\nBRITO, João B. G. et al. A Framework to Improve Churn Prediction Performance in Retail Banking. Financial Innovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and Explaining Customer Data Sharing in the Open Banking. In: : Communications em Computer e Information Science.Cham: Springer, 2026.\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology., b2022. Disponível em: &lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 23053:2022: Framework for Artificial Intelligence Systems Using Machine Learning., a2022. Disponível em: &lt;https://www.iso.org/standard/74438.html&gt;\n\n\nMONTAIGNE, Michel de. Les Essais de Michel Seigneur de Montaigne. Edition nouvelle, trouvee apres le deceds de l’Autheur, reveuë & augmentée par luy d’un tiers plus qu’aux precedentes Impressions ed. Paris: Abel L’Angelier, 1595.",
+    "text": "Estrutura do documento\n\n\n\n\nIntrodução\nContexto, objetivos e organização do documento.\n\n\n\n\n\nFundamentos\nPadrões, normas e conceitos, e os métodos de Machine Learning com componentes interativos.\n\n\n\n\n\nArquitetura\nFluxo completo, fluxo de dados entre Oracle, DuckDB, Arrow e R, modelo de dados, contratos, qualidade e infraestrutura.\n\n\n\n\n\nFeatures\nSampling strategy, aggregation windows, catálogo de features e lineages auditadas.\n\n\n\n\n\nModeling\nPreparação em SQL, divisão determinística, hiperparâmetros e encadeamento do tuning.\n\n\n\n\n\nReferências\nUma página por função da Predictive Factory e das learning tasks, gerada dos cabeçalhos roxygen.\n\n\n\n\n\nGlossário\nTermos técnicos na denominação original, com definição em português.\n\n\n\n\n\n\n\n\n\nNotaExecução sem internet\n\n\n\nO livro não depende de internet nem de servidor. Depois de quarto render, abra _technical_guide/index.html com dois cliques. A busca, as fórmulas, os ícones e os componentes interativos funcionam direto do disco.\n\n\n\n Escola de Administração · UFRGS · Banrisul\n\n\nAs licenças de todos os pacotes e aplicações utilizados foram verificadas e permitem o desenvolvimento e o uso do projeto no ambiente da instituição (Apêndice Licenças).\nAtualizado em 07/12/2026.\n\n\n\n\n\nBRITO, João B. G. et al. A Framework to Improve Churn Prediction Performance in Retail Banking. Financial Innovation, v. 10, n. 17, 2024.\n\n\nBRITO, João B. G. de et al. Predicting and Explaining Customer Data Sharing in the Open Banking. In: : Communications em Computer e Information Science.Cham: Springer, 2026.\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 22989:2022: Information Technology: Artificial Intelligence: Artificial Intelligence Concepts and Terminology., b2022. Disponível em: &lt;https://www.iso.org/standard/74296.html&gt;\n\n\nINTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC 23053:2022: Framework for Artificial Intelligence Systems Using Machine Learning., a2022. Disponível em: &lt;https://www.iso.org/standard/74438.html&gt;\n\n\nMONTAIGNE, Michel de. Les Essais de Michel Seigneur de Montaigne. Edition nouvelle, trouvee apres le deceds de l’Autheur, reveuë & augmentée par luy d’un tiers plus qu’aux precedentes Impressions ed. Paris: Abel L’Angelier, 1595.",
     "crumbs": [
       "Predictive Factory"
     ]
@@ -919,7 +919,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/SetOptions.html#referências",
     "title": "SetOptions",
     "section": "Referências",
-    "text": "Referências\nYAML Language Development Team. YAML Ain’t Markup Language, versão 1.2.2. https://yaml.org/spec/1.2.2/\nIETF. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format. https://www.rfc-editor.org/rfc/rfc8259\nDuckDB. JSON Type. https://duckdb.org/docs/data/json/json_type\n\nGerado a partir de SetOptions.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nYAML Language Development Team. YAML Ain’t Markup Language, versão 1.2.2. https://yaml.org/spec/1.2.2/\nIETF. RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format. https://www.rfc-editor.org/rfc/rfc8259\nDuckDB. JSON Type. https://duckdb.org/docs/data/json/json_type\n\nGerado a partir de SetOptions.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "SetOptions"
@@ -1062,7 +1062,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GetOption.html#referências",
     "title": "GetOption",
     "section": "Referências",
-    "text": "Referências\nOoms, J. (2014). The jsonlite Package: A Practical and Consistent Mapping Between JSON Data and R Objects. arXiv:1403.2805. https://arxiv.org/abs/1403.2805\nDuckDB. JSON Type. https://duckdb.org/docs/data/json/json_type\n\nGerado a partir de GetOption.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOoms, J. (2014). The jsonlite Package: A Practical and Consistent Mapping Between JSON Data and R Objects. arXiv:1403.2805. https://arxiv.org/abs/1403.2805\nDuckDB. JSON Type. https://duckdb.org/docs/data/json/json_type\n\nGerado a partir de GetOption.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GetOption"
@@ -1216,7 +1216,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/SetOption.html#referências",
     "title": "SetOption",
     "section": "Referências",
-    "text": "Referências\nDuckDB. INSERT Statement: INSERT OR REPLACE. https://duckdb.org/docs/sql/statements/insert\n\nGerado a partir de SetOption.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB. INSERT Statement: INSERT OR REPLACE. https://duckdb.org/docs/sql/statements/insert\n\nGerado a partir de SetOption.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "SetOption"
@@ -1370,7 +1370,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/RunPipeline.html#referências",
     "title": "RunPipeline",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\nThe targets R Package User Manual. https://books.ropensci.org/targets/\ncrew: A Distributed Worker Launcher Framework. https://wlandau.github.io/crew/\n\nGerado a partir de RunPipeline.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\nThe targets R Package User Manual. https://books.ropensci.org/targets/\ncrew: A Distributed Worker Launcher Framework. https://wlandau.github.io/crew/\n\nGerado a partir de RunPipeline.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "RunPipeline"
@@ -1524,7 +1524,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CheckPredictiveModelExists.html#referências",
     "title": "CheckPredictiveModelExists",
     "section": "Referências",
-    "text": "Referências\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de CheckPredictiveModelExists.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de CheckPredictiveModelExists.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CheckPredictiveModelExists"
@@ -1678,7 +1678,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ConfigurePredictiveModelRun.html#referências",
     "title": "ConfigurePredictiveModelRun",
     "section": "Referências",
-    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 1-21. https://doi.org/10.1145/2382577.2382579\nYAML Ain’t Markup Language, versão 1.2. https://yaml.org/spec/1.2.2/\nlubridate: Make Dealing with Dates a Little Easier. https://lubridate.tidyverse.org/\n\nGerado a partir de ConfigurePredictiveModelRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 1-21. https://doi.org/10.1145/2382577.2382579\nYAML Ain’t Markup Language, versão 1.2. https://yaml.org/spec/1.2.2/\nlubridate: Make Dealing with Dates a Little Easier. https://lubridate.tidyverse.org/\n\nGerado a partir de ConfigurePredictiveModelRun.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ConfigurePredictiveModelRun"
@@ -1821,7 +1821,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LoadPredictiveModelRunConfig.html#referências",
     "title": "LoadPredictiveModelRunConfig",
     "section": "Referências",
-    "text": "Referências\nYAML Ain’t Markup Language, versão 1.2. https://yaml.org/spec/1.2.2/\nyaml: Methods to Convert R Data to YAML and Back. https://cran.r-project.org/package=yaml\n\nGerado a partir de LoadPredictiveModelRunConfig.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nYAML Ain’t Markup Language, versão 1.2. https://yaml.org/spec/1.2.2/\nyaml: Methods to Convert R Data to YAML and Back. https://cran.r-project.org/package=yaml\n\nGerado a partir de LoadPredictiveModelRunConfig.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LoadPredictiveModelRunConfig"
@@ -1975,7 +1975,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ShowStartupBanner.html#referências",
     "title": "ShowStartupBanner",
     "section": "Referências",
-    "text": "Referências\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de ShowStartupBanner.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de ShowStartupBanner.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ShowStartupBanner"
@@ -2107,7 +2107,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CreateCrewControllerGroup.html#referências",
     "title": "CreateCrewControllerGroup",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. crew: A Distributed Worker Launcher Framework. https://wlandau.github.io/crew/\nThe targets R Package User Manual: Distributed computing. https://books.ropensci.org/targets/crew.html\n\nGerado a partir de CreateCrewControllerGroup.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. crew: A Distributed Worker Launcher Framework. https://wlandau.github.io/crew/\nThe targets R Package User Manual: Distributed computing. https://books.ropensci.org/targets/crew.html\n\nGerado a partir de CreateCrewControllerGroup.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CreateCrewControllerGroup"
@@ -2250,7 +2250,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipeline.html#referências",
     "title": "BuildPipeline",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\ntarchetypes: Target hooks. https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html\n\nGerado a partir de BuildPipeline.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\ntarchetypes: Target hooks. https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html\n\nGerado a partir de BuildPipeline.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipeline"
@@ -2404,7 +2404,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ShowPipelineBuildMessage.html#referências",
     "title": "ShowPipelineBuildMessage",
     "section": "Referências",
-    "text": "Referências\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de ShowPipelineBuildMessage.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\ncli: Helpers for Developing Command Line Interfaces. https://cli.r-lib.org/\n\nGerado a partir de ShowPipelineBuildMessage.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ShowPipelineBuildMessage"
@@ -2558,7 +2558,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelineBegin.html#referências",
     "title": "BuildPipelineBegin",
     "section": "Referências",
-    "text": "Referências\nThe targets R Package User Manual. https://books.ropensci.org/targets/\nsessioninfo: R Session Information. https://sessioninfo.r-lib.org/\n\nGerado a partir de BuildPipelineBegin.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nThe targets R Package User Manual. https://books.ropensci.org/targets/\nsessioninfo: R Session Information. https://sessioninfo.r-lib.org/\n\nGerado a partir de BuildPipelineBegin.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineBegin"
@@ -2712,7 +2712,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelineHistoricalData.html#referências",
     "title": "BuildPipelineHistoricalData",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\ntarchetypes: Static branching with tar_map. https://docs.ropensci.org/tarchetypes/reference/tar_map.html\n\nGerado a partir de BuildPipelineHistoricalData.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\ntarchetypes: Static branching with tar_map. https://docs.ropensci.org/tarchetypes/reference/tar_map.html\n\nGerado a partir de BuildPipelineHistoricalData.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineHistoricalData"
@@ -2866,7 +2866,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelineModeling.html#referências",
     "title": "BuildPipelineModeling",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\nKuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach for Predictive Models. Chapman & Hall/CRC. https://doi.org/10.1201/9781315108230\n\nGerado a partir de BuildPipelineModeling.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\nKuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach for Predictive Models. Chapman & Hall/CRC. https://doi.org/10.1201/9781315108230\n\nGerado a partir de BuildPipelineModeling.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineModeling"
@@ -3020,7 +3020,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePredictionData.html#referências",
     "title": "BuildPipelinePredictionData",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de BuildPipelinePredictionData.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de BuildPipelinePredictionData.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePredictionData"
@@ -3174,7 +3174,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePrediction.html#referências",
     "title": "BuildPipelinePrediction",
     "section": "Referências",
-    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de BuildPipelinePrediction.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de BuildPipelinePrediction.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePrediction"
@@ -3328,7 +3328,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelinePublication.html#referências",
     "title": "BuildPipelinePublication",
     "section": "Referências",
-    "text": "Referências\nISO/IEC 5338:2023. Information technology: Artificial intelligence: AI system life cycle processes. https://www.iso.org/standard/81118.html\n\nGerado a partir de BuildPipelinePublication.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nISO/IEC 5338:2023. Information technology: Artificial intelligence: AI system life cycle processes. https://www.iso.org/standard/81118.html\n\nGerado a partir de BuildPipelinePublication.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelinePublication"
@@ -3482,7 +3482,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildPipelineFinish.html#referências",
     "title": "BuildPipelineFinish",
     "section": "Referências",
-    "text": "Referências\nThe targets R Package User Manual. https://books.ropensci.org/targets/\n\nGerado a partir de BuildPipelineFinish.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nThe targets R Package User Manual. https://books.ropensci.org/targets/\n\nGerado a partir de BuildPipelineFinish.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildPipelineFinish"
@@ -3625,7 +3625,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/InitializeNodeRun.html#referências",
     "title": "InitializeNodeRun",
     "section": "Referências",
-    "text": "Referências\ntarchetypes: Archetypes for Targets. https://docs.ropensci.org/tarchetypes/\nDBI: R Database Interface. https://dbi.r-dbi.org/\n\nGerado a partir de InitializeNodeRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\ntarchetypes: Archetypes for Targets. https://docs.ropensci.org/tarchetypes/\nDBI: R Database Interface. https://dbi.r-dbi.org/\n\nGerado a partir de InitializeNodeRun.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "InitializeNodeRun"
@@ -3779,7 +3779,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRun.html#referências",
     "title": "LogNodeRun",
     "section": "Referências",
-    "text": "Referências\nSigelman, B. H., Barroso, L. A., Burrows, M., et al. (2010). Dapper, a Large-Scale Distributed Systems Tracing Infrastructure. Google Technical Report dapper-2010-1. https://research.google/pubs/pub36356/\ntarchetypes: Target hooks. https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html\nautometric: Background Resource Logging. https://wlandau.github.io/autometric/\n\nGerado a partir de LogNodeRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nSigelman, B. H., Barroso, L. A., Burrows, M., et al. (2010). Dapper, a Large-Scale Distributed Systems Tracing Infrastructure. Google Technical Report dapper-2010-1. https://research.google/pubs/pub36356/\ntarchetypes: Target hooks. https://docs.ropensci.org/tarchetypes/reference/tar_hook_outer.html\nautometric: Background Resource Logging. https://wlandau.github.io/autometric/\n\nGerado a partir de LogNodeRun.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRun"
@@ -3933,7 +3933,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRunTraces.html#referências",
     "title": "LogNodeRunTraces",
     "section": "Referências",
-    "text": "Referências\nR Core Team. sink: Send R Output to a File. https://stat.ethz.ch/R-manual/R-devel/library/base/html/sink.html\n\nGerado a partir de LogNodeRunTraces.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nR Core Team. sink: Send R Output to a File. https://stat.ethz.ch/R-manual/R-devel/library/base/html/sink.html\n\nGerado a partir de LogNodeRunTraces.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunTraces"
@@ -3977,7 +3977,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRunTelemetry.html#parâmetros",
     "title": "LogNodeRunTelemetry",
     "section": "Parâmetros",
-    "text": "Parâmetros\n\n\n\nParâmetro\nDescrição\n\n\n\n\nlogsTelemetryPath\nCaminho da pasta de telemetria.\n\n\ntargetName\nNome do node, usado no nome do arquivo.\n\n\nsufixoTempo\nTexto AAAAMMDD_HHMMSS que identifica a execução.\n\n\nworkerPid\nPID do processo monitorado.",
+    "text": "Parâmetros\n\n\n\n\n\n\n\nParâmetro\nDescrição\n\n\n\n\nlogsTelemetryPath\nCaminho da pasta de telemetria.\n\n\ntargetName\nNome do node, usado no nome do arquivo e como rótulo do processo.\n\n\nsufixoTempo\nTexto AAAAMMDD_HHMMSS que identifica a execução.\n\n\nworkerPid\nPID do processo monitorado.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunTelemetry"
@@ -3988,7 +3988,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRunTelemetry.html#detalhes",
     "title": "LogNodeRunTelemetry",
     "section": "Detalhes",
-    "text": "Detalhes\nO registro usa autometric::log_start(), que grava em segundo plano as métricas do processo identificado por workerPid. O encerramento é feito por autometric::log_stop() no on.exit() de LogNodeRun(). Quando o pacote autometric não está instalado, a função não executa nenhuma ação.",
+    "text": "Detalhes\nO registro usa autometric::log_start(), que grava em segundo plano as métricas do processo identificado por workerPid. O processo é rotulado com o nome do node (pids = setNames(workerPid, targetName)), de modo que a coluna name de autometric::log_read() identifica o node quando os arquivos de todos os nodes são empilhados. Como o autometric mantém um único registro por processo, a função encerra antes qualquer registro ainda ativo com autometric::log_stop(). O encerramento normal é feito por autometric::log_stop() no on.exit() de LogNodeRun(). Quando o pacote autometric não está instalado, a função não executa nenhuma ação.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunTelemetry"
@@ -4087,7 +4087,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRunTelemetry.html#referências",
     "title": "LogNodeRunTelemetry",
     "section": "Referências",
-    "text": "Referências\nautometric: Background Resource Logging. https://wlandau.github.io/autometric/\n\nGerado a partir de LogNodeRunTelemetry.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nautometric: Background Resource Logging. https://wlandau.github.io/autometric/\n\nGerado a partir de LogNodeRunTelemetry.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunTelemetry"
@@ -4241,7 +4241,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LogNodeRunAudit.html#referências",
     "title": "LogNodeRunAudit",
     "section": "Referências",
-    "text": "Referências\nRFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files, usado como referência para arquivos delimitados. https://www.rfc-editor.org/rfc/rfc4180\n\nGerado a partir de LogNodeRunAudit.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nRFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files, usado como referência para arquivos delimitados. https://www.rfc-editor.org/rfc/rfc4180\n\nGerado a partir de LogNodeRunAudit.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LogNodeRunAudit"
@@ -4384,7 +4384,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TerminateNodeRun.html#referências",
     "title": "TerminateNodeRun",
     "section": "Referências",
-    "text": "Referências\nDBI: R Database Interface. https://dbi.r-dbi.org/\n\nGerado a partir de TerminateNodeRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDBI: R Database Interface. https://dbi.r-dbi.org/\n\nGerado a partir de TerminateNodeRun.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TerminateNodeRun"
@@ -4538,7 +4538,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CreatePipelineLock.html#referências",
     "title": "CreatePipelineLock",
     "section": "Referências",
-    "text": "Referências\nR Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R base. https://stat.ethz.ch/R-manual/R-devel/library/base/html/files.html\n\nGerado a partir de CreatePipelineLock.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nR Core Team. file.exists, writeLines e unlink: manipulação de arquivos no R base. https://stat.ethz.ch/R-manual/R-devel/library/base/html/files.html\n\nGerado a partir de CreatePipelineLock.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CreatePipelineLock"
@@ -4692,7 +4692,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CheckExecutionContext_IM.html#referências",
     "title": "CheckExecutionContext_IM",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de CheckExecutionContext_IM.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de CheckExecutionContext_IM.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CheckExecutionContext_IM"
@@ -4846,7 +4846,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CreateMemoryTables.html#referências",
     "title": "CreateMemoryTables",
     "section": "Referências",
-    "text": "Referências\nDuckDB Foundation. CREATE TABLE Statement. https://duckdb.org/docs/sql/statements/create_table\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de CreateMemoryTables.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB Foundation. CREATE TABLE Statement. https://duckdb.org/docs/sql/statements/create_table\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\n\nGerado a partir de CreateMemoryTables.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CreateMemoryTables"
@@ -4989,7 +4989,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/AssignIdentifiers_ML_IM.html#referências",
     "title": "AssignIdentifiers_ML_IM",
     "section": "Referências",
-    "text": "Referências\nDuckDB Foundation. Sequences: nextval. https://duckdb.org/docs/sql/statements/create_sequence\nDuckDB Foundation. UPDATE Statement: Update From Other Table. https://duckdb.org/docs/sql/statements/update\nDuckDB Foundation. Transaction Management. https://duckdb.org/docs/sql/statements/transactions\n\nGerado a partir de AssignIdentifiers_ML_IM.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB Foundation. Sequences: nextval. https://duckdb.org/docs/sql/statements/create_sequence\nDuckDB Foundation. UPDATE Statement: Update From Other Table. https://duckdb.org/docs/sql/statements/update\nDuckDB Foundation. Transaction Management. https://duckdb.org/docs/sql/statements/transactions\n\nGerado a partir de AssignIdentifiers_ML_IM.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "AssignIdentifiers_ML_IM"
@@ -5132,7 +5132,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DeployDuckdb.html#referências",
     "title": "DeployDuckdb",
     "section": "Referências",
-    "text": "Referências\nDuckDB Foundation. INSERT Statement: INSERT INTO … BY NAME. https://duckdb.org/docs/sql/statements/insert\nDuckDB Foundation. Transaction Management. https://duckdb.org/docs/sql/statements/transactions\n\nGerado a partir de DeployDuckdb.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB Foundation. INSERT Statement: INSERT INTO … BY NAME. https://duckdb.org/docs/sql/statements/insert\nDuckDB Foundation. Transaction Management. https://duckdb.org/docs/sql/statements/transactions\n\nGerado a partir de DeployDuckdb.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "DeployDuckdb"
@@ -5286,7 +5286,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DeployOracle.html#referências",
     "title": "DeployOracle",
     "section": "Referências",
-    "text": "Referências\nDuckDB Foundation. INSERT Statement: INSERT INTO … BY NAME. https://duckdb.org/docs/sql/statements/insert\nOracle. Oracle Database Administrator’s Guide 19c: Loading Tables (direct-path INSERT). https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-tables.html\n\nGerado a partir de DeployOracle.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB Foundation. INSERT Statement: INSERT INTO … BY NAME. https://duckdb.org/docs/sql/statements/insert\nOracle. Oracle Database Administrator’s Guide 19c: Loading Tables (direct-path INSERT). https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-tables.html\n\nGerado a partir de DeployOracle.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "DeployOracle"
@@ -5429,7 +5429,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DropTables_ML_IM.html#referências",
     "title": "DropTables_ML_IM",
     "section": "Referências",
-    "text": "Referências\nDuckDB. DROP Statement. https://duckdb.org/docs/sql/statements/drop\n\nGerado a partir de DropTables_ML_IM.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB. DROP Statement. https://duckdb.org/docs/sql/statements/drop\n\nGerado a partir de DropTables_ML_IM.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "DropTables_ML_IM"
@@ -5583,7 +5583,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DeleteModelRun.html#referências",
     "title": "DeleteModelRun",
     "section": "Referências",
-    "text": "Referências\nOracle. Database SQL Language Reference 19c: DELETE. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/DELETE.html\n\nGerado a partir de DeleteModelRun.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle. Database SQL Language Reference 19c: DELETE. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/DELETE.html\n\nGerado a partir de DeleteModelRun.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "DeleteModelRun"
@@ -5726,7 +5726,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/CheckFeatureGenerationExists.html#referências",
     "title": "CheckFeatureGenerationExists",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de CheckFeatureGenerationExists.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de CheckFeatureGenerationExists.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "CheckFeatureGenerationExists"
@@ -5902,7 +5902,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/DefineValidCustomers.html#referências",
     "title": "DefineValidCustomers",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\nOracle Database SQL Language Reference 19c: Nulls. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de DefineValidCustomers.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\nOracle Database SQL Language Reference 19c: Nulls. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de DefineValidCustomers.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "DefineValidCustomers"
@@ -6078,7 +6078,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO",
     "section": "Referências",
-    "text": "Referências\nOracle Database SQL Language Reference: APPROX_MEDIAN. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database SQL Language Reference: APPROX_MEDIAN. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_BHL_MARGEM_CONTRIBUICAO"
@@ -6254,7 +6254,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_CARTAO_CREDITO.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CARTAO_CREDITO"
@@ -6430,7 +6430,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CARTEIRA_CLIENTE_META"
@@ -6606,7 +6606,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CLIENTE.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_CLIENTE",
     "section": "Referências",
-    "text": "Referências\nOracle Database SQL Language Reference: MONTHS_BETWEEN e LAST_DAY. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/\nglue: Interpreted String Literals, glue_sql. https://glue.tidyverse.org/reference/glue_sql.html\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_CLIENTE.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database SQL Language Reference: MONTHS_BETWEEN e LAST_DAY. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/\nglue: Interpreted String Literals, glue_sql. https://glue.tidyverse.org/reference/glue_sql.html\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_CLIENTE.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CLIENTE"
@@ -6782,7 +6782,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_COMPOSICAO_DIVIDA"
@@ -6958,7 +6958,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_CREDITO_LIQUIDACAO"
@@ -7134,7 +7134,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_DEBITO_AUTOMATICO"
@@ -7310,7 +7310,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_FONTE_RENDA.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_FONTE_RENDA",
     "section": "Referências",
-    "text": "Referências\nHyndman, R. J., & Fan, Y. (1996). Sample quantiles in statistical packages. The American Statistician, 50(4), 361-365. https://doi.org/10.1080/00031305.1996.10473566\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_FONTE_RENDA.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHyndman, R. J., & Fan, Y. (1996). Sample quantiles in statistical packages. The American Statistician, 50(4), 361-365. https://doi.org/10.1080/00031305.1996.10473566\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_FONTE_RENDA.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_FONTE_RENDA"
@@ -7486,7 +7486,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_HISTORICO_AGENCIA"
@@ -7662,7 +7662,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_HISTORICO_CLIENTE"
@@ -7838,7 +7838,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES",
     "section": "Referências",
-    "text": "Referências\nOracle Database SQL Language Reference: APPROX_MEDIAN. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database SQL Language Reference: APPROX_MEDIAN. https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_LIMITE_CLI_MES"
@@ -8014,7 +8014,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PERFIL_RISCO.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_PERFIL_RISCO",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_PERFIL_RISCO.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_PERFIL_RISCO.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PERFIL_RISCO"
@@ -8190,7 +8190,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO",
     "section": "Referências",
-    "text": "Referências\nBanco Central do Brasil. Portabilidade de crédito. https://www.bcb.gov.br/cidadaniafinanceira/portabilidade\nHyndman, R. J., & Fan, Y. (1996). Sample quantiles in statistical packages. The American Statistician, 50(4), 361-365. https://doi.org/10.1080/00031305.1996.10473566\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBanco Central do Brasil. Portabilidade de crédito. https://www.bcb.gov.br/cidadaniafinanceira/portabilidade\nHyndman, R. J., & Fan, Y. (1996). Sample quantiles in statistical packages. The American Statistician, 50(4), 361-365. https://doi.org/10.1080/00031305.1996.10473566\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO"
@@ -8366,7 +8366,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO",
     "section": "Referências",
-    "text": "Referências\nBanco Central do Brasil. Portabilidade de salário. https://www.bcb.gov.br/cidadaniafinanceira/portabilidade\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBanco Central do Brasil. Portabilidade de salário. https://www.bcb.gov.br/cidadaniafinanceira/portabilidade\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO"
@@ -8542,7 +8542,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_POS_KPI_CLIENTE_PF_MES"
@@ -8718,7 +8718,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RFM.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_RFM",
     "section": "Referências",
-    "text": "Referências\nHughes, A. M. (1994). Strategic Database Marketing. Probus Publishing.\nFader, P. S., Hardie, B. G. S., & Lee, K. L. (2005). RFM and CLV: Using iso-value curves for customer base analysis. Journal of Marketing Research, 42(4), 415-430. https://doi.org/10.1509/jmkr.2005.42.4.415\nOracle Database SQL Tuning Guide: Optimizer Hints. https://docs.oracle.com/en/database/oracle/oracle-database/19/tgsql/\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_RFM.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHughes, A. M. (1994). Strategic Database Marketing. Probus Publishing.\nFader, P. S., Hardie, B. G. S., & Lee, K. L. (2005). RFM and CLV: Using iso-value curves for customer base analysis. Journal of Marketing Research, 42(4), 415-430. https://doi.org/10.1509/jmkr.2005.42.4.415\nOracle Database SQL Tuning Guide: Optimizer Hints. https://docs.oracle.com/en/database/oracle/oracle-database/19/tgsql/\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_RFM.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_RFM"
@@ -8894,7 +8894,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_RISCO_CLIENTE.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_RISCO_CLIENTE"
@@ -9070,7 +9070,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ"
@@ -9246,7 +9246,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SHARE_WALLET.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_SHARE_WALLET",
     "section": "Referências",
-    "text": "Referências\nBanco Central do Brasil. Sistema de Informações de Crédito (SCR). https://www.bcb.gov.br/estabilidadefinanceira/scr\nCooil, B., Keiningham, T. L., Aksoy, L., & Hsu, M. (2007). A longitudinal analysis of customer satisfaction and share of wallet. Journal of Marketing, 71(1), 67-83. https://doi.org/10.1509/jmkg.71.1.067\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_SHARE_WALLET.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBanco Central do Brasil. Sistema de Informações de Crédito (SCR). https://www.bcb.gov.br/estabilidadefinanceira/scr\nCooil, B., Keiningham, T. L., Aksoy, L., & Hsu, M. (2007). A longitudinal analysis of customer satisfaction and share of wallet. Journal of Marketing, 71(1), 67-83. https://doi.org/10.1509/jmkg.71.1.067\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_SHARE_WALLET.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SHARE_WALLET"
@@ -9422,7 +9422,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP"
@@ -9598,7 +9598,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO",
     "section": "Referências",
-    "text": "Referências\nBanco Central do Brasil. Sistema de Informações de Crédito (SCR). https://www.bcb.gov.br/estabilidadefinanceira/scr\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBanco Central do Brasil. Sistema de Informações de Crédito (SCR). https://www.bcb.gov.br/estabilidadefinanceira/scr\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_TOMADOR_CREDITO"
@@ -9774,7 +9774,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateFeatureLineage_IM_ML_USO_DIGITAL.html#referências",
     "title": "GenerateFeatureLineage_IM_ML_USO_DIGITAL",
     "section": "Referências",
-    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_USO_DIGITAL.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOracle Database In-Memory Guide. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de GenerateFeatureLineage_IM_ML_USO_DIGITAL.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateFeatureLineage_IM_ML_USO_DIGITAL"
@@ -9950,7 +9950,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Generate_IM_ML_FEATURE_STORE.html#referências",
     "title": "Generate_IM_ML_FEATURE_STORE",
     "section": "Referências",
-    "text": "Referências\nHermann, J., & Del Balso, M. (2017). Meet Michelangelo: Uber’s Machine Learning Platform. Uber Engineering Blog. https://www.uber.com/blog/michelangelo-machine-learning-platform/\nOracle Database In-Memory Guide: Join Groups. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de Generate_IM_ML_FEATURE_STORE.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHermann, J., & Del Balso, M. (2017). Meet Michelangelo: Uber’s Machine Learning Platform. Uber Engineering Blog. https://www.uber.com/blog/michelangelo-machine-learning-platform/\nOracle Database In-Memory Guide: Join Groups. https://docs.oracle.com/en/database/oracle/oracle-database/19/inmem/\ndbplyr: A dplyr back end for databases. https://dbplyr.tidyverse.org/\n\nGerado a partir de Generate_IM_ML_FEATURE_STORE.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Generate_IM_ML_FEATURE_STORE"
@@ -10104,7 +10104,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ConsolidateHistoricalData.html#referências",
     "title": "ConsolidateHistoricalData",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de ConsolidateHistoricalData.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de ConsolidateHistoricalData.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ConsolidateHistoricalData"
@@ -10247,7 +10247,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildImputationSelect.html#referências",
     "title": "BuildImputationSelect",
     "section": "Referências",
-    "text": "Referências\nLittle, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data (3rd ed.). Wiley. https://doi.org/10.1002/9781119482260\n\nGerado a partir de BuildImputationSelect.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLittle, R. J. A., & Rubin, D. B. (2019). Statistical Analysis with Missing Data (3rd ed.). Wiley. https://doi.org/10.1002/9781119482260\n\nGerado a partir de BuildImputationSelect.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildImputationSelect"
@@ -10401,7 +10401,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PreprocessFeatures.html#referências",
     "title": "PreprocessFeatures",
     "section": "Referências",
-    "text": "Referências\nKuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach for Predictive Models. Chapman & Hall/CRC. https://doi.org/10.1201/9781315108230\n\nGerado a partir de PreprocessFeatures.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKuhn, M., & Johnson, K. (2019). Feature Engineering and Selection: A Practical Approach for Predictive Models. Chapman & Hall/CRC. https://doi.org/10.1201/9781315108230\n\nGerado a partir de PreprocessFeatures.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PreprocessFeatures"
@@ -10555,7 +10555,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ResampleDataModel.html#referências",
     "title": "ResampleDataModel",
     "section": "Referências",
-    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of IJCAI 1995, 1137-1143.\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de ResampleDataModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of IJCAI 1995, 1137-1143.\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de ResampleDataModel.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ResampleDataModel"
@@ -10698,7 +10698,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/SelectFeatures.html#referências",
     "title": "SelectFeatures",
     "section": "Referências",
-    "text": "Referências\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer. https://doi.org/10.1007/978-1-4614-6849-3\nGuyon, I., & Elisseeff, A. (2003). An Introduction to Variable and Feature Selection. Journal of Machine Learning Research, 3, 1157-1182. https://www.jmlr.org/papers/v3/guyon03a.html\n\nGerado a partir de SelectFeatures.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer. https://doi.org/10.1007/978-1-4614-6849-3\nGuyon, I., & Elisseeff, A. (2003). An Introduction to Variable and Feature Selection. Journal of Machine Learning Research, 3, 1157-1182. https://www.jmlr.org/papers/v3/guyon03a.html\n\nGerado a partir de SelectFeatures.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "SelectFeatures"
@@ -10841,7 +10841,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FetchModelMatrix.html#referências",
     "title": "FetchModelMatrix",
     "section": "Referências",
-    "text": "Referências\nApache Arrow. Columnar Format Specification. https://arrow.apache.org/docs/format/Columnar.html\nDuckDB. R Client: Arrow integration. https://duckdb.org/docs/api/r\n\nGerado a partir de FetchModelMatrix.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nApache Arrow. Columnar Format Specification. https://arrow.apache.org/docs/format/Columnar.html\nDuckDB. R Client: Arrow integration. https://duckdb.org/docs/api/r\n\nGerado a partir de FetchModelMatrix.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "FetchModelMatrix"
@@ -10984,7 +10984,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildDMatrixXGBoost.html#referências",
     "title": "BuildDMatrixXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nHe, H., & Garcia, E. A. (2009). Learning from Imbalanced Data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BuildDMatrixXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nHe, H., & Garcia, E. A. (2009). Learning from Imbalanced Data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BuildDMatrixXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildDMatrixXGBoost"
@@ -11149,7 +11149,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModel.html#referências",
     "title": "TuneModel",
     "section": "Referências",
-    "text": "Referências\nJones, D. R., Schonlau, M., & Welch, W. J. (1998). Efficient global optimization of expensive black-box functions. Journal of Global Optimization, 13(4), 455-492. https://doi.org/10.1023/A:1008306431147\nShahriari, B., Swersky, K., Wang, Z., Adams, R. P., & de Freitas, N. (2016). Taking the human out of the loop: A review of Bayesian optimization. Proceedings of the IEEE, 104(1), 148-175. https://doi.org/10.1109/JPROC.2015.2494218\nrBayesianOptimization: Bayesian Optimization of Hyperparameters. https://cran.r-project.org/package=rBayesianOptimization\n\nGerado a partir de TuneModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nJones, D. R., Schonlau, M., & Welch, W. J. (1998). Efficient global optimization of expensive black-box functions. Journal of Global Optimization, 13(4), 455-492. https://doi.org/10.1023/A:1008306431147\nShahriari, B., Swersky, K., Wang, Z., Adams, R. P., & de Freitas, N. (2016). Taking the human out of the loop: A review of Bayesian optimization. Proceedings of the IEEE, 104(1), 148-175. https://doi.org/10.1109/JPROC.2015.2494218\nrBayesianOptimization: Bayesian Optimization of Hyperparameters. https://cran.r-project.org/package=rBayesianOptimization\n\nGerado a partir de TuneModel.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModel"
@@ -11292,7 +11292,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelInitialGrid.html#referências",
     "title": "TuneModelInitialGrid",
     "section": "Referências",
-    "text": "Referências\nFeurer, M., Springenberg, J. T., & Hutter, F. (2015). Initializing Bayesian Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015. https://doi.org/10.1609/aaai.v29i1.9354\n\nGerado a partir de TuneModelInitialGrid.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nFeurer, M., Springenberg, J. T., & Hutter, F. (2015). Initializing Bayesian Hyperparameter Optimization via Meta-Learning. Proceedings of AAAI 2015. https://doi.org/10.1609/aaai.v29i1.9354\n\nGerado a partir de TuneModelInitialGrid.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelInitialGrid"
@@ -11424,7 +11424,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelBoundsXGBoost.html#referências",
     "title": "TuneModelBoundsXGBoost",
     "section": "Referências",
-    "text": "Referências\nBergstra, J., & Bengio, Y. (2012). Random search for hyper-parameter optimization. Journal of Machine Learning Research, 13, 281-305. https://www.jmlr.org/papers/v13/bergstra12a.html\nXGBoost Documentation: Parameters. https://xgboost.readthedocs.io/en/stable/parameter.html\n\nGerado a partir de TuneModelBoundsXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBergstra, J., & Bengio, Y. (2012). Random search for hyper-parameter optimization. Journal of Machine Learning Research, 13, 281-305. https://www.jmlr.org/papers/v13/bergstra12a.html\nXGBoost Documentation: Parameters. https://xgboost.readthedocs.io/en/stable/parameter.html\n\nGerado a partir de TuneModelBoundsXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelBoundsXGBoost"
@@ -11578,7 +11578,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelResampleFoldsXGBoost.html#referências",
     "title": "TuneModelResampleFoldsXGBoost",
     "section": "Referências",
-    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of IJCAI 1995, 1137-1143.\n\nGerado a partir de TuneModelResampleFoldsXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of IJCAI 1995, 1137-1143.\n\nGerado a partir de TuneModelResampleFoldsXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelResampleFoldsXGBoost"
@@ -11732,7 +11732,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelFoldDataXGBoost.html#referências",
     "title": "TuneModelFoldDataXGBoost",
     "section": "Referências",
-    "text": "Referências\nXGBoost. DMatrix binary format. https://xgboost.readthedocs.io/en/stable/R-package/index.html\n\nGerado a partir de TuneModelFoldDataXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nXGBoost. DMatrix binary format. https://xgboost.readthedocs.io/en/stable/R-package/index.html\n\nGerado a partir de TuneModelFoldDataXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelFoldDataXGBoost"
@@ -11875,7 +11875,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BalanceClass.html#referências",
     "title": "BalanceClass",
     "section": "Referências",
-    "text": "Referências\nHe, H., & Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BalanceClass.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHe, H., & Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BalanceClass.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BalanceClass"
@@ -12018,7 +12018,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BalanceClassRandomUnder.html#referências",
     "title": "BalanceClassRandomUnder",
     "section": "Referências",
-    "text": "Referências\nHe, H., & Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BalanceClassRandomUnder.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHe, H., & Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering, 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n\nGerado a partir de BalanceClassRandomUnder.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BalanceClassRandomUnder"
@@ -12161,7 +12161,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BalanceClassAdanear.html#referências",
     "title": "BalanceClassAdanear",
     "section": "Referências",
-    "text": "Referências\nHe, H., Bai, Y., Garcia, E. A., & Li, S. (2008). ADASYN: Adaptive synthetic sampling approach for imbalanced learning. IEEE International Joint Conference on Neural Networks, 1322-1328. https://doi.org/10.1109/IJCNN.2008.4633969\nMani, I., & Zhang, I. (2003). kNN approach to unbalanced data distributions: a case study involving information extraction. Proceedings of the ICML Workshop on Learning from Imbalanced Datasets.\n\nGerado a partir de BalanceClassAdanear.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nHe, H., Bai, Y., Garcia, E. A., & Li, S. (2008). ADASYN: Adaptive synthetic sampling approach for imbalanced learning. IEEE International Joint Conference on Neural Networks, 1322-1328. https://doi.org/10.1109/IJCNN.2008.4633969\nMani, I., & Zhang, I. (2003). kNN approach to unbalanced data distributions: a case study involving information extraction. Proceedings of the ICML Workshop on Learning from Imbalanced Datasets.\n\nGerado a partir de BalanceClassAdanear.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BalanceClassAdanear"
@@ -12315,7 +12315,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateFoldsAdapter.html#referências",
     "title": "TuneModelEvaluateFoldsAdapter",
     "section": "Referências",
-    "text": "Referências\nSnoek, J., Larochelle, H., & Adams, R. P. (2012). Practical Bayesian Optimization of Machine Learning Algorithms. Advances in Neural Information Processing Systems 25. https://arxiv.org/abs/1206.2944\n\nGerado a partir de TuneModelEvaluateFoldsAdapter.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nSnoek, J., Larochelle, H., & Adams, R. P. (2012). Practical Bayesian Optimization of Machine Learning Algorithms. Advances in Neural Information Processing Systems 25. https://arxiv.org/abs/1206.2944\n\nGerado a partir de TuneModelEvaluateFoldsAdapter.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateFoldsAdapter"
@@ -12458,7 +12458,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFolds.html#referências",
     "title": "TuneModelEvaluateXGBoostFolds",
     "section": "Referências",
-    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of the 14th IJCAI, 1137-1143.\nfurrr: Apply Mapping Functions in Parallel using Futures. https://furrr.futureverse.org/\n\nGerado a partir de TuneModelEvaluateXGBoostFolds.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKohavi, R. (1995). A study of cross-validation and bootstrap for accuracy estimation and model selection. Proceedings of the 14th IJCAI, 1137-1143.\nfurrr: Apply Mapping Functions in Parallel using Futures. https://furrr.futureverse.org/\n\nGerado a partir de TuneModelEvaluateXGBoostFolds.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFolds"
@@ -12601,7 +12601,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoostFold.html#referências",
     "title": "TuneModelEvaluateXGBoostFold",
     "section": "Referências",
-    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of ICML 2006, 233-240. https://doi.org/10.1145/1143844.1143874\n\nGerado a partir de TuneModelEvaluateXGBoostFold.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of ICML 2006, 233-240. https://doi.org/10.1145/1143844.1143874\n\nGerado a partir de TuneModelEvaluateXGBoostFold.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoostFold"
@@ -12744,7 +12744,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/TuneModelEvaluateXGBoost.html#referências",
     "title": "TuneModelEvaluateXGBoost",
     "section": "Referências",
-    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nPrechelt, L. (1998). Early stopping: but when? Neural Networks: Tricks of the Trade, Lecture Notes in Computer Science, 1524, 55-69. https://doi.org/10.1007/3-540-49430-8_3\n\nGerado a partir de TuneModelEvaluateXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nPrechelt, L. (1998). Early stopping: but when? Neural Networks: Tricks of the Trade, Lecture Notes in Computer Science, 1524, 55-69. https://doi.org/10.1007/3-540-49430-8_3\n\nGerado a partir de TuneModelEvaluateXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "TuneModelEvaluateXGBoost"
@@ -12887,7 +12887,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ConvertTuneHistoryXGBoost.html#referências",
     "title": "ConvertTuneHistoryXGBoost",
     "section": "Referências",
-    "text": "Referências\nXGBoost Parameters. https://xgboost.readthedocs.io/en/stable/parameter.html\n\nGerado a partir de ConvertTuneHistoryXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nXGBoost Parameters. https://xgboost.readthedocs.io/en/stable/parameter.html\n\nGerado a partir de ConvertTuneHistoryXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ConvertTuneHistoryXGBoost"
@@ -13030,7 +13030,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModel.html#referências",
     "title": "FitModel",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de FitModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de FitModel.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "FitModel"
@@ -13184,7 +13184,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModelXGBoost.html#referências",
     "title": "FitModelXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de FitModelXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de FitModelXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "FitModelXGBoost"
@@ -13327,7 +13327,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/FitModelDataXGBoost.html#referências",
     "title": "FitModelDataXGBoost",
     "section": "Referências",
-    "text": "Referências\nPrechelt, L. (2012). Early Stopping: But When? In Neural Networks: Tricks of the Trade (2nd ed., pp. 53-67). Springer. https://doi.org/10.1007/978-3-642-35289-8_5\n\nGerado a partir de FitModelDataXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nPrechelt, L. (2012). Early Stopping: But When? In Neural Networks: Tricks of the Trade (2nd ed., pp. 53-67). Springer. https://doi.org/10.1007/978-3-642-35289-8_5\n\nGerado a partir de FitModelDataXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "FitModelDataXGBoost"
@@ -13470,7 +13470,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/LoadModelXGBoost.html#referências",
     "title": "LoadModelXGBoost",
     "section": "Referências",
-    "text": "Referências\nXGBoost. Introduction to Model IO. https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html\n\nGerado a partir de LoadModelXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nXGBoost. Introduction to Model IO. https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html\n\nGerado a partir de LoadModelXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "LoadModelXGBoost"
@@ -13613,7 +13613,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModel.html#referências",
     "title": "EvaluateModel",
     "section": "Referências",
-    "text": "Referências\nSaito, T., & Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de EvaluateModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nSaito, T., & Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de EvaluateModel.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModel"
@@ -13756,7 +13756,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModelXGBoost.html#referências",
     "title": "PredictModelXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nFriedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics, 29(5), 1189-1232. https://doi.org/10.1214/aos/1013203451\n\nGerado a partir de PredictModelXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nFriedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. The Annals of Statistics, 29(5), 1189-1232. https://doi.org/10.1214/aos/1013203451\n\nGerado a partir de PredictModelXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PredictModelXGBoost"
@@ -13899,7 +13899,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModelBinary.html#referências",
     "title": "EvaluateModelBinary",
     "section": "Referências",
-    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nFawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874. https://doi.org/10.1016/j.patrec.2005.10.010\nSaito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\nyardstick: Tidy Characterizations of Model Performance. https://yardstick.tidymodels.org/\n\nGerado a partir de EvaluateModelBinary.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, J., & Goadrich, M. (2006). The relationship between Precision-Recall and ROC curves. Proceedings of the 23rd ICML, 233-240. https://doi.org/10.1145/1143844.1143874\nFawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861-874. https://doi.org/10.1016/j.patrec.2005.10.010\nSaito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\nyardstick: Tidy Characterizations of Model Performance. https://yardstick.tidymodels.org/\n\nGerado a partir de EvaluateModelBinary.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModelBinary"
@@ -14042,7 +14042,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/EvaluateModelFeatureImportanceXGBoost.html#referências",
     "title": "EvaluateModelFeatureImportanceXGBoost",
     "section": "Referências",
-    "text": "Referências\nChen, T.; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785-794. https://doi.org/10.1145/2939672.2939785\nXGBoost. Feature Importance (xgb.importance). https://xgboost.readthedocs.io/en/stable/R-package/\n\nGerado a partir de EvaluateModelFeatureImportanceXGBoost.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T.; Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785-794. https://doi.org/10.1145/2939672.2939785\nXGBoost. Feature Importance (xgb.importance). https://xgboost.readthedocs.io/en/stable/R-package/\n\nGerado a partir de EvaluateModelFeatureImportanceXGBoost.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "EvaluateModelFeatureImportanceXGBoost"
@@ -14196,7 +14196,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModelData.html#referências",
     "title": "PredictModelData",
     "section": "Referências",
-    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de PredictModelData.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 15. https://doi.org/10.1145/2382577.2382579\n\nGerado a partir de PredictModelData.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PredictModelData"
@@ -14339,7 +14339,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PredictModel.html#referências",
     "title": "PredictModel",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de PredictModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\n\nGerado a partir de PredictModel.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PredictModel"
@@ -14493,7 +14493,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_GENERATION.html#referências",
     "title": "Publish_ML_FEATURE_GENERATION",
     "section": "Referências",
-    "text": "Referências\nISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3. https://www.iso.org/standard/78915.html\n\nGerado a partir de Publish_ML_FEATURE_GENERATION.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3. https://www.iso.org/standard/78915.html\n\nGerado a partir de Publish_ML_FEATURE_GENERATION.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_GENERATION"
@@ -14647,7 +14647,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_LINEAGE.html#referências",
     "title": "Publish_ML_FEATURE_LINEAGE",
     "section": "Referências",
-    "text": "Referências\nOpenLineage. Object Model and RunEvent specification 2.0.2. https://openlineage.io/spec/2-0-2/OpenLineage.json\n\nGerado a partir de Publish_ML_FEATURE_LINEAGE.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOpenLineage. Object Model and RunEvent specification 2.0.2. https://openlineage.io/spec/2-0-2/OpenLineage.json\n\nGerado a partir de Publish_ML_FEATURE_LINEAGE.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_LINEAGE"
@@ -14801,7 +14801,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_FEATURE_STORE.html#referências",
     "title": "Publish_ML_FEATURE_STORE",
     "section": "Referências",
-    "text": "Referências\nDuckDB. Enum Data Type. https://duckdb.org/docs/stable/sql/data_types/enum\nApache Arrow. Columnar Format Specification. https://arrow.apache.org/docs/format/Columnar.html\n\nGerado a partir de Publish_ML_FEATURE_STORE.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDuckDB. Enum Data Type. https://duckdb.org/docs/stable/sql/data_types/enum\nApache Arrow. Columnar Format Specification. https://arrow.apache.org/docs/format/Columnar.html\n\nGerado a partir de Publish_ML_FEATURE_STORE.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_FEATURE_STORE"
@@ -14955,7 +14955,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_REGISTRY.html#referências",
     "title": "Publish_ML_MODEL_REGISTRY",
     "section": "Referências",
-    "text": "Referências\nBoard of Governors of the Federal Reserve System et al. (2026). SR 26-2: Guidance on Model Risk Management. https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm\n\nGerado a partir de Publish_ML_MODEL_REGISTRY.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBoard of Governors of the Federal Reserve System et al. (2026). SR 26-2: Guidance on Model Risk Management. https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm\n\nGerado a partir de Publish_ML_MODEL_REGISTRY.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_REGISTRY"
@@ -15109,7 +15109,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_TARGET.html#referências",
     "title": "Publish_ML_MODEL_TARGET",
     "section": "Referências",
-    "text": "Referências\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer. https://doi.org/10.1007/978-1-4614-6849-3\n\nGerado a partir de Publish_ML_MODEL_TARGET.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nKuhn, M., & Johnson, K. (2013). Applied Predictive Modeling. Springer. https://doi.org/10.1007/978-1-4614-6849-3\n\nGerado a partir de Publish_ML_MODEL_TARGET.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_TARGET"
@@ -15263,7 +15263,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PublishVetiverModel.html#referências",
     "title": "PublishVetiverModel",
     "section": "Referências",
-    "text": "Referências\nPosit. vetiver: Version, Share, Deploy, and Monitor Models. https://vetiver.posit.co/\nPosit. pins: Pin, Discover, and Share Resources. https://pins.rstudio.com/\n\nGerado a partir de PublishVetiverModel.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nPosit. vetiver: Version, Share, Deploy, and Monitor Models. https://vetiver.posit.co/\nPosit. pins: Pin, Discover, and Share Resources. https://pins.rstudio.com/\n\nGerado a partir de PublishVetiverModel.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PublishVetiverModel"
@@ -15417,7 +15417,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PublishVetiverModelCard.html#referências",
     "title": "PublishVetiverModelCard",
     "section": "Referências",
-    "text": "Referências\nMitchell, M.; Wu, S.; Zaldivar, A.; Barnes, P.; Vasserman, L.; Hutchinson, B.; Spitzer, E.; Raji, I. D.; Gebru, T. (2019). Model Cards for Model Reporting. Proceedings of the Conference on Fairness, Accountability, and Transparency, 220-229. https://doi.org/10.1145/3287560.3287596\nPosit. vetiver: Model Cards. https://vetiver.posit.co/learn-more/model-card.html\nSaito, T.; Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de PublishVetiverModelCard.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nMitchell, M.; Wu, S.; Zaldivar, A.; Barnes, P.; Vasserman, L.; Hutchinson, B.; Spitzer, E.; Raji, I. D.; Gebru, T. (2019). Model Cards for Model Reporting. Proceedings of the Conference on Fairness, Accountability, and Transparency, 220-229. https://doi.org/10.1145/3287560.3287596\nPosit. vetiver: Model Cards. https://vetiver.posit.co/learn-more/model-card.html\nSaito, T.; Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10(3), e0118432. https://doi.org/10.1371/journal.pone.0118432\n\nGerado a partir de PublishVetiverModelCard.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PublishVetiverModelCard"
@@ -15571,7 +15571,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PublishPointblankAgent.html#referências",
     "title": "PublishPointblankAgent",
     "section": "Referências",
-    "text": "Referências\nIannone, R. pointblank: Data Validation and Organization of Metadata for Local and Remote Tables. https://rstudio.github.io/pointblank/\nPointblank. Introduction to the Data Quality Reporting Workflow (VALID-I). https://rstudio.github.io/pointblank/articles/VALID-I.html\n\nGerado a partir de PublishPointblankAgent.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nIannone, R. pointblank: Data Validation and Organization of Metadata for Local and Remote Tables. https://rstudio.github.io/pointblank/\nPointblank. Introduction to the Data Quality Reporting Workflow (VALID-I). https://rstudio.github.io/pointblank/articles/VALID-I.html\n\nGerado a partir de PublishPointblankAgent.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PublishPointblankAgent"
@@ -15725,7 +15725,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/PublishPointblankInformant.html#referências",
     "title": "PublishPointblankInformant",
     "section": "Referências",
-    "text": "Referências\nIannone, R. pointblank: Data Validation and Organization of Metadata for Local and Remote Tables. https://rstudio.github.io/pointblank/\nPointblank. Intro to Information Management. https://rstudio.github.io/pointblank/articles/INFO-1.html\n\nGerado a partir de PublishPointblankInformant.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nIannone, R. pointblank: Data Validation and Organization of Metadata for Local and Remote Tables. https://rstudio.github.io/pointblank/\nPointblank. Intro to Information Management. https://rstudio.github.io/pointblank/articles/INFO-1.html\n\nGerado a partir de PublishPointblankInformant.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "PublishPointblankInformant"
@@ -15879,7 +15879,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT.html#referências",
     "title": "Publish_ML_MODEL_ARTIFACT",
     "section": "Referências",
-    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nISO/IEC 23053:2022. Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML). https://www.iso.org/standard/74438.html\n\nGerado a partir de Publish_ML_MODEL_ARTIFACT.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nChen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD, 785-794. https://doi.org/10.1145/2939672.2939785\nISO/IEC 23053:2022. Framework for Artificial Intelligence (AI) Systems Using Machine Learning (ML). https://www.iso.org/standard/74438.html\n\nGerado a partir de Publish_ML_MODEL_ARTIFACT.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT"
@@ -16022,7 +16022,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/ReadZipEntryRaw.html#referências",
     "title": "ReadZipEntryRaw",
     "section": "Referências",
-    "text": "Referências\nXGBoost. Introduction to Model IO. https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html\n\nGerado a partir de ReadZipEntryRaw.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nXGBoost. Introduction to Model IO. https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html\n\nGerado a partir de ReadZipEntryRaw.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "ReadZipEntryRaw"
@@ -16176,7 +16176,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/InsertModelArtifact.html#referências",
     "title": "InsertModelArtifact",
     "section": "Referências",
-    "text": "Referências\nNIST (2015). FIPS 180-4: Secure Hash Standard (SHS). https://doi.org/10.6028/NIST.FIPS.180-4\n\nGerado a partir de InsertModelArtifact.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nNIST (2015). FIPS 180-4: Secure Hash Standard (SHS). https://doi.org/10.6028/NIST.FIPS.180-4\n\nGerado a partir de InsertModelArtifact.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "InsertModelArtifact"
@@ -16319,7 +16319,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/BuildArtifactMetadata.html#referências",
     "title": "BuildArtifactMetadata",
     "section": "Referências",
-    "text": "Referências\nOpenLineage. Object Model and RunEvent specification 2.0.2. https://openlineage.io/spec/2-0-2/OpenLineage.json\nSLSA. Provenance v1.0. https://slsa.dev/spec/v1.0/provenance\nEcma International (2024). ECMA-424: CycloneDX Bill of Materials Specification. https://ecma-international.org/publications-and-standards/standards/ecma-424/\n\nGerado a partir de BuildArtifactMetadata.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nOpenLineage. Object Model and RunEvent specification 2.0.2. https://openlineage.io/spec/2-0-2/OpenLineage.json\nSLSA. Provenance v1.0. https://slsa.dev/spec/v1.0/provenance\nEcma International (2024). ECMA-424: CycloneDX Bill of Materials Specification. https://ecma-international.org/publications-and-standards/standards/ecma-424/\n\nGerado a partir de BuildArtifactMetadata.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "BuildArtifactMetadata"
@@ -16451,7 +16451,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/GenerateUUIDv7.html#referências",
     "title": "GenerateUUIDv7",
     "section": "Referências",
-    "text": "Referências\nDavis, K., Peabody, B., & Leach, P. (2024). RFC 9562: Universally Unique IDentifiers (UUIDs). IETF. https://www.rfc-editor.org/rfc/rfc9562\n\nGerado a partir de GenerateUUIDv7.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nDavis, K., Peabody, B., & Leach, P. (2024). RFC 9562: Universally Unique IDentifiers (UUIDs). IETF. https://www.rfc-editor.org/rfc/rfc9562\n\nGerado a partir de GenerateUUIDv7.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "GenerateUUIDv7"
@@ -16605,7 +16605,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_PREDICTION.html#referências",
     "title": "Publish_ML_MODEL_PREDICTION",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de Publish_ML_MODEL_PREDICTION.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de Publish_ML_MODEL_PREDICTION.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_PREDICTION"
@@ -16759,7 +16759,7 @@ window.__pfSearchData = [
     "href": "referencia/funcoes/Publish_ML_MODEL_ARTIFACT_LOG.html#referências",
     "title": "Publish_ML_MODEL_ARTIFACT_LOG",
     "section": "Referências",
-    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\nautometric: Background Resource Logging. R package. https://wlandau.github.io/autometric/\n\nGerado a partir de Publish_ML_MODEL_ARTIFACT_LOG.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nLandau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959\nautometric: Background Resource Logging. R package. https://wlandau.github.io/autometric/\n\nGerado a partir de Publish_ML_MODEL_ARTIFACT_LOG.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Publish_ML_MODEL_ARTIFACT_LOG"
@@ -16913,7 +16913,7 @@ window.__pfSearchData = [
     "href": "referencia/learning-tasks/desercao/Generate_TARGET.html#referências",
     "title": "Generate_TARGET · desercao",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de Generate_TARGET.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de Generate_TARGET.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Generate_TARGET · desercao"
@@ -17067,7 +17067,7 @@ window.__pfSearchData = [
     "href": "referencia/learning-tasks/of_inflow/Generate_TARGET.html#referências",
     "title": "Generate_TARGET · of_inflow",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de Generate_TARGET.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de Generate_TARGET.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Generate_TARGET · of_inflow"
@@ -17221,7 +17221,7 @@ window.__pfSearchData = [
     "href": "referencia/learning-tasks/of_inflow/Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.html#referências",
     "title": "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow",
     "section": "Referências",
-    "text": "Referências\nBanco Central do Brasil. Open Finance Brasil. https://www.bcb.gov.br/estabilidadefinanceira/openfinance\n\nGerado a partir de Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBanco Central do Brasil. Open Finance Brasil. https://www.bcb.gov.br/estabilidadefinanceira/openfinance\n\nGerado a partir de Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Update_OF_HIST_PRIMEIRO_CONSENT_INFLOW · of_inflow"
@@ -17375,7 +17375,7 @@ window.__pfSearchData = [
     "href": "referencia/learning-tasks/of_outflow/Generate_TARGET.html#referências",
     "title": "Generate_TARGET · of_outflow",
     "section": "Referências",
-    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de Generate_TARGET.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBrito, J. B. G. et al. (2024). A framework to improve churn prediction performance in retail banking. Financial Innovation, 10, 17. https://doi.org/10.1186/s40854-023-00558-3\n\nGerado a partir de Generate_TARGET.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Generate_TARGET · of_outflow"
@@ -17529,7 +17529,7 @@ window.__pfSearchData = [
     "href": "referencia/learning-tasks/of_outflow/Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.html#referências",
     "title": "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow",
     "section": "Referências",
-    "text": "Referências\nBanco Central do Brasil. Open Finance Brasil. https://www.bcb.gov.br/estabilidadefinanceira/openfinance\n\nGerado a partir de Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.R em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
+    "text": "Referências\nBanco Central do Brasil. Open Finance Brasil. https://www.bcb.gov.br/estabilidadefinanceira/openfinance\n\nGerado a partir de Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW.R em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.",
     "crumbs": [
       "Referência das funções",
       "Update_OF_HIST_PRIMEIRO_CONSENT_OUTFLOW · of_outflow"

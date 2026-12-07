@@ -96,4 +96,4 @@ XGBoost Parameters.
 
 ---
 
-*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `ConvertTuneHistoryXGBoost.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -93,4 +93,4 @@ Trade (2nd ed., pp. 53-67). Springer.
 
 ---
 
-*Gerado a partir de `FitModelDataXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `FitModelDataXGBoost.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

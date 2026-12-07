@@ -119,4 +119,4 @@ ISO/IEC 11179-3:2023. Information technology: Metadata registries (MDR), Part 3.
 
 ---
 
-*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `Publish_ML_FEATURE_GENERATION.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

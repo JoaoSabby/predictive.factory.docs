@@ -129,4 +129,4 @@ yardstick: Tidy Characterizations of Model Performance.
 
 ---
 
-*Gerado a partir de `EvaluateModelBinary.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `EvaluateModelBinary.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

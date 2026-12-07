@@ -22,16 +22,21 @@ cada segundo, no arquivo `{targetName}_{sufixoTempo}.log`.
 | Parâmetro | Descrição |
 |---|---|
 | `logsTelemetryPath` | Caminho da pasta de telemetria. |
-| `targetName` | Nome do node, usado no nome do arquivo. |
+| `targetName` | Nome do node, usado no nome do arquivo e como rótulo do processo. |
 | `sufixoTempo` | Texto `AAAAMMDD_HHMMSS` que identifica a execução. |
 | `workerPid` | PID do processo monitorado. |
 
 ## Detalhes
 
 O registro usa `autometric::log_start()`, que grava em segundo plano as métricas do
-processo identificado por `workerPid`. O encerramento é feito por
-`autometric::log_stop()` no `on.exit()` de `LogNodeRun()`. Quando o pacote
-autometric não está instalado, a função não executa nenhuma ação.
+processo identificado por `workerPid`. O processo é rotulado com o nome do node
+(`pids = setNames(workerPid, targetName)`), de modo que a coluna `name` de
+`autometric::log_read()` identifica o node quando os arquivos de todos os nodes são
+empilhados. Como o autometric mantém um único registro por processo, a função
+encerra antes qualquer registro ainda ativo com `autometric::log_stop()`. O
+encerramento normal é feito por `autometric::log_stop()` no `on.exit()` de
+`LogNodeRun()`. Quando o pacote autometric não está instalado, a função não executa
+nenhuma ação.
 
 ## Estrutura da Função
 
@@ -85,4 +90,4 @@ autometric: Background Resource Logging.
 
 ---
 
-*Gerado a partir de `LogNodeRunTelemetry.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LogNodeRunTelemetry.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

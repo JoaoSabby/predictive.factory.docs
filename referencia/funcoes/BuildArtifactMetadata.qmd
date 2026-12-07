@@ -123,4 +123,4 @@ Ecma International (2024). ECMA-424: CycloneDX Bill of Materials Specification.
 
 ---
 
-*Gerado a partir de `BuildArtifactMetadata.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `BuildArtifactMetadata.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -84,4 +84,4 @@ DuckDB. JSON Type. <https://duckdb.org/docs/data/json/json_type>
 
 ---
 
-*Gerado a partir de `GetOption.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `GetOption.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -126,4 +126,4 @@ Pointblank. Introduction to the Data Quality Reporting Workflow (VALID-I).
 
 ---
 
-*Gerado a partir de `PublishPointblankAgent.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PublishPointblankAgent.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

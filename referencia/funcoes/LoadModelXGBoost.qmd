@@ -82,4 +82,4 @@ XGBoost. Introduction to Model IO.
 
 ---
 
-*Gerado a partir de `LoadModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadModelXGBoost.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

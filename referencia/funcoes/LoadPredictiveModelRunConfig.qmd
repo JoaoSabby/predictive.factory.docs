@@ -98,4 +98,4 @@ yaml: Methods to Convert R Data to YAML and Back.
 
 ---
 
-*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `LoadPredictiveModelRunConfig.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -102,4 +102,4 @@ Annals of Statistics, 29(5), 1189-1232.
 
 ---
 
-*Gerado a partir de `PredictModelXGBoost.R` em 03/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*
+*Gerado a partir de `PredictModelXGBoost.R` em 07/12/2026. Para alterar, edite o cabeçalho roxygen2 do arquivo de origem.*

@@ -31,7 +31,7 @@
 #' | lista do `ENUM` ou `CHECK (x IN (...))` | `col_vals_in_set()` |
 #' | `CHECK (x BETWEEN a AND b)` | `col_vals_between()` |
 #' | `CHECK (x >= v)` ou `CHECK (x > v)` | `col_vals_gte()` ou `col_vals_gt()` |
-#' | demais `CHECK` | `col_vals_expr()` com o SQL da restrição |
+#' | demais `CHECK` | `col_vals_equal()` sobre a coluna `REGRA_CHECK`, calculada por precondição com o SQL da restrição (nulo passa, como no `CHECK`) |
 #'
 #' Os passos são ordenados por lineage, e o rótulo de cada passo traz a lineage e a
 #' coluna. Cada passo é segmentado por `ID_ML_FEATURE_GENERATION`, de modo que o relatório
@@ -92,9 +92,9 @@
 #' @importFrom pointblank create_agent interrogate export_report col_is_integer
 #'   col_is_numeric col_is_logical col_is_factor col_is_character col_is_date
 #'   col_vals_not_null col_vals_in_set col_vals_between col_vals_gte col_vals_gt
-#'   col_vals_expr vars
-#' @importFrom dplyr tbl sql
-#' @importFrom rlang expr
+#'   col_vals_equal vars
+#' @importFrom dplyr tbl sql mutate
+#' @importFrom rlang expr new_function pairlist2
 #' @importFrom yaml read_yaml
 #' @importFrom glue glue
 #'
@@ -181,8 +181,15 @@ PublishPointblankAgent <- function(
             agenteAtual, columns = coluna, value = regra$rule$value,
             na_pass = TRUE, segments = segmento, label = rotulo
           ),
-          expr = pointblank::col_vals_expr(
-            agenteAtual, expr = rlang::expr(!!dplyr::sql(regra$rule$sql)),
+          # A expressao do CHECK vira a coluna REGRA_CHECK por precondicao; o
+          # col_vals_expr() nao aceita objeto sql e falha em tabelas de banco (dbplyr)
+          expr = pointblank::col_vals_equal(
+            agenteAtual, columns = "REGRA_CHECK", value = TRUE, na_pass = TRUE,
+            preconditions = rlang::new_function(
+              args = rlang::pairlist2(x = ),
+              body = rlang::expr(dplyr::mutate(x, REGRA_CHECK = dplyr::sql(!!regra$rule$sql))),
+              env = globalenv()
+            ),
             segments = segmento, label = rotulo
           ),
           agenteAtual

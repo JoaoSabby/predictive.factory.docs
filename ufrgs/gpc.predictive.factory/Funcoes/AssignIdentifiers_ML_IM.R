@@ -32,6 +32,10 @@
 #' `dk`. Uma sequence avançada e não usada deixa um intervalo na numeração, sem outro
 #' efeito.
 #'
+#' O cliente Quack não expõe as sequences do servidor no catálogo `dk`. Por isso,
+#' `nextval()` é executado no próprio servidor de `dk` por `quack_query()`, com o endereço
+#' de `QUACK_SERVER_ADDRESS_DK` e o token de `QUACK_SERVER_TOKEN`.
+#'
 #' A função é idempotente: quando `im` já não tem identificadores provisórios (retomada
 #' após uma falha nos deploys), apenas devolve os identificadores presentes.
 #'
@@ -75,7 +79,7 @@
 #' idsDefinitivos <- AssignIdentifiers_ML_IM()
 #' }
 #'
-#' @importFrom DBI dbGetQuery dbExecute dbBegin dbCommit dbRollback
+#' @importFrom DBI dbGetQuery dbExecute dbBegin dbCommit dbRollback dbQuoteString
 #' @importFrom glue glue
 #' @importFrom purrr pmap_int walk
 #'
@@ -89,6 +93,15 @@ AssignIdentifiers_ML_IM <- function(){
       SELECT ID_ML_FEATURE_GENERATION AS PROVISORIO, DATA_REFERENCIA, LANDMARK_WINDOW, SUMMARY_WINDOW
       FROM im.ML_FEATURE_GENERATION WHERE ID_ML_FEATURE_GENERATION < 0
     "
+  )
+
+  ## Sequences de dk
+  # O cliente Quack nao expoe as sequences do servidor no catalogo dk; nextval() e
+  # executado no proprio servidor por quack_query(), com o endereco e o token de dk
+  sqlNextval <- glue::glue(
+    "SELECT ID FROM quack_query({endereco}, 'SELECT nextval(''{{sequence}}'') AS ID', token := {token})",
+    endereco = DBI::dbQuoteString(DuckdbConnection(), Sys.getenv("QUACK_SERVER_ADDRESS_DK")),
+    token = DBI::dbQuoteString(DuckdbConnection(), Sys.getenv("QUACK_SERVER_TOKEN"))
   )
 
   ## Identificador definitivo de cada geracao
@@ -108,7 +121,7 @@ AssignIdentifiers_ML_IM <- function(){
       }
       as.integer(DBI::dbGetQuery(
         conn = DuckdbConnection(),
-        statement = "SELECT nextval('dk.SEQ_ML_FEATURE_GENERATION') AS ID"
+        statement = glue::glue(sqlNextval, sequence = "SEQ_ML_FEATURE_GENERATION")
       )$ID)
     }
   )
@@ -124,7 +137,7 @@ AssignIdentifiers_ML_IM <- function(){
   idModelo <- if(modeloProvisorio){
     as.integer(DBI::dbGetQuery(
       conn = DuckdbConnection(),
-      statement = "SELECT nextval('dk.SEQ_ML_MODEL_REGISTRY') AS ID"
+      statement = glue::glue(sqlNextval, sequence = "SEQ_ML_MODEL_REGISTRY")
     )$ID)
   } else {
     as.integer(DBI::dbGetQuery(

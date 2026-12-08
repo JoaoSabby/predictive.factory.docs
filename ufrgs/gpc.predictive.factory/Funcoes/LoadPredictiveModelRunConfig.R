@@ -14,7 +14,9 @@
 #' O modelo é identificado pela variável de ambiente `GPC_PREDICTIVE_FACTORY_RUN_CONFIG`,
 #' definida por `ConfigurePredictiveModelRun()`. Quando a variável não existe, é usado o
 #' valor de referência `"DESERCAO_202601_P03_A06_H36"`, útil em sessões interativas de
-#' desenvolvimento.
+#' desenvolvimento. Se a variável não existe e o arquivo de referência também não, a
+#' função retorna `NULL` sem erro: é o caso da primeira carga de `_Setup.R` em `_Main.R`,
+#' antes de `ConfigurePredictiveModelRun()`.
 #'
 #' O arquivo é procurado em
 #' `{DirDados}/gpc.predictive.factory/Dados/{idModel}/_PredictiveModelRunConfig.yaml`. Os
@@ -48,7 +50,9 @@
 #'
 #' @returns Lista lida do YAML, com a mesma estrutura retornada por
 #'   `ConfigurePredictiveModelRun()` e `configs$dataReferencia` convertido para `Date`. A
-#'   execução é interrompida com erro quando o arquivo não existe.
+#'   execução é interrompida com erro quando o arquivo não existe e a variável de
+#'   ambiente está definida; sem a variável e sem o arquivo de referência, retorna `NULL`
+#'   invisível.
 #'
 #' @family Orquestração do Pipeline
 #'
@@ -83,6 +87,12 @@ LoadPredictiveModelRunConfig <- function(){
   # Arquivo de configuracoes
   yamlModelRunConfig <- glue::glue("{Sys.getenv('DirDados')}/gpc.predictive.factory/Dados/{idModel}/_PredictiveModelRunConfig.yaml")
   
+  # Sem configuracao definida (primeira carga do _Setup.R em _Main.R), segue sem carregar;
+  # a configuracao e lida no processo do targets, apos ConfigurePredictiveModelRun()
+  if(!file.exists(yamlModelRunConfig) && !nzchar(Sys.getenv("GPC_PREDICTIVE_FACTORY_RUN_CONFIG"))){
+    return(invisible(NULL))
+  }
+
   # Arquivo na encontrado
   if(!file.exists(yamlModelRunConfig)){
     stop(glue("Não foi encontrado o arquivo: {yamlModelRunConfig}"))

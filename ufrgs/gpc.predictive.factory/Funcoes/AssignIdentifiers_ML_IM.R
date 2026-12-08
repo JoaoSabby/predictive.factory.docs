@@ -98,11 +98,10 @@ AssignIdentifiers_ML_IM <- function(){
     .f = function(DATA_REFERENCIA, LANDMARK_WINDOW, SUMMARY_WINDOW){
       existente <- DBI::dbGetQuery(
         conn = DuckdbConnection(),
-        statement = "
+        statement = DuckdbBindParams("
           SELECT ID_ML_FEATURE_GENERATION FROM dk.ML_FEATURE_GENERATION
           WHERE DATA_REFERENCIA = ? AND LANDMARK_WINDOW = ? AND SUMMARY_WINDOW = ?
-        ",
-        params = list(DATA_REFERENCIA, LANDMARK_WINDOW, SUMMARY_WINDOW)
+        ", list(DATA_REFERENCIA, LANDMARK_WINDOW, SUMMARY_WINDOW))
       )$ID_ML_FEATURE_GENERATION
       if(length(existente) > 0L){
         return(as.integer(existente[1L]))
@@ -168,8 +167,7 @@ AssignIdentifiers_ML_IM <- function(){
     .f = function(tabela){
       DBI::dbExecute(
         conn = DuckdbConnection(),
-        statement = glue::glue("UPDATE im.{tabela} SET ID_ML_MODEL_REGISTRY = ? WHERE ID_ML_MODEL_REGISTRY = 0"),
-        params = list(idModelo)
+        statement = DuckdbBindParams(glue::glue("UPDATE im.{tabela} SET ID_ML_MODEL_REGISTRY = ? WHERE ID_ML_MODEL_REGISTRY = 0"), list(idModelo))
       )
     }
   )

@@ -17,16 +17,19 @@
 #' | `"double"`    | `CAST(x AS NUMBER(tamanho, decimais))`    | `tamanho`, `decimais`  |
 #' | `"float"`     | `CAST(x AS BINARY_FLOAT)`                 | nada                   |
 #' | `"character"` | `CAST(x AS VARCHAR2(tamanho))`            | `tamanho`              |
-#' | `"date"`      | `TO_DATE(x, 'YYYY-MM-DD')`                | nada                   |
+#' | `"date"`      | `CAST(x AS DATE)`                         | nada                   |
 #' | `"logical"`   | `CAST(x AS NUMBER(1, 0))`                 | nada                   |
 #'
 #' O tipo `"float"` (`BINARY_FLOAT`) usa ponto flutuante binário de precisão simples:
 #' é mais rápido que `NUMBER` em cálculos, mas não representa frações decimais
 #' exatas e não deve ser usado em valores financeiros, chaves ou identificadores.
 #'
-#' Em `"date"`, quando `x` já é `DATE`, o Oracle o converte implicitamente em texto
-#' pelo `NLS_DATE_FORMAT` da sessão antes do `TO_DATE`; o formato da sessão deve ser
-#' compatível com `'YYYY-MM-DD'`.
+#' Em `"date"`, uma coluna que já é `DATE` é mantida sem conversão para texto, o que
+#' independe do `NLS_DATE_FORMAT` da sessão. Um texto `'AAAA-MM-DD'` é convertido pelo
+#' `NLS_DATE_FORMAT`: o formato `'YYYY-MM-DD HH24:MI:SS'`, definido por
+#' `CONFIGURAR_SESSAO_OLAP.sql`, aceita o texto sem a hora.
+#' Com `TO_DATE(x, 'YYYY-MM-DD')`, uma coluna `DATE` passaria por texto com a hora e
+#' falharia com ORA-01830.
 #'
 #' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DbCastSQL, code = FALSE),
@@ -124,7 +127,8 @@ DbCastSQL <- function(tipo, expressaoAlvo = NULL, tamanho = NULL, decimais = NUL
   } else if(tipo == "date"){
     
     # Monta a instrucao SQL formatando o valor como uma data pura no banco de dados
-    comandoSQL <- glue("TO_DATE({expressaoAlvo}, 'YYYY-MM-DD')")
+    # CAST preserva uma coluna DATE sem passar por texto (independe do NLS_DATE_FORMAT)
+    comandoSQL <- glue("CAST({expressaoAlvo} AS DATE)")
     
     # Avalia se o tipo solicitado e um valor logico/booleano (TRUE/FALSE)
   } else if(tipo == "logical"){

@@ -57,16 +57,15 @@ SetOption <- function(key, value, description = NULL){
   # Mantem a descricao atual quando nao informada
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = paste(
+    statement = DuckdbBindParams(paste(
       "INSERT OR REPLACE INTO im.ML_LIBRARY_OPTION",
       "SELECT ?, ?, COALESCE(?, (SELECT OPTION_DESCRIPTION FROM im.ML_LIBRARY_OPTION WHERE OPTION_KEY = ?), '')"
-    ),
-    params = list(
+    ), list(
       key,
       as.character(jsonlite::toJSON(value, auto_unbox = TRUE, null = "null", digits = NA)),
       if(is.null(description)) NA_character_ else description,
       key
-    )
+    ))
   )
 
   ## Retorno

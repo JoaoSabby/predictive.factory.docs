@@ -109,10 +109,9 @@ SetOptions <- function(
 
   ## Gravacao das opcoes
   # Valores serializados em JSON; listas nomeadas viram objetos
-  DBI::dbExecute(
-    conn = DuckdbConnection(),
-    statement = "INSERT INTO im.ML_LIBRARY_OPTION VALUES (?, ?, ?)",
-    params = list(
+  # Um comando por opcao, com os valores como literais (o Quack nao aceita parametros)
+  purrr::walk(
+    .x = DuckdbBindParams("INSERT INTO im.ML_LIBRARY_OPTION VALUES (?, ?, ?)", list(
       names(opcoes),
       vapply(
         X = opcoes,
@@ -124,7 +123,8 @@ SetOptions <- function(
         FUN = function(opcao) if(is.null(opcao$description)) "" else opcao$description,
         FUN.VALUE = character(1L)
       )
-    )
+    )),
+    .f = \(comando) DBI::dbExecute(conn = DuckdbConnection(), statement = comando)
   )
 
   ## Retorno

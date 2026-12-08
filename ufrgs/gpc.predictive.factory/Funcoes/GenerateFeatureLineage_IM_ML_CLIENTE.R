@@ -204,10 +204,11 @@ GenerateFeatureLineage_IM_ML_CLIENTE <- function(
   lineageSteps[[length(lineageSteps) + 1L]] <- Db("CLIENTE") |> 
     mutate(
       # Idade em anos completos no ultimo dia do mes de referencia das features
-      # A data de referencia entra como variavel do bloco PL/SQL do CTAS
+      # A data de referencia entra como variavel do bloco PL/SQL do CTAS; o CAST aceita
+      # a data de nascimento como DATE ou como texto AAAA-MM-DD
       Idade = !!sql(str_c(
         "TRUNC(MONTHS_BETWEEN(LAST_DAY(", DbBindVariables("dataFeatures"), "), ",
-        "TO_DATE(DATA_NASC_FUND, 'YYYY-MM-DD')) / 12)"
+        "CAST(DATA_NASC_FUND AS DATE)) / 12)"
       ))
     ) |> 
     select(SEQUENCIA_CLIENTE, Sexo = SEXO, Idade) |> 

@@ -118,8 +118,7 @@ Publish_ML_MODEL_PREDICTION <- function(
   # Substitui os registros do modelo
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM im.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?",
-    params = list(as.integer(modelRegistry))
+    statement = DuckdbBindParams("DELETE FROM im.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?", list(as.integer(modelRegistry)))
   )
   # Registra o data frame como tabela temporaria do DuckDB e grava as predicoes em im
   duckdb::duckdb_register(conn = DuckdbConnection(), name = "TMP_ML_MODEL_PREDICTION", df = registros)

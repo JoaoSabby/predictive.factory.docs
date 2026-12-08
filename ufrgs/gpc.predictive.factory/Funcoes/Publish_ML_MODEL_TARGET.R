@@ -89,15 +89,14 @@ Publish_ML_MODEL_TARGET <- function(
   # Remove linhas anteriores do mesmo modelo
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM im.ML_MODEL_TARGET WHERE ID_ML_MODEL_REGISTRY = ?",
-    params = list(as.integer(modelRegistry))
+    statement = DuckdbBindParams("DELETE FROM im.ML_MODEL_TARGET WHERE ID_ML_MODEL_REGISTRY = ?", list(as.integer(modelRegistry)))
   )
 
   ## Gravacao
   # Target, data do evento e papel na divisao da amostra
   qtdRegistros <- DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = glue::glue("
+    statement = DuckdbBindParams(glue::glue("
       INSERT INTO im.ML_MODEL_TARGET
         (ID_ML_MODEL_REGISTRY, ID_ML_FEATURE_GENERATION, DATA_REFERENCIA, SEQUENCIA_CLIENTE,
          EVENT_DATE, RESAMPLE_SPLIT, RESAMPLE_WEIGHT, TARGET_VALUE, TARGET_CLASS)
@@ -112,8 +111,7 @@ Publish_ML_MODEL_TARGET <- function(
         TARGET AS TARGET_VALUE,
         CASE WHEN TARGET = 1 THEN 'Sim' ELSE 'Nao' END AS TARGET_CLASS
       FROM im.{splitSet}
-    "),
-    params = list(as.integer(modelRegistry), as.integer(featureGeneration), as.Date(dataReferencia))
+    "), list(as.integer(modelRegistry), as.integer(featureGeneration), as.Date(dataReferencia)))
   )
 
   ## Retorno

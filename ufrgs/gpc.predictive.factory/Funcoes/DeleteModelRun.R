@@ -105,7 +105,7 @@ DeleteModelRun <- function(
   # Registro mais recente para o target, horizonte e janelas
   modelo <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       SELECT r.ID_ML_MODEL_REGISTRY, r.DATA_REFERENCIA
       FROM dk.ML_MODEL_REGISTRY r
       JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
@@ -113,8 +113,7 @@ DeleteModelRun <- function(
         AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
       ORDER BY r.DATA_REFERENCIA DESC
       LIMIT 1
-    ",
-    params = list(toupper(targetModel), as.integer(predictionHorizon), as.integer(summaryWindow), as.integer(landmarkWindow))
+    ", list(toupper(targetModel), as.integer(predictionHorizon), as.integer(summaryWindow), as.integer(landmarkWindow)))
   )
   # Encerra sem acao quando nao ha execucao registrada para o contexto
   if(nrow(modelo) == 0L){
@@ -129,12 +128,11 @@ DeleteModelRun <- function(
   # Treino (registro) e predicao (predicoes)
   idsGeracao <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       SELECT ID_ML_FEATURE_GENERATION FROM dk.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?
       UNION
       SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM dk.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?
-    ",
-    params = list(idModelo, idModelo)
+    ", list(idModelo, idModelo))
   )$ID_ML_FEATURE_GENERATION
 
   ## Destinos da exclusao

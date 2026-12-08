@@ -101,12 +101,11 @@ DeployOracle <- function(origem = "im", modelRegistry = NULL){
     idsModelo <- as.integer(modelRegistry)
     idsGeracao <- DBI::dbGetQuery(
       conn = DuckdbConnection(),
-      statement = glue::glue("
+      statement = DuckdbBindParams(glue::glue("
         SELECT ID_ML_FEATURE_GENERATION AS ID FROM {origem}.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?
         UNION
         SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM {origem}.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?
-      "),
-      params = list(idsModelo, idsModelo)
+      "), list(idsModelo, idsModelo))
     )$ID
   }
 
@@ -140,12 +139,11 @@ DeployOracle <- function(origem = "im", modelRegistry = NULL){
       # numericos vira inteiro e o ENUM de textos vira VARCHAR
       colunas <- DBI::dbGetQuery(
         conn = DuckdbConnection(),
-        statement = "
+        statement = DuckdbBindParams("
           SELECT column_name, data_type FROM duckdb_columns()
           WHERE database_name = ? AND table_name = ?
           ORDER BY column_index
-        ",
-        params = list(origem, tabela)
+        ", list(origem, tabela))
       )
       colunasSql <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunas$column_name))
       projecao <- colunasSql
@@ -163,16 +161,14 @@ DeployOracle <- function(origem = "im", modelRegistry = NULL){
         .f = function(id){
           existeOracle <- DBI::dbGetQuery(
             conn = DuckdbConnection(),
-            statement = glue::glue("SELECT COUNT(*) > 0 AS EXISTE FROM (SELECT 1 FROM ora.{tabela} WHERE {chave} = ? LIMIT 1)"),
-            params = list(as.integer(id))
+            statement = DuckdbBindParams(glue::glue("SELECT COUNT(*) > 0 AS EXISTE FROM (SELECT 1 FROM ora.{tabela} WHERE {chave} = ? LIMIT 1)"), list(as.integer(id)))
           )$EXISTE
           if(isTRUE(existeOracle)){
             return(FALSE)
           }
           DBI::dbExecute(
             conn = DuckdbConnection(),
-            statement = glue::glue("INSERT INTO ora_bulk.{tabela} BY NAME SELECT {paste(projecao, collapse = ', ')} FROM {origem}.{tabela} WHERE {chave} = ?"),
-            params = list(as.integer(id))
+            statement = DuckdbBindParams(glue::glue("INSERT INTO ora_bulk.{tabela} BY NAME SELECT {paste(projecao, collapse = ', ')} FROM {origem}.{tabela} WHERE {chave} = ?"), list(as.integer(id)))
           )
           TRUE
         }

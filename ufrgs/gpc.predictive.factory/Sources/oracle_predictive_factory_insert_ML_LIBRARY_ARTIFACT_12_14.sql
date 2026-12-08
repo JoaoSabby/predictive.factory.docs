@@ -25,6 +25,9 @@
 */
 
 DECLARE
+  -- Contrato atualizado do artefato 9, convertido antes do UPDATE
+  lContratoImportancia BLOB;
+
   -- Converte o contrato de CLOB para BLOB em UTF-8 (AL32UTF8)
   FUNCTION ParaBlobUtf8(pTexto IN CLOB) RETURN BLOB IS
     lBlob     BLOB;
@@ -44,12 +47,14 @@ DECLARE
   -- Inclui um tipo de artefato
   PROCEDURE Incluir(pId NUMBER, pObjeto VARCHAR2, pDominio VARCHAR2, pFormato VARCHAR2,
                     pTipo VARCHAR2, pArmazenamento VARCHAR2, pContrato CLOB) IS
+    -- Converte o contrato em PL/SQL, pois funcao local nao pode ser chamada no SQL
+    lContrato BLOB := ParaBlobUtf8(pContrato);
   BEGIN
     INSERT INTO ML_LIBRARY_ARTIFACT (
       ID_ML_LIBRARY_ARTIFACT, ARTIFACT_OBJECT, ARTIFACT_DOMAIN, ARTIFACT_FORMAT,
       ARTIFACT_TYPE, ARTIFACT_STORAGE, ARTIFACT_CONTRACT
     ) VALUES (
-      pId, pObjeto, pDominio, pFormato, pTipo, pArmazenamento, ParaBlobUtf8(pContrato)
+      pId, pObjeto, pDominio, pFormato, pTipo, pArmazenamento, lContrato
     );
   END Incluir;
 BEGIN
@@ -511,8 +516,7 @@ BEGIN
 }~');
 
   -- EVALUATE_MODEL_FEATURE_IMPORTANCE_XGBOOST: contrato com o novo produtor
-  UPDATE ML_LIBRARY_ARTIFACT
-  SET ARTIFACT_CONTRACT = ParaBlobUtf8(q'~{
+  lContratoImportancia := ParaBlobUtf8(q'~{
   "$schema": "urn:predictive-factory:schemas:artifact-contract:compound:v2",
   "$id": "urn:predictive-factory:schemas:artifact-contract:evaluate-model-feature-importance-xgboost:v1",
   "title": "evaluate_model_feature_importance_xgboost_contract",
@@ -672,7 +676,9 @@ BEGIN
       "mode": "embedded"
     }
   }
-}~')
+}~');
+  UPDATE ML_LIBRARY_ARTIFACT
+  SET ARTIFACT_CONTRACT = lContratoImportancia
   WHERE ID_ML_LIBRARY_ARTIFACT = 9;
 
   -- Efetivacao da carga

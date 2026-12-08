@@ -162,7 +162,7 @@ p_load(
 )
 
 # Resolucao de conflitos entre nomes de funcoes
-sys.source(file.path(Sys.getenv("DirProjetos"), "gpc.gerais/Sources/ResolveFunctionNameConfl..."))
+sys.source(file.path(Sys.getenv("DirProjetos"), "gpc.gerais/Sources/ResolveFunctionNameConflicts.R"))
 
 #### Carrega funcoes ####
 purrr::walk(

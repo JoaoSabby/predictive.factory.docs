@@ -92,8 +92,7 @@ FetchModelMatrix <- function(
   # Ignora as ausentes (ex.: TARGET na predicao)
   colunasTabela <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "SELECT column_name FROM duckdb_columns() WHERE database_name = 'im' AND table_name = ?",
-    params = list(tabela)
+    statement = DuckdbBindParams("SELECT column_name FROM duckdb_columns() WHERE database_name = 'im' AND table_name = ?", list(tabela))
   )$column_name
   # Mantem apenas as colunas-chave presentes na tabela
   colunasChave <- intersect(colunasChave, colunasTabela)

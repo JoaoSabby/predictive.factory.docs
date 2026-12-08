@@ -66,8 +66,7 @@ GetOption <- function(key){
   # Valor JSON como texto
   valor <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "SELECT CAST(OPTION_VALUE AS VARCHAR) AS OPTION_VALUE FROM im.ML_LIBRARY_OPTION WHERE OPTION_KEY = ?",
-    params = list(key)
+    statement = DuckdbBindParams("SELECT CAST(OPTION_VALUE AS VARCHAR) AS OPTION_VALUE FROM im.ML_LIBRARY_OPTION WHERE OPTION_KEY = ?", list(key))
   )$OPTION_VALUE
 
   ## Validacao

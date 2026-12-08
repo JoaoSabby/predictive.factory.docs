@@ -156,7 +156,9 @@ BuildPipelinePredictionData <- function(){
         deployment = "worker"
       )
     ),
-    tar_target(
+    # inject avalia o !!! no ambiente desta funcao (nodesLineage); sem ele, o targets
+    # avaliaria a injecao no ambiente global, onde nodesLineage nao existe
+    rlang::inject(tar_target(
       description = "Consolida as lineages de predicao na tabela IM_ML_FEATURE_STORE_PREDICAO do Oracle",
       name = predictionTable_FEATURE_STORE,
       command = Generate_IM_ML_FEATURE_STORE(
@@ -172,7 +174,7 @@ BuildPipelinePredictionData <- function(){
         featureGenerationProcessed = featureGenerationProcessedPredicao
       ),
       deployment = "worker"
-    ),
+    )),
     tar_target(
       description = "Carrega a feature store de predicao em im.ML_FEATURE_STORE",
       name = featureStorePredicao,

@@ -149,11 +149,18 @@ DbAudit <- function(tagId, nomeTabela, query = NULL){
   # A populacao In-Memory com PRIORITY NONE ocorre somente no primeiro acesso
   nosOpcionais <- "inmemory_segments"
 
+  # Ordem de execucao: primeiro os nos que leem o cursor do CTAS na v$sql, com o plano
+  # (DBMS_XPLAN.DISPLAY_CURSOR) por ultimo entre eles, e depois os nos da tabela; a
+  # leitura do plano e as consultas ao dicionario da tabela podem retirar o cursor do
+  # CTAS da v$sql (comportamento observado no Oracle 23ai)
+  nosCursor <- c("cursor_statistics", "plan_operations", "optimizer_environment", "execution_plan")
+  ordemExecucao <- c(nosCursor, setdiff(names(sqlScripts), nosCursor))
+
   # Executa cada script e guarda o texto executado, o hash e o conteudo
   auditNodes <- mapply(
     FUN = DbAuditNode,
-    nodeName = names(sqlScripts),
-    nodeScript = sqlScripts,
+    nodeName = ordemExecucao,
+    nodeScript = sqlScripts[ordemExecucao],
     MoreArgs = list(
       tagId = tagId,
       nomeTabela = nomeTabela,
@@ -161,6 +168,9 @@ DbAudit <- function(tagId, nomeTabela, query = NULL){
     ),
     SIMPLIFY = FALSE
   )
+
+  # Devolve os nos na ordem documentada
+  auditNodes <- auditNodes[names(sqlScripts)]
 
   # Registra o instante da coleta em RFC 3339 (fuso com dois pontos)
   collectedAt <- sub("([0-9]{2})([0-9]{2})$", "\\1:\\2", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"))

@@ -72,7 +72,7 @@ tar_option_set(
     "crew", "future", "furrr", "RhpcBLASctl", "parallel",
     "parallelly", "mori",
     "qs2", "progressr",
-    "DBI", "dbplyr", "ROracle", "rBayesianOptimization",
+    "DBI", "dbplyr", "ROracle", "duckdb", "rBayesianOptimization",
     "tidyverse", "magrittr", "options",
     "compiler", "glue", "sbyadanear", "sbyops",
     "cli", "logger", "kit", "coop", "Rfast", "collapse",

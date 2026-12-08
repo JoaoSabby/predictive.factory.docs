@@ -209,17 +209,16 @@ RunPipeline <- function(
   # Um deploy interrompido antes do Oracle deixa o modelo somente em dk
   idRegistro <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       SELECT r.ID_ML_MODEL_REGISTRY
       FROM dk.ML_MODEL_REGISTRY r
       JOIN dk.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
       WHERE r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
         AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
-    ",
-    params = list(
+    ", list(
       targetModel, dataReferencia, as.integer(predictionHorizon),
       as.integer(summaryWindow), as.integer(landmarkWindow)
-    )
+    ))
   )$ID_ML_MODEL_REGISTRY
   # Informa quando o modelo esta registrado em dk, mas ainda nao no Oracle (deploy pendente)
   if(!existsPredictiveModel && length(idRegistro) > 0L){
@@ -232,18 +231,17 @@ RunPipeline <- function(
     execucaoEmIm <- try(
       expr = DBI::dbGetQuery(
         conn = DuckdbConnection(),
-        statement = "
+        statement = DuckdbBindParams("
           SELECT COUNT(*) AS N
           FROM im.ML_MODEL_REGISTRY r
           JOIN im.ML_FEATURE_GENERATION g USING (ID_ML_FEATURE_GENERATION)
           WHERE r.ID_ML_MODEL_REGISTRY > 0
             AND r.TARGET_MODEL = ? AND r.DATA_REFERENCIA = ? AND r.PREDICTION_HORIZON = ?
             AND g.SUMMARY_WINDOW = ? AND g.LANDMARK_WINDOW = ?
-        ",
-        params = list(
+        ", list(
           targetModel, dataReferencia, as.integer(predictionHorizon),
           as.integer(summaryWindow), as.integer(landmarkWindow)
-        )
+        ))
       )$N > 0,
       silent = TRUE
     )

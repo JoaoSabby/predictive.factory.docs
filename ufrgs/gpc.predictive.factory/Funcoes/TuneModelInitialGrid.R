@@ -92,11 +92,11 @@ TuneModelInitialGrid <- function(
     landmarkWindow
 ){
   ## Candidatos do mes anterior
-  # Mesmo contexto de modelo
+  # Mesmo contexto de modelo; LAMBDA e palavra reservada no DuckDB 2.0 e vai entre aspas
   dataAnterior <- lubridate::floor_date(as.Date(dataReferencia), unit = "month") %m-% months(1L)
   candidatos <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       SELECT
         COLSAMPLE_BYTREE AS colsample_bytree,
         log10(ETA) AS learning_rate_log10,
@@ -104,12 +104,11 @@ TuneModelInitialGrid <- function(
         log2(MIN_CHILD_WEIGHT) AS min_child_weight_log2,
         ln(1 + GAMMA) AS min_split_loss_log1p,
         SUBSAMPLE AS subsample,
-        log2(LAMBDA) AS reg_lambda_log2
+        log2(\"LAMBDA\") AS reg_lambda_log2
       FROM dk.VW_ML_MODEL_ARTIFACT_TUNE_MODEL_XGBOOST_BINARY_LOGISTIC
       WHERE TARGET_MODEL = ? AND PREDICTION_HORIZON = ? AND SUMMARY_WINDOW = ?
         AND LANDMARK_WINDOW = ? AND DATA_REFERENCIA = ?
-    ",
-    params = list(toupper(targetModel), as.integer(predictionHorizon), as.integer(summaryWindow), as.integer(landmarkWindow), dataAnterior)
+    ", list(toupper(targetModel), as.integer(predictionHorizon), as.integer(summaryWindow), as.integer(landmarkWindow), dataAnterior))
   )
   # Sem historico de tuning para o contexto, nao ha grade inicial
   if(nrow(candidatos) == 0L){

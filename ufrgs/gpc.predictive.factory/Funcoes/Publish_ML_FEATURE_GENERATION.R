@@ -101,11 +101,10 @@ Publish_ML_FEATURE_GENERATION <- function(
   if(isTRUE(featureGenerationProcessed)){
     idGeracao <- DBI::dbGetQuery(
       conn = DuckdbConnection(),
-      statement = "
+      statement = DuckdbBindParams("
         SELECT ID_ML_FEATURE_GENERATION FROM dk.ML_FEATURE_GENERATION
         WHERE DATA_REFERENCIA = ? AND LANDMARK_WINDOW = ? AND SUMMARY_WINDOW = ?
-      ",
-      params = list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow))
+      ", list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow)))
     )$ID_ML_FEATURE_GENERATION
     if(length(idGeracao) == 0L){
       stop(glue::glue("Geracao de features publicada no Oracle e ausente no DuckDB: {dataGeracao}"), call. = FALSE)
@@ -133,21 +132,19 @@ Publish_ML_FEATURE_GENERATION <- function(
   # Substitui um registro provisorio anterior do mesmo contexto
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM im.ML_FEATURE_GENERATION WHERE ID_ML_FEATURE_GENERATION = ?",
-    params = list(idProvisorio)
+    statement = DuckdbBindParams("DELETE FROM im.ML_FEATURE_GENERATION WHERE ID_ML_FEATURE_GENERATION = ?", list(idProvisorio))
   )
   # Grava o registro provisorio da geracao
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       INSERT INTO im.ML_FEATURE_GENERATION
         (ID_ML_FEATURE_GENERATION, DATA_REFERENCIA, LANDMARK_WINDOW, SUMMARY_WINDOW, LINEAGE_CONTRACT)
       VALUES (?, ?, ?, ?, ?)
-    ",
-    params = list(
+    ", list(
       idProvisorio, dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow),
       blob::as_blob(list(charToRaw(enc2utf8(as.character(contratoGeracao)))))
-    )
+    ))
   )
 
   ## Retorno

@@ -15,13 +15,22 @@
 #' `SEQUENCIA_CLIENTE`; clientes sem target ou sem features são descartados.
 #'
 #' ```sql
-#' CREATE OR REPLACE TABLE im.HISTORICAL_DATA AS
+#' CREATE OR REPLACE TEMPORARY TABLE HISTORICAL_DATA_LOCAL AS
 #' SELECT f.SEQUENCIA_CLIENTE, CAST(t.TARGET AS INTEGER) AS TARGET, t.EVENT_DATE,
 #'        f.* EXCLUDE (ID_ML_FEATURE_GENERATION, DATA_REFERENCIA, SEQUENCIA_CLIENTE)
 #' FROM im.ML_FEATURE_STORE f
 #' JOIN ora_bulk.<table_TARGET> t ON t.SEQUENCIA_CLIENTE = f.SEQUENCIA_CLIENTE
 #' WHERE f.ID_ML_FEATURE_GENERATION = <featureGeneration>
+#'
+#' CREATE OR REPLACE TABLE im.HISTORICAL_DATA AS
+#' SELECT * FROM temp.HISTORICAL_DATA_LOCAL
 #' ```
+#'
+#' A união é gravada primeiro numa tabela temporária local ao processo
+#' (`temp.HISTORICAL_DATA_LOCAL`) e só então copiada para `im`: o cliente Quack não aceita,
+#' numa mesma instrução, gravar em `im` lendo de `im` e do Oracle ao mesmo tempo (erro
+#' "Multiple streaming scans or streaming scans + CTAS / insert in the same query"). A
+#' tabela temporária é removida ao final, com ou sem erro.
 #'
 #' O target é lido pelo catálogo `ora_bulk` (extensão `oraduck`). `TARGET` é inteiro (1
 #' para o evento, 0 caso contrário); a conversão para as classes `Sim` e `Nao` ocorre
@@ -36,7 +45,8 @@
 #' em SQL no DuckDB, com `EVENT_DATE`), em estágio homologado.
 #'
 #' @section Efeitos Colaterais:
-#' - recria a tabela `im.HISTORICAL_DATA`.
+#' - recria a tabela `im.HISTORICAL_DATA`;
+#' - cria e remove a tabela temporária local `temp.HISTORICAL_DATA_LOCAL`.
 #'
 #' @section Funções Chamadas:
 #' `r flow_embed(flow_view_deps(ConsolidateHistoricalData, max_depth = 2,
@@ -76,11 +86,12 @@
 #' @export
 ConsolidateHistoricalData <- function(table_TARGET, featureStore, featureGeneration){
   ## Uniao do target com a feature store
-  # Grava os dados historicos em im
+  # O cliente Quack nao grava em im uma consulta que combina a leitura de im com a
+  # leitura do Oracle; a uniao e feita numa tabela temporaria local ao processo
   DBI::dbExecute(
     conn = DuckdbConnection(),
     statement = glue::glue("
-      CREATE OR REPLACE TABLE im.HISTORICAL_DATA AS
+      CREATE OR REPLACE TEMPORARY TABLE HISTORICAL_DATA_LOCAL AS
       SELECT
         f.SEQUENCIA_CLIENTE,
         CAST(t.TARGET AS INTEGER) AS TARGET,
@@ -90,6 +101,18 @@ ConsolidateHistoricalData <- function(table_TARGET, featureStore, featureGenerat
       JOIN ora_bulk.{table_TARGET} t ON t.SEQUENCIA_CLIENTE = f.SEQUENCIA_CLIENTE
       WHERE f.ID_ML_FEATURE_GENERATION = {as.integer(featureGeneration)}
     ")
+  )
+  # Remove a tabela temporaria ao final, com ou sem erro
+  on.exit(
+    DBI::dbExecute(conn = DuckdbConnection(), statement = "DROP TABLE IF EXISTS temp.HISTORICAL_DATA_LOCAL"),
+    add = TRUE
+  )
+
+  ## Gravacao em im
+  # Grava os dados historicos em im a partir da tabela temporaria
+  DBI::dbExecute(
+    conn = DuckdbConnection(),
+    statement = "CREATE OR REPLACE TABLE im.HISTORICAL_DATA AS SELECT * FROM temp.HISTORICAL_DATA_LOCAL"
   )
 
   ## Retorno

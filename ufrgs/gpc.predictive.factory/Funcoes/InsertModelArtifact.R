@@ -88,8 +88,10 @@
 #' @importFrom blob as_blob
 #' @importFrom DBI dbGetQuery dbExecute
 #' @importFrom digest digest
+#' @importFrom duckdb duckdb_register duckdb_unregister
 #' @importFrom glue glue
 #' @importFrom jsonlite fromJSON
+#' @importFrom uuid UUIDgenerate
 #'
 #' @export
 InsertModelArtifact <- function(
@@ -104,12 +106,11 @@ InsertModelArtifact <- function(
   # Identificador, armazenamento e contrato
   tipoArtefato <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       SELECT ID_ML_LIBRARY_ARTIFACT, CAST(ARTIFACT_STORAGE AS VARCHAR) AS ARTIFACT_STORAGE,
         decode(ARTIFACT_CONTRACT) AS ARTIFACT_CONTRACT
       FROM dk.ML_LIBRARY_ARTIFACT WHERE ARTIFACT_OBJECT = ?
-    ",
-    params = list(artifactObject)
+    ", list(artifactObject))
   )
   # Interrompe quando o tipo de artefato nao esta cadastrado
   if(nrow(tipoArtefato) == 0L){
@@ -136,24 +137,32 @@ InsertModelArtifact <- function(
   # Substitui a instancia anterior do mesmo modelo e tipo
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM im.ML_MODEL_ARTIFACT WHERE ID_ML_MODEL_REGISTRY = ? AND ID_ML_LIBRARY_ARTIFACT = ?",
-    params = list(as.integer(modelRegistry), as.integer(tipoArtefato$ID_ML_LIBRARY_ARTIFACT[1L]))
+    statement = DuckdbBindParams("DELETE FROM im.ML_MODEL_ARTIFACT WHERE ID_ML_MODEL_REGISTRY = ? AND ID_ML_LIBRARY_ARTIFACT = ?", list(as.integer(modelRegistry), as.integer(tipoArtefato$ID_ML_LIBRARY_ARTIFACT[1L])))
   )
+  # Registra a linha do artefato como tabela local: o conteudo binario (modelo,
+  # relatorios) segue sem conversao em literal, pois o Quack nao aceita parametros
+  tabelaLocal <- paste0("artefato_", gsub("-", "_", uuid::UUIDgenerate()))
+  duckdb::duckdb_register(
+    conn = DuckdbConnection(),
+    name = tabelaLocal,
+    df = tibble::tibble(
+      ID_ML_MODEL_REGISTRY = as.integer(modelRegistry),
+      ID_ML_LIBRARY_ARTIFACT = as.integer(tipoArtefato$ID_ML_LIBRARY_ARTIFACT[1L]),
+      CONTENT_HASH256 = digest::digest(bytes, algo = "sha256", serialize = FALSE),
+      CONTENT_METADATA = blob::as_blob(list(charToRaw(enc2utf8(metadados)))),
+      CONTENT = blob::as_blob(list(bytes))
+    )
+  )
+  on.exit(duckdb::duckdb_unregister(DuckdbConnection(), tabelaLocal), add = TRUE)
   # Grava o artefato com o conteudo e o metadado do contrato
   DBI::dbExecute(
     conn = DuckdbConnection(),
     statement = glue::glue("
       INSERT INTO im.ML_MODEL_ARTIFACT
         (ID_ML_MODEL_REGISTRY, ID_ML_LIBRARY_ARTIFACT, CONTENT_HASH256, CONTENT_METADATA, {colunaConteudo})
-      VALUES (?, ?, ?, ?, ?)
-    "),
-    params = list(
-      as.integer(modelRegistry),
-      as.integer(tipoArtefato$ID_ML_LIBRARY_ARTIFACT[1L]),
-      digest::digest(bytes, algo = "sha256", serialize = FALSE),
-      blob::as_blob(list(charToRaw(enc2utf8(metadados)))),
-      blob::as_blob(list(bytes))
-    )
+      SELECT ID_ML_MODEL_REGISTRY, ID_ML_LIBRARY_ARTIFACT, CONTENT_HASH256, CONTENT_METADATA, CONTENT
+      FROM {tabelaLocal}
+    ")
   )
 
   ## Retorno

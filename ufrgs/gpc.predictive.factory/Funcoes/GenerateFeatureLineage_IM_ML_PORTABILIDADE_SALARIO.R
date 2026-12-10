@@ -259,6 +259,7 @@ GenerateFeatureLineage_IM_ML_PORTABILIDADE_SALARIO <- function(
     DbPivotWider(
       names_from = Vh4ValorPortabilidadeSalario,
       values_from = Valor,
+      valores = c("Entrada", "Saida"), # Categorias fixas: colunas sempre presentes
       values_fill = 0,
       names_prefix = "Vh4ValorPortabilidadeSalario"
     ) |> 

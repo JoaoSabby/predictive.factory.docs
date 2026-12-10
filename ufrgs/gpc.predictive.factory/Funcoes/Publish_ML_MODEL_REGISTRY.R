@@ -90,23 +90,21 @@ Publish_ML_MODEL_REGISTRY <- function(
   # Substitui um registro provisorio anterior
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM im.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?",
-    params = list(idProvisorio)
+    statement = DuckdbBindParams("DELETE FROM im.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?", list(idProvisorio))
   )
   # Grava o registro provisorio do modelo
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       INSERT INTO im.ML_MODEL_REGISTRY
         (ID_ML_MODEL_REGISTRY, DATA_REFERENCIA, ID_ML_FEATURE_GENERATION, PREDICTION_HORIZON,
          TARGET_MODEL, ORCHESTRATOR, RUNTIME_LANGUAGE, CREATED_AT)
       VALUES (?, ?, ?, ?, ?, 'TARGETS', 'R', current_timestamp)
-    ",
-    params = list(
+    ", list(
       idProvisorio,
       lubridate::floor_date(as.Date(dataReferencia), unit = "month"),
       as.integer(featureGeneration), as.integer(predictionHorizon), toupper(targetModel)
-    )
+    ))
   )
 
   ## Retorno

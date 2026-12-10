@@ -108,11 +108,10 @@ Publish_ML_FEATURE_LINEAGE <- function(
   dataGeracao <- lubridate::floor_date(as.Date(dataFeatures), unit = "month")
   idGeracao <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       SELECT ID_ML_FEATURE_GENERATION FROM im.ML_FEATURE_GENERATION
       WHERE DATA_REFERENCIA = ? AND LANDMARK_WINDOW = ? AND SUMMARY_WINDOW = ?
-    ",
-    params = list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow))
+    ", list(dataGeracao, as.integer(landmarkWindow), as.integer(summaryWindow)))
   )$ID_ML_FEATURE_GENERATION
   # Interrompe quando a geracao de features nao esta registrada
   if(length(idGeracao) == 0L){
@@ -150,22 +149,20 @@ Publish_ML_FEATURE_LINEAGE <- function(
   # Substitui o registro anterior da mesma lineage e geracao
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM im.ML_FEATURE_LINEAGE WHERE ID_ML_FEATURE_GENERATION = ? AND LINEAGE_NAME = ?",
-    params = list(as.integer(idGeracao[1L]), lineageName)
+    statement = DuckdbBindParams("DELETE FROM im.ML_FEATURE_LINEAGE WHERE ID_ML_FEATURE_GENERATION = ? AND LINEAGE_NAME = ?", list(as.integer(idGeracao[1L]), lineageName))
   )
   # Grava a lineage com o conteudo das etapas
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       INSERT INTO im.ML_FEATURE_LINEAGE
         (ID_ML_FEATURE_GENERATION, LINEAGE_NAME, DATA_REFERENCIA, LINEAGE_CONTRACT, LINEAGE_CONTENT)
       VALUES (?, ?, ?, ?, ?)
-    ",
-    params = list(
+    ", list(
       as.integer(idGeracao[1L]), lineageName, dataGeracao,
       blob::as_blob(list(charToRaw(enc2utf8(as.character(contratoLineage))))),
       blob::as_blob(list(charToRaw(enc2utf8(conteudoLineage))))
-    )
+    ))
   )
 
   ## Retorno

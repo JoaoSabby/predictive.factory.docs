@@ -105,12 +105,11 @@ SelectFeatures <- function(
   # Tipos das colunas de im.SPLIT_SET
   colunas <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       SELECT column_name, data_type FROM duckdb_columns()
       WHERE database_name = 'im' AND table_name = ?
       ORDER BY column_index
-    ",
-    params = list(splitSet)
+    ", list(splitSet))
   )
   # Exclui as colunas-chave e as datas, que nao sao candidatas a feature
   colunas <- colunas[!(colunas$column_name %in% colunasChave) & toupper(colunas$data_type) != "DATE", ]

@@ -282,6 +282,7 @@ GenerateFeatureLineage_IM_ML_SLD_CONTA_CORR_POUP <- function(
     DbPivotWider(
       names_from = VeqSaldo,
       values_from = Valor,
+      valores = c("VeqSaldoContaCorrente", "VeqSaldoPoupanca"), # Categorias fixas
       values_fill = 0,
       names_prefix = "VeqSaldo"
     ) |> 

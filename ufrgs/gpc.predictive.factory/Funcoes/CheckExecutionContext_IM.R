@@ -91,8 +91,7 @@ CheckExecutionContext_IM <- function(idModel, storePath){
     DropTables_ML_IM()
     DBI::dbExecute(
       conn = DuckdbConnection(),
-      statement = "CREATE TABLE im.RUN_CONTEXT AS SELECT CAST(? AS VARCHAR) AS ID_MODEL, current_timestamp AS CREATED_AT",
-      params = list(as.character(idModel))
+      statement = DuckdbBindParams("CREATE TABLE im.RUN_CONTEXT AS SELECT CAST(? AS VARCHAR) AS ID_MODEL, current_timestamp AS CREATED_AT", list(as.character(idModel)))
     )
     if(dir.exists(file.path(storePath, "meta"))){
       targets::tar_invalidate(names = tidyselect::everything(), store = storePath)

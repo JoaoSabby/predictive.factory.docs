@@ -494,12 +494,14 @@ DECLARE
   -- Inclui um tipo de artefato
   PROCEDURE Incluir(pId NUMBER, pObjeto VARCHAR2, pDominio VARCHAR2, pFormato VARCHAR2,
                     pTipo VARCHAR2, pArmazenamento VARCHAR2, pContrato CLOB) IS
+    -- Converte o contrato em PL/SQL, pois funcao local nao pode ser chamada no SQL
+    lContrato BLOB := ParaBlobUtf8(pContrato);
   BEGIN
     INSERT INTO ML_LIBRARY_ARTIFACT (
       ID_ML_LIBRARY_ARTIFACT, ARTIFACT_OBJECT, ARTIFACT_DOMAIN, ARTIFACT_FORMAT,
       ARTIFACT_TYPE, ARTIFACT_STORAGE, ARTIFACT_CONTRACT
     ) VALUES (
-      pId, pObjeto, pDominio, pFormato, pTipo, pArmazenamento, ParaBlobUtf8(pContrato)
+      pId, pObjeto, pDominio, pFormato, pTipo, pArmazenamento, lContrato
     );
   END Incluir;
 BEGIN

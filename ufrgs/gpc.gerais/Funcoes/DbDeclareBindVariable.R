@@ -13,7 +13,7 @@
 #'
 #' @details
 #' A função `DbBindVariables()` insere na query o trecho
-#' `']' || "nomeVariavel" || q'['`, que concatena o conteúdo da variável PL/SQL
+#' `]' || "nomeVariavel" || q'[`, que concatena o conteúdo da variável PL/SQL
 #' no texto do comando antes do `EXECUTE IMMEDIATE`. Como a concatenação insere
 #' o conteúdo sem delimitadores, a variável precisa conter o literal SQL
 #' completo, com apóstrofos e tipo, e não apenas o valor. Sem isso, uma data como

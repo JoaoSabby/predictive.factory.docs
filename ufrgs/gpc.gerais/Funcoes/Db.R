@@ -81,7 +81,7 @@
 #' clientes <- Db("CLIENTE")
 #' }
 #'
-#' @importFrom cli make_style style_underline
+#' @importFrom cli make_ansi_style style_underline
 #' @importFrom dbplyr in_schema
 #' @importFrom dplyr filter pull tbl
 #' @importFrom glue glue
@@ -162,7 +162,7 @@ Db <- function(
   ## Console e log
   # Exibe no console o nome da tabela, o prefixo e a conexao, quando solicitado
   if(exibirTabela){
-    corTabela <- cli::make_style("#3ba1f5")
+    corTabela <- cli::make_ansi_style("#3ba1f5")
     nomeExibido <- cli::style_underline(tabela)
     textoTabela <- glue::glue("  \u2570\u2500 {nomeExibido} [{prefixo}] ({modoOracle})")
     cat(corTabela(textoTabela), "\n", sep = "")

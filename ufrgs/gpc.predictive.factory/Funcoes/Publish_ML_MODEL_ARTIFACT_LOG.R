@@ -89,8 +89,10 @@ Publish_ML_MODEL_ARTIFACT_LOG <- function(modelRunConfig, modelRegistry = 0L){
     ),
     ambiente[setdiff(names(ambiente), c("SessionInfo", "PlatformInfo"))]
   )
-  # Telemetria de hardware de todos os nodes
+  # Telemetria de hardware de todos os nodes; arquivos vazios (worker encerrado antes da
+  # primeira amostra) sao ignorados, pois log_read() falha sem linhas
   arquivosTelemetria <- list.files(modelRunConfig$paths$logsTelemetryPath, full.names = TRUE)
+  arquivosTelemetria <- arquivosTelemetria[file.size(arquivosTelemetria) > 0]
   telemetria <- list(
     timestamp = sub("(\\d{2})(\\d{2})$", "\\1:\\2", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z")),
     metrics = list(nodes = do.call(rbind, lapply(arquivosTelemetria, autometric::log_read)))

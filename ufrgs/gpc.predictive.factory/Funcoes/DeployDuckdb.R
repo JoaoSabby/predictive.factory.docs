@@ -12,8 +12,7 @@
 #' @details
 #' É chamada por `RunPipeline()` depois de `AssignIdentifiers_ML_IM()` e antes de
 #' `DeployOracle()`. As tabelas são copiadas na ordem das chaves estrangeiras, em uma
-#' única transação de `dk`, por `INSERT INTO dk.<TABELA> BY NAME SELECT ... FROM
-#' im.<TABELA>`, apenas com as linhas cujo identificador ainda não está em `dk`:
+#' única transação de `dk`, apenas com as linhas cujo identificador ainda não está em `dk`:
 #'
 #' | Tabela | Identificador verificado |
 #' |:---|:---|
@@ -31,6 +30,14 @@
 #' não são alteradas. Em caso de erro, a transação é desfeita e as tabelas de `im` são
 #' preservadas.
 #'
+#' O cliente Quack não aceita, numa mesma instrução, gravar em `dk` e ler de `dk` ou de
+#' `im`, nem `DELETE` com subconsulta em outro catálogo. Por isso, antes da transação,
+#' as linhas de cada tabela de `im` e as chaves que permanecem em `dk` são copiadas para
+#' tabelas temporárias locais (`temp.DEPLOY_<TABELA>` e `temp.DEPLOY_KEYS_<TABELA>`). Na
+#' transação, a remoção usa a lista de gerações como literais e a cópia é
+#' `INSERT INTO dk.<TABELA> BY NAME SELECT ... FROM temp.DEPLOY_<TABELA> ANTI JOIN
+#' temp.DEPLOY_KEYS_<TABELA>`. As tabelas temporárias são removidas ao final.
+#'
 #' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DeployDuckdb, prefix = "##", code = FALSE,
 #'   narrow = TRUE), "DeployDuckdb_fluxo")`
@@ -45,7 +52,8 @@
 #'
 #' @section Efeitos Colaterais:
 #' - substitui a lineage e a feature store das gerações recalculadas e insere linhas nas
-#'   tabelas `ML_*` de `dk`.
+#'   tabelas `ML_*` de `dk`;
+#' - cria e remove tabelas temporárias locais `temp.DEPLOY_*`.
 #'
 #' @returns Vetor inteiro nomeado, invisível, com o número de linhas inseridas por tabela.
 #'
@@ -66,9 +74,9 @@
 #' DeployDuckdb()
 #' }
 #'
-#' @importFrom DBI dbExecute dbBegin dbCommit dbRollback
+#' @importFrom DBI dbExecute dbGetQuery dbBegin dbCommit dbRollback
 #' @importFrom glue glue
-#' @importFrom purrr imap_int walk
+#' @importFrom purrr imap_int iwalk walk
 #'
 #' @export
 DeployDuckdb <- function(){
@@ -83,39 +91,85 @@ DeployDuckdb <- function(){
     ML_MODEL_ARTIFACT = "ID_ML_MODEL_REGISTRY",
     ML_MODEL_PREDICTION = "ID_ML_MODEL_REGISTRY"
   )
+  # Tabelas cujas linhas das geracoes presentes em im substituem as de dk
+  tabelasSubstituidas <- c("ML_FEATURE_LINEAGE", "ML_FEATURE_STORE")
+  # Conexao unica, usada tambem no rollback
+  conexao <- DuckdbConnection()
 
+  ## Copias locais
+  # O cliente Quack nao grava em dk uma consulta que tambem le de dk ou de im; as linhas
+  # de im e as chaves ja presentes em dk sao copiadas para tabelas temporarias locais
+  purrr::iwalk(
+    .x = tabelas,
+    .f = function(chave, tabela){
+      # Linhas da execucao em im
+      DBI::dbExecute(
+        conn = conexao,
+        statement = glue::glue("CREATE OR REPLACE TEMPORARY TABLE DEPLOY_{tabela} AS SELECT * FROM im.{tabela}")
+      )
+      # Chaves de dk que permanecem apos a substituicao das geracoes de im
+      filtro <- if(tabela %in% tabelasSubstituidas){
+        glue::glue("WHERE {chave} NOT IN (SELECT {chave} FROM temp.DEPLOY_{tabela})")
+      } else {
+        ""
+      }
+      DBI::dbExecute(
+        conn = conexao,
+        statement = glue::glue("CREATE OR REPLACE TEMPORARY TABLE DEPLOY_KEYS_{tabela} AS SELECT DISTINCT {chave} FROM dk.{tabela} {filtro}")
+      )
+    }
+  )
+  # Remove as tabelas temporarias ao final, com ou sem erro
+  on.exit(
+    purrr::walk(
+      .x = names(tabelas),
+      .f = \(tabela){
+        DBI::dbExecute(conn = conexao, statement = glue::glue("DROP TABLE IF EXISTS temp.DEPLOY_{tabela}"))
+        DBI::dbExecute(conn = conexao, statement = glue::glue("DROP TABLE IF EXISTS temp.DEPLOY_KEYS_{tabela}"))
+      }
+    ),
+    add = TRUE
+  )
   ## Abertura da transacao em dk
-  # Desfaz tudo em caso de erro
-  DBI::dbBegin(DuckdbConnection())
+  # Desfaz tudo em caso de erro; o rollback precede a remocao das tabelas temporarias
+  DBI::dbBegin(conexao)
   transacaoConfirmada <- FALSE
-  on.exit(if(!transacaoConfirmada) DBI::dbRollback(DuckdbConnection()), add = TRUE)
+  on.exit(if(!transacaoConfirmada) DBI::dbRollback(conexao), add = TRUE, after = FALSE)
 
   ## Substituicao das features regeneradas
-  # Lineage e feature store de geracoes presentes em im substituem as linhas de dk
+  # Lineage e feature store das geracoes presentes em im saem de dk; os identificadores
+  # vao como literais, pois o cliente Quack nao executa DELETE com subconsulta em im
   purrr::walk(
-    .x = c("ML_FEATURE_LINEAGE", "ML_FEATURE_STORE"),
+    .x = tabelasSubstituidas,
     .f = function(tabela){
+      # Geracoes com linhas desta tabela em im
+      geracoes <- DBI::dbGetQuery(
+        conn = conexao,
+        statement = glue::glue("SELECT DISTINCT ID_ML_FEATURE_GENERATION AS ID FROM temp.DEPLOY_{tabela}")
+      )$ID
+      if(length(geracoes) == 0L){
+        return(invisible(0L))
+      }
       DBI::dbExecute(
-        conn = DuckdbConnection(),
-        statement = glue::glue("
-          DELETE FROM dk.{tabela}
-          WHERE ID_ML_FEATURE_GENERATION IN (SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM im.{tabela})
-        ")
+        conn = conexao,
+        statement = glue::glue(
+          "DELETE FROM dk.{tabela} WHERE ID_ML_FEATURE_GENERATION IN ({paste(as.integer(geracoes), collapse = ', ')})"
+        )
       )
     }
   )
 
-  ## Copia de im para dk
+  ## Copia para dk
   # Somente as linhas cujo identificador ainda nao esta em dk
   linhas <- purrr::imap_int(
     .x = tabelas,
     .f = function(chave, tabela){
       as.integer(DBI::dbExecute(
-        conn = DuckdbConnection(),
+        conn = conexao,
         statement = glue::glue("
           INSERT INTO dk.{tabela} BY NAME
-          SELECT x.* FROM im.{tabela} x
-          WHERE NOT EXISTS (SELECT 1 FROM dk.{tabela} y WHERE y.{chave} = x.{chave})
+          SELECT x.* FROM temp.DEPLOY_{tabela} x
+          ANTI JOIN temp.DEPLOY_KEYS_{tabela} y USING ({chave})
         ")
       ))
     }
@@ -123,7 +177,7 @@ DeployDuckdb <- function(){
 
   ## Confirmacao da transacao
   # Grava as alteracoes em dk
-  DBI::dbCommit(DuckdbConnection())
+  DBI::dbCommit(conexao)
   transacaoConfirmada <- TRUE
 
   ## Retorno

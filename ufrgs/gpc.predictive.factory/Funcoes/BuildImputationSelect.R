@@ -76,12 +76,11 @@ BuildImputationSelect <- function(
   # Le os tipos da tabela em im
   colunas <- DBI::dbGetQuery(
     conn = DuckdbConnection(),
-    statement = "
+    statement = DuckdbBindParams("
       SELECT column_name, data_type FROM duckdb_columns()
       WHERE database_name = 'im' AND table_name = ?
       ORDER BY column_index
-    ",
-    params = list(tabela)
+    ", list(tabela))
   )
   # Nomes das colunas protegidos para SQL e tipos em maiusculas, para a classificacao
   nomeSql <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunas$column_name))

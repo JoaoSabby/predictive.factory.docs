@@ -202,12 +202,12 @@ GenerateFeatureLineage_IM_ML_SEGMENTO_PGC_BDQ <- function(
   ## Verificacao da carga da tabela de origem
   ConferirETL("POS_KPI_C")
   ## Selecao do segmento e gravacao
+  # Guarda a auditoria de cada CTAS (steps), para registro da lineage
+  lineageSteps <- list()
   # Busca dados
-  Db("POS_CLIENTE_SEGMENTO_PGC_BDQ") |> 
-    arrange(desc(DATA_REFERENCIA))
-    # Guarda a auditoria de cada CTAS (steps), para registro da lineage
-    lineageSteps <- list()
-    lineageSteps[[length(lineageSteps) + 1L]] <- filter(
+  lineageSteps[[length(lineageSteps) + 1L]] <- Db("POS_CLIENTE_SEGMENTO_PGC_BDQ") |> 
+    arrange(desc(DATA_REFERENCIA)) |> 
+    filter(
       (COD_SEGMENTO_PGC != 999L),
       (DATA_REFERENCIA == !!DbBindVariables("dataFeatures"))
     ) |>

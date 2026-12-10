@@ -31,6 +31,13 @@
 #'
 #' A conexão é guardada na opção `duckdbConnection` e na variável global de mesmo nome.
 #'
+#' O cliente Quack carrega as definições das tabelas de `dk` e `im` no momento do
+#' `ATTACH`. Como os workers `crew` são processos de longa duração, uma tabela criada por
+#' outro processo depois do `ATTACH` ficaria invisível. Por isso, a cada reutilização da
+#' conexão, a função chama `quack_clear_cache()`, que descarta o catálogo em cache e faz a
+#' próxima consulta recarregá-lo do servidor. Numa transação abortada a limpeza falha;
+#' a falha é ignorada para que o chamador consiga executar o `ROLLBACK`.
+#'
 #' @section Estrutura da Função:
 #' `r flow_embed(flow_view(DuckdbConnection, code = FALSE),
 #'   "DuckdbConnection_fluxo")`
@@ -72,8 +79,16 @@ DuckdbConnection <- function(storagePath = Sys.getenv("DUCKDB_STORAGE_PATH")){
   # Busca conexao ja existente
   duckdbConnection <- GetConfig("duckdbConnection")
   
-  # Se possui conexao ativa
+  # Se possui conexao ativa, descarta o catalogo Quack em cache e devolve a conexao.
+  # O cliente Quack carrega as definicoes das tabelas no ATTACH; sem a limpeza, um
+  # processo nao enxerga tabelas criadas depois por outro processo do pipeline. Numa
+  # transacao abortada a limpeza falha; a conexao segue para que o chamador execute o
+  # ROLLBACK, e o catalogo e recarregado na chamada seguinte
   if(!is.null(duckdbConnection) && DBI::dbIsValid(duckdbConnection)){
+    tryCatch(
+      expr = DBI::dbGetQuery(conn = duckdbConnection, statement = "SELECT * FROM quack_clear_cache()"),
+      error = \(erro) NULL
+    )
     return(duckdbConnection)
   }
   

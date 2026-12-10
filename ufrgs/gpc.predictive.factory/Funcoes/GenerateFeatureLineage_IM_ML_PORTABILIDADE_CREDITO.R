@@ -285,6 +285,7 @@ GenerateFeatureLineage_IM_ML_PORTABILIDADE_CREDITO <- function(
     DbPivotWider(
       names_from = Vh5TipoPortabilidadeCredito,
       values_from = Valor,
+      valores = c("Entrada", "Saida"), # Categorias fixas: colunas sempre presentes
       values_fill = 0,
       names_prefix = "Vh5ValorPortabilidadeCredito"
     ) |> 

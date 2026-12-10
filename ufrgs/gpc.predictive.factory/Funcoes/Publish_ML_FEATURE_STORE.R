@@ -103,8 +103,7 @@ Publish_ML_FEATURE_STORE <- function(
   # Remove linhas anteriores da mesma geracao
   DBI::dbExecute(
     conn = DuckdbConnection(),
-    statement = "DELETE FROM im.ML_FEATURE_STORE WHERE ID_ML_FEATURE_GENERATION = ?",
-    params = list(as.integer(featureGeneration))
+    statement = DuckdbBindParams("DELETE FROM im.ML_FEATURE_STORE WHERE ID_ML_FEATURE_GENERATION = ?", list(as.integer(featureGeneration)))
   )
 
   ## Contexto ja publicado
@@ -112,11 +111,10 @@ Publish_ML_FEATURE_STORE <- function(
   if(isTRUE(featureGenerationProcessed)){
     qtdRegistros <- DBI::dbExecute(
       conn = DuckdbConnection(),
-      statement = "
+      statement = DuckdbBindParams("
         INSERT INTO im.ML_FEATURE_STORE BY NAME
         SELECT * FROM dk.ML_FEATURE_STORE WHERE ID_ML_FEATURE_GENERATION = ?
-      ",
-      params = list(as.integer(featureGeneration))
+      ", list(as.integer(featureGeneration)))
     )
     return(invisible(qtdRegistros))
   }

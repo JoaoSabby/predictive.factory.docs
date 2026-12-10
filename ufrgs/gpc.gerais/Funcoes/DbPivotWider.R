@@ -44,8 +44,8 @@ DbPivotWider <- function(.data, names_from, values_from, valores = NULL, names_p
   # Verifica se os valores nao foram fornecidos para realizar a busca automatica
   if(is.null(valores)){
     
-    # Executa a query injetando o simbolo para suportar chamadas com aspas no select/filter
-    valores <- .data |>
+    # Monta a query das categorias injetando o simbolo para suportar chamadas com aspas
+    sqlValores <- .data |>
       ungroup() |>
       select(
         !!simboloNamesFrom
@@ -54,7 +54,28 @@ DbPivotWider <- function(.data, names_from, values_from, valores = NULL, names_p
         !is.na(!!simboloNamesFrom)
       ) |>
       distinct() |>
-      pull()
+      dbplyr::sql_render() |>
+      as.character()
+
+    # As referencias a variaveis do bloco PL/SQL (DbBindVariables) so existem dentro do
+    # CTAS; fora dele, sao trocadas pelo literal do valor de bindVariables do chamador
+    bindVariables <- get0("bindVariables", envir = parent.frame(), inherits = TRUE)
+    if(is.data.frame(bindVariables) && nrow(bindVariables) > 0L){
+      literais <- vapply(
+        X = names(bindVariables),
+        FUN = \(nome) gsub("''", "'", sub("^.*:= '(.*)';$", "\\1", DbDeclareBindVariable(nome, bindVariables[[nome]][1L])), fixed = TRUE),
+        FUN.VALUE = character(1L)
+      )
+      sqlValores <- purrr::reduce2(
+        .x = names(literais),
+        .y = literais,
+        .f = \(texto, nome, literal) gsub(paste0("]' || \"", nome, "\" || q'["), literal, texto, fixed = TRUE),
+        .init = sqlValores
+      )
+    }
+
+    # Executa a query das categorias no banco da consulta
+    valores <- DBI::dbGetQuery(dbplyr::remote_con(.data), sqlValores)[[1L]]
   }
   
   # Cria a lista vazia para armazenar as instrucoes analiticas sem aninhamento

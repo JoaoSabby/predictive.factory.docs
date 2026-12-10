@@ -25,7 +25,8 @@
 #' @param fileTemplate Caractere com o nome do arquivo de template.
 #' @param tagsTemplate Lista nomeada com os valores das tags do template.
 #'
-#' @returns `data.frame` com o resultado da consulta.
+#' @returns `data.frame` com o resultado da consulta; para bloco PL/SQL, como o CTAS,
+#'   retorna de forma invisível o valor lógico devolvido pelo `ROracle`.
 #'
 #' @seealso \code{\link{TemplateRender}}, \code{\link{DbExists}}
 #'
@@ -59,7 +60,15 @@ DbExecuteTemplate <- function(fileTemplate, tagsTemplate){
   result <- dbGetQuery(
     conn = ConexaoDB(),
     statement = glue::glue_sql(queryScript, .con = ConexaoDB())
-  ) |> 
+  )
+
+  # Bloco PL/SQL (como o CTAS) devolve TRUE, sem tabela para tratar
+  if(!is.data.frame(result)){
+    return(invisible(result))
+  }
+
+  # Limpa quebras de linha e aspas das colunas de texto
+  result <- result |> 
     mutate(
       across(
         .cols = where(is.character), 

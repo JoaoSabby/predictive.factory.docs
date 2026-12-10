@@ -101,7 +101,9 @@ DbHints <- function(query, hints){
 
   ## Retorno
   # Nova referencia preguicosa na mesma conexao
-  return(dplyr::tbl(conexao, dbplyr::sql(sqlHints)))
+  # Colunas informadas em vars: o dbplyr nao consulta o banco para descobri-las, o que
+  # falharia com as referencias a variaveis do bloco PL/SQL (DbBindVariables)
+  return(dplyr::tbl(conexao, dbplyr::sql(sqlHints), vars = colnames(query)))
 }
 ####
 ## Fim

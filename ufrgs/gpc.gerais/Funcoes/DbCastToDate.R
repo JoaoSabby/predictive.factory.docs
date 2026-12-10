@@ -4,13 +4,13 @@
 #' DbCastToDate(expressaoAlvo = NULL)
 #'
 #' @description
-#' Gera a conversão `TO_DATE(x, 'YYYY-MM-DD')` para uma coluna ou expressão, ou os
+#' Gera a conversão `CAST(x AS DATE)` para uma coluna ou expressão, ou os
 #' metadados do tipo para \code{\link{DbCast}}.
 #'
 #' @details
 #' A expressão é capturada sem avaliação (`substitute()`): um nome simples de coluna
-#' recebe aspas duplas. Quando `x` já é `DATE`, a conversão depende de o
-#' `NLS_DATE_FORMAT` da sessão ser compatível com `'YYYY-MM-DD'` (ver
+#' recebe aspas duplas. Uma coluna `DATE` é mantida sem conversão para texto; um texto
+#' `'AAAA-MM-DD'` é convertido pelo `NLS_DATE_FORMAT` da sessão (ver
 #' \code{\link{DbCastSQL}}).
 #'
 #' @section Estrutura da Função:

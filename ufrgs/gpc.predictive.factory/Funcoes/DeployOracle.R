@@ -6,8 +6,8 @@
 #' @description
 #' `r lifecycle::badge("homologado")`
 #'
-#' Copia para o Oracle Database, pelo catálogo `ora_bulk` (extensão `oraduck`, carga em
-#' lote), as linhas das tabelas `ML_*` publicadas no banco em memória (`im`) durante a
+#' Copia para o Oracle Database, pelo catálogo `ora` (extensão `oracle`), as linhas das
+#' tabelas `ML_*` publicadas no banco em memória (`im`) durante a
 #' execução, já com os identificadores definitivos.
 #'
 #' @details
@@ -15,9 +15,21 @@
 #' chamada por `RunPipeline()` depois de `DeployDuckdb()`, com a mesma origem (`im`). As
 #' tabelas são copiadas na ordem das chaves estrangeiras; para cada identificador
 #' presente em `im` (geração de features ou modelo), a existência é verificada no Oracle
-#' pelo catálogo `ora`, com o identificador como bind variable, e a cópia
-#' (`INSERT INTO ora_bulk.<TABELA> BY NAME SELECT <projeção> FROM im.<TABELA>`) ocorre
-#' apenas quando o Oracle ainda não tem linhas daquele identificador:
+#' pelo catálogo `ora`, com o identificador escrito como literal
+#' (`DuckdbBindParams()`), e a cópia
+#' (`INSERT INTO ora.<TABELA> BY NAME SELECT <projeção> FROM im.<TABELA>`) ocorre
+#' apenas quando o Oracle ainda não tem linhas daquele identificador. A cópia usa o
+#' catálogo `ora`, e não o `ora_bulk`: o catálogo do `oraduck` é somente leitura, e o
+#' `COPY ... (FORMAT ORADUCK)` exige destino sem índice e não aceita `BLOB`, o que exclui
+#' as tabelas `ML_*`, que têm chave primária e colunas `BLOB`:
+#'
+#' Nas tabelas com coluna `BLOB` (`ML_FEATURE_GENERATION`, `ML_FEATURE_LINEAGE` e
+#' `ML_MODEL_ARTIFACT`), a extensão `oracle` limita cada valor a 65535 bytes, abaixo do
+#' tamanho de contratos, lineages e artefatos. Nessas tabelas, as linhas de cada
+#' identificador, poucas, são lidas da origem e gravadas pelo `ROracle` (`ConexaoDB()`),
+#' linha a linha, com o `BLOB` como lista de `raw` (`ora.type = "blob"`) e confirmação
+#' (`COMMIT`) ao final de cada identificador. Um `BLOB` nulo fica fora do `INSERT`, pois
+#' o `ROracle` converte em texto uma lista com elemento nulo.
 #'
 #' | Tabela | Identificador verificado |
 #' |:---|:---|
@@ -52,7 +64,8 @@
 #' `Deploy_ORACLE()`.
 #'
 #' @section Efeitos Colaterais:
-#' - insere linhas nas tabelas `ML_*` do Oracle Database.
+#' - insere linhas nas tabelas `ML_*` do Oracle Database, pelo catálogo `ora` ou, nas
+#'   tabelas com `BLOB`, pelo `ROracle`.
 #'
 #' @param origem Catálogo de origem das linhas: `"im"` (padrão) ou `"dk"`.
 #' @param modelRegistry Inteiro com o identificador definitivo do modelo, que restringe
@@ -80,9 +93,9 @@
 #' DeployOracle(origem = "dk", modelRegistry = 42L)
 #' }
 #'
-#' @importFrom DBI dbExecute dbGetQuery dbQuoteIdentifier
+#' @importFrom DBI dbExecute dbGetQuery dbQuoteIdentifier dbCommit
 #' @importFrom glue glue
-#' @importFrom purrr imap map_lgl
+#' @importFrom purrr imap map_lgl walk
 #'
 #' @export
 DeployOracle <- function(origem = "im", modelRegistry = NULL){
@@ -101,12 +114,11 @@ DeployOracle <- function(origem = "im", modelRegistry = NULL){
     idsModelo <- as.integer(modelRegistry)
     idsGeracao <- DBI::dbGetQuery(
       conn = DuckdbConnection(),
-      statement = glue::glue("
+      statement = DuckdbBindParams(glue::glue("
         SELECT ID_ML_FEATURE_GENERATION AS ID FROM {origem}.ML_MODEL_REGISTRY WHERE ID_ML_MODEL_REGISTRY = ?
         UNION
         SELECT DISTINCT ID_ML_FEATURE_GENERATION FROM {origem}.ML_MODEL_PREDICTION WHERE ID_ML_MODEL_REGISTRY = ?
-      "),
-      params = list(idsModelo, idsModelo)
+      "), list(idsModelo, idsModelo))
     )$ID
   }
 
@@ -140,12 +152,11 @@ DeployOracle <- function(origem = "im", modelRegistry = NULL){
       # numericos vira inteiro e o ENUM de textos vira VARCHAR
       colunas <- DBI::dbGetQuery(
         conn = DuckdbConnection(),
-        statement = "
+        statement = DuckdbBindParams("
           SELECT column_name, data_type FROM duckdb_columns()
           WHERE database_name = ? AND table_name = ?
           ORDER BY column_index
-        ",
-        params = list(origem, tabela)
+        ", list(origem, tabela))
       )
       colunasSql <- as.character(DBI::dbQuoteIdentifier(DuckdbConnection(), colunas$column_name))
       projecao <- colunasSql
@@ -157,23 +168,62 @@ DeployOracle <- function(origem = "im", modelRegistry = NULL){
         ifelse(codigo[lista], "CAST(CAST(", "CAST("), colunasSql[lista],
         ifelse(codigo[lista], " AS VARCHAR) AS BIGINT)", " AS VARCHAR)"), " AS ", colunasSql[lista]
       )
-      # Copia cada identificador ausente no Oracle
+      # Copia cada identificador ausente no Oracle, pelo catalogo ora (o ora_bulk e
+      # somente leitura)
       copiado <- purrr::map_lgl(
         .x = ids,
         .f = function(id){
           existeOracle <- DBI::dbGetQuery(
             conn = DuckdbConnection(),
-            statement = glue::glue("SELECT COUNT(*) > 0 AS EXISTE FROM (SELECT 1 FROM ora.{tabela} WHERE {chave} = ? LIMIT 1)"),
-            params = list(as.integer(id))
+            statement = DuckdbBindParams(glue::glue("SELECT COUNT(*) > 0 AS EXISTE FROM (SELECT 1 FROM ora.{tabela} WHERE {chave} = ? LIMIT 1)"), list(as.integer(id)))
           )$EXISTE
           if(isTRUE(existeOracle)){
             return(FALSE)
           }
-          DBI::dbExecute(
+          # Tabelas sem BLOB: copia direta pelo catalogo ora
+          if(!any(colunas$data_type == "BLOB")){
+            DBI::dbExecute(
+              conn = DuckdbConnection(),
+              statement = DuckdbBindParams(glue::glue("INSERT INTO ora.{tabela} BY NAME SELECT {paste(projecao, collapse = ', ')} FROM {origem}.{tabela} WHERE {chave} = ?"), list(as.integer(id)))
+            )
+            return(TRUE)
+          }
+          # Tabelas com BLOB: a extensao oracle limita cada valor a 65535 bytes; as linhas
+          # (poucas por identificador) seguem pelo ROracle, que grava BLOB sem esse limite
+          dados <- DBI::dbGetQuery(
             conn = DuckdbConnection(),
-            statement = glue::glue("INSERT INTO ora_bulk.{tabela} BY NAME SELECT {paste(projecao, collapse = ', ')} FROM {origem}.{tabela} WHERE {chave} = ?"),
-            params = list(as.integer(id))
+            statement = DuckdbBindParams(glue::glue("SELECT {paste(projecao, collapse = ', ')} FROM {origem}.{tabela} WHERE {chave} = ?"), list(as.integer(id)))
           )
+          purrr::walk(
+            .x = seq_len(nrow(dados)),
+            .f = function(linha){
+              registro <- dados[linha, , drop = FALSE]
+              # BLOB nulo fica fora do INSERT: o ROracle converte em texto uma lista com
+              # elemento nulo; a coluna omitida recebe NULL no Oracle
+              presente <- vapply(registro, \(valor) !(is.list(valor) && is.null(valor[[1L]])), logical(1L))
+              registro <- registro[, presente, drop = FALSE]
+              # BLOB como lista de raw com o tipo do ROracle; integer64 como numerico
+              registro[] <- lapply(registro, \(valor){
+                if(is.list(valor)){
+                  valor <- unclass(valor)
+                  attr(valor, "ora.type") <- "blob"
+                  return(valor)
+                }
+                if(inherits(valor, "integer64")) return(as.numeric(valor))
+                valor
+              })
+              DBI::dbExecute(
+                conn = ConexaoDB(),
+                statement = glue::glue(
+                  "INSERT INTO {tabela} ({paste0('\"', names(registro), '\"', collapse = ', ')}) ",
+                  "VALUES ({paste0(':', seq_along(registro), collapse = ', ')})"
+                ),
+                data = registro
+              )
+            }
+          )
+          # Confirma as linhas do identificador (o ROracle nao confirma automaticamente)
+          DBI::dbCommit(ConexaoDB())
           TRUE
         }
       )
